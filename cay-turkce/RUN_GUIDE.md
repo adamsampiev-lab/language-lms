@@ -106,6 +106,14 @@ General steps for a new tutor project:
    editor).
 8. `flutter build web --release` then `firebase deploy --only hosting`.
 
+## Adding lessons from the project folder
+
+`python3 tool/import_content.py <project>/03_Output/content` copies the
+newest lesson files into `assets/content`, removes the internal book fields
+and replaces PC audio paths with neutral names (`tool/media-map.json` keeps
+the real paths for the seed tool). Then `flutter test`, build, deploy, and
+press "Import starter lessons" in the Tutor area.
+
 ## Not built yet (next steps)
 
 - Kadir's bank details (IBAN, account holder, bank) and price in
