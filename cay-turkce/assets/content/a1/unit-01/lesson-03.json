@@ -1,0 +1,886 @@
+{
+  "id": "a1-u01-l03",
+  "level": "A1",
+  "unit": 1,
+  "lesson": 3,
+  "title": {
+    "tr": "Menüde ne var?",
+    "en": "What's on the menu?"
+  },
+  "grammarFocus": [
+    "var / yok",
+    "locative -da / -de / -ta / -te",
+    "plural -lar / -ler",
+    "burası / şurası / orası",
+    "numbers 0–100"
+  ],
+  "estimatedMinutes": 50,
+  "sections": [
+    {
+      "type": "warmup",
+      "title": {
+        "en": "Warm-up"
+      },
+      "prompts": [
+        {
+          "en": "What do you usually drink in the morning: tea or coffee?"
+        },
+        {
+          "en": "Count from 1 to 10 in your language as fast as you can. Now let's try in Turkish!"
+        }
+      ],
+      "liveNote": {
+        "en": "Tutor: quick counting game (each person says the next number)."
+      }
+    },
+    {
+      "type": "vocabulary",
+      "title": {
+        "en": "Words for this lesson"
+      },
+      "items": [
+        {
+          "tr": "menü",
+          "en": "menu"
+        },
+        {
+          "tr": "kahve",
+          "en": "coffee"
+        },
+        {
+          "tr": "tost",
+          "en": "toasted sandwich"
+        },
+        {
+          "tr": "kek",
+          "en": "cake"
+        },
+        {
+          "tr": "baklava",
+          "en": "baklava"
+        },
+        {
+          "tr": "… var.",
+          "en": "There is / are …"
+        },
+        {
+          "tr": "… yok.",
+          "en": "There isn't / aren't …"
+        },
+        {
+          "tr": "… var mı?",
+          "en": "Is there …? / Do you have …?"
+        },
+        {
+          "tr": "maalesef",
+          "en": "unfortunately"
+        },
+        {
+          "tr": "Ne istersiniz?",
+          "en": "What would you like?"
+        },
+        {
+          "tr": "nerede?",
+          "en": "where?"
+        },
+        {
+          "tr": "ağaç",
+          "en": "tree"
+        },
+        {
+          "tr": "aç",
+          "en": "hungry"
+        },
+        {
+          "tr": "Gerçekten mi?",
+          "en": "Really?"
+        },
+        {
+          "tr": "Hesap, lütfen.",
+          "en": "The bill, please."
+        },
+        {
+          "tr": "Ne kadar?",
+          "en": "How much?"
+        },
+        {
+          "tr": "lira",
+          "en": "lira (Turkish money)"
+        },
+        {
+          "tr": "toplam",
+          "en": "total"
+        },
+        {
+          "tr": "burası / şurası / orası",
+          "en": "this place / that place / that place over there"
+        },
+        {
+          "tr": "masa / sandalye",
+          "en": "table / chair"
+        },
+        {
+          "tr": "sepet",
+          "en": "basket"
+        }
+      ]
+    },
+    {
+      "type": "numbers",
+      "title": {
+        "en": "Numbers"
+      },
+      "items": [
+        [
+          "0",
+          "sıfır"
+        ],
+        [
+          "1",
+          "bir"
+        ],
+        [
+          "2",
+          "iki"
+        ],
+        [
+          "3",
+          "üç"
+        ],
+        [
+          "4",
+          "dört"
+        ],
+        [
+          "5",
+          "beş"
+        ],
+        [
+          "6",
+          "altı"
+        ],
+        [
+          "7",
+          "yedi"
+        ],
+        [
+          "8",
+          "sekiz"
+        ],
+        [
+          "9",
+          "dokuz"
+        ],
+        [
+          "10",
+          "on"
+        ],
+        [
+          "20",
+          "yirmi"
+        ],
+        [
+          "30",
+          "otuz"
+        ],
+        [
+          "40",
+          "kırk"
+        ],
+        [
+          "50",
+          "elli"
+        ],
+        [
+          "60",
+          "altmış"
+        ],
+        [
+          "70",
+          "yetmiş"
+        ],
+        [
+          "80",
+          "seksen"
+        ],
+        [
+          "90",
+          "doksan"
+        ],
+        [
+          "100",
+          "yüz"
+        ]
+      ],
+      "note": {
+        "en": "Build numbers like LEGO: 25 = yirmi beş, 47 = kırk yedi, 140 = yüz kırk."
+      }
+    },
+    {
+      "type": "roleplayDialogue",
+      "title": {
+        "tr": "Pamuk nerede?",
+        "en": "Where is Pamuk?"
+      },
+      "setting": {
+        "en": "Tom and Sofia sit at a table. Elif comes to take their order."
+      },
+      "lines": [
+        {
+          "speaker": "elif",
+          "tr": "Buyurun, ne istersiniz?",
+          "en": "Hello, what would you like?"
+        },
+        {
+          "speaker": "tom",
+          "tr": "Menüde neler var?",
+          "en": "What's on the menu?"
+        },
+        {
+          "speaker": "elif",
+          "tr": "Menüde çay, kahve, simit, poğaça ve tost var.",
+          "en": "There's tea, coffee, simit, poğaça and toasted sandwiches."
+        },
+        {
+          "speaker": "sofia",
+          "tr": "Baklava var mı?",
+          "en": "Do you have baklava?"
+        },
+        {
+          "speaker": "elif",
+          "tr": "Maalesef baklava yok. Ama kek var. Çok güzel!",
+          "en": "Unfortunately there's no baklava. But there's cake. It's very good!"
+        },
+        {
+          "speaker": "sofia",
+          "tr": "Tamam. Bir çay ve bir kek, lütfen.",
+          "en": "OK. A tea and a cake, please."
+        },
+        {
+          "speaker": "tom",
+          "tr": "Bir çay ve iki simit, lütfen.",
+          "en": "A tea and two simits, please."
+        },
+        {
+          "speaker": "elif",
+          "tr": "İki simit mi?",
+          "en": "Two simits?"
+        },
+        {
+          "speaker": "tom",
+          "tr": "Evet, iki. Pamuk da aç!",
+          "en": "Yes, two. Pamuk is hungry too!"
+        },
+        {
+          "speaker": "sofia",
+          "tr": "Pamuk nerede?",
+          "en": "Where is Pamuk?"
+        },
+        {
+          "speaker": "elif",
+          "tr": "Orada! Ağaçta.",
+          "en": "Over there! In the tree."
+        },
+        {
+          "speaker": "tom",
+          "tr": "Ağaçta mı? Gerçekten mi?",
+          "en": "In the tree? Really?"
+        },
+        {
+          "speaker": "elif",
+          "tr": "Evet! Pamuk her gün ağaçta.",
+          "en": "Yes! Pamuk is in the tree every day."
+        },
+        {
+          "speaker": "pamuk",
+          "tr": "Miyav!",
+          "en": "Meow!"
+        },
+        {
+          "speaker": "sofia",
+          "tr": "Hesap, lütfen. Ne kadar?",
+          "en": "The bill, please. How much is it?"
+        },
+        {
+          "speaker": "elif",
+          "tr": "İki çay kırk lira. İki simit kırk lira. Bir kek altmış lira. Toplam yüz kırk lira.",
+          "en": "Two teas are forty lira. Two simits are forty lira. One cake is sixty lira. That's a hundred and forty lira in total."
+        },
+        {
+          "speaker": "tom",
+          "tr": "Buyurun. Teşekkürler!",
+          "en": "Here you are. Thanks!"
+        },
+        {
+          "speaker": "elif",
+          "tr": "Biz teşekkür ederiz. Yine bekleriz!",
+          "en": "Thank you! Come again!"
+        }
+      ],
+      "use": {
+        "live": {
+          "en": "Read the dialogue in roles: tutor and student, then swap."
+        },
+        "selfStudy": {
+          "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+        }
+      }
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Did you understand?"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Menüde baklava var.",
+            "en": "There's baklava on the menu."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Tom kaç simit istiyor?",
+            "en": "How many simits does Tom want?"
+          },
+          "options": [
+            "bir",
+            "iki",
+            "üç"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Pamuk nerede?",
+            "en": "Where is Pamuk?"
+          },
+          "options": [
+            "Masada",
+            "Mutfakta",
+            "Ağaçta"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Hesap ne kadar?",
+            "en": "How much is the bill?"
+          },
+          "options": [
+            "40 lira",
+            "100 lira",
+            "140 lira"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "type": "grammar",
+      "title": {
+        "en": "There is, in/at, and more than one"
+      },
+      "points": [
+        {
+          "heading": {
+            "en": "var / yok"
+          },
+          "explanation": {
+            "en": "'var' = there is / there are. 'yok' = there isn't / there aren't. Ask with 'var mı?'."
+          },
+          "examples": [
+            {
+              "tr": "Kek var.",
+              "en": "There's cake."
+            },
+            {
+              "tr": "Baklava yok.",
+              "en": "There's no baklava."
+            },
+            {
+              "tr": "Çay var mı?",
+              "en": "Is there tea?"
+            }
+          ]
+        },
+        {
+          "heading": {
+            "en": "-da / -de / -ta / -te: in, at, on"
+          },
+          "explanation": {
+            "en": "Choose by the last vowel (a, ı, o, u → -da · e, i, ö, ü → -de). After the hard consonants f, s, t, k, ç, ş, h, p the d becomes t. With names, use an apostrophe: İstanbul'da."
+          },
+          "table": [
+            [
+              "word",
+              "+ ending",
+              "meaning"
+            ],
+            [
+              "menü",
+              "menüde",
+              "on the menu"
+            ],
+            [
+              "masa",
+              "masada",
+              "on the table"
+            ],
+            [
+              "ağaç",
+              "ağaçta",
+              "in the tree"
+            ],
+            [
+              "mutfak",
+              "mutfakta",
+              "in the kitchen"
+            ],
+            [
+              "İstanbul",
+              "İstanbul'da",
+              "in Istanbul"
+            ]
+          ]
+        },
+        {
+          "heading": {
+            "en": "-lar / -ler: plural"
+          },
+          "explanation": {
+            "en": "a, ı, o, u → -lar · e, i, ö, ü → -ler. Important: after a number, the noun stays singular! 'iki simit' (not 'iki simitler')."
+          },
+          "examples": [
+            {
+              "tr": "masa → masalar",
+              "en": "tables"
+            },
+            {
+              "tr": "kedi → kediler",
+              "en": "cats"
+            },
+            {
+              "tr": "iki çay, üç simit",
+              "en": "two teas, three simits"
+            }
+          ]
+        },
+        {
+          "heading": {
+            "en": "burası / şurası / orası"
+          },
+          "explanation": {
+            "en": "'This place / that place / that place over there'. Also: burada (here), şurada (there), orada (over there)."
+          },
+          "examples": [
+            {
+              "tr": "Burası Nar Çay Bahçesi.",
+              "en": "This (place) is Nar Tea Garden."
+            },
+            {
+              "tr": "Pamuk orada.",
+              "en": "Pamuk is over there."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Practice"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "choice",
+          "prompt": "Pamuk bahçe___.",
+          "options": [
+            "da",
+            "de",
+            "ta",
+            "te"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "choice",
+          "prompt": "Murat Bey mutfak___.",
+          "options": [
+            "da",
+            "de",
+            "ta",
+            "te"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "choice",
+          "prompt": "Çay masa___.",
+          "options": [
+            "da",
+            "de",
+            "ta",
+            "te"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "choice",
+          "prompt": "Kedi sepet___.",
+          "options": [
+            "da",
+            "de",
+            "ta",
+            "te"
+          ],
+          "answer": 3
+        },
+        {
+          "kind": "choice",
+          "prompt": "kitap → kitap___",
+          "options": [
+            "lar",
+            "ler"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "choice",
+          "prompt": "simit → simit___",
+          "options": [
+            "lar",
+            "ler"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "choice",
+          "prompt": "Üç ___ var.",
+          "options": [
+            "kedi",
+            "kediler"
+          ],
+          "answer": 0,
+          "feedback": {
+            "en": "After a number, no plural ending."
+          }
+        },
+        {
+          "kind": "choice",
+          "prompt": "45 = ?",
+          "options": [
+            "dört beş",
+            "kırk beş",
+            "elli dört"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "choice",
+          "prompt": "yetmiş iki = ?",
+          "options": [
+            "72",
+            "27",
+            "62"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "choice",
+          "prompt": "Menüde kahve ___? – Evet, var.",
+          "options": [
+            "var mı",
+            "yok",
+            "mi var"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "title": {
+        "en": "Listen",
+        "tr": "Dinle"
+      },
+      "visibility": "liveAndSelfStudy",
+      "items": [
+        {
+          "title": {
+            "tr": "Kahvaltı"
+          },
+          "audioFile": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/05_sayfa_23_kahvalti.mp3",
+          "internalRef": {
+            "bookPage": 23
+          },
+          "image": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/05_sayfa_23_kahvalti.jpg"
+        },
+        {
+          "title": {
+            "tr": "Sayılar"
+          },
+          "audioFile": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/08_sayfa_27_sayilar.mp3",
+          "internalRef": {
+            "bookPage": 27
+          },
+          "image": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/08_sayfa_27_sayilar.jpg"
+        },
+        {
+          "title": {
+            "tr": "Güle güle sana"
+          },
+          "audioFile": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/06_sayfa_25_gule_gule_sana.mp3",
+          "internalRef": {
+            "bookPage": 25
+          },
+          "image": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/06_sayfa_25_gule_gule_sana.jpg"
+        },
+        {
+          "title": {
+            "tr": "İyi günler"
+          },
+          "audioFile": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/07_sayfa_26_iyi_gunler.mp3",
+          "internalRef": {
+            "bookPage": 26
+          },
+          "image": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/07_sayfa_26_iyi_gunler.jpg"
+        }
+      ],
+      "tutorNote": {
+        "en": "Play the track and show the picture. Then talk about it together with the words from this lesson."
+      },
+      "internalSource": "Yedi İklim Türkçe A1 – © Yunus Emre Enstitüsü (used unchanged) – internal record only, never shown in the app",
+      "selfStudyNote": {
+        "en": "Listen as many times as you like. Look at the picture while you listen."
+      }
+    },
+    {
+      "type": "reading",
+      "title": {
+        "tr": "Burası Nar Çay Bahçesi",
+        "en": "This is Nar Tea Garden"
+      },
+      "text": "Burası Nar Çay Bahçesi. Çay bahçesi Kadıköy'de. Burada on masa ve kırk sandalye var. Masalarda kırmızı çaydanlıklar var. Şurası mutfak. Mutfakta Murat Bey var. Orası bahçe. Bahçede büyük bir ağaç var. Ağaçta kim var? Tabii ki Pamuk! Çay bahçesinde internet yok, ama sohbet çok!",
+      "translation": {
+        "en": "This is Nar Tea Garden. The tea garden is in Kadıköy. Here there are ten tables and forty chairs. On the tables there are red teapots. That's the kitchen. Murat Bey is in the kitchen. Over there is the garden. In the garden there's a big tree. Who is in the tree? Pamuk, of course! There's no internet in the tea garden, but there's lots of chatting!"
+      },
+      "glossary": [
+        {
+          "tr": "kırmızı",
+          "en": "red"
+        },
+        {
+          "tr": "çaydanlık",
+          "en": "Turkish double teapot"
+        },
+        {
+          "tr": "büyük",
+          "en": "big"
+        },
+        {
+          "tr": "kim?",
+          "en": "who?"
+        },
+        {
+          "tr": "tabii ki",
+          "en": "of course"
+        },
+        {
+          "tr": "sohbet",
+          "en": "chat, conversation"
+        }
+      ],
+      "questions": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Çay bahçesi nerede?",
+            "en": "Where is the tea garden?"
+          },
+          "options": [
+            "İzmir'de",
+            "Kadıköy'de",
+            "Madrid'de"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kaç masa var?",
+            "en": "How many tables are there?"
+          },
+          "options": [
+            "on",
+            "kırk",
+            "yüz"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Çay bahçesinde internet var.",
+            "en": "There is internet in the tea garden."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Mutfakta kim var?",
+            "en": "Who is in the kitchen?"
+          },
+          "options": [
+            "Elif",
+            "Murat Bey",
+            "Pamuk"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "type": "speaking",
+      "title": {
+        "en": "Role-play: order at the tea garden"
+      },
+      "task": {
+        "en": "You are a customer at Nar Tea Garden. Ask what's on the menu, ask if they have something ('… var mı?'), order with numbers, and ask for the bill."
+      },
+      "live": {
+        "en": "Tutor plays the waiter and invents prices. The student adds up the bill out loud. Then swap: the student is the waiter."
+      },
+      "selfStudy": {
+        "mode": "readAloud",
+        "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+      },
+      "turns": [
+        {
+          "speaker": "elif",
+          "tr": "Buyurun, ne istersiniz?",
+          "modelAnswer": "Menüde neler var?"
+        },
+        {
+          "speaker": "elif",
+          "tr": "Çay, kahve, simit ve tost var.",
+          "modelAnswer": "Baklava var mı?"
+        },
+        {
+          "speaker": "elif",
+          "tr": "Maalesef yok. Ama kek var.",
+          "modelAnswer": "Tamam. İki çay ve bir kek, lütfen."
+        },
+        {
+          "speaker": "elif",
+          "tr": "Başka bir şey?",
+          "modelAnswer": "Hayır, teşekkürler. Hesap, lütfen. Ne kadar?"
+        },
+        {
+          "speaker": "elif",
+          "tr": "Toplam yüz lira.",
+          "modelAnswer": "Buyurun. Teşekkürler!"
+        }
+      ]
+    },
+    {
+      "type": "writing",
+      "title": {
+        "en": "My favourite place"
+      },
+      "check": "selfCheck",
+      "prompt": {
+        "en": "Describe your favourite café, room or place in 4–6 sentences. Use 'Burası …', '… var', '… yok' and one number."
+      },
+      "modelAnswer": "Burası benim odam. Odam küçük ama güzel. Odada bir masa ve iki sandalye var. Masada bir bilgisayar ve üç kitap var. Televizyon yok. Pencerede bir kedi var!",
+      "glossary": [
+        {
+          "tr": "oda / odam",
+          "en": "room / my room"
+        },
+        {
+          "tr": "bilgisayar",
+          "en": "computer"
+        },
+        {
+          "tr": "pencere",
+          "en": "window"
+        }
+      ],
+      "selfCheckList": [
+        {
+          "en": "I started with 'Burası …'."
+        },
+        {
+          "en": "I used 'var' and 'yok'."
+        },
+        {
+          "en": "I used -da / -de / -ta / -te."
+        },
+        {
+          "en": "I used a number with a singular noun."
+        }
+      ]
+    },
+    {
+      "type": "unitReview",
+      "title": {
+        "en": "Unit 1 review: match the words"
+      },
+      "check": "automatic",
+      "style": "matching",
+      "pairs": [
+        [
+          "Hoş geldiniz!",
+          "Hoş bulduk!"
+        ],
+        [
+          "Memnun oldum.",
+          "Ben de memnun oldum."
+        ],
+        [
+          "Nerelisin?",
+          "Kanadalıyım."
+        ],
+        [
+          "Baklava var mı?",
+          "Maalesef yok."
+        ],
+        [
+          "Pamuk nerede?",
+          "Ağaçta."
+        ],
+        [
+          "Ne kadar?",
+          "Yüz kırk lira."
+        ],
+        [
+          "Teşekkürler!",
+          "Biz teşekkür ederiz."
+        ],
+        [
+          "Bu ne?",
+          "Bu bir simit."
+        ]
+      ]
+    },
+    {
+      "type": "homework",
+      "optional": true,
+      "title": {
+        "en": "Homework (if your tutor gives it)"
+      },
+      "task": {
+        "en": "Find a real café menu online (Turkish). Write 5 sentences: 'Menüde … var.' and one price: '… … lira.'"
+      }
+    }
+  ]
+}

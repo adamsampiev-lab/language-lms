@@ -1,0 +1,152 @@
+{
+  "_comment": "Çay & Türkçe (tutor Kadir Yilmaz). Decisions: see DECISIONS.md in the project folder.",
+  "appName": "Çay & Türkçe",
+  "tutorName": "Kadir Yilmaz",
+  "targetLanguage": {
+    "code": "tr",
+    "name": {
+      "en": "Turkish",
+      "tr": "Türkçe"
+    }
+  },
+  "specialLetters": {
+    "lower": [
+      "ç",
+      "ğ",
+      "ı",
+      "ö",
+      "ş",
+      "ü"
+    ],
+    "upper": [
+      "Ç",
+      "Ğ",
+      "İ",
+      "Ö",
+      "Ş",
+      "Ü"
+    ],
+    "fold": {
+      "ç": "c",
+      "ğ": "g",
+      "ı": "i",
+      "ö": "o",
+      "ş": "s",
+      "ü": "u",
+      "â": "a",
+      "î": "i",
+      "û": "u"
+    }
+  },
+  "interfaceLanguages": [
+    {
+      "code": "en",
+      "label": "EN"
+    },
+    {
+      "code": "tr",
+      "label": "TR"
+    }
+  ],
+  "defaultInterfaceLanguage": "en",
+  "levelSystem": {
+    "name": {
+      "en": "CEFR levels",
+      "tr": "CEFR seviyeleri"
+    },
+    "levels": [
+      {
+        "id": "A1",
+        "name": {
+          "en": "Beginner",
+          "tr": "Başlangıç"
+        }
+      },
+      {
+        "id": "A2",
+        "name": {
+          "en": "Elementary",
+          "tr": "Temel"
+        }
+      },
+      {
+        "id": "B1",
+        "name": {
+          "en": "Intermediate",
+          "tr": "Orta"
+        }
+      },
+      {
+        "id": "B2",
+        "name": {
+          "en": "Upper-intermediate",
+          "tr": "Orta üstü"
+        }
+      },
+      {
+        "id": "C1",
+        "name": {
+          "en": "Advanced",
+          "tr": "İleri"
+        }
+      }
+    ]
+  },
+  "theme": {
+    "displayFont": "Bricolage Grotesque",
+    "bodyFont": "Figtree",
+    "light": {
+      "bg": "#F8F7F6",
+      "surface": "#FFFFFF",
+      "surface2": "#EFEDEB",
+      "ink": "#1E1B1A",
+      "muted": "#6B6563",
+      "line": "#E3E0DE",
+      "accent": "#A3262A",
+      "onAccent": "#FFFFFF",
+      "accentSoft": "#F3E7E5",
+      "heroBlock": "#24201F",
+      "good": "#2C7A4B",
+      "bad": "#A3332A"
+    },
+    "dark": {
+      "bg": "#141312",
+      "surface": "#1D1B1A",
+      "surface2": "#272423",
+      "ink": "#F2EFED",
+      "muted": "#A8A19E",
+      "line": "#33302E",
+      "accent": "#E0524A",
+      "onAccent": "#141312",
+      "accentSoft": "#35201E",
+      "heroBlock": "#8E1F24",
+      "good": "#5DBE85",
+      "bad": "#F07A6E"
+    }
+  },
+  "hero": {
+    "eyebrow": {
+      "en": "Çay & Türkçe · Kadir Yilmaz",
+      "tr": "Çay & Türkçe · Kadir Yilmaz"
+    },
+    "headline": {
+      "en": "Learn Turkish, one glass of tea at a time.",
+      "tr": "Bir bardak çay eşliğinde Türkçe öğren."
+    },
+    "body": {
+      "en": "Short lessons set in a small tea garden in Kadıköy. Read, speak, listen and write with Elif, Murat Bey, Tom, Sofia and Pamuk the cat.",
+      "tr": "Kadıköy'de küçük bir çay bahçesinde geçen kısa dersler. Elif, Murat Bey, Tom, Sofia ve kedi Pamuk ile oku, konuş, dinle ve yaz."
+    }
+  },
+  "features": {
+    "liveClass": true,
+    "selfStudy": true,
+    "freeTrialDays": 7
+  },
+  "classLinks": {
+    "zoom": "",
+    "meet": ""
+  },
+  "backend": "local",
+  "demoTutorPassword": "tutor123"
+}

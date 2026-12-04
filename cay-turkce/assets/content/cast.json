@@ -1,0 +1,32 @@
+{
+  "elif": {
+    "name": "Elif",
+    "role": {
+      "en": "Waitress at Nar Tea Garden, cheerful, about 25"
+    }
+  },
+  "murat": {
+    "name": "Murat Bey",
+    "role": {
+      "en": "Owner of the tea garden, from İzmir, loves jokes, about 60"
+    }
+  },
+  "tom": {
+    "name": "Tom",
+    "role": {
+      "en": "Student from Toronto, Canada, just arrived in Istanbul"
+    }
+  },
+  "sofia": {
+    "name": "Sofia",
+    "role": {
+      "en": "Student from Madrid, Spain"
+    }
+  },
+  "pamuk": {
+    "name": "Pamuk",
+    "role": {
+      "en": "The tea garden's lazy white cat"
+    }
+  }
+}

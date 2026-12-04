@@ -178,6 +178,7 @@ class _LessonScreenState extends State<LessonScreen> {
 }
 
 class _SectionList extends StatelessWidget {
+  static final _selectedKey = GlobalKey();
   final Lesson lesson;
   final List<(int, Section)> visible;
   final int current;
@@ -226,6 +227,7 @@ class _SectionList extends StatelessWidget {
         ),
       ]);
       return Padding(
+        key: selected ? _selectedKey : null,
         padding: horizontal ? const EdgeInsetsDirectional.only(end: 8) : const EdgeInsets.only(bottom: 4),
         child: Material(
           color: selected ? c.surface : Colors.transparent,
@@ -241,12 +243,16 @@ class _SectionList extends StatelessWidget {
     }
 
     if (horizontal) {
+      // Phones: keep the current section's chip in view.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final ctx = _selectedKey.currentContext;
+        if (ctx != null) Scrollable.ensureVisible(ctx, alignment: 0.5, duration: const Duration(milliseconds: 200));
+      });
       return SizedBox(
         height: 46,
-        child: ListView.builder(
+        child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          itemCount: visible.length,
-          itemBuilder: (_, i) => item(i),
+          child: Row(children: [for (var i = 0; i < visible.length; i++) item(i)]),
         ),
       );
     }

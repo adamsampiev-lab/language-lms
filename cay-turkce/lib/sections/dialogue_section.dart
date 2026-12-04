@@ -1,0 +1,148 @@
+// Role-play dialogue: chat bubbles, "Read as" role picker, tap a line to
+// see its translation (or show all translations at once).
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../config/app_config.dart';
+import '../data/content_repository.dart';
+import '../l10n/app_localizations.dart';
+import '../models/content.dart';
+import '../screens/unit_screen.dart' show SpeakerAvatar;
+import '../state/app_state.dart';
+import '../theme/app_theme.dart';
+import '../utils/localized.dart';
+import 'basic_sections.dart' show AudioPlayerTile, isUsableUrl;
+
+class DialogueSection extends StatefulWidget {
+  final Section section;
+  const DialogueSection({super.key, required this.section});
+  @override
+  State<DialogueSection> createState() => _DialogueSectionState();
+}
+
+class _DialogueSectionState extends State<DialogueSection> {
+  String? _role; // null = everyone
+  bool _allTranslations = false;
+  final Set<int> _open = {};
+
+  @override
+  Widget build(BuildContext context) {
+    final cfg = context.read<AppConfig>();
+    final cast = context.read<ContentRepository>().cast;
+    final lang = context.watch<AppState>().uiLang;
+    final l = AppLocalizations.of(context);
+    final c = context.c;
+    final target = cfg.targetLanguageCode;
+    final meaningLang = lang == target ? 'en' : lang;
+    final d = widget.section.data;
+    final lines = widget.section.list('lines');
+
+    final speakers = <String>[];
+    for (final ln in lines) {
+      final s = (ln['speaker'] ?? '') as String;
+      if (s.isNotEmpty && !speakers.contains(s)) speakers.add(s);
+    }
+    String nameOf(String id) => cast[id]?.name ?? (id.isEmpty ? '' : id[0].toUpperCase() + id.substring(1));
+    // Who sits on the right: the chosen role, or else the 2nd speaker.
+    final rightSpeaker = _role ?? (speakers.length > 1 ? speakers[1] : null);
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (tx(d['setting'], lang).isNotEmpty) ...[
+        Text(tx(d['setting'], lang), style: TextStyle(fontStyle: FontStyle.italic, color: c.muted, height: 1.45)),
+        const SizedBox(height: 12),
+      ],
+      if (isUsableUrl(d['audioUrl'] as String?)) ...[
+        AudioPlayerTile(url: d['audioUrl'] as String),
+        const SizedBox(height: 12),
+      ],
+      Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        Text(l.readAs, style: TextStyle(color: c.muted)),
+        _chip(l.everyone, _role == null, () => setState(() => _role = null)),
+        for (final s in speakers) _chip(nameOf(s), _role == s, () => setState(() => _role = s)),
+        const SizedBox(width: 8),
+        TextButton.icon(
+          icon: Icon(_allTranslations ? Icons.visibility_off_outlined : Icons.translate, size: 18),
+          label: Text(_allTranslations ? l.hideTranslation : l.showTranslation),
+          onPressed: () => setState(() {
+            _allTranslations = !_allTranslations;
+            _open.clear();
+          }),
+        ),
+      ]),
+      const SizedBox(height: 14),
+      for (var i = 0; i < lines.length; i++)
+        _bubble(
+          context,
+          index: i,
+          speakerId: (lines[i]['speaker'] ?? '') as String,
+          name: nameOf((lines[i]['speaker'] ?? '') as String),
+          text: tx(lines[i][target], target),
+          translation: tx(lines[i][meaningLang] ?? lines[i]['en'], meaningLang),
+          right: lines[i]['speaker'] == rightSpeaker,
+          mine: _role != null && lines[i]['speaker'] == _role,
+        ),
+    ]);
+  }
+
+  Widget _chip(String label, bool selected, VoidCallback onTap) {
+    final c = context.c;
+    return InkWell(
+      borderRadius: BorderRadius.circular(99),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+        decoration: BoxDecoration(
+          color: selected ? c.ink : c.surface,
+          border: Border.all(color: selected ? c.ink : c.line),
+          borderRadius: BorderRadius.circular(99),
+        ),
+        child: Text(label, style: TextStyle(fontWeight: FontWeight.w600, color: selected ? c.bg : c.ink, fontSize: 13)),
+      ),
+    );
+  }
+
+  Widget _bubble(BuildContext context,
+      {required int index,
+      required String speakerId,
+      required String name,
+      required String text,
+      required String translation,
+      required bool right,
+      required bool mine}) {
+    final c = context.c;
+    final showT = _allTranslations || _open.contains(index);
+    final bubble = Flexible(
+      child: GestureDetector(
+        onTap: () => setState(() => _open.contains(index) ? _open.remove(index) : _open.add(index)),
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 10),
+          padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
+          decoration: BoxDecoration(
+            color: right ? c.accentSoft : c.surface2,
+            borderRadius: BorderRadius.circular(14),
+            border: mine ? Border.all(color: c.accent, width: 1.5) : null,
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(name, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.muted)),
+            const SizedBox(height: 2),
+            Text(text, style: const TextStyle(fontSize: 17)),
+            if (showT && translation.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(translation, style: TextStyle(color: c.muted, fontSize: 14)),
+            ],
+          ]),
+        ),
+      ),
+    );
+    final avatar = SpeakerAvatar(name: name, id: speakerId, size: 32);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Row(
+        mainAxisAlignment: right ? MainAxisAlignment.end : MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: right ? [const SizedBox(width: 40), bubble, avatar] : [avatar, bubble, const SizedBox(width: 40)],
+      ),
+    );
+  }
+}
