@@ -638,4 +638,348 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get showAnswer => 'Cevabı göster';
+
+  @override
+  String get account => 'Hesap';
+
+  @override
+  String get signUp => 'Hesap oluştur';
+
+  @override
+  String get signInSubtitle => 'Tekrar hoş geldin.';
+
+  @override
+  String signUpSubtitle(int days) {
+    return '$days günlük ücretsiz denemeyle başla.';
+  }
+
+  @override
+  String get signUpSubtitleNoTrial =>
+      'Öğrenmeye başlamak için bir hesap oluştur.';
+
+  @override
+  String get yourName => 'Adın';
+
+  @override
+  String get passwordHint => 'En az 6 karakter';
+
+  @override
+  String get haveAccount => 'Zaten hesabın var mı? Giriş yap';
+
+  @override
+  String get noAccount => 'Yeni misin? Hesap oluştur';
+
+  @override
+  String get forgotPassword => 'Şifreni mi unuttun?';
+
+  @override
+  String get resetSent =>
+      'Bu e-postaya ait bir hesap varsa şifre sıfırlama bağlantısı gönderdik.';
+
+  @override
+  String get enterEmailFirst => 'Önce e-postanı yaz.';
+
+  @override
+  String get consentAdult => '18 yaşında veya daha büyüğüm.';
+
+  @override
+  String get consentTerms => 'Kullanım koşullarını kabul ediyorum.';
+
+  @override
+  String get consentPrivacy => 'Aydınlatma metnini (KVKK / GDPR) okudum.';
+
+  @override
+  String get read => 'Oku';
+
+  @override
+  String get consentRequired => 'Lütfen üç kutuyu da işaretle.';
+
+  @override
+  String get errEmailInUse => 'Bu e-postayla açılmış bir hesap zaten var.';
+
+  @override
+  String get errWeakPassword => 'Şifre en az 6 karakter olmalı.';
+
+  @override
+  String get errInvalidEmail => 'Bu e-posta adresi doğru görünmüyor.';
+
+  @override
+  String get errNetwork => 'Bağlantı yok. Lütfen tekrar dene.';
+
+  @override
+  String get errUnknown => 'Bir şeyler ters gitti. Lütfen tekrar dene.';
+
+  @override
+  String get errRecentLogin => 'Lütfen şifreni tekrar gir.';
+
+  @override
+  String get demoAccountsNote =>
+      'Demo modu: hesaplar yalnızca bu tarayıcıda saklanır.';
+
+  @override
+  String get privacyNotice => 'Aydınlatma metni';
+
+  @override
+  String get termsOfUse => 'Kullanım koşulları';
+
+  @override
+  String get legalDraftNote =>
+      'Taslak: yayından önce bir avukat tarafından kontrol edilecek.';
+
+  @override
+  String get yourAccess => 'Erişimin';
+
+  @override
+  String statusTrial(int days) {
+    return 'Ücretsiz deneme: $days gün kaldı';
+  }
+
+  @override
+  String statusPaid(String date) {
+    return '$date tarihine kadar erişim';
+  }
+
+  @override
+  String get statusNone => 'Etkin erişim yok';
+
+  @override
+  String get howToPay => 'Nasıl ödenir';
+
+  @override
+  String get changeName => 'Adını değiştir';
+
+  @override
+  String get yourData => 'Verilerin';
+
+  @override
+  String get downloadData => 'Verilerimin kopyasını al';
+
+  @override
+  String get downloadDataHelp =>
+      'Hakkında sakladığımız her şey, kopyalayıp saklayabileceğin bir metin olarak.';
+
+  @override
+  String get copy => 'Kopyala';
+
+  @override
+  String get copied => 'Kopyalandı';
+
+  @override
+  String get close => 'Kapat';
+
+  @override
+  String get deleteAccount => 'Hesabımı sil';
+
+  @override
+  String get deleteAccountHelp =>
+      'Hesabını ve verilerini siler. Bu işlem geri alınamaz.';
+
+  @override
+  String get deleteAccountConfirm =>
+      'Hesabını kalıcı olarak silmek için şifreni yaz.';
+
+  @override
+  String get deleteAccountConfirmDemo => 'Bu demo hesabı silinsin mi?';
+
+  @override
+  String get accountDeleted => 'Hesabın silindi.';
+
+  @override
+  String signedInAs(String email) {
+    return '$email olarak giriş yapıldı';
+  }
+
+  @override
+  String get getAccess => 'Erişim al';
+
+  @override
+  String get accessLocked => 'Dersler için hesap gerekiyor';
+
+  @override
+  String accessLockedBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Giriş yap veya hesap oluştur. Yeni hesaplar $days gün ücretsiz.',
+      zero: 'Dersleri açmak için giriş yap veya hesap oluştur.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accessEnded => 'Erişimin sona erdi';
+
+  @override
+  String get accessEndedBody =>
+      'Havale/EFT ile öde, öğretmenin erişimini yeniden açsın.';
+
+  @override
+  String get price => 'Ücret';
+
+  @override
+  String get bankName => 'Banka';
+
+  @override
+  String get accountHolder => 'Alıcı';
+
+  @override
+  String get iban => 'IBAN';
+
+  @override
+  String paymentReference(String email) {
+    return 'Ödeme açıklamasına e-postanı yaz: $email';
+  }
+
+  @override
+  String get bankDetailsMissing =>
+      'Banka bilgileri yakında eklenecek. Lütfen öğretmeninle iletişime geç.';
+
+  @override
+  String get iHavePaid => 'Ödemeyi yaptım';
+
+  @override
+  String get paymentNoteHint =>
+      'Tarih, tutar veya öğretmenin bilmesi gereken bir şey (isteğe bağlı)';
+
+  @override
+  String get paymentNoticeSent =>
+      'Teşekkürler! Öğretmenin ödemeyi kontrol edip erişimini açacak.';
+
+  @override
+  String paymentNoticeSentAt(String date) {
+    return 'Ödeme bildirimi $date tarihinde gönderildi.';
+  }
+
+  @override
+  String get signInToPay =>
+      'Kimin ödediğini öğretmenin bilmesi için önce giriş yap.';
+
+  @override
+  String get consentUpdatedTitle => 'Koşullarımızı güncelledik';
+
+  @override
+  String get consentUpdatedBody =>
+      'Devam etmek için güncellenen kullanım koşullarını ve aydınlatma metnini okuyup kabul et.';
+
+  @override
+  String get acceptAndContinue => 'Kabul et ve devam et';
+
+  @override
+  String get students => 'Öğrenciler';
+
+  @override
+  String get studentsEmpty => 'Henüz öğrenci yok.';
+
+  @override
+  String get searchStudents => 'Ad veya e-postayla ara';
+
+  @override
+  String get filterAll => 'Tümü';
+
+  @override
+  String get filterPaymentNotices => 'Ödedim diyenler';
+
+  @override
+  String get filterNoAccess => 'Erişimi yok';
+
+  @override
+  String get filterActive => 'Etkin';
+
+  @override
+  String giveMonths(int months) {
+    return '+$months ay';
+  }
+
+  @override
+  String get turnOffAccess => 'Erişimi kapat';
+
+  @override
+  String get pickEndDate => 'Bitiş tarihi seç';
+
+  @override
+  String joinedOn(String date) {
+    return 'Katılım: $date';
+  }
+
+  @override
+  String saysPaidOn(String date) {
+    return '$date tarihinde ödediğini bildirdi';
+  }
+
+  @override
+  String get privateNoteHint => 'Özel not (yalnızca sen görürsün)';
+
+  @override
+  String get accessUpdated => 'Erişim güncellendi';
+
+  @override
+  String get statusTrialShort => 'Deneme';
+
+  @override
+  String get statusPaidShort => 'Ödendi';
+
+  @override
+  String get statusNoneShort => 'Erişim yok';
+
+  @override
+  String daysLeftShort(int days) {
+    return '$days gün kaldı';
+  }
+
+  @override
+  String get startLiveClass => 'Canlı dersi başlat';
+
+  @override
+  String get liveHostHelp =>
+      'Öğrenciler ekranını takip etmek için bu kodu girer. Başka bir bölüme veya derse geçtiğinde onlar da geçer.';
+
+  @override
+  String get endLiveClass => 'Dersi bitir';
+
+  @override
+  String get joinWithCode => 'Ders koduyla katıl';
+
+  @override
+  String get classCode => 'Ders kodu';
+
+  @override
+  String get join => 'Katıl';
+
+  @override
+  String followingLive(String code) {
+    return 'Öğretmenini canlı takip ediyorsun · kod $code';
+  }
+
+  @override
+  String hostingLive(String code) {
+    return 'Canlı ders veriyorsun · kod $code';
+  }
+
+  @override
+  String get liveNotFound => 'Şu anda bu kodla bir canlı ders yok.';
+
+  @override
+  String get liveEnded => 'Canlı ders sona erdi.';
+
+  @override
+  String get liveDemoNote =>
+      'Demo: aynı tarayıcının sekmeleri arasında çalışır.';
+
+  @override
+  String get importStarter => 'Başlangıç derslerini içe aktar';
+
+  @override
+  String get importStarterHelp =>
+      'Uygulamayla gelen dersleri veritabanına kopyalar. Zaten var olan dersler korunur.';
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count öğe içe aktarıldı',
+      zero: 'İçe aktarılacak yeni bir şey yok',
+    );
+    return '$_temp0';
+  }
 }

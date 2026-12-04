@@ -1267,6 +1267,582 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show answer'**
   String get showAnswer;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get signUp;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back.'**
+  String get signInSubtitle;
+
+  /// No description provided for @signUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a free {days}-day trial.'**
+  String signUpSubtitle(int days);
+
+  /// No description provided for @signUpSubtitleNoTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to start learning.'**
+  String get signUpSubtitleNoTrial;
+
+  /// No description provided for @yourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get yourName;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 characters'**
+  String get passwordHint;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get haveAccount;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create an account'**
+  String get noAccount;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @resetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for that email, we sent a link to reset the password.'**
+  String get resetSent;
+
+  /// No description provided for @enterEmailFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your email first.'**
+  String get enterEmailFirst;
+
+  /// No description provided for @consentAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'I am 18 or older.'**
+  String get consentAdult;
+
+  /// No description provided for @consentTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the terms of use.'**
+  String get consentTerms;
+
+  /// No description provided for @consentPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read the privacy notice (KVKK / GDPR).'**
+  String get consentPrivacy;
+
+  /// No description provided for @read.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get read;
+
+  /// No description provided for @consentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please tick all three boxes.'**
+  String get consentRequired;
+
+  /// No description provided for @errEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists.'**
+  String get errEmailInUse;
+
+  /// No description provided for @errWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'The password must be at least 6 characters.'**
+  String get errWeakPassword;
+
+  /// No description provided for @errInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'That email address doesn\'t look right.'**
+  String get errInvalidEmail;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Please try again.'**
+  String get errNetwork;
+
+  /// No description provided for @errUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errUnknown;
+
+  /// No description provided for @errRecentLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password again.'**
+  String get errRecentLogin;
+
+  /// No description provided for @demoAccountsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: accounts are saved only in this browser.'**
+  String get demoAccountsNote;
+
+  /// No description provided for @privacyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy notice'**
+  String get privacyNotice;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get termsOfUse;
+
+  /// No description provided for @legalDraftNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft: to be checked by a lawyer before launch.'**
+  String get legalDraftNote;
+
+  /// No description provided for @yourAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your access'**
+  String get yourAccess;
+
+  /// No description provided for @statusTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Free trial: 1 day left} other{Free trial: {days} days left}}'**
+  String statusTrial(int days);
+
+  /// No description provided for @statusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Access until {date}'**
+  String statusPaid(String date);
+
+  /// No description provided for @statusNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No active access'**
+  String get statusNone;
+
+  /// No description provided for @howToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'How to pay'**
+  String get howToPay;
+
+  /// No description provided for @changeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Change name'**
+  String get changeName;
+
+  /// No description provided for @yourData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get yourData;
+
+  /// No description provided for @downloadData.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a copy of my data'**
+  String get downloadData;
+
+  /// No description provided for @downloadDataHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything we store about you, as text you can copy and keep.'**
+  String get downloadDataHelp;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes your account and your data. This cannot be undone.'**
+  String get deleteAccountHelp;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your password to delete your account for good.'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deleteAccountConfirmDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this demo account?'**
+  String get deleteAccountConfirmDemo;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted.'**
+  String get accountDeleted;
+
+  /// No description provided for @signedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String signedInAs(String email);
+
+  /// No description provided for @getAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Get access'**
+  String get getAccess;
+
+  /// No description provided for @accessLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons need an account'**
+  String get accessLocked;
+
+  /// No description provided for @accessLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Sign in or create an account to open the lessons.} =1{Sign in or create an account. New accounts get 1 free day.} other{Sign in or create an account. New accounts get {days} free days.}}'**
+  String accessLockedBody(int days);
+
+  /// No description provided for @accessEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your access has ended'**
+  String get accessEnded;
+
+  /// No description provided for @accessEndedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by bank transfer and your tutor will switch your access back on.'**
+  String get accessEndedBody;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get price;
+
+  /// No description provided for @bankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get bankName;
+
+  /// No description provided for @accountHolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder'**
+  String get accountHolder;
+
+  /// No description provided for @iban.
+  ///
+  /// In en, this message translates to:
+  /// **'IBAN'**
+  String get iban;
+
+  /// No description provided for @paymentReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your email in the payment description: {email}'**
+  String paymentReference(String email);
+
+  /// No description provided for @bankDetailsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank details will be added soon. Please contact your tutor.'**
+  String get bankDetailsMissing;
+
+  /// No description provided for @iHavePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve paid'**
+  String get iHavePaid;
+
+  /// No description provided for @paymentNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Date, amount or anything your tutor should know (optional)'**
+  String get paymentNoteHint;
+
+  /// No description provided for @paymentNoticeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! Your tutor will check the payment and switch your access on.'**
+  String get paymentNoticeSent;
+
+  /// No description provided for @paymentNoticeSentAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment notice sent on {date}.'**
+  String paymentNoticeSentAt(String date);
+
+  /// No description provided for @signInToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in first, so your tutor knows who paid.'**
+  String get signInToPay;
+
+  /// No description provided for @consentUpdatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We updated our terms'**
+  String get consentUpdatedTitle;
+
+  /// No description provided for @consentUpdatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read and accept the updated terms of use and privacy notice to continue.'**
+  String get consentUpdatedBody;
+
+  /// No description provided for @acceptAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept and continue'**
+  String get acceptAndContinue;
+
+  /// No description provided for @students.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get students;
+
+  /// No description provided for @studentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No students yet.'**
+  String get studentsEmpty;
+
+  /// No description provided for @searchStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or email'**
+  String get searchStudents;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterPaymentNotices.
+  ///
+  /// In en, this message translates to:
+  /// **'Says paid'**
+  String get filterPaymentNotices;
+
+  /// No description provided for @filterNoAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'No access'**
+  String get filterNoAccess;
+
+  /// No description provided for @filterActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get filterActive;
+
+  /// No description provided for @giveMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, =1{+1 month} other{+{months} months}}'**
+  String giveMonths(int months);
+
+  /// No description provided for @turnOffAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off access'**
+  String get turnOffAccess;
+
+  /// No description provided for @pickEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick end date'**
+  String get pickEndDate;
+
+  /// No description provided for @joinedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {date}'**
+  String joinedOn(String date);
+
+  /// No description provided for @saysPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Says paid on {date}'**
+  String saysPaidOn(String date);
+
+  /// No description provided for @privateNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Private note (only you see it)'**
+  String get privateNoteHint;
+
+  /// No description provided for @accessUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Access updated'**
+  String get accessUpdated;
+
+  /// No description provided for @statusTrialShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial'**
+  String get statusTrialShort;
+
+  /// No description provided for @statusPaidShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get statusPaidShort;
+
+  /// No description provided for @statusNoneShort.
+  ///
+  /// In en, this message translates to:
+  /// **'No access'**
+  String get statusNoneShort;
+
+  /// No description provided for @daysLeftShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day left} other{{days} days left}}'**
+  String daysLeftShort(int days);
+
+  /// No description provided for @startLiveClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Start live class'**
+  String get startLiveClass;
+
+  /// No description provided for @liveHostHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Students enter this code to follow your screen. When you move to another section or lesson, they move too.'**
+  String get liveHostHelp;
+
+  /// No description provided for @endLiveClass.
+  ///
+  /// In en, this message translates to:
+  /// **'End class'**
+  String get endLiveClass;
+
+  /// No description provided for @joinWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with a class code'**
+  String get joinWithCode;
+
+  /// No description provided for @classCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Class code'**
+  String get classCode;
+
+  /// No description provided for @join.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get join;
+
+  /// No description provided for @followingLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Following your tutor live · code {code}'**
+  String followingLive(String code);
+
+  /// No description provided for @hostingLive.
+  ///
+  /// In en, this message translates to:
+  /// **'You are teaching live · code {code}'**
+  String hostingLive(String code);
+
+  /// No description provided for @liveNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no live class with that code right now.'**
+  String get liveNotFound;
+
+  /// No description provided for @liveEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'The live class has ended.'**
+  String get liveEnded;
+
+  /// No description provided for @liveDemoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo: this works between tabs of the same browser.'**
+  String get liveDemoNote;
+
+  /// No description provided for @importStarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Import starter lessons'**
+  String get importStarter;
+
+  /// No description provided for @importStarterHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies the lessons that come with the app into the database. Lessons already there are kept.'**
+  String get importStarterHelp;
+
+  /// No description provided for @importDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing new to import} =1{1 item imported} other{{count} items imported}}'**
+  String importDone(int count);
 }
 
 class _AppLocalizationsDelegate

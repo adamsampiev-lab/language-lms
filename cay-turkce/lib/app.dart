@@ -7,7 +7,13 @@
 //   /unit/a1-u01               a unit and its lessons
 //   /lesson/a1-u01-l01?s=3     a lesson, opened at section 3
 //   /lesson/a1-u01-l01/words   "Memorize words" games
+//   /sign-in, /sign-up         student accounts (?from= returns there)
+//   /account                   the student's account page
+//   /access                    how to pay (bank transfer) + "I've paid"
+//   /privacy, /terms           legal texts; /consent asks to accept new ones
+//   /join/K7M2QX               follow a live class
 //   /tutor                     Tutor area (sign-in required)
+//   /tutor/students            student list, access and payments
 //   /tutor/lesson/<id>         lesson editor
 //   /tutor/unit/<id>           unit editor
 
@@ -18,12 +24,19 @@ import 'package:provider/provider.dart';
 
 import 'config/app_config.dart';
 import 'data/auth_service.dart';
+import 'data/live_service.dart';
 import 'l10n/app_localizations.dart';
+import 'screens/account/access_screen.dart';
+import 'screens/account/account_screen.dart';
+import 'screens/account/auth_screen.dart';
+import 'screens/account/legal_screens.dart';
+import 'screens/join_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/lesson_screen.dart';
 import 'screens/level_screen.dart';
 import 'screens/memorize_screen.dart';
 import 'screens/tutor/lesson_editor_screen.dart';
+import 'screens/tutor/students_screen.dart';
 import 'screens/tutor/tutor_home_screen.dart';
 import 'screens/tutor/tutor_login_screen.dart';
 import 'screens/tutor/unit_editor_screen.dart';
@@ -37,8 +50,48 @@ class LmsApp extends StatefulWidget {
   State<LmsApp> createState() => _LmsAppState();
 }
 
+/// Lets services show a message without a BuildContext.
+final scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
+
 class _LmsAppState extends State<LmsApp> {
   late final GoRouter _router = _buildRouter(context.read<AuthService>());
+  late final LiveService _live = context.read<LiveService>();
+  String? _lastFollowed;
+
+  @override
+  void initState() {
+    super.initState();
+    _live.addListener(_followLive);
+  }
+
+  @override
+  void dispose() {
+    _live.removeListener(_followLive);
+    super.dispose();
+  }
+
+  /// A student following a live class jumps to whatever the tutor shows.
+  void _followLive() {
+    final f = _live.following;
+    if (_live.endedNotice) {
+      _live.endedNotice = false;
+      _lastFollowed = null;
+      final ctx = scaffoldMessengerKey.currentContext;
+      if (ctx != null) {
+        scaffoldMessengerKey.currentState?.showSnackBar(SnackBar(content: Text(AppLocalizations.of(ctx).liveEnded)));
+      }
+    }
+    if (f == null) {
+      _lastFollowed = null;
+      return;
+    }
+    final target = '/lesson/${f.lessonId}?s=${f.sectionIndex}';
+    if (target == _lastFollowed) return;
+    _lastFollowed = target;
+    final state = context.read<AppState>();
+    if (!state.isLive) state.setMode(StudyMode.live);
+    _router.go(target);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +100,7 @@ class _LmsAppState extends State<LmsApp> {
     return MaterialApp.router(
       title: cfg.appName,
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: scaffoldMessengerKey,
       theme: AppTheme.build(cfg, Brightness.light),
       darkTheme: AppTheme.build(cfg, Brightness.dark),
       themeMode: state.themeMode,
@@ -66,13 +120,26 @@ class _LmsAppState extends State<LmsApp> {
 GoRouter _buildRouter(AuthService auth) {
   return GoRouter(
     refreshListenable: auth,
-    // Tutor pages need a tutor sign-in; everything else is open.
     redirect: (context, st) {
       final path = st.uri.path;
+      final here = Uri.encodeComponent(st.uri.toString());
+      // Tutor pages need a tutor sign-in.
       if (path.startsWith('/tutor') && path != '/tutor/login' && !auth.isTutor) {
         return '/tutor/login';
       }
       if (path == '/tutor/login' && auth.isTutor) return '/tutor';
+      // The account page needs a sign-in; sign-in pages don't once signed in.
+      if (path == '/account' && !auth.isSignedIn) return '/sign-in?from=/account';
+      if ((path == '/sign-in' || path == '/sign-up') && auth.isSignedIn && !auth.isTutor && auth.profile != null) {
+        final from = st.uri.queryParameters['from'];
+        return (from != null && from.startsWith('/') && !from.startsWith('//')) ? from : '/';
+      }
+      // Students who accepted older terms are asked to accept the new ones.
+      final p = auth.profile;
+      if (auth.isSignedIn && !auth.isTutor && p != null && !p.consentCurrent &&
+          !const {'/consent', '/privacy', '/terms'}.contains(path)) {
+        return '/consent?from=$here';
+      }
       return null;
     },
     routes: [
@@ -89,7 +156,16 @@ GoRouter _buildRouter(AuthService auth) {
           GoRoute(path: 'words', builder: (_, s) => MemorizeScreen(lessonId: s.pathParameters['id']!)),
         ],
       ),
+      GoRoute(path: '/sign-in', builder: (_, s) => AuthScreen(signUp: false, from: s.uri.queryParameters['from'])),
+      GoRoute(path: '/sign-up', builder: (_, s) => AuthScreen(signUp: true, from: s.uri.queryParameters['from'])),
+      GoRoute(path: '/account', builder: (_, _) => const AccountScreen()),
+      GoRoute(path: '/access', builder: (_, _) => const AccessScreen()),
+      GoRoute(path: '/privacy', builder: (_, _) => const LegalScreen(which: 'privacy')),
+      GoRoute(path: '/terms', builder: (_, _) => const LegalScreen(which: 'terms')),
+      GoRoute(path: '/consent', builder: (_, s) => ConsentScreen(from: s.uri.queryParameters['from'])),
+      GoRoute(path: '/join/:code', builder: (_, s) => JoinScreen(code: s.pathParameters['code']!)),
       GoRoute(path: '/tutor/login', builder: (_, _) => const TutorLoginScreen()),
+      GoRoute(path: '/tutor/students', builder: (_, _) => const StudentsScreen()),
       GoRoute(path: '/tutor', builder: (_, _) => const TutorHomeScreen()),
       GoRoute(
         path: '/tutor/lesson/:id',

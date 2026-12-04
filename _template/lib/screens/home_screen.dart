@@ -6,7 +6,9 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config/app_config.dart';
+import '../data/auth_service.dart';
 import '../data/content_repository.dart';
+import '../data/live_service.dart';
 import '../l10n/app_localizations.dart';
 import '../models/content.dart';
 import '../state/app_state.dart';
@@ -15,6 +17,7 @@ import '../utils/localized.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/brand_mark.dart';
 import '../widgets/common.dart';
+import 'join_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -47,6 +50,11 @@ class HomeScreen extends StatelessWidget {
                       onPressed: () => launchUrl(Uri.parse(e.value)),
                     ),
               ]),
+            ],
+            if (state.isLive && cfg.liveClassMode && context.watch<LiveService>().following == null &&
+                !context.watch<AuthService>().isTutor) ...[
+              const SizedBox(height: 20),
+              const JoinCodeBox(),
             ],
             const SizedBox(height: 36),
             Row(children: [

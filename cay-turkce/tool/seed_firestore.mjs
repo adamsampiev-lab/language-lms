@@ -3,7 +3,9 @@
 // What it does
 //   * units   -> Firestore units/{id}      { level, unit, json }
 //   * lessons -> Firestore lessons/{id}    { level, unit, lesson, published, updatedAt, json }
+//   * lessons -> Firestore lessonCards/{id} { unit, lesson, published, json }  (title etc., no content)
 //   * cast    -> Firestore settings/cast   { json }
+//   * --trial-days N / --no-require-account -> settings/app { requireAccount, freeTrialDays }
 //   * With --media-root: listening tracks that still point at a file on
 //     the PC ("audioFile" / "image") are uploaded to Storage, and the lesson
 //     gets "audioUrl" / "imageUrl" so the app can play/show them.
@@ -19,7 +21,7 @@
 //   node seed_firestore.mjs --project <firebase-project-id> \
 //        [--bucket <bucket, default <project>.firebasestorage.app>] \
 //        [--content ../assets/content] [--media-root "D:\AI App Development\Turkish Language App_Version 2"] \
-//        [--with-images] [--overwrite] [--dry-run]
+//        [--with-images] [--overwrite] [--dry-run] [--trial-days 7] [--no-require-account]
 
 import { readFile, stat } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
@@ -48,6 +50,8 @@ const overwrite = flag('overwrite');
 const dryRun = flag('dry-run');
 // Pictures next to listening tracks are uploaded only with --with-images.
 const withImages = flag('with-images');
+const trialDays = Number(opt('trial-days', '7'));
+const requireAccount = !flag('no-require-account');
 
 initializeApp({ credential: applicationDefault(), projectId: project, storageBucket: bucketName });
 const db = getFirestore();
@@ -124,7 +128,7 @@ for (const rel of index.lessons ?? []) {
   }
   const uploaded = await attachMedia(l);
   if (uploaded) console.log(`    uploaded ${uploaded} media file(s) for ${l.id}`);
-  await put(ref, {
+  const wrote = await put(ref, {
     level: l.level,
     unit: l.unit,
     lesson: l.lesson,
@@ -132,11 +136,20 @@ for (const rel of index.lessons ?? []) {
     updatedAt: FieldValue.serverTimestamp(),
     json: JSON.stringify(l),
   }, `lesson ${l.id}`);
+  if (wrote && !dryRun) {
+    // Light copy for lesson lists: everything but the content.
+    const { handouts, words, ...card } = l;
+    card.sections = (l.sections ?? []).map((s) => ({ type: s.type, title: s.title, visibility: s.visibility }));
+    await db.doc(`lessonCards/${l.id}`).set({ unit: l.unit, lesson: l.lesson, published: l.published ?? true, json: JSON.stringify(card) });
+  }
 }
 
 if (index.cast) {
   const c = await readJson(index.cast);
   await put(db.doc('settings/cast'), { json: JSON.stringify(c) }, 'cast');
 }
+
+if (!dryRun) await db.doc('settings/app').set({ requireAccount, freeTrialDays: trialDays }, { merge: true });
+console.log(`  settings/app: requireAccount=${requireAccount}, freeTrialDays=${trialDays}`);
 
 console.log('Done.');

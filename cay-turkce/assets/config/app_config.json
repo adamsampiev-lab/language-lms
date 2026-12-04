@@ -141,12 +141,33 @@
   "features": {
     "liveClass": true,
     "selfStudy": true,
-    "freeTrialDays": 7
+    "freeTrialDays": 7,
+    "requireAccount": true
   },
   "classLinks": {
     "zoom": "",
     "meet": ""
   },
   "backend": "local",
-  "demoTutorPassword": "tutor123"
+  "demoTutorPassword": "tutor123",
+  "payment": {
+    "method": "eft",
+    "price": {
+      "en": "Ask Kadir for the monthly price",
+      "tr": "Aylık ücret için Kadir'e sor"
+    },
+    "bankName": "",
+    "accountHolder": "",
+    "iban": "",
+    "note": {
+      "en": "Transfers usually arrive within one working day. Kadir switches your access on as soon as the payment is in.",
+      "tr": "Havaleler genellikle bir iş günü içinde ulaşır. Ödeme gelir gelmez Kadir erişimini açar."
+    },
+    "accessMonthsOptions": [
+      1,
+      3,
+      6
+    ]
+  },
+  "privacyContact": ""
 }

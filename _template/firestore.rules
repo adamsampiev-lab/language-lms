@@ -2,20 +2,49 @@ rules_version = '2';
 
 // Who may read and change what in the database.
 //
-// * Lessons marked "published" and all units can be read by the app.
-// * Only tutors may write. A tutor is a signed-in user with a document
-//   tutors/{their uid}. Create that document by hand in the Firebase console
-//   (Firestore > tutors > Add document, ID = the tutor's UID from
-//   Authentication). Nobody can create it from the app.
-//
-// NOTE: paid access (free week, EFT access switch) is added with student
-// accounts in a later step; until then published lessons are readable by
-// anyone who has the app link.
+// * Units and lesson cards (titles, no content) can be read by anyone, so
+//   visitors can see what the course offers.
+// * Full lessons: published ones can be read by students who have access
+//   (free trial or paid until "accessUntil"). Tutors read everything.
+//   settings/app { requireAccount, freeTrialDays } controls this; the Tutor
+//   area writes it when you press "Import starter lessons".
+// * users/{uid}: a student creates their own profile at sign-up and may
+//   change only their name, consent and "I've paid" notice. Only a tutor can
+//   set "accessUntil" (switch access on) or write a tutor note.
+// * A tutor is a signed-in user with a document tutors/{their uid}. Create
+//   that document by hand in the Firebase console (Firestore > tutors > Add
+//   document, ID = the tutor's UID from Authentication). Nobody can create
+//   it from the app.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
     function isTutor() {
-      return request.auth != null
-        && exists(/databases/$(database)/documents/tutors/$(request.auth.uid));
+      return signedIn() && exists(/databases/$(database)/documents/tutors/$(request.auth.uid));
+    }
+
+    function settingsPath() {
+      return /databases/$(database)/documents/settings/app;
+    }
+    function requiresAccount() {
+      return !exists(settingsPath()) || get(settingsPath()).data.get('requireAccount', true) == true;
+    }
+    function trialDays() {
+      return exists(settingsPath()) ? get(settingsPath()).data.get('freeTrialDays', 0) : 0;
+    }
+    function userPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+    function accessActive(u) {
+      return (u.get('accessUntil', null) != null && u.accessUntil > request.time)
+        || (u.get('createdAt', null) != null && u.createdAt + duration.value(trialDays(), 'd') > request.time);
+    }
+    function hasAccess() {
+      return signedIn() && exists(userPath()) && accessActive(get(userPath()).data);
     }
 
     match /units/{unitId} {
@@ -23,8 +52,14 @@ service cloud.firestore {
       allow write: if isTutor();
     }
 
-    match /lessons/{lessonId} {
+    match /lessonCards/{lessonId} {
       allow read: if resource.data.published == true || isTutor();
+      allow write: if isTutor();
+    }
+
+    match /lessons/{lessonId} {
+      allow read: if isTutor()
+        || (resource.data.published == true && (!requiresAccount() || hasAccess()));
       allow write: if isTutor();
     }
 
@@ -33,8 +68,36 @@ service cloud.firestore {
       allow write: if isTutor();
     }
 
+    match /users/{uid} {
+      allow get: if isSelf(uid) || isTutor();
+      allow list: if isTutor();
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'createdAt', 'consent'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.consent.version is string;
+      allow update: if (isSelf(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'consent', 'paymentNotice'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 100)
+        || (isTutor()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['accessUntil', 'tutorNote']));
+      allow delete: if isSelf(uid) || isTutor();
+    }
+
+    // Live classes: anyone with the code may follow; only the tutor who
+    // started a class can move or end it. Codes can't be listed.
+    match /liveSessions/{code} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid;
+      allow update, delete: if isTutor() && resource.data.tutorUid == request.auth.uid;
+    }
+
     match /tutors/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      allow read: if isSelf(uid);
       allow write: if false;
     }
   }

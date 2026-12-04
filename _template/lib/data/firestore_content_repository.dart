@@ -3,6 +3,9 @@
 // Firestore layout (one Firebase project per tutor):
 //   units/{unitId}     { level, unit, json }        json = the unit as text
 //   lessons/{lessonId} { level, unit, lesson, published, updatedAt, json }
+//   lessonCards/{id}   { unit, lesson, published, json }  title etc. without
+//                       the content, so anyone can browse the lesson list
+//                       while the lessons themselves need access
 //   settings/cast      { json }
 // Storage layout:
 //   media/{lessonId}/{timestamp}_{fileName}     audio and pictures
@@ -18,6 +21,7 @@ import 'dart:typed_data';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/services.dart' show rootBundle;
 
 import '../config/app_config.dart';
 import '../models/content.dart';
@@ -82,12 +86,25 @@ class FirestoreContentRepository extends ContentRepository {
   Future<List<Lesson>> lessonsOfUnit(String unitId, {bool includeDrafts = false}) async {
     final u = unitById(unitId);
     if (u == null) return [];
-    final out = <Lesson>[];
-    for (final id in u.lessonIds) {
-      final l = await lesson(id);
-      if (l != null && (includeDrafts || l.published)) out.add(l);
+    // Students get the light cards (always readable); the tutor gets the
+    // full lessons, drafts included.
+    final found = await Future.wait([
+      for (final id in u.lessonIds) includeDrafts ? lesson(id) : _card(id),
+    ]);
+    return [
+      for (final l in found)
+        if (l != null && (includeDrafts || l.published)) l,
+    ];
+  }
+
+  Future<Lesson?> _card(String id) async {
+    try {
+      final d = await _db.collection('lessonCards').doc(id).get();
+      if (d.exists) return Lesson(jsonDecode(d['json'] as String) as Map<String, dynamic>);
+    } on FirebaseException {
+      // fall through
     }
-    return out;
+    return lesson(id); // older data without cards
   }
 
   @override
@@ -104,21 +121,72 @@ class FirestoreContentRepository extends ContentRepository {
 
   @override
   Future<void> saveLesson(Lesson lesson) async {
-    await _db.collection('lessons').doc(lesson.id).set({
-      'level': lesson.level,
-      'unit': lesson.unit,
-      'lesson': lesson.number,
-      'published': lesson.published,
-      'updatedAt': FieldValue.serverTimestamp(),
-      'json': jsonEncode(lesson.toJson()),
-    });
+    final batch = _db.batch()
+      ..set(_db.collection('lessons').doc(lesson.id), {
+        'level': lesson.level,
+        'unit': lesson.unit,
+        'lesson': lesson.number,
+        'published': lesson.published,
+        'updatedAt': FieldValue.serverTimestamp(),
+        'json': jsonEncode(lesson.toJson()),
+      })
+      ..set(_db.collection('lessonCards').doc(lesson.id), {
+        'unit': lesson.unit,
+        'lesson': lesson.number,
+        'published': lesson.published,
+        'json': jsonEncode(lessonCardJson(lesson)),
+      });
+    await batch.commit();
     notifyListeners();
   }
 
   @override
   Future<void> deleteLesson(String lessonId) async {
-    await _db.collection('lessons').doc(lessonId).delete();
+    final batch = _db.batch()
+      ..delete(_db.collection('lessons').doc(lessonId))
+      ..delete(_db.collection('lessonCards').doc(lessonId));
+    await batch.commit();
     notifyListeners();
+  }
+
+  @override
+  bool get canImportBundled => true;
+
+  /// settings/app: read by the server rules (firestore.rules) to decide who
+  /// may open lessons. Mirrors "features" in app_config.json.
+  Future<void> writeAppSettings() => _db.doc('settings/app').set({
+        'requireAccount': config.requireAccount,
+        'freeTrialDays': config.freeTrialDays,
+      }, SetOptions(merge: true));
+
+  @override
+  Future<int> importBundled() async {
+    Future<Map<String, dynamic>> read(String path) async =>
+        jsonDecode(await rootBundle.loadString('assets/content/$path')) as Map<String, dynamic>;
+    final index = jsonDecode(await rootBundle.loadString('assets/content/index.json')) as Map<String, dynamic>;
+    var n = 0;
+    for (final path in (index['units'] as List? ?? const [])) {
+      final u = Unit(await read(path as String));
+      if ((await _db.collection('units').doc(u.id).get()).exists) continue;
+      await saveUnit(u);
+      n++;
+    }
+    for (final path in (index['lessons'] as List? ?? const [])) {
+      final l = Lesson(await read(path as String));
+      if ((await _db.collection('lessons').doc(l.id).get()).exists) continue;
+      await saveLesson(l);
+      n++;
+    }
+    final castPath = index['cast'] as String?;
+    if (castPath != null && !(await _db.doc('settings/cast').get()).exists) {
+      final c = await read(castPath);
+      await _db.doc('settings/cast').set({'json': jsonEncode(c)});
+      c.forEach((id, v) => _cast[id] = CastMember(id, v['name'] as String, v['role']));
+      n++;
+    }
+    await writeAppSettings();
+    notifyListeners();
+    return n;
   }
 
   @override

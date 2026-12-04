@@ -9,6 +9,8 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../config/app_config.dart';
+import '../data/auth_service.dart';
+import '../data/live_service.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
@@ -34,6 +36,7 @@ class AppShell extends StatelessWidget {
         child: Column(
           children: [
             const _TopBar(),
+            const _LiveBanner(),
             if (showModes)
               Container(
                 width: double.infinity,
@@ -47,6 +50,59 @@ class AppShell extends StatelessWidget {
             Expanded(child: scroll ? SingleChildScrollView(child: child) : child),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Account icon: opens the account page, or sign-in when signed out.
+class _AccountButton extends StatelessWidget {
+  const _AccountButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final auth = context.watch<AuthService>();
+    final l = AppLocalizations.of(context);
+    final signedIn = auth.isSignedIn && !auth.isTutor;
+    return IconButton(
+      tooltip: signedIn ? l.account : l.signIn,
+      icon: Icon(signedIn ? Icons.account_circle : Icons.account_circle_outlined,
+          color: signedIn ? context.c.accent : context.c.muted),
+      onPressed: () => context.go(signedIn ? '/account' : '/sign-in'),
+    );
+  }
+}
+
+/// Live class strip: "You are teaching live · code K7M2QX  [End class]"
+/// for the tutor, "Following your tutor live · code …  [Leave]" for students.
+class _LiveBanner extends StatelessWidget {
+  const _LiveBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final live = context.watch<LiveService>();
+    final l = AppLocalizations.of(context);
+    final h = live.hosting, f = live.following;
+    if (h == null && f == null) return const SizedBox.shrink();
+    final c = context.c;
+    return Container(
+      width: double.infinity,
+      color: c.heroBlock,
+      child: _Centered(
+        vertical: 6,
+        child: Row(children: [
+          Container(width: 9, height: 9, decoration: const BoxDecoration(color: Color(0xFFFF5A4E), shape: BoxShape.circle)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(h != null ? l.hostingLive(h.code) : l.followingLive(f!.code),
+                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
+            onPressed: h != null ? live.end : live.leave,
+            child: Text(h != null ? l.endLiveClass : l.leave),
+          ),
+        ]),
       ),
     );
   }
@@ -116,6 +172,7 @@ class _TopBar extends StatelessWidget {
                     icon: const Icon(Icons.tune),
                     onPressed: () => _openSettingsSheet(context),
                   ),
+                if (cfg.requireAccount || context.watch<AuthService>().profile != null) const _AccountButton(),
                 IconButton(
                   tooltip: AppLocalizations.of(context).tutorArea,
                   icon: Icon(Icons.edit_note, color: context.c.muted),

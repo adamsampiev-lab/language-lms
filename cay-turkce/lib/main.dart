@@ -13,6 +13,7 @@ import 'config/app_config.dart';
 import 'data/auth_service.dart';
 import 'data/content_repository.dart';
 import 'data/firestore_content_repository.dart';
+import 'data/live_service.dart';
 import 'data/local_content_repository.dart';
 import 'firebase_options.dart';
 import 'state/app_state.dart';
@@ -38,6 +39,7 @@ Future<void> main() async {
         ChangeNotifierProvider<AppState>.value(value: state),
         ChangeNotifierProvider<ContentRepository>.value(value: content),
         ChangeNotifierProvider<AuthService>.value(value: auth),
+        ChangeNotifierProvider<LiveService>(create: (_) => LiveService.create(config)),
       ],
       child: const LmsApp(),
     ),

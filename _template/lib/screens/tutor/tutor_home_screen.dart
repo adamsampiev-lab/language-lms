@@ -32,6 +32,11 @@ class TutorHomeScreen extends StatelessWidget {
       title: l.tutorArea,
       actions: [
         TextButton.icon(
+          onPressed: () => context.go('/tutor/students'),
+          icon: const Icon(Icons.people_outline, size: 18),
+          label: Text(Breakpoints.isPhone(context) ? '' : l.students),
+        ),
+        TextButton.icon(
           onPressed: () => openStudentView(context),
           icon: const Icon(Icons.visibility_outlined, size: 18),
           label: Text(Breakpoints.isPhone(context) ? '' : l.preview),
@@ -62,6 +67,7 @@ class TutorHomeScreen extends StatelessWidget {
               ),
             ]),
           ),
+        if (repo.canImportBundled) _ImportBox(empty: repo.units.isEmpty),
         for (final level in cfg.levels) ...[
           Row(children: [
             Expanded(
@@ -163,4 +169,51 @@ Future<bool> confirmDialog(BuildContext context, String message, String confirmL
     ),
   );
   return r ?? false;
+}
+
+/// Firebase only: copies the lessons bundled with the app into the database.
+/// Shown big when the database is empty, small otherwise.
+class _ImportBox extends StatefulWidget {
+  final bool empty;
+  const _ImportBox({required this.empty});
+  @override
+  State<_ImportBox> createState() => _ImportBoxState();
+}
+
+class _ImportBoxState extends State<_ImportBox> {
+  bool _busy = false;
+
+  Future<void> _run() async {
+    final l = AppLocalizations.of(context);
+    setState(() => _busy = true);
+    try {
+      final n = await context.read<ContentRepository>().importBundled();
+      if (mounted) toast(context, l.importDone(n));
+    } catch (e) {
+      if (mounted) toast(context, l.saveFailed('$e'));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final button = FilledButton.tonalIcon(
+      onPressed: _busy ? null : _run,
+      icon: _busy
+          ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+          : const Icon(Icons.download, size: 18),
+      label: Text(l.importStarter),
+    );
+    return Container(
+      margin: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: widget.empty ? context.c.accentSoft : context.c.surface2, borderRadius: BorderRadius.circular(12)),
+      child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, runSpacing: 8, children: [
+        Text(l.importStarterHelp),
+        button,
+      ]),
+    );
+  }
 }

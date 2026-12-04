@@ -12,7 +12,9 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config/app_config.dart';
+import '../data/auth_service.dart';
 import '../data/content_repository.dart';
+import '../data/live_service.dart';
 import '../l10n/app_localizations.dart';
 import '../models/content.dart';
 import '../sections/section_labels.dart';
@@ -20,6 +22,7 @@ import '../sections/section_view.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/localized.dart';
+import '../widgets/access_gate.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/common.dart';
 
@@ -70,6 +73,8 @@ class _LessonScreenState extends State<LessonScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final blocked = accessBlock(context);
+    if (blocked != null) return AppShell(child: blocked);
     if (_loading) return const AppShell(child: Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator())));
     final lesson = _lesson;
     if (lesson == null || !lesson.published) return AppShell(child: PageBody(child: Text(l.notFound)));
@@ -87,6 +92,13 @@ class _LessonScreenState extends State<LessonScreen> {
     ];
     final current = visible.isEmpty ? 0 : widget.sectionIndex.clamp(0, visible.length - 1);
     void goTo(int i) => context.go('/lesson/${lesson.id}?s=$i');
+
+    // Teaching live: every move of the tutor is sent to the students.
+    final live = context.watch<LiveService>();
+    final isTutor = context.watch<AuthService>().isTutor;
+    if (live.hosting != null && state.isLive) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => live.moveTo(lesson.id, current));
+    }
 
     final unit = _repo.units.where((u) => u.lessonIds.contains(lesson.id)).firstOrNull;
     final wide = !Breakpoints.isPhone(context);
@@ -119,6 +131,10 @@ class _LessonScreenState extends State<LessonScreen> {
         }
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [title, const SizedBox(height: 10), tags]);
       }),
+      if (isTutor && cfg.liveClassMode && live.hosting == null && live.following == null) ...[
+        const SizedBox(height: 14),
+        _StartLiveButton(lessonId: lesson.id, section: current),
+      ],
     ]);
 
     final sectionNav = _SectionList(
@@ -175,6 +191,47 @@ class _LessonScreenState extends State<LessonScreen> {
         'selfStudyOnly' => !live,
         _ => true,
       };
+}
+
+/// Tutor only: starts a live class from this lesson and shows the code.
+class _StartLiveButton extends StatelessWidget {
+  final String lessonId;
+  final int section;
+  const _StartLiveButton({required this.lessonId, required this.section});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: FilledButton.icon(
+        icon: const Icon(Icons.podcasts, size: 18),
+        label: Text(l.startLiveClass),
+        onPressed: () async {
+          final state = context.read<AppState>();
+          if (!state.isLive) state.setMode(StudyMode.live);
+          final live = context.read<LiveService>();
+          final code = await live.start(lessonId, section);
+          if (!context.mounted) return;
+          showDialog<void>(
+            context: context,
+            builder: (ctx) => AlertDialog(
+              title: Text(l.classCode),
+              content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                SelectableText(code,
+                    style: Theme.of(ctx).textTheme.displaySmall?.copyWith(letterSpacing: 6, color: ctx.c.accent)),
+                const SizedBox(height: 6),
+                SelectableText(Uri.base.removeFragment().replace(fragment: '/join/$code').toString(), style: TextStyle(color: ctx.c.muted)),
+                const SizedBox(height: 14),
+                Text(l.liveHostHelp),
+              ]),
+              actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(l.close))],
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
 
 class _SectionList extends StatelessWidget {

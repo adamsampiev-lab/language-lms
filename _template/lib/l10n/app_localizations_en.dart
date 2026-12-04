@@ -639,4 +639,366 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showAnswer => 'Show answer';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get signUp => 'Create account';
+
+  @override
+  String get signInSubtitle => 'Welcome back.';
+
+  @override
+  String signUpSubtitle(int days) {
+    return 'Start with a free $days-day trial.';
+  }
+
+  @override
+  String get signUpSubtitleNoTrial => 'Create an account to start learning.';
+
+  @override
+  String get yourName => 'Your name';
+
+  @override
+  String get passwordHint => 'At least 6 characters';
+
+  @override
+  String get haveAccount => 'Already have an account? Sign in';
+
+  @override
+  String get noAccount => 'New here? Create an account';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get resetSent =>
+      'If an account exists for that email, we sent a link to reset the password.';
+
+  @override
+  String get enterEmailFirst => 'Type your email first.';
+
+  @override
+  String get consentAdult => 'I am 18 or older.';
+
+  @override
+  String get consentTerms => 'I accept the terms of use.';
+
+  @override
+  String get consentPrivacy => 'I have read the privacy notice (KVKK / GDPR).';
+
+  @override
+  String get read => 'Read';
+
+  @override
+  String get consentRequired => 'Please tick all three boxes.';
+
+  @override
+  String get errEmailInUse => 'An account with this email already exists.';
+
+  @override
+  String get errWeakPassword => 'The password must be at least 6 characters.';
+
+  @override
+  String get errInvalidEmail => 'That email address doesn\'t look right.';
+
+  @override
+  String get errNetwork => 'No connection. Please try again.';
+
+  @override
+  String get errUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get errRecentLogin => 'Please enter your password again.';
+
+  @override
+  String get demoAccountsNote =>
+      'Demo mode: accounts are saved only in this browser.';
+
+  @override
+  String get privacyNotice => 'Privacy notice';
+
+  @override
+  String get termsOfUse => 'Terms of use';
+
+  @override
+  String get legalDraftNote =>
+      'Draft: to be checked by a lawyer before launch.';
+
+  @override
+  String get yourAccess => 'Your access';
+
+  @override
+  String statusTrial(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Free trial: $days days left',
+      one: 'Free trial: 1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statusPaid(String date) {
+    return 'Access until $date';
+  }
+
+  @override
+  String get statusNone => 'No active access';
+
+  @override
+  String get howToPay => 'How to pay';
+
+  @override
+  String get changeName => 'Change name';
+
+  @override
+  String get yourData => 'Your data';
+
+  @override
+  String get downloadData => 'Get a copy of my data';
+
+  @override
+  String get downloadDataHelp =>
+      'Everything we store about you, as text you can copy and keep.';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get deleteAccount => 'Delete my account';
+
+  @override
+  String get deleteAccountHelp =>
+      'Deletes your account and your data. This cannot be undone.';
+
+  @override
+  String get deleteAccountConfirm =>
+      'Type your password to delete your account for good.';
+
+  @override
+  String get deleteAccountConfirmDemo => 'Delete this demo account?';
+
+  @override
+  String get accountDeleted => 'Your account was deleted.';
+
+  @override
+  String signedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get getAccess => 'Get access';
+
+  @override
+  String get accessLocked => 'Lessons need an account';
+
+  @override
+  String accessLockedBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Sign in or create an account. New accounts get $days free days.',
+      one: 'Sign in or create an account. New accounts get 1 free day.',
+      zero: 'Sign in or create an account to open the lessons.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accessEnded => 'Your access has ended';
+
+  @override
+  String get accessEndedBody =>
+      'Pay by bank transfer and your tutor will switch your access back on.';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get bankName => 'Bank';
+
+  @override
+  String get accountHolder => 'Account holder';
+
+  @override
+  String get iban => 'IBAN';
+
+  @override
+  String paymentReference(String email) {
+    return 'Write your email in the payment description: $email';
+  }
+
+  @override
+  String get bankDetailsMissing =>
+      'Bank details will be added soon. Please contact your tutor.';
+
+  @override
+  String get iHavePaid => 'I\'ve paid';
+
+  @override
+  String get paymentNoteHint =>
+      'Date, amount or anything your tutor should know (optional)';
+
+  @override
+  String get paymentNoticeSent =>
+      'Thanks! Your tutor will check the payment and switch your access on.';
+
+  @override
+  String paymentNoticeSentAt(String date) {
+    return 'Payment notice sent on $date.';
+  }
+
+  @override
+  String get signInToPay => 'Sign in first, so your tutor knows who paid.';
+
+  @override
+  String get consentUpdatedTitle => 'We updated our terms';
+
+  @override
+  String get consentUpdatedBody =>
+      'Please read and accept the updated terms of use and privacy notice to continue.';
+
+  @override
+  String get acceptAndContinue => 'Accept and continue';
+
+  @override
+  String get students => 'Students';
+
+  @override
+  String get studentsEmpty => 'No students yet.';
+
+  @override
+  String get searchStudents => 'Search by name or email';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterPaymentNotices => 'Says paid';
+
+  @override
+  String get filterNoAccess => 'No access';
+
+  @override
+  String get filterActive => 'Active';
+
+  @override
+  String giveMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '+$months months',
+      one: '+1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get turnOffAccess => 'Turn off access';
+
+  @override
+  String get pickEndDate => 'Pick end date';
+
+  @override
+  String joinedOn(String date) {
+    return 'Joined $date';
+  }
+
+  @override
+  String saysPaidOn(String date) {
+    return 'Says paid on $date';
+  }
+
+  @override
+  String get privateNoteHint => 'Private note (only you see it)';
+
+  @override
+  String get accessUpdated => 'Access updated';
+
+  @override
+  String get statusTrialShort => 'Trial';
+
+  @override
+  String get statusPaidShort => 'Paid';
+
+  @override
+  String get statusNoneShort => 'No access';
+
+  @override
+  String daysLeftShort(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startLiveClass => 'Start live class';
+
+  @override
+  String get liveHostHelp =>
+      'Students enter this code to follow your screen. When you move to another section or lesson, they move too.';
+
+  @override
+  String get endLiveClass => 'End class';
+
+  @override
+  String get joinWithCode => 'Join with a class code';
+
+  @override
+  String get classCode => 'Class code';
+
+  @override
+  String get join => 'Join';
+
+  @override
+  String followingLive(String code) {
+    return 'Following your tutor live · code $code';
+  }
+
+  @override
+  String hostingLive(String code) {
+    return 'You are teaching live · code $code';
+  }
+
+  @override
+  String get liveNotFound => 'There is no live class with that code right now.';
+
+  @override
+  String get liveEnded => 'The live class has ended.';
+
+  @override
+  String get liveDemoNote =>
+      'Demo: this works between tabs of the same browser.';
+
+  @override
+  String get importStarter => 'Import starter lessons';
+
+  @override
+  String get importStarterHelp =>
+      'Copies the lessons that come with the app into the database. Lessons already there are kept.';
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items imported',
+      one: '1 item imported',
+      zero: 'Nothing new to import',
+    );
+    return '$_temp0';
+  }
 }

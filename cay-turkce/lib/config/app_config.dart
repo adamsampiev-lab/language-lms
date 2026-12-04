@@ -73,6 +73,37 @@ class Palette {
       );
 }
 
+/// Manual bank transfer (EFT/IBAN) details shown to students.
+class PaymentConfig {
+  final String method; // "eft"
+  final Map<String, dynamic> price; // localized, e.g. {"en": "50 USD / month"}
+  final String bankName;
+  final String accountHolder;
+  final String iban;
+  final Map<String, dynamic> note; // localized extra instructions
+  final List<int> accessMonthsOptions; // quick buttons in the tutor's student list
+
+  const PaymentConfig({
+    required this.method,
+    required this.price,
+    required this.bankName,
+    required this.accountHolder,
+    required this.iban,
+    required this.note,
+    required this.accessMonthsOptions,
+  });
+
+  factory PaymentConfig.fromJson(Map<String, dynamic> j) => PaymentConfig(
+        method: (j['method'] ?? 'eft') as String,
+        price: asLocalizedMap(j['price']),
+        bankName: (j['bankName'] ?? '') as String,
+        accountHolder: (j['accountHolder'] ?? '') as String,
+        iban: (j['iban'] ?? '') as String,
+        note: asLocalizedMap(j['note']),
+        accessMonthsOptions: List<int>.from(j['accessMonthsOptions'] ?? const [1, 3, 6]),
+      );
+}
+
 class AppConfig {
   final String appName;
   final String tutorName;
@@ -121,6 +152,18 @@ class AppConfig {
   /// Optional "join class" links, e.g. {"zoom": "https://...", "meet": "..."}.
   final Map<String, String> classLinks;
 
+  /// Students must sign in (and have a free week or paid access) to open
+  /// lessons. Always on with Firebase unless set to false; off in demo mode
+  /// unless set to true.
+  final bool requireAccount;
+
+  /// How students pay, shown on the access screen. method: "eft" (manual bank
+  /// transfer, tutor switches access on) – the only method built so far.
+  final PaymentConfig payment;
+
+  /// Contact shown on the privacy notice (data controller), e.g. an email.
+  final String privacyContact;
+
   const AppConfig({
     required this.appName,
     required this.tutorName,
@@ -146,6 +189,9 @@ class AppConfig {
     required this.selfStudyMode,
     required this.freeTrialDays,
     required this.classLinks,
+    required this.requireAccount,
+    required this.payment,
+    required this.privacyContact,
   });
 
   bool get usesFirebase => backend == 'firebase';
@@ -197,6 +243,9 @@ class AppConfig {
       selfStudyMode: (features['selfStudy'] ?? true) as bool,
       freeTrialDays: (features['freeTrialDays'] ?? 0) as int,
       classLinks: Map<String, String>.from(j['classLinks'] ?? const {}),
+      requireAccount: (features['requireAccount'] ?? ((j['backend'] ?? 'local') == 'firebase')) as bool,
+      payment: PaymentConfig.fromJson((j['payment'] ?? const {}) as Map<String, dynamic>),
+      privacyContact: (j['privacyContact'] ?? '') as String,
     );
   }
 

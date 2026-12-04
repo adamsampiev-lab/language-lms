@@ -16,6 +16,21 @@ Tutor: Kadir Yilmaz · Built from `_template` · Colours: Lale 2
   edit lessons with forms, add/reorder/remove sections, upload audio and
   pictures, add YouTube/Vimeo links, attach PDF or Word handouts, drafts,
   new units and lessons. In demo mode changes stay in that browser.
+- Student accounts (person icon, top right): sign up with name, email,
+  password and three ticks (18+, terms, privacy notice); 7-day free trial;
+  account page with access status, change name, copy of my data, delete
+  account. Lessons ask for an account first (`features.requireAccount`).
+- Paying by bank transfer: "How to pay" page with price and bank details
+  from `payment` in `app_config.json`, plus an "I've paid" button. The tutor
+  sees it under Tutor area → Students and gives +1 / +3 / +6 months or picks
+  an end date.
+- Privacy notice and terms (EN/TR drafts in `assets/config/legal.json`,
+  to be checked by a lawyer). Change the texts → bump `consentVersion` in
+  `lib/data/auth_service.dart` and everyone is asked to accept again.
+- Live class: the tutor opens a lesson in Live class mode and taps
+  "Start live class" to get a 6-letter code; students type it on the home
+  page (or open the /join/CODE link) and their screen follows the tutor's.
+  In the demo this works between two tabs of the same browser.
 
 Listening tracks show "Audio not uploaded yet": the MP3s are on your PC and
 are uploaded when the Firebase project is set up (step C below).
@@ -64,8 +79,12 @@ Android test app: `flutter build apk --release`, then copy
 3. In `app_config.json` set `"backend": "firebase"`.
 4. `npm i -g firebase-tools`, `firebase login`, then
    `firebase deploy --only firestore:rules,storage --project <project-id>`
+   (No CLI? Paste `firestore.rules` into Firestore → Rules and
+   `storage.rules` into Storage → Rules, then Publish.)
 5. Authentication → add Kadir's email/password user, copy its UID;
    Firestore → collection `tutors` → document with that UID (any field).
+   Sign in to the Tutor area once: it writes `settings/app` (trial days,
+   account requirement), which the rules read.
 6. Allow pictures on the web app: `gsutil cors set cors.json gs://<bucket>`
 7. Copy the lessons in (and upload the MP3s from the PC):
    ```
@@ -74,11 +93,15 @@ Android test app: `flutter build apk --release`, then copy
    node seed_firestore.mjs --project <project-id> --media-root "D:\AI App Development\Turkish Language App_Version 2"
    ```
    Existing lessons are never overwritten unless you add `--overwrite`.
+   Without a PC: Tutor area → "Import starter lessons" copies the bundled
+   lessons into the database (the MP3s are then uploaded per lesson in the
+   editor).
 8. `flutter build web --release` then `firebase deploy --only hosting`.
 
 ## Not built yet (next steps)
 
-- Student accounts: sign-up, free first week, tutor switch for EFT payments
-- Live-class sync (student screen follows the tutor)
-- Privacy notice / consent (KVKK + GDPR)
+- Kadir's bank details (IBAN, account holder, bank) and price in
+  `app_config.json` → `payment`, and a contact email in `privacyContact`
+- Lawyer check of the privacy notice and terms
+- Card payments (only manual bank transfer for now)
 - AI smart import (Word/PDF → draft lesson)

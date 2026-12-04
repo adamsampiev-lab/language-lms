@@ -42,7 +42,7 @@ class _TutorLoginScreenState extends State<TutorLoginScreen> {
       await auth.signInTutor(email: _email.text.trim(), password: _password.text);
       if (mounted) context.go('/tutor');
     } on AuthFailure catch (e) {
-      setState(() => _error = e.message == 'not-a-tutor' ? l.notATutor : l.wrongPassword);
+      setState(() => _error = e.code == 'not-a-tutor' ? l.notATutor : l.wrongPassword);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

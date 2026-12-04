@@ -62,4 +62,27 @@ abstract class ContentRepository extends ChangeNotifier {
     required String folder,
     String? contentType,
   });
+
+  /// Copies the lessons bundled with the app (assets/content) into the
+  /// database, skipping anything already there. Returns how many items were
+  /// written. Only meaningful for a database backend; the demo already
+  /// reads the bundled files.
+  Future<int> importBundled() async => 0;
+
+  /// True when the backend is a real database that can be empty.
+  bool get canImportBundled => false;
+}
+
+/// A lesson without its content: what lists and cards need (title, number,
+/// minutes, how many sections). Firebase keeps these in lessonCards/{id},
+/// readable by everyone, while the full lesson needs access.
+Map<String, dynamic> lessonCardJson(Lesson lesson) {
+  final d = Map<String, dynamic>.from(lesson.toJson())
+    ..remove('handouts')
+    ..remove('words');
+  d['sections'] = [
+    for (final s in lesson.sections)
+      {'type': s.data['type'], 'title': s.data['title'], 'visibility': s.data['visibility']},
+  ];
+  return d;
 }

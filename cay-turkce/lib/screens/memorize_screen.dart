@@ -21,6 +21,7 @@ import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/answer_check.dart';
 import '../utils/localized.dart';
+import '../widgets/access_gate.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/common.dart';
 import '../widgets/letter_text_field.dart';
@@ -61,6 +62,8 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final blocked = accessBlock(context);
+    if (blocked != null) return AppShell(child: blocked);
     final lesson = _lesson;
     if (lesson == null) {
       return const AppShell(child: Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator())));

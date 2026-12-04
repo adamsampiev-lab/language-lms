@@ -322,5 +322,199 @@
   "homeworkOptional": "Only if the tutor gives it",
   "explanation": "Explanation",
   "example": "Example",
-  "showAnswer": "Show answer"
+  "showAnswer": "Show answer",
+  "account": "Account",
+  "signUp": "Create account",
+  "signInSubtitle": "Welcome back.",
+  "signUpSubtitle": "Start with a free {days}-day trial.",
+  "@signUpSubtitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "signUpSubtitleNoTrial": "Create an account to start learning.",
+  "yourName": "Your name",
+  "passwordHint": "At least 6 characters",
+  "haveAccount": "Already have an account? Sign in",
+  "noAccount": "New here? Create an account",
+  "forgotPassword": "Forgot password?",
+  "resetSent": "If an account exists for that email, we sent a link to reset the password.",
+  "enterEmailFirst": "Type your email first.",
+  "consentAdult": "I am 18 or older.",
+  "consentTerms": "I accept the terms of use.",
+  "consentPrivacy": "I have read the privacy notice (KVKK / GDPR).",
+  "read": "Read",
+  "consentRequired": "Please tick all three boxes.",
+  "errEmailInUse": "An account with this email already exists.",
+  "errWeakPassword": "The password must be at least 6 characters.",
+  "errInvalidEmail": "That email address doesn't look right.",
+  "errNetwork": "No connection. Please try again.",
+  "errUnknown": "Something went wrong. Please try again.",
+  "errRecentLogin": "Please enter your password again.",
+  "demoAccountsNote": "Demo mode: accounts are saved only in this browser.",
+  "privacyNotice": "Privacy notice",
+  "termsOfUse": "Terms of use",
+  "legalDraftNote": "Draft: to be checked by a lawyer before launch.",
+  "yourAccess": "Your access",
+  "statusTrial": "{days, plural, =1{Free trial: 1 day left} other{Free trial: {days} days left}}",
+  "@statusTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "statusPaid": "Access until {date}",
+  "@statusPaid": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statusNone": "No active access",
+  "howToPay": "How to pay",
+  "changeName": "Change name",
+  "yourData": "Your data",
+  "downloadData": "Get a copy of my data",
+  "downloadDataHelp": "Everything we store about you, as text you can copy and keep.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "close": "Close",
+  "deleteAccount": "Delete my account",
+  "deleteAccountHelp": "Deletes your account and your data. This cannot be undone.",
+  "deleteAccountConfirm": "Type your password to delete your account for good.",
+  "deleteAccountConfirmDemo": "Delete this demo account?",
+  "accountDeleted": "Your account was deleted.",
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "getAccess": "Get access",
+  "accessLocked": "Lessons need an account",
+  "accessLockedBody": "{days, plural, =0{Sign in or create an account to open the lessons.} =1{Sign in or create an account. New accounts get 1 free day.} other{Sign in or create an account. New accounts get {days} free days.}}",
+  "@accessLockedBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "accessEnded": "Your access has ended",
+  "accessEndedBody": "Pay by bank transfer and your tutor will switch your access back on.",
+  "price": "Price",
+  "bankName": "Bank",
+  "accountHolder": "Account holder",
+  "iban": "IBAN",
+  "paymentReference": "Write your email in the payment description: {email}",
+  "@paymentReference": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "bankDetailsMissing": "Bank details will be added soon. Please contact your tutor.",
+  "iHavePaid": "I've paid",
+  "paymentNoteHint": "Date, amount or anything your tutor should know (optional)",
+  "paymentNoticeSent": "Thanks! Your tutor will check the payment and switch your access on.",
+  "paymentNoticeSentAt": "Payment notice sent on {date}.",
+  "@paymentNoticeSentAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "signInToPay": "Sign in first, so your tutor knows who paid.",
+  "consentUpdatedTitle": "We updated our terms",
+  "consentUpdatedBody": "Please read and accept the updated terms of use and privacy notice to continue.",
+  "acceptAndContinue": "Accept and continue",
+  "students": "Students",
+  "studentsEmpty": "No students yet.",
+  "searchStudents": "Search by name or email",
+  "filterAll": "All",
+  "filterPaymentNotices": "Says paid",
+  "filterNoAccess": "No access",
+  "filterActive": "Active",
+  "giveMonths": "{months, plural, =1{+1 month} other{+{months} months}}",
+  "@giveMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "turnOffAccess": "Turn off access",
+  "pickEndDate": "Pick end date",
+  "joinedOn": "Joined {date}",
+  "@joinedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saysPaidOn": "Says paid on {date}",
+  "@saysPaidOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "privateNoteHint": "Private note (only you see it)",
+  "accessUpdated": "Access updated",
+  "statusTrialShort": "Trial",
+  "statusPaidShort": "Paid",
+  "statusNoneShort": "No access",
+  "daysLeftShort": "{days, plural, =1{1 day left} other{{days} days left}}",
+  "@daysLeftShort": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "startLiveClass": "Start live class",
+  "liveHostHelp": "Students enter this code to follow your screen. When you move to another section or lesson, they move too.",
+  "endLiveClass": "End class",
+  "joinWithCode": "Join with a class code",
+  "classCode": "Class code",
+  "join": "Join",
+  "followingLive": "Following your tutor live · code {code}",
+  "@followingLive": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "hostingLive": "You are teaching live · code {code}",
+  "@hostingLive": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "liveNotFound": "There is no live class with that code right now.",
+  "liveEnded": "The live class has ended.",
+  "liveDemoNote": "Demo: this works between tabs of the same browser.",
+  "importStarter": "Import starter lessons",
+  "importStarterHelp": "Copies the lessons that come with the app into the database. Lessons already there are kept.",
+  "importDone": "{count, plural, =0{Nothing new to import} =1{1 item imported} other{{count} items imported}}",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
