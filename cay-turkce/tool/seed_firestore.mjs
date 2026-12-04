@@ -26,6 +26,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { initializeApp, applicationDefault } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
@@ -44,7 +45,7 @@ if (!project) {
   process.exit(1);
 }
 const bucketName = opt('bucket', `${project}.firebasestorage.app`);
-const contentDir = path.resolve(opt('content', path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'assets', 'content')));
+const contentDir = path.resolve(opt('content', path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'content')));
 const mediaRoot = opt('media-root');
 const overwrite = flag('overwrite');
 const dryRun = flag('dry-run');
@@ -58,7 +59,7 @@ const db = getFirestore();
 const bucket = getStorage().bucket();
 
 // tool/media-map.json: neutral names used in the lessons -> real files under --media-root
-const mediaMap = await readFile(path.join(path.dirname(new URL(import.meta.url).pathname), 'media-map.json'), 'utf8').then(JSON.parse).catch(() => ({}));
+const mediaMap = await readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'media-map.json'), 'utf8').then(JSON.parse).catch(() => ({}));
 
 const readJson = async (rel) => JSON.parse(await readFile(path.join(contentDir, rel), 'utf8'));
 const exists = async (p) => !!(await stat(p).catch(() => null));

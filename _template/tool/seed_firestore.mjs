@@ -26,6 +26,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { initializeApp, applicationDefault } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
@@ -44,7 +45,7 @@ if (!project) {
   process.exit(1);
 }
 const bucketName = opt('bucket', `${project}.firebasestorage.app`);
-const contentDir = path.resolve(opt('content', path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'assets', 'content')));
+const contentDir = path.resolve(opt('content', path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'content')));
 const mediaRoot = opt('media-root');
 const overwrite = flag('overwrite');
 const dryRun = flag('dry-run');
@@ -56,6 +57,9 @@ const requireAccount = !flag('no-require-account');
 initializeApp({ credential: applicationDefault(), projectId: project, storageBucket: bucketName });
 const db = getFirestore();
 const bucket = getStorage().bucket();
+
+// tool/media-map.json: neutral names used in the lessons -> real files under --media-root
+const mediaMap = await readFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'media-map.json'), 'utf8').then(JSON.parse).catch(() => ({}));
 
 const readJson = async (rel) => JSON.parse(await readFile(path.join(contentDir, rel), 'utf8'));
 const exists = async (p) => !!(await stat(p).catch(() => null));
@@ -85,7 +89,7 @@ async function attachMedia(lesson) {
       for (const [src, dst] of pairs) {
         if (!item[src] || item[dst]) continue;
         // Paths in the content use / or \ relative to the tutor folder.
-        const local = path.join(mediaRoot, ...String(item[src]).split(/[\\/]/));
+        const local = path.join(mediaRoot, ...String(mediaMap[item[src]] ?? item[src]).split(/[\\/]/));
         if (!(await exists(local))) {
           console.warn(`  ! missing file: ${local}`);
           continue;
