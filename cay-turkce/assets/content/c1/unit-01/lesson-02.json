@@ -1,0 +1,446 @@
+{
+ "id": "c1-u01-l02",
+ "level": "C1",
+ "unit": 1,
+ "lesson": 2,
+ "title": {
+  "tr": "Türkiye destan yazdı",
+  "en": "Türkiye wrote an epic"
+ },
+ "grammarFocus": [
+  "emphasis and intensifiers: hele, üstelik, nitekim, zaten",
+  "cause and result: sonucunda, nedeniyle, dolayısıyla"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which national team or athlete has made you proudest or saddest?"
+    },
+    {
+     "en": "Why does sport create such strong emotions in people?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Listen and note the student's emotional vocabulary."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "destan",
+     "en": "epic"
+    },
+    {
+     "tr": "destan yazmak",
+     "en": "to write an epic (to achieve something legendary)"
+    },
+    {
+     "tr": "şampiyonluk",
+     "en": "championship"
+    },
+    {
+     "tr": "yarı final",
+     "en": "semi-final"
+    },
+    {
+     "tr": "uzatma",
+     "en": "extra time"
+    },
+    {
+     "tr": "penaltı atışları",
+     "en": "penalty shootout"
+    },
+    {
+     "tr": "gol atmak",
+     "en": "to score"
+    },
+    {
+     "tr": "son dakika golü",
+     "en": "last-minute goal"
+    },
+    {
+     "tr": "mağlup etmek",
+     "en": "to defeat"
+    },
+    {
+     "tr": "galibiyet",
+     "en": "victory"
+    },
+    {
+     "tr": "yenilgi",
+     "en": "defeat"
+    },
+    {
+     "tr": "beraberlik",
+     "en": "draw"
+    },
+    {
+     "tr": "turnuva",
+     "en": "tournament"
+    },
+    {
+     "tr": "taraftar",
+     "en": "supporter"
+    },
+    {
+     "tr": "kutlama",
+     "en": "celebration"
+    },
+    {
+     "tr": "coşku",
+     "en": "enthusiasm, joy"
+    },
+    {
+     "tr": "hayal kırıklığı",
+     "en": "disappointment"
+    },
+    {
+     "tr": "heyecan",
+     "en": "excitement"
+    },
+    {
+     "tr": "son düdük",
+     "en": "final whistle"
+    },
+    {
+     "tr": "inanılmaz",
+     "en": "incredible"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "2008 yazından bir anı",
+    "en": "A memory from summer 2008"
+   },
+   "text": "Nar Postası'nın bu sayısında okurlarımızın spor anılarını yayımlıyoruz. İlk anı Murat Bey'den.\n\"2008 yazında Avrupa Futbol Şampiyonası'nda Türkiye ilk iki maçını kaybedecek gibi görünüyordu. Hele grup son maçında, 87. dakikada, iki sıfır geride kalındığında herkes pes etmişti. Nitekim bahçede yalnızca bir kişi televizyondan ayrılmamıştı: ben.\nBir gol geldi. Ardından ikinci gol. Son dakikada üçüncü gol! Bahçedeki bütün çay bardakları sarsıldı. Üstelik o gece tek bir müşterimiz bile hesabını ödemeden gitmedi, çünkü herkes ağlıyordu ve ağlayanlar çay ısmarlıyordu.\nTurnuvanın sonraki aşamalarında da aynı hikâye yaşandı: yarı finale kadar her maç son dakikada karar verildi. Türkiye'nin bu performansı sonucunda ülkede futbola olan ilgi aylarca yüksek kaldı.\nO gün öğrendiğim şey şu: Spor bazen sadece sonuç değildir; bir halkı aynı anda aynı duyguya götürebilen nadir olaylardan biridir. Zaten Türkçede 'destan yazmak' bundan başka bir şey değildir.\"",
+   "translation": {
+    "en": "In this issue of Nar Postası we are publishing our readers' sports memories. The first memory is from Murat Bey.\n\"In summer 2008 at the European Football Championship, Türkiye looked set to lose its first two matches. Especially in the last group match, in the 87th minute, when we were two nil down, everyone had given up. Indeed, only one person in the garden hadn't left the TV: me.\nA goal came. Then a second. In the last minute a third! All the tea glasses in the garden shook. What's more, that night not a single customer left without paying their bill, because everyone was crying and the people who were crying were buying tea.\nIn the later stages of the tournament the same story happened: until the semi-final every match was decided in the last minute. As a result of this performance, interest in football in the country stayed high for months.\nWhat I learned that day is this: sport is sometimes not only a result; it is one of the rare events that can take a whole people to the same feeling at the same moment. In any case, in Turkish 'destan yazmak' is nothing other than this.\""
+   },
+   "glossary": [
+    {
+     "tr": "pes etmek",
+     "en": "to give up"
+    },
+    {
+     "tr": "hele",
+     "en": "especially"
+    },
+    {
+     "tr": "nitekim",
+     "en": "indeed, as it turned out"
+    },
+    {
+     "tr": "sarsılmak",
+     "en": "to shake"
+    },
+    {
+     "tr": "üstelik",
+     "en": "what's more"
+    },
+    {
+     "tr": "aşama",
+     "en": "stage"
+    },
+    {
+     "tr": "performans",
+     "en": "performance"
+    },
+    {
+     "tr": "ilgi",
+     "en": "interest"
+    },
+    {
+     "tr": "nadir",
+     "en": "rare"
+    },
+    {
+     "tr": "zaten",
+     "en": "in any case, anyway"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey'e göre grup son maçında herkes neden pes etmişti?",
+      "en": "According to Murat Bey, why had everyone given up in the last group match?"
+     },
+     "options": [
+      "Takım iki sıfır geride kalmıştı",
+      "Hava kötüydü",
+      "Televizyon bozuktu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "O gece müşteriler neden hesabı ödemeden gitmedi?",
+      "en": "Why did customers not leave without paying that night?"
+     },
+     "options": [
+      "Herkes ağlıyor ve çay ısmarlıyordu",
+      "Murat Bey kapıyı kilitledi",
+      "Çay bedavaydı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Türkiye turnuvada her maçı rahat bir farkla kazandı.",
+      "en": "Türkiye won every match in the tournament comfortably."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey'e göre 'destan yazmak' ne demek?",
+      "en": "According to Murat Bey, what does 'destan yazmak' mean?"
+     },
+     "options": [
+      "Bir halkı aynı duyguya götüren olağanüstü bir başarı",
+      "Kitap yazmak",
+      "Çok gol atmak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Emphasis and cause–result"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Emphasis words"
+     },
+     "explanation": {
+      "en": "hele (especially, above all), üstelik (what's more), nitekim (as indeed happened), zaten (anyway, already), bile (even), dahi (even, formal), ancak / yalnızca (only)."
+     },
+     "examples": [
+      {
+       "tr": "Hele son maçta herkes pes etmişti.",
+       "en": "Especially in the last match everyone had given up."
+      },
+      {
+       "tr": "Üstelik kimse hesabını ödemeden gitmedi.",
+       "en": "What's more, nobody left without paying."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Cause–result: sonucunda, nedeniyle, dolayısıyla"
+     },
+     "explanation": {
+      "en": "noun / verbal noun + sonucunda (as a result of), nedeniyle (because of), dolayısıyla (therefore, consequently), bu nedenle / bu yüzden (for this reason)."
+     },
+     "examples": [
+      {
+       "tr": "Bu performans sonucunda ilgi arttı.",
+       "en": "As a result of this performance interest rose."
+      },
+      {
+       "tr": "Yağmur nedeniyle maç ertelendi.",
+       "en": "The match was postponed because of the rain."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Register ladder"
+     },
+     "explanation": {
+      "en": "Everyday: bu yüzden, çünkü. Neutral: bu nedenle. Formal: dolayısıyla, … sonucunda, … nedeniyle."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: emphasis"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Yağmur ___ maç ertelendi.",
+     "options": [
+      "dolayısıyla",
+      "nedeniyle",
+      "sonucunda"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Takım çok çalıştı; ___ şampiyon oldu.",
+     "options": [
+      "dolayısıyla",
+      "üstelik",
+      "hele"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu sezon kötü geçti, ___ son maçlarda herkes yoruldu.",
+     "options": [
+      "nitekim",
+      "zaten",
+      "hele"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yarışı kazandı, ___ yeni bir rekor kırdı.",
+     "options": [
+      "sonucunda",
+      "nedeniyle",
+      "üstelik"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Herkes hâlen şaşkın; ___ kimse böyle bir sonuç beklemiyordu.",
+     "options": [
+      "sonucunda",
+      "dolayısıyla",
+      "zaten"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Maçın hiçbir yeri sıkıcı değildi; ___ her dakika heyecanlıydı.",
+     "options": [
+      "nitekim",
+      "sonucunda",
+      "dolayısıyla"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'As a result of this training, his speed increased.'"
+     },
+     "words": [
+      "antrenman",
+      "Bu",
+      "sonucunda",
+      "hızı",
+      "arttı"
+     ],
+     "answer": "Bu antrenman sonucunda hızı arttı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Türkiye destan yazdı"
+     },
+     "audioFile": "media/c1-u01-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A report on a famous victory by a Turkish national team. No transcript is available. Before listening, ask for the student's own sports memories. After listening, compare emotions: the student's memory and the speaker's."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a report about a famous victory. Note what happened in the last minutes and how people reacted. Retell it with 'hele', 'üstelik' and 'nitekim'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A sports memory"
+   },
+   "task": {
+    "en": "Tell your tutor your most emotional sports memory. Use emphasis words and cause–result expressions in a structured account."
+   },
+   "live": {
+    "en": "Listen and ask: 'Nerede izlediniz?', 'Ne hissettin?', 'Sonuç sizi nasıl etkiledi?'. Give feedback on connectors."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "murat",
+     "tr": "En unutulmaz maçın hangisi?",
+     "modelAnswer": "Dünya Kupası finalini arkadaşlarımla büyük ekranda izledim. Hele penaltılarda kalbim duracak gibiydi."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Sonuç seni nasıl etkiledi?",
+     "modelAnswer": "Takımımız kaybettiği için günlerce üzgündüm. Üstelik iş arkadaşlarım hep benimle dalga geçiyordu."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Peki spor neden bu kadar önemli?",
+     "modelAnswer": "Çünkü insanları bir araya getiriyor. Bu nedenle bence sporun toplumsal bir değeri var."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A match report"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a match report (10–12 sentences) of a real or invented match. Include the turning point and the reaction of the supporters. Use at least five emphasis or cause–result connectors."
+   },
+   "modelAnswer": "Dün akşam oynanan derbi, son yıllarda izlenen en heyecanlı maçlardan biri oldu. İlk yarı iki takım da temkinli oynadı. Ancak ikinci yarıda ev sahibi takım iki gol atarak öne geçti. Hele 85. dakikada gelen üçüncü gol stadyumu çıldırttı. Üstelik misafir takımın kalecisi de sakatlanmıştı. Bu galibiyet sonucunda ev sahibi takım liderliğe yükseldi. Taraftarlar maçtan sonra sabaha kadar sokaklarda kutlama yaptı. Dolayısıyla şehirde bugün trafik kilitlendi.",
+   "selfCheckList": [
+    {
+     "en": "I used at least five connectors (hele, üstelik, nitekim, zaten, sonucunda, nedeniyle, dolayısıyla)."
+    },
+    {
+     "en": "I described the turning point."
+    },
+    {
+     "en": "I used a neutral, reporting register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Read a match report in Turkish. Collect five emphasis or cause–result expressions and write your own sentence with each."
+   }
+  }
+ ]
+}

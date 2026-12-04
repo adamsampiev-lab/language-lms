@@ -1,0 +1,543 @@
+{
+ "id": "b2-u08-l01",
+ "level": "B2",
+ "unit": 8,
+ "lesson": 1,
+ "title": {
+  "tr": "Kahve bir sanattır",
+  "en": "Coffee is an art"
+ },
+ "grammarFocus": [
+  "-(y)Iver-: quickly, easily",
+  "-(y)Ip dur-: keep on",
+  "hospitality"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How do you welcome guests at home?"
+    },
+    {
+     "en": "What do you offer first: tea, coffee, food?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Compare hospitality customs. Introduce 'Hoş geldiniz' and 'Buyurun'."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "misafirperverlik",
+     "en": "hospitality"
+    },
+    {
+     "tr": "konuk",
+     "en": "guest"
+    },
+    {
+     "tr": "ağırlamak",
+     "en": "to host"
+    },
+    {
+     "tr": "ikram",
+     "en": "treat, offering"
+    },
+    {
+     "tr": "ev sahibi",
+     "en": "host"
+    },
+    {
+     "tr": "hoş geldiniz",
+     "en": "welcome"
+    },
+    {
+     "tr": "hoş bulduk",
+     "en": "reply to welcome"
+    },
+    {
+     "tr": "buyurun",
+     "en": "please (offering)"
+    },
+    {
+     "tr": "Türk kahvesi",
+     "en": "Turkish coffee"
+    },
+    {
+     "tr": "cezve",
+     "en": "coffee pot"
+    },
+    {
+     "tr": "köpük",
+     "en": "foam"
+    },
+    {
+     "tr": "telve",
+     "en": "grounds"
+    },
+    {
+     "tr": "fincan",
+     "en": "coffee cup"
+    },
+    {
+     "tr": "kahve falı",
+     "en": "coffee-cup fortune telling"
+    },
+    {
+     "tr": "orta şekerli",
+     "en": "medium sweet"
+    },
+    {
+     "tr": "sade",
+     "en": "no sugar"
+    },
+    {
+     "tr": "şekerli",
+     "en": "sweet"
+    },
+    {
+     "tr": "lokum",
+     "en": "Turkish delight"
+    },
+    {
+     "tr": "su ikram etmek",
+     "en": "to offer water"
+    },
+    {
+     "tr": "kahve içilmeden önce su",
+     "en": "water before coffee"
+    },
+    {
+     "tr": "mızrak gibi",
+     "en": "very fast (lit. like a spear)"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Kahve nasıl olsun?",
+    "en": "How would you like your coffee?"
+   },
+   "setting": {
+    "en": "Tom and Sofia's wedding is near. Sofia's mother, Pilar, and her sister have arrived from Madrid. Ayşe Hanım prepares Turkish coffee to welcome them."
+   },
+   "lines": [
+    {
+     "speaker": "ayse",
+     "tr": "Hoş geldiniz! Buyurun, oturun. Önce bir su, sonra kahve.",
+     "en": "Welcome! Please, sit down. First some water, then coffee."
+    },
+    {
+     "speaker": "pilar",
+     "tr": "Hoş bulduk. Su mu? Neden kahveden önce su içiyoruz?",
+     "en": "Thank you. Water? Why do we drink water before coffee?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Ağzınızı temizlemek ve kahvenin tadını daha iyi almak için. Kahve nasıl olsun: sade, orta, şekerli?",
+     "en": "To clean your mouth and taste the coffee better. How would you like your coffee: plain, medium, sweet?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Anne, \"orta\" iste. \"Şekerli\" deme, çok tatlı olur.",
+     "en": "Mum, ask for \"medium\". Don't say \"sweet\", it'll be too sweet."
+    },
+    {
+     "speaker": "pilar",
+     "tr": "Orta olsun. Çok kokuyor. Nasıl yapıyorsunuz?",
+     "en": "Medium, please. It smells wonderful. How do you make it?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Cezveye soğuk su, kahve ve şekeri koyup kısık ateşte bekliyorum. Köpük yükselirken başından ayrılmıyorum, çünkü bir an bakmasam taşıveriyor.",
+     "en": "I put cold water, coffee and sugar in the cezve and wait over a low heat. While the foam rises I don't leave it, because if I look away for a moment it boils over."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Türk kahvesi bir sanat gibi.",
+     "en": "Turkish coffee is like an art."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ben her sabah kahveyi yapıp bahçede içiyorum. Sonra çayı demliyorum. Ama kahve yaparken Ayşe'ye bakıp duruyorum, çünkü hâlâ ondan güzel yapamıyorum.",
+     "en": "Every morning I make coffee and drink it in the garden. Then I brew tea. But while making coffee I keep looking at Ayşe, because I still can't make it as well as her."
+    },
+    {
+     "speaker": "pilar",
+     "tr": "(fincanını bitirince) Şimdi ne yapıyoruz? Fincanı ters mi çeviriyoruz?",
+     "en": "(after finishing her cup) What do we do now? Do we turn the cup upside down?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Evet! Soğuyunca açıp falınıza bakarım. Bakalım ne çıkacak: Sofia'nın düğününde herkes ağlayıverecek mi?",
+     "en": "Yes! When it's cooled I'll open it and look at your fortune. Let's see: will everyone burst into tears at Sofia's wedding?"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Türk kahvesinden önce ne ikram edilir?",
+      "en": "What is offered before Turkish coffee?"
+     },
+     "options": [
+      "Su",
+      "Çay",
+      "Lokum"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pilar kahveyi nasıl istedi?",
+      "en": "How did Pilar ask for her coffee?"
+     },
+     "options": [
+      "Orta şekerli",
+      "Sade",
+      "Şekerli"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayşe Hanım kahve yaparken neden başından ayrılmıyor?",
+      "en": "Why doesn't Ayşe Hanım leave the coffee while making it?"
+     },
+     "options": [
+      "Bir an bakmasa taşıyor",
+      "Hızlı pişsin diye",
+      "Sıcak kalsın diye"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey Ayşe Hanım'dan daha güzel kahve yapıyor.",
+      "en": "Murat Bey makes coffee better than Ayşe Hanım."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Fincanı ters çevirmek ne için?",
+      "en": "What is turning the cup upside down for?"
+     },
+     "options": [
+      "Kahve falına bakmak için",
+      "Fincanı soğutmak için",
+      "Fincanı yıkamak için"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Aspect with compound verbs (1)"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)Iver-: quickly, easily, suddenly"
+     },
+     "explanation": {
+      "en": "Verb stem + -ı / -i / -u / -ü (after a vowel -y) + ver-. It adds speed, ease or suddenness: yap- → yapıver- (do quickly), taş- → taşıver- (boil over suddenly), git- → gidiver- (nip off)."
+     },
+     "table": [
+      [
+       "verb",
+       "compound",
+       "meaning"
+      ],
+      [
+       "yap-",
+       "yapıver-",
+       "do it quickly"
+      ],
+      [
+       "taş-",
+       "taşıver-",
+       "suddenly boil over"
+      ],
+      [
+       "ağla-",
+       "ağlayıver-",
+       "burst into tears"
+      ],
+      [
+       "gel-",
+       "geliver-",
+       "pop over"
+      ],
+      [
+       "sor-",
+       "soruver-",
+       "just ask"
+      ],
+      [
+       "git-",
+       "gidiver-",
+       "nip off"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Bir an bakmasam taşıveriyor.",
+       "en": "If I don't look for a moment it boils over."
+      },
+      {
+       "tr": "Herkes ağlayıverecek mi?",
+       "en": "Will everyone burst into tears?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)Ip dur-: keep on (doing)"
+     },
+     "explanation": {
+      "en": "-ıp + dur-: continuous or repeated action, often with a touch of emotion."
+     },
+     "examples": [
+      {
+       "tr": "Ayşe'ye bakıp duruyorum.",
+       "en": "I keep looking at Ayşe."
+      },
+      {
+       "tr": "Saatlerce yağmura bakıp durdu.",
+       "en": "He kept looking at the rain for hours."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Not the same as vermek"
+     },
+     "explanation": {
+      "en": "ver- as a main verb means 'to give'. As a helper after -ıver- it only adds speed."
+     },
+     "examples": [
+      {
+       "tr": "Kahveyi ver.",
+       "en": "Give the coffee."
+      },
+      {
+       "tr": "Kahveyi yapıver.",
+       "en": "Make the coffee quickly (it's easy)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -iver- and -ip dur-"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bir an dalgın___ süt taşıverdi.",
+     "options": [
+      "ken",
+      "yınca",
+      "sa"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bana şu kitabı ver___ lütfen.",
+     "options": [
+      "e yaz",
+      "ip dur",
+      "iver"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Telefona bakıp ___.",
+     "options": [
+      "kalıyor",
+      "duruyor",
+      "yazıyor"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çok güzel bir müzik duyunca ağla___.",
+     "options": [
+      "yıverdi",
+      "yıp durdu",
+      "yıp kaldı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Uzun süre pencereden ___ durdu.",
+     "options": [
+      "bakıp",
+      "baka",
+      "bakıver"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kahve ocakta çok ___ taşar.",
+     "options": [
+      "yavaş",
+      "sakin",
+      "çabuk"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kahve içtikten sonra fincanda kalan: ___.",
+     "options": [
+      "köpük",
+      "telve",
+      "cezve"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I'll quickly go and come back.'"
+     },
+     "words": [
+      "gidip",
+      "Hemen",
+      "geliveririm"
+     ],
+     "answer": "Hemen gidip geliveririm."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Türk kahvesi"
+     },
+     "audioFile": "media/b2-u08-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about the history and preparation of Turkish coffee. No transcript is available. The book gives statements to tick (Europeans got to know coffee thanks to the Arabs, Turkish coffee has its own way of being brewed, it's served in glasses (false: in cups), no foam (false), a spoon before drinking (?)). Use six such statements as a true/false task and correct the false ones."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about Turkish coffee. Note two steps of how it is made and one custom around drinking it."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Welcome guests"
+   },
+   "task": {
+    "en": "Role-play: you are the host. Welcome a guest from another culture, offer drinks and food, explain what you offer, and answer questions about customs."
+   },
+   "live": {
+    "en": "Play a first-time visitor to Türkiye. Ask 'Neden önce su?', 'Fincanı ters çevirmek ne demek?', 'Doydum ama ısrar ediyorlar, ne yapmalıyım?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "pilar",
+     "tr": "Hoş geldiniz demek yeterli mi?",
+     "modelAnswer": "Evet, 'hoş geldiniz' diyoruz, misafir 'hoş bulduk' diyor. Sonra hemen bir şey ikram ediyoruz."
+    },
+    {
+     "speaker": "pilar",
+     "tr": "Doydum ama ısrar ediyorlar!",
+     "modelAnswer": "İkinci kez teklif ederlerse nazikçe 'Eline sağlık, gerçekten doydum' diyebilirsin."
+    },
+    {
+     "speaker": "pilar",
+     "tr": "Kahve falı gerçek mi?",
+     "modelAnswer": "Eğlence! Ama insanlar fincana bakıp durur, çünkü sohbet için güzel bir bahane."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An invitation to a guest"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a warm message (8–10 sentences) inviting a foreign friend to your home. Describe how you will welcome them. Use -iver- and -ip dur- at least once each."
+   },
+   "modelAnswer": "Sevgili Pilar, Haziran'da bizi ziyaret edeceğini duyunca çok sevindim. Havaalanından seni ben alacağım. Eve gelince önce bir bardak su, sonra Türk kahvesi ikram edeceğim. Sabah kahveyi hemen yapıveririm, ama dikkat etmezsem taşıveriyor! Akşam sofrada herkes konuşup duracak, çünkü ailemizin sohbeti hiç bitmez. Odanı hazırladım, pencereden deniz görünüyor. Bekliyoruz!",
+   "selfCheckList": [
+    {
+     "en": "I used -iver-."
+    },
+    {
+     "en": "I used -ip dur-."
+    },
+    {
+     "en": "My message is warm and welcoming."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Learn to make Turkish coffee (a video or with a friend). Write the steps in five sentences."
+   }
+  }
+ ]
+}

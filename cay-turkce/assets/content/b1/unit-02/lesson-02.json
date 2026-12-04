@@ -1,0 +1,600 @@
+{
+ "id": "b1-u02-l02",
+ "level": "B1",
+ "unit": 2,
+ "lesson": 2,
+ "title": {
+  "tr": "Eleman aranıyor",
+  "en": "Staff wanted"
+ },
+ "grammarFocus": [
+  "reciprocal verbs in work contexts",
+  "job adverts",
+  "talking about skills"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What was your first job?"
+    },
+    {
+     "en": "What three qualities does a good colleague need?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Collect qualities in Turkish: sabırlı, çalışkan, güler yüzlü, sorumluluk sahibi."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "iş ilanı",
+     "en": "job advert"
+    },
+    {
+     "tr": "eleman",
+     "en": "staff member"
+    },
+    {
+     "tr": "aday",
+     "en": "candidate"
+    },
+    {
+     "tr": "başvurmak",
+     "en": "to apply"
+    },
+    {
+     "tr": "başvuru",
+     "en": "application"
+    },
+    {
+     "tr": "öz geçmiş",
+     "en": "CV"
+    },
+    {
+     "tr": "mezun",
+     "en": "graduate"
+    },
+    {
+     "tr": "deneyim",
+     "en": "experience"
+    },
+    {
+     "tr": "şart",
+     "en": "requirement"
+    },
+    {
+     "tr": "sorumluluk sahibi",
+     "en": "responsible"
+    },
+    {
+     "tr": "takım çalışması",
+     "en": "teamwork"
+    },
+    {
+     "tr": "iletişim becerisi",
+     "en": "communication skill"
+    },
+    {
+     "tr": "öğrenmeye açık",
+     "en": "open to learning"
+    },
+    {
+     "tr": "iş görüşmesi",
+     "en": "job interview"
+    },
+    {
+     "tr": "maaş",
+     "en": "salary"
+    },
+    {
+     "tr": "tam zamanlı",
+     "en": "full-time"
+    },
+    {
+     "tr": "yarı zamanlı",
+     "en": "part-time"
+    },
+    {
+     "tr": "işe almak",
+     "en": "to hire"
+    },
+    {
+     "tr": "seyahat danışmanı",
+     "en": "travel consultant"
+    },
+    {
+     "tr": "rehber",
+     "en": "guide"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "İş ilanı",
+    "en": "A job advert"
+   },
+   "text": "ELEMAN ARANIYOR\nKadıköy'deki 'Yedi Rüzgâr Seyahat' acentemiz için seyahat danışmanı arıyoruz.\nAradığımız adaylar:\n– Turizm veya dil bölümlerinden mezun\n– En az bir yabancı dil bilen\n– Müşterilerle iyi iletişim kuran, güler yüzlü\n– Takım çalışmasına yatkın, sorumluluk sahibi\n– Hafta sonu çalışabilen\nBiz neler sunuyoruz? Tam zamanlı iş, iyi maaş, yılda iki kez yurt dışı gezi ve genç, eğlenceli bir ekip!\nBaşvuru: Öz geçmişinizi ve kısa bir mektubu 15 Mart'a kadar e-postayla gönderin. Seçilen adaylarla iş görüşmesi için yüz yüze görüşeceğiz.",
+   "translation": {
+    "en": "STAFF WANTED\nWe are looking for a travel consultant for our agency 'Seven Winds Travel' in Kadıköy.\nThe candidates we are looking for:\n– Graduates of tourism or language departments\n– Speak at least one foreign language\n– Communicate well with customers, cheerful\n– Good at teamwork, responsible\n– Able to work at weekends\nWhat do we offer? A full-time job, a good salary, a trip abroad twice a year and a young, fun team!\nApplication: send your CV and a short letter by email by 15 March. We will meet the selected candidates face to face for a job interview."
+   },
+   "glossary": [
+    {
+     "tr": "acente",
+     "en": "agency"
+    },
+    {
+     "tr": "bölüm",
+     "en": "department"
+    },
+    {
+     "tr": "iletişim kurmak",
+     "en": "to communicate"
+    },
+    {
+     "tr": "yatkın",
+     "en": "suited, inclined"
+    },
+    {
+     "tr": "sunmak",
+     "en": "to offer"
+    },
+    {
+     "tr": "ekip",
+     "en": "team"
+    },
+    {
+     "tr": "kez",
+     "en": "time(s)"
+    },
+    {
+     "tr": "yüz yüze",
+     "en": "face to face"
+    },
+    {
+     "tr": "seçilmek",
+     "en": "to be chosen"
+    },
+    {
+     "tr": "mektup",
+     "en": "letter"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Acente kimi arıyor?",
+      "en": "Who is the agency looking for?"
+     },
+     "options": [
+      "Seyahat danışmanı",
+      "Aşçı",
+      "Şoför"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Adaylar kaç yabancı dil bilmeli?",
+      "en": "How many foreign languages must candidates speak?"
+     },
+     "options": [
+      "En az bir",
+      "En az üç",
+      "Hiç"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Bu iş yarı zamanlı.",
+      "en": "This job is part-time."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Seçilen adaylar ne yapacak?",
+      "en": "What will the selected candidates do?"
+     },
+     "options": [
+      "Yüz yüze görüşme yapacak",
+      "Sınava girecek",
+      "Hemen işe başlayacak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Sofia başvuruyor",
+    "en": "Sofia applies"
+   },
+   "setting": {
+    "en": "Sofia has finished her Turkish course and wants to work in Istanbul. She and Deniz, Elif's flatmate, read the advert together on a video call."
+   },
+   "lines": [
+    {
+     "speaker": "deniz",
+     "tr": "Bu ilan tam sana göre! Üç dil biliyorsun, hem de çok güler yüzlüsün.",
+     "en": "This advert is perfect for you! You speak three languages, and you're very cheerful."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ama hafta sonu çalışmak istemiyorum. Hafta sonları Tom'la buluşuyoruz.",
+     "en": "But I don't want to work at weekends. Tom and I meet up at weekends."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Sofia, iş görüşmesinde bunu söyleme lütfen!",
+     "en": "Sofia, please don't say that in the job interview!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Tamam, tamam. Peki mektupta ne yazayım?",
+     "en": "OK, OK. So what shall I write in the letter?"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Neden iyi bir aday olduğunu yaz. Mesela, insanlarla kolay anlaşırsın, Türkiye'yi çok iyi tanırsın.",
+     "en": "Write why you're a good candidate. For example, you get on with people easily, you know Türkiye very well."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bir de takım çalışmasını severim. Kahve makinesini de çok iyi kullanırım!",
+     "en": "And I like teamwork. I'm also very good with the coffee machine!"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Onu yazma. Yoksa seni seyahat danışmanı değil, barista olarak işe alırlar.",
+     "en": "Don't write that. Or they'll hire you as a barista, not a travel consultant."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Yazışmalar İngilizce mi olacak, Türkçe mi?",
+     "en": "Will the correspondence be in English or Turkish?"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Türkçe yaz. Böylece Türkçe bildiğini de gösterirsin.",
+     "en": "Write in Turkish. That way you also show that you know Turkish."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia kaç dil biliyor?",
+      "en": "How many languages does Sofia speak?"
+     },
+     "options": [
+      "İki",
+      "Üç",
+      "Dört"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia neden hafta sonu çalışmak istemiyor?",
+      "en": "Why doesn't Sofia want to work at weekends?"
+     },
+     "options": [
+      "Tom'la buluşuyorlar",
+      "Kursa gidiyor",
+      "Ailesini ziyaret ediyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Deniz'e göre Sofia mektubu İngilizce yazmalı.",
+      "en": "According to Deniz, Sofia should write the letter in English."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Deniz neden kahve makinesini yazma diyor?",
+      "en": "Why does Deniz say not to write about the coffee machine?"
+     },
+     "options": [
+      "Barista olarak işe alırlar",
+      "Yalan",
+      "Önemli değil"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Talking about yourself as a candidate"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Skills with -ebilmek and -ir"
+     },
+     "explanation": {
+      "en": "Say what you can do with -(y)Abil- and what you are like with the aorist -(I)r."
+     },
+     "examples": [
+      {
+       "tr": "Hafta sonu çalışabilirim.",
+       "en": "I can work at weekends."
+      },
+      {
+       "tr": "İnsanlarla kolay anlaşırım.",
+       "en": "I get on with people easily."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reciprocal verbs at work"
+     },
+     "explanation": {
+      "en": "Work Turkish uses many -ş verbs: görüşme (interview, meeting), yazışma (correspondence), anlaşma (agreement), toplantıda tartışmak (to discuss in a meeting)."
+     },
+     "examples": [
+      {
+       "tr": "Sizinle görüşmek isterim.",
+       "en": "I would like to meet you."
+      },
+      {
+       "tr": "Müşterilerle e-postayla yazışırım.",
+       "en": "I correspond with customers by email."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Polite letter phrases"
+     },
+     "explanation": {
+      "en": "Useful phrases: Sayın … (Dear …), ilanınızı gördüm (I saw your advert), bu pozisyon için başvurmak istiyorum (I want to apply for this position), saygılarımla (yours sincerely)."
+     },
+     "examples": [
+      {
+       "tr": "Saygılarımla, Sofia García",
+       "en": "Yours sincerely, Sofia García"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: applying for a job"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Seçilen adaylarla yüz yüze ___.",
+     "options": [
+      "görüşeceğiz",
+      "göreceğiz",
+      "gösteriyoruz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Müşterilerle e-postayla ___.",
+     "options": [
+      "yazdırırım",
+      "yazışırım",
+      "yazarım"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yeni ekibimle çok iyi ___.",
+     "options": [
+      "anlaşıyorum",
+      "anlıyorum",
+      "anlatıyorum"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu pozisyon için ___ istiyorum.",
+     "options": [
+      "bulmak",
+      "başvurmak",
+      "bakmak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "İşe başlamadan önce maaşta ___.",
+     "options": [
+      "anladık",
+      "anlattık",
+      "anlaştık"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Her gün dokuzdan altıya çalışıyorum, yani ___ çalışıyorum.",
+     "options": [
+      "yarı zamanlı",
+      "tam zamanlı",
+      "emekli"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I can work as part of a team.'"
+     },
+     "words": [
+      "takım",
+      "bir",
+      "çalışabilirim",
+      "içinde"
+     ],
+     "answer": "Bir takım içinde çalışabilirim."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Çalışmak istiyoruz"
+     },
+     "audioFile": "media/b1-u02-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Two students about to graduate ask their teacher for advice about a job application. No transcript is available. Play once for gist (who is talking, what they want). Play again and ask the student to note two pieces of advice the teacher gives."
+   },
+   "selfStudyNote": {
+    "en": "Listen to two students asking a teacher for advice about a job. Note who they are, what job they want and two pieces of advice."
+   }
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveOnly",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir şarkı: Rüyalarda buluşuruz"
+     },
+     "audioFile": "media/b1-u02-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A song with the reciprocal verb 'buluşuruz'. Play it at the end of the lesson. Ask the student to catch every -ş verb they hear. Song lyrics are not shown in the app."
+   },
+   "selfStudyNote": {
+    "en": "This song is for live lessons only."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A mock job interview"
+   },
+   "task": {
+    "en": "Your tutor is the manager of Yedi Rüzgâr Seyahat. Answer the interview questions."
+   },
+   "live": {
+    "en": "Ask 5–6 typical interview questions. Give feedback on politeness (siz) and on -abil / aorist."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "murat",
+     "tr": "Kendinizden biraz bahseder misiniz?",
+     "modelAnswer": "Adım Sofia. İspanyolum, iki yıldır İstanbul'da yaşıyorum. Üç dil biliyorum."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Neden bu işi istiyorsunuz?",
+     "modelAnswer": "Seyahat etmeyi ve insanlarla tanışmayı çok seviyorum. Türkiye'yi de çok iyi tanıyorum."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Hafta sonu çalışabilir misiniz?",
+     "modelAnswer": "Evet, gerekirse hafta sonu da çalışabilirim."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Zor bir müşteriyle ne yaparsınız?",
+     "modelAnswer": "Önce sakin bir şekilde dinlerim. Sonra birlikte bir çözüm buluruz."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A cover letter"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short letter (6–8 sentences) to apply for the job at Yedi Rüzgâr Seyahat or for a job you would like."
+   },
+   "modelAnswer": "Sayın Yetkili,\nİlanınızı gördüm ve seyahat danışmanı pozisyonu için başvurmak istiyorum. İspanyolca, İngilizce ve Türkçe biliyorum. İki yıldır İstanbul'da yaşıyorum ve şehri çok iyi tanıyorum. İnsanlarla kolay anlaşırım, takım çalışmasını severim. Gerekirse hafta sonu da çalışabilirim. Sizinle yüz yüze görüşmek isterim.\nSaygılarımla,\nSofia García",
+   "selfCheckList": [
+    {
+     "en": "I started with 'Sayın …' and ended with 'Saygılarımla'."
+    },
+    {
+     "en": "I named the position."
+    },
+    {
+     "en": "I gave at least three reasons why I'm a good candidate."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find a real Turkish job advert online (e.g. on a job site). Write down five requirements and say which ones you meet."
+   }
+  }
+ ]
+}

@@ -1,0 +1,730 @@
+{
+ "id": "a2-u05-l03",
+ "level": "A2",
+ "unit": 5,
+ "lesson": 3,
+ "title": {
+  "tr": "Kış alışverişi",
+  "en": "Winter shopping"
+ },
+ "grammarFocus": [
+  "-(y)A … -(y)A (repeated action / manner)",
+  "shopping phrases",
+  "sizes and colours"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you like shopping for clothes? Online or in shops?"
+    },
+    {
+     "en": "What do you need for winter?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Revise colours and clothes vocabulary quickly."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "mağaza",
+     "en": "shop, store"
+    },
+    {
+     "tr": "kıyafet",
+     "en": "clothes"
+    },
+    {
+     "tr": "mont",
+     "en": "winter coat"
+    },
+    {
+     "tr": "kazak",
+     "en": "jumper"
+    },
+    {
+     "tr": "atkı",
+     "en": "scarf"
+    },
+    {
+     "tr": "eldiven",
+     "en": "gloves"
+    },
+    {
+     "tr": "bot",
+     "en": "boots"
+    },
+    {
+     "tr": "beden",
+     "en": "size (clothes)"
+    },
+    {
+     "tr": "numara",
+     "en": "size (shoes)"
+    },
+    {
+     "tr": "dar",
+     "en": "tight"
+    },
+    {
+     "tr": "bol",
+     "en": "loose"
+    },
+    {
+     "tr": "denemek",
+     "en": "to try on"
+    },
+    {
+     "tr": "kabin",
+     "en": "fitting room"
+    },
+    {
+     "tr": "kasa",
+     "en": "till"
+    },
+    {
+     "tr": "fiş",
+     "en": "receipt"
+    },
+    {
+     "tr": "değiştirmek",
+     "en": "to exchange"
+    },
+    {
+     "tr": "iade etmek",
+     "en": "to return"
+    },
+    {
+     "tr": "kampanya",
+     "en": "special offer"
+    },
+    {
+     "tr": "sezon sonu",
+     "en": "end of season"
+    },
+    {
+     "tr": "yakışmak",
+     "en": "to suit"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Bu mont bana olur mu?",
+    "en": "Will this coat fit me?"
+   },
+   "setting": {
+    "en": "December. Sofia has never had a real winter coat. Tom goes shopping with her in Bağdat Avenue."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Tom, bu montu deneyeyim mi? Kırmızı rengi çok güzel.",
+     "en": "Tom, shall I try on this coat? The red colour is very nice."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Dene tabii. Kabin şurada.",
+     "en": "Try it on, of course. The fitting room is over there."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Hangi beden istersiniz?",
+     "en": "Which size would you like?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Orta beden lütfen. … Bu biraz dar oldu. Bir büyük bedeniniz var mı?",
+     "en": "Medium, please. … This is a bit tight. Do you have a bigger size?"
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Bakayım. Evet, var. Buyurun, büyük beden.",
+     "en": "Let me look. Yes, we do. Here you are, large."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bu tam oldu! Tom, nasıl? Yakıştı mı?",
+     "en": "This fits perfectly! Tom, how is it? Does it suit me?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Çok yakıştı. Ama fiyatına baktın mı?",
+     "en": "It suits you very much. But did you look at the price?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Aa, dört bin lira! Biraz pahalı.",
+     "en": "Oh, four thousand lira! It's a bit expensive."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Bu hafta kampanya var: İkinci üründe yüzde elli indirim.",
+     "en": "There's a special offer this week: fifty per cent off the second item."
+    },
+    {
+     "speaker": "tom",
+     "tr": "O zaman ben de bir atkı alayım. Gülmeyin, benim de atkım yok!",
+     "en": "Then I'll get a scarf too. Don't laugh, I don't have a scarf either!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ayakta durmaktan yoruldum. Gezip gezip acıktım. Hadi kasaya gidip sonra bir şey yiyelim!",
+     "en": "I'm tired of standing. Walking around and around has made me hungry. Come on, let's go to the till and then eat something!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia hangi rengi seviyor?",
+      "en": "Which colour does Sofia like?"
+     },
+     "options": [
+      "Mavi",
+      "Kırmızı",
+      "Siyah"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Orta beden nasıl oldu?",
+      "en": "How was the medium size?"
+     },
+     "options": [
+      "Bol",
+      "Dar",
+      "Tam"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Mont iki bin lira.",
+      "en": "The coat costs two thousand lira."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom ne alıyor?",
+      "en": "What does Tom buy?"
+     },
+     "options": [
+      "Mont",
+      "Atkı",
+      "Eldiven"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Again and again: -(y)A … -(y)A"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Form"
+     },
+     "explanation": {
+      "en": "Repeat the verb with -a / -e (after a vowel -ya / -ye). It describes how something happens: repeatedly, or in a certain manner."
+     },
+     "table": [
+      [
+       "verb",
+       "form",
+       "meaning"
+      ],
+      [
+       "koş-",
+       "koşa koşa",
+       "running (all the way)"
+      ],
+      [
+       "gül-",
+       "güle güle",
+       "laughing; (goodbye)"
+      ],
+      [
+       "bil-",
+       "bile bile",
+       "knowingly"
+      ],
+      [
+       "iste-",
+       "isteye isteye",
+       "willingly"
+      ],
+      [
+       "gez-",
+       "geze geze",
+       "wandering around"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Koşa koşa geldim.",
+       "en": "I came running."
+      },
+      {
+       "tr": "Güle güle kullanın!",
+       "en": "Enjoy using it! (said when someone buys something)"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Fixed phrases"
+     },
+     "explanation": {
+      "en": "Some are everyday expressions you'll hear in shops and at home."
+     },
+     "examples": [
+      {
+       "tr": "Güle güle giyin!",
+       "en": "Wear it in good health! (to someone with new clothes)"
+      },
+      {
+       "tr": "Bile bile yanlış yaptı.",
+       "en": "He did it wrong on purpose."
+      },
+      {
+       "tr": "İstemeye istemeye gitti.",
+       "en": "He went reluctantly."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)Ip -(y)Ip"
+     },
+     "explanation": {
+      "en": "Repeating -(y)Ip also means 'again and again'."
+     },
+     "examples": [
+      {
+       "tr": "Gezip gezip yorulduk.",
+       "en": "We walked around and around and got tired."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: shopping"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Otobüse yetişmek için koş___ koş___ gittim.",
+     "options": [
+      "a / a",
+      "e / e",
+      "ya / ya"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yeni montun güzel. Güle güle ___!",
+     "options": [
+      "giyme",
+      "giydin",
+      "giy"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çocuklar gül___ gül___ oynuyor.",
+     "options": [
+      "ye / ye",
+      "a / a",
+      "e / e"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kampanyada ikinci üründe yüzde elli ___ var.",
+     "options": [
+      "fiş",
+      "beden",
+      "indirim"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu kazak çok dar. Bir büyük ___ var mı?",
+     "options": [
+      "beden",
+      "numara",
+      "fiş"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ayakkabılar büyük. Bir küçük ___ istiyorum.",
+     "options": [
+      "kasa",
+      "beden",
+      "numara"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Fişiniz varsa ürünü ___ edebilirsiniz.",
+     "options": [
+      "iade",
+      "indirim",
+      "deneme"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I came running.'"
+     },
+     "words": [
+      "geldim",
+      "koşa",
+      "Koşa"
+     ],
+     "answer": "Koşa koşa geldim."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Araba almak"
+     },
+     "audioFile": "media/a2-u05-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A man talks about his student years and buying a car with his wife. Ask: 'Eşi ne istiyor? O ne istiyor?'"
+   },
+   "selfStudyNote": {
+    "en": "Listen and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Öğrenciyken nasıl ulaşım sağladı?",
+      "en": "How did he get around as a student?"
+     },
+     "options": [
+      "Arabayla",
+      "Dolmuş, otobüs ve metroyla",
+      "Bisikletle"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Şimdi nerede yaşıyor?",
+      "en": "Where does he live now?"
+     },
+     "options": [
+      "Ankara'da",
+      "Antalya'da",
+      "İstanbul'da"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Eşi sıfır kilometre bir araba istiyor.",
+      "en": "His wife wants a brand-new car."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "His wife says second-hand is fine; he wants a brand-new one."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Arkadaşları ne tavsiye ettiler?",
+      "en": "What did their friends recommend?"
+     },
+     "options": [
+      "Az yakıt tüketen bir araba",
+      "Büyük bir araba",
+      "Kırmızı bir araba"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Sezon sonu indirimi",
+    "en": "End-of-season sale"
+   },
+   "text": "Tom'un kardeşine e-postası:\nSevgili Emma, bugün Sofia ile alışverişe gittim. Mağazalarda sezon sonu indirimi var, bu yüzden her yer kalabalıktı. Sofia geze geze üç saat montlara baktı! Sonunda kırmızı bir mont aldı. Kampanya vardı, ben de bir atkı aldım ve yarı fiyatına ödedim. Satıcı bize \"Güle güle kullanın!\" dedi. Ben 'Güle güle' sadece 'hoşça kal' demek sanıyordum! Sonra bir kafede oturup sıcak çikolata içtik. Yorulduk ama mutluyuz. İstanbul kışı Toronto kışı kadar soğuk değil ama rüzgârı çok sert. Seni çok özledim. Sevgiler, Tom",
+   "translation": {
+    "en": "Tom's email to his sister:\nDear Emma, today I went shopping with Sofia. There's an end-of-season sale in the shops, so it was crowded everywhere. Sofia wandered around looking at coats for three hours! In the end she bought a red coat. There was a special offer, so I bought a scarf too and paid half price. The salesperson said to us, \"Güle güle kullanın!\" I thought 'güle güle' just meant 'goodbye'! Then we sat in a café and drank hot chocolate. We're tired but happy. Istanbul winter isn't as cold as Toronto winter, but the wind is very harsh. I miss you a lot. Love, Tom"
+   },
+   "glossary": [
+    {
+     "tr": "sevgili",
+     "en": "dear"
+    },
+    {
+     "tr": "e-posta",
+     "en": "email"
+    },
+    {
+     "tr": "sonunda",
+     "en": "in the end"
+    },
+    {
+     "tr": "yarı fiyatına",
+     "en": "at half price"
+    },
+    {
+     "tr": "satıcı",
+     "en": "salesperson"
+    },
+    {
+     "tr": "sanmak",
+     "en": "to think (wrongly)"
+    },
+    {
+     "tr": "sıcak çikolata",
+     "en": "hot chocolate"
+    },
+    {
+     "tr": "rüzgâr",
+     "en": "wind"
+    },
+    {
+     "tr": "sert",
+     "en": "harsh, hard"
+    },
+    {
+     "tr": "sevgiler",
+     "en": "love (end of letter)"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia montlara ne kadar baktı?",
+      "en": "How long did Sofia look at coats?"
+     },
+     "options": [
+      "Bir saat",
+      "Üç saat",
+      "Bütün gün"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom atkıyı nasıl ödedi?",
+      "en": "How did Tom pay for the scarf?"
+     },
+     "options": [
+      "Tam fiyatına",
+      "Yarı fiyatına",
+      "Ödemedi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom, 'Güle güle' sadece 'hoşça kal' demek sanıyordu.",
+      "en": "Tom thought 'güle güle' only meant 'goodbye'."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom'a göre İstanbul kışı nasıl?",
+      "en": "What does Tom think of Istanbul winter?"
+     },
+     "options": [
+      "Toronto kışından daha soğuk",
+      "Toronto kışı kadar soğuk değil ama rüzgârlı",
+      "Çok sıcak"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "In a clothes shop"
+   },
+   "task": {
+    "en": "You want to buy a jumper. Ask for your size and colour, try it on, ask for another size and pay."
+   },
+   "live": {
+    "en": "Tutor plays the shop assistant. Include one problem (the colour is sold out, or the size is wrong). End with 'Güle güle giyin!'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "gorevli",
+     "tr": "Hoş geldiniz. Yardımcı olabilir miyim?",
+     "modelAnswer": "Teşekkürler. Bir kazak arıyorum. Mavi renk var mı?"
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Mavi bitti ama yeşil var. Hangi beden?",
+     "modelAnswer": "Küçük beden. Yeşili deneyebilir miyim?"
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Tabii, kabin şurada. Nasıl oldu?",
+     "modelAnswer": "Biraz dar. Orta bedeniniz var mı?"
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Buyurun, orta beden. Kasaya buyurun. Güle güle giyin!",
+     "modelAnswer": "Teşekkür ederim. Kartla ödeyebilir miyim?"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An email about a shopping trip"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an email (6–8 sentences) to a friend about a shopping trip: where you went, what you bought, prices, and how you felt. Use -(y)A … -(y)A or -(y)Ip -(y)Ip once."
+   },
+   "modelAnswer": "Sevgili Ayla, dün yeni kış botları almak için alışveriş merkezine gittim. Geze geze bütün mağazalara baktım. Sonunda kahverengi deri botlar buldum. Önce otuz yedi numarayı denedim ama dar oldu. Otuz sekiz tam oldu. Sezon sonu indirimi vardı, bu yüzden yüzde kırk indirimle aldım. Satıcı \"Güle güle giyin!\" dedi. Çok mutluyum! Sevgiler, Lisa",
+   "selfCheckList": [
+    {
+     "en": "I used a greeting and an ending (Sevgili …, Sevgiler)."
+    },
+    {
+     "en": "I used size or colour words."
+    },
+    {
+     "en": "I used -(y)A … -(y)A or -(y)Ip -(y)Ip once."
+    }
+   ]
+  },
+  {
+   "type": "unitReview",
+   "title": {
+    "en": "Unit 5 review: match the halves"
+   },
+   "check": "automatic",
+   "style": "matching",
+   "pairs": [
+    [
+     "İnciri yıkayıp",
+     "yedim."
+    ],
+    [
+     "Cevizi kırarak",
+     "yeriz."
+    ],
+    [
+     "Düşünmeden",
+     "karar vermem."
+    ],
+    [
+     "Taksiye binmeyip",
+     "yürüdüm."
+    ],
+    [
+     "Koşa koşa",
+     "geldim."
+    ],
+    [
+     "Güle güle",
+     "giyin!"
+    ],
+    [
+     "Hesap",
+     "benden!"
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Look at an online clothes shop in Turkish. Choose three items and write their name, colour, size and price."
+   }
+  }
+ ]
+}

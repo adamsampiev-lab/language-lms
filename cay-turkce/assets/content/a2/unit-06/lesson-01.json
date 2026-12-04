@@ -1,0 +1,730 @@
+{
+ "id": "a2-u06-l01",
+ "level": "A2",
+ "unit": 6,
+ "lesson": 1,
+ "title": {
+  "tr": "Eskişehir'den mektup",
+  "en": "A letter from Eskişehir"
+ },
+ "grammarFocus": [
+  "-(y)Abil: can (ability)",
+  "-(y)AmA: can't",
+  "feelings words"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "When did you last write a letter or a long message? Who to?"
+    },
+    {
+     "en": "How do you feel when you move to a new place?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Collect feeling words: mutlu, üzgün, heyecanlı, yalnız, şaşkın."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "duygu",
+     "en": "feeling"
+    },
+    {
+     "tr": "mutlu",
+     "en": "happy"
+    },
+    {
+     "tr": "üzgün",
+     "en": "sad"
+    },
+    {
+     "tr": "heyecanlı",
+     "en": "excited"
+    },
+    {
+     "tr": "yalnız",
+     "en": "lonely, alone"
+    },
+    {
+     "tr": "şaşkın",
+     "en": "surprised, confused"
+    },
+    {
+     "tr": "kızgın",
+     "en": "angry"
+    },
+    {
+     "tr": "korkmuş",
+     "en": "scared"
+    },
+    {
+     "tr": "sinirli",
+     "en": "nervous, irritable"
+    },
+    {
+     "tr": "özlemek",
+     "en": "to miss"
+    },
+    {
+     "tr": "alışmak",
+     "en": "to get used to"
+    },
+    {
+     "tr": "ev arkadaşı",
+     "en": "flatmate"
+    },
+    {
+     "tr": "yurt",
+     "en": "dormitory"
+    },
+    {
+     "tr": "komşu",
+     "en": "neighbour"
+    },
+    {
+     "tr": "mektup",
+     "en": "letter"
+    },
+    {
+     "tr": "zarf",
+     "en": "envelope"
+    },
+    {
+     "tr": "pul",
+     "en": "stamp"
+    },
+    {
+     "tr": "Sevgili …",
+     "en": "Dear …"
+    },
+    {
+     "tr": "Sevgilerle",
+     "en": "With love"
+    },
+    {
+     "tr": "görüşmek üzere",
+     "en": "see you soon"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Yeni ev, yeni arkadaş",
+    "en": "New flat, new friend"
+   },
+   "setting": {
+    "en": "Elif's first morning in Eskişehir. She shares a flat with Deniz, a university student. They meet in the kitchen."
+   },
+   "lines": [
+    {
+     "speaker": "deniz",
+     "tr": "Günaydın! Sen Elif'sin, değil mi? Ben Deniz.",
+     "en": "Good morning! You're Elif, right? I'm Deniz."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Günaydın Deniz! Memnun oldum. Dün gece geç geldim, seni uyandırmadım umarım.",
+     "en": "Good morning, Deniz! Nice to meet you. I arrived late last night, I hope I didn't wake you."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Hayır, hiç duymadım. Ben deliksiz uyurum! Kahve içebilir misin, yoksa çay mı?",
+     "en": "No, I didn't hear a thing. I sleep like a log! Can you drink coffee, or do you prefer tea?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Çay lütfen. Ben İstanbul'da bir çay bahçesinde çalıştım. Çaysız yaşayamam!",
+     "en": "Tea, please. I worked in a tea garden in Istanbul. I can't live without tea!"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "O zaman çayı sen demleyebilirsin. Ben iyi çay yapamam.",
+     "en": "Then you can brew the tea. I can't make good tea."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Tamam! Bir de sana bir şey sorabilir miyim? Buradan Odunpazarı'na yürüyebilir miyim?",
+     "en": "OK! And can I ask you something? Can I walk to Odunpazarı from here?"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Yürüyebilirsin, yirmi dakika. Ama tramvayla beş dakikada gidebilirsin.",
+     "en": "You can walk, it's twenty minutes. But you can get there in five minutes by tram."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Harika. Biraz heyecanlıyım. İlk iş günüm!",
+     "en": "Great. I'm a bit nervous. It's my first day at work!"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Merak etme, Eskişehir'e çok çabuk alışabilirsin. Burası çok sıcak bir şehir.",
+     "en": "Don't worry, you'll get used to Eskişehir very quickly. It's a very warm city."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ama İstanbul'daki arkadaşlarımı şimdiden özledim.",
+     "en": "But I already miss my friends in Istanbul."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Deniz nasıl uyur?",
+      "en": "How does Deniz sleep?"
+     },
+     "options": [
+      "Çok az",
+      "Deliksiz",
+      "Gürültüyle"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif neden çaysız yaşayamaz?",
+      "en": "Why can't Elif live without tea?"
+     },
+     "options": [
+      "Bir çay bahçesinde çalıştı.",
+      "Kahveyi sevmez.",
+      "Doktoru söyledi."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Deniz çok iyi çay yapabilir.",
+      "en": "Deniz can make very good tea."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Odunpazarı'na tramvayla kaç dakikada gidilir?",
+      "en": "How many minutes does it take to Odunpazarı by tram?"
+     },
+     "options": [
+      "Beş",
+      "Yirmi",
+      "Kırk"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Can and can't: -(y)Abil and -(y)AmA"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Can: -abil / -ebil + tense"
+     },
+     "explanation": {
+      "en": "Verb + -abil / -ebil (after a vowel -yabil / -yebil) + a tense, usually the aorist: -ebilirim = I can."
+     },
+     "table": [
+      [
+       "verb",
+       "ben",
+       "sen",
+       "o"
+      ],
+      [
+       "yap-",
+       "yapabilirim",
+       "yapabilirsin",
+       "yapabilir"
+      ],
+      [
+       "gel-",
+       "gelebilirim",
+       "gelebilirsin",
+       "gelebilir"
+      ],
+      [
+       "yürü-",
+       "yürüyebilirim",
+       "yürüyebilirsin",
+       "yürüyebilir"
+      ],
+      [
+       "demle-",
+       "demleyebilirim",
+       "demleyebilirsin",
+       "demleyebilir"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Tramvayla beş dakikada gidebilirsin.",
+       "en": "You can get there in five minutes by tram."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Can't: -(y)ama / -(y)eme + tense"
+     },
+     "explanation": {
+      "en": "The negative doesn't use -abil. It's -ama / -eme (after a vowel -yama / -yeme), then -m, -zsın, -z … like the negative aorist."
+     },
+     "table": [
+      [
+       "verb",
+       "ben",
+       "sen",
+       "o"
+      ],
+      [
+       "yap-",
+       "yapamam",
+       "yapamazsın",
+       "yapamaz"
+      ],
+      [
+       "gel-",
+       "gelemem",
+       "gelemezsin",
+       "gelemez"
+      ],
+      [
+       "yaşa-",
+       "yaşayamam",
+       "yaşayamazsın",
+       "yaşayamaz"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Çaysız yaşayamam!",
+       "en": "I can't live without tea!"
+      },
+      {
+       "tr": "İyi çay yapamam.",
+       "en": "I can't make good tea."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Past: could / couldn't"
+     },
+     "explanation": {
+      "en": "Use the -dı past: yapabildim (I could, managed to), yapamadım (I couldn't)."
+     },
+     "examples": [
+      {
+       "tr": "Dün gece uyuyamadım.",
+       "en": "I couldn't sleep last night."
+      },
+      {
+       "tr": "Treni yakalayabildim.",
+       "en": "I managed to catch the train."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: can and can't"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Ben üç dil konuş___.",
+     "options": [
+      "abilirim",
+      "amam",
+      "ebilirim"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Deniz iyi çay yap___.",
+     "options": [
+      "emez",
+      "abilir",
+      "amaz"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu çanta çok ağır, taşı___.",
+     "options": [
+      "amam",
+      "yamam",
+      "yemem"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Elif Odunpazarı'na yürü___.",
+     "options": [
+      "yebilir",
+      "yabilir",
+      "ebilir"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Dün gece çok heyecanlıydım, uyu___.",
+     "options": [
+      "amadım",
+      "yemedim",
+      "yamadım"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom artık Türkçe gazete oku___.",
+     "options": [
+      "yabiliyor",
+      "abiliyor",
+      "yebiliyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sen bu akşam gel___ misin?",
+     "options": [
+      "ebilir",
+      "emez",
+      "abilir"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I can't live without tea.'"
+     },
+     "words": [
+      "yaşayamam",
+      "Çaysız"
+     ],
+     "answer": "Çaysız yaşayamam."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Yurtta bir sabah"
+     },
+     "audioFile": "media/a2-u06-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Two new roommates meet in a student dormitory. Ask the student to note where each girl is from and what she studies."
+   },
+   "selfStudyNote": {
+    "en": "Listen and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Helena nereli?",
+      "en": "Where is Helena from?"
+     },
+     "options": [
+      "Denizli",
+      "Frankfurt",
+      "Ankara"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Begüm'ün yolculuğu kaç saat sürdü?",
+      "en": "How long was Begüm's journey?"
+     },
+     "options": [
+      "Dört saat",
+      "Altı saat",
+      "On saat"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Helena Türkiye'de ne kadar kalacak?",
+      "en": "How long will Helena stay in Türkiye?"
+     },
+     "options": [
+      "Dört ay",
+      "Bir yıl",
+      "İki hafta"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Begüm de gelecek yıl Almanya'ya gitmek istiyor.",
+      "en": "Begüm also wants to go to Germany next year."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveOnly",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir aşk şarkısı"
+     },
+     "audioFile": "media/a2-u06-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A well-known Turkish love song. Live class only (music rights). Use it for 'Senden başka … -AmAm' patterns and feelings vocabulary."
+   },
+   "selfStudyNote": {
+    "en": ""
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Sevgili Nar Çay Bahçesi ailem",
+    "en": "My dear Nar Tea Garden family"
+   },
+   "text": "Sevgili Murat Bey, Ayşe Hanım, Sofia, Tom ve Pamuk,\nEskişehir'e geleli bir hafta oldu. Size bu mektubu kafenin penceresinin önünde yazıyorum. İşim çok güzel ama biraz yorucu. Sabah sekizde kafeyi açıyorum ve akşama kadar çalışıyorum. Müşteriler genellikle öğrenci. Onlarla İngilizce de konuşabiliyorum! Ev arkadaşım Deniz çok tatlı ama çay yapamıyor, bu yüzden her sabah çayı ben demliyorum. Akşamları nehir kenarında yürüyorum. Burada kendimi hiç yalnız hissetmiyorum. Ama bazen akşamları sizi çok özlüyorum. Özellikle Murat Bey'in şakalarını ve Pamuk'un mırlamasını… Gelecek ay bir haftalığına İstanbul'a gelebilirim. Bana bir bardak çay ayırın!\nSevgilerle, Elif",
+   "translation": {
+    "en": "Dear Murat Bey, Ayşe Hanım, Sofia, Tom and Pamuk,\nIt's been a week since I came to Eskişehir. I'm writing this letter to you in front of the café window. My job is very nice but a bit tiring. I open the café at eight in the morning and work until the evening. The customers are usually students. I can speak English with them too! My flatmate Deniz is very sweet but she can't make tea, so I brew the tea every morning. In the evenings I walk by the river. I don't feel lonely here at all. But sometimes in the evenings I miss you very much. Especially Murat Bey's jokes and Pamuk's purring… Next month I may come to Istanbul for a week. Save me a glass of tea!\nWith love, Elif"
+   },
+   "glossary": [
+    {
+     "tr": "geleli … oldu",
+     "en": "it's been … since (I) came"
+    },
+    {
+     "tr": "pencere",
+     "en": "window"
+    },
+    {
+     "tr": "yorucu",
+     "en": "tiring"
+    },
+    {
+     "tr": "tatlı",
+     "en": "sweet"
+    },
+    {
+     "tr": "kendini hissetmek",
+     "en": "to feel (oneself)"
+    },
+    {
+     "tr": "özellikle",
+     "en": "especially"
+    },
+    {
+     "tr": "şaka",
+     "en": "joke"
+    },
+    {
+     "tr": "mırlamak",
+     "en": "to purr"
+    },
+    {
+     "tr": "bir haftalığına",
+     "en": "for a week"
+    },
+    {
+     "tr": "ayırmak",
+     "en": "to save, set aside"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif mektubu nerede yazıyor?",
+      "en": "Where is Elif writing the letter?"
+     },
+     "options": [
+      "Evde",
+      "Kafenin penceresinin önünde",
+      "Trende"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kafenin müşterileri genellikle kim?",
+      "en": "Who are the café's customers usually?"
+     },
+     "options": [
+      "Turistler",
+      "Öğrenciler",
+      "Emekliler"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Elif Eskişehir'de kendini çok yalnız hissediyor.",
+      "en": "Elif feels very lonely in Eskişehir."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif gelecek ay ne yapabilir?",
+      "en": "What might Elif do next month?"
+     },
+     "options": [
+      "İstanbul'a gelebilir.",
+      "İşini bırakabilir.",
+      "Taşınabilir."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "What can you do?"
+   },
+   "task": {
+    "en": "Your new flatmate asks what you can and can't do. Answer with -ebilirim / -emem and add a detail."
+   },
+   "live": {
+    "en": "Tutor plays the flatmate. Then the student asks the tutor the same questions."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "deniz",
+     "tr": "Yemek yapabilir misin?",
+     "modelAnswer": "Evet, yapabilirim. Özellikle makarnayı çok iyi yaparım."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Bir müzik aleti çalabilir misin?",
+     "modelAnswer": "Gitar çalabilirim ama piyano çalamam."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Sabah erken kalkabilir misin?",
+     "modelAnswer": "Hayır, erken kalkamam! Saat sekizden önce hiç uyanamam."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Türkçe film izleyebiliyor musun?",
+     "modelAnswer": "Altyazıyla izleyebiliyorum ama altyazısız henüz anlayamıyorum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A letter with my news"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a letter or email (7–9 sentences) to a friend or family member about a new place, job or course. Say how you feel, what you can and can't do yet, and what you miss."
+   },
+   "modelAnswer": "Sevgili Anneciğim, Ankara'daki dil kursum çok güzel gidiyor. Artık Türkçe basit konuşmaları anlayabiliyorum. Markette ve kafede rahatça sipariş verebiliyorum. Ama hâlâ hızlı konuşan insanları anlayamıyorum. Ev arkadaşlarım çok iyi, kendimi yalnız hissetmiyorum. Ama senin yemeklerini çok özledim! Yaz tatilinde eve gelebilirim. Sevgilerle, Marta",
+   "selfCheckList": [
+    {
+     "en": "I used Sevgili … and Sevgilerle."
+    },
+    {
+     "en": "I used -(y)abil- at least twice."
+    },
+    {
+     "en": "I used -(y)ama- / -(y)eme- at least once."
+    },
+    {
+     "en": "I said how I feel."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write a real message in Turkish to someone you miss (you don't have to send it!). Use at least 3 feeling words."
+   }
+  }
+ ]
+}

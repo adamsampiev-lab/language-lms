@@ -1,0 +1,34 @@
+{
+ "id": "c1-u03",
+ "level": "C1",
+ "unit": 3,
+ "title": {
+  "tr": "Kelimelerin Büyülü Dünyası",
+  "en": "The Magic World of Words"
+ },
+ "summary": {
+  "en": "Hatice Nine starts answering every question with a proverb, and the café turns into a word workshop. The friends explore idioms, meet an old folk singer, and Tom finds love letters in the loft. Use proverbs and idioms naturally, build complex participle clauses and write with metaphor."
+ },
+ "canDo": [
+  {
+   "en": "I can use and explain common proverbs and idioms."
+  },
+  {
+   "en": "I can build complex participle clauses (-(y)An, -DIk, -(y)AcAk) in formal writing."
+  },
+  {
+   "en": "I can describe a person's skill or legacy in a written profile."
+  },
+  {
+   "en": "I can use similes and metaphors (-cAsInA, -mIşçAsInA, sanki … gibi)."
+  },
+  {
+   "en": "I can write a short literary piece or love letter."
+  }
+ ],
+ "lessons": [
+  "c1-u03-l01",
+  "c1-u03-l02",
+  "c1-u03-l03"
+ ]
+}

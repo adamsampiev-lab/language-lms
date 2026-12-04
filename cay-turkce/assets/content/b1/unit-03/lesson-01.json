@@ -1,0 +1,588 @@
+{
+ "id": "b1-u03-l01",
+ "level": "B1",
+ "unit": 3,
+ "lesson": 1,
+ "title": {
+  "tr": "Keşke…",
+  "en": "If only …"
+ },
+ "grammarFocus": [
+  "wish -sA: keşke + -sa / -se",
+  "regret -sAydI: keşke + -saydı / -seydi"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What was the most stressful exam of your life?"
+    },
+    {
+     "en": "Finish the sentence in your language: 'If only I …'"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Listen to the student's exam story. Note one wish and one regret to rephrase later with keşke."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "sınav",
+     "en": "exam"
+    },
+    {
+     "tr": "sınava girmek",
+     "en": "to sit an exam"
+    },
+    {
+     "tr": "sonuç",
+     "en": "result"
+    },
+    {
+     "tr": "puan",
+     "en": "score"
+    },
+    {
+     "tr": "geçmek",
+     "en": "to pass"
+    },
+    {
+     "tr": "kalmak",
+     "en": "to fail (an exam)"
+    },
+    {
+     "tr": "heyecanlı",
+     "en": "excited, nervous"
+    },
+    {
+     "tr": "endişeli",
+     "en": "worried"
+    },
+    {
+     "tr": "stres",
+     "en": "stress"
+    },
+    {
+     "tr": "hazırlanmak",
+     "en": "to prepare"
+    },
+    {
+     "tr": "kazanmak",
+     "en": "to win, get into (a school)"
+    },
+    {
+     "tr": "yüksek lisans",
+     "en": "master's degree"
+    },
+    {
+     "tr": "burs",
+     "en": "scholarship"
+    },
+    {
+     "tr": "keşke",
+     "en": "if only, I wish"
+    },
+    {
+     "tr": "dilek",
+     "en": "wish"
+    },
+    {
+     "tr": "pişman olmak",
+     "en": "to regret"
+    },
+    {
+     "tr": "hayal kurmak",
+     "en": "to daydream"
+    },
+    {
+     "tr": "sabahı zor etmek",
+     "en": "to be unable to wait for morning"
+    },
+    {
+     "tr": "şans",
+     "en": "luck"
+    },
+    {
+     "tr": "şansı yaver gitmek",
+     "en": "to be lucky"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Sonuçlar açıklanıyor",
+    "en": "The results are announced"
+   },
+   "setting": {
+    "en": "Sofia took a Turkish exam for a master's scholarship. The results come out today at noon. She is at the tea garden with Tom."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Saat on bire beş var. Keşke saat on iki olsa!",
+     "en": "It's five to eleven. I wish it were twelve!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Sakin ol. Bir çay iç, biraz konuşalım.",
+     "en": "Calm down. Have a tea, let's talk a bit."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Keşke dün gece biraz uyusaydım. Sabahı zor ettim.",
+     "en": "If only I had slept a bit last night. I couldn't wait for morning."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Sınav nasıl geçti?",
+     "en": "How did the exam go?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Okuma çok iyiydi ama yazmada bir hata yaptım. Keşke \"-iyordu\" yerine \"-di\" yazsaydım!",
+     "en": "Reading was very good but I made a mistake in writing. If only I had written \"-di\" instead of \"-iyordu\"!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bir hata için kimse sınavdan kalmaz.",
+     "en": "Nobody fails an exam for one mistake."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Keşke ben de genç olsam, ben de yüksek lisans yapsam.",
+     "en": "I wish I were young too, and could do a master's."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ayşe, sen otuz yıl öğretmenlik yaptın! Bütün mahalleye ders verdin.",
+     "en": "Ayşe, you were a teacher for thirty years! You taught the whole neighbourhood."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Saat on iki! Bakıyorum… Doksan iki puan! Kazandım! Burs da var!",
+     "en": "It's twelve! I'm looking… Ninety-two points! I got in! And there's a scholarship!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Gördün mü? Keşke bu kadar endişelenmeseydin!",
+     "en": "See? If only you hadn't worried so much!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Keşke herkes burada olsa. Elif'i hemen arıyorum!",
+     "en": "I wish everyone were here. I'm calling Elif right away!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sonuçlar ne zaman açıklanıyor?",
+      "en": "When are the results announced?"
+     },
+     "options": [
+      "Saat on ikide",
+      "Saat on birde",
+      "Akşam"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia dün gece neden pişman?",
+      "en": "What does Sofia regret about last night?"
+     },
+     "options": [
+      "Uyumadı",
+      "Çok yemek yedi",
+      "Ders çalışmadı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Sofia sınavın yazma bölümünde bir hata yaptı.",
+      "en": "Sofia made a mistake in the writing part."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayşe Hanım ne diliyor?",
+      "en": "What does Ayşe Hanım wish?"
+     },
+     "options": [
+      "Genç olmayı",
+      "Zengin olmayı",
+      "Tatile gitmeyi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia kaç puan aldı?",
+      "en": "What score did Sofia get?"
+     },
+     "options": [
+      "Doksan iki",
+      "Seksen iki",
+      "Yetmiş iki"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Wishes and regrets with keşke"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Wish about now or the future: -sa / -se"
+     },
+     "explanation": {
+      "en": "Verb + -sa / -se + person ending. Often with keşke. The person endings are -m, -n, -, -k, -nız, -lar."
+     },
+     "table": [
+      [
+       "person",
+       "ol-",
+       "gel-"
+      ],
+      [
+       "ben",
+       "olsam",
+       "gelsem"
+      ],
+      [
+       "sen",
+       "olsan",
+       "gelsen"
+      ],
+      [
+       "o",
+       "olsa",
+       "gelse"
+      ],
+      [
+       "biz",
+       "olsak",
+       "gelsek"
+      ],
+      [
+       "siz",
+       "olsanız",
+       "gelseniz"
+      ],
+      [
+       "onlar",
+       "olsalar",
+       "gelseler"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Keşke saat on iki olsa!",
+       "en": "I wish it were twelve o'clock!"
+      },
+      {
+       "tr": "Keşke tatilde olsak.",
+       "en": "I wish we were on holiday."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Regret about the past: -saydı / -seydi"
+     },
+     "explanation": {
+      "en": "Verb + -sa + -ydı + person ending: keşke gelseydim (if only I had come)."
+     },
+     "table": [
+      [
+       "person",
+       "uyu-",
+       "git-"
+      ],
+      [
+       "ben",
+       "uyusaydım",
+       "gitseydim"
+      ],
+      [
+       "sen",
+       "uyusaydın",
+       "gitseydin"
+      ],
+      [
+       "o",
+       "uyusaydı",
+       "gitseydi"
+      ],
+      [
+       "biz",
+       "uyusaydık",
+       "gitseydik"
+      ],
+      [
+       "siz",
+       "uyusaydınız",
+       "gitseydiniz"
+      ],
+      [
+       "onlar",
+       "uyusaydılar",
+       "gitseydiler"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Keşke dün gece uyusaydım.",
+       "en": "If only I had slept last night."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negative"
+     },
+     "explanation": {
+      "en": "Add -ma / -me before -sa: keşke gitmesem (I wish I didn't have to go), keşke endişelenmeseydin (if only you hadn't worried)."
+     },
+     "examples": [
+      {
+       "tr": "Keşke o kadar çok yemeseydim.",
+       "en": "If only I hadn't eaten so much."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "With nouns and adjectives"
+     },
+     "explanation": {
+      "en": "Use olsa / olsaydı: keşke zengin olsam (I wish I were rich), keşke orada olsaydın (I wish you had been there)."
+     },
+     "examples": [
+      {
+       "tr": "Keşke daha çok zamanım olsa.",
+       "en": "I wish I had more time."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: keşke"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Keşke bugün hava güzel ___.",
+     "options": [
+      "olsa",
+      "olacak",
+      "oldu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Keşke dün akşam erken ___.",
+     "options": [
+      "yatsam",
+      "yatıyorum",
+      "yatsaydım"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Keşke sen de bizimle ___. Çok eğlendik!",
+     "options": [
+      "gelseydin",
+      "geliyorsun",
+      "gelsen"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Keşke daha çok zamanım ___.",
+     "options": [
+      "olsa",
+      "oluyor",
+      "olsaydı mı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Keşke o pastayı ___. Şimdi midem ağrıyor.",
+     "options": [
+      "yemeseydim",
+      "yemesem mi",
+      "yesem"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sınavı geçti, bir de ___ aldı.",
+     "options": [
+      "dilek",
+      "burs",
+      "stres"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sınavdan bir gece önce hiç uyuyamadım, sabahı ___.",
+     "options": [
+      "hayal kurdum",
+      "zor ettim",
+      "geçtim"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I wish I spoke Turkish very well.'"
+     },
+     "words": [
+      "iyi",
+      "Keşke",
+      "çok",
+      "Türkçe",
+      "konuşsam"
+     ],
+     "answer": "Keşke çok iyi Türkçe konuşsam."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Sınav sonucu belli oldu"
+     },
+     "audioFile": "media/b1-u03-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A family waits in front of the computer for a university exam result. No transcript is available. Before listening, teach 'gözünü ayırmamak' and 'sabahı zor etmek'. Ask: who is waiting, how do they feel, what is the result?"
+   },
+   "selfStudyNote": {
+    "en": "Listen to a family waiting for an exam result. Answer for yourself: Who is waiting? How do they feel? Is the news good or bad?"
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Wishes and regrets"
+   },
+   "task": {
+    "en": "Talk about three wishes (now / future) and two regrets (past). Then ask your tutor the same questions."
+   },
+   "live": {
+    "en": "Ask 'Neden?' after every wish. Correct -sa vs -saydı. Finish with 'Keşke bu ders hiç bitmese!'"
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Şu anda ne istiyorsun?",
+     "modelAnswer": "Keşke şu anda bir sahilde olsam ve kitap okusam."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Hangi dili öğrenmek isterdin?",
+     "modelAnswer": "Keşke Japonca bilsem. Japonya'ya gitmeyi çok istiyorum."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Geçmişte pişman olduğun bir şey var mı?",
+     "modelAnswer": "Keşke üniversitede daha çok seyahat etseydim. O zaman zamanım vardı."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My wish list"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write five wishes and three regrets. Give a reason for each one."
+   },
+   "modelAnswer": "Keşke daha büyük bir evim olsa, çünkü kitaplarıma yer yok. Keşke her gün bir saat spor yapsam. Keşke ailem yakınımda yaşasa. Keşke Türkçeyi çocukken öğrenseydim, çünkü o zaman çok kolaydı. Keşke geçen yaz İstanbul'a gitseydim. Arkadaşlarım gitti, ben gitmedim!",
+   "selfCheckList": [
+    {
+     "en": "I wrote five wishes with -sa / -se."
+    },
+    {
+     "en": "I wrote three regrets with -saydı / -seydi."
+    },
+    {
+     "en": "I gave a reason for each."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write a 'keşke' message to a friend about something you missed together (a party, a trip, a dinner)."
+   }
+  }
+ ]
+}

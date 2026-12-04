@@ -1,0 +1,669 @@
+{
+ "id": "b1-u07-l02",
+ "level": "B1",
+ "unit": 7,
+ "lesson": 2,
+ "title": {
+  "tr": "Hayat bayram olsa",
+  "en": "If only life were a holiday"
+ },
+ "grammarFocus": [
+  "-DIk in more positions: the place / time / way I …",
+  "bayram vocabulary and wishes"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What is the biggest holiday in your country? What do people do?"
+    },
+    {
+     "en": "What do you know about bayram in Türkiye?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Introduce Ramazan Bayramı (Şeker Bayramı) and Kurban Bayramı and the greeting 'Bayramınız kutlu olsun!'."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "bayram",
+     "en": "religious holiday, festival"
+    },
+    {
+     "tr": "Ramazan Bayramı",
+     "en": "Ramadan Feast"
+    },
+    {
+     "tr": "Şeker Bayramı",
+     "en": "Sugar Feast (another name)"
+    },
+    {
+     "tr": "Kurban Bayramı",
+     "en": "Feast of the Sacrifice"
+    },
+    {
+     "tr": "arife",
+     "en": "eve of a holiday"
+    },
+    {
+     "tr": "oruç tutmak",
+     "en": "to fast"
+    },
+    {
+     "tr": "bayramlık",
+     "en": "new holiday clothes"
+    },
+    {
+     "tr": "el öpmek",
+     "en": "to kiss someone's hand (as respect)"
+    },
+    {
+     "tr": "harçlık",
+     "en": "pocket money"
+    },
+    {
+     "tr": "ikram etmek",
+     "en": "to offer (food, drink)"
+    },
+    {
+     "tr": "misafir",
+     "en": "guest"
+    },
+    {
+     "tr": "akraba",
+     "en": "relative"
+    },
+    {
+     "tr": "ziyaret etmek",
+     "en": "to visit"
+    },
+    {
+     "tr": "küsmek",
+     "en": "to stop talking to someone (after a quarrel)"
+    },
+    {
+     "tr": "barışmak",
+     "en": "to make up"
+    },
+    {
+     "tr": "fakir",
+     "en": "poor"
+    },
+    {
+     "tr": "yardım etmek",
+     "en": "to help"
+    },
+    {
+     "tr": "bayramınız kutlu olsun",
+     "en": "happy holiday"
+    },
+    {
+     "tr": "iyi bayramlar",
+     "en": "happy holiday"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Tom'un ilk bayramı",
+    "en": "Tom's first bayram"
+   },
+   "setting": {
+    "en": "It's the first morning of Ramazan Bayramı. Tom is visiting Murat Bey and Ayşe Hanım at home for the first time."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Bayramınız kutlu olsun!",
+     "en": "Happy bayram!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Senin de bayramın kutlu olsun, oğlum! Gel, otur. Kahvaltıyı senin geleceğin saate göre hazırladım.",
+     "en": "Happy bayram to you too, son! Come, sit down. I prepared breakfast for the time you were coming."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Murat Bey, elinizi öpebilir miyim? Sofia bana nasıl yapıldığını gösterdi.",
+     "en": "Murat Bey, may I kiss your hand? Sofia showed me how it's done."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Tabii! Bak, öptükten sonra elimi alnına koyuyorsun. Aferin! Al, bu da senin harçlığın.",
+     "en": "Of course! Look, after you kiss it you put my hand to your forehead. Well done! Here, and this is your pocket money."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Harçlık mı? Ben yirmi sekiz yaşındayım!",
+     "en": "Pocket money? I'm twenty-eight!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bayramda yaş önemli değil. Benim gözümde hâlâ bahçeye ilk geldiğin günkü çocuksun.",
+     "en": "At bayram age doesn't matter. In my eyes you're still the boy you were the day you first came to the garden."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Bu baklava annemin bana öğrettiği tariften. Bütün bir ay oruç tuttuğumuz için bayramda bol tatlı yeriz.",
+     "en": "This baklava is from the recipe my mother taught me. Because we fasted for a whole month, we eat lots of sweets at bayram."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Çocukların \"Şeker Bayramı\" demesinin nedeni bu mu?",
+     "en": "Is that why children call it the \"Sugar Feast\"?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Evet. Kapıya gelen çocuklara şeker ve çikolata ikram ederiz. Ayrıca küs olan insanlar bayramda barışır.",
+     "en": "Yes. We offer sweets and chocolate to the children who come to the door. And people who aren't speaking to each other make up at bayram."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Mesela ben ve karşıdaki kahveci Hasan. Bir yıldır küsüz. Bugün gidip barışacağız.",
+     "en": "For example me and Hasan, the coffee man opposite. We haven't spoken for a year. Today we're going to go and make up."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Neden küstünüz?",
+     "en": "Why did you stop talking?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Hatırlamıyorum! Ama onun yaptığı çay benimkinden kötü, onu biliyorum.",
+     "en": "I don't remember! But the tea he makes is worse than mine, that I know."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom bayram sabahı nereye gitti?",
+      "en": "Where did Tom go on the morning of bayram?"
+     },
+     "options": [
+      "Murat Bey ile Ayşe Hanım'ın evine",
+      "Camiye",
+      "Çay bahçesine"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "El öptükten sonra ne yapılır?",
+      "en": "What do you do after kissing the hand?"
+     },
+     "options": [
+      "El alna konur",
+      "El sıkılır",
+      "Sarılınır"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey Tom'a harçlık verdi.",
+      "en": "Murat Bey gave Tom pocket money."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çocuklar neden 'Şeker Bayramı' diyor?",
+      "en": "Why do children say 'Sugar Feast'?"
+     },
+     "options": [
+      "Şeker ve tatlı ikram edildiği için",
+      "Şeker fabrikasında kutlandığı için",
+      "Kısa olduğu için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey bugün ne yapacak?",
+      "en": "What will Murat Bey do today?"
+     },
+     "options": [
+      "Kahveci Hasan'la barışacak",
+      "Tatile gidecek",
+      "Bahçeyi kapatacak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "-DIk for places, times and ways"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Time and place"
+     },
+     "explanation": {
+      "en": "-DIk + possessive also describes the time, place or way: geldiğin gün (the day you came), oturduğumuz ev (the house we live in), yaptığı şekilde (the way she does)."
+     },
+     "examples": [
+      {
+       "tr": "Bahçeye ilk geldiğin gün",
+       "en": "the day you first came to the garden"
+      },
+      {
+       "tr": "Doğduğum şehir",
+       "en": "the city I was born in"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Subject with genitive"
+     },
+     "explanation": {
+      "en": "If the subject is a noun, it takes the genitive: annemin öğrettiği tarif (the recipe my mother taught), Hasan'ın yaptığı çay (the tea Hasan makes)."
+     },
+     "examples": [
+      {
+       "tr": "Annemin bana öğrettiği tarif",
+       "en": "the recipe my mother taught me"
+      },
+      {
+       "tr": "Onun yaptığı çay benimkinden kötü.",
+       "en": "The tea he makes is worse than mine."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negative"
+     },
+     "explanation": {
+      "en": "-mAdIk: görmediğim film (the film I haven't seen), tanımadığım insanlar (people I don't know)."
+     },
+     "examples": [
+      {
+       "tr": "Bayramda çalınmadık kapı kalmaz.",
+       "en": "At bayram there's no door left unknocked."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Bayram wishes"
+     },
+     "explanation": {
+      "en": "Bayramınız kutlu olsun! / İyi bayramlar! Answer: Sizin de! / Sizin de bayramınız kutlu olsun!"
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -DIk"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bu, ___ ev. Yirmi yıldır burada oturuyoruz.",
+     "options": [
+      "oturan",
+      "oturacak",
+      "oturduğumuz"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bahçeye ilk ___ günü hatırlıyor musun?",
+     "options": [
+      "gelen",
+      "gelecek mi",
+      "geldiğin"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Annemin ___ baklava çok güzel.",
+     "options": [
+      "yapan",
+      "yaptığı",
+      "yaptığım"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bayramda ___ insanlar barışır.",
+     "options": [
+      "küsecek mi",
+      "küs olan",
+      "küstüğü"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hiç ___ bir şehre gitmek istiyorum.",
+     "options": [
+      "görmediğim",
+      "görmüyorum",
+      "görmeyen"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bayramdan bir önceki güne ___ denir.",
+     "options": [
+      "harçlık",
+      "bayramlık",
+      "arife"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çocuklara bayramda verilen paraya ___ denir.",
+     "options": [
+      "harçlık",
+      "maaş",
+      "kira"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'This is the city where I was born.'"
+     },
+     "words": [
+      "doğduğum",
+      "Burası",
+      "şehir"
+     ],
+     "answer": "Burası doğduğum şehir."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Şeker gibi bir bayram"
+     },
+     "audioFile": "media/b1-u07-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A speaker remembers the Ramazan Bayramı of their childhood. Before listening, ask the student what they remember from the dialogue. After listening, list the bayram traditions in order (arife, morning, visits)."
+   },
+   "selfStudyNote": {
+    "en": "Listen to someone's memories of bayram and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bayramdan bir önceki güne ne denir?",
+      "en": "What is the day before the holiday called?"
+     },
+     "options": [
+      "Arife günü",
+      "Pazar günü",
+      "Tatil günü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Müslümanlar bayrama kadar ne kadar oruç tutar?",
+      "en": "How long do Muslims fast before the holiday?"
+     },
+     "options": [
+      "Bir ay",
+      "Bir hafta",
+      "Üç gün"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çocuklara bayram için ne alınır?",
+      "en": "What is bought for children for the holiday?"
+     },
+     "options": [
+      "Bayramlık giysiler",
+      "Bisiklet",
+      "Kitap"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Bayramda küs insanlar barıştırılır.",
+      "en": "At bayram, people who aren't speaking are made to make up."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Bayram mesajları",
+    "en": "Bayram messages"
+   },
+   "text": "Murat Bey'den bahçenin WhatsApp grubuna: \"Sevgili Nar ailesi, Ramazan Bayramınız kutlu olsun! Bayramın ikinci günü bahçede herkese ücretsiz çay ve tatlı var. Gelemeyen komşularımıza da tatlı göndereceğiz.\"\nElif'ten: \"İyi bayramlar canım ailem! Eskişehir'den hepinize sarılıyorum. Ayşe Hanım'ın baklavasını çok özledim. Benim için de bir tabak ayırın!\"\nCan'dan: \"Herkese iyi bayramlar! Derneğimizin topladığı bayram yardımları bugün dağıtıldı. Yardım eden herkese teşekkürler.\"\nTom'dan: \"Bu benim Türkiye'de geçirdiğim ilk gerçek bayram. Aldığım ilk harçlığı hiç harcamayacağım, saklayacağım! Bir de… Murat Bey ile Hasan Usta barıştı! Fotoğrafı ekte.\"",
+   "translation": {
+    "en": "From Murat Bey to the garden's WhatsApp group: \"Dear Nar family, happy Ramazan Bayramı! On the second day of the holiday there is free tea and dessert for everyone in the garden. We will also send dessert to the neighbours who can't come.\"\nFrom Elif: \"Happy bayram, my dear family! I'm hugging you all from Eskişehir. I really miss Ayşe Hanım's baklava. Save a plate for me too!\"\nFrom Can: \"Happy bayram to everyone! The holiday donations our association collected were distributed today. Thank you to everyone who helped.\"\nFrom Tom: \"This is the first real bayram I've spent in Türkiye. I'll never spend the first pocket money I got, I'll keep it! And… Murat Bey and Hasan Usta made up! Photo attached.\""
+   },
+   "glossary": [
+    {
+     "tr": "grup",
+     "en": "group"
+    },
+    {
+     "tr": "ücretsiz",
+     "en": "free"
+    },
+    {
+     "tr": "göndermek",
+     "en": "to send"
+    },
+    {
+     "tr": "sarılmak",
+     "en": "to hug"
+    },
+    {
+     "tr": "ayırmak",
+     "en": "to save, set aside"
+    },
+    {
+     "tr": "yardım",
+     "en": "donation, aid"
+    },
+    {
+     "tr": "dağıtmak",
+     "en": "to distribute"
+    },
+    {
+     "tr": "harcamak",
+     "en": "to spend"
+    },
+    {
+     "tr": "saklamak",
+     "en": "to keep"
+    },
+    {
+     "tr": "ekte",
+     "en": "attached"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bayramın ikinci günü bahçede ne var?",
+      "en": "What is there in the garden on the second day of the holiday?"
+     },
+     "options": [
+      "Ücretsiz çay ve tatlı",
+      "Konser",
+      "Pazar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif neyi özledi?",
+      "en": "What does Elif miss?"
+     },
+     "options": [
+      "Ayşe Hanım'ın baklavasını",
+      "Pamuk'u",
+      "Kadıköy'ü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Can'ın derneği bayram yardımlarını dağıttı.",
+      "en": "Can's association distributed the holiday donations."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom harçlığıyla ne yapacak?",
+      "en": "What will Tom do with his pocket money?"
+     },
+     "options": [
+      "Saklayacak",
+      "Kitap alacak",
+      "Çay ısmarlayacak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A holiday you love"
+   },
+   "task": {
+    "en": "Describe a holiday from your country: what people do, eat and say. Compare it with bayram."
+   },
+   "live": {
+    "en": "Ask: 'Bayramda en çok neyi beğendin?', 'Sizin ülkenizde de büyüklere saygı için yaptığınız bir şey var mı?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "ayse",
+     "tr": "Senin ülkende en büyük bayram hangisi?",
+     "modelAnswer": "Bizde en büyük bayram Noel. Bütün aile bir araya gelir."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Noelde yediğiniz özel bir yemek var mı?",
+     "modelAnswer": "Evet, büyükannemin yaptığı hindi. Bütün gün fırında pişer."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Bayram hakkında en çok neyi beğendin?",
+     "modelAnswer": "Küs insanların barışmasını çok beğendim. Bizde böyle bir gelenek yok."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A holiday message"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write two holiday messages (3–4 sentences each): one to a Turkish friend for bayram and one to your family for a holiday in your country. Use -dık at least twice."
+   },
+   "modelAnswer": "Sevgili Murat Bey ve Ayşe Hanım, Ramazan Bayramınız kutlu olsun! Geçen yıl evinizde geçirdiğim bayramı hiç unutmayacağım. Bana öğrettiğiniz el öpme geleneğini ailemle de paylaştım. Sevgilerimle, Tom",
+   "selfCheckList": [
+    {
+     "en": "I used a correct bayram wish."
+    },
+    {
+     "en": "I used -dık at least twice."
+    },
+    {
+     "en": "My message is warm and polite."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find out the dates of the next Ramazan Bayramı and Kurban Bayramı. Write one sentence about each."
+   }
+  }
+ ]
+}

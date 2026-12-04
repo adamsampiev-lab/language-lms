@@ -1,0 +1,703 @@
+{
+ "id": "a2-u04-l01",
+ "level": "A2",
+ "unit": 4,
+ "lesson": 1,
+ "title": {
+  "tr": "Antik kentte bir gün",
+  "en": "A day in an ancient city"
+ },
+ "grammarFocus": [
+  "-mAk / -mA / -Iş (verbal nouns)",
+  "-mAyI sevmek, -mAk istemek"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which historical places have you visited? Which one did you like most?"
+    },
+    {
+     "en": "Do you like museums? Why or why not?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Model answers with 'Müzeleri gezmeyi severim / sevmem'."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "tarih",
+     "en": "history"
+    },
+    {
+     "tr": "tarihî",
+     "en": "historical"
+    },
+    {
+     "tr": "antik kent",
+     "en": "ancient city"
+    },
+    {
+     "tr": "müze",
+     "en": "museum"
+    },
+    {
+     "tr": "kalıntı",
+     "en": "ruin, remains"
+    },
+    {
+     "tr": "tapınak",
+     "en": "temple"
+    },
+    {
+     "tr": "tiyatro",
+     "en": "theatre"
+    },
+    {
+     "tr": "kütüphane",
+     "en": "library"
+    },
+    {
+     "tr": "giriş",
+     "en": "entrance"
+    },
+    {
+     "tr": "çıkış",
+     "en": "exit"
+    },
+    {
+     "tr": "bilet gişesi",
+     "en": "ticket office"
+    },
+    {
+     "tr": "rehber",
+     "en": "guide"
+    },
+    {
+     "tr": "gezmek",
+     "en": "to visit, wander around"
+    },
+    {
+     "tr": "fotoğraf çekmek",
+     "en": "to take photos"
+    },
+    {
+     "tr": "yasak",
+     "en": "forbidden"
+    },
+    {
+     "tr": "ücretsiz",
+     "en": "free of charge"
+    },
+    {
+     "tr": "kuruluş",
+     "en": "founding"
+    },
+    {
+     "tr": "yüzyıl",
+     "en": "century"
+    },
+    {
+     "tr": "yıkılmak",
+     "en": "to collapse"
+    },
+    {
+     "tr": "deprem",
+     "en": "earthquake"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Tom'un ailesi geliyor",
+    "en": "Tom's family is coming"
+   },
+   "setting": {
+    "en": "Tom's parents are visiting from Canada next week. Tom asks his friends for ideas."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Annemle babam gelecek hafta geliyor. Onları nereye götürmeliyim?",
+     "en": "My mum and dad are coming next week. Where should I take them?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Neleri sever onlar?",
+     "en": "What do they like?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Babam tarihî yerleri gezmeyi çok sever. Annem ise yürümeyi pek sevmez.",
+     "en": "My dad loves visiting historical places. My mum, on the other hand, doesn't really like walking."
+    },
+    {
+     "speaker": "murat",
+     "tr": "O zaman Efes! Hem tarih hem de güzel yemekler var.",
+     "en": "Then Ephesus! There's both history and good food."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ama Efes'i gezmek çok yürüyüş demek. Girişten çıkışa kadar üç kilometre.",
+     "en": "But visiting Ephesus means a lot of walking. It's three kilometres from the entrance to the exit."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Annen için golf arabası var. Arabaya binmek ücretsiz değil ama çok rahat.",
+     "en": "There's a golf cart for your mum. Riding it isn't free, but it's very comfortable."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Süper! Fotoğraf çekmek serbest mi?",
+     "en": "Super! Is taking photos allowed?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Tabii. Ama kalıntılara dokunmak yasak!",
+     "en": "Of course. But touching the ruins is forbidden!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sabah erken gitmek lazım. Öğleden sonra çok sıcak oluyor.",
+     "en": "You need to go early in the morning. In the afternoon it gets very hot."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Teşekkürler arkadaşlar. Babam Efes'i görmeyi yıllardır istiyordu.",
+     "en": "Thanks, friends. My dad has wanted to see Ephesus for years."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom'un babası neyi sever?",
+      "en": "What does Tom's father like?"
+     },
+     "options": [
+      "Tarihî yerleri gezmeyi",
+      "Alışveriş yapmayı",
+      "Denize girmeyi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom'un annesi yürümeyi çok sever.",
+      "en": "Tom's mother loves walking."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Efes'te ne yasak?",
+      "en": "What is forbidden at Ephesus?"
+     },
+     "options": [
+      "Fotoğraf çekmek",
+      "Kalıntılara dokunmak",
+      "Su içmek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Efes'e ne zaman gitmek lazım?",
+      "en": "When should you go to Ephesus?"
+     },
+     "options": [
+      "Sabah erken",
+      "Öğleden sonra",
+      "Gece"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Verbs as nouns: -mAk, -mA, -Iş"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-mak / -mek: the whole action"
+     },
+     "explanation": {
+      "en": "The dictionary form works like a noun: 'to visit' = 'visiting'. Use it with istemek, lazım, gerek, yasak, serbest, kolay, zor."
+     },
+     "examples": [
+      {
+       "tr": "Efes'i görmek istiyorum.",
+       "en": "I want to see Ephesus."
+      },
+      {
+       "tr": "Kalıntılara dokunmak yasak.",
+       "en": "Touching the ruins is forbidden."
+      },
+      {
+       "tr": "Erken gitmek lazım.",
+       "en": "You need to go early."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-ma / -me + case endings"
+     },
+     "explanation": {
+      "en": "When the verb needs a case ending (with sevmek, başlamak, unutmak …), use -ma / -me + -yı / -yi, -ya / -ye, -dan / -den."
+     },
+     "table": [
+      [
+       "verb",
+       "with sevmek (-yI)",
+       "with başlamak (-yA)"
+      ],
+      [
+       "gez-",
+       "gezmeyi severim",
+       "gezmeye başladım"
+      ],
+      [
+       "yürü-",
+       "yürümeyi severim",
+       "yürümeye başladım"
+      ],
+      [
+       "oku-",
+       "okumayı severim",
+       "okumaya başladım"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Annem yürümeyi sevmez.",
+       "en": "My mum doesn't like walking."
+      },
+      {
+       "tr": "Türkçe öğrenmeye geçen yıl başladım.",
+       "en": "I started learning Turkish last year."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-ış / -iş / -uş / -üş: the way or a single act"
+     },
+     "explanation": {
+      "en": "Many -Iş words are everyday nouns. Learn them as vocabulary."
+     },
+     "table": [
+      [
+       "verb",
+       "noun",
+       "meaning"
+      ],
+      [
+       "gir-",
+       "giriş",
+       "entrance"
+      ],
+      [
+       "çık-",
+       "çıkış",
+       "exit"
+      ],
+      [
+       "kur-",
+       "kuruluş",
+       "founding"
+      ],
+      [
+       "yürü-",
+       "yürüyüş",
+       "walk"
+      ],
+      [
+       "alışveriş",
+       "alışveriş",
+       "shopping"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: verbal nouns"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Babam tarihî yerleri gez___ sever.",
+     "options": [
+      "mesi",
+      "meyi",
+      "mek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Burada fotoğraf çek___ yasak mı?",
+     "options": [
+      "meye",
+      "mek",
+      "meyi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Türkçe öğren___ başladım.",
+     "options": [
+      "mek",
+      "meye",
+      "meyi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Annem uzun yürüyüş yap___ sevmez.",
+     "options": [
+      "maya",
+      "mayı",
+      "mak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Müzeye ___ ücretsiz. Bilet almıyoruz.",
+     "options": [
+      "girmeyi",
+      "girişi",
+      "girmek"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Otoparkın ___ nerede? Çıkmak istiyoruz.",
+     "options": [
+      "çıkmayı",
+      "çıkmak",
+      "çıkışı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Efes'i gör___ istiyorum.",
+     "options": [
+      "meye",
+      "mek",
+      "meyi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Touching the ruins is forbidden.'"
+     },
+     "words": [
+      "dokunmak",
+      "yasak",
+      "Kalıntılara"
+     ],
+     "answer": "Kalıntılara dokunmak yasak."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir anma töreni"
+     },
+     "audioFile": "media/a2-u04-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A TV news report about a remembrance ceremony at Gallipoli. Teach 'anma töreni' (remembrance ceremony) before listening."
+   },
+   "selfStudyNote": {
+    "en": "Listen and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tören nerede yapıldı?",
+      "en": "Where was the ceremony held?"
+     },
+     "options": [
+      "İstanbul'da",
+      "Gelibolu'da",
+      "Ankara'da"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tören saat kaçta başladı?",
+      "en": "What time did the ceremony start?"
+     },
+     "options": [
+      "05.30'da",
+      "09.00'da",
+      "12.00'de"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "İnsanlar gece uyku tulumlarında beklediler.",
+      "en": "People waited overnight in sleeping bags."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tören sonunda ne yaptılar?",
+      "en": "What did they do at the end of the ceremony?"
+     },
+     "options": [
+      "Denize çiçek bıraktılar.",
+      "Şarkı söylediler.",
+      "Yemek yediler."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Efes'te bir gün",
+    "en": "A day at Ephesus"
+   },
+   "text": "Efes, İzmir'in yakınında, Selçuk'ta bir antik kenttir. Kentin kuruluşu yaklaşık üç bin yıl önceye gider. Ziyaretçiler genellikle üst girişten girer ve aşağı doğru yürür. Yol boyunca tapınakları, evleri ve meydanları görmek mümkün. En meşhur yapı Celsus Kütüphanesi'dir. Kütüphanenin ön yüzü depremlerde yıkılmış, arkeologlar onu 1970'lerde tekrar ayağa kaldırmış. Büyük tiyatro da çok etkileyici: Yaklaşık yirmi beş bin kişi alıyor. Efes'i gezmek için en az üç saat gerekir. Yanınıza mutlaka su, şapka ve rahat ayakkabı alın!",
+   "translation": {
+    "en": "Ephesus is an ancient city near İzmir, in Selçuk. The city's founding goes back about three thousand years. Visitors usually come in at the upper entrance and walk downhill. Along the way you can see temples, houses and squares. The most famous building is the Library of Celsus. Its front collapsed in earthquakes, and archaeologists put it back up in the 1970s. The great theatre is very impressive too: it holds about twenty-five thousand people. You need at least three hours to visit Ephesus. Be sure to take water, a hat and comfortable shoes with you!"
+   },
+   "glossary": [
+    {
+     "tr": "yakınında",
+     "en": "near"
+    },
+    {
+     "tr": "ziyaretçi",
+     "en": "visitor"
+    },
+    {
+     "tr": "üst",
+     "en": "upper"
+    },
+    {
+     "tr": "aşağı doğru",
+     "en": "downwards"
+    },
+    {
+     "tr": "yol boyunca",
+     "en": "along the way"
+    },
+    {
+     "tr": "meydan",
+     "en": "square"
+    },
+    {
+     "tr": "yapı",
+     "en": "building, structure"
+    },
+    {
+     "tr": "ön yüz",
+     "en": "front, façade"
+    },
+    {
+     "tr": "ayağa kaldırmak",
+     "en": "to raise up again"
+    },
+    {
+     "tr": "etkileyici",
+     "en": "impressive"
+    },
+    {
+     "tr": "mutlaka",
+     "en": "definitely"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Efes hangi şehrin yakınında?",
+      "en": "Which city is Ephesus near?"
+     },
+     "options": [
+      "Ankara",
+      "İzmir",
+      "Bursa"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "En meşhur yapı hangisi?",
+      "en": "Which is the most famous building?"
+     },
+     "options": [
+      "Büyük tiyatro",
+      "Celsus Kütüphanesi",
+      "Bir tapınak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Büyük tiyatro yaklaşık iki bin beş yüz kişi alıyor.",
+      "en": "The great theatre holds about two thousand five hundred people."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Efes'i gezmek için ne kadar zaman gerekir?",
+      "en": "How much time do you need to visit Ephesus?"
+     },
+     "options": [
+      "Bir saat",
+      "En az üç saat",
+      "Bir hafta"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Plan a sightseeing day"
+   },
+   "task": {
+    "en": "A friend is visiting your city. Tell them what they can see, what they need to do and what is forbidden."
+   },
+   "live": {
+    "en": "Tutor plays the visiting friend and keeps asking (Ne lazım? Bilet gerekli mi? Fotoğraf çekmek serbest mi?)."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Senin şehrinde ne görmek lazım?",
+     "modelAnswer": "Eski şehri gezmek lazım. Ayrıca kaleyi görmek çok güzel."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Müzeye girmek ücretsiz mi?",
+     "modelAnswer": "Hayır, ücretsiz değil ama öğrenciler için indirim var."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Neyi yapmamalıyım?",
+     "modelAnswer": "Müzede yiyecek yemek yasak. Bir de pazartesi gitmeyin, müze kapalı."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Akşam ne yapmayı önerirsin?",
+     "modelAnswer": "Akşam nehir kenarında yürümeyi öneririm. Manzara harika."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Places I want to see"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 6–8 sentences about historical places you have seen or want to see in Türkiye or your country. Use -mak istemek, -mayı sevmek and one -Iş noun."
+   },
+   "modelAnswer": "Tarihî yerleri gezmeyi çok severim. Geçen yıl Roma'yı gördüm ve çok beğendim. Bu yıl Türkiye'de Kapadokya'yı görmek istiyorum. Balonla uçmak benim hayalim. Ama sabah çok erken kalkmak lazım! Kapadokya'dan sonra Efes'e gitmeyi düşünüyorum. Orada yürüyüş yapmak için rahat ayakkabı alacağım.",
+   "selfCheckList": [
+    {
+     "en": "I used -mak istemek once."
+    },
+    {
+     "en": "I used -mayı / -meyi sevmek once."
+    },
+    {
+     "en": "I used an -Iş noun (giriş, yürüyüş, alışveriş …)."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find the opening hours and ticket price of one museum in Türkiye online. Write 4 sentences: 'Müzeye girmek … lira. … kapalı.'"
+   }
+  }
+ ]
+}

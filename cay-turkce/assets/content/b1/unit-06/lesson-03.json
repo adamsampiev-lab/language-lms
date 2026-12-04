@@ -1,0 +1,613 @@
+{
+ "id": "b1-u06-l03",
+ "level": "B1",
+ "unit": 6,
+ "lesson": 3,
+ "title": {
+  "tr": "Festival zamanı",
+  "en": "Festival time"
+ },
+ "grammarFocus": [
+  "passive review",
+  "talking about events, prizes and ceremonies"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Have you ever been to a festival (film, music, food)?"
+    },
+    {
+     "en": "If you could give a prize to anyone, who would it be and why?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask about a festival in the student's country: where, when, what happens."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "festival",
+     "en": "festival"
+    },
+    {
+     "tr": "düzenlemek",
+     "en": "to organise"
+    },
+    {
+     "tr": "düzenlenmek",
+     "en": "to be organised"
+    },
+    {
+     "tr": "tören",
+     "en": "ceremony"
+    },
+    {
+     "tr": "ödül töreni",
+     "en": "award ceremony"
+    },
+    {
+     "tr": "aday",
+     "en": "nominee"
+    },
+    {
+     "tr": "ödüllendirilmek",
+     "en": "to be awarded"
+    },
+    {
+     "tr": "Altın Portakal",
+     "en": "Golden Orange (Antalya film award)"
+    },
+    {
+     "tr": "yarışmak",
+     "en": "to compete"
+    },
+    {
+     "tr": "kırmızı halı",
+     "en": "red carpet"
+    },
+    {
+     "tr": "antik tiyatro",
+     "en": "ancient theatre"
+    },
+    {
+     "tr": "konser",
+     "en": "concert"
+    },
+    {
+     "tr": "gösteri",
+     "en": "screening, show"
+    },
+    {
+     "tr": "şenlik",
+     "en": "fête, celebration"
+    },
+    {
+     "tr": "köklü",
+     "en": "long-established"
+    },
+    {
+     "tr": "amblem",
+     "en": "emblem"
+    },
+    {
+     "tr": "simge",
+     "en": "symbol"
+    },
+    {
+     "tr": "yoğun ilgi",
+     "en": "great interest"
+    },
+    {
+     "tr": "bilet satışı",
+     "en": "ticket sales"
+    },
+    {
+     "tr": "davetiye",
+     "en": "invitation"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Sofia Antalya'da",
+    "en": "Sofia in Antalya"
+   },
+   "text": "Sofia'nın çalıştığı seyahat acentesi Antalya'daki film festivali için yabancı misafirlere tur düzenliyor. Sofia bu hafta Antalya'ya gönderildi. Tom'a bir mesaj yazdı:\n\"Merhaba Tom! Festival muhteşem. Bu festival Türkiye'nin en eski film festivaliymiş. İlk olarak altmış yıldan fazla önce düzenlenmiş. Festivalin simgesi portakal, çünkü Antalya portakallarıyla bilinir. Dün akşam filmler antik bir tiyatroda gösterildi. Düşünebiliyor musun? İki bin yıl önce yapılmış bir tiyatroda film izledik!\nMisafirlerimiz kırmızı halıya davet edildi, ben de onlarla gittim. Ünlü oyuncular gördüm ama hiçbirinin adını hatırlamıyorum, çok heyecanlıydım! Yarın ödül töreni yapılacak. En iyi film, en iyi yönetmen ve en iyi oyuncu ödülleri verilecek. Ödüller jüri tarafından seçiliyor ve sonuçlar son dakikaya kadar gizli tutuluyor.\nBu arada, Nar Postası'nın öykü yarışması nasıl gidiyor? Kazanan belli oldu mu? Pamuk'a selam söyle!\"",
+   "translation": {
+    "en": "The travel agency Sofia works for is organising tours for foreign guests for the film festival in Antalya. Sofia was sent to Antalya this week. She wrote a message to Tom:\n\"Hi Tom! The festival is wonderful. Apparently this festival is Türkiye's oldest film festival. It was first organised more than sixty years ago. The festival's symbol is the orange, because Antalya is known for its oranges. Last night the films were shown in an ancient theatre. Can you imagine? We watched a film in a theatre built two thousand years ago!\nOur guests were invited to the red carpet and I went with them. I saw famous actors but I don't remember any of their names, I was so excited! Tomorrow the award ceremony will be held. Best film, best director and best actor awards will be given. The awards are chosen by the jury and the results are kept secret until the last minute.\nBy the way, how is Nar Postası's story competition going? Has the winner been decided? Say hello to Pamuk!\""
+   },
+   "glossary": [
+    {
+     "tr": "misafir",
+     "en": "guest"
+    },
+    {
+     "tr": "muhteşem",
+     "en": "wonderful"
+    },
+    {
+     "tr": "bilinmek",
+     "en": "to be known"
+    },
+    {
+     "tr": "gösterilmek",
+     "en": "to be shown"
+    },
+    {
+     "tr": "davet edilmek",
+     "en": "to be invited"
+    },
+    {
+     "tr": "hatırlamak",
+     "en": "to remember"
+    },
+    {
+     "tr": "gizli tutulmak",
+     "en": "to be kept secret"
+    },
+    {
+     "tr": "belli olmak",
+     "en": "to become clear"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia neden Antalya'ya gönderildi?",
+      "en": "Why was Sofia sent to Antalya?"
+     },
+     "options": [
+      "Festivaldeki yabancı misafirler için",
+      "Tatil için",
+      "Bir film çekmek için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Festivalin simgesi ne?",
+      "en": "What is the festival's symbol?"
+     },
+     "options": [
+      "Portakal",
+      "Nar",
+      "Palmiye"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Filmler nerede gösterildi?",
+      "en": "Where were the films shown?"
+     },
+     "options": [
+      "Antik bir tiyatroda",
+      "Bir alışveriş merkezinde",
+      "Bir otelde"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Sofia gördüğü bütün oyuncuların adını hatırlıyor.",
+      "en": "Sofia remembers the names of all the actors she saw."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ödüller kim tarafından seçiliyor?",
+      "en": "Who are the awards chosen by?"
+     },
+     "options": [
+      "Jüri",
+      "İzleyiciler",
+      "Gazeteciler"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Kazanan belli oldu",
+    "en": "The winner is announced"
+   },
+   "setting": {
+    "en": "Back in Kadıköy. Tom calls Sofia in Antalya with the result of the story competition."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Sofia, kazanan belli oldu! Bütün öyküler okundu ve jüri tarafından oylandı.",
+     "en": "Sofia, the winner has been decided! All the stories were read and voted on by the jury."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Hangisi kazandı? Kedi öyküsü mü?",
+     "en": "Which one won? The cat story?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Evet! Ve yazarı bulundu: Efe! Deniz'in yeğeni.",
+     "en": "Yes! And the writer has been found: Efe! Deniz's nephew."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Efe mi? O daha yedi yaşında!",
+     "en": "Efe? He's only seven!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Öykü Efe tarafından anlatılmış, Ayşe Hanım tarafından yazılmış. Ayşe Hanım çocuklara öykü yazmayı öğretiyormuş.",
+     "en": "The story was told by Efe and written down by Ayşe Hanım. Apparently Ayşe Hanım has been teaching children to write stories."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ne güzel! Ödül töreni ne zaman yapılacak?",
+     "en": "How lovely! When will the award ceremony be held?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Cumartesi, bahçede. Senin için bir sandalye ayrıldı. Kırmızı halı yok ama kırmızı bir kilim serilecek!",
+     "en": "Saturday, in the garden. A chair has been saved for you. There's no red carpet, but a red kilim will be laid out!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Antalya'dan bir portakal getiririm. Altın Portakal gibi, ama gerçek!",
+     "en": "I'll bring an orange from Antalya. Like the Golden Orange, but real!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yarışmayı hangi öykü kazandı?",
+      "en": "Which story won the competition?"
+     },
+     "options": [
+      "Kedi öyküsü",
+      "Bir aşk öyküsü",
+      "Bir korku öyküsü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Öykü kim tarafından anlatıldı?",
+      "en": "Who was the story told by?"
+     },
+     "options": [
+      "Efe",
+      "Murat Bey",
+      "Pamuk"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Öykü Ayşe Hanım tarafından yazıya geçirildi.",
+      "en": "The story was written down by Ayşe Hanım."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ödül töreninde kırmızı halı yerine ne serilecek?",
+      "en": "What will be laid out instead of a red carpet at the ceremony?"
+     },
+     "options": [
+      "Kırmızı bir kilim",
+      "Bir masa örtüsü",
+      "Portakal"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Talking about events"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Events in the passive"
+     },
+     "explanation": {
+      "en": "Turkish news and announcements use the passive a lot: düzenlenmek (to be organised), yapılmak (to be held), verilmek (to be given), açıklanmak (to be announced), ertelenmek (to be postponed)."
+     },
+     "examples": [
+      {
+       "tr": "Festival her yıl haziranda düzenlenir.",
+       "en": "The festival is organised every June."
+      },
+      {
+       "tr": "Tören cumartesi yapılacak.",
+       "en": "The ceremony will be held on Saturday."
+      },
+      {
+       "tr": "Sonuçlar yarın açıklanacak.",
+       "en": "The results will be announced tomorrow."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Passive + -mış for background facts"
+     },
+     "explanation": {
+      "en": "Use passive -mış for facts you learned: 'it was first organised …'."
+     },
+     "examples": [
+      {
+       "tr": "İlk olarak 1960'larda düzenlenmiş.",
+       "en": "It was first organised in the 1960s."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: events"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Festival her yıl yazın ___.",
+     "options": [
+      "düzenletir",
+      "düzenler",
+      "düzenlenir"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ödül töreni cumartesi ___.",
+     "options": [
+      "yapılacak",
+      "yaptıracak",
+      "yapacak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sonuçlar son dakikaya kadar gizli ___.",
+     "options": [
+      "tutturuyor",
+      "tutuyor",
+      "tutuluyor"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Misafirler kırmızı halıya davet ___.",
+     "options": [
+      "etti",
+      "edildi",
+      "ettirdi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kötü hava yüzünden konser ___.",
+     "options": [
+      "erteledi",
+      "ertelendi",
+      "ertelendirildi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Festivale gelen yoğun ilgi bilet satışlarından ___.",
+     "options": [
+      "anlatıyor",
+      "anlaşılıyor",
+      "anlıyor"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The results will be announced tomorrow.'"
+     },
+     "words": [
+      "yarın",
+      "Sonuçlar",
+      "açıklanacak"
+     ],
+     "answer": "Sonuçlar yarın açıklanacak."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Festivaller"
+     },
+     "audioFile": "media/b1-u06-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Information about two famous film festivals, one in Türkiye and one in France. Ask the student to compare them: when, where, symbol, prize."
+   },
+   "selfStudyNote": {
+    "en": "Listen to information about two film festivals and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Türkiye'nin en eski film festivali hangi şehirde yapılır?",
+      "en": "In which city is Türkiye's oldest film festival held?"
+     },
+     "options": [
+      "Antalya",
+      "İstanbul",
+      "Ankara"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Festivalin amblemi için hangi simgeler birleştirildi?",
+      "en": "Which symbols were combined for the festival emblem?"
+     },
+     "options": [
+      "Portakal, deniz ve bir heykel",
+      "Nar ve güneş",
+      "Lale ve cami"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Fransa'daki festivalin büyük ödülü ne?",
+      "en": "What is the grand prize of the festival in France?"
+     },
+     "options": [
+      "Altın Palmiye",
+      "Altın Portakal",
+      "Altın Ayı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Fransa'daki festival ilk olarak 1946'da düzenlendi.",
+      "en": "The festival in France was first organised in 1946."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Present a festival"
+   },
+   "task": {
+    "en": "Present a festival from your country to your tutor as if you were a tour guide. Use passive verbs."
+   },
+   "live": {
+    "en": "Play a tourist who asks: 'Ne zaman düzenleniyor?', 'Biletler nereden alınıyor?', 'Ne ödülü veriliyor?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Ülkende hangi festival çok ünlü?",
+     "modelAnswer": "Benim şehrimde her yıl bir müzik festivali düzenlenir. Üç gün sürer."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Biletler nereden alınıyor?",
+     "modelAnswer": "Biletler internetten satılıyor ama çabuk bitiyor. Birkaç ay önce alınmalı."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Festivalde neler yapılıyor?",
+     "modelAnswer": "Konserler veriliyor, sokaklarda yemek satılıyor ve gece havai fişek atılıyor."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A festival announcement"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an announcement (6–8 sentences) for a festival, a ceremony or a competition. Use at least five passive verbs."
+   },
+   "modelAnswer": "NAR ÖYKÜ ÖDÜLÜ TÖRENİ\nNar Postası'nın ilk öykü yarışmasının ödül töreni bu cumartesi saat 17.00'de Nar Çay Bahçesi'nde yapılacak. Yarışmaya kırk iki öykü gönderildi. Öyküler üç kişilik jüri tarafından okundu ve oylandı. Kazanan öykü törende yazarı tarafından okunacak. Bütün misafirlere çay ve kurabiye ikram edilecek. Tören herkese açıktır, davetiye gerekmez!",
+   "selfCheckList": [
+    {
+     "en": "I wrote the date, time and place."
+    },
+    {
+     "en": "I used at least five passive verbs."
+    },
+    {
+     "en": "I used tarafından at least once."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Look up a Turkish festival online (film, music or food). Write five sentences about it using the passive."
+   }
+  }
+ ]
+}

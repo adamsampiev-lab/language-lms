@@ -1,0 +1,618 @@
+{
+ "id": "b2-u04-l01",
+ "level": "B2",
+ "unit": 4,
+ "lesson": 1,
+ "title": {
+  "tr": "Tom diyette",
+  "en": "Tom on a diet"
+ },
+ "grammarFocus": [
+  "boyunca / süresince: throughout, during",
+  "-DIğI sürece: as long as",
+  "talking critically about health claims"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Have you ever tried a diet? Did it work?"
+    },
+    {
+     "en": "Which health advice do you think is a myth?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Collect two diets or health 'rules' the student has heard of. You'll come back to them when discussing the listening text critically."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "diyet",
+     "en": "diet"
+    },
+    {
+     "tr": "diyetisyen",
+     "en": "dietitian"
+    },
+    {
+     "tr": "beslenme",
+     "en": "nutrition"
+    },
+    {
+     "tr": "sağlıklı beslenmek",
+     "en": "to eat healthily"
+    },
+    {
+     "tr": "kalori",
+     "en": "calorie"
+    },
+    {
+     "tr": "protein",
+     "en": "protein"
+    },
+    {
+     "tr": "karbonhidrat",
+     "en": "carbohydrate"
+    },
+    {
+     "tr": "yağ",
+     "en": "fat"
+    },
+    {
+     "tr": "şeker",
+     "en": "sugar"
+    },
+    {
+     "tr": "lif",
+     "en": "fibre"
+    },
+    {
+     "tr": "öğün",
+     "en": "meal"
+    },
+    {
+     "tr": "ara öğün",
+     "en": "snack"
+    },
+    {
+     "tr": "kilo vermek",
+     "en": "to lose weight"
+    },
+    {
+     "tr": "kilo almak",
+     "en": "to put on weight"
+    },
+    {
+     "tr": "metabolizma",
+     "en": "metabolism"
+    },
+    {
+     "tr": "kan grubu",
+     "en": "blood type"
+    },
+    {
+     "tr": "bilimsel",
+     "en": "scientific"
+    },
+    {
+     "tr": "kanıt",
+     "en": "evidence"
+    },
+    {
+     "tr": "iddia",
+     "en": "claim"
+    },
+    {
+     "tr": "moda",
+     "en": "fashion, fad"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Kan grubu diyeti",
+    "en": "The blood type diet"
+   },
+   "setting": {
+    "en": "Tom has read about a diet on the internet. He announces it at the tea garden."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Arkadaşlar, bir ay boyunca kan grubu diyeti yapacağım. Benim kan grubum A, o yüzden et yememeliymişim.",
+     "en": "Friends, I'm going to do the blood type diet for a month. My blood type is A, so apparently I shouldn't eat meat."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bir ay boyunca köfte yok mu? Ben bunu görmek istiyorum!",
+     "en": "No köfte for a whole month? I want to see that!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Tom, bu diyetin bilimsel bir kanıtı var mı?",
+     "en": "Tom, is there any scientific evidence for this diet?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kitapta her insanın farklı olduğu, parmak izi gibi kan grubunun da her şeyi belirlediği yazıyor.",
+     "en": "The book says every person is different and that, like a fingerprint, your blood type determines everything."
+    },
+    {
+     "speaker": "can",
+     "tr": "Benim diyetisyenim bunun bir moda olduğunu söyledi. Araştırmalarda bir kanıt bulunmamış.",
+     "en": "My dietitian said it's a fad. No evidence has been found in research."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Bence sağlıklı beslendiğin sürece kan grubunun bir önemi yok. Sebze, meyve, biraz et, bol su.",
+     "en": "I think as long as you eat healthily, your blood type doesn't matter. Vegetables, fruit, a little meat, lots of water."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ama ben kilo vermek istiyorum. Düğün süresince takım elbisemin içine sığmam lazım!",
+     "en": "But I want to lose weight. I need to fit into my suit for the whole wedding!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Şu kurabiyeleri yemediğin sürece sığarsın.",
+     "en": "As long as you don't eat these cookies, you'll fit."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kurabiye diyete dahil değil mi?",
+     "en": "Aren't cookies part of the diet?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Hiçbir diyete dahil değil, Tom!",
+     "en": "They're not part of any diet, Tom!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom ne kadar süre diyet yapacak?",
+      "en": "How long will Tom diet for?"
+     },
+     "options": [
+      "Bir ay",
+      "Bir hafta",
+      "Bir yıl"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom'un kan grubuna göre ne yememesi gerekiyormuş?",
+      "en": "According to his blood type, what shouldn't Tom eat?"
+     },
+     "options": [
+      "Et",
+      "Ekmek",
+      "Sebze"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Can'ın diyetisyeni bu diyet hakkında ne söylemiş?",
+      "en": "What did Can's dietitian say about this diet?"
+     },
+     "options": [
+      "Bir moda olduğunu",
+      "Çok iyi olduğunu",
+      "Herkesin yapması gerektiğini"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ayşe Hanım'a göre sağlıklı beslendiğin sürece kan grubu önemli değil.",
+      "en": "According to Ayşe Hanım, as long as you eat healthily, blood type doesn't matter."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom neden kilo vermek istiyor?",
+      "en": "Why does Tom want to lose weight?"
+     },
+     "options": [
+      "Takım elbisesine sığmak için",
+      "Maraton için",
+      "Doktor söylediği için"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Duration and conditions"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "boyunca: throughout, all along"
+     },
+     "explanation": {
+      "en": "noun + boyunca: for the whole time or length of something."
+     },
+     "examples": [
+      {
+       "tr": "Bir ay boyunca et yemeyeceğim.",
+       "en": "I won't eat meat for a whole month."
+      },
+      {
+       "tr": "Hayatı boyunca hiç sigara içmedi.",
+       "en": "He never smoked in his whole life."
+      },
+      {
+       "tr": "Sahil boyunca yürüdük.",
+       "en": "We walked along the coast."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "süresince: during, for the duration of"
+     },
+     "explanation": {
+      "en": "noun + süresince is more formal: 'for the duration of'."
+     },
+     "examples": [
+      {
+       "tr": "Düğün süresince",
+       "en": "for the duration of the wedding"
+      },
+      {
+       "tr": "Tedavi süresince alkol almayın.",
+       "en": "Don't drink alcohol during the treatment."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-DIğI sürece: as long as"
+     },
+     "explanation": {
+      "en": "Verb + -dığı / -diği + possessive + sürece. It sets a condition that lasts."
+     },
+     "table": [
+      [
+       "person",
+       "beslen-"
+      ],
+      [
+       "ben",
+       "beslendiğim sürece"
+      ],
+      [
+       "sen",
+       "beslendiğin sürece"
+      ],
+      [
+       "o",
+       "beslendiği sürece"
+      ],
+      [
+       "biz",
+       "beslendiğimiz sürece"
+      ],
+      [
+       "siz",
+       "beslendiğiniz sürece"
+      ],
+      [
+       "onlar",
+       "beslendikleri sürece"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Sağlıklı beslendiğin sürece kan grubunun önemi yok.",
+       "en": "As long as you eat healthily, your blood type doesn't matter."
+      },
+      {
+       "tr": "Kurabiye yemediğin sürece sığarsın.",
+       "en": "As long as you don't eat cookies, you'll fit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: duration and conditions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bir hafta ___ hiç şeker yemedim.",
+     "options": [
+      "boyunca",
+      "sürece",
+      "kadar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tedavi ___ ilaçlarınızı düzenli alın.",
+     "options": [
+      "boyunca mı",
+      "sürece",
+      "süresince"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Düzenli spor yap___ sürece sağlıklı kalırsın.",
+     "options": [
+      "ınca",
+      "tığın",
+      "arak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Biz burada ol___ sürece bahçe açık kalacak.",
+     "options": [
+      "ursak",
+      "acak",
+      "duğumuz"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sahil ___ bisiklet sürdük.",
+     "options": [
+      "boyunca",
+      "süresince",
+      "sürece"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu diyetin bilimsel bir ___ yok.",
+     "options": [
+      "kanıtı",
+      "kalorisi",
+      "öğünü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ana yemekler arasında yenen küçük yemek: ___.",
+     "options": [
+      "diyet",
+      "ara öğün",
+      "lif"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'As long as you sleep well, you won't get tired.'"
+     },
+     "words": [
+      "uyuduğun",
+      "İyi",
+      "yorulmazsın",
+      "sürece"
+     ],
+     "answer": "İyi uyuduğun sürece yorulmazsın."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Kan grubu ve beslenme"
+     },
+     "audioFile": "media/b2-u04-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A text that claims your blood type should decide what you eat. Make it clear that this is one author's claim, not scientific consensus. After listening, discuss critically: what does the text claim, and what evidence would we need?"
+   },
+   "selfStudyNote": {
+    "en": "Listen to a text about blood type and nutrition and answer the questions below. Remember: it presents one author's opinion."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Konuşmacıya göre dünyada aynı olan iki insan var mı?",
+      "en": "According to the speaker, are there two identical people in the world?"
+     },
+     "options": [
+      "Hayır, yok",
+      "Evet, çok var",
+      "Sadece ikizler"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Konuşmacıya göre ne yiyeceğimizi ne belirler?",
+      "en": "According to the speaker, what decides what we should eat?"
+     },
+     "options": [
+      "Kan grubumuz",
+      "Yaşımız",
+      "Mevsim"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Konuşmacı doğru ya da yanlış beslenme biçimi diye bir şey olmadığını söylüyor.",
+      "en": "The speaker says there is no such thing as a right or wrong way of eating."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bu metin nasıl bir metin?",
+      "en": "What kind of text is this?"
+     },
+     "options": [
+      "Bir yazarın iddiası",
+      "Bilimsel bir rapor",
+      "Bir yemek tarifi"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Su hayattır"
+     },
+     "audioFile": "media/b2-u04-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A short talk about water and the body. No transcript is available. Before listening, write four statements on the board and ask the student to guess true or false: how much water we need, how much of the body is water, what happens when we drink too little."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about water and the body. Note two facts about how much water the body contains or needs, and one job water does in the body."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Diets and myths"
+   },
+   "task": {
+    "en": "Discuss with your tutor: Are diets useful or a fashion? Use boyunca, süresince and -dığı sürece."
+   },
+   "live": {
+    "en": "Bring up a few health myths ('Akşam altıdan sonra yemek kilo aldırır', 'Günde sekiz bardak su şart'). Ask the student whether there's evidence."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "can",
+     "tr": "Hiç diyet yaptın mı?",
+     "modelAnswer": "Bir kez üç ay boyunca şekersiz beslendim. İlk hafta çok zordu ama sonra alıştım."
+    },
+    {
+     "speaker": "can",
+     "tr": "Sence diyetler işe yarar mı?",
+     "modelAnswer": "Bence bir diyetisyenle birlikte yaptığın sürece işe yarar. İnternetteki moda diyetler genelde işe yaramaz."
+    },
+    {
+     "speaker": "can",
+     "tr": "Akşam altıdan sonra yemek kilo aldırır mı?",
+     "modelAnswer": "Bunun için kesin bir kanıt olduğunu sanmıyorum. Önemli olan gün boyunca ne kadar yediğin."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Fact or fad?"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short article (10–12 sentences) for Nar Postası about a popular diet or health claim. Explain the claim, what experts say, and your opinion."
+   },
+   "modelAnswer": "Son zamanlarda çok konuşulan bir diyet var: aralıklı oruç. Bu diyette gün boyunca sadece sekiz saat yemek yeniyor, on altı saat hiçbir şey yenmiyor. Diyeti yapanlar kilo verdiklerini ve daha enerjik olduklarını söylüyor. Ancak uzmanlar bu konuda daha fazla araştırma gerektiğini belirtiyor. Bazı insanlar için, örneğin şeker hastaları için, tehlikeli olabilir. Bence sağlıklı ve dengeli beslendiğimiz sürece hangi saatte yediğimiz o kadar önemli değil. Bir diyete başlamadan önce mutlaka bir doktora danışın.",
+   "selfCheckList": [
+    {
+     "en": "I explained the claim."
+    },
+    {
+     "en": "I mentioned what experts say."
+    },
+    {
+     "en": "I used boyunca / süresince / -dığı sürece."
+    },
+    {
+     "en": "I gave a clear opinion."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write down everything you eat and drink for one day in Turkish. Then write two sentences about how healthy it was."
+   }
+  }
+ ]
+}

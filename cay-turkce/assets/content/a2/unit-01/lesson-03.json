@@ -1,0 +1,771 @@
+{
+ "id": "a2-u01-l03",
+ "level": "A2",
+ "unit": 1,
+ "lesson": 3,
+ "title": {
+  "tr": "Elif Eskişehir'e mi gidiyor?",
+  "en": "Is Elif going to Eskişehir?"
+ },
+ "grammarFocus": [
+  "review: -mAdAn önce / -DIktAn sonra",
+  "future -(y)AcAk",
+  "job ads and announcements"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Would you move to another city for a job? Why or why not?"
+    },
+    {
+     "en": "Which Turkish cities do you know? What are they famous for?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Write the cities the student names on a list. Add one fact about each city in Turkish."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "iş ilanı",
+     "en": "job ad"
+    },
+    {
+     "tr": "başvurmak",
+     "en": "to apply"
+    },
+    {
+     "tr": "başvuru",
+     "en": "application"
+    },
+    {
+     "tr": "deneyim / tecrübe",
+     "en": "experience"
+    },
+    {
+     "tr": "mezun",
+     "en": "graduate"
+    },
+    {
+     "tr": "şart",
+     "en": "requirement"
+    },
+    {
+     "tr": "maaş",
+     "en": "salary"
+    },
+    {
+     "tr": "taşınmak",
+     "en": "to move (house)"
+    },
+    {
+     "tr": "kiralık ev",
+     "en": "flat for rent"
+    },
+    {
+     "tr": "kira",
+     "en": "rent"
+    },
+    {
+     "tr": "öğrenci şehri",
+     "en": "student city"
+    },
+    {
+     "tr": "tren garı",
+     "en": "train station"
+    },
+    {
+     "tr": "peron",
+     "en": "platform"
+    },
+    {
+     "tr": "hızlı tren",
+     "en": "high-speed train"
+    },
+    {
+     "tr": "kalkmak (tren)",
+     "en": "to depart"
+    },
+    {
+     "tr": "varmak",
+     "en": "to arrive"
+    },
+    {
+     "tr": "bilet",
+     "en": "ticket"
+    },
+    {
+     "tr": "özlemek",
+     "en": "to miss (someone)"
+    },
+    {
+     "tr": "karar vermek",
+     "en": "to decide"
+    },
+    {
+     "tr": "şaka yapmak",
+     "en": "to joke"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "İş ilanı",
+    "en": "Job ad"
+   },
+   "text": "ESKİŞEHİR'DE YENİ KAFE! Odunpazarı'nda açılacak \"Porsuk Kitap Kafe\" için kafe müdürü arıyoruz. Şartlar: En az iki yıl kafe ya da restoran deneyimi. Lise ya da üniversite mezunu. İyi derecede İngilizce. Güler yüzlü ve düzenli. Neler sunuyoruz? İyi bir maaş, haftada iki gün izin ve ilk üç ay ücretsiz bir oda. Başvurmadan önce lütfen sitemizdeki formu doldurun. Son başvuru tarihi: 15 Mart.",
+   "translation": {
+    "en": "NEW CAFÉ IN ESKİŞEHİR! We are looking for a café manager for \"Porsuk Book Café\", which will open in Odunpazarı. Requirements: at least two years of café or restaurant experience. High school or university graduate. Good English. Friendly and organised. What do we offer? A good salary, two days off a week and a free room for the first three months. Before applying, please fill in the form on our website. Application deadline: 15 March."
+   },
+   "glossary": [
+    {
+     "tr": "müdür",
+     "en": "manager"
+    },
+    {
+     "tr": "aramak",
+     "en": "to look for"
+    },
+    {
+     "tr": "en az",
+     "en": "at least"
+    },
+    {
+     "tr": "iyi derecede",
+     "en": "at a good level"
+    },
+    {
+     "tr": "güler yüzlü",
+     "en": "friendly, smiling"
+    },
+    {
+     "tr": "düzenli",
+     "en": "organised, tidy"
+    },
+    {
+     "tr": "sunmak",
+     "en": "to offer"
+    },
+    {
+     "tr": "izin",
+     "en": "day off / leave"
+    },
+    {
+     "tr": "açılacak",
+     "en": "will open"
+    },
+    {
+     "tr": "ücretsiz",
+     "en": "free of charge"
+    },
+    {
+     "tr": "doldurmak",
+     "en": "to fill in"
+    },
+    {
+     "tr": "son başvuru tarihi",
+     "en": "deadline"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kafe hangi şehirde?",
+      "en": "Which city is the café in?"
+     },
+     "options": [
+      "İstanbul",
+      "Eskişehir",
+      "İzmir"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kaç yıl deneyim lazım?",
+      "en": "How many years of experience are needed?"
+     },
+     "options": [
+      "En az bir yıl",
+      "En az iki yıl",
+      "En az beş yıl"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kafe ilk üç ay ücretsiz bir oda veriyor.",
+      "en": "The café gives a free room for the first three months."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Başvurmadan önce ne yapmak lazım?",
+      "en": "What do you need to do before applying?"
+     },
+     "options": [
+      "Kafeye gitmek",
+      "Formu doldurmak",
+      "Telefon etmek"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Büyük haber",
+    "en": "Big news"
+   },
+   "setting": {
+    "en": "Elif shows the job ad to Sofia and Tom at the tea garden. Murat Bey is listening from the counter."
+   },
+   "lines": [
+    {
+     "speaker": "elif",
+     "tr": "Arkadaşlar, bu ilana bakın! Eskişehir'de bir kitap kafe müdür arıyor.",
+     "en": "Friends, look at this ad! A book café in Eskişehir is looking for a manager."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Vay! Başvuracak mısın?",
+     "en": "Wow! Are you going to apply?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Dün akşam başvurdum bile. Bugün beni aradılar. Cuma günü görüşmeye gideceğim.",
+     "en": "I already applied last night. They called me today. I'm going to the interview on Friday."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Harika! Eskişehir nasıl bir şehir?",
+     "en": "Great! What kind of city is Eskişehir?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Bir öğrenci şehri. Çok genç ve canlı. Ortasından bir nehir geçiyor.",
+     "en": "It's a student city. Very young and lively. A river runs through the middle."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Peki, bizi bırakıp gidecek misin?",
+     "en": "So, are you going to leave us and go?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Bilmiyorum, Murat Bey. Görüşmeden sonra karar vereceğim.",
+     "en": "I don't know, Murat Bey. I'll decide after the interview."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Biz de seninle gelelim mi? Görüşmeden önce şehri gezeriz.",
+     "en": "Shall we come with you? We can see the city before the interview."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Evet! Hızlı trenle sadece bir buçuk saat sürüyormuş.",
+     "en": "Yes! Apparently it only takes an hour and a half by high-speed train."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Gidin, gidin. Ama dönmeden önce bana Eskişehir'in meşhur çibörekten getirin!",
+     "en": "Go, go. But before you come back, bring me some of Eskişehir's famous çibörek!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Söz veriyorum!",
+     "en": "I promise!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Elif ilana henüz başvurmadı.",
+      "en": "Elif hasn't applied for the job yet."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "She applied last night ('başvurdum bile')."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif ne zaman karar verecek?",
+      "en": "When will Elif decide?"
+     },
+     "options": [
+      "Görüşmeden önce",
+      "Görüşmeden sonra",
+      "Yarın sabah"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Eskişehir nasıl bir şehir?",
+      "en": "What kind of city is Eskişehir?"
+     },
+     "options": [
+      "Çok sessiz",
+      "Genç ve canlı",
+      "Çok büyük ve kalabalık"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey ne istiyor?",
+      "en": "What does Murat Bey want?"
+     },
+     "options": [
+      "Çibörek",
+      "Simit",
+      "Çay"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Plans: -(y)AcAk with before and after"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Future: -(y)AcAk"
+     },
+     "explanation": {
+      "en": "Verb stem + -acak / -ecek + person ending. After a vowel add -y-. The k becomes ğ before a vowel: gideceğim."
+     },
+     "table": [
+      [
+       "",
+       "git- → gid-",
+       "başvur-",
+       "bekle-"
+      ],
+      [
+       "ben",
+       "gideceğim",
+       "başvuracağım",
+       "bekleyeceğim"
+      ],
+      [
+       "sen",
+       "gideceksin",
+       "başvuracaksın",
+       "bekleyeceksin"
+      ],
+      [
+       "o",
+       "gidecek",
+       "başvuracak",
+       "bekleyecek"
+      ],
+      [
+       "biz",
+       "gideceğiz",
+       "başvuracağız",
+       "bekleyeceğiz"
+      ],
+      [
+       "siz",
+       "gideceksiniz",
+       "başvuracaksınız",
+       "bekleyeceksiniz"
+      ],
+      [
+       "onlar",
+       "gidecekler",
+       "başvuracaklar",
+       "bekleyecekler"
+      ]
+     ]
+    },
+    {
+     "heading": {
+      "en": "Plans in order"
+     },
+     "explanation": {
+      "en": "-madan önce and -dıktan sonra never change for the future. Only the last verb carries the tense."
+     },
+     "examples": [
+      {
+       "tr": "Görüşmeden önce şehri gezeceğiz.",
+       "en": "Before the interview we will see the city."
+      },
+      {
+       "tr": "Trenden indikten sonra kahvaltı edeceğiz.",
+       "en": "After getting off the train we will have breakfast."
+      },
+      {
+       "tr": "Karar vermeden önce Murat Bey'le konuşacağım.",
+       "en": "Before deciding, I will talk to Murat Bey."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Questions"
+     },
+     "explanation": {
+      "en": "mi / mı / mu / mü comes after -acak / -ecek, and the person ending goes on the question word."
+     },
+     "examples": [
+      {
+       "tr": "Başvuracak mısın?",
+       "en": "Are you going to apply?"
+      },
+      {
+       "tr": "Bizi bırakıp gidecek misin?",
+       "en": "Are you going to leave us?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: plans"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Yarın Eskişehir'e gid___.",
+     "options": [
+      "eceksin",
+      "eceğiz",
+      "acağız"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Elif cuma günü görüşmeye gir___.",
+     "options": [
+      "ecek",
+      "ecekler",
+      "acak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sen de bizimle gel___ misin?",
+     "options": [
+      "acak",
+      "eceğim",
+      "ecek"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tren sekiz numaralı perondan kalk___.",
+     "options": [
+      "acak",
+      "acaksın",
+      "ecek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Trene bin___ önce bilet alacağız.",
+     "options": [
+      "meden",
+      "madan",
+      "dikten"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Eskişehir'e var___ sonra Elif'i arayacağım.",
+     "options": [
+      "dikten",
+      "dıktan",
+      "madan"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Murat Bey: \"Ben burada sizi bekle___.\"",
+     "options": [
+      "yeceğim",
+      "yeceksin",
+      "yecek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Before the interview we will see the city.'"
+     },
+     "words": [
+      "şehri",
+      "Görüşmeden önce",
+      "gezeceğiz"
+     ],
+     "answer": "Görüşmeden önce şehri gezeceğiz."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Şehirler ve ünlü insanlar"
+     },
+     "audioFile": "media/a2-u01-l03-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Gar anonsu"
+     },
+     "audioFile": "media/a2-u01-l03-t2.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Track 1: four famous people from history and their cities. Pause after each person and ask 'Hangi şehir?'. Track 2: a short station announcement. Ask about the time and the platform."
+   },
+   "selfStudyNote": {
+    "en": "Listen to both tracks. Then do the matching and the true/false questions below."
+   }
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Listening: who goes with which city?"
+   },
+   "check": "automatic",
+   "style": "matching",
+   "pairs": [
+    [
+     "Mimar Sinan",
+     "Kayseri"
+    ],
+    [
+     "Hacı Bektaş-ı Veli",
+     "Nevşehir"
+    ],
+    [
+     "Nasreddin Hoca",
+     "Akşehir"
+    ],
+    [
+     "Yunus Emre",
+     "Eskişehir"
+    ]
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening: the station announcement"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tren saat on ikide kalkacak.",
+      "en": "The train will leave at twelve o'clock."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tren hangi perondan kalkacak?",
+      "en": "Which platform will the train leave from?"
+     },
+     "options": [
+      "Beş",
+      "Sekiz",
+      "On iki"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tren kaç dakika sonra hareket edecek?",
+      "en": "In how many minutes will the train leave?"
+     },
+     "options": [
+      "5",
+      "15",
+      "50"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Role-play: at the train station"
+   },
+   "task": {
+    "en": "You want to go to Eskişehir by high-speed train. Buy a ticket at the counter: say when you want to go, ask the price, the platform and the arrival time."
+   },
+   "live": {
+    "en": "Tutor plays the ticket clerk. Give the student real-sounding times and prices and change one thing (e.g. the 9:00 train is full). Swap roles once."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "clerk",
+     "tr": "Buyurun, nereye gideceksiniz?",
+     "modelAnswer": "Eskişehir'e gideceğim. Yarın sabah için bir bilet lütfen."
+    },
+    {
+     "speaker": "clerk",
+     "tr": "Saat dokuz ya da on bir treni var. Hangisini istersiniz?",
+     "modelAnswer": "Dokuz trenini istiyorum. Bilet ne kadar?"
+    },
+    {
+     "speaker": "clerk",
+     "tr": "Dört yüz lira. Buyurun, biletiniz.",
+     "modelAnswer": "Teşekkürler. Tren hangi perondan kalkacak?"
+    },
+    {
+     "speaker": "clerk",
+     "tr": "Üç numaralı perondan.",
+     "modelAnswer": "Eskişehir'e saat kaçta varacak?"
+    },
+    {
+     "speaker": "clerk",
+     "tr": "On buçukta. İyi yolculuklar!",
+     "modelAnswer": "Çok teşekkür ederim. İyi günler!"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A message about your city"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "A Turkish friend wants to visit your city. Write them a short message (6–8 sentences): what the city is like, what it is famous for, and your plan for their first day. Use -acak / -ecek and at least one -madan önce or -dıktan sonra."
+   },
+   "modelAnswer": "Merhaba Deniz! Lizbon'a geleceksin, çok mutluyum! Lizbon deniz kenarında, eski ve renkli bir şehir. Burası sarı tramvayları ve tatlılarıyla meşhur. İlk gün seni havalimanında bekleyeceğim. Eve gittikten sonra biraz dinleneceksin. Akşam yemeğinden önce eski şehri gezeceğiz. Gece de bir konsere gideceğiz. Görüşmek üzere!",
+   "selfCheckList": [
+    {
+     "en": "I described the city with 2–3 adjectives."
+    },
+    {
+     "en": "I said what the city is famous for (… ile meşhur)."
+    },
+    {
+     "en": "I used -acak / -ecek for the plan."
+    },
+    {
+     "en": "I used -madan önce or -dıktan sonra once."
+    }
+   ]
+  },
+  {
+   "type": "unitReview",
+   "title": {
+    "en": "Unit 1 review: match the halves"
+   },
+   "check": "automatic",
+   "style": "matching",
+   "pairs": [
+    [
+     "Evden çıkmadan önce",
+     "kahvaltı ederim."
+    ],
+    [
+     "Dersleri bitirdikten sonra",
+     "çay bahçesine geliyorum."
+    ],
+    [
+     "Bir varmış,",
+     "bir yokmuş."
+    ],
+    [
+     "Dedem bir kahvehane",
+     "açmış."
+    ],
+    [
+     "Görüşmeden sonra",
+     "karar vereceğim."
+    ],
+    [
+     "Tren sekiz numaralı",
+     "perondan kalkacak."
+    ],
+    [
+     "Başvurmadan önce",
+     "formu doldurun."
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find a real job ad or a flat-for-rent ad in Turkish online. Write down 5 new words from it and tell your tutor about the ad in the next lesson."
+   }
+  }
+ ]
+}

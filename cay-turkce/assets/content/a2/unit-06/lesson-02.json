@@ -1,0 +1,670 @@
+{
+ "id": "a2-u06-l02",
+ "level": "A2",
+ "unit": 6,
+ "lesson": 2,
+ "title": {
+  "tr": "Mutluluk nedir?",
+  "en": "What is happiness?"
+ },
+ "grammarFocus": [
+  "-(y)Abilir: possibility (may / might)",
+  "-(y)Abilir miyim?: permission",
+  "-(y)AmAyabilir: may not"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What makes you happy? Name three small things."
+    },
+    {
+     "en": "Are people in your country happy? Why / why not?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Write the student's three small things on the screen; you'll reuse them in writing."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "mutluluk",
+     "en": "happiness"
+    },
+    {
+     "tr": "huzur",
+     "en": "peace of mind"
+    },
+    {
+     "tr": "keyif",
+     "en": "pleasure, good mood"
+    },
+    {
+     "tr": "keyifli",
+     "en": "enjoyable"
+    },
+    {
+     "tr": "neşeli",
+     "en": "cheerful"
+    },
+    {
+     "tr": "gülümsemek",
+     "en": "to smile"
+    },
+    {
+     "tr": "dert",
+     "en": "worry, trouble"
+    },
+    {
+     "tr": "sağlık",
+     "en": "health"
+    },
+    {
+     "tr": "aile",
+     "en": "family"
+    },
+    {
+     "tr": "kıymet bilmek",
+     "en": "to appreciate"
+    },
+    {
+     "tr": "koku",
+     "en": "smell"
+    },
+    {
+     "tr": "kızarmış ekmek",
+     "en": "toast"
+    },
+    {
+     "tr": "yağmur",
+     "en": "rain"
+    },
+    {
+     "tr": "anı",
+     "en": "memory (of an event)"
+    },
+    {
+     "tr": "belki",
+     "en": "maybe"
+    },
+    {
+     "tr": "muhtemelen",
+     "en": "probably"
+    },
+    {
+     "tr": "izin",
+     "en": "permission"
+    },
+    {
+     "tr": "rahatsız etmek",
+     "en": "to disturb"
+    },
+    {
+     "tr": "olabilir",
+     "en": "it may be, possibly"
+    },
+    {
+     "tr": "emin olmak",
+     "en": "to be sure"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Mutluluğun sırrı",
+    "en": "The secret of happiness"
+   },
+   "setting": {
+    "en": "A quiet afternoon. Tom is sitting alone and looks a bit sad. Murat Bey comes over with two glasses of tea."
+   },
+   "lines": [
+    {
+     "speaker": "murat",
+     "tr": "Tom, oturabilir miyim?",
+     "en": "Tom, may I sit down?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Tabii, buyurun Murat Bey.",
+     "en": "Of course, please do, Murat Bey."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bugün biraz üzgün görünüyorsun. Elif'i mi özledin?",
+     "en": "You look a bit sad today. Do you miss Elif?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Olabilir. Bir de ailemi özledim. Bazen İstanbul'da kendimi yalnız hissediyorum.",
+     "en": "Maybe. I miss my family too. Sometimes I feel lonely in Istanbul."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Anlıyorum. Sana bir sır verebilirim: Mutluluk küçük şeylerde.",
+     "en": "I understand. I can tell you a secret: happiness is in small things."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Mesela?",
+     "en": "For example?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Sabah taze ekmek kokusu, sıcak bir çay, bir arkadaşın gülümsemesi…",
+     "en": "The smell of fresh bread in the morning, a hot tea, a friend's smile…"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ama bunlar çok basit.",
+     "en": "But those are very simple."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Basit olabilir ama değerli. İnsan küçük şeylerin kıymetini bilmezse mutlu olamaz.",
+     "en": "They may be simple, but they're valuable. If people don't appreciate small things, they can't be happy."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Haklısınız. Şu an mesela sıcak bir çayım ve iyi bir arkadaşım var.",
+     "en": "You're right. Right now, for example, I have a hot tea and a good friend."
+    },
+    {
+     "speaker": "pamuk",
+     "tr": "Miyav!",
+     "en": "Meow!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ve bir de kucağına atlamak üzere olan bir kedin var!",
+     "en": "And you have a cat about to jump into your lap!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom neden üzgün olabilir?",
+      "en": "Why might Tom be sad?"
+     },
+     "options": [
+      "Elif'i ve ailesini özlüyor.",
+      "İşini kaybetti.",
+      "Hasta."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey'e göre mutluluk nerede?",
+      "en": "According to Murat Bey, where is happiness?"
+     },
+     "options": [
+      "Parada",
+      "Küçük şeylerde",
+      "Büyük evlerde"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey'e göre basit şeyler değersizdir.",
+      "en": "According to Murat Bey, simple things are worthless."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sonunda kim Tom'un kucağına atlamak üzere?",
+      "en": "Who is about to jump into Tom's lap at the end?"
+     },
+     "options": [
+      "Pamuk",
+      "Elif",
+      "Bir kuş"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "May, might, may I: more uses of -(y)Abil"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Possibility: may / might"
+     },
+     "explanation": {
+      "en": "The same form -ebilir also means 'may / might'. Context tells you if it's ability or possibility."
+     },
+     "examples": [
+      {
+       "tr": "Yarın yağmur yağabilir.",
+       "en": "It may rain tomorrow."
+      },
+      {
+       "tr": "Olabilir.",
+       "en": "Maybe. / It's possible."
+      },
+      {
+       "tr": "Elif gelecek ay gelebilir.",
+       "en": "Elif might come next month."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Permission: May I …?"
+     },
+     "explanation": {
+      "en": "-(y)ebilir miyim? / -(y)abilir miyim? is the polite way to ask for permission."
+     },
+     "examples": [
+      {
+       "tr": "Oturabilir miyim?",
+       "en": "May I sit down?"
+      },
+      {
+       "tr": "Pencereyi açabilir miyim?",
+       "en": "May I open the window?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Requests: Could you …?"
+     },
+     "explanation": {
+      "en": "-(y)ebilir misin? / misiniz? asks someone to do something."
+     },
+     "examples": [
+      {
+       "tr": "Bana yardım edebilir misiniz?",
+       "en": "Could you help me?"
+      },
+      {
+       "tr": "Biraz yavaş konuşabilir misin?",
+       "en": "Could you speak a bit more slowly?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "May not: -(y)AmAyabilir"
+     },
+     "explanation": {
+      "en": "For 'may not / might not', use -ama / -eme + -yabil / -yebil."
+     },
+     "examples": [
+      {
+       "tr": "Bu akşam gelemeyebilirim.",
+       "en": "I might not be able to come tonight."
+      },
+      {
+       "tr": "Tom bunu bilmeyebilir.",
+       "en": "Tom may not know this."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: possibility and permission"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Hava bulutlu. Yağmur yağ___.",
+     "options": [
+      "abilir",
+      "ebilir",
+      "amaz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çok gürültü var. Kapıyı kapat___ misiniz?",
+     "options": [
+      "abilir",
+      "ebilir",
+      "amaz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Burada fotoğraf çek___ miyim?",
+     "options": [
+      "emez",
+      "abilir",
+      "ebilir"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çok yorgunum, bu akşam partiye gel___.",
+     "options": [
+      "emeyebilirim",
+      "ebilirim",
+      "emem mi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom bu kelimeyi bil___. Daha yeni öğreniyor.",
+     "options": [
+      "ebilir",
+      "mez mi",
+      "meyebilir"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "A: Elif mi geldi? B: ___ Kapı çalıyor.",
+     "options": [
+      "Olmalı mı.",
+      "Olabilir.",
+      "Olamaz mı."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Biraz yavaş konuş___ misin? Anlamıyorum.",
+     "options": [
+      "ebilir",
+      "abilir",
+      "amaz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'May I sit down?'"
+     },
+     "words": [
+      "miyim",
+      "Oturabilir"
+     ],
+     "answer": "Oturabilir miyim?"
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Tuz kadar"
+     },
+     "audioFile": "media/a2-u06-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A traditional folk tale about a king and his three daughters. Before listening, ask: 'Sevgiyi neyle ölçebiliriz?'"
+   },
+   "selfStudyNote": {
+    "en": "Listen to the tale and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kralın kaç kızı var?",
+      "en": "How many daughters does the king have?"
+     },
+     "options": [
+      "İki",
+      "Üç",
+      "Dört"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Büyük kız babasını ne kadar seviyor?",
+      "en": "How much does the eldest daughter love her father?"
+     },
+     "options": [
+      "Yıldızlar kadar",
+      "Tuz kadar",
+      "Dünyalar kadar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Küçük kızın cevabı diğerlerinden farklı.",
+      "en": "The youngest daughter's answer is different from the others."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Küçük mutluluklar listesi",
+    "en": "A list of small happinesses"
+   },
+   "text": "Sofia, kafenin duvarına büyük bir kâğıt astı ve üstüne şunu yazdı: \"Sizi ne mutlu eder? Yazabilirsiniz!\" Bir hafta sonra kâğıt doldu. İşte bazı cevaplar: \"Sabah kızarmış ekmek kokusu.\" \"Annemin sesi.\" \"Vapurda martılara simit atmak.\" \"Yağmurdan sonra toprak kokusu.\" \"Yeni bir kitabın ilk sayfası.\" \"Pamuk'un kucağımda uyuması.\" Murat Bey de bir şey yazdı: \"Müşterilerin gülümsemesi.\" En komik cevap Tom'unkiydi: \"Türkçe bir şakayı anlayabilmek!\" Sofia'ya göre bu liste bir şey gösteriyor: Mutlu olmak için çok paraya gerek yok. Belki sadece biraz dikkat gerekiyor.",
+   "translation": {
+    "en": "Sofia put a big sheet of paper on the café wall and wrote on it: \"What makes you happy? You can write!\" A week later the paper was full. Here are some answers: \"The smell of toast in the morning.\" \"My mother's voice.\" \"Throwing simit to the seagulls on the ferry.\" \"The smell of earth after rain.\" \"The first page of a new book.\" \"Pamuk sleeping in my lap.\" Murat Bey wrote something too: \"The customers' smiles.\" The funniest answer was Tom's: \"Being able to understand a joke in Turkish!\" According to Sofia this list shows something: you don't need a lot of money to be happy. Maybe you just need a bit of attention."
+   },
+   "glossary": [
+    {
+     "tr": "duvar",
+     "en": "wall"
+    },
+    {
+     "tr": "asmak",
+     "en": "to hang, put up"
+    },
+    {
+     "tr": "dolmak",
+     "en": "to fill up"
+    },
+    {
+     "tr": "ses",
+     "en": "voice"
+    },
+    {
+     "tr": "martı",
+     "en": "seagull"
+    },
+    {
+     "tr": "toprak",
+     "en": "earth, soil"
+    },
+    {
+     "tr": "komik",
+     "en": "funny"
+    },
+    {
+     "tr": "göstermek",
+     "en": "to show"
+    },
+    {
+     "tr": "gerek yok",
+     "en": "there's no need"
+    },
+    {
+     "tr": "dikkat",
+     "en": "attention"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia kâğıda ne yazdı?",
+      "en": "What did Sofia write on the paper?"
+     },
+     "options": [
+      "Sizi ne mutlu eder?",
+      "Sizi ne üzer?",
+      "Ne yemek istersiniz?"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey ne yazdı?",
+      "en": "What did Murat Bey write?"
+     },
+     "options": [
+      "Taze çay",
+      "Müşterilerin gülümsemesi",
+      "Pamuk"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom'un cevabı en komik cevaptı.",
+      "en": "Tom's answer was the funniest."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'ya göre mutlu olmak için ne gerekiyor?",
+      "en": "According to Sofia, what do you need to be happy?"
+     },
+     "options": [
+      "Çok para",
+      "Biraz dikkat",
+      "Büyük bir ev"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Polite requests in a café"
+   },
+   "task": {
+    "en": "You're in a café. Ask for permission and make requests politely with -(y)ebilir miyim? / misiniz?"
+   },
+   "live": {
+    "en": "Tutor plays the waiter and says no to one request with a reason (e.g. 'Maalesef, o masa rezerve')."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "garson",
+     "tr": "Hoş geldiniz!",
+     "modelAnswer": "Merhaba. Pencerenin yanına oturabilir miyim?"
+    },
+    {
+     "speaker": "garson",
+     "tr": "Tabii, buyurun.",
+     "modelAnswer": "Teşekkürler. Menüyü getirebilir misiniz?"
+    },
+    {
+     "speaker": "garson",
+     "tr": "Buyurun, menü.",
+     "modelAnswer": "Telefonumu şarj edebilir miyim? Prizi kullanabilir miyim?"
+    },
+    {
+     "speaker": "garson",
+     "tr": "Maalesef priz bozuk.",
+     "modelAnswer": "Önemli değil. O zaman bir çay ve bir dilim kek alabilir miyim?"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My small happinesses"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 6–8 sentences about the small things that make you happy and something that may make you happy in the future. Use -(y)abilir for possibility at least once."
+   },
+   "modelAnswer": "Beni küçük şeyler mutlu eder. Sabah ilk kahvemi balkonda içmek çok keyifli. Pazar günleri ailemle kahvaltı yapmayı severim. Yağmurlu günlerde battaniyenin altında kitap okumak da beni mutlu eder. Gelecekte belki Türkiye'de yaşayabilirim. Bir köpeğim de olabilir! Bence mutluluk için çok paraya gerek yok.",
+   "selfCheckList": [
+    {
+     "en": "I named at least three small things."
+    },
+    {
+     "en": "I used -(y)abilir for possibility."
+    },
+    {
+     "en": "I used one feeling word."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask three people 'Seni ne mutlu eder?' in Turkish or your language. Write their answers in Turkish."
+   }
+  }
+ ]
+}

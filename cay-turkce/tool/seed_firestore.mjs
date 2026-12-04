@@ -57,6 +57,9 @@ initializeApp({ credential: applicationDefault(), projectId: project, storageBuc
 const db = getFirestore();
 const bucket = getStorage().bucket();
 
+// tool/media-map.json: neutral names used in the lessons -> real files under --media-root
+const mediaMap = await readFile(path.join(path.dirname(new URL(import.meta.url).pathname), 'media-map.json'), 'utf8').then(JSON.parse).catch(() => ({}));
+
 const readJson = async (rel) => JSON.parse(await readFile(path.join(contentDir, rel), 'utf8'));
 const exists = async (p) => !!(await stat(p).catch(() => null));
 
@@ -85,7 +88,7 @@ async function attachMedia(lesson) {
       for (const [src, dst] of pairs) {
         if (!item[src] || item[dst]) continue;
         // Paths in the content use / or \ relative to the tutor folder.
-        const local = path.join(mediaRoot, ...String(item[src]).split(/[\\/]/));
+        const local = path.join(mediaRoot, ...String(mediaMap[item[src]] ?? item[src]).split(/[\\/]/));
         if (!(await exists(local))) {
           console.warn(`  ! missing file: ${local}`);
           continue;

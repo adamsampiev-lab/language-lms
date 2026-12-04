@@ -1,0 +1,737 @@
+{
+ "id": "a2-u02-l02",
+ "level": "A2",
+ "unit": 2,
+ "lesson": 2,
+ "title": {
+  "tr": "Moda sahilinde temizlik",
+  "en": "Clean-up at Moda beach"
+ },
+ "grammarFocus": [
+  "gibi (like / as)",
+  "kadar (as … as)",
+  "comparisons"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Is your city clean? What is the biggest environmental problem there?"
+    },
+    {
+     "en": "What do you recycle at home?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Note the student's ideas; you'll reuse them in the speaking part."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "çevre",
+     "en": "environment"
+    },
+    {
+     "tr": "kirli",
+     "en": "dirty"
+    },
+    {
+     "tr": "temiz",
+     "en": "clean"
+    },
+    {
+     "tr": "çöp",
+     "en": "rubbish"
+    },
+    {
+     "tr": "çöp kutusu",
+     "en": "bin"
+    },
+    {
+     "tr": "plastik şişe",
+     "en": "plastic bottle"
+    },
+    {
+     "tr": "cam",
+     "en": "glass"
+    },
+    {
+     "tr": "pil",
+     "en": "battery"
+    },
+    {
+     "tr": "geri dönüşüm",
+     "en": "recycling"
+    },
+    {
+     "tr": "poşet",
+     "en": "plastic bag"
+    },
+    {
+     "tr": "bez çanta",
+     "en": "cloth bag"
+    },
+    {
+     "tr": "sahil",
+     "en": "seaside, shore"
+    },
+    {
+     "tr": "toplamak",
+     "en": "to collect, pick up"
+    },
+    {
+     "tr": "atmak",
+     "en": "to throw (away)"
+    },
+    {
+     "tr": "korumak",
+     "en": "to protect"
+    },
+    {
+     "tr": "gönüllü",
+     "en": "volunteer"
+    },
+    {
+     "tr": "eldiven",
+     "en": "gloves"
+    },
+    {
+     "tr": "doğa",
+     "en": "nature"
+    },
+    {
+     "tr": "yıl",
+     "en": "year"
+    },
+    {
+     "tr": "yüzyıl",
+     "en": "century"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Temizlik günü",
+    "en": "Clean-up day"
+   },
+   "setting": {
+    "en": "Sunday morning at Moda beach, near the tea garden. Sofia has organised a clean-up with volunteers. Tom arrives late."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Tom, nihayet! Eldivenlerin burada.",
+     "en": "Tom, finally! Your gloves are here."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Pardon, vapuru kaçırdım. Vay, ne kadar çok insan var!",
+     "en": "Sorry, I missed the ferry. Wow, so many people!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Otuz gönüllü geldi. Bak, sahil şimdiden tertemiz oldu.",
+     "en": "Thirty volunteers came. Look, the beach is already spotless."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bu plastik şişeler ne kadar çok! Bir dağ gibi.",
+     "en": "There are so many plastic bottles! Like a mountain."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Biliyor musun? Bir plastik şişe doğada dört yüz elli yıl kalıyor.",
+     "en": "Do you know? A plastic bottle stays in nature for four hundred and fifty years."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ciddi mi? Murat Bey kadar yaşlı değil, Osmanlı kadar yaşlı!",
+     "en": "Seriously? Not as old as Murat Bey, as old as the Ottomans!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Duydum, Tom! Ben o kadar yaşlı değilim!",
+     "en": "I heard that, Tom! I'm not that old!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Murat Bey, siz de mi geldiniz?",
+     "en": "Murat Bey, did you come too?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Tabii. Bu sahil benim evim gibi. Herkese çay getirdim.",
+     "en": "Of course. This beach is like my home. I brought tea for everyone."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ama plastik bardak değil, değil mi?",
+     "en": "But not plastic cups, right?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Hayır, cam bardak! Çay, cam bardakta güzel olur.",
+     "en": "No, glass ones! Tea is nice in a glass."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Murat Bey, sizin kadar çevreci bir çaycı yok!",
+     "en": "There's no tea man as eco-friendly as you, Murat Bey!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kaç gönüllü geldi?",
+      "en": "How many volunteers came?"
+     },
+     "options": [
+      "On",
+      "Otuz",
+      "Yüz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom erken geldi.",
+      "en": "Tom came early."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "He missed the ferry and came late."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bir plastik şişe doğada kaç yıl kalıyor?",
+      "en": "How many years does a plastic bottle stay in nature?"
+     },
+     "options": [
+      "Elli",
+      "Dört yüz elli",
+      "Beş bin"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey çayı neyle getirdi?",
+      "en": "What did Murat Bey bring the tea in?"
+     },
+     "options": [
+      "Plastik bardaklarla",
+      "Cam bardaklarla",
+      "Termosla"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Like and as … as: gibi and kadar"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "gibi = like, as"
+     },
+     "explanation": {
+      "en": "Noun + gibi. With pronouns use the genitive: benim gibi, senin gibi, onun gibi, bizim gibi."
+     },
+     "table": [
+      [
+       "noun"
+      ],
+      [
+       "pronoun",
+       "+ gibi",
+       "meaning"
+      ],
+      [
+       "dağ",
+       "dağ gibi",
+       "like a mountain"
+      ],
+      [
+       "kar",
+       "kar gibi",
+       "like snow"
+      ],
+      [
+       "ben",
+       "benim gibi",
+       "like me"
+      ],
+      [
+       "o",
+       "onun gibi",
+       "like him"
+      ],
+      [
+       "her"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Bu sahil benim evim gibi.",
+       "en": "This beach is like my home."
+      },
+      {
+       "tr": "Kar gibi beyaz.",
+       "en": "White as snow."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "kadar = as … as"
+     },
+     "explanation": {
+      "en": "Noun + kadar + adjective: 'as … as'. Pronouns again use the genitive: benim kadar, senin kadar."
+     },
+     "examples": [
+      {
+       "tr": "Tom, Murat Bey kadar yaşlı değil.",
+       "en": "Tom isn't as old as Murat Bey."
+      },
+      {
+       "tr": "Sofia, Elif kadar çalışkan.",
+       "en": "Sofia is as hard-working as Elif."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "ne kadar / o kadar"
+     },
+     "explanation": {
+      "en": "'Ne kadar çok!' = So many / so much! 'O kadar' = that much, so."
+     },
+     "examples": [
+      {
+       "tr": "Ne kadar çok insan var!",
+       "en": "There are so many people!"
+      },
+      {
+       "tr": "Ben o kadar yaşlı değilim.",
+       "en": "I'm not that old."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Bigger, smaller: -DAn daha"
+     },
+     "explanation": {
+      "en": "For 'more than', put -dan / -den on the thing you compare with, then daha."
+     },
+     "examples": [
+      {
+       "tr": "Cam, plastikten daha iyi.",
+       "en": "Glass is better than plastic."
+      },
+      {
+       "tr": "Kadıköy, Moda'dan daha kalabalık.",
+       "en": "Kadıköy is more crowded than Moda."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Pamuk çok tembel. ___ gibi tembel bir kedi yok.",
+     "options": [
+      "onun",
+      "o",
+      "ona"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sen ___ kadar hızlı koşamıyorum.",
+     "options": [
+      "sen",
+      "senin",
+      "sana"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu çay bal ___ tatlı.",
+     "options": [
+      "den",
+      "gibi",
+      "daha"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Elif, Sofia ___ uzun.",
+     "options": [
+      "kadar",
+      "gibi",
+      "ne"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Cam, plastik___ daha sağlıklı.",
+     "options": [
+      "ten",
+      "den",
+      "tan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "___ kadar güzel bir gün!",
+     "options": [
+      "Ne",
+      "O",
+      "Bu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ben ___ gibi Türkçe konuşmak istiyorum.",
+     "options": [
+      "senin",
+      "sen",
+      "sende"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'This beach is like my home.'"
+     },
+     "words": [
+      "evim",
+      "Bu sahil",
+      "benim",
+      "gibi"
+     ],
+     "answer": "Bu sahil benim evim gibi."
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Glass is better than plastic.'"
+     },
+     "words": [
+      "daha",
+      "Cam",
+      "iyi",
+      "plastikten"
+     ],
+     "answer": "Cam plastikten daha iyi."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Sağlıklı çevre"
+     },
+     "audioFile": "media/a2-u02-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A short radio piece about pollution and recycling. Pause after the numbers and ask the student to repeat them."
+   },
+   "selfStudyNote": {
+    "en": "Listen and pay attention to the numbers. Then answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Plastik toprakta kaç yılda yok oluyor?",
+      "en": "How many years does plastic take to disappear in the soil?"
+     },
+     "options": [
+      "Dört yüz",
+      "Beş bin",
+      "Üç ay"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kâğıt ne kadar sürede toprağa karışıyor?",
+      "en": "How long does paper take to mix into the soil?"
+     },
+     "options": [
+      "Üç ayda",
+      "Beş yılda",
+      "Dört yüz yılda"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Sakız doğada beş yılda yok oluyor.",
+      "en": "Chewing gum disappears in nature in five years."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Plastik poşet yerine ne kullanmalıyız?",
+      "en": "What should we use instead of plastic bags?"
+     },
+     "options": [
+      "Kâğıt bardak",
+      "Bez torba",
+      "Cam şişe"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Sofia'nın blogu: Bir hafta plastiksiz",
+    "en": "Sofia's blog: A week without plastic"
+   },
+   "text": "Geçen hafta bir deney yaptım: Yedi gün plastik kullanmadım. İlk gün çok zordu. Market plastik gibiydi! Her şey plastik poşette, plastik kutudaydı. İkinci gün bez çantamla pazara gittim. Pazar, market kadar pahalı değil ve sebzeler daha taze. Üçüncü gün plastik şişe yerine cam şişe aldım. Su, cam şişede daha güzel oluyor. Dördüncü gün diş fırçam beni üzdü: Tahta bir fırça buldum ama plastik fırça kadar rahat değil. Hafta sonunda çöpüm bir avuç kadar küçüktü. Bu hafta tekrar deneyeceğim. Siz de denemek ister misiniz?",
+   "translation": {
+    "en": "Last week I did an experiment: I didn't use plastic for seven days. The first day was very hard. The supermarket was like plastic! Everything was in plastic bags and plastic boxes. On the second day I went to the market with my cloth bag. The market isn't as expensive as the supermarket and the vegetables are fresher. On the third day I bought a glass bottle instead of a plastic one. Water tastes nicer in a glass bottle. On the fourth day my toothbrush made me sad: I found a wooden brush but it isn't as comfortable as a plastic one. At the end of the week my rubbish was as small as a handful. This week I'll try again. Would you like to try too?"
+   },
+   "glossary": [
+    {
+     "tr": "deney",
+     "en": "experiment"
+    },
+    {
+     "tr": "kullanmak",
+     "en": "to use"
+    },
+    {
+     "tr": "pazar",
+     "en": "open-air market"
+    },
+    {
+     "tr": "pahalı",
+     "en": "expensive"
+    },
+    {
+     "tr": "taze",
+     "en": "fresh"
+    },
+    {
+     "tr": "yerine",
+     "en": "instead of"
+    },
+    {
+     "tr": "üzmek",
+     "en": "to upset"
+    },
+    {
+     "tr": "tahta",
+     "en": "wood(en)"
+    },
+    {
+     "tr": "rahat",
+     "en": "comfortable"
+    },
+    {
+     "tr": "bir avuç",
+     "en": "a handful"
+    },
+    {
+     "tr": "denemek",
+     "en": "to try"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia kaç gün plastik kullanmadı?",
+      "en": "For how many days did Sofia not use plastic?"
+     },
+     "options": [
+      "Üç",
+      "Beş",
+      "Yedi"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Pazar, market kadar pahalı.",
+      "en": "The open-air market is as expensive as the supermarket."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hangi şey Sofia'yı üzdü?",
+      "en": "What made Sofia sad?"
+     },
+     "options": [
+      "Cam şişe",
+      "Tahta diş fırçası",
+      "Bez çanta"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hafta sonunda çöpü ne kadardı?",
+      "en": "How much rubbish did she have at the end of the week?"
+     },
+     "options": [
+      "Bir torba",
+      "Bir avuç",
+      "Hiç yoktu"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Compare two places"
+   },
+   "task": {
+    "en": "Tutor asks you to compare two cities or two neighbourhoods you know. Use gibi, kadar and -dan daha."
+   },
+   "live": {
+    "en": "Tutor asks extra 'Neden?' questions. Then the student compares two of the tutor's things (phones, cities, cafés)."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "elif",
+     "tr": "Hangi şehir daha temiz?",
+     "modelAnswer": "Bence Zürih, İstanbul'dan daha temiz."
+    },
+    {
+     "speaker": "elif",
+     "tr": "İstanbul kadar kalabalık mı?",
+     "modelAnswer": "Hayır, Zürih İstanbul kadar kalabalık değil."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Senin şehrin hangi şehre benziyor?",
+     "modelAnswer": "Benim şehrim küçük bir İzmir gibi. Deniz kenarında ve güneşli."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Çevre için ne yapıyorsun?",
+     "modelAnswer": "Çöplerimi ayırıyorum ve bez çanta kullanıyorum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My green habits"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 6–8 sentences about what you do (and don't do) for the environment. Use gibi, kadar and -dan daha at least once each."
+   },
+   "modelAnswer": "Ben çevre için birkaç şey yapıyorum. Markete her zaman bez çantayla gidiyorum. Plastik şişe yerine cam şişe kullanıyorum, çünkü cam plastikten daha sağlıklı. Ama arabamı çok kullanıyorum. Kız kardeşim benim gibi değil, o hep bisiklete biniyor. Ben onun kadar çevreci değilim ama deneyeceğim!",
+   "selfCheckList": [
+    {
+     "en": "I used gibi once."
+    },
+    {
+     "en": "I used kadar once."
+    },
+    {
+     "en": "I used -dan / -den daha once."
+    },
+    {
+     "en": "I wrote what I do and what I don't do."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Count the plastic things you throw away in one day. Write the list in Turkish and compare it with a friend: 'Benim çöpüm onunki kadar büyük değil.'"
+   }
+  }
+ ]
+}

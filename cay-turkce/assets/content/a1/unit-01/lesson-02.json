@@ -1,708 +1,701 @@
 {
-  "id": "a1-u01-l02",
-  "level": "A1",
-  "unit": 1,
-  "lesson": 2,
-  "title": {
-    "tr": "Nerelisin?",
-    "en": "Where are you from?"
-  },
-  "grammarFocus": [
-    "-lI / -lı / -lu / -lü (from)",
-    "personal endings: -(y)Im, -sIn, -(y)Iz, -sInIz, -lAr",
-    "değilim / değilsin …",
-    "misin? / musun? …"
-  ],
-  "estimatedMinutes": 50,
-  "sections": [
+ "id": "a1-u01-l02",
+ "level": "A1",
+ "unit": 1,
+ "lesson": 2,
+ "title": {
+  "tr": "Nerelisin?",
+  "en": "Where are you from?"
+ },
+ "grammarFocus": [
+  "-lI / -lı / -lu / -lü (from)",
+  "personal endings: -(y)Im, -sIn, -(y)Iz, -sInIz, -lAr",
+  "değilim / değilsin …",
+  "misin? / musun? …"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
     {
-      "type": "warmup",
-      "title": {
-        "en": "Warm-up"
-      },
-      "prompts": [
-        {
-          "en": "Look at a world map. Point at your country and city. Can you say them in Turkish?"
-        },
-        {
-          "en": "Which countries have you visited?"
-        }
-      ],
-      "liveNote": {
-        "en": "Tutor: share a map on screen. Say the Turkish names of 4–5 countries the student mentions."
-      }
+     "en": "Look at a world map. Point at your country and city. Can you say them in Turkish?"
     },
     {
-      "type": "vocabulary",
-      "title": {
-        "en": "Words for this lesson"
-      },
-      "items": [
-        {
-          "tr": "Günaydın!",
-          "en": "Good morning!"
-        },
-        {
-          "tr": "Nerelisin? / Nerelisiniz?",
-          "en": "Where are you from? (informal / polite)"
-        },
-        {
-          "tr": "Ya sen? / Ya siz?",
-          "en": "And you?"
-        },
-        {
-          "tr": "öğrenci",
-          "en": "student"
-        },
-        {
-          "tr": "turist",
-          "en": "tourist"
-        },
-        {
-          "tr": "öğretmen",
-          "en": "teacher"
-        },
-        {
-          "tr": "doktor",
-          "en": "doctor"
-        },
-        {
-          "tr": "fotoğrafçı",
-          "en": "photographer"
-        },
-        {
-          "tr": "ama",
-          "en": "but"
-        },
-        {
-          "tr": "şimdi",
-          "en": "now"
-        },
-        {
-          "tr": "Bak!",
-          "en": "Look!"
-        },
-        {
-          "tr": "hemen",
-          "en": "right away"
-        },
-        {
-          "tr": "Kanada – Kanadalı",
-          "en": "Canada – Canadian"
-        },
-        {
-          "tr": "İspanya – İspanyalı",
-          "en": "Spain – Spanish"
-        },
-        {
-          "tr": "Almanya – Alman",
-          "en": "Germany – German"
-        },
-        {
-          "tr": "İngiltere – İngiliz",
-          "en": "England – English"
-        },
-        {
-          "tr": "Japonya – Japon",
-          "en": "Japan – Japanese"
-        },
-        {
-          "tr": "Mısır – Mısırlı",
-          "en": "Egypt – Egyptian"
-        },
-        {
-          "tr": "Türkiye – Türk",
-          "en": "Türkiye – Turkish"
-        }
-      ]
-    },
-    {
-      "type": "roleplayDialogue",
-      "title": {
-        "tr": "İki öğrenci, iki çay",
-        "en": "Two students, two teas"
-      },
-      "setting": {
-        "en": "Morning at Nar Tea Garden. Sofia sits down. Murat Bey takes her order. Then Tom arrives."
-      },
-      "lines": [
-        {
-          "speaker": "murat",
-          "tr": "Günaydın! Hoş geldiniz.",
-          "en": "Good morning! Welcome."
-        },
-        {
-          "speaker": "sofia",
-          "tr": "Günaydın! Bir çay, lütfen.",
-          "en": "Good morning! A tea, please."
-        },
-        {
-          "speaker": "murat",
-          "tr": "Hemen! Siz turist misiniz?",
-          "en": "Right away! Are you a tourist?"
-        },
-        {
-          "speaker": "sofia",
-          "tr": "Hayır, turist değilim. Öğrenciyim.",
-          "en": "No, I'm not a tourist. I'm a student."
-        },
-        {
-          "speaker": "murat",
-          "tr": "Nerelisiniz?",
-          "en": "Where are you from?"
-        },
-        {
-          "speaker": "sofia",
-          "tr": "İspanyalıyım. Madridliyim. Ya siz?",
-          "en": "I'm Spanish. I'm from Madrid. And you?"
-        },
-        {
-          "speaker": "murat",
-          "tr": "Ben İzmirliyim. Ama şimdi İstanbul'dayım.",
-          "en": "I'm from İzmir. But now I'm in Istanbul."
-        },
-        {
-          "speaker": "tom",
-          "tr": "Merhaba!",
-          "en": "Hello!"
-        },
-        {
-          "speaker": "murat",
-          "tr": "Bak, bu Tom. O da öğrenci.",
-          "en": "Look, this is Tom. He's a student too."
-        },
-        {
-          "speaker": "sofia",
-          "tr": "Merhaba Tom! Sen İngiliz misin?",
-          "en": "Hi Tom! Are you English?"
-        },
-        {
-          "speaker": "tom",
-          "tr": "Hayır, İngiliz değilim. Kanadalıyım. Torontoluyum.",
-          "en": "No, I'm not English. I'm Canadian. I'm from Toronto."
-        },
-        {
-          "speaker": "sofia",
-          "tr": "Ben de öğrenciyim. Memnun oldum!",
-          "en": "I'm a student too. Nice to meet you!"
-        },
-        {
-          "speaker": "tom",
-          "tr": "Ben de memnun oldum!",
-          "en": "Nice to meet you too!"
-        },
-        {
-          "speaker": "murat",
-          "tr": "İki öğrenci, iki çay!",
-          "en": "Two students, two teas!"
-        },
-        {
-          "speaker": "pamuk",
-          "tr": "Miyav!",
-          "en": "Meow!"
-        },
-        {
-          "speaker": "murat",
-          "tr": "Ha ha! Pamuk da öğrenci mi? Hayır, Pamuk İstanbullu bir kedi!",
-          "en": "Ha ha! Is Pamuk a student too? No, Pamuk is an Istanbul cat!"
-        }
-      ],
-      "use": {
-        "live": {
-          "en": "Read the dialogue in roles: tutor and student, then swap."
-        },
-        "selfStudy": {
-          "en": "Read the dialogue aloud on your own. Tap a line to see the English."
-        }
-      }
-    },
-    {
-      "type": "quiz",
-      "title": {
-        "en": "Did you understand?"
-      },
-      "check": "automatic",
-      "items": [
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Sofia nereli?",
-            "en": "Where is Sofia from?"
-          },
-          "options": [
-            "İzmirli",
-            "Madridli",
-            "Torontolu"
-          ],
-          "answer": 1
-        },
-        {
-          "kind": "trueFalse",
-          "statement": {
-            "tr": "Sofia turist.",
-            "en": "Sofia is a tourist."
-          },
-          "answer": false,
-          "feedback": {
-            "en": "'Turist değilim. Öğrenciyim.' – she's a student."
-          }
-        },
-        {
-          "kind": "trueFalse",
-          "statement": {
-            "tr": "Tom İngiliz.",
-            "en": "Tom is English."
-          },
-          "answer": false
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Murat Bey şimdi nerede?",
-            "en": "Where is Murat Bey now?"
-          },
-          "options": [
-            "İzmir'de",
-            "Madrid'de",
-            "İstanbul'da"
-          ],
-          "answer": 2
-        }
-      ]
-    },
-    {
-      "type": "grammar",
-      "title": {
-        "en": "Where from? and 'I am / you are'"
-      },
-      "points": [
-        {
-          "heading": {
-            "en": "-lI: 'from (a place)'"
-          },
-          "explanation": {
-            "en": "Add -li / -lı / -lu / -lü to a city or country to say where someone is from. Choose by the last vowel: e, i → -li · a, ı → -lı · o, u → -lu · ö, ü → -lü. Some countries have their own word: Türk, Alman, İngiliz, Japon, Fransız."
-          },
-          "examples": [
-            {
-              "tr": "İzmir → İzmirli",
-              "en": "from İzmir"
-            },
-            {
-              "tr": "Ankara → Ankaralı",
-              "en": "from Ankara"
-            },
-            {
-              "tr": "Toronto → Torontolu",
-              "en": "from Toronto"
-            },
-            {
-              "tr": "Ürgüp → Ürgüplü",
-              "en": "from Ürgüp"
-            }
-          ]
-        },
-        {
-          "heading": {
-            "en": "'I am / you are …': personal endings"
-          },
-          "explanation": {
-            "en": "Turkish puts 'am / are' at the end of the word. Add -y- after a vowel for ben and biz. The vowel follows vowel harmony."
-          },
-          "table": [
-            [
-              "",
-              "öğrenci (student)",
-              "Türk",
-              "Kanadalı"
-            ],
-            [
-              "ben",
-              "öğrenciyim",
-              "Türküm",
-              "Kanadalıyım"
-            ],
-            [
-              "sen",
-              "öğrencisin",
-              "Türksün",
-              "Kanadalısın"
-            ],
-            [
-              "o",
-              "öğrenci",
-              "Türk",
-              "Kanadalı"
-            ],
-            [
-              "biz",
-              "öğrenciyiz",
-              "Türküz",
-              "Kanadalıyız"
-            ],
-            [
-              "siz",
-              "öğrencisiniz",
-              "Türksünüz",
-              "Kanadalısınız"
-            ],
-            [
-              "onlar",
-              "öğrenci(ler)",
-              "Türk(ler)",
-              "Kanadalı(lar)"
-            ]
-          ]
-        },
-        {
-          "heading": {
-            "en": "Not … : değilim, değilsin …"
-          },
-          "explanation": {
-            "en": "'değil' takes the same endings."
-          },
-          "examples": [
-            {
-              "tr": "Turist değilim.",
-              "en": "I'm not a tourist."
-            },
-            {
-              "tr": "İngiliz değilsin.",
-              "en": "You aren't English."
-            },
-            {
-              "tr": "Öğretmen değiliz.",
-              "en": "We aren't teachers."
-            }
-          ]
-        },
-        {
-          "heading": {
-            "en": "Questions: misin? musun? …"
-          },
-          "explanation": {
-            "en": "The question word takes the ending: mi + sin → misin, mı + sınız → mısınız."
-          },
-          "examples": [
-            {
-              "tr": "Öğrenci misin?",
-              "en": "Are you a student?"
-            },
-            {
-              "tr": "Turist misiniz?",
-              "en": "Are you a tourist? (polite)"
-            },
-            {
-              "tr": "Kanadalı mısın?",
-              "en": "Are you Canadian?"
-            },
-            {
-              "tr": "Türk müsün?",
-              "en": "Are you Turkish?"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "practice",
-      "title": {
-        "en": "Practice"
-      },
-      "check": "automatic",
-      "items": [
-        {
-          "kind": "choice",
-          "prompt": "Bursa → Bursa___",
-          "options": [
-            "li",
-            "lı",
-            "lu",
-            "lü"
-          ],
-          "answer": 1
-        },
-        {
-          "kind": "choice",
-          "prompt": "Rize → Rize___",
-          "options": [
-            "li",
-            "lı",
-            "lu",
-            "lü"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "choice",
-          "prompt": "Tokyo → Tokyo___",
-          "options": [
-            "li",
-            "lı",
-            "lu",
-            "lü"
-          ],
-          "answer": 2
-        },
-        {
-          "kind": "choice",
-          "prompt": "Köln → Köln___",
-          "options": [
-            "li",
-            "lı",
-            "lu",
-            "lü"
-          ],
-          "answer": 3
-        },
-        {
-          "kind": "choice",
-          "prompt": "Ben Kanadalı___.",
-          "options": [
-            "yım",
-            "sın",
-            "yız",
-            "sınız"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "choice",
-          "prompt": "Sen İzmirli___.",
-          "options": [
-            "yim",
-            "sin",
-            "yiz",
-            "siniz"
-          ],
-          "answer": 1
-        },
-        {
-          "kind": "choice",
-          "prompt": "Biz öğrenci___.",
-          "options": [
-            "yim",
-            "sin",
-            "yiz",
-            "siniz"
-          ],
-          "answer": 2
-        },
-        {
-          "kind": "choice",
-          "prompt": "Siz Türk ___?",
-          "options": [
-            "müsünüz",
-            "misiniz",
-            "musunuz",
-            "mısınız"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "choice",
-          "prompt": "Ben turist ___. Öğrenciyim.",
-          "options": [
-            "değil",
-            "değilim",
-            "değilsin"
-          ],
-          "answer": 1
-        }
-      ]
-    },
-    {
-      "type": "listening",
-      "title": {
-        "en": "Listen",
-        "tr": "Dinle"
-      },
-      "visibility": "liveAndSelfStudy",
-      "items": [
-        {
-          "title": {
-            "tr": "Milletler"
-          },
-          "audioFile": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/04_sayfa_17_milletler.mp3",
-          "internalRef": {
-            "bookPage": 17
-          },
-          "image": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/04_sayfa_17_milletler.jpg"
-        },
-        {
-          "title": {
-            "tr": "Kişisel bilgilerim"
-          },
-          "audioFile": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/09_sayfa_28_kisisel_bilgilerim.mp3",
-          "internalRef": {
-            "bookPage": 28
-          },
-          "image": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/09_sayfa_28_kisisel_bilgilerim.jpg"
-        }
-      ],
-      "tutorNote": {
-        "en": "Play the track and show the picture. Then talk about it together with the words from this lesson."
-      },
-      "internalSource": "Yedi İklim Türkçe A1 – © Yunus Emre Enstitüsü (used unchanged) – internal record only, never shown in the app",
-      "selfStudyNote": {
-        "en": "Listen as many times as you like. Look at the picture while you listen."
-      }
-    },
-    {
-      "type": "reading",
-      "title": {
-        "tr": "Çay bahçesinin müşterileri",
-        "en": "The tea garden's customers"
-      },
-      "text": "Merhaba! Ben Yuki. Japonum. Tokyoluyum. Fotoğrafçıyım. İstanbul çok güzel!\n\nBenim adım Ahmed. Mısırlıyım. Kahireliyim. Doktorum. Çay çok güzel… ama kahve de güzel!\n\nMerhaba! Ben Lena. Almanım. Berlinliyim. Öğretmenim. Türkçe zor ama çok eğlenceli!",
-      "translation": {
-        "en": "Hello! I'm Yuki. I'm Japanese. I'm from Tokyo. I'm a photographer. Istanbul is very beautiful!\n\nMy name is Ahmed. I'm Egyptian. I'm from Cairo. I'm a doctor. Tea is very nice… but coffee is nice too!\n\nHello! I'm Lena. I'm German. I'm from Berlin. I'm a teacher. Turkish is hard but a lot of fun!"
-      },
-      "glossary": [
-        {
-          "tr": "güzel",
-          "en": "beautiful, nice"
-        },
-        {
-          "tr": "zor",
-          "en": "difficult"
-        },
-        {
-          "tr": "eğlenceli",
-          "en": "fun"
-        }
-      ],
-      "questions": [
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Kim fotoğrafçı?",
-            "en": "Who is a photographer?"
-          },
-          "options": [
-            "Yuki",
-            "Ahmed",
-            "Lena"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "trueFalse",
-          "statement": {
-            "tr": "Ahmed öğretmen.",
-            "en": "Ahmed is a teacher."
-          },
-          "answer": false
-        },
-        {
-          "kind": "trueFalse",
-          "statement": {
-            "tr": "Lena Berlinli.",
-            "en": "Lena is from Berlin."
-          },
-          "answer": true
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Lena'ya göre Türkçe nasıl?",
-            "en": "What does Lena say about Turkish?"
-          },
-          "options": [
-            "Kolay",
-            "Zor ama eğlenceli",
-            "Çok sıkıcı"
-          ],
-          "answer": 1
-        }
-      ]
-    },
-    {
-      "type": "speaking",
-      "title": {
-        "en": "Role-play: new friends"
-      },
-      "task": {
-        "en": "Introduce yourself: name, where you are from (country and city), and what you do. Then ask the other person the same questions."
-      },
-      "live": {
-        "en": "Tutor first plays Murat Bey, then a 'mystery guest' (Yuki, Ahmed or Lena). The student asks questions until they guess who it is."
-      },
-      "selfStudy": {
-        "mode": "readAloud",
-        "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
-      },
-      "turns": [
-        {
-          "speaker": "murat",
-          "tr": "Günaydın! Adınız ne?",
-          "modelAnswer": "Günaydın! Benim adım … ."
-        },
-        {
-          "speaker": "murat",
-          "tr": "Nerelisiniz?",
-          "modelAnswer": "…lıyım / …liyim. (Kanadalıyım. Torontoluyum.)"
-        },
-        {
-          "speaker": "murat",
-          "tr": "Turist misiniz?",
-          "modelAnswer": "Hayır, turist değilim. Öğrenciyim."
-        },
-        {
-          "speaker": "murat",
-          "tr": "Siz Türk müsünüz?",
-          "modelAnswer": "Hayır, Türk değilim. … . Ya siz, nerelisiniz?"
-        }
-      ]
-    },
-    {
-      "type": "writing",
-      "title": {
-        "en": "My profile card"
-      },
-      "check": "selfCheck",
-      "prompt": {
-        "en": "Fill in your profile card, then write it as 4–5 sentences."
-      },
-      "fields": [
-        {
-          "en": "Name"
-        },
-        {
-          "en": "Country"
-        },
-        {
-          "en": "City"
-        },
-        {
-          "en": "Job / student"
-        },
-        {
-          "en": "One opinion (… güzel / zor / eğlenceli)"
-        }
-      ],
-      "modelAnswer": "Merhaba! Benim adım Daniel. Amerikalıyım. Chicagoluyum. Mühendisim. Türkçe zor ama çok güzel!",
-      "selfCheckList": [
-        {
-          "en": "I used -lı / -li / -lu / -lü for my city or country."
-        },
-        {
-          "en": "I used 'I am' endings (-ım / -im / -um / -üm)."
-        },
-        {
-          "en": "I wrote one opinion."
-        }
-      ]
-    },
-    {
-      "type": "homework",
-      "optional": true,
-      "title": {
-        "en": "Homework (if your tutor gives it)"
-      },
-      "task": {
-        "en": "Choose 3 famous people. Write one sentence for each: '… Brezilyalı. Futbolcu.' Your tutor guesses who they are."
-      }
+     "en": "Which countries have you visited?"
     }
-  ]
+   ],
+   "liveNote": {
+    "en": "Tutor: share a map on screen. Say the Turkish names of 4–5 countries the student mentions."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "Günaydın!",
+     "en": "Good morning!"
+    },
+    {
+     "tr": "Nerelisin? / Nerelisiniz?",
+     "en": "Where are you from? (informal / polite)"
+    },
+    {
+     "tr": "Ya sen? / Ya siz?",
+     "en": "And you?"
+    },
+    {
+     "tr": "öğrenci",
+     "en": "student"
+    },
+    {
+     "tr": "turist",
+     "en": "tourist"
+    },
+    {
+     "tr": "öğretmen",
+     "en": "teacher"
+    },
+    {
+     "tr": "doktor",
+     "en": "doctor"
+    },
+    {
+     "tr": "fotoğrafçı",
+     "en": "photographer"
+    },
+    {
+     "tr": "ama",
+     "en": "but"
+    },
+    {
+     "tr": "şimdi",
+     "en": "now"
+    },
+    {
+     "tr": "Bak!",
+     "en": "Look!"
+    },
+    {
+     "tr": "hemen",
+     "en": "right away"
+    },
+    {
+     "tr": "Kanada – Kanadalı",
+     "en": "Canada – Canadian"
+    },
+    {
+     "tr": "İspanya – İspanyalı",
+     "en": "Spain – Spanish"
+    },
+    {
+     "tr": "Almanya – Alman",
+     "en": "Germany – German"
+    },
+    {
+     "tr": "İngiltere – İngiliz",
+     "en": "England – English"
+    },
+    {
+     "tr": "Japonya – Japon",
+     "en": "Japan – Japanese"
+    },
+    {
+     "tr": "Mısır – Mısırlı",
+     "en": "Egypt – Egyptian"
+    },
+    {
+     "tr": "Türkiye – Türk",
+     "en": "Türkiye – Turkish"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "İki öğrenci, iki çay",
+    "en": "Two students, two teas"
+   },
+   "setting": {
+    "en": "Morning at Nar Tea Garden. Sofia sits down. Murat Bey takes her order. Then Tom arrives."
+   },
+   "lines": [
+    {
+     "speaker": "murat",
+     "tr": "Günaydın! Hoş geldiniz.",
+     "en": "Good morning! Welcome."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Günaydın! Bir çay, lütfen.",
+     "en": "Good morning! A tea, please."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Hemen! Siz turist misiniz?",
+     "en": "Right away! Are you a tourist?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Hayır, turist değilim. Öğrenciyim.",
+     "en": "No, I'm not a tourist. I'm a student."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Nerelisiniz?",
+     "en": "Where are you from?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "İspanyalıyım. Madridliyim. Ya siz?",
+     "en": "I'm Spanish. I'm from Madrid. And you?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ben İzmirliyim. Ama şimdi İstanbul'dayım.",
+     "en": "I'm from İzmir. But now I'm in Istanbul."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Merhaba!",
+     "en": "Hello!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bak, bu Tom. O da öğrenci.",
+     "en": "Look, this is Tom. He's a student too."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Merhaba Tom! Sen İngiliz misin?",
+     "en": "Hi Tom! Are you English?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Hayır, İngiliz değilim. Kanadalıyım. Torontoluyum.",
+     "en": "No, I'm not English. I'm Canadian. I'm from Toronto."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben de öğrenciyim. Memnun oldum!",
+     "en": "I'm a student too. Nice to meet you!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ben de memnun oldum!",
+     "en": "Nice to meet you too!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "İki öğrenci, iki çay!",
+     "en": "Two students, two teas!"
+    },
+    {
+     "speaker": "pamuk",
+     "tr": "Miyav!",
+     "en": "Meow!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ha ha! Pamuk da öğrenci mi? Hayır, Pamuk İstanbullu bir kedi!",
+     "en": "Ha ha! Is Pamuk a student too? No, Pamuk is an Istanbul cat!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia nereli?",
+      "en": "Where is Sofia from?"
+     },
+     "options": [
+      "İzmirli",
+      "Madridli",
+      "Torontolu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Sofia turist.",
+      "en": "Sofia is a tourist."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "'Turist değilim. Öğrenciyim.' – she's a student."
+     }
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom İngiliz.",
+      "en": "Tom is English."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey şimdi nerede?",
+      "en": "Where is Murat Bey now?"
+     },
+     "options": [
+      "İzmir'de",
+      "Madrid'de",
+      "İstanbul'da"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Where from? and 'I am / you are'"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-lI: 'from (a place)'"
+     },
+     "explanation": {
+      "en": "Add -li / -lı / -lu / -lü to a city or country to say where someone is from. Choose by the last vowel: e, i → -li · a, ı → -lı · o, u → -lu · ö, ü → -lü. Some countries have their own word: Türk, Alman, İngiliz, Japon, Fransız."
+     },
+     "examples": [
+      {
+       "tr": "İzmir → İzmirli",
+       "en": "from İzmir"
+      },
+      {
+       "tr": "Ankara → Ankaralı",
+       "en": "from Ankara"
+      },
+      {
+       "tr": "Toronto → Torontolu",
+       "en": "from Toronto"
+      },
+      {
+       "tr": "Ürgüp → Ürgüplü",
+       "en": "from Ürgüp"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "'I am / you are …': personal endings"
+     },
+     "explanation": {
+      "en": "Turkish puts 'am / are' at the end of the word. Add -y- after a vowel for ben and biz. The vowel follows vowel harmony."
+     },
+     "table": [
+      [
+       "",
+       "öğrenci (student)",
+       "Türk",
+       "Kanadalı"
+      ],
+      [
+       "ben",
+       "öğrenciyim",
+       "Türküm",
+       "Kanadalıyım"
+      ],
+      [
+       "sen",
+       "öğrencisin",
+       "Türksün",
+       "Kanadalısın"
+      ],
+      [
+       "o",
+       "öğrenci",
+       "Türk",
+       "Kanadalı"
+      ],
+      [
+       "biz",
+       "öğrenciyiz",
+       "Türküz",
+       "Kanadalıyız"
+      ],
+      [
+       "siz",
+       "öğrencisiniz",
+       "Türksünüz",
+       "Kanadalısınız"
+      ],
+      [
+       "onlar",
+       "öğrenci(ler)",
+       "Türk(ler)",
+       "Kanadalı(lar)"
+      ]
+     ]
+    },
+    {
+     "heading": {
+      "en": "Not … : değilim, değilsin …"
+     },
+     "explanation": {
+      "en": "'değil' takes the same endings."
+     },
+     "examples": [
+      {
+       "tr": "Turist değilim.",
+       "en": "I'm not a tourist."
+      },
+      {
+       "tr": "İngiliz değilsin.",
+       "en": "You aren't English."
+      },
+      {
+       "tr": "Öğretmen değiliz.",
+       "en": "We aren't teachers."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Questions: misin? musun? …"
+     },
+     "explanation": {
+      "en": "The question word takes the ending: mi + sin → misin, mı + sınız → mısınız."
+     },
+     "examples": [
+      {
+       "tr": "Öğrenci misin?",
+       "en": "Are you a student?"
+      },
+      {
+       "tr": "Turist misiniz?",
+       "en": "Are you a tourist? (polite)"
+      },
+      {
+       "tr": "Kanadalı mısın?",
+       "en": "Are you Canadian?"
+      },
+      {
+       "tr": "Türk müsün?",
+       "en": "Are you Turkish?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bursa → Bursa___",
+     "options": [
+      "li",
+      "lı",
+      "lu",
+      "lü"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Rize → Rize___",
+     "options": [
+      "li",
+      "lı",
+      "lu",
+      "lü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tokyo → Tokyo___",
+     "options": [
+      "li",
+      "lı",
+      "lu",
+      "lü"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Köln → Köln___",
+     "options": [
+      "li",
+      "lı",
+      "lu",
+      "lü"
+     ],
+     "answer": 3
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ben Kanadalı___.",
+     "options": [
+      "yım",
+      "sın",
+      "yız",
+      "sınız"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sen İzmirli___.",
+     "options": [
+      "yim",
+      "sin",
+      "yiz",
+      "siniz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Biz öğrenci___.",
+     "options": [
+      "yim",
+      "sin",
+      "yiz",
+      "siniz"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Siz Türk ___?",
+     "options": [
+      "müsünüz",
+      "misiniz",
+      "musunuz",
+      "mısınız"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ben turist ___. Öğrenciyim.",
+     "options": [
+      "değil",
+      "değilim",
+      "değilsin"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Milletler"
+     },
+     "audioFile": "media/a1-u01-l02-t1.mp3",
+     "image": "media/a1-u01-l02-t1.jpg"
+    },
+    {
+     "title": {
+      "tr": "Kişisel bilgilerim"
+     },
+     "audioFile": "media/a1-u01-l02-t2.mp3",
+     "image": "media/a1-u01-l02-t2.jpg"
+    }
+   ],
+   "tutorNote": {
+    "en": "Play the track and show the picture. Then talk about it together with the words from this lesson."
+   },
+   "selfStudyNote": {
+    "en": "Listen as many times as you like. Look at the picture while you listen."
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Çay bahçesinin müşterileri",
+    "en": "The tea garden's customers"
+   },
+   "text": "Merhaba! Ben Yuki. Japonum. Tokyoluyum. Fotoğrafçıyım. İstanbul çok güzel!\n\nBenim adım Ahmed. Mısırlıyım. Kahireliyim. Doktorum. Çay çok güzel… ama kahve de güzel!\n\nMerhaba! Ben Lena. Almanım. Berlinliyim. Öğretmenim. Türkçe zor ama çok eğlenceli!",
+   "translation": {
+    "en": "Hello! I'm Yuki. I'm Japanese. I'm from Tokyo. I'm a photographer. Istanbul is very beautiful!\n\nMy name is Ahmed. I'm Egyptian. I'm from Cairo. I'm a doctor. Tea is very nice… but coffee is nice too!\n\nHello! I'm Lena. I'm German. I'm from Berlin. I'm a teacher. Turkish is hard but a lot of fun!"
+   },
+   "glossary": [
+    {
+     "tr": "güzel",
+     "en": "beautiful, nice"
+    },
+    {
+     "tr": "zor",
+     "en": "difficult"
+    },
+    {
+     "tr": "eğlenceli",
+     "en": "fun"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kim fotoğrafçı?",
+      "en": "Who is a photographer?"
+     },
+     "options": [
+      "Yuki",
+      "Ahmed",
+      "Lena"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ahmed öğretmen.",
+      "en": "Ahmed is a teacher."
+     },
+     "answer": false
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Lena Berlinli.",
+      "en": "Lena is from Berlin."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Lena'ya göre Türkçe nasıl?",
+      "en": "What does Lena say about Turkish?"
+     },
+     "options": [
+      "Kolay",
+      "Zor ama eğlenceli",
+      "Çok sıkıcı"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Role-play: new friends"
+   },
+   "task": {
+    "en": "Introduce yourself: name, where you are from (country and city), and what you do. Then ask the other person the same questions."
+   },
+   "live": {
+    "en": "Tutor first plays Murat Bey, then a 'mystery guest' (Yuki, Ahmed or Lena). The student asks questions until they guess who it is."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "murat",
+     "tr": "Günaydın! Adınız ne?",
+     "modelAnswer": "Günaydın! Benim adım … ."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Nerelisiniz?",
+     "modelAnswer": "…lıyım / …liyim. (Kanadalıyım. Torontoluyum.)"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Turist misiniz?",
+     "modelAnswer": "Hayır, turist değilim. Öğrenciyim."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Siz Türk müsünüz?",
+     "modelAnswer": "Hayır, Türk değilim. … . Ya siz, nerelisiniz?"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My profile card"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Fill in your profile card, then write it as 4–5 sentences."
+   },
+   "fields": [
+    {
+     "en": "Name"
+    },
+    {
+     "en": "Country"
+    },
+    {
+     "en": "City"
+    },
+    {
+     "en": "Job / student"
+    },
+    {
+     "en": "One opinion (… güzel / zor / eğlenceli)"
+    }
+   ],
+   "modelAnswer": "Merhaba! Benim adım Daniel. Amerikalıyım. Chicagoluyum. Mühendisim. Türkçe zor ama çok güzel!",
+   "selfCheckList": [
+    {
+     "en": "I used -lı / -li / -lu / -lü for my city or country."
+    },
+    {
+     "en": "I used 'I am' endings (-ım / -im / -um / -üm)."
+    },
+    {
+     "en": "I wrote one opinion."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Choose 3 famous people. Write one sentence for each: '… Brezilyalı. Futbolcu.' Your tutor guesses who they are."
+   }
+  }
+ ]
 }

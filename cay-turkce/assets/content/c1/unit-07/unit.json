@@ -1,0 +1,34 @@
+{
+ "id": "c1-u07",
+ "level": "C1",
+ "unit": 7,
+ "title": {
+  "tr": "Sayılarla Hayat",
+  "en": "Life in Numbers"
+ },
+ "summary": {
+  "en": "Can brings home his first spreadsheet, Elif studies the café's sales figures, and Hatice Nine insists that the number seven brings luck. Describe quantities and statistics precisely, report trends, and talk about belief and scepticism."
+ },
+ "canDo": [
+  {
+   "en": "I can read and describe numbers, percentages, fractions and ratios."
+  },
+  {
+   "en": "I can describe a trend with artmak, azalmak, yükselmek, oranında and katı."
+  },
+  {
+   "en": "I can talk about scholarship or statistics in a clear report."
+  },
+  {
+   "en": "I can discuss superstition with inanmak, -mAsInA inanılır, -sA da."
+  },
+  {
+   "en": "I can write a short data report."
+  }
+ ],
+ "lessons": [
+  "c1-u07-l01",
+  "c1-u07-l02",
+  "c1-u07-l03"
+ ]
+}

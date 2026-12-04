@@ -1,0 +1,459 @@
+{
+ "id": "c1-u03-l02",
+ "level": "C1",
+ "unit": 3,
+ "lesson": 2,
+ "title": {
+  "tr": "Sazın ve sözün ustaları",
+  "en": "Masters of music and words"
+ },
+ "grammarFocus": [
+  "complex participle clauses: -(y)An, -DIk, -(y)AcAk",
+  "writing a person profile"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Who is the best storyteller you know?"
+    },
+    {
+     "en": "Which tradition in your culture is disappearing?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Discuss traditions and who keeps them alive."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "âşık",
+     "en": "folk poet singer, minstrel poet"
+    },
+    {
+     "tr": "saz",
+     "en": "long-necked lute"
+    },
+    {
+     "tr": "destan",
+     "en": "epic"
+    },
+    {
+     "tr": "halk ozanı",
+     "en": "folk bard"
+    },
+    {
+     "tr": "usta",
+     "en": "master"
+    },
+    {
+     "tr": "çırak",
+     "en": "apprentice"
+    },
+    {
+     "tr": "yaşayan insan hazinesi",
+     "en": "living human treasure"
+    },
+    {
+     "tr": "geleneği sürdürmek",
+     "en": "to carry on a tradition"
+    },
+    {
+     "tr": "aktarmak",
+     "en": "to pass on"
+    },
+    {
+     "tr": "kuşak",
+     "en": "generation"
+    },
+    {
+     "tr": "unutulmaya yüz tutmak",
+     "en": "to be on the verge of being forgotten"
+    },
+    {
+     "tr": "belgelemek",
+     "en": "to document"
+    },
+    {
+     "tr": "kayıt altına almak",
+     "en": "to record"
+    },
+    {
+     "tr": "eser",
+     "en": "work"
+    },
+    {
+     "tr": "söylemek",
+     "en": "to sing, say"
+    },
+    {
+     "tr": "doğaçlama",
+     "en": "improvised"
+    },
+    {
+     "tr": "deyişme",
+     "en": "poetic duel"
+    },
+    {
+     "tr": "yöresel",
+     "en": "local"
+    },
+    {
+     "tr": "miras",
+     "en": "heritage"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Yaşayan insan hazinesi",
+    "en": "A living human treasure"
+   },
+   "text": "Anadolu'nun bazı köylerinde, hâlâ sazını omuzuna asıp köy köy dolaşan âşıklar vardır. Hasan Usta da bunlardan biridir. Seksen yaşında olan usta, kırk yıldır yaşadığı köyün sonunda, ceviz ağacının gölgesinde sazını çalmaktadır.\nUstanın en çok sevdiği şey, doğaçlama deyişmedir. Karşısına çıkan genç âşığa kafiyeli bir soru sorar; genç âşık da yanıtını yine şiirle vermek zorundadır. Hasan Usta'nın söylediği şiirlerin birçoğu hiç yazıya geçmemiş, yalnızca ezberlenerek kuşaktan kuşağa aktarılmıştır.\nGelecek yıllarda bu geleneği sürdürecek kişi sayısı, belgeleme çalışmaları yapılmazsa hızla azalacaktır. Bu nedenle ustanın çıraklarının hazırladığı ses kayıtları, yalnızca bir arşiv değil, geleceğe bırakılacak bir mirastır.\nHasan Usta bu konuda şöyle der: 'Söz uçar, yazı kalır diyorlar. Ben sazı da sözü de yaşatırım, ama kalmasını sağlayacak olan sizsiniz.'",
+   "translation": {
+    "en": "In some villages of Anatolia there are still minstrels who sling their saz over their shoulder and walk from village to village. Hasan Usta is one of these. The master, who is eighty years old, plays his saz in the shade of the walnut tree at the end of the village where he has lived for forty years.\nWhat the master loves most is improvised poetic duelling. He asks a young minstrel who comes before him a rhyming question and the young minstrel must give the answer in verse. Many of the poems Hasan Usta recites were never written down and have been passed from generation to generation only by memorisation.\nIn the coming years the number of people who will carry on this tradition will decrease rapidly unless documentation work is done. For this reason the recordings prepared by the master's apprentices are not just an archive but a heritage to be left to the future.\nHasan Usta says on this subject: 'They say words fly, writing stays. I keep the saz and the word alive, but the one who will make them remain is you.'"
+   },
+   "glossary": [
+    {
+     "tr": "omuz",
+     "en": "shoulder"
+    },
+    {
+     "tr": "asmak",
+     "en": "to hang"
+    },
+    {
+     "tr": "deyişme",
+     "en": "poetic duel"
+    },
+    {
+     "tr": "kafiyeli",
+     "en": "rhyming"
+    },
+    {
+     "tr": "ezberlemek",
+     "en": "to memorise"
+    },
+    {
+     "tr": "belgeleme",
+     "en": "documentation"
+    },
+    {
+     "tr": "arşiv",
+     "en": "archive"
+    },
+    {
+     "tr": "miras",
+     "en": "heritage"
+    },
+    {
+     "tr": "yaşatmak",
+     "en": "to keep alive"
+    },
+    {
+     "tr": "gölge",
+     "en": "shade"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hasan Usta nerede sazını çalıyor?",
+      "en": "Where does Hasan Usta play his saz?"
+     },
+     "options": [
+      "Köyün sonundaki ceviz ağacının gölgesinde",
+      "Kahvehanede",
+      "Okulda"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Doğaçlama deyişme nedir?",
+      "en": "What is improvised poetic duelling?"
+     },
+     "options": [
+      "Soru ve yanıtın şiirle verildiği karşılıklı söyleşme",
+      "Kitap okumak",
+      "Şarkı dinlemek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ustanın şiirlerinin çoğu yazıya geçmiştir.",
+      "en": "Most of the master's poems have been written down."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Belgeleme çalışmaları neden önemli?",
+      "en": "Why is documentation work important?"
+     },
+     "options": [
+      "Gelenek kaybolmasın diye",
+      "Para kazanmak için",
+      "Turizm için"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Complex participle clauses"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)An: subject participle"
+     },
+     "explanation": {
+      "en": "Verb stem + -an / -en. The head noun is the subject of the participle: sazını çalan usta (the master who plays his saz)."
+     },
+     "examples": [
+      {
+       "tr": "Köyde yaşayan âşık seksen yaşındadır.",
+       "en": "The minstrel who lives in the village is eighty."
+      },
+      {
+       "tr": "Evi satın alan kişi kimdi?",
+       "en": "Who was the person who bought the house?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-DIk: object participle"
+     },
+     "explanation": {
+      "en": "Verb stem + -dığı / -diği + possessive. The head noun is the object: ustanın söylediği şiir (the poem the master recited). Subject in genitive."
+     },
+     "examples": [
+      {
+       "tr": "Ustanın söylediği şiirler yazılmadı.",
+       "en": "The poems the master recited were not written."
+      },
+      {
+       "tr": "Gençlerin dinlediği müzik değişti.",
+       "en": "The music young people listen to has changed."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)AcAk: future participle"
+     },
+     "explanation": {
+      "en": "Verb stem + -acak / -ecek. 'Which will …' / 'to be …'. With possessives: -acağı for objects."
+     },
+     "examples": [
+      {
+       "tr": "Geleneği sürdürecek kişiler azalıyor.",
+       "en": "The people who will carry on the tradition are decreasing."
+      },
+      {
+       "tr": "Geleceğe bırakılacak miras bu kayıtlardır.",
+       "en": "The heritage to be left to the future is these recordings."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Stacking"
+     },
+     "explanation": {
+      "en": "Participle clauses can be stacked: Köyde yaşayan ustanın çıraklarının hazırladığı kayıtlar … (The recordings prepared by the apprentices of the master who lives in the village …)."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: participles"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Köyde yaşa___ âşık seksen yaşındadır.",
+     "options": [
+      "dığı",
+      "yacak",
+      "yan"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ustanın söyle___ şiirler hiç yazılmadı.",
+     "options": [
+      "dığı",
+      "yacak",
+      "yen"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Geleneği sürdür___ gençlere ihtiyaç var.",
+     "options": [
+      "en",
+      "ecek",
+      "diği"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kitabı bana ver___ kişi komşumuz.",
+     "options": [
+      "ecek",
+      "diği",
+      "en"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Annemin pişirdi___ yemekler harika.",
+     "options": [
+      "ği",
+      "en",
+      "ecek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gelecek yıl açıl___ müze çok büyük olacak.",
+     "options": [
+      "dığı",
+      "acak",
+      "an"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The poems the master recited have been passed on.'"
+     },
+     "words": [
+      "ustanın",
+      "şiirler",
+      "aktarıldı",
+      "söylediği"
+     ],
+     "answer": "Ustanın söylediği şiirler aktarıldı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Yaşayan insan değeri"
+     },
+     "audioFile": "media/c1-u03-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about a 'living human value' (a master who carries a tradition). No transcript is available. Before listening, ask: 'Sizin kültürünüzde böyle bir usta var mı?'. Listen for the master's craft, how they learned it and who continues it. The original audio concerns a real person: do not add names in our own materials."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about a master of a tradition. Note the craft, how they learned it, and who will carry it on. Write three sentences with -(y)An, -DIk and -(y)AcAk participles."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A master I admire"
+   },
+   "task": {
+    "en": "Describe a person who keeps a skill or tradition alive (a real person from your life or an invented one). Use at least four participle clauses."
+   },
+   "live": {
+    "en": "Ask follow-up questions: 'Bu beceriyi nasıl öğrenmiş?', 'Kim devam ettirecek?'. Check participle forms."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "murat",
+     "tr": "Bahsettiğin kişi kim?",
+     "modelAnswer": "Büyükbabam, yıllardır ahşap oyuncak yapan bir ustadır. Yaptığı oyuncaklar bütün köyde bilinir."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bu beceriyi nasıl öğrendi?",
+     "modelAnswer": "Kendi babasından öğrenmiş. Onu izleyerek yıllarca çıraklık yapmış."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Kim devam edecek?",
+     "modelAnswer": "Bu işi sürdürecek kişi belki ben olurum, çünkü bu geleneği kaybetmek istemiyorum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A person profile"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a magazine-style profile (12–14 sentences) of a real or invented craftsperson or artist. Use at least five participle clauses."
+   },
+   "modelAnswer": "Çarşıda dükkân açan en eski ustalardan biri olan Mehmet Usta, kırk yıldır bakır işlemektedir. Onun elinden çıkan tepsiler yalnızca yöreselliğiyle değil, dayanıklılığıyla da bilinir. Ustanın yetiştirdiği çıraklar bugün şehrin farklı yerlerinde atölye kurmuştur. Gelecek kuşaklara bırakacağı en değerli şey, öğrettiği sabırdır.",
+   "selfCheckList": [
+    {
+     "en": "I used at least five participle clauses."
+    },
+    {
+     "en": "I described the person's skill and legacy."
+    },
+    {
+     "en": "I used a magazine-like register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Interview an older person about a skill or tradition. Write 8 sentences about what they told you, using at least four participle clauses."
+   }
+  }
+ ]
+}

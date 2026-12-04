@@ -1,0 +1,34 @@
+{
+ "id": "c1-u08",
+ "level": "C1",
+ "unit": 8,
+ "title": {
+  "tr": "Kişiler, Kişilikler",
+  "en": "People and Personalities"
+ },
+ "summary": {
+  "en": "The final unit before the wedding season. Sofia admires a mathematician's life, Tom and Elif argue about whether handwriting reveals character, and Hatice Nine reads faces at the market. Describe character precisely, evaluate popular claims critically, and interpret behaviour with care."
+ },
+ "canDo": [
+  {
+   "en": "I can describe personality with adjectives formed with -gAn, -(I)cI, -sIz, -lI."
+  },
+  {
+   "en": "I can write a short biography of a scientist or public figure."
+  },
+  {
+   "en": "I can evaluate popular claims critically with iddia edilmektedir, bilimsel kanıtı yoktur, -mIş gibi görünmek."
+  },
+  {
+   "en": "I can interpret body language cautiously with -dIğInA bakılırsa and -mAklA birlikte."
+  },
+  {
+   "en": "I can write a balanced essay on a popular belief."
+  }
+ ],
+ "lessons": [
+  "c1-u08-l01",
+  "c1-u08-l02",
+  "c1-u08-l03"
+ ]
+}

@@ -1,0 +1,710 @@
+{
+ "id": "a2-u08-l03",
+ "level": "A2",
+ "unit": 8,
+ "lesson": 3,
+ "title": {
+  "tr": "Empati kuruyorum",
+  "en": "I put myself in their shoes"
+ },
+ "grammarFocus": [
+  "general A2 review",
+  "-(y)Abil / -(y)AmA review",
+  "-mAlI for advice"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What does empathy mean to you?"
+    },
+    {
+     "en": "Is your city easy to get around for older people or people in wheelchairs?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Keep it respectful and practical: steps, lifts, ramps, help in the street."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "empati kurmak",
+     "en": "to empathise"
+    },
+    {
+     "tr": "kendini birinin yerine koymak",
+     "en": "to put yourself in someone's shoes"
+    },
+    {
+     "tr": "engelli",
+     "en": "disabled (person)"
+    },
+    {
+     "tr": "engel",
+     "en": "obstacle"
+    },
+    {
+     "tr": "tekerlekli sandalye",
+     "en": "wheelchair"
+    },
+    {
+     "tr": "rampa",
+     "en": "ramp"
+    },
+    {
+     "tr": "asansör",
+     "en": "lift"
+    },
+    {
+     "tr": "merdiven",
+     "en": "stairs"
+    },
+    {
+     "tr": "görme engelli",
+     "en": "visually impaired"
+    },
+    {
+     "tr": "işitme engelli",
+     "en": "hearing impaired"
+    },
+    {
+     "tr": "işaret dili",
+     "en": "sign language"
+    },
+    {
+     "tr": "yaşlı",
+     "en": "elderly"
+    },
+    {
+     "tr": "yaşlılık",
+     "en": "old age"
+    },
+    {
+     "tr": "yalnızlık",
+     "en": "loneliness"
+    },
+    {
+     "tr": "saygı",
+     "en": "respect"
+    },
+    {
+     "tr": "nazik",
+     "en": "kind, polite"
+    },
+    {
+     "tr": "yardım etmek",
+     "en": "to help"
+    },
+    {
+     "tr": "kolaylaştırmak",
+     "en": "to make easier"
+    },
+    {
+     "tr": "ulaşılabilir",
+     "en": "accessible"
+    },
+    {
+     "tr": "farkındalık",
+     "en": "awareness"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Farkındalık günü",
+    "en": "Awareness day"
+   },
+   "setting": {
+    "en": "The tea garden is hosting an awareness day with a local association. Sofia's new friend Can, who uses a wheelchair, helps organise it."
+   },
+   "lines": [
+    {
+     "speaker": "can",
+     "tr": "Herkese merhaba! Ben Can. Bugün bize katıldığınız için teşekkürler.",
+     "en": "Hello everyone! I'm Can. Thank you for joining us today."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Hoş geldin Can. Bahçemiz sana uygun mu? Rahat girebildin mi?",
+     "en": "Welcome, Can. Is our garden suitable for you? Could you get in easily?"
+    },
+    {
+     "speaker": "can",
+     "tr": "Kapıdaki iki basamak biraz zordu. Sofia yardım etti.",
+     "en": "The two steps at the door were a bit hard. Sofia helped."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bunu hiç düşünmemiştim! Hemen bir rampa yaptırmalıyım.",
+     "en": "I'd never thought of that! I must get a ramp built right away."
+    },
+    {
+     "speaker": "can",
+     "tr": "Çok iyi olur. Rampa sadece tekerlekli sandalye kullananlar için değil, bebek arabası iten anneler için de faydalı.",
+     "en": "That would be great. A ramp isn't only useful for wheelchair users, but also for mothers pushing prams."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bugün ne yapacağız?",
+     "en": "What are we going to do today?"
+    },
+    {
+     "speaker": "can",
+     "tr": "Önce gözlerinizi bağlayıp bahçede yürüyeceksiniz. Görme engelli insanların neler yaşadığını anlamak için.",
+     "en": "First you'll walk around the garden blindfolded. To understand what visually impaired people experience."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sonra işaret dilinde 'teşekkürler' demeyi öğreneceğiz.",
+     "en": "Then we'll learn to say 'thank you' in sign language."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Ne güzel bir fikir. Empati kurmak için önce denemek lazım.",
+     "en": "What a nice idea. To empathise, you first need to try."
+    },
+    {
+     "speaker": "can",
+     "tr": "Aynen öyle. Engel bizim bedenimizde değil, çoğu zaman şehrin kendisinde.",
+     "en": "Exactly. The obstacle often isn't in our body, but in the city itself."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Can'a ne zor geldi?",
+      "en": "What was hard for Can?"
+     },
+     "options": [
+      "Kapıdaki basamaklar",
+      "Menüyü okumak",
+      "Çay içmek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey ne yaptırmak istiyor?",
+      "en": "What does Murat Bey want to have built?"
+     },
+     "options": [
+      "Bir asansör",
+      "Bir rampa",
+      "Yeni bir kapı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Rampa sadece tekerlekli sandalye kullananlar için faydalı.",
+      "en": "A ramp is only useful for wheelchair users."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "It's also useful for parents with prams."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İşaret dilinde ne öğrenecekler?",
+      "en": "What will they learn in sign language?"
+     },
+     "options": [
+      "Merhaba",
+      "Teşekkürler",
+      "Günaydın"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "A2 review: the big picture"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Time and order (Unit 1)"
+     },
+     "explanation": {
+      "en": "-madan önce, -dıktan sonra, -mış for stories."
+     },
+     "examples": [
+      {
+       "tr": "Kahvaltı etmeden önce yürüdüm.",
+       "en": "I walked before having breakfast."
+      },
+      {
+       "tr": "Bir varmış, bir yokmuş.",
+       "en": "Once upon a time."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Comparing and describing (Units 2, 8)"
+     },
+     "explanation": {
+      "en": "gibi, kadar, -dan daha, intensified adjectives, -(y)an participles."
+     },
+     "examples": [
+      {
+       "tr": "Bembeyaz bir kedi",
+       "en": "a pure white cat"
+      },
+      {
+       "tr": "Herkese yardım eden biri",
+       "en": "someone who helps everyone"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Habits, opinions, ability (Units 3, 6)"
+     },
+     "explanation": {
+      "en": "Aorist, bence, hem … hem, -(y)abil / -(y)ama."
+     },
+     "examples": [
+      {
+       "tr": "Bence herkes yardım edebilir.",
+       "en": "I think everyone can help."
+      },
+      {
+       "tr": "Hem nazik hem sabırlı.",
+       "en": "Both kind and patient."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Joining and purpose (Units 4, 5, 7)"
+     },
+     "explanation": {
+      "en": "-(y)ıp, -(y)arak, -madan, -mak için, -mak üzere, -mAsInI söylemek, diye."
+     },
+     "examples": [
+      {
+       "tr": "Rampa yapmak için usta çağırdı.",
+       "en": "He called a builder to make a ramp."
+      },
+      {
+       "tr": "Can bize yardım etmemizi söyledi.",
+       "en": "Can told us to help."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "A2 review practice"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Engelli insanlar için şehir daha ulaşılabilir ol___.",
+     "options": [
+      "malı",
+      "malı mı",
+      "meli"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gözlerimizi bağla___ bahçede yürüdük.",
+     "options": [
+      "yarak",
+      "yıp",
+      "ıp"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Can, rampa olmadan içeri gir___.",
+     "options": [
+      "emedi",
+      "amadı",
+      "ebildi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yaşlı komşumuza yardım et___ için market alışverişini yaptım.",
+     "options": [
+      "mak",
+      "mek",
+      "me"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Herkese saygı gösteren ___ insanları severim.",
+     "options": [
+      "nazik",
+      "kızgın",
+      "cimri"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Murat Bey 'Hemen bir rampa yaptıracağım' ___.",
+     "options": [
+      "diye",
+      "dedi",
+      "diye sordu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kendini birinin yerine koy___ empati kurabilirsin.",
+     "options": [
+      "madan",
+      "arak",
+      "up"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'To empathise, you first need to try.'"
+     },
+     "words": [
+      "denemek lazım",
+      "Empati kurmak için",
+      "önce"
+     ],
+     "answer": "Empati kurmak için önce denemek lazım."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Yaşlılığa hazır mısınız?"
+     },
+     "audioFile": "media/a2-u08-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A radio talk about old age and how to prepare for it. Ask the student which advice they find most useful."
+   },
+   "selfStudyNote": {
+    "en": "Listen and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Konuşmaya göre insanlar ne ister?",
+      "en": "According to the talk, what do people want?"
+     },
+     "options": [
+      "Uzun yaşamak ama yaşlanmamak",
+      "Erken emekli olmak",
+      "Çok çalışmak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Dünya Sağlık Örgütü'ne göre yaşlılık kaç yaşında başlar?",
+      "en": "According to the WHO, at what age does old age begin?"
+     },
+     "options": [
+      "55",
+      "65",
+      "75"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Unutkanlık yaşlılıkta yaşanabilen bir sorun.",
+      "en": "Forgetfulness is a problem that can happen in old age."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Bir gün boyunca",
+    "en": "For one day"
+   },
+   "text": "Farkındalık gününden sonra Tom bir deney yaptı: Bir gün boyunca Kadıköy'de engelli bir insanın yaşadığı engellere dikkat etti. Sabah vapura binerken iskelede rampa olduğunu gördü ve sevindi. Ama vapurdan inip çarşıya yürüyünce sorunlar başladı: Kaldırımlar çok yüksekti, bazı kaldırımlara arabalar park etmişti. Metro istasyonundaki asansör bozuktu. Bir kafede tuvalet ikinci kattaydı ve asansör yoktu. Akşam Tom notlarını Can'a gösterdi. Can gülümseyerek \"Hoş geldin benim dünyama,\" dedi. Sonra ekledi: \"Ama iyi haber şu: Senin gibi dikkat eden insanlar arttıkça şehir de değişir.\" Bir hafta sonra Nar Çay Bahçesi'nin kapısında yepyeni bir rampa vardı.",
+   "translation": {
+    "en": "After the awareness day, Tom did an experiment: for one day he paid attention to the obstacles a disabled person faces in Kadıköy. In the morning, getting on the ferry, he saw there was a ramp at the pier and was pleased. But when he got off the ferry and walked to the market, the problems began: the pavements were very high, and cars had parked on some pavements. The lift at the metro station was broken. In one café the toilet was on the first floor and there was no lift. In the evening Tom showed his notes to Can. Can smiled and said, \"Welcome to my world.\" Then he added: \"But the good news is this: as more people like you pay attention, the city changes too.\" A week later there was a brand-new ramp at the door of Nar Tea Garden."
+   },
+   "glossary": [
+    {
+     "tr": "deney",
+     "en": "experiment"
+    },
+    {
+     "tr": "dikkat etmek",
+     "en": "to pay attention"
+    },
+    {
+     "tr": "iskele",
+     "en": "pier"
+    },
+    {
+     "tr": "kaldırım",
+     "en": "pavement"
+    },
+    {
+     "tr": "park etmek",
+     "en": "to park"
+    },
+    {
+     "tr": "istasyon",
+     "en": "station"
+    },
+    {
+     "tr": "bozuk",
+     "en": "broken"
+    },
+    {
+     "tr": "kat",
+     "en": "floor"
+    },
+    {
+     "tr": "not",
+     "en": "note"
+    },
+    {
+     "tr": "eklemek",
+     "en": "to add"
+    },
+    {
+     "tr": "arttıkça",
+     "en": "as … increase"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom iskelede ne gördü?",
+      "en": "What did Tom see at the pier?"
+     },
+     "options": [
+      "Bir rampa",
+      "Bozuk bir asansör",
+      "Yüksek bir kaldırım"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Metro istasyonunda ne sorun vardı?",
+      "en": "What was the problem at the metro station?"
+     },
+     "options": [
+      "Asansör bozuktu.",
+      "Merdiven yoktu.",
+      "Çok kalabalıktı."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kafedeki tuvalet giriş katındaydı.",
+      "en": "The café's toilet was on the ground floor."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bir hafta sonra bahçede ne değişti?",
+      "en": "What changed at the garden a week later?"
+     },
+     "options": [
+      "Yeni bir rampa yapıldı.",
+      "Bahçe kapandı.",
+      "Yeni bir kedi geldi."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "What should change?"
+   },
+   "task": {
+    "en": "Talk about your neighbourhood: what is easy or hard for older people or people with disabilities, and what should change."
+   },
+   "live": {
+    "en": "Tutor asks questions and plays devil's advocate ('Ama bu çok pahalı olmaz mı?'). The student uses -malı, -abil and bence."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "can",
+     "tr": "Senin mahallende tekerlekli sandalyeyle gezmek kolay mı?",
+     "modelAnswer": "Bence çok kolay değil. Kaldırımlar dar ve yüksek."
+    },
+    {
+     "speaker": "can",
+     "tr": "Ne değişmeli?",
+     "modelAnswer": "Daha çok rampa yapılmalı ve arabalar kaldırıma park etmemeli."
+    },
+    {
+     "speaker": "can",
+     "tr": "Yaşlılar için ne yapabiliriz?",
+     "modelAnswer": "Komşular olarak onların alışverişine yardım edebiliriz. Bir de onlarla sohbet edebiliriz."
+    },
+    {
+     "speaker": "can",
+     "tr": "Sen bu hafta ne yapacaksın?",
+     "modelAnswer": "Yaşlı komşumu ziyaret edip ona çay götüreceğim."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Looking back at A2"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 8–10 sentences to finish A2: what you can do now in Turkish that you couldn't do before, what was hard, your favourite moment with the Nar Tea Garden friends, and your goal for B1. Try to use grammar from at least four different units."
+   },
+   "modelAnswer": "A2'ye başlamadan önce sadece basit cümleler kurabiliyordum. Şimdi bir masal anlatabiliyorum ve bir tarif verebiliyorum! Bence en zor konu -dıktan sonra ve -madan önce idi. -(y)Ip ekini de çok seviyorum, çünkü cümleleri kısaltıyor. En sevdiğim an Murat Bey'in kazan fıkrasıydı. Elif'in Eskişehir'den yazdığı mektup da beni çok duygulandırdı. B1'de Türkçe dizileri altyazısız izlemek istiyorum. Hedefime ulaşmak için her gün yarım saat çalışacağım.",
+   "selfCheckList": [
+    {
+     "en": "I used grammar from at least four units."
+    },
+    {
+     "en": "I said what I can do now (-abiliyorum)."
+    },
+    {
+     "en": "I wrote a goal for B1 with -mak için or -acağım."
+    }
+   ]
+  },
+  {
+   "type": "unitReview",
+   "title": {
+    "en": "A2 final review: match the halves"
+   },
+   "check": "automatic",
+   "style": "matching",
+   "pairs": [
+    [
+     "Evden çıkmadan önce",
+     "kahvaltı ederim."
+    ],
+    [
+     "Bir varmış,",
+     "bir yokmuş."
+    ],
+    [
+     "Kar gibi",
+     "bembeyaz."
+    ],
+    [
+     "Ne yüzerim",
+     "ne de koşarım."
+    ],
+    [
+     "Şemsiye almamızı",
+     "söyledi."
+    ],
+    [
+     "Taksiye binmeyip",
+     "yürüdüm."
+    ],
+    [
+     "Çaysız",
+     "yaşayamam."
+    ],
+    [
+     "Tren kalkmak",
+     "üzere!"
+    ],
+    [
+     "Mavi seven insanlar",
+     "sakinmiş."
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write a thank-you card in Turkish to someone who helped you learn something this year. Use at least one -(y)an phrase."
+   }
+  }
+ ]
+}

@@ -1,0 +1,632 @@
+{
+ "id": "b2-u04-l02",
+ "level": "B2",
+ "unit": 4,
+ "lesson": 2,
+ "title": {
+  "tr": "Mantı günü",
+  "en": "Mantı day"
+ },
+ "grammarFocus": [
+  "-(A)r … -mAz: as soon as",
+  "-(y)IncA: when, as soon as",
+  "-(y)AcAğI sırada: just as … was about to"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you cook? What is your best dish?"
+    },
+    {
+     "en": "What's the worst thing that has happened to you in a kitchen?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Ask about a cooking disaster. Introduce 'açar açmaz' with a quick example."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "mantı",
+     "en": "Turkish dumplings"
+    },
+    {
+     "tr": "hamur",
+     "en": "dough"
+    },
+    {
+     "tr": "hamur açmak",
+     "en": "to roll out dough"
+    },
+    {
+     "tr": "oklava",
+     "en": "rolling pin"
+    },
+    {
+     "tr": "kıyma",
+     "en": "minced meat"
+    },
+    {
+     "tr": "soğan",
+     "en": "onion"
+    },
+    {
+     "tr": "yoğurt",
+     "en": "yoghurt"
+    },
+    {
+     "tr": "sarımsak",
+     "en": "garlic"
+    },
+    {
+     "tr": "tereyağı",
+     "en": "butter"
+    },
+    {
+     "tr": "pul biber",
+     "en": "red pepper flakes"
+    },
+    {
+     "tr": "haşlamak",
+     "en": "to boil"
+    },
+    {
+     "tr": "kızartmak",
+     "en": "to fry"
+    },
+    {
+     "tr": "doğramak",
+     "en": "to chop"
+    },
+    {
+     "tr": "kaynamak",
+     "en": "to boil (intransitive)"
+    },
+    {
+     "tr": "taşmak",
+     "en": "to overflow"
+    },
+    {
+     "tr": "yanmak",
+     "en": "to burn"
+    },
+    {
+     "tr": "tamirci",
+     "en": "repairman"
+    },
+    {
+     "tr": "boru",
+     "en": "pipe"
+    },
+    {
+     "tr": "su basmak",
+     "en": "to flood"
+    },
+    {
+     "tr": "telaş",
+     "en": "rush, panic"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Telaşlı bir sabah",
+    "en": "A hectic morning"
+   },
+   "setting": {
+    "en": "Hatice Nine is going to teach Ayşe Hanım her famous Kayseri mantı. Sofia has come to help and to write the recipe for Nar Postası. But the day starts badly."
+   },
+   "lines": [
+    {
+     "speaker": "ayse",
+     "tr": "Sofia, sabah banyonun kapısını açar açmaz yerde su gördüm. Boru patlamış!",
+     "en": "Sofia, as soon as I opened the bathroom door this morning I saw water on the floor. A pipe had burst!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Eyvah! Tamirci geldi mi?",
+     "en": "Oh no! Has the repairman come?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Geldi. Ama tam boruyu değiştireceği sırada elektrikler kesildi!",
+     "en": "He came. But just as he was about to change the pipe, the power went off!"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Kızım, telaş yapma. Ben gençken elektrik de yoktu, su da yoktu. Biz yine mantı yapardık.",
+     "en": "Dear, don't panic. When I was young there was no electricity and no water either. We still made mantı."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Hatice Nine, mantının sırrı ne?",
+     "en": "Hatice Nine, what's the secret of mantı?"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Hamur. Hamuru iyice yoğurunca bir saat dinlendireceksin. Sonra oklavayla incecik açacaksın.",
+     "en": "The dough. Once you've kneaded the dough well, you rest it for an hour. Then you roll it out very thin with a rolling pin."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Kayseri'de mantı o kadar küçük olur ki bir kaşığa kırk tane sığar.",
+     "en": "In Kayseri mantı is so small that forty fit on one spoon."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Eskiden bir gelin mutfağa girer girmez kayınvalidesi mantılarına bakarmış. Küçük değilse…",
+     "en": "In the old days, as soon as a bride entered the kitchen, her mother-in-law would look at her mantı. If they weren't small…"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ne olurmuş?",
+     "en": "What would happen?"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Hiçbir şey! Ama bütün mahalle duyardı!",
+     "en": "Nothing! But the whole neighbourhood would hear about it!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Su kaynar kaynamaz mantıları atıyoruz… Aaa, tencere taşıyor!",
+     "en": "As soon as the water boils we throw in the mantı… Oh, the pot's boiling over!"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Gördün mü? Telaş yaparsan böyle olur. Ama tadına bakınca her şeyi unutursun.",
+     "en": "See? If you panic, this happens. But once you taste it, you forget everything."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayşe Hanım banyonun kapısını açınca ne gördü?",
+      "en": "What did Ayşe Hanım see when she opened the bathroom door?"
+     },
+     "options": [
+      "Yerde su",
+      "Bir kedi",
+      "Bir yangın"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tamirci boruyu değiştireceği sırada ne oldu?",
+      "en": "What happened just as the repairman was about to change the pipe?"
+     },
+     "options": [
+      "Elektrikler kesildi",
+      "Telefon çaldı",
+      "Tamirci gitti"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hamuru yoğurduktan sonra ne kadar dinlendirmek gerekiyor?",
+      "en": "After kneading, how long should the dough rest?"
+     },
+     "options": [
+      "Bir saat",
+      "On dakika",
+      "Bir gün"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kayseri'de bir kaşığa kırk mantı sığar.",
+      "en": "In Kayseri forty mantı fit on one spoon."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Su kaynayınca ne oldu?",
+      "en": "What happened when the water boiled?"
+     },
+     "options": [
+      "Tencere taştı",
+      "Mantılar yandı",
+      "Elektrik geldi"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "As soon as, when and just as"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(A)r … -mAz: as soon as"
+     },
+     "explanation": {
+      "en": "Aorist + aorist negative of the same verb: açar açmaz (as soon as … opened), girer girmez (as soon as … entered). No person ending."
+     },
+     "examples": [
+      {
+       "tr": "Kapıyı açar açmaz yerde su gördüm.",
+       "en": "As soon as I opened the door I saw water on the floor."
+      },
+      {
+       "tr": "Su kaynar kaynamaz mantıları at.",
+       "en": "As soon as the water boils, throw in the mantı."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)IncA: when, once"
+     },
+     "explanation": {
+      "en": "-ınca / -ince / -unca / -ünce (after a vowel -yınca). It describes the moment one action follows another."
+     },
+     "examples": [
+      {
+       "tr": "Hamuru yoğurunca bir saat dinlendir.",
+       "en": "Once you've kneaded the dough, rest it for an hour."
+      },
+      {
+       "tr": "Tadına bakınca her şeyi unutursun.",
+       "en": "Once you taste it, you forget everything."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)AcAğI sırada: just as … was about to"
+     },
+     "explanation": {
+      "en": "Something interrupts an action that was about to happen."
+     },
+     "examples": [
+      {
+       "tr": "Tam boruyu değiştireceği sırada elektrikler kesildi.",
+       "en": "Just as he was about to change the pipe, the power went off."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Three ways compared"
+     },
+     "explanation": {
+      "en": "-ar -maz is the fastest ('the second …'). -ince is neutral ('when / once'). -dığında is more precise and formal."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: as soon as"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Eve gel___ gelmez ayakkabılarımı çıkardım.",
+     "options": [
+      "ince",
+      "ir",
+      "ecek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Su kayna___ kaynamaz makarnayı at.",
+     "options": [
+      "yınca",
+      "r",
+      "dığı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hamuru yoğur___ dinlendir.",
+     "options": [
+      "acak",
+      "unca",
+      "ar"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tam evden çık___ sırada telefon çaldı.",
+     "options": [
+      "tığım",
+      "acağım",
+      "arken"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Onu gör___ görmez tanıdım.",
+     "options": [
+      "düğü",
+      "ünce",
+      "ür"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Mantı hamurunu açmak için ___ kullanılır.",
+     "options": [
+      "kaşık",
+      "tencere",
+      "oklava"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ocakta unuttuğum süt ___, her yer süt oldu.",
+     "options": [
+      "doğradı",
+      "kızardı",
+      "taştı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'As soon as I entered the kitchen, I smelled the mantı.'"
+     },
+     "words": [
+      "girer",
+      "Mutfağa",
+      "mantının",
+      "girmez",
+      "kokusunu",
+      "aldım"
+     ],
+     "answer": "Mutfağa girer girmez mantının kokusunu aldım."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Telaşla başlayan bir gün"
+     },
+     "audioFile": "media/b2-u04-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A woman's day starts with one disaster after another and ends sweetly. No transcript is available. The book asks: what does she see as soon as she opens the bathroom door, what happens just as the repairman is about to lay the pipes, what happens as soon as she enters the kitchen? Ask the student to answer with -ar -maz and -acağı sırada."
+   },
+   "selfStudyNote": {
+    "en": "Listen to the story of a hectic day. Retell three moments using 'açar açmaz', '… -acağı sırada' and '-ince'."
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Nar Postası tarifi: Hatice Nine'nin mantısı",
+    "en": "Nar Postası recipe: Hatice Nine's mantı"
+   },
+   "text": "Malzemeler (4 kişilik): 3 su bardağı un, 1 yumurta, su, tuz; iç için 250 gram kıyma, 1 soğan, karabiber; üzeri için sarımsaklı yoğurt, tereyağı, pul biber.\n1. Un, yumurta, tuz ve suyu karıştırıp sert bir hamur yoğurun. Hamur ele yapışmayınca yoğurmayı bırakın ve bir saat dinlendirin.\n2. Soğanı rendeleyin; kıyma, tuz ve karabiberle karıştırın.\n3. Hamuru oklavayla incecik açın ve küçük kareler kesin. Her karenin ortasına nohut büyüklüğünde iç koyun ve dört ucunu birleştirerek kapatın.\n4. Bol suyu kaynatın. Su kaynar kaynamaz mantıları atın. Mantılar suyun üstüne çıkınca beş dakika daha pişirin.\n5. Süzüp tabağa alın. Üzerine sarımsaklı yoğurt dökün. Tereyağını eritin, pul biberi ekleyin ve köpürür köpürmez mantıların üzerine gezdirin.\nHatice Nine'nin notu: \"Mantıyı yapmak bir gün sürer, yemek beş dakika. Ama sofrada herkes bir arada olduğu sürece o bir gün hiç uzun değildir.\"",
+   "translation": {
+    "en": "Ingredients (for 4): 3 cups flour, 1 egg, water, salt; for the filling 250 g minced meat, 1 onion, black pepper; for the top garlic yoghurt, butter, red pepper flakes.\n1. Mix the flour, egg, salt and water and knead a firm dough. When the dough no longer sticks to your hands, stop kneading and rest it for an hour.\n2. Grate the onion and mix it with the mince, salt and pepper.\n3. Roll out the dough very thinly with a rolling pin and cut small squares. Put a chickpea-sized piece of filling in the middle of each square and close it by joining the four corners.\n4. Bring plenty of water to the boil. As soon as the water boils, put in the mantı. When the mantı rise to the surface, cook for five more minutes.\n5. Drain and put on a plate. Pour garlic yoghurt over the top. Melt the butter, add the pepper flakes and drizzle over the mantı as soon as it foams.\nHatice Nine's note: \"Making mantı takes a day, eating it five minutes. But as long as everyone is together at the table, that day is not long at all.\""
+   },
+   "glossary": [
+    {
+     "tr": "malzeme",
+     "en": "ingredient"
+    },
+    {
+     "tr": "un",
+     "en": "flour"
+    },
+    {
+     "tr": "yoğurmak",
+     "en": "to knead"
+    },
+    {
+     "tr": "yapışmak",
+     "en": "to stick"
+    },
+    {
+     "tr": "rendelemek",
+     "en": "to grate"
+    },
+    {
+     "tr": "kare",
+     "en": "square"
+    },
+    {
+     "tr": "nohut",
+     "en": "chickpea"
+    },
+    {
+     "tr": "uç",
+     "en": "corner, end"
+    },
+    {
+     "tr": "süzmek",
+     "en": "to drain"
+    },
+    {
+     "tr": "eritmek",
+     "en": "to melt"
+    },
+    {
+     "tr": "köpürmek",
+     "en": "to foam"
+    },
+    {
+     "tr": "gezdirmek",
+     "en": "to drizzle over"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hamuru ne zaman yoğurmayı bırakmalıyız?",
+      "en": "When should we stop kneading the dough?"
+     },
+     "options": [
+      "Ele yapışmayınca",
+      "Bir saat sonra",
+      "Hiç bırakmamalıyız"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Mantıları ne zaman suya atmalıyız?",
+      "en": "When should we put the mantı in the water?"
+     },
+     "options": [
+      "Su kaynar kaynamaz",
+      "Su soğukken",
+      "Bir saat sonra"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Her karenin ortasına ne kadar iç konur?",
+      "en": "How much filling goes in the middle of each square?"
+     },
+     "options": [
+      "Nohut büyüklüğünde",
+      "Bir kaşık",
+      "Yarım bardak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Hatice Nine'ye göre mantı yapmak çok kısa sürer.",
+      "en": "According to Hatice Nine, making mantı takes very little time."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Explain a recipe"
+   },
+   "task": {
+    "en": "Explain how to cook a dish from your country, step by step. Use -ince, -ar -maz and -dığı sürece."
+   },
+   "live": {
+    "en": "Play a nervous beginner cook. Ask 'Ne zaman ekleyeceğim?', 'Ne kadar pişireceğim?'. Push the student to use the unit's time clauses."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "hatice",
+     "tr": "Önce ne yapacağım?",
+     "modelAnswer": "Önce soğanları doğra. Yağ ısınınca soğanları ekle."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Domatesleri ne zaman koyacağım?",
+     "modelAnswer": "Soğanlar pembeleşir pembeleşmez domatesleri ekle."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Ne kadar pişireceğim?",
+     "modelAnswer": "Kısık ateşte yirmi dakika. Karıştırdığın sürece dibi tutmaz."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A recipe with a story"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a recipe from your family (8–12 sentences), with a short story or tip from the person who taught it to you. Use at least three time clauses from this lesson."
+   },
+   "modelAnswer": "Anneannemin İspanyol omleti\nMalzemeler: 5 yumurta, 4 patates, 1 soğan, zeytinyağı, tuz.\nPatatesleri ve soğanı ince ince doğrayın. Yağ ısınınca patatesleri ve soğanı ekleyin, yumuşayıncaya kadar kısık ateşte pişirin. Yumurtaları çırpın, patatesleri süzer süzmez yumurtaya karıştırın. Karışımı tavaya dökün. Altı pişince bir tabak yardımıyla ters çevirin. Anneannem hep 'Omleti çevirirken korkmadığın sürece hiçbir şey olmaz' derdi. Ben ilk denememde yarısını yere düşürdüm!",
+   "selfCheckList": [
+    {
+     "en": "I listed the ingredients."
+    },
+    {
+     "en": "I wrote clear steps."
+    },
+    {
+     "en": "I used at least three time clauses (-ince, -ar -maz, -ıncaya kadar, -dığı sürece)."
+    },
+    {
+     "en": "I added a personal story or tip."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Cook something from a Turkish recipe this week. Write three sentences: what went well and what went wrong."
+   }
+  }
+ ]
+}

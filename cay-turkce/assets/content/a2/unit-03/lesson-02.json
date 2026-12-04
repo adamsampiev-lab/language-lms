@@ -1,0 +1,708 @@
+{
+ "id": "a2-u03-l02",
+ "level": "A2",
+ "unit": 3,
+ "lesson": 2,
+ "title": {
+  "tr": "Açık havada sinema",
+  "en": "Outdoor cinema night"
+ },
+ "grammarFocus": [
+  "bence / sence / bana göre",
+  "belki … belki",
+  "ya … ya",
+  "bu yüzden / bu sebeple"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What was the last film you watched? Did you like it?"
+    },
+    {
+     "en": "Do you prefer comedies, dramas or action films?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask for opinions and model 'Bence …' each time."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "film",
+     "en": "film"
+    },
+    {
+     "tr": "komedi",
+     "en": "comedy"
+    },
+    {
+     "tr": "dram",
+     "en": "drama"
+    },
+    {
+     "tr": "korku filmi",
+     "en": "horror film"
+    },
+    {
+     "tr": "aksiyon filmi",
+     "en": "action film"
+    },
+    {
+     "tr": "belgesel",
+     "en": "documentary"
+    },
+    {
+     "tr": "oyuncu",
+     "en": "actor"
+    },
+    {
+     "tr": "yönetmen",
+     "en": "director"
+    },
+    {
+     "tr": "konu",
+     "en": "plot, topic"
+    },
+    {
+     "tr": "sahne",
+     "en": "scene"
+    },
+    {
+     "tr": "perde",
+     "en": "screen (cinema)"
+    },
+    {
+     "tr": "açık hava",
+     "en": "open air"
+    },
+    {
+     "tr": "bilet",
+     "en": "ticket"
+    },
+    {
+     "tr": "bence",
+     "en": "in my opinion"
+    },
+    {
+     "tr": "sence",
+     "en": "in your opinion"
+    },
+    {
+     "tr": "bana göre",
+     "en": "according to me"
+    },
+    {
+     "tr": "sıkıcı",
+     "en": "boring"
+    },
+    {
+     "tr": "heyecanlı",
+     "en": "exciting"
+    },
+    {
+     "tr": "komik",
+     "en": "funny"
+    },
+    {
+     "tr": "ağlamak",
+     "en": "to cry"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Hangi filmi izleyelim?",
+    "en": "Which film shall we watch?"
+   },
+   "setting": {
+    "en": "Murat Bey is going to show a film on a big screen in the garden on Saturday night. The friends have to choose."
+   },
+   "lines": [
+    {
+     "speaker": "murat",
+     "tr": "Cumartesi akşamı bahçede açık hava sineması var. Hangi filmi gösterelim?",
+     "en": "There's an outdoor cinema in the garden on Saturday night. Which film shall we show?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bence bir aksiyon filmi. Heyecanlı olur!",
+     "en": "I think an action film. It'll be exciting!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bana göre aksiyon filmleri çok gürültülü. Komşular kızar.",
+     "en": "In my opinion action films are too noisy. The neighbours will get angry."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Sence ne izleyelim, Sofia?",
+     "en": "What do you think we should watch, Sofia?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ya eski bir Türk komedisi ya da bir belgesel.",
+     "en": "Either an old Turkish comedy or a documentary."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Belgesel mi? Sence belgesel sıkıcı değil mi?",
+     "en": "A documentary? Don't you think documentaries are boring?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Hiç değil! Kediler hakkında güzel bir belgesel var.",
+     "en": "Not at all! There's a nice documentary about cats."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ama insanlar gülmek ister. Bu yüzden ben komediyi seçiyorum.",
+     "en": "But people want to laugh. That's why I'm choosing the comedy."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Belki komedi, belki belgesel… Neden oylama yapmıyoruz?",
+     "en": "Maybe the comedy, maybe the documentary… Why don't we have a vote?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "İyi fikir! Müşteriler seçsin.",
+     "en": "Good idea! Let the customers choose."
+    },
+    {
+     "speaker": "pamuk",
+     "tr": "Miyav!",
+     "en": "Meow!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Pamuk oyunu verdi: kedi belgeseli!",
+     "en": "Pamuk has voted: the cat documentary!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom hangi filmi istiyor?",
+      "en": "Which film does Tom want?"
+     },
+     "options": [
+      "Komedi",
+      "Aksiyon filmi",
+      "Belgesel"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'ya göre aksiyon filmleri nasıl?",
+      "en": "What does Sofia think of action films?"
+     },
+     "options": [
+      "Çok gürültülü",
+      "Çok komik",
+      "Çok kısa"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey belgeseli seçiyor.",
+      "en": "Murat Bey chooses the documentary."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "He chooses the comedy because people want to laugh."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sonunda ne yapmaya karar veriyorlar?",
+      "en": "What do they decide to do in the end?"
+     },
+     "options": [
+      "Oylama yapmaya",
+      "Sinemaya gitmeye",
+      "İki film izlemeye"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Opinions and choices"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "bence / sence / bana göre"
+     },
+     "explanation": {
+      "en": "bence = in my opinion, sence = in your opinion, onca / ona göre = in his / her opinion. Göre takes the dative: bana göre, sana göre, Sofia'ya göre."
+     },
+     "table": [
+      [
+       "person",
+       "-CA",
+       "-A göre"
+      ],
+      [
+       "ben",
+       "bence",
+       "bana göre"
+      ],
+      [
+       "sen",
+       "sence",
+       "sana göre"
+      ],
+      [
+       "o",
+       "onca",
+       "ona göre"
+      ],
+      [
+       "biz",
+       "bizce",
+       "bize göre"
+      ],
+      [
+       "siz",
+       "sizce",
+       "size göre"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Bence bu film çok güzel.",
+       "en": "I think this film is very good."
+      },
+      {
+       "tr": "Sofia'ya göre belgesel sıkıcı değil.",
+       "en": "According to Sofia, documentaries aren't boring."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "ya … ya (da)"
+     },
+     "explanation": {
+      "en": "either … or. The verb is positive."
+     },
+     "examples": [
+      {
+       "tr": "Ya komedi ya da belgesel izleyelim.",
+       "en": "Let's watch either a comedy or a documentary."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "belki … belki"
+     },
+     "explanation": {
+      "en": "maybe … maybe: for possibilities you're not sure about."
+     },
+     "examples": [
+      {
+       "tr": "Belki sinemaya, belki tiyatroya gideriz.",
+       "en": "Maybe we'll go to the cinema, maybe to the theatre."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "bu yüzden / bu sebeple"
+     },
+     "explanation": {
+      "en": "that's why / for this reason: starts a new sentence with the result."
+     },
+     "examples": [
+      {
+       "tr": "İnsanlar gülmek ister. Bu yüzden komediyi seçiyorum.",
+       "en": "People want to laugh. That's why I'm choosing the comedy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: opinions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "___ bu film çok sıkıcı. Ben sevmedim.",
+     "options": [
+      "Bana",
+      "Sence",
+      "Bence"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom'a ___ aksiyon filmleri en iyisi.",
+     "options": [
+      "gibi",
+      "göre",
+      "kadar"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "___ çay ___ kahve içelim.",
+     "options": [
+      "Hem / hem",
+      "Ya / ya da",
+      "Ne / ne"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hava çok soğuk. ___ evde kalıyoruz.",
+     "options": [
+      "Bence",
+      "Belki",
+      "Bu yüzden"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hafta sonu ___ İzmir'e, ___ Bursa'ya gideriz. Henüz bilmiyorum.",
+     "options": [
+      "hem / hem",
+      "ya / ya",
+      "belki / belki"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "___ hangi film daha güzel?",
+     "options": [
+      "Sana",
+      "Bence",
+      "Sence"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Elif'e ___ belgesel daha ilginç.",
+     "options": [
+      "için",
+      "göre",
+      "gibi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'In my opinion this film is very funny.'"
+     },
+     "words": [
+      "çok",
+      "Bence",
+      "komik",
+      "bu film"
+     ],
+     "answer": "Bence bu film çok komik."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir film"
+     },
+     "audioFile": "media/a2-u03-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A summary of a classic Turkish romantic film. Ask the student to catch the three main characters and what each of them wants."
+   },
+   "selfStudyNote": {
+    "en": "Listen to the film summary and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Filmde Tarık nasıl bir genç?",
+      "en": "What kind of young man is Tarık in the film?"
+     },
+     "options": [
+      "Zengin",
+      "Fakir",
+      "Ünlü"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tarık İstanbul'a neden geliyor?",
+      "en": "Why does Tarık come to Istanbul?"
+     },
+     "options": [
+      "Sevdiği kızı aramak için",
+      "Okumak için",
+      "Tatil için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Süreyya Bey ve Tarık aynı kadını seviyor.",
+      "en": "Süreyya Bey and Tarık love the same woman."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Filmin sonunda ne oluyor?",
+      "en": "What happens at the end of the film?"
+     },
+     "options": [
+      "Süreyya Bey iki sevgilinin kavuşmasına razı oluyor.",
+      "Tarık köye dönüyor.",
+      "Türkan Süreyya Bey'le evleniyor."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Sinema eleştirisi: \"Kayıp Kedi\"",
+    "en": "Film review: \"The Lost Cat\""
+   },
+   "text": "Geçen cumartesi Nar Çay Bahçesi'nde \"Kayıp Kedi\" adlı belgeseli izledik. Oylamada belgesel, komediyi üç oyla geçti! Film, İstanbul'da kaybolan bir kedinin hikâyesini anlatıyor. Kedi Kadıköy'den Beşiktaş'a kadar vapurla gidiyor ve bir hafta sonra evine dönüyor. Bence filmin en güzel yanı müzikleri. Sahneler hem komik hem de duygusal. Murat Bey'e göre film biraz uzun ama o da sonunda ağladı. Tom ise film boyunca Pamuk'u kucağından hiç bırakmadı. Puanım: beşte dört.",
+   "translation": {
+    "en": "Last Saturday we watched the documentary \"The Lost Cat\" at Nar Tea Garden. In the vote, the documentary beat the comedy by three votes! The film tells the story of a cat that gets lost in Istanbul. The cat travels by ferry from Kadıköy to Beşiktaş and comes home a week later. In my opinion the best thing about the film is the music. The scenes are both funny and emotional. According to Murat Bey the film is a bit long, but in the end he cried too. As for Tom, he didn't let go of Pamuk the whole film. My score: four out of five."
+   },
+   "glossary": [
+    {
+     "tr": "adlı",
+     "en": "called, named"
+    },
+    {
+     "tr": "oylama",
+     "en": "vote"
+    },
+    {
+     "tr": "geçmek",
+     "en": "to beat, pass"
+    },
+    {
+     "tr": "kaybolmak",
+     "en": "to get lost"
+    },
+    {
+     "tr": "dönmek",
+     "en": "to return"
+    },
+    {
+     "tr": "yan",
+     "en": "side, aspect"
+    },
+    {
+     "tr": "duygusal",
+     "en": "emotional"
+    },
+    {
+     "tr": "boyunca",
+     "en": "throughout"
+    },
+    {
+     "tr": "kucak",
+     "en": "lap"
+    },
+    {
+     "tr": "puan",
+     "en": "score"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Oylamayı hangi film kazandı?",
+      "en": "Which film won the vote?"
+     },
+     "options": [
+      "Komedi",
+      "Belgesel",
+      "Aksiyon filmi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Filmdeki kedi nereye kadar gidiyor?",
+      "en": "How far does the cat in the film go?"
+     },
+     "options": [
+      "Moda'ya kadar",
+      "Beşiktaş'a kadar",
+      "İzmir'e kadar"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey'e göre film biraz kısa.",
+      "en": "According to Murat Bey, the film is a bit short."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yazara göre filmin en güzel yanı ne?",
+      "en": "According to the writer, what's the best thing about the film?"
+     },
+     "options": [
+      "Müzikleri",
+      "Oyuncuları",
+      "Konusu"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Choose a film together"
+   },
+   "task": {
+    "en": "You and a friend want to watch a film tonight. Give your opinion, make suggestions and agree on one film."
+   },
+   "live": {
+    "en": "Tutor plays the friend and disagrees at first. The student must use bence, ya … ya and bu yüzden to reach a decision."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Bu akşam ne izleyelim?",
+     "modelAnswer": "Bence bir komedi izleyelim. Çok yorgunum, gülmek istiyorum."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ama ben korku filmlerini severim.",
+     "modelAnswer": "Korku filmi mi? Ben korku filmlerini hiç sevmem. Ya komedi ya da dram izleyelim."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sence dram sıkıcı değil mi?",
+     "modelAnswer": "Bazen sıkıcı ama bu dram çok güzel. Bana göre oyuncular harika."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Peki, saat kaçta başlayalım?",
+     "modelAnswer": "Belki dokuzda, belki dokuz buçukta. Önce yemek yiyelim."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A short film review"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a review (6–8 sentences) of a film or series you like. Say what it is about, what you liked and didn't like, and give a score. Use bence / bana göre, hem … hem or ya … ya, and bu yüzden."
+   },
+   "modelAnswer": "Geçen hafta \"Yolculuk\" adlı bir dizi izledim. Dizi, Türkiye'yi bisikletle gezen iki arkadaşı anlatıyor. Bence oyuncular çok doğal. Manzaralar hem güzel hem de ilginç. Ama bölümler biraz uzun, bu yüzden bazen sıkıldım. Bana göre en güzel bölüm Kapadokya bölümü. Puanım: beşte dört.",
+   "selfCheckList": [
+    {
+     "en": "I said what the film is about."
+    },
+    {
+     "en": "I used bence or bana göre."
+    },
+    {
+     "en": "I used bu yüzden."
+    },
+    {
+     "en": "I gave a score."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask three people about their favourite film. Write one sentence for each: 'Ali'ye göre en güzel film … çünkü …'"
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "a2-u02",
+ "level": "A2",
+ "unit": 2,
+ "title": {
+  "tr": "Sağlıklı yaşam",
+  "en": "Healthy living"
+ },
+ "summary": {
+  "en": "Spring arrives in Kadıköy: Murat Bey catches a cold, Sofia organises a beach clean-up, and Tom has a small bike accident. Talk about health, the environment and traffic."
+ },
+ "canDo": [
+  {
+   "en": "I can describe common illnesses and give simple advice."
+  },
+  {
+   "en": "I can make adjectives stronger (bembeyaz, tertemiz)."
+  },
+  {
+   "en": "I can compare things with gibi and kadar."
+  },
+  {
+   "en": "I can understand a short news report about an accident."
+  },
+  {
+   "en": "I can explain what happened in a small accident."
+  }
+ ],
+ "lessons": [
+  "a2-u02-l01",
+  "a2-u02-l02",
+  "a2-u02-l03"
+ ]
+}

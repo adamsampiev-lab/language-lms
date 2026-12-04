@@ -1,0 +1,479 @@
+{
+ "id": "c1-u08-l03",
+ "level": "C1",
+ "unit": 8,
+ "lesson": 3,
+ "title": {
+  "tr": "Yüz hatlarıyla karakter okumak",
+  "en": "Reading character from the face"
+ },
+ "grammarFocus": [
+  "cautious interpretation: -dIğInA bakılırsa, -mAklA birlikte, -dIğI izlenimi vermek",
+  "body language"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How quickly do you form an impression of a new person?"
+    },
+    {
+     "en": "Which facial expression is easiest to read?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Discuss first impressions."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "yüz hatları",
+     "en": "facial features"
+    },
+    {
+     "tr": "ifade",
+     "en": "expression"
+    },
+    {
+     "tr": "mimik",
+     "en": "facial gesture"
+    },
+    {
+     "tr": "beden dili",
+     "en": "body language"
+    },
+    {
+     "tr": "duruş",
+     "en": "posture"
+    },
+    {
+     "tr": "bakış",
+     "en": "gaze"
+    },
+    {
+     "tr": "göz teması",
+     "en": "eye contact"
+    },
+    {
+     "tr": "kaş",
+     "en": "eyebrow"
+    },
+    {
+     "tr": "çene",
+     "en": "chin"
+    },
+    {
+     "tr": "alın",
+     "en": "forehead"
+    },
+    {
+     "tr": "ilk izlenim",
+     "en": "first impression"
+    },
+    {
+     "tr": "izlenim vermek",
+     "en": "to give an impression"
+    },
+    {
+     "tr": "yorumlamak",
+     "en": "to interpret"
+    },
+    {
+     "tr": "yargılamak",
+     "en": "to judge"
+    },
+    {
+     "tr": "önyargı",
+     "en": "prejudice"
+    },
+    {
+     "tr": "kalıp yargı",
+     "en": "stereotype"
+    },
+    {
+     "tr": "gergin",
+     "en": "tense"
+    },
+    {
+     "tr": "rahat",
+     "en": "relaxed"
+    },
+    {
+     "tr": "kendinden emin",
+     "en": "confident"
+    },
+    {
+     "tr": "çekingen",
+     "en": "hesitant"
+    },
+    {
+     "tr": "-e bakılırsa",
+     "en": "judging by"
+    },
+    {
+     "tr": "-mekle birlikte",
+     "en": "although"
+    },
+    {
+     "tr": "olumlu",
+     "en": "positive"
+    },
+    {
+     "tr": "olumsuz",
+     "en": "negative"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Beden dili",
+    "en": "Body language"
+   },
+   "text": "İnsanlar bir kişiyi tanıdıktan birkaç saniye sonra ona dair bir ilk izlenim oluşturur. Duruş, göz teması ve yüz ifadesi bu izlenimin temel kaynaklarıdır. Omuzları düşük ve gözlerini kaçıran biri, çekingen olduğu izlenimi verir; dik duran ve göz teması kuran biri ise kendinden emin görünür.\nAncak bu izlenimlere dikkatle yaklaşmak gerekir. Çünkü bazı kişiler doğuştan sakin bir yüze sahiptir ve bu, onların isteksiz oldukları anlamına gelmez. Ayrıca kültürler arasında göz teması gibi işaretlerin anlamı farklıdır: Bazı toplumlarda doğrudan bakmak saygı belirtirken, başka toplumlarda saygısızlık sayılabilir.\nYüz hatlarına bakarak karakter okumayı öneren eski bir gelenek de vardır. Alnı geniş olanın zeki, çenesi köşeli olanın kararlı olduğu söylenir. Fakat bu iddiaların da bilimsel kanıtı yoktur; araştırmalar, insanların yüzden yaptığı karakter tahminlerinin çoğunlukla önyargı ve kalıp yargılara dayandığını göstermektedir.\nSonuç olarak, beden dili ipuçları verebilir, ancak kesin hükümler vermemelidir. Gözlemleri 'bakılırsa' veya 'izlenimi veriyor' gibi temkinli ifadelerle dile getirmek en doğrusudur.",
+   "translation": {
+    "en": "People form a first impression of a person a few seconds after meeting them. Posture, eye contact and facial expression are the basic sources of this impression. Someone with lowered shoulders who avoids eye contact gives the impression of being hesitant. Someone who stands upright and makes eye contact looks confident.\nBut one has to approach these impressions with care. Some people have a calm face from birth and this does not mean they are unwilling. Also, the meaning of signs such as eye contact differs between cultures. In some societies looking directly shows respect, while in other societies it may be considered disrespect.\nThere is also an old tradition of suggesting that character can be read from facial features. It is said that someone with a broad forehead is intelligent and someone with an angular chin is determined. But these claims also have no scientific evidence. Research shows that the character predictions people make from faces mostly depend on prejudice and stereotypes.\nIn conclusion, body language can give clues but should not give final verdicts. It is best to express observations with cautious expressions such as 'judging by' or 'gives the impression'."
+   },
+   "glossary": [
+    {
+     "tr": "ilk izlenim",
+     "en": "first impression"
+    },
+    {
+     "tr": "omuz",
+     "en": "shoulder"
+    },
+    {
+     "tr": "göz kaçırmak",
+     "en": "to avoid eye contact"
+    },
+    {
+     "tr": "dik durmak",
+     "en": "to stand upright"
+    },
+    {
+     "tr": "doğuştan",
+     "en": "from birth"
+    },
+    {
+     "tr": "isteksiz",
+     "en": "unwilling"
+    },
+    {
+     "tr": "saygısızlık",
+     "en": "disrespect"
+    },
+    {
+     "tr": "köşeli",
+     "en": "angular"
+    },
+    {
+     "tr": "kalıp yargı",
+     "en": "stereotype"
+    },
+    {
+     "tr": "ipucu",
+     "en": "clue"
+    },
+    {
+     "tr": "hüküm",
+     "en": "verdict"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Gözlerini kaçıran kişi nasıl bir izlenim verir?",
+      "en": "What impression does someone avoiding eye contact give?"
+     },
+     "options": [
+      "Çekingen",
+      "Kendinden emin",
+      "Öfkeli"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Neden izlenimlere dikkatle yaklaşılmalıdır?",
+      "en": "Why should impressions be approached with care?"
+     },
+     "options": [
+      "Kişilik ve kültür farkları izlenimi yanıltabilir",
+      "Çünkü çok kısa sürerler",
+      "Çünkü yasaktır"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Yüz hatlarıyla karakter okumanın bilimsel kanıtı vardır.",
+      "en": "Reading character from facial features has scientific evidence."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yazar hangi tür ifadeleri öneriyor?",
+      "en": "What kind of expressions does the author recommend?"
+     },
+     "options": [
+      "Temkinli ifadeler",
+      "Kesin ifadeler",
+      "Argo ifadeler"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Cautious interpretation"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-dIğI izlenimini vermek / -mIş gibi görünmek"
+     },
+     "explanation": {
+      "en": "gives the impression that … / seems as if …. Used for subjective impressions."
+     },
+     "examples": [
+      {
+       "tr": "Çekingen olduğu izlenimini veriyor.",
+       "en": "He gives the impression of being hesitant."
+      },
+      {
+       "tr": "Yorgunmuş gibi görünüyor.",
+       "en": "He looks as if he is tired."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-e bakılırsa / -dığına bakılırsa"
+     },
+     "explanation": {
+      "en": "judging by / judging from: duruşuna bakılırsa (judging by his posture), söylediklerine bakılırsa (judging by what he said)."
+     },
+     "examples": [
+      {
+       "tr": "Duruşuna bakılırsa kendinden emin biri.",
+       "en": "Judging by his posture he is a confident person."
+      },
+      {
+       "tr": "Söylediğine bakılırsa memnun değil.",
+       "en": "Judging by what he said he is not satisfied."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAklA birlikte / -dIğI hâlde"
+     },
+     "explanation": {
+      "en": "although: -mekle birlikte is formal. It concedes a point while holding the main claim."
+     },
+     "examples": [
+      {
+       "tr": "Beden dili ipuçları vermekle birlikte kesin hüküm vermez.",
+       "en": "Although body language gives clues it does not give final verdicts."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Avoiding stereotypes"
+     },
+     "explanation": {
+      "en": "Instead of 'Alnı geniş, zeki' write 'Genellikle … gibi görülür ama kanıtı yoktur' (it is generally seen as … but there is no evidence)."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: cautious interpretation"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Çekingen olduğu izlenimini ___.",
+     "options": [
+      "veriyor",
+      "yapıyor",
+      "alıyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Duruşuna bakıl___ kendinden emin biri.",
+     "options": [
+      "ırsa",
+      "dığı",
+      "ınca"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yorgun___ gibi görünüyor.",
+     "options": [
+      "sa",
+      "muş",
+      "mış"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Beden dili ipucu ver___ birlikte kesin hüküm vermez.",
+     "options": [
+      "ince",
+      "mekle",
+      "dikçe"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kültürler arasında göz teması ___ anlamı farklıdır.",
+     "options": [
+      "nın",
+      "ı",
+      "yla"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yüz hatlarına bakarak karakter okumak ___ kanıtı yoktur.",
+     "options": [
+      "bilimsel",
+      "bilim",
+      "bilimsiz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Judging by his posture he is confident.'"
+     },
+     "words": [
+      "bakılırsa",
+      "duruşuna",
+      "emin",
+      "kendinden"
+     ],
+     "answer": "Duruşuna bakılırsa kendinden emin."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bedeniniz sizi ele veriyor"
+     },
+     "audioFile": "media/c1-u08-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A recording about body language ('your body gives you away'). No transcript is available. Before listening, ask which gestures the student notices in others. After listening, ask which claims are well supported and which are exaggerated. Remind the student that body language is context- and culture-dependent."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about body language. Note three claims and judge them cautiously. Write two sentences with 'izlenimini veriyor' and one with 'bakılırsa'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A first impression"
+   },
+   "task": {
+    "en": "Describe your impression of a person (a character from a film or someone you met) and justify it. Then say what could be wrong with your impression."
+   },
+   "live": {
+    "en": "Ask: 'Bu izlenimin nasıl yanlış çıkabilir?'. Check cautious interpretation language."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "İzlenimin nedir?",
+     "modelAnswer": "Yeni komşumuz kendinden emin görünüyor. Duruşuna bakılırsa sakin biri."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Yanılıyor olabilir misin?",
+     "modelAnswer": "Evet. Belki sadece yorgun ya da çekingendir."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Peki sonuç?",
+     "modelAnswer": "Kesin hüküm vermeden önce onu biraz tanımak gerekir."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An essay on first impressions"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a balanced essay (14–16 sentences): 'Birinin karakterini yüzünden anlayabilir miyiz?' Use cautious interpretation language and at least two expressions from L2."
+   },
+   "modelAnswer": "Birinin karakterini yüzünden anlayabileceğimiz sıkça düşünülür. İlk izlenimler, kişiyi sakin ya da gergin göstermekle birlikte çoğu zaman yanıltıcıdır. Bir kişinin duruşuna bakılırsa kendinden emin olduğunu düşünebiliriz, ancak bu kişi belki sadece rol yapmaktadır. Araştırmalar da yüz hatlarıyla karakter okumanın bilimsel kanıtı olmadığını göstermektedir. Dolayısıyla ilk izlenimlerimizi temkinle değerlendirmeliyiz.",
+   "selfCheckList": [
+    {
+     "en": "I used cautious interpretation language."
+    },
+    {
+     "en": "I used critical language from L2."
+    },
+    {
+     "en": "I gave a balanced conclusion."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Observe a stranger on a bus or in a café and describe your impression in five cautious sentences. Then write one sentence about how you may be wrong."
+   }
+  }
+ ]
+}

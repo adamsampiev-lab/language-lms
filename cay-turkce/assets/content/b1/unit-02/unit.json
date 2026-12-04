@@ -1,0 +1,34 @@
+{
+ "id": "b1-u02",
+ "level": "B1",
+ "unit": 2,
+ "title": {
+  "tr": "Yorumlar ve görüşler",
+  "en": "Comments and opinions"
+ },
+ "summary": {
+  "en": "Tom interviews people for Nar Postası, Sofia applies for her first job in Türkiye, and the tea garden argues about whether newspapers have a future. Interview someone, give and defend an opinion, and talk about doing things 'with each other'."
+ },
+ "canDo": [
+  {
+   "en": "I can ask and answer interview questions."
+  },
+  {
+   "en": "I can use reciprocal verbs: görüşmek, tanışmak, anlaşmak, yazışmak."
+  },
+  {
+   "en": "I can understand a job advert and say why I am a good candidate."
+  },
+  {
+   "en": "I can give, agree with and disagree with an opinion politely."
+  },
+  {
+   "en": "I can follow a short talk about the history of something."
+  }
+ ],
+ "lessons": [
+  "b1-u02-l01",
+  "b1-u02-l02",
+  "b1-u02-l03"
+ ]
+}

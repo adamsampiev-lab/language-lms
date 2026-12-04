@@ -1,0 +1,542 @@
+{
+ "id": "b1-u01-l03",
+ "level": "B1",
+ "unit": 1,
+ "lesson": 3,
+ "title": {
+  "tr": "Her şey nasıl başladı?",
+  "en": "How did it all begin?"
+ },
+ "grammarFocus": [
+  "-(I)yordu and -dı in stories",
+  "-(y)ken review",
+  "time words: o sırada, tam o anda, bu arada"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you know how a famous company began?"
+    },
+    {
+     "en": "Have you ever started something new: a club, a blog, a small business?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Introduce 'o sırada', 'tam o anda' and 'bu arada' with a quick personal story."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "kurmak",
+     "en": "to found, set up"
+    },
+    {
+     "tr": "kurucu",
+     "en": "founder"
+    },
+    {
+     "tr": "şirket",
+     "en": "company"
+    },
+    {
+     "tr": "girişim",
+     "en": "start-up, initiative"
+    },
+    {
+     "tr": "arama motoru",
+     "en": "search engine"
+    },
+    {
+     "tr": "proje",
+     "en": "project"
+    },
+    {
+     "tr": "araştırma",
+     "en": "research"
+    },
+    {
+     "tr": "garaj",
+     "en": "garage"
+    },
+    {
+     "tr": "yatırım",
+     "en": "investment"
+    },
+    {
+     "tr": "yatırımcı",
+     "en": "investor"
+    },
+    {
+     "tr": "anlaşma imzalamak",
+     "en": "to sign a deal"
+    },
+    {
+     "tr": "ün kazanmak",
+     "en": "to become famous"
+    },
+    {
+     "tr": "başarısız olmak",
+     "en": "to fail"
+    },
+    {
+     "tr": "vazgeçmek",
+     "en": "to give up"
+    },
+    {
+     "tr": "fikir ayrılığı",
+     "en": "disagreement"
+    },
+    {
+     "tr": "o sırada",
+     "en": "at that time"
+    },
+    {
+     "tr": "tam o anda",
+     "en": "at that very moment"
+    },
+    {
+     "tr": "bu arada",
+     "en": "meanwhile"
+    },
+    {
+     "tr": "sonunda",
+     "en": "in the end"
+    },
+    {
+     "tr": "bir gün",
+     "en": "one day"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Nar Çay Bahçesi nasıl kuruldu?",
+    "en": "How was Nar Tea Garden founded?"
+   },
+   "text": "Otuz yıl önce Murat Bey bir bankada çalışıyordu. Her gün aynı masada oturuyor, aynı rakamlara bakıyordu. Bir akşam işten eve dönerken Moda'da küçük, eski bir bahçe gördü. Bahçede yaşlı bir adam tek başına çay demliyordu. Murat Bey bir çay istedi. Onlar konuşurken güneş batıyordu ve Murat Bey kendini çok mutlu hissetti.\nYaşlı adam bahçeyi satmak istiyordu, çünkü çocukları başka şehirlerde yaşıyordu. Murat Bey o gece hiç uyumadı. Ertesi gün bankadaki işinden ayrıldı. Ailesi çok kızdı: \"Bankacıyken iyi para kazanıyordun, şimdi çaycı mı olacaksın?\"\nİlk yıl çok zordu. Müşteri az geliyordu ve kışın bahçe boştu. Murat Bey vazgeçmek üzereydi. Tam o anda bir öğretmen olan Ayşe Hanım bahçeye geldi. Kitap okumak için sessiz bir yer arıyordu. Bir yıl sonra evlendiler. Ayşe Hanım bahçenin bir köşesine kitaplık koydu, öğrenciler gelmeye başladı. Bahçenin adını da beraber seçtiler: Nar. Çünkü bahçenin ortasında yaşlı bir nar ağacı vardı ve her şey o ağacın altında başlamıştı.",
+   "translation": {
+    "en": "Thirty years ago Murat Bey was working at a bank. Every day he sat at the same desk and looked at the same figures. One evening, while going home from work, he saw a small old garden in Moda. In the garden an old man was brewing tea on his own. Murat Bey asked for a tea. While they were talking the sun was setting and Murat Bey felt very happy.\nThe old man wanted to sell the garden because his children lived in other cities. Murat Bey didn't sleep at all that night. The next day he left his job at the bank. His family was very angry: \"When you were a banker you earned good money, and now you're going to be a tea man?\"\nThe first year was very hard. Few customers came and in winter the garden was empty. Murat Bey was about to give up. At that very moment Ayşe Hanım, a teacher, came to the garden. She was looking for a quiet place to read. A year later they got married. Ayşe Hanım put a bookcase in one corner of the garden and students started to come. They chose the garden's name together: Nar (pomegranate). Because there was an old pomegranate tree in the middle of the garden and everything had begun under that tree."
+   },
+   "glossary": [
+    {
+     "tr": "rakam",
+     "en": "figure, number"
+    },
+    {
+     "tr": "batmak",
+     "en": "to set (sun)"
+    },
+    {
+     "tr": "hissetmek",
+     "en": "to feel"
+    },
+    {
+     "tr": "ertesi gün",
+     "en": "the next day"
+    },
+    {
+     "tr": "ayrılmak",
+     "en": "to leave"
+    },
+    {
+     "tr": "kızmak",
+     "en": "to get angry"
+    },
+    {
+     "tr": "boş",
+     "en": "empty"
+    },
+    {
+     "tr": "-mek üzere olmak",
+     "en": "to be about to"
+    },
+    {
+     "tr": "kitaplık",
+     "en": "bookcase"
+    },
+    {
+     "tr": "nar ağacı",
+     "en": "pomegranate tree"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Otuz yıl önce Murat Bey nerede çalışıyordu?",
+      "en": "Where was Murat Bey working thirty years ago?"
+     },
+     "options": [
+      "Bir okulda",
+      "Bir bankada",
+      "Bir kafede"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey bahçeyi ne zaman gördü?",
+      "en": "When did Murat Bey see the garden?"
+     },
+     "options": [
+      "İşten eve dönerken",
+      "Tatildeyken",
+      "Sabah işe giderken"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Yaşlı adam bahçeyi satmak istiyordu.",
+      "en": "The old man wanted to sell the garden."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayşe Hanım bahçeye neden geldi?",
+      "en": "Why did Ayşe Hanım come to the garden?"
+     },
+     "options": [
+      "Çay içmek için",
+      "Okumak için sessiz bir yer arıyordu",
+      "İş arıyordu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bahçenin adı neden Nar?",
+      "en": "Why is the garden called Nar?"
+     },
+     "options": [
+      "Murat Bey nar seviyordu",
+      "Bahçede yaşlı bir nar ağacı vardı",
+      "Ayşe Hanım'ın soyadı Nar"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Telling a story: background, events and links"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Background vs events"
+     },
+     "explanation": {
+      "en": "In a story, -iyordu sets the scene (what was going on, what was usual) and -dı moves the story forward (what happened next)."
+     },
+     "examples": [
+      {
+       "tr": "Yaşlı bir adam çay demliyordu.",
+       "en": "An old man was brewing tea. (scene)"
+      },
+      {
+       "tr": "Murat Bey bir çay istedi.",
+       "en": "Murat Bey asked for a tea. (event)"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Time links"
+     },
+     "explanation": {
+      "en": "o sırada (at that time), tam o anda (at that very moment), bu arada (meanwhile), sonunda (in the end), ertesi gün (the next day)."
+     },
+     "examples": [
+      {
+       "tr": "Tam o anda Ayşe Hanım bahçeye geldi.",
+       "en": "At that very moment Ayşe Hanım came into the garden."
+      },
+      {
+       "tr": "Bu arada müşteriler gelmeye başladı.",
+       "en": "Meanwhile customers started to come."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-ken in stories"
+     },
+     "explanation": {
+      "en": "-(y)ken links two actions at the same time. It also means 'when (someone) was …'."
+     },
+     "examples": [
+      {
+       "tr": "Onlar konuşurken güneş batıyordu.",
+       "en": "While they were talking, the sun was setting."
+      },
+      {
+       "tr": "Bankacıyken iyi para kazanıyordun.",
+       "en": "When you were a banker you earned good money."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: telling a story"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Murat Bey eve ___ bahçeyi gördü.",
+     "options": [
+      "döndü mü",
+      "dönüyordu",
+      "dönerken"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kışın bahçe boş___.",
+     "options": [
+      "tu",
+      "ken",
+      "yordu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Müşteri az ___, Murat Bey üzgündü.",
+     "options": [
+      "gelirken",
+      "geldi mi",
+      "geliyordu"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tam o ___ telefon çaldı.",
+     "options": [
+      "sırada",
+      "arada",
+      "anda"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "İki kurucu her konuda ___ ama vazgeçmediler.",
+     "options": [
+      "tartışıyor musunuz",
+      "tartışıyorlardı",
+      "tartışırken"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Şirket bir yatırımcıyla ___ imzaladı.",
+     "options": [
+      "haber",
+      "anlaşma",
+      "kaza"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'While they were working in the garage, they had an idea.'"
+     },
+     "words": [
+      "çalışırken",
+      "Garajda",
+      "fikir",
+      "bir",
+      "buldular"
+     ],
+     "answer": "Garajda çalışırken bir fikir buldular."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir şirketin öyküsü"
+     },
+     "audioFile": "media/b1-u01-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "The story of a famous search engine company. Before listening, ask what the student already knows. After listening, retell the story together using -iyordu and -dı."
+   },
+   "selfStudyNote": {
+    "en": "Listen to the story of a famous internet company and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Şirketin hikâyesi nerede başladı?",
+      "en": "Where did the company's story begin?"
+     },
+     "options": [
+      "Bir üniversitede",
+      "Bir bankada",
+      "Bir kafede"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İki öğrenci başta nasıl anlaşıyordu?",
+      "en": "How did the two students get on at first?"
+     },
+     "options": [
+      "Çok iyi",
+      "Pek iyi anlaşamıyorlardı",
+      "Hiç konuşmuyorlardı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "1998'de nerede çalışıyorlardı?",
+      "en": "Where were they working in 1998?"
+     },
+     "options": [
+      "Bir arkadaşlarının garajında",
+      "Bir otelde",
+      "Okul kütüphanesinde"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "1999'da şirkette sekiz kişi çalışıyordu.",
+      "en": "In 1999, eight people were working at the company."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hikâyenin mesajı ne?",
+      "en": "What is the message of the story?"
+     },
+     "options": [
+      "Vazgeçmemek",
+      "Erken kalkmak",
+      "Çok para harcamak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "How did it start?"
+   },
+   "task": {
+    "en": "Tell the story of how something in your life started: a friendship, a job, a hobby or moving to a new place. Use -iyordu for the background and -dı for the events."
+   },
+   "live": {
+    "en": "Tutor listens and asks 'O sırada ne yapıyordun?' and 'Sonra ne oldu?'. Give feedback on -iyordu / -dı choices."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "En iyi arkadaşınla nasıl tanıştın?",
+     "modelAnswer": "Üniversitede bir derste yanımda oturuyordu. Kalemim yoktu, o bana kalem verdi. O günden beri arkadaşız."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Türkçe öğrenmeye nasıl başladın?",
+     "modelAnswer": "İstanbul'da tatildeyken her yerde Türkçe duyuyordum. Eve dönünce hemen bir kursa yazıldım."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "İşine nasıl başladın?",
+     "modelAnswer": "O sırada başka bir şirkette çalışıyordum ama mutlu değildim. Bir gün bir ilan gördüm ve başvurdum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "How it all began"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write the story (8–10 sentences) of how something began: your friendship, a company you know, your favourite café or a club. Use -iyordu, -dı, -(y)ken and at least two time links."
+   },
+   "modelAnswer": "Bizim kitap kulübümüz beş yıl önce başladı. O sırada ben yeni bir şehre taşınmıştım ve hiç arkadaşım yoktu. Bir gün kütüphanede kitap okurken yanımdaki kadın aynı kitabı okuyordu. İkimiz de güldük. Kahve içerken kitabı konuştuk. Bu arada başka biri de bize katıldı. Ertesi hafta beş kişiydik. Şimdi her ay buluşuyoruz ve sonunda gerçek bir aile olduk.",
+   "selfCheckList": [
+    {
+     "en": "I used -iyordu for the background."
+    },
+    {
+     "en": "I used -dı for the events."
+    },
+    {
+     "en": "I used -(y)ken at least once."
+    },
+    {
+     "en": "I used at least two time links (o sırada, tam o anda, bu arada, sonunda)."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find the story of a company or brand from your country. Tell it in 5–6 Turkish sentences in the next lesson."
+   }
+  }
+ ]
+}

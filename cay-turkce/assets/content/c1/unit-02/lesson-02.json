@@ -1,0 +1,439 @@
+{
+ "id": "c1-u02-l02",
+ "level": "C1",
+ "unit": 2,
+ "lesson": 2,
+ "title": {
+  "tr": "Neredeyim?",
+  "en": "Where am I?"
+ },
+ "grammarFocus": [
+  "narrative chains: -(y)ArAk, -(y)Ip, -mAdAn",
+  "describing places and journeys"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which journey changed you most?"
+    },
+    {
+     "en": "What is the difference between a tourist and a traveller?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect travel experiences. Note vocabulary of journeys."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "yolculuk",
+     "en": "journey"
+    },
+    {
+     "tr": "göçebe",
+     "en": "nomad"
+    },
+    {
+     "tr": "konar göçer",
+     "en": "nomadic"
+    },
+    {
+     "tr": "yurt dışı",
+     "en": "abroad"
+    },
+    {
+     "tr": "yurt",
+     "en": "dormitory, yurt"
+    },
+    {
+     "tr": "kervan",
+     "en": "caravan"
+    },
+    {
+     "tr": "harita",
+     "en": "map"
+    },
+    {
+     "tr": "pusula",
+     "en": "compass"
+    },
+    {
+     "tr": "rehber",
+     "en": "guide"
+    },
+    {
+     "tr": "gezi rehberi",
+     "en": "guidebook"
+    },
+    {
+     "tr": "konaklama",
+     "en": "accommodation"
+    },
+    {
+     "tr": "vize",
+     "en": "visa"
+    },
+    {
+     "tr": "havalimanı",
+     "en": "airport"
+    },
+    {
+     "tr": "aktarma",
+     "en": "transfer"
+    },
+    {
+     "tr": "gecikmek",
+     "en": "to be delayed"
+    },
+    {
+     "tr": "kültür şoku",
+     "en": "culture shock"
+    },
+    {
+     "tr": "uyum sağlamak",
+     "en": "to adapt"
+    },
+    {
+     "tr": "yabancılık çekmek",
+     "en": "to feel like a stranger"
+    },
+    {
+     "tr": "geri dönmek",
+     "en": "to return"
+    },
+    {
+     "tr": "manzara",
+     "en": "view"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Madrid'den mektup",
+    "en": "A letter from Madrid"
+   },
+   "text": "Sevgili Sofia,\nMadrid'e geleli üç ay oldu ve ben hâlâ her sabah 'Neredeyim?' diye kendime soruyorum. İlk gün havalimanına inip aktarma için metroya binerek şehrin ortasına geldim. Yolda iki kez yanlış durakta inerek bir saat kaybettim. Haritaya bakmadan yürümeye çalıştım, sonunda ancak bir kahvehanenin sahibine yol sorup doğru adrese ulaşabildim.\nYurda yerleştikten sonra kültür şoku başladı. İnsanlar akşam dokuzda yemek yiyip gece yarısı sokağa çıkıyor. Ben ise Kadıköy alışkanlığıyla akşam yedide acıkarak lokantaya gidip kapalı kapıyla karşılaşıyorum.\nYine de giderek uyum sağlıyorum. Sınıfımda bir Japon, bir Kenyalı, iki Brezilyalı var. Hepimiz farklı bir ülkeden gelerek aynı dili öğrenmeye çalışıyoruz ve birbirimize ana dilimizdeki yemekleri pişirerek yabancılığı azaltıyoruz.\nBir gün de sana Türkçe öğretirken söylediğin gibi söyleyeceğim: Başka bir yere gitmeden önce kendi içine gitmek gerek. Neredeysem, orası benim.\nSeni çok seviyorum.\nDeniz",
+   "translation": {
+    "en": "Dear Sofia,\nIt has been three months since I came to Madrid and I still ask myself every morning 'Where am I?'. On the first day I landed at the airport and came to the middle of the city by taking the metro for a transfer. On the way I lost an hour by getting off at the wrong stop twice. I tried to walk without looking at the map and in the end only managed to reach the right address by asking the owner of a coffee house.\nAfter settling into the dormitory the culture shock began. People eat at nine in the evening and go out at midnight. I, with my Kadıköy habits, get hungry at seven and go to a restaurant and meet a closed door.\nStill, I am gradually adapting. In my class there is a Japanese, a Kenyan and two Brazilians. All of us come from a different country and try to learn the same language, and we reduce the strangeness by cooking each other the food of our mother tongue.\nOne day I will say what you said when you were teaching me Turkish: Before going to another place you have to go into yourself. Wherever I am, that is my place.\nI love you very much.\nDeniz"
+   },
+   "glossary": [
+    {
+     "tr": "aktarma",
+     "en": "transfer"
+    },
+    {
+     "tr": "yurda yerleşmek",
+     "en": "to settle in the dormitory"
+    },
+    {
+     "tr": "kahvehane",
+     "en": "coffee house"
+    },
+    {
+     "tr": "yabancılık",
+     "en": "strangeness"
+    },
+    {
+     "tr": "ana dil",
+     "en": "mother tongue"
+    },
+    {
+     "tr": "uyum sağlamak",
+     "en": "to adapt"
+    },
+    {
+     "tr": "acıkmak",
+     "en": "to get hungry"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Deniz ilk gün neden bir saat kaybetti?",
+      "en": "Why did Deniz lose an hour on the first day?"
+     },
+     "options": [
+      "Yanlış durakta iki kez indi",
+      "Uçak gecikti",
+      "Valizi kayboldu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Madrid'de insanlar ne zaman akşam yemeği yer?",
+      "en": "When do people eat dinner in Madrid?"
+     },
+     "options": [
+      "Akşam dokuzda",
+      "Akşam altıda",
+      "Gece ikide"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Deniz'in sınıfında yalnızca Türkler var.",
+      "en": "Only Turks are in Deniz's class."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Deniz yabancılığı nasıl azaltıyor?",
+      "en": "How does Deniz reduce the strangeness?"
+     },
+     "options": [
+      "Arkadaşlarıyla kendi yemeklerini pişirerek",
+      "Kimseyle konuşmayarak",
+      "Eve dönerek"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Converbs in written narrative"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)ArAk: manner, means or sequence"
+     },
+     "explanation": {
+      "en": "Verb stem + -arak / -erek (after vowels: -yarak / -yerek). Same subject as the main verb. Shows how or by what means."
+     },
+     "examples": [
+      {
+       "tr": "Metroya binerek şehrin ortasına geldim.",
+       "en": "I came to the city centre by taking the metro."
+      },
+      {
+       "tr": "Birbirimize yemek pişirerek yabancılığı azaltıyoruz.",
+       "en": "We reduce the strangeness by cooking for each other."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)Ip: and then (sequence)"
+     },
+     "explanation": {
+      "en": "Verb stem + -ip / -ıp / -up / -üp. Links two actions of the same subject, the last verb carries tense. Often translates 'and'."
+     },
+     "examples": [
+      {
+       "tr": "Havalimanına inip metroya bindim.",
+       "en": "I landed at the airport and took the metro."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAdAn: without, before"
+     },
+     "explanation": {
+      "en": "Verb stem + -madan / -meden. 'Without doing' or 'before doing' (with önce)."
+     },
+     "examples": [
+      {
+       "tr": "Haritaya bakmadan yürüdüm.",
+       "en": "I walked without looking at the map."
+      },
+      {
+       "tr": "Gitmeden önce bana yaz.",
+       "en": "Write to me before you go."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: converbs"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Metroya bin___ merkeze geldim.",
+     "options": [
+      "erek",
+      "ken",
+      "ince"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Uyanıp yüzümü yıka___ kahvaltı yaptım.",
+     "options": [
+      "yıp",
+      "yarak",
+      "madan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hiçbir şey söyle___ odadan çıktı.",
+     "options": [
+      "yerek",
+      "yip",
+      "meden"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Konuşarak mı yoksa yazarak mı iletişim kuruyorsun? ___ iletişim, mektupla kurulan iletişimdir.",
+     "options": [
+      "Yazmadan",
+      "Yazarak",
+      "Yazıp"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sınavdan önce ders çalış___ sınava girmek riskli.",
+     "options": [
+      "ıp",
+      "madan",
+      "arak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bahçeye gir___ çay söyledi.",
+     "options": [
+      "erek",
+      "ip",
+      "meden"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'He reached the address by asking someone.'"
+     },
+     "words": [
+      "sorarak",
+      "adrese",
+      "birine",
+      "ulaştı"
+     ],
+     "answer": "Birine sorarak adrese ulaştı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Uçuş sendromu"
+     },
+     "audioFile": "media/c1-u02-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about the effects of long flights on the body (jet lag, flight fatigue). No transcript is available. Before listening, ask the student about their longest flight. After listening, ask for practical tips. This is general information, not medical advice."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk on long-flight health problems. Note three symptoms and two tips. Write them in sentences with -(y)ArAk and -mAdAn, e.g. 'Bol su içerek …'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "My city, my route"
+   },
+   "task": {
+    "en": "Explain how to get from your home to a famous place in your city to a visitor. Use -(y)ArAk, -(y)Ip, -mAdAn and sequence words."
+   },
+   "live": {
+    "en": "Play a lost tourist. Ask: 'Oraya otobüsle mi gidilir?'. Check the converb chains."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "deniz",
+     "tr": "Galata Kulesi'ne nasıl gidilir?",
+     "modelAnswer": "Vapura binerek Karaköy'e geçebilirsiniz. İskeleden inip yokuşu tırmanın, kuleye ulaşırsınız."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Yürümeden gidebilir miyiz?",
+     "modelAnswer": "Hayır, yürümeden gitmek mümkün değil. Ama tünele binerek yokuşu kısaltabilirsiniz."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Orada ne yapmalıyız?",
+     "modelAnswer": "Manzaraya bakıp çay içmenizi öneririm."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A travel letter"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a letter to a friend about arriving in a new city (12–14 sentences). Use at least three -(y)ArAk, two -(y)Ip and two -mAdAn forms."
+   },
+   "modelAnswer": "Sevgili Kerem, İstanbul'a geldim ve ilk günümü anlatmak istiyorum. Havalimanında valizimi alıp otobüse bindim. Yolda manzaraya bakarak vakit geçirdim. Hiç kimseye sormadan oteli buldum. Odama yerleşip biraz dinlendim. Akşam dışarı çıkıp balık ekmek yedim. Böylece şehre ısınmaya başladım.",
+   "selfCheckList": [
+    {
+     "en": "I used -(y)ArAk, -(y)Ip and -mAdAn."
+    },
+    {
+     "en": "I wrote a clear sequence of events."
+    },
+    {
+     "en": "I used a friendly closing."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Describe your last journey in 8 sentences, using -(y)Ip to chain actions and -(y)ArAk to explain how you did things."
+   }
+  }
+ ]
+}

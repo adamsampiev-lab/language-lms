@@ -1,0 +1,464 @@
+{
+ "id": "b2-u06-l03",
+ "level": "B2",
+ "unit": 6,
+ "lesson": 3,
+ "title": {
+  "tr": "Peri bacalarının sırrı",
+  "en": "The secret of the fairy chimneys"
+ },
+ "grammarFocus": [
+  "-(y)AcAğI hâlde: although … was going to",
+  "concession and compound voice review",
+  "telling an unusual experience"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What is the most unusual experience you've ever had?"
+    },
+    {
+     "en": "Can you keep a secret? Have you ever kept a big one?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Ask for an unusual experience. Teach 'Kimseye söyleme!' and 'Sır tutmak'."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "olağanüstü",
+     "en": "extraordinary"
+    },
+    {
+     "tr": "tuhaf",
+     "en": "strange"
+    },
+    {
+     "tr": "inanılmaz",
+     "en": "unbelievable"
+    },
+    {
+     "tr": "deneyim",
+     "en": "experience"
+    },
+    {
+     "tr": "macera",
+     "en": "adventure"
+    },
+    {
+     "tr": "sır",
+     "en": "secret"
+    },
+    {
+     "tr": "sır tutmak",
+     "en": "to keep a secret"
+    },
+    {
+     "tr": "sırrını açmak",
+     "en": "to reveal one's secret"
+    },
+    {
+     "tr": "peri bacası",
+     "en": "fairy chimney"
+    },
+    {
+     "tr": "balon turu",
+     "en": "balloon tour"
+    },
+    {
+     "tr": "gün doğumu",
+     "en": "sunrise"
+    },
+    {
+     "tr": "yeraltı şehri",
+     "en": "underground city"
+    },
+    {
+     "tr": "mağara",
+     "en": "cave"
+    },
+    {
+     "tr": "kaybolmak",
+     "en": "to get lost"
+    },
+    {
+     "tr": "şans eseri",
+     "en": "by chance"
+    },
+    {
+     "tr": "kurtarılmak",
+     "en": "to be rescued"
+    },
+    {
+     "tr": "korku",
+     "en": "fear"
+    },
+    {
+     "tr": "heyecan",
+     "en": "excitement"
+    },
+    {
+     "tr": "aklı başından gitmek",
+     "en": "to be overwhelmed"
+    },
+    {
+     "tr": "ömür boyu unutmamak",
+     "en": "to never forget"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Kapadokya'da bir sabah",
+    "en": "A morning in Cappadocia"
+   },
+   "text": "Tom ve Sofia, Hatice Nine'nin öğüdünü dinleyip bir hafta Kapadokya'ya gittiler. Döndüklerinde herkese harika bir tatil geçirdiklerini söylediler. Ama bir şeyi saklıyorlardı.\nÜçüncü sabah gün doğumunda balon turuna katılacaklardı. Tom yükseklikten korkmasına rağmen Sofia için kabul etmişti. Balon havalanmadan önce pilot rüzgârın biraz kuvvetli olduğunu ama tehlikeli olmadığını söyledi.\nBalon peri bacalarının üzerinde süzülürken her şey mükemmeldi. Güneş doğuyordu, yüz tane balon gökyüzündeydi. Tam o sırada Tom cebinden küçük bir kutu çıkardı. Sofia'ya evlenme teklifini Nar Çay Bahçesi'nde yapmıştı, ama düğün yüzüğünü burada vermek istiyordu. Kutuyu açacağı sırada balon birden sallandı ve kutu Tom'un elinden düştü!\nYüzük, iki yüz metre aşağıda, bir üzüm bağının ortasına düştü. Balon indikten sonra pilotun yardımıyla bütün sabah bağda yüzük arandı. Tom ümidini kaybettiği hâlde Sofia aramaya devam etti. Öğleye doğru bağın sahibi yaşlı bir köylü elinde bir şeyle yanlarına geldi: \"Bu sizin mi? Üzüm toplarken buldum.\"\nTom ve Sofia bunu düğüne kadar kimseye anlatmamaya karar verdiler. Çünkü Murat Bey duyarsa bütün mahalleye anlatacaktı. Ve Hatice Nine kesin \"Ben söylemiştim, rüzgârlı havada balona binilmez!\" diyecekti.",
+   "translation": {
+    "en": "Tom and Sofia listened to Hatice Nine's advice and went to Cappadocia for a week. When they came back, they told everyone they'd had a wonderful holiday. But they were hiding something.\nOn the third morning they were going to take a balloon tour at sunrise. Even though Tom is afraid of heights, he had agreed for Sofia's sake. Before the balloon took off, the pilot said the wind was a bit strong but not dangerous.\nWhile the balloon floated over the fairy chimneys, everything was perfect. The sun was rising, a hundred balloons were in the sky. At that moment Tom took a small box out of his pocket. He had proposed to Sofia at Nar Tea Garden, but he wanted to give her the wedding ring here. Just as he was about to open the box, the balloon suddenly swayed and the box fell from Tom's hand!\nThe ring fell two hundred metres below, in the middle of a vineyard. After the balloon landed, the ring was searched for in the vineyard all morning with the pilot's help. Even though Tom had lost hope, Sofia kept on looking. Towards noon the vineyard's owner, an old villager, came over with something in his hand: \"Is this yours? I found it while picking grapes.\"\nTom and Sofia decided not to tell anyone about this until the wedding. Because if Murat Bey heard, he would tell the whole neighbourhood. And Hatice Nine would definitely say, \"I told you so, you don't get in a balloon in windy weather!\""
+   },
+   "glossary": [
+    {
+     "tr": "saklamak",
+     "en": "to hide"
+    },
+    {
+     "tr": "havalanmak",
+     "en": "to take off"
+    },
+    {
+     "tr": "kuvvetli",
+     "en": "strong"
+    },
+    {
+     "tr": "süzülmek",
+     "en": "to float, glide"
+    },
+    {
+     "tr": "sallanmak",
+     "en": "to sway"
+    },
+    {
+     "tr": "bağ",
+     "en": "vineyard"
+    },
+    {
+     "tr": "ümidini kaybetmek",
+     "en": "to lose hope"
+    },
+    {
+     "tr": "köylü",
+     "en": "villager"
+    },
+    {
+     "tr": "kesin",
+     "en": "definitely"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom neden balona binmekte tereddüt etti?",
+      "en": "Why was Tom hesitant to get in the balloon?"
+     },
+     "options": [
+      "Yükseklikten korktuğu için",
+      "Pahalı olduğu için",
+      "Hasta olduğu için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pilot rüzgâr hakkında ne söyledi?",
+      "en": "What did the pilot say about the wind?"
+     },
+     "options": [
+      "Biraz kuvvetli ama tehlikeli olmadığını",
+      "Çok tehlikeli olduğunu",
+      "Hiç rüzgâr olmadığını"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kutu ne zaman düştü?",
+      "en": "When did the box fall?"
+     },
+     "options": [
+      "Tom kutuyu açacağı sırada",
+      "Balon inerken",
+      "Otelde"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yüzüğü kim buldu?",
+      "en": "Who found the ring?"
+     },
+     "options": [
+      "Bağın sahibi yaşlı bir köylü",
+      "Pilot",
+      "Sofia"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom ve Sofia bunu hemen herkese anlattılar.",
+      "en": "Tom and Sofia told everyone about it right away."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "More contrast, and voices in stories"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)AcAğI hâlde: although … was going to / would"
+     },
+     "explanation": {
+      "en": "-acağı / -eceği + possessive + hâlde: an expected future event didn't happen, or something happened against an intention."
+     },
+     "examples": [
+      {
+       "tr": "Bize yardım edeceği hâlde gelmedi.",
+       "en": "Although he was going to help us, he didn't come."
+      },
+      {
+       "tr": "Kazanacağı hâlde son anda kaybetti.",
+       "en": "Although he was going to win, he lost at the last moment."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Contrast summary"
+     },
+     "explanation": {
+      "en": "-masına rağmen (although, neutral), -dığı hâlde (although, often surprising), -acağı hâlde (although … was going to), noun + -e rağmen (despite)."
+     },
+     "examples": [
+      {
+       "tr": "Tom yükseklikten korkmasına rağmen kabul etti.",
+       "en": "Even though Tom is afraid of heights, he agreed."
+      },
+      {
+       "tr": "Tom ümidini kaybettiği hâlde Sofia aramaya devam etti.",
+       "en": "Even though Tom had lost hope, Sofia kept looking."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Passive in stories"
+     },
+     "explanation": {
+      "en": "Impersonal passives make the story focus on the action: Yüzük arandı (The ring was searched for), balona binilmez (one doesn't get into a balloon)."
+     },
+     "examples": [
+      {
+       "tr": "Bütün sabah bağda yüzük arandı.",
+       "en": "The ring was searched for in the vineyard all morning."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: contrast review"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bize yardım ed___ hâlde gelmedi.",
+     "options": [
+      "ince",
+      "eceği",
+      "mesine"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom yükseklikten kork___ rağmen balona bindi.",
+     "options": [
+      "acak",
+      "tuğu",
+      "masına"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom ümidini kaybet___ hâlde Sofia aramaya devam etti.",
+     "options": [
+      "erek",
+      "mesine",
+      "tiği"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Rüzgâr___ rağmen balonlar havalandı.",
+     "options": [
+      "a",
+      "da",
+      "ı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bütün sabah yüzük ___.",
+     "options": [
+      "aradı",
+      "arattı mı",
+      "arandı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kapadokya'daki ilginç şekilli kayalar: ___.",
+     "options": [
+      "mağaralar",
+      "yeraltı şehirleri",
+      "peri bacaları"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Although he was going to win, he lost.'"
+     },
+     "words": [
+      "kazanacağı",
+      "O",
+      "kaybetti",
+      "hâlde"
+     ],
+     "answer": "O kazanacağı hâlde kaybetti."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Yirmi üç yıllık bekleyiş"
+     },
+     "audioFile": "media/b2-u06-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A news-style text about a man who could not communicate for 23 years and was wrongly thought to be unconscious. No transcript is available. The book's checklist asks whether he was aware of his surroundings, whether he could control his body, where he lives, whether he can now communicate without help, what he wants now. Use it as a gist task, and handle the topic sensitively."
+   },
+   "selfStudyNote": {
+    "en": "Listen to an unusual news story about a man who waited 23 years. Note what happened to him and how his life changed."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "An unusual experience"
+   },
+   "task": {
+    "en": "Tell your tutor about an unusual or surprising experience (real or invented). Use at least three contrast forms and one passive."
+   },
+   "live": {
+    "en": "Listen and react ('İnanılmaz!', 'Gerçekten mi?'). Ask: 'Sonra ne oldu?', 'Bunu kimseye anlattın mı?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Başına gelen en tuhaf şey neydi?",
+     "modelAnswer": "Bir kez yağmura rağmen İstanbul'da bir konsere gittim. Konser iptal edildi ama şarkıcı dışarı çıkıp sokakta söyledi!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Hiç kaybolduğun oldu mu?",
+     "modelAnswer": "Evet, harita olmasına rağmen bir yeraltı şehrinde kayboldum. Şans eseri bir rehber tarafından bulundum."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Hiç bir sır tuttun mu?",
+     "modelAnswer": "Evet, arkadaşımın sürpriz partisini bir ay boyunca sakladım, söyleyeceğim hâlde söylemedim!"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A secret revealed"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write the story (12–15 sentences) of an unusual experience or a secret you kept. Use -acağı hâlde, -masına rağmen, -dığı hâlde and at least one passive or combined voice."
+   },
+   "modelAnswer": "Bunu ilk kez anlatıyorum. Geçen yıl Mardin'e bir iş gezisine gittim. Son gün havaalanına gidecektim ama taksi gelmedi. Uçağı kaçıracağım hâlde çok sakindim, çünkü şehri hiç gezememiştim. Yorgun olmama rağmen eski sokaklarda dolaşmaya başladım. Bir avluda bir düğün yapılıyordu ve ben, yabancı olduğum hâlde, düğüne davet edildim! Bütün gece dans ettirildim, yemek yedirildim. Ertesi gün uçağa bindiğimde patronuma 'uçak rötar yaptı' dedim. Bu sırrı hâlâ kimse bilmiyor.",
+   "selfCheckList": [
+    {
+     "en": "I used -acağı hâlde."
+    },
+    {
+     "en": "I used -masına rağmen and -dığı hâlde."
+    },
+    {
+     "en": "I used a passive or combined voice."
+    },
+    {
+     "en": "My story is surprising or funny."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find a video or article about Cappadocia. Write five sentences about what you can do there."
+   }
+  }
+ ]
+}

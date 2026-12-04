@@ -1,0 +1,454 @@
+{
+ "id": "c1-u05-l03",
+ "level": "C1",
+ "unit": 5,
+ "lesson": 3,
+ "title": {
+  "tr": "Kilometre taşlarımız",
+  "en": "Our milestones"
+ },
+ "grammarFocus": [
+  "time clauses: -dIktAn sonra, -mAdAn önce, -IncAyA kadar, -dIğIndAn beri",
+  "poets and rulers: describing a period"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which poem do you know by heart?"
+    },
+    {
+     "en": "What role do poets play in society?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect memories of poetry."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "sultan şair",
+     "en": "sultan poet"
+    },
+    {
+     "tr": "divan",
+     "en": "collected poems, council"
+    },
+    {
+     "tr": "divan edebiyatı",
+     "en": "classical Ottoman poetry"
+    },
+    {
+     "tr": "gazel",
+     "en": "ghazal"
+    },
+    {
+     "tr": "kaside",
+     "en": "ode"
+    },
+    {
+     "tr": "mahlas",
+     "en": "pen name"
+    },
+    {
+     "tr": "saray",
+     "en": "palace"
+    },
+    {
+     "tr": "padişah",
+     "en": "sultan"
+    },
+    {
+     "tr": "vezir",
+     "en": "vizier"
+    },
+    {
+     "tr": "ilham",
+     "en": "inspiration"
+    },
+    {
+     "tr": "nazım",
+     "en": "verse"
+    },
+    {
+     "tr": "nesir",
+     "en": "prose"
+    },
+    {
+     "tr": "âşık",
+     "en": "lover, minstrel"
+    },
+    {
+     "tr": "dönem",
+     "en": "period"
+    },
+    {
+     "tr": "çağ",
+     "en": "age"
+    },
+    {
+     "tr": "tahtta kalmak",
+     "en": "to remain on the throne"
+    },
+    {
+     "tr": "tahta çıkmak",
+     "en": "to ascend the throne"
+    },
+    {
+     "tr": "hüküm sürmek",
+     "en": "to reign"
+    },
+    {
+     "tr": "şairler meclisi",
+     "en": "poets' gathering"
+    },
+    {
+     "tr": "himaye etmek",
+     "en": "to patronise"
+    },
+    {
+     "tr": "eser vermek",
+     "en": "to produce a work"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Sultan şairler",
+    "en": "Sultan poets"
+   },
+   "text": "Osmanlı tarihinde bazı padişahlar yalnızca devlet adamı değil, aynı zamanda usta şairlerdi. Tahta çıktıktan sonra da şiir yazmaya devam eden bu hükümdarlar, saraylarında şairleri himaye etmiş, şairler meclisleri düzenlemiştir.\nHüküm sürdükleri dönemde birçoğu bir mahlas kullanmıştır. Padişahın şiirleri yalnızca saray çevresinde değil, geniş halk kitleleri arasında da okunmuş, bazı dizeler zamanla atasözü hâline gelmiştir.\nBir sultan, savaş sefere çıkmadan önce şairlerine yeni bir gazel yazdırmayı alışkanlık hâline getirmiş; sefer bitip İstanbul'a dönünceye kadar şiir yazmaya devam etmiştir. Bu sebeple dönemin edebiyatı, hem savaş hem de barış temalarını bir arada barındırır.\nO zamandan beri geçen yüzyıllara rağmen divan edebiyatı canlılığını korumaktadır. Şiirlerin dili bugün zor gelse de, duyguları bizim için hâlâ tanıdıktır.",
+   "translation": {
+    "en": "In Ottoman history some sultans were not only statesmen but at the same time master poets. These rulers, who continued writing poetry after ascending the throne, patronised poets in their palaces and organised poets' gatherings.\nDuring their reigns many used a pen name. The sultan's poems were read not only in palace circles but also among the broad masses, and some lines became proverbs in time.\nOne sultan made it a habit to have his poets write a new ghazal before going on campaign, and continued writing poetry until the campaign ended and he returned to Istanbul. For this reason the literature of the period contains both war and peace themes together.\nDespite the centuries passed since then, classical Ottoman poetry keeps its vitality. Though the language of the poems feels difficult today, their feelings are still familiar to us."
+   },
+   "glossary": [
+    {
+     "tr": "himaye etmek",
+     "en": "to patronise"
+    },
+    {
+     "tr": "meclis",
+     "en": "gathering"
+    },
+    {
+     "tr": "mahlas",
+     "en": "pen name"
+    },
+    {
+     "tr": "dize",
+     "en": "line of verse"
+    },
+    {
+     "tr": "sefer",
+     "en": "campaign"
+    },
+    {
+     "tr": "canlılık",
+     "en": "vitality"
+    },
+    {
+     "tr": "duygu",
+     "en": "feeling"
+    },
+    {
+     "tr": "tanıdık",
+     "en": "familiar"
+    },
+    {
+     "tr": "alışkanlık hâline getirmek",
+     "en": "to make a habit"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Padişahlar tahta çıktıktan sonra ne yapmaya devam etmiştir?",
+      "en": "What did sultans continue doing after ascending the throne?"
+     },
+     "options": [
+      "Şiir yazmaya",
+      "Ticarete",
+      "Resim yapmaya"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Mahlas nedir?",
+      "en": "What is a mahlas?"
+     },
+     "options": [
+      "Şairin kullandığı takma ad",
+      "Bir şiir türü",
+      "Bir saray görevi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Divan edebiyatı bugün tamamen unutulmuştur.",
+      "en": "Classical Ottoman poetry is completely forgotten today."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sultan sefere çıkmadan önce ne yapardı?",
+      "en": "What did the sultan do before going on campaign?"
+     },
+     "options": [
+      "Şairlerine gazel yazdırırdı",
+      "Evini boyatırdı",
+      "Kitap okurdu"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Chronology and time clauses"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-dIktAn sonra / -mAdAn önce / -IncAyA kadar"
+     },
+     "explanation": {
+      "en": "after doing / before doing / until: tahta çıktıktan sonra, sefere çıkmadan önce, sefer bitinceye kadar."
+     },
+     "examples": [
+      {
+       "tr": "Tahta çıktıktan sonra yazmaya devam etti.",
+       "en": "After ascending the throne he continued writing."
+      },
+      {
+       "tr": "Sefer bitinceye kadar yazdı.",
+       "en": "He wrote until the campaign ended."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-dIğIndAn beri / -dIğI zaman"
+     },
+     "explanation": {
+      "en": "-dığından beri = since. -dığı zaman = when / whenever. Both take the verb in the nominal form."
+     },
+     "examples": [
+      {
+       "tr": "O zamandan beri yüzyıllar geçti.",
+       "en": "Centuries have passed since then."
+      },
+      {
+       "tr": "Şiir okuduğum zaman ağlarım.",
+       "en": "When I read poetry I cry."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Period words"
+     },
+     "explanation": {
+      "en": "döneminde (in the period of), çağında (in the age of), … yıllarında (in the years of), … sırasında (during)."
+     },
+     "examples": [
+      {
+       "tr": "Bu hükümdar döneminde edebiyat çok gelişti.",
+       "en": "Literature flourished during the reign of this ruler."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: time clauses"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Tahta çık___ sonra yazmaya devam etti.",
+     "options": [
+      "ınca",
+      "madan",
+      "tıktan"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sefere çık___ önce şiir yazdırdı.",
+     "options": [
+      "tıktan",
+      "dığından",
+      "madan"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sefer bit___ kadar yazmayı sürdürdü.",
+     "options": [
+      "tıktan",
+      "inceye",
+      "madan"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "O zamandan ___ yüzyıllar geçti.",
+     "options": [
+      "önce",
+      "beri",
+      "sonra"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu padişah ___ edebiyat çok gelişti.",
+     "options": [
+      "yüzünden",
+      "yanında",
+      "döneminde"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Şiir oku___ zaman huzur buluyorum.",
+     "options": [
+      "makla",
+      "yacağım",
+      "duğum"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'After he ascended the throne he continued writing.'"
+     },
+     "words": [
+      "çıktıktan",
+      "şiir",
+      "tahta",
+      "sonra",
+      "yazmaya",
+      "devam",
+      "etti"
+     ],
+     "answer": "Tahta çıktıktan sonra şiir yazmaya devam etti."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Sultan şairler"
+     },
+     "audioFile": "media/c1-u05-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about sultan poets. No transcript is available. Before listening, ask whether the student knows any poems by rulers. This audio concerns real historical figures; our own text uses fictional characters in dialogues only."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about sultans who wrote poetry. Note two examples and when they lived. Retell with time clauses: '-dIktAn sonra', '-mAdAn önce', '-IncAyA kadar'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A timeline"
+   },
+   "task": {
+    "en": "Present a timeline of five important events in a topic (a person's life, a city, a language). Use time clauses and period words."
+   },
+   "live": {
+    "en": "Ask: 'Bundan önce ne olmuştu?', 'O zamandan beri ne değişti?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "murat",
+     "tr": "Hangi konunun zaman çizelgesini anlatacaksın?",
+     "modelAnswer": "Kadıköy'ün tarihini anlatacağım. Antik çağda Khalkedon adıyla bir kolonidi."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Sonra ne oldu?",
+     "modelAnswer": "Bizans döneminde önemli bir liman oldu. Osmanlı fethinden sonra mahalle hâline geldi."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bugüne kadar ne değişti?",
+     "modelAnswer": "Cumhuriyet'ten beri hızla büyüdü ve kültür merkezi oldu."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A timeline essay"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a historical essay (14–16 sentences) on one person or place. Use at least five time clauses and period words."
+   },
+   "modelAnswer": "Mimar Sinan, on altıncı yüzyılda yaşamış büyük bir ustadır. Mimar olmadan önce yeniçeri ocağında görev yapmıştır. Mimarbaşı olduktan sonra yüzlerce yapı inşa etmiştir. Eserleri yüzyıllardır ayaktadır. O zamandan beri mimarlar ondan ilham almaktadır.",
+   "selfCheckList": [
+    {
+     "en": "I used at least five time clauses."
+    },
+    {
+     "en": "I used period words."
+    },
+    {
+     "en": "I wrote in a formal historical register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Create a timeline of your own life with five events. Write each event in a sentence with a time clause."
+   }
+  }
+ ]
+}

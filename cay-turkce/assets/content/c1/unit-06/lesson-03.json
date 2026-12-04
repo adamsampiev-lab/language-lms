@@ -1,0 +1,457 @@
+{
+ "id": "c1-u06-l03",
+ "level": "C1",
+ "unit": 6,
+ "lesson": 3,
+ "title": {
+  "tr": "Bildiri sunuyorum",
+  "en": "I present a paper"
+ },
+ "grammarFocus": [
+  "academic presentation: öncelikle, ikinci olarak, sonuç olarak, görülmektedir",
+  "abstract writing and comparison across cultures"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How do you prepare for an important presentation?"
+    },
+    {
+     "en": "How do cultures differ in how they use proverbs and folk sayings?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect presentation techniques."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "araştırma",
+     "en": "research"
+    },
+    {
+     "tr": "yöntem",
+     "en": "method"
+    },
+    {
+     "tr": "bulgu",
+     "en": "finding"
+    },
+    {
+     "tr": "veri",
+     "en": "data"
+    },
+    {
+     "tr": "örneklem",
+     "en": "sample"
+    },
+    {
+     "tr": "hipotez",
+     "en": "hypothesis"
+    },
+    {
+     "tr": "sonuç",
+     "en": "result, conclusion"
+    },
+    {
+     "tr": "tartışma",
+     "en": "discussion"
+    },
+    {
+     "tr": "kaynakça",
+     "en": "bibliography"
+    },
+    {
+     "tr": "alıntı",
+     "en": "quotation"
+    },
+    {
+     "tr": "çalışma",
+     "en": "study"
+    },
+    {
+     "tr": "incelemek",
+     "en": "to examine"
+    },
+    {
+     "tr": "karşılaştırmak",
+     "en": "to compare"
+    },
+    {
+     "tr": "ortak",
+     "en": "common"
+    },
+    {
+     "tr": "farklılık",
+     "en": "difference"
+    },
+    {
+     "tr": "benzerlik",
+     "en": "similarity"
+    },
+    {
+     "tr": "öncelikle",
+     "en": "first of all"
+    },
+    {
+     "tr": "ikinci olarak",
+     "en": "secondly"
+    },
+    {
+     "tr": "son olarak",
+     "en": "lastly"
+    },
+    {
+     "tr": "görülmektedir",
+     "en": "it is seen"
+    },
+    {
+     "tr": "ortaya çıkmaktadır",
+     "en": "emerges"
+    },
+    {
+     "tr": "vurgulamak",
+     "en": "to emphasise"
+    },
+    {
+     "tr": "kültürel karşılaştırma",
+     "en": "cultural comparison"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Kültürel karşılaştırmalar",
+    "en": "Cultural comparisons"
+   },
+   "text": "Bu çalışmada Türkçe ve İspanyolca atasözleri karşılaştırılmıştır. Öncelikle, her iki dilde yaygın olarak kullanılan yüz atasözü seçilmiş, bunlar tema bakımından sınıflandırılmıştır.\nİkinci olarak, atasözlerinde geçen hayvan ve bitki adları incelenmiştir. Bulgulara göre her iki dilde de hayvan imgeleri belirgin biçimde ağır basmaktadır; ancak Türkçede at, kurt ve koyun daha sık görülürken İspanyolcada boğa ve horoz öne çıkmaktadır.\nÜçüncü olarak, atasözlerinin öğretici işlevi tartışılmıştır. Atasözlerinin dil öğretiminde kültürel bağlamı aktarmak için etkili bir araç olduğu görülmektedir.\nSonuç olarak, iki dil arasında hem ortak hem de farklı kültürel eğilimler bulunduğu ortaya çıkmaktadır. Bu bulgular, atasözlerinin yalnızca dilsel değil, aynı zamanda kültürel bir belge olduğunu göstermektedir.",
+   "translation": {
+    "en": "In this study Turkish and Spanish proverbs were compared. First of all a hundred commonly used proverbs in both languages were selected and classified in terms of theme.\nSecondly the animal and plant names appearing in the proverbs were examined. According to the findings animal images clearly predominate in both languages, but while the horse, wolf and sheep are seen more often in Turkish, the bull and cock stand out in Spanish.\nThirdly, the instructional function of proverbs was discussed. It is seen that proverbs are an effective tool for conveying cultural context in language teaching.\nIn conclusion it emerges that there are both common and different cultural tendencies between the two languages. These findings show that proverbs are not only linguistic but also a cultural document."
+   },
+   "glossary": [
+    {
+     "tr": "sınıflandırmak",
+     "en": "to classify"
+    },
+    {
+     "tr": "imge",
+     "en": "image"
+    },
+    {
+     "tr": "ağır basmak",
+     "en": "to predominate"
+    },
+    {
+     "tr": "öne çıkmak",
+     "en": "to stand out"
+    },
+    {
+     "tr": "işlev",
+     "en": "function"
+    },
+    {
+     "tr": "bağlam",
+     "en": "context"
+    },
+    {
+     "tr": "eğilim",
+     "en": "tendency"
+    },
+    {
+     "tr": "belge",
+     "en": "document"
+    },
+    {
+     "tr": "yaygın",
+     "en": "widespread"
+    },
+    {
+     "tr": "örneklem",
+     "en": "sample"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çalışmada kaç atasözü seçilmiştir?",
+      "en": "How many proverbs were selected in the study?"
+     },
+     "options": [
+      "Yüz",
+      "On",
+      "Bin"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bulgulara göre atasözlerinde hangi imgeler baskındır?",
+      "en": "According to the findings, which images predominate in the proverbs?"
+     },
+     "options": [
+      "Hayvan imgeleri",
+      "Bitki imgeleri",
+      "Su imgeleri"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Çalışma iki dil arasında hiçbir fark bulmamıştır.",
+      "en": "The study found no difference between the two languages."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yazar sonuçta atasözleri için ne söylüyor?",
+      "en": "What does the author finally say about proverbs?"
+     },
+     "options": [
+      "Hem dilsel hem kültürel birer belgedir",
+      "Yalnızca eğlencedir",
+      "Gereksizdir"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Academic presentation language"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Structuring: öncelikle … ikinci olarak … sonuç olarak"
+     },
+     "explanation": {
+      "en": "Öncelikle (first of all), ikinci olarak (secondly), üçüncü olarak (thirdly), son olarak (lastly), sonuç olarak (in conclusion). Use them to mark sections."
+     }
+    },
+    {
+     "heading": {
+      "en": "Presenting findings: -mAktAdIr / görülmektedir / ortaya çıkmaktadır"
+     },
+     "explanation": {
+      "en": "Formal present for results: görülmektedir (it is seen), anlaşılmaktadır (it is understood), ortaya çıkmaktadır (it emerges)."
+     },
+     "examples": [
+      {
+       "tr": "Atasözlerinin etkili olduğu görülmektedir.",
+       "en": "It is seen that proverbs are effective."
+      },
+      {
+       "tr": "Bu iki dilin ortak eğilimleri olduğu ortaya çıkmaktadır.",
+       "en": "It emerges that the two languages have common tendencies."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Comparison language"
+     },
+     "explanation": {
+      "en": "-dIğI hâlde (although), … ise (whereas), … bakımından (in terms of), … açısından (from the point of view of)."
+     },
+     "examples": [
+      {
+       "tr": "Türkçede at sık geçerken İspanyolcada boğa öne çıkıyor.",
+       "en": "While horse is frequent in Turkish, bull stands out in Spanish."
+      },
+      {
+       "tr": "Tema bakımından ortak yönler var.",
+       "en": "There are common aspects in terms of theme."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: academic language"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "___ yüz atasözü seçilmiştir.",
+     "options": [
+      "Öncelikle",
+      "Hele",
+      "Çünkü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu bulgular önemli olduğunu göster___.",
+     "options": [
+      "ir",
+      "ince",
+      "mektedir"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tema ___ ortak yönler vardır.",
+     "options": [
+      "dan",
+      "bakımından",
+      "içine"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Türkçede at sık geçer, İspanyolcada ___ boğa öne çıkar.",
+     "options": [
+      "gibi",
+      "kadar",
+      "ise"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "___ olarak, bu çalışma bir başlangıçtır.",
+     "options": [
+      "Önce",
+      "Son",
+      "İlk"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yöntem ve bulgular ayrı bölümlerde ___.",
+     "options": [
+      "sunulmuştur",
+      "sunuyor",
+      "sunun"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'It is seen that proverbs are effective.'"
+     },
+     "words": [
+      "etkili",
+      "görülmektedir",
+      "olduğu",
+      "Atasözlerinin"
+     ],
+     "answer": "Atasözlerinin etkili olduğu görülmektedir."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Kültürel karşılaştırmalar sempozyumu"
+     },
+     "audioFile": "media/c1-u06-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A recording from a cultural comparison symposium. No transcript is available. Before listening, ask which cultures the student would like to compare. After listening, ask which aspects the speaker compared and which structures they used to mark sections."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a short presentation on cultural comparison. Note the method, one finding and the conclusion. Rewrite them as three sentences using öncelikle, ikinci olarak and sonuç olarak."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A paper in five minutes"
+   },
+   "task": {
+    "en": "Present a mini research project: question, method, findings and conclusion. Use academic structuring words."
+   },
+   "live": {
+    "en": "Play the audience. Ask: 'Örneklem neydi?', 'Sonuç neden böyle çıktı?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Araştırma sorunuz nedir?",
+     "modelAnswer": "Öğrencilerin atasözlerini anlamasında kültürel bağlamın rolünü araştırdım."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Yöntem neydi?",
+     "modelAnswer": "Öncelikle yirmi öğrenciyle anket yaptım. İkinci olarak onlarla görüştüm."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sonuç ne çıktı?",
+     "modelAnswer": "Sonuç olarak, bağlam bilgisi anlamayı belirgin biçimde artırmaktadır."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An abstract"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an abstract (100–120 words) of a real or invented study. Include aim, method, findings and conclusion. Use at least three structuring words."
+   },
+   "modelAnswer": "Bu çalışmada yabancı dil olarak Türkçe öğrenen otuz öğrencinin atasözü anlama düzeyi incelenmiştir. Öncelikle öğrencilere on atasözü sunulmuş, ardından anlamlarını açıklamaları istenmiştir. Bulgulara göre kültürel bağlam verildiğinde doğru yanıt oranı belirgin biçimde artmaktadır. Sonuç olarak, atasözlerinin öğretiminde bağlamın önemi ortaya çıkmaktadır.",
+   "selfCheckList": [
+    {
+     "en": "I included aim, method, findings and conclusion."
+    },
+    {
+     "en": "I used at least three structuring words."
+    },
+    {
+     "en": "I wrote in an academic register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write the abstract for a presentation you might give. Include aim, method, findings and conclusion in five or six sentences."
+   }
+  }
+ ]
+}

@@ -1,0 +1,555 @@
+{
+ "id": "b2-u07-l03",
+ "level": "B2",
+ "unit": 7,
+ "lesson": 3,
+ "title": {
+  "tr": "Nasıl başardılar?",
+  "en": "How did they manage?"
+ },
+ "grammarFocus": [
+  "-(y)AcAğI yerde: instead of … (will)",
+  "-(y)AcAğInA: instead of … ing (future)",
+  "success habits"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Who in your life seems to achieve a lot without effort? What is their secret?"
+    },
+    {
+     "en": "Do you think the brain can keep changing at any age?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Discuss the idea of brain training and lifelong learning."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "zihin",
+     "en": "mind"
+    },
+    {
+     "tr": "beyin",
+     "en": "brain"
+    },
+    {
+     "tr": "hücre",
+     "en": "cell"
+    },
+    {
+     "tr": "oksijen",
+     "en": "oxygen"
+    },
+    {
+     "tr": "kan dolaşımı",
+     "en": "blood circulation"
+    },
+    {
+     "tr": "beslenmek",
+     "en": "to be fed, nourished"
+    },
+    {
+     "tr": "ceviz",
+     "en": "walnut"
+    },
+    {
+     "tr": "kuru üzüm",
+     "en": "raisin"
+    },
+    {
+     "tr": "sigara",
+     "en": "cigarette"
+    },
+    {
+     "tr": "algılama",
+     "en": "perception"
+    },
+    {
+     "tr": "endişe",
+     "en": "worry"
+    },
+    {
+     "tr": "egzersiz",
+     "en": "exercise"
+    },
+    {
+     "tr": "bulmaca",
+     "en": "puzzle"
+    },
+    {
+     "tr": "yeni dil",
+     "en": "new language"
+    },
+    {
+     "tr": "yeni beceri",
+     "en": "new skill"
+    },
+    {
+     "tr": "kendini geliştirmek",
+     "en": "to improve oneself"
+    },
+    {
+     "tr": "gelişmek",
+     "en": "to develop"
+    },
+    {
+     "tr": "pekiştirmek",
+     "en": "to reinforce"
+    },
+    {
+     "tr": "tekrar",
+     "en": "repetition"
+    },
+    {
+     "tr": "yaş",
+     "en": "age"
+    },
+    {
+     "tr": "ilerleyen yaş",
+     "en": "advancing age"
+    },
+    {
+     "tr": "zinde",
+     "en": "fit, lively"
+    },
+    {
+     "tr": "hızlı düşünmek",
+     "en": "to think fast"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Elif'in haberi",
+    "en": "Elif's news"
+   },
+   "setting": {
+    "en": "Elif has come back from Eskişehir with big news. She tells everyone at the tea garden."
+   },
+   "lines": [
+    {
+     "speaker": "elif",
+     "tr": "Size bir haberim var: Kerem Bey bana kafenin ortaklığını önerdi!",
+     "en": "I've got news for you: Kerem Bey has offered me a partnership in the café!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Aman Allahım! Ne zamandır bekliyorduk bu haberi!",
+     "en": "Oh my goodness! We've been waiting so long for this news!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ama kolay olmadı. Kerem Bey bana \"Sen para istemeyeceğin yerde önce kafeyi büyütmeyi istedin\" dedi.",
+     "en": "But it wasn't easy. Kerem Bey told me, \"Instead of asking for money, you first wanted to grow the café.\""
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bu başarının sırrı ne?",
+     "en": "What's the secret of this success?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Okuduğum bir araştırma var. Her sabah yeni bir şey öğrenmek beyin hücrelerini yeniliyormuş. Ben de her sabah mesaiye başlamadan yirmi dakika yeni bir kelime ya da bir müşteri hikâyesi öğreniyorum.",
+     "en": "There's a study I read. Learning something new every morning apparently renews brain cells. So every morning before starting work I spend twenty minutes learning a new word or a customer story."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben sınavlara hazırlanırken televizyon izleyeceğim yerde bulmaca çözmeyi deniyorum. Beynin kasları gibi çalışıyor.",
+     "en": "While preparing for exams, instead of watching TV I try solving puzzles. The brain works like muscles."
+    },
+    {
+     "speaker": "can",
+     "tr": "Bir de beslenme: ceviz ve kuru üzüm. Beyin oksijenle çalışıyor, sigara oksijeni azaltıyor.",
+     "en": "And nutrition: walnuts and raisins. The brain works on oxygen, and smoking reduces oxygen."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ben çay içeceğime sigara içseydim bu bahçe çoktan kapanmıştı.",
+     "en": "If I had smoked instead of drinking tea, this garden would have closed long ago."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ve en önemlisi: Endişelenmek yerine denemek. Endişelenen insanların beyinleri kötü değil, ama yorgun!",
+     "en": "And most important: instead of worrying, trying. The brains of worriers aren't bad, they're just tired!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bu ortaklığı kutlamak için bahçede bir çay ısmarlıyorum!",
+     "en": "To celebrate this partnership I'm buying everyone a tea in the garden!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Tom, burası benim bahçem!",
+     "en": "Tom, this is my garden!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kerem Bey Elif'e ne önerdi?",
+      "en": "What did Kerem Bey offer Elif?"
+     },
+     "options": [
+      "Kafenin ortaklığını",
+      "Daha yüksek maaş",
+      "Yeni bir kafe"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif her sabah mesaiden önce ne yapıyor?",
+      "en": "What does Elif do every morning before work?"
+     },
+     "options": [
+      "Yirmi dakika yeni bir şey öğreniyor",
+      "Spor yapıyor",
+      "Kahvaltı yapıyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia televizyon yerine ne yapıyor?",
+      "en": "What does Sofia do instead of watching TV?"
+     },
+     "options": [
+      "Bulmaca çözüyor",
+      "Uyuyor",
+      "Yürüyüş yapıyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Can'a göre sigara beyne giden oksijeni artırır.",
+      "en": "According to Can, smoking increases the oxygen reaching the brain."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif'e göre endişelenmek yerine ne yapmalı?",
+      "en": "According to Elif, what should you do instead of worrying?"
+     },
+     "options": [
+      "Denemek",
+      "Beklemek",
+      "Uyumak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "More ways to say instead of"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)AcAğI yerde / -(y)AcAğInA"
+     },
+     "explanation": {
+      "en": "For future or habitual contrasts, 'instead of doing X (which would be expected), he did Y': -acağı yerde, -acağına."
+     },
+     "table": [
+      [
+       "person",
+       "form"
+      ],
+      [
+       "ben",
+       "yapacağım yerde",
+       "yapacağıma"
+      ],
+      [
+       "sen",
+       "yapacağın yerde",
+       "yapacağına"
+      ],
+      [
+       "o",
+       "yapacağı yerde",
+       "yapacağına"
+      ],
+      [
+       "biz",
+       "yapacağımız yerde",
+       "yapacağımıza"
+      ],
+      [
+       "siz",
+       "yapacağınız yerde",
+       "yapacağınıza"
+      ],
+      [
+       "onlar",
+       "yapacakları yerde",
+       "yapacaklarına"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Televizyon izleyeceğim yerde bulmaca çözüyorum.",
+       "en": "Instead of watching TV, I solve puzzles."
+      },
+      {
+       "tr": "Çay içeceğine sigara içseydi…",
+       "en": "If he had smoked instead of drinking tea…"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Sentence feeling"
+     },
+     "explanation": {
+      "en": "-acağı yerde / -acağına often suggests criticism or surprise: something better was expected."
+     },
+     "examples": [
+      {
+       "tr": "Çalışacağın yerde uyuyorsun!",
+       "en": "Instead of working, you're sleeping! (reproach)"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Instead of … compared"
+     },
+     "explanation": {
+      "en": "-mak yerine (neutral), -maktansa (prefer), -acağı yerde / -acağına (expected otherwise), -madan (without)."
+     },
+     "examples": [
+      {
+       "tr": "Gelmek yerine telefon etti.",
+       "en": "Instead of coming, he phoned."
+      },
+      {
+       "tr": "Gelmektense evde kalırım.",
+       "en": "I'd rather stay home than come."
+      },
+      {
+       "tr": "Gelecek yerde telefon etti.",
+       "en": "Instead of coming (as expected), he phoned."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: instead of (all forms)"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Çalış___ yerde uyuyor.",
+     "options": [
+      "acağı",
+      "tığı",
+      "mak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Şikâyet et___ çözüm bul.",
+     "options": [
+      "mek yerine",
+      "eceğine",
+      "tiği"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Telefona bak___ kitap okusan daha iyi.",
+     "options": [
+      "acağına",
+      "madan",
+      "tığı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sigara içeceğine yürüyüş ___ daha sağlıklı olur.",
+     "options": [
+      "yapmak",
+      "yaptı mı",
+      "yapsaydı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kalmak ___ evde dinlenirim.",
+     "options": [
+      "hâlinde",
+      "yerde",
+      "yerine"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Beyin ___ çalışır; yeterli olmadığında yorulur.",
+     "options": [
+      "kuru üzümle",
+      "sigarayla",
+      "oksijenle"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sevgi ve düzenli ___ ile beyin gelişir.",
+     "options": [
+      "sigara",
+      "egzersiz",
+      "gürültü"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Instead of worrying, you should try.'"
+     },
+     "words": [
+      "endişelenmek",
+      "denemelisin",
+      "yerine"
+     ],
+     "answer": "Endişelenmek yerine denemelisin."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Nasıl başardıklarını merak ediyorum"
+     },
+     "audioFile": "media/b2-u07-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about how the brain works and how to keep it healthy at any age. No transcript is available. The book's true/false list: raisins and walnuts, smoking, blood and oxygen, working in the morning and repeating in the afternoon, new brain cells until age 80, worried people's brains. Use six such statements as a gist task, and remind the student that this talk gives one source's claims."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about the brain and success. Note three habits it recommends. Which one will you try?"
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Success habits"
+   },
+   "task": {
+    "en": "Tell your tutor about three habits that help you succeed. Compare them with habits you gave up. Use -mak yerine, -maktansa and -acağı yerde."
+   },
+   "live": {
+    "en": "Ask: 'Hangi alışkanlığı bıraktın?', 'Başarılı insanların ortak özelliği ne olabilir?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "elif",
+     "tr": "Başarın için hangi alışkanlığı edindin?",
+     "modelAnswer": "Her sabah yarım saat okuyorum. Telefona bakmak yerine bir kitap açıyorum."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Hangi alışkanlığı bıraktın?",
+     "modelAnswer": "Akşamları dizi izleyeceğim yerde artık yürüyüşe çıkıyorum."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Başarılı insanların ortak özelliği ne?",
+     "modelAnswer": "Bence vazgeçmemek. Bir hatadan sonra bırakmaktansa tekrar denerler."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An article: habits of successful people"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an article (12–15 sentences) for Nar Postası: 'Başarının alışkanlıkları'. Include four habits, with reasons, and one warning. Use formal and everyday forms from this unit."
+   },
+   "modelAnswer": "Başarılı insanların alışkanlıkları nelerdir? Araştırmalar dört ortak noktaya işaret ediyor. Birincisi: erken kalkmak ve güne planlı başlamak. İkincisi: telefona bakmak yerine yeni bir şey öğrenmek. Üçüncüsü: düzenli spor yapmak. Dördüncüsü: yeterince uyumak. Uykusuz kaldığınız takdirde zihniniz yorulur ve öğrendikleriniz kalıcı olmaz. Herkes aynı yöntemle başarılı olmaz, ama kendi yönteminiz hangisi olursa olsun, düzenli olmanız şart. Çalışacağınız yerde yalnızca plan yapmanız hâlinde bir yere varamazsınız!",
+   "selfCheckList": [
+    {
+     "en": "I included four habits."
+    },
+    {
+     "en": "I used at least three structures from this unit."
+    },
+    {
+     "en": "I included a warning (-dığı takdirde / -ması hâlinde)."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Choose one habit you want to build. Write a three-sentence plan and tell your tutor next week if it worked."
+   }
+  }
+ ]
+}

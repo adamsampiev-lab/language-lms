@@ -1,0 +1,532 @@
+{
+ "id": "c1-u08-l01",
+ "level": "C1",
+ "unit": 8,
+ "lesson": 1,
+ "title": {
+  "tr": "Bilim adamı",
+  "en": "A scientist"
+ },
+ "grammarFocus": [
+  "character adjectives: -gAn, -(I)cI, -sIz, -lI, -kAn",
+  "writing a short biography"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which scientist or thinker do you admire?"
+    },
+    {
+     "en": "What qualities make someone a great scientist?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect qualities."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "bilim adamı",
+     "en": "scientist"
+    },
+    {
+     "tr": "matematikçi",
+     "en": "mathematician"
+    },
+    {
+     "tr": "araştırmacı",
+     "en": "researcher"
+    },
+    {
+     "tr": "keşif",
+     "en": "discovery"
+    },
+    {
+     "tr": "teori",
+     "en": "theory"
+    },
+    {
+     "tr": "ödül",
+     "en": "prize"
+    },
+    {
+     "tr": "çalışkan",
+     "en": "hardworking"
+    },
+    {
+     "tr": "sabırlı",
+     "en": "patient"
+    },
+    {
+     "tr": "meraklı",
+     "en": "curious"
+    },
+    {
+     "tr": "yaratıcı",
+     "en": "creative"
+    },
+    {
+     "tr": "alçakgönüllü",
+     "en": "modest"
+    },
+    {
+     "tr": "cesur",
+     "en": "brave"
+    },
+    {
+     "tr": "konuşkan",
+     "en": "talkative"
+    },
+    {
+     "tr": "çekingen",
+     "en": "shy"
+    },
+    {
+     "tr": "hırslı",
+     "en": "ambitious"
+    },
+    {
+     "tr": "sevecen",
+     "en": "affectionate"
+    },
+    {
+     "tr": "saygılı",
+     "en": "respectful"
+    },
+    {
+     "tr": "dikkatsiz",
+     "en": "careless"
+    },
+    {
+     "tr": "sabırsız",
+     "en": "impatient"
+    },
+    {
+     "tr": "kişilik",
+     "en": "personality"
+    },
+    {
+     "tr": "karakter",
+     "en": "character"
+    },
+    {
+     "tr": "huy",
+     "en": "temperament"
+    },
+    {
+     "tr": "tutum",
+     "en": "attitude"
+    },
+    {
+     "tr": "doğmak",
+     "en": "to be born"
+    },
+    {
+     "tr": "yetişmek",
+     "en": "to grow up"
+    },
+    {
+     "tr": "öğretmenlik yapmak",
+     "en": "to teach"
+    },
+    {
+     "tr": "ölmek",
+     "en": "to die"
+    },
+    {
+     "tr": "anılmak",
+     "en": "to be remembered"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Bir matematikçinin hayatı",
+    "en": "A mathematician's life"
+   },
+   "setting": {
+    "en": "Sofia has read a biography of a fictional mathematician, Prof. Reşat Aydın. She tells her friends at the garden."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Bu hafta Profesör Reşat Aydın'ın biyografisini okudum. Gerçekten ilham verici bir hayat.",
+     "en": "This week I read the biography of Professor Reşat Aydın. A truly inspiring life."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ne yapmış?",
+     "en": "What did he do?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Küçük bir köyde doğmuş, yetişmiş. Çocukken bile sorular soran meraklı bir çocukmuş.",
+     "en": "He was born and raised in a small village. Even as a child he was a curious child who asked questions."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Meraklı ve çalışkan olmak yetmez, sabırlı da olmak gerek.",
+     "en": "It's not enough to be curious and hardworking, one has to be patient too."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Evet, biyografisinde sabırsız davrandığı ilk yıllarda başarısız olduğunu yazıyor. Sonra sabrı öğrenmiş.",
+     "en": "Yes, in his biography he writes that he was unsuccessful in the early years when he acted impatiently. Then he learned patience."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Peki bu kadar başarılı olan biri kibirli olmuş mu?",
+     "en": "And did someone so successful become arrogant?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Hayır, çok alçakgönüllüymüş. Ödülünü bile öğrencilerine bağışlamış.",
+     "en": "No, he was very modest. He even donated his prize to his students."
+    },
+    {
+     "speaker": "tom",
+     "tr": "İnsan böyle birinden çok şey öğrenir.",
+     "en": "One learns a lot from someone like that."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Büyük insanın işareti büyüklüğünü göstermemesidir.",
+     "en": "The mark of a great person is not showing their greatness."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Profesör Reşat Aydın nerede doğmuş?",
+      "en": "Where was Professor Reşat Aydın born?"
+     },
+     "options": [
+      "Küçük bir köyde",
+      "İstanbul'da",
+      "Ankara'da"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çocukken nasıl biriymiş?",
+      "en": "What kind of child was he?"
+     },
+     "options": [
+      "Soru soran meraklı bir çocukmuş",
+      "Çok sessiz",
+      "Tembel"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Profesör ilk yıllarda sabırlı davranıyordu.",
+      "en": "The professor acted patiently in the early years."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ödülünü ne yapmış?",
+      "en": "What did he do with his prize?"
+     },
+     "options": [
+      "Öğrencilerine bağışlamış",
+      "Satmış",
+      "Saklamış"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Hanım'a göre büyük insanın işareti nedir?",
+      "en": "According to Hatice Hanım, what is the mark of a great person?"
+     },
+     "options": [
+      "Büyüklüğünü göstermemek",
+      "Çok konuşmak",
+      "Para kazanmak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Describing character"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-gAn / -kAn / -(I)cI: tendency"
+     },
+     "explanation": {
+      "en": "Verb stem + -gan / -gen (konuşkan, talkative), -kan (çalışkan, hardworking), -ıcı / -ici (sevici, bağışlayıcı). Adjectives of habitual tendency."
+     },
+     "examples": [
+      {
+       "tr": "O çok konuşkan biri.",
+       "en": "He is a very talkative person."
+      },
+      {
+       "tr": "Çalışkan bir öğrenciydi.",
+       "en": "He was a hardworking student."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-sIz / -lI: without / with"
+     },
+     "explanation": {
+      "en": "Noun + -sız = without (sabırsız, impatient; dikkatsiz, careless). Noun + -lı = with (saygılı, respectful; sevgili, loving)."
+     },
+     "examples": [
+      {
+       "tr": "Sabırsız davrandı.",
+       "en": "He acted impatiently."
+      },
+      {
+       "tr": "Saygılı bir tutum sergiledi.",
+       "en": "He showed a respectful attitude."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Biographical narration"
+     },
+     "explanation": {
+      "en": "doğdu / doğmuştur (was born), yetişti (grew up), eğitim gördü (studied), çalıştı (worked), … ödülünü aldı (won the prize), … yıl yaşadı (lived for … years)."
+     },
+     "examples": [
+      {
+       "tr": "Küçük bir köyde doğup yetişti.",
+       "en": "He was born and raised in a small village."
+      },
+      {
+       "tr": "Ödülünü öğrencilerine bağışladı.",
+       "en": "He donated his prize to his students."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reported narration of someone's life"
+     },
+     "explanation": {
+      "en": "-mIş for what is known from sources: çalışkanmış, meraklıymış (reportedly …)."
+     },
+     "examples": [
+      {
+       "tr": "Çok alçakgönüllüymüş.",
+       "en": "He was reportedly very modest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: character"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "O çok konuş___ biri.",
+     "options": [
+      "sa",
+      "ma",
+      "kan"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sabır___ davrandı.",
+     "options": [
+      "ını",
+      "sızca",
+      "lı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Saygı___ bir tutum sergiledi.",
+     "options": [
+      "sız",
+      "lı",
+      "ları"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Küçük bir köyde doğ___ yetişti.",
+     "options": [
+      "up",
+      "arak",
+      "madan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çok alçakgönüllü___.",
+     "options": [
+      "sün",
+      "müş",
+      "lü"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hiçbir şeye dikkat etmeyen kişiye ___ denir.",
+     "options": [
+      "hırslı",
+      "dikkatsiz",
+      "sevecen"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'He donated the prize to his students.'"
+     },
+     "words": [
+      "öğrencilerine",
+      "Ödülünü",
+      "bağışladı"
+     ],
+     "answer": "Ödülünü öğrencilerine bağışladı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveOnly",
+   "items": [
+    {
+     "title": {
+      "tr": "Barış Manço - Kazma"
+     },
+     "audioFile": "media/c1-u08-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A recording that may be a song or a musical piece by a real, well-known artist (Barış Manço, 'Kazma'). No transcript is available. This track is marked live-only: use it in class if the tutor wishes, not in self-study. Before listening, ask which songs the student knows from Turkish artists. After listening, ask about the mood and message of the piece."
+   },
+   "selfStudyNote": {
+    "en": "Not shown in self-study (live-only)."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Describe a person"
+   },
+   "task": {
+    "en": "Describe a person you admire (a teacher, relative, public figure). Use character adjectives and a short biographical narration."
+   },
+   "live": {
+    "en": "Ask: 'Hangi özelliğini en çok seviyorsun?', 'Ondan ne öğrendin?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "can",
+     "tr": "Kimi anlatacaksın?",
+     "modelAnswer": "Matematik öğretmenimi anlatacağım. Çok sabırlı ve alçakgönüllü biriydi."
+    },
+    {
+     "speaker": "can",
+     "tr": "Hangi özelliğini çok seviyorsun?",
+     "modelAnswer": "Yanlış yaptığımızda bağırmaz, sakin bir şekilde açıklardı. Saygılı bir tutumu vardı."
+    },
+    {
+     "speaker": "can",
+     "tr": "Ondan ne öğrendin?",
+     "modelAnswer": "Hatalardan korkmamayı öğrendim."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A short biography"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short biography (12–14 sentences) of a real or invented scientist, writer or artist. Include birth, education, work, character and legacy. Use at least four character adjectives."
+   },
+   "modelAnswer": "Profesör Reşat Aydın, 1932'de küçük bir köyde doğmuştur. Çocukluğundan beri meraklı ve çalışkan biri olarak bilinir. Üniversitede matematik okuduktan sonra yıllarca öğretmenlik yapmıştır. Sabırsız olduğu ilk yıllarda başarısız olmuş, ancak zamanla sabrı öğrenmiştir. Ödülünü öğrencilerine bağışlayarak alçakgönüllülüğünü göstermiştir. Bugün öğrencileri onu saygıyla anmaktadır.",
+   "selfCheckList": [
+    {
+     "en": "I included birth, education, work, character and legacy."
+    },
+    {
+     "en": "I used at least four character adjectives."
+    },
+    {
+     "en": "I used a biographical register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Choose a person from your own life. Write a six-sentence portrait with three character adjectives."
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "a2-u08",
+ "level": "A2",
+ "unit": 8,
+ "title": {
+  "tr": "İnsan ve toplum",
+  "en": "People and society"
+ },
+ "summary": {
+  "en": "Personality tests at the tea garden, Elif's first success as a manager, and a day about empathy and accessibility. Describe people, tell a success story and look back at everything from A2."
+ },
+ "canDo": [
+  {
+   "en": "I can describe people's personalities."
+  },
+  {
+   "en": "I can say 'the person who …' with -(y)an / -(y)en."
+  },
+  {
+   "en": "I can talk about someone's life and achievements."
+  },
+  {
+   "en": "I can fill in a simple CV (öz geçmiş)."
+  },
+  {
+   "en": "I can talk about empathy and helping others."
+  }
+ ],
+ "lessons": [
+  "a2-u08-l01",
+  "a2-u08-l02",
+  "a2-u08-l03"
+ ]
+}

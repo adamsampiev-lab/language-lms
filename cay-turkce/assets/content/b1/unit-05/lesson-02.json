@@ -1,0 +1,607 @@
+{
+ "id": "b1-u05-l02",
+ "level": "B1",
+ "unit": 5,
+ "lesson": 2,
+ "title": {
+  "tr": "Film gecesi",
+  "en": "Film night"
+ },
+ "grammarFocus": [
+  "necessity: -mAk lazım, -mAk gerek, -mAsI gerek, şart",
+  "-mAk zorunda olmak / kalmak"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What was the last film you watched? Did you like it?"
+    },
+    {
+     "en": "Have you ever been to a film festival?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask the student to recommend a film in Turkish: name, type, why."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "film festivali",
+     "en": "film festival"
+    },
+    {
+     "tr": "bilet",
+     "en": "ticket"
+    },
+    {
+     "tr": "seans",
+     "en": "showing"
+    },
+    {
+     "tr": "salon",
+     "en": "hall, screen"
+    },
+    {
+     "tr": "yönetmen",
+     "en": "director"
+    },
+    {
+     "tr": "oyuncu",
+     "en": "actor"
+    },
+    {
+     "tr": "başrol",
+     "en": "leading role"
+    },
+    {
+     "tr": "dram",
+     "en": "drama"
+    },
+    {
+     "tr": "komedi",
+     "en": "comedy"
+    },
+    {
+     "tr": "bilim kurgu",
+     "en": "science fiction"
+    },
+    {
+     "tr": "belgesel",
+     "en": "documentary"
+    },
+    {
+     "tr": "altyazılı",
+     "en": "subtitled"
+    },
+    {
+     "tr": "gerçek bir hikâyeden",
+     "en": "based on a true story"
+    },
+    {
+     "tr": "otistik",
+     "en": "autistic"
+    },
+    {
+     "tr": "dernek",
+     "en": "association"
+    },
+    {
+     "tr": "gönüllü olmak",
+     "en": "to volunteer"
+    },
+    {
+     "tr": "lazım",
+     "en": "necessary"
+    },
+    {
+     "tr": "gerek",
+     "en": "necessary, needed"
+    },
+    {
+     "tr": "şart",
+     "en": "essential, a must"
+    },
+    {
+     "tr": "zorunda kalmak",
+     "en": "to have to (be forced to)"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Bu akşam sinemaya gidelim mi?",
+    "en": "Shall we go to the cinema tonight?"
+   },
+   "setting": {
+    "en": "The Istanbul Film Festival has started. Sofia calls Tom from work."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Tom, bu akşam festivalde çok güzel bir film var. Gidelim mi?",
+     "en": "Tom, there's a very good film at the festival tonight. Shall we go?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Hangi film? Bilim kurguysa ben yokum!",
+     "en": "Which film? If it's sci-fi, count me out!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Hayır, gerçek bir hikâyeden. Otistik bir genç ve kardeşi hakkında. Can'ın derneği de bu filmi öneriyor.",
+     "en": "No, it's based on a true story. About an autistic young man and his brother. Can's association recommends this film too."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Güzelmiş. Biletleri hemen almamız lazım, festival filmlerinin biletleri çabuk bitiyor.",
+     "en": "Sounds good. We need to buy the tickets right away, festival tickets sell out fast."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Seans saat yedide. Benim altıya kadar çalışmam gerek, sonra eve uğramam lazım.",
+     "en": "The showing is at seven. I need to work until six, then I need to stop by home."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Eve uğramana gerek yok, ben seni işten alırım.",
+     "en": "There's no need for you to stop by home, I'll pick you up from work."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ama Pamuk'u beslemem şart! Murat Bey bugün İzmir'de, Pamuk bizde.",
+     "en": "But I absolutely have to feed Pamuk! Murat Bey is in İzmir today, Pamuk is staying with us."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Tamam, o zaman ben önce eve gidip Pamuk'u beslerim, sonra seni alırım.",
+     "en": "OK, then I'll go home first and feed Pamuk, then pick you up."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Harika! Bir de Can'a haber verelim. Geçen sefer biletler bittiği için gelemedi, evde kalmak zorunda kaldı.",
+     "en": "Great! And let's tell Can. Last time he couldn't come because the tickets had sold out, he had to stay at home."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bu sefer erişilebilir salonda dört bilet alıyorum. Deniz de İstanbul'da!",
+     "en": "This time I'm buying four tickets in the accessible hall. Deniz is in Istanbul too!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Film ne hakkında?",
+      "en": "What is the film about?"
+     },
+     "options": [
+      "Otistik bir genç ve kardeşi",
+      "Bir uzay yolculuğu",
+      "Bir futbol takımı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Neden biletleri hemen almaları lazım?",
+      "en": "Why do they need to buy the tickets right away?"
+     },
+     "options": [
+      "Biletler çabuk bitiyor",
+      "Biletler ucuzluyor",
+      "Sinema kapanıyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia neden eve uğramak istiyor?",
+      "en": "Why does Sofia want to stop by home?"
+     },
+     "options": [
+      "Pamuk'u beslemek için",
+      "Giyinmek için",
+      "Uyumak için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Geçen sefer Can evde kalmak zorunda kaldı.",
+      "en": "Last time Can had to stay at home."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom kaç bilet alıyor?",
+      "en": "How many tickets is Tom buying?"
+     },
+     "options": [
+      "İki",
+      "Üç",
+      "Dört"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "It is necessary …"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-mAk lazım / -mAk gerek"
+     },
+     "explanation": {
+      "en": "Infinitive + lazım or gerek: 'it's necessary to …' (general, no person)."
+     },
+     "examples": [
+      {
+       "tr": "Biletleri hemen almak lazım.",
+       "en": "It's necessary to buy the tickets right away."
+      },
+      {
+       "tr": "Erken gitmek gerek.",
+       "en": "We need to go early."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "With a person: -mA + possessive + lazım / gerek"
+     },
+     "explanation": {
+      "en": "Verb + -ma / -me + possessive + lazım / gerek: çalışmam gerek (I need to work), almamız lazım (we need to buy)."
+     },
+     "table": [
+      [
+       "person",
+       "form"
+      ],
+      [
+       "ben",
+       "gitmem lazım"
+      ],
+      [
+       "sen",
+       "gitmen lazım"
+      ],
+      [
+       "o",
+       "gitmesi lazım"
+      ],
+      [
+       "biz",
+       "gitmemiz lazım"
+      ],
+      [
+       "siz",
+       "gitmeniz lazım"
+      ],
+      [
+       "onlar",
+       "gitmeleri lazım"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Benim altıya kadar çalışmam gerek.",
+       "en": "I need to work until six."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "şart and gerek yok"
+     },
+     "explanation": {
+      "en": "şart = essential, a must. gerek yok = there's no need."
+     },
+     "examples": [
+      {
+       "tr": "Pamuk'u beslemem şart.",
+       "en": "I absolutely have to feed Pamuk."
+      },
+      {
+       "tr": "Eve uğramana gerek yok.",
+       "en": "There's no need for you to stop by home."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAk zorunda olmak / kalmak"
+     },
+     "explanation": {
+      "en": "zorunda olmak = to have to (obligation); zorunda kalmak = to be forced to, to end up having to (often past)."
+     },
+     "examples": [
+      {
+       "tr": "Yarın erken kalkmak zorundayım.",
+       "en": "I have to get up early tomorrow."
+      },
+      {
+       "tr": "Evde kalmak zorunda kaldı.",
+       "en": "He had to stay at home."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: necessity"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Sınavı geçmek için çok çalış___ lazım.",
+     "options": [
+      "ması",
+      "tı",
+      "mak"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Benim yarın erken kalk___ gerek.",
+     "options": [
+      "man",
+      "mam",
+      "ması"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Onun doktora git___ lazım.",
+     "options": [
+      "meniz",
+      "mem",
+      "mesi"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Taksi bulamadık, eve yürümek ___ kaldık.",
+     "options": [
+      "zorunda",
+      "gerek",
+      "lazım"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Biletler var, acele etmen___ gerek yok.",
+     "options": [
+      "i",
+      "de",
+      "e"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Pasaport olmadan yurt dışına çıkamazsın. Pasaport ___.",
+     "options": [
+      "gerek yok",
+      "şart",
+      "lazım değil"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Film İngilizce ama ___, yani Türkçe yazı var.",
+     "options": [
+      "altyazılı",
+      "belgesel",
+      "bilim kurgu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'We need to buy the tickets today.'"
+     },
+     "words": [
+      "bugün",
+      "Biletleri",
+      "almamız",
+      "lazım"
+     ],
+     "answer": "Biletleri bugün almamız lazım."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Film festivali"
+     },
+     "audioFile": "media/b1-u05-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A husband calls his wife to invite her to a film at a festival. Compare the plan with Tom and Sofia's plan. What do both couples have to do before the film?"
+   },
+   "selfStudyNote": {
+    "en": "Listen to a phone call about a film festival and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Turgut Bey Şeyma Hanım'ı nereye davet ediyor?",
+      "en": "Where does Turgut Bey invite Şeyma Hanım?"
+     },
+     "options": [
+      "Bir film festivaline",
+      "Bir konsere",
+      "Bir restorana"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Şeyma Hanım hangi tür filmlerden hoşlanmıyor?",
+      "en": "What kind of films doesn't Şeyma Hanım like?"
+     },
+     "options": [
+      "Bilim kurgu",
+      "Dram",
+      "Belgesel"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çocukları nereye bırakacaklar?",
+      "en": "Where will they leave the children?"
+     },
+     "options": [
+      "Şeyma Hanım'ın annesine",
+      "Okula",
+      "Komşuya"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Biletler saat kaç için?",
+      "en": "What time are the tickets for?"
+     },
+     "options": [
+      "Yedi",
+      "Sekiz",
+      "Dokuz"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Planning a night out"
+   },
+   "task": {
+    "en": "Plan an evening at the cinema or a concert with your tutor. Say what you need to do before and what is essential."
+   },
+   "live": {
+    "en": "Make the plan complicated: you are busy until late, tickets are almost sold out. Push the student to use lazım, gerek, şart and zorunda."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Cumartesi akşamı konsere gidelim mi?",
+     "modelAnswer": "Çok isterim ama önce biletleri bulmamız lazım. Biletler çabuk bitiyor."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben altıya kadar çalışıyorum.",
+     "modelAnswer": "Sorun değil. Konser sekizde, acele etmene gerek yok."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Geçen konsere neden gelmedin?",
+     "modelAnswer": "Gelmek istiyordum ama hastaydım, evde kalmak zorunda kaldım."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A film review"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short review (6–8 sentences) of a film you like for Nar Postası. Say what it is about, who should see it and what you need to know before you go."
+   },
+   "modelAnswer": "Geçen hafta festivalde çok etkileyici bir film izledim. Film gerçek bir hikâyeden: Otistik bir gencin müzik yolculuğunu anlatıyor. Başrol oyuncusu harika. Bu filmi herkesin izlemesi lazım, çünkü engelleri farklı bir gözle görmeyi öğretiyor. Film Fransızca ama altyazılı. Mendil götürmeniz şart!",
+   "selfCheckList": [
+    {
+     "en": "I said what the film is about."
+    },
+    {
+     "en": "I used lazım / gerek / şart at least twice."
+    },
+    {
+     "en": "I gave my opinion."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Watch a short Turkish film or trailer online. Write three sentences about it."
+   }
+  }
+ ]
+}

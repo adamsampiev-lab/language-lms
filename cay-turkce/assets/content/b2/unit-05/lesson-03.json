@@ -1,0 +1,598 @@
+{
+ "id": "b2-u05-l03",
+ "level": "B2",
+ "unit": 5,
+ "lesson": 3,
+ "title": {
+  "tr": "Yaşama sanatı",
+  "en": "The art of living"
+ },
+ "grammarFocus": [
+  "reported necessity: -mAsI gerektiğini, -mAlI olduğunu söylemek",
+  "giving and reporting life advice"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What's the most important lesson life has taught you so far?"
+    },
+    {
+     "en": "If you could ask a 90-year-old one question, what would it be?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Collect the student's question. You'll use it in the speaking task."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "yaşam",
+     "en": "life"
+    },
+    {
+     "tr": "yaşama sanatı",
+     "en": "the art of living"
+    },
+    {
+     "tr": "tecrübe",
+     "en": "experience"
+    },
+    {
+     "tr": "bilgelik",
+     "en": "wisdom"
+    },
+    {
+     "tr": "bilge",
+     "en": "wise"
+    },
+    {
+     "tr": "öğüt",
+     "en": "advice"
+    },
+    {
+     "tr": "pişmanlık",
+     "en": "regret"
+    },
+    {
+     "tr": "değer",
+     "en": "value"
+    },
+    {
+     "tr": "anlamlı",
+     "en": "meaningful"
+    },
+    {
+     "tr": "tutku",
+     "en": "passion"
+    },
+    {
+     "tr": "dert etmek",
+     "en": "to worry about"
+    },
+    {
+     "tr": "affetmek",
+     "en": "to forgive"
+    },
+    {
+     "tr": "kin tutmak",
+     "en": "to hold a grudge"
+    },
+    {
+     "tr": "an",
+     "en": "moment"
+    },
+    {
+     "tr": "anı yaşamak",
+     "en": "to live in the moment"
+    },
+    {
+     "tr": "şükretmek",
+     "en": "to be grateful"
+    },
+    {
+     "tr": "vakit",
+     "en": "time"
+    },
+    {
+     "tr": "vakit kaybetmek",
+     "en": "to waste time"
+    },
+    {
+     "tr": "kendin gibi",
+     "en": "like yourself"
+    },
+    {
+     "tr": "seyahat etmek",
+     "en": "to travel"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Doksan yılın dersleri",
+    "en": "The lessons of ninety years"
+   },
+   "setting": {
+    "en": "Tom is writing an article for İstanbul Ritmi magazine: 'Advice from people over 90'. He interviews Hatice Nine at the tea garden."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Hatice Nine, gençlere ne öğüt verirsiniz?",
+     "en": "Hatice Nine, what advice would you give to young people?"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Önce, kendine benzeyen biriyle evlenmen gerektiğini söylerim. Aynı şeylere gülüyorsanız her şeyi atlatırsınız.",
+     "en": "First, I'd say you should marry someone like yourself. If you laugh at the same things, you'll get through everything."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Murat Bey'in babasıyla öyle miydiniz?",
+     "en": "Were you like that with Murat Bey's father?"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "O da benim gibi çok konuşurdu! Kırk yıl hiç susmadık.",
+     "en": "He talked a lot, like me! We didn't stop talking for forty years."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Başka?",
+     "en": "What else?"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "İkincisi: Sevdiğin bir iş yapmalısın. Para için sevmediğin bir işte çalışmak, ömrü çöpe atmaktır.",
+     "en": "Second: you should do a job you love. Working for money in a job you don't love is throwing your life in the bin."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bunu bana elli yıl önce söyleseydin bankada hiç çalışmazdım!",
+     "en": "If you'd told me that fifty years ago, I'd never have worked at a bank!"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Söyledim! Sen dinlemedin. Üçüncüsü: Kin tutmamak lazım. Kimseye küs ölmemek gerektiğini annemden öğrendim.",
+     "en": "I did tell you! You didn't listen. Third: you mustn't hold grudges. I learned from my mother that you mustn't die not speaking to someone."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Pişman olduğunuz bir şey var mı?",
+     "en": "Is there anything you regret?"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Daha çok seyahat etmediğim için pişmanım. Hep \"Yarın giderim\" dedim. İnsan vakit kaybetmemeli, oğlum. Bir de çok fazla dert ettim. Dert ettiğim şeylerin çoğu hiç olmadı bile!",
+     "en": "I regret not travelling more. I always said, \"I'll go tomorrow.\" You shouldn't waste time, son. And I worried too much. Most of the things I worried about never even happened!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bunların hepsini yazıyorum.",
+     "en": "I'm writing all of this down."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Yazmakla olmaz, yaşaman lazım! Bak, Sofia'yla düğününüzden sonra hemen seyahate çıkmanızı istiyorum.",
+     "en": "Writing isn't enough, you need to live it! Look, I want you and Sofia to go travelling right after your wedding."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Nine'ye göre kiminle evlenmek gerekir?",
+      "en": "According to Hatice Nine, who should you marry?"
+     },
+     "options": [
+      "Kendine benzeyen biriyle",
+      "Zengin biriyle",
+      "Sessiz biriyle"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sevmediğin bir işte çalışmak Hatice Nine'ye göre ne demek?",
+      "en": "According to Hatice Nine, what does working in a job you don't love mean?"
+     },
+     "options": [
+      "Ömrü çöpe atmak",
+      "Akıllıca bir karar",
+      "Normal bir şey"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Nine kin tutmamayı kimden öğrenmiş?",
+      "en": "Who did Hatice Nine learn not to hold grudges from?"
+     },
+     "options": [
+      "Annesinden",
+      "Eşinden",
+      "Öğretmeninden"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Hatice Nine çok seyahat ettiği için pişman.",
+      "en": "Hatice Nine regrets travelling a lot."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Nine Tom ve Sofia'dan ne istiyor?",
+      "en": "What does Hatice Nine want Tom and Sofia to do?"
+     },
+     "options": [
+      "Düğünden sonra hemen seyahate çıkmalarını",
+      "İzmir'e taşınmalarını",
+      "Bir kitap yazmalarını"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Reporting necessity and advice"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-mAsI gerektiğini söylemek"
+     },
+     "explanation": {
+      "en": "To report 'you must / should …', use the verbal noun -ma + possessive + gerektiğini: evlenmen gerektiğini (that you should marry)."
+     },
+     "examples": [
+      {
+       "tr": "Kendine benzeyen biriyle evlenmen gerektiğini söylerim.",
+       "en": "I'd say you should marry someone like yourself."
+      },
+      {
+       "tr": "Doktor dinlenmem gerektiğini söyledi.",
+       "en": "The doctor said I should rest."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAmAk gerektiğini / -mAmAsI gerektiğini"
+     },
+     "explanation": {
+      "en": "Negative: 'that one mustn't …'."
+     },
+     "examples": [
+      {
+       "tr": "Kimseye küs ölmemek gerektiğini öğrendim.",
+       "en": "I learned that you mustn't die not speaking to someone."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAlI olduğunu söylemek"
+     },
+     "explanation": {
+      "en": "Another way to report necessity: -malı + olduğunu."
+     },
+     "examples": [
+      {
+       "tr": "Sevdiği bir iş yapmalı olduğunu söyledi.",
+       "en": "She said he should do a job he loves. (Less common than gerektiğini.)"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "General advice"
+     },
+     "explanation": {
+      "en": "-mak lazım / gerek and -malı can describe general truths with no person: İnsan vakit kaybetmemeli. (One shouldn't waste time.)"
+     },
+     "examples": [
+      {
+       "tr": "Kin tutmamak lazım.",
+       "en": "One mustn't hold grudges."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: reported necessity"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Doktor bana daha çok uyu___ gerektiğini söyledi.",
+     "options": [
+      "yacak",
+      "mam",
+      "mak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Öğretmen her gün kitap oku___ gerektiğini söyledi.",
+     "options": [
+      "mamız",
+      "duk",
+      "yoruz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Annem kimseye kin tut___ gerektiğini söylerdi.",
+     "options": [
+      "tu",
+      "mamak",
+      "mak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "İnsan vakit ___.",
+     "options": [
+      "kaybetmemesini",
+      "kaybetmedi",
+      "kaybetmemeli"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Daha çok seyahat etme___ için pişmanım.",
+     "options": [
+      "mek",
+      "diğim",
+      "yeceğim"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Geçmişte yaptığın bir şey için üzülmek: ___.",
+     "options": [
+      "tutku",
+      "pişmanlık",
+      "bilgelik"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'She said we should live in the moment.'"
+     },
+     "words": [
+      "yaşamamız",
+      "Anı",
+      "gerektiğini",
+      "söyledi"
+     ],
+     "answer": "Anı yaşamamız gerektiğini söyledi."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Sanatların en büyüğü: Yaşama sanatı"
+     },
+     "audioFile": "media/b2-u05-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk based on a researcher who collected life advice from hundreds of older people. No transcript is available. The book asks: what new title would you give the text, which piece of advice affected you most, do you agree with it? Ask the student to report each piece of advice with -mamız gerektiğini söylüyor."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about life advice from older people. Note three pieces of advice and report them: '… gerektiğini söylüyor'. Which one do you agree with most?"
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "İstanbul Ritmi: 90 yaşın üzerindekilerden öğütler",
+    "en": "İstanbul Ritmi: Advice from people over 90"
+   },
+   "text": "Tom'un makalesinden:\n\"Bu ay doksan yaşın üzerindeki beş İstanbullu ile konuştum. Hepsine aynı soruyu sordum: Hayat size ne öğretti?\nFırıncı emeklisi Rıza Bey (94), insanın her gün en az bir kişiyi güldürmesi gerektiğini söyledi. Eski bir öğretmen olan Nermin Hanım (91), öğrenmenin hiç bitmemesi gerektiğini söyledi; geçen yıl bilgisayar kursuna başlamış. İzmirli Hatice Nine (90) ise kendine benzeyen biriyle evlenmemiz, sevdiğimiz işi yapmamız ve kin tutmamamız gerektiğini söyledi.\nEn çok şaşırdığım şey şu oldu: Hiçbiri daha çok para kazanmadığı için pişman değildi. Hepsinin pişmanlıkları aynıydı: daha çok seyahat etmemek, sevdiklerine daha çok 'Seni seviyorum' dememek ve gereksiz şeyleri dert etmek.\nMakaleyi bitirdiğimde nişanlıma telefon ettim. Ona gelecek hafta için iki uçak bileti aldığımı söyledim. Hatice Nine haklı: Vakit kaybetmemek lazım.\"",
+   "translation": {
+    "en": "From Tom's article:\n\"This month I talked to five Istanbul residents over ninety. I asked them all the same question: What has life taught you?\nRıza Bey (94), a retired baker, said that everyone should make at least one person laugh every day. Nermin Hanım (91), a former teacher, said that learning should never end; last year she started a computer course. Hatice Nine (90) from İzmir said that we should marry someone like ourselves, do the work we love and not hold grudges.\nWhat surprised me most was this: none of them regretted not earning more money. Their regrets were all the same: not travelling more, not saying 'I love you' more to their loved ones, and worrying about unnecessary things.\nWhen I finished the article I phoned my fiancée. I told her I had bought two plane tickets for next week. Hatice Nine is right: you mustn't waste time.\""
+   },
+   "glossary": [
+    {
+     "tr": "makale",
+     "en": "article"
+    },
+    {
+     "tr": "emekli",
+     "en": "retired person"
+    },
+    {
+     "tr": "güldürmek",
+     "en": "to make someone laugh"
+    },
+    {
+     "tr": "şaşırmak",
+     "en": "to be surprised"
+    },
+    {
+     "tr": "gereksiz",
+     "en": "unnecessary"
+    },
+    {
+     "tr": "nişanlı",
+     "en": "fiancé(e)"
+    },
+    {
+     "tr": "bilet",
+     "en": "ticket"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Rıza Bey'e göre insan her gün ne yapmalı?",
+      "en": "According to Rıza Bey, what should a person do every day?"
+     },
+     "options": [
+      "En az bir kişiyi güldürmeli",
+      "Erken kalkmalı",
+      "Ekmek yapmalı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Nermin Hanım geçen yıl ne yapmış?",
+      "en": "What did Nermin Hanım do last year?"
+     },
+     "options": [
+      "Bilgisayar kursuna başlamış",
+      "Emekli olmuş",
+      "Kitap yazmış"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Yaşlılardan bazıları daha çok para kazanmadığı için pişman.",
+      "en": "Some of the older people regret not earning more money."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom makaleyi bitirince ne yaptı?",
+      "en": "What did Tom do when he finished the article?"
+     },
+     "options": [
+      "İki uçak bileti aldı",
+      "Uyudu",
+      "Murat Bey'i aradı"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Interview an older person"
+   },
+   "task": {
+    "en": "Ask your tutor the question you prepared in the warm-up and two more. Your tutor answers as a 90-year-old. Then report the advice to the class (or to yourself) with -mAsI gerektiğini."
+   },
+   "live": {
+    "en": "Answer as a wise but funny 90-year-old. Give at least three pieces of advice. Then ask the student to report them."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "hatice",
+     "tr": "Ne sormak istiyorsun?",
+     "modelAnswer": "Hayatta en önemli şeyin ne olduğunu sormak istiyorum."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Benim cevabım: sağlık ve dostlar. Peki bunu nasıl anlatırsın?",
+     "modelAnswer": "Sağlığımıza ve dostlarımıza değer vermemiz gerektiğini söyledi."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Bir de: Hiçbir şeyi yarına bırakma!",
+     "modelAnswer": "Hiçbir şeyi yarına bırakmamamız gerektiğini, vakit kaybetmememiz gerektiğini söyledi."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Life lessons"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an article (12–15 sentences) titled 'Hayatın bana öğrettikleri' or report the advice of an older person you know. Use reported necessity and reasons."
+   },
+   "modelAnswer": "Dedem geçen yıl doksan yaşına girdi. Doğum gününde ona hayatın ona ne öğrettiğini sordum. Önce insanın her zaman dürüst olması gerektiğini söyledi, çünkü yalan söyleyen biri hiçbir zaman huzurlu olamazmış. Sonra parayı değil zamanı biriktirmemiz gerektiğini söyledi. Gençken çok çalıştığı için çocuklarının büyüdüğünü görmemiş ve buna çok pişmanmış. Son olarak bana her sabah bir şey için şükretmem gerektiğini söyledi. Ben de o günden beri her sabah bir kahve içerken bir şey için teşekkür ediyorum.",
+   "selfCheckList": [
+    {
+     "en": "I reported at least three pieces of advice with -mAsI gerektiğini."
+    },
+    {
+     "en": "I used reasons (-dığı için)."
+    },
+    {
+     "en": "I added my own reflection."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask an older person in your life one question about life. Write their answer as reported speech."
+   }
+  }
+ ]
+}

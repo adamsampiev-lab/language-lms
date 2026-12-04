@@ -1,0 +1,594 @@
+{
+ "id": "b1-u01-l01",
+ "level": "B1",
+ "unit": 1,
+ "lesson": 1,
+ "title": {
+  "tr": "Mahallede neler oluyor?",
+  "en": "What's going on in the neighbourhood?"
+ },
+ "grammarFocus": [
+  "-(y)ken: while, when",
+  "describing people"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Who knows all the news in your street or building?"
+    },
+    {
+     "en": "Is gossip always bad? Why or why not?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask the student to describe one neighbour. Note the adjectives they already know."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "mahalle",
+     "en": "neighbourhood"
+    },
+    {
+     "tr": "komşu",
+     "en": "neighbour"
+    },
+    {
+     "tr": "muhtar",
+     "en": "neighbourhood head"
+    },
+    {
+     "tr": "dedikodu",
+     "en": "gossip"
+    },
+    {
+     "tr": "dedikodu yapmak",
+     "en": "to gossip"
+    },
+    {
+     "tr": "haber",
+     "en": "news"
+    },
+    {
+     "tr": "haberin var mı?",
+     "en": "have you heard?"
+    },
+    {
+     "tr": "geçinmek",
+     "en": "to get on (with)"
+    },
+    {
+     "tr": "şakacı",
+     "en": "joking, playful"
+    },
+    {
+     "tr": "sinirli",
+     "en": "short-tempered"
+    },
+    {
+     "tr": "güler yüzlü",
+     "en": "cheerful"
+    },
+    {
+     "tr": "cana yakın",
+     "en": "friendly, warm"
+    },
+    {
+     "tr": "şikâyet etmek",
+     "en": "to complain"
+    },
+    {
+     "tr": "laf aramızda",
+     "en": "between us"
+    },
+    {
+     "tr": "takma ad",
+     "en": "nickname"
+    },
+    {
+     "tr": "hamile",
+     "en": "pregnant"
+    },
+    {
+     "tr": "kilo almak",
+     "en": "to put on weight"
+    },
+    {
+     "tr": "bülten",
+     "en": "newsletter"
+    },
+    {
+     "tr": "muhabir",
+     "en": "reporter"
+    },
+    {
+     "tr": "söylenti",
+     "en": "rumour"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Nar Postası doğuyor",
+    "en": "Nar Postası is born"
+   },
+   "setting": {
+    "en": "A year later at Nar Çay Bahçesi in Kadıköy. Tom has an idea while everyone is drinking tea."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Arkadaşlar, dün gece uyumaya çalışırken aklıma bir fikir geldi.",
+     "en": "Friends, last night while I was trying to sleep, an idea came to me."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Yine mi? Geçen ay da yemek yaparken bir fikir gelmişti, mutfak yanmıştı!",
+     "en": "Again? Last month an idea came to you while you were cooking too, and the kitchen caught fire!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bu sefer ciddiyim. Mahallemiz için bir bülten çıkaralım: Nar Postası!",
+     "en": "This time I'm serious. Let's publish a newsletter for our neighbourhood: Nar Postası!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Haberleri kim yazacak?",
+     "en": "Who will write the news?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ben muhabir olurum. Siz de çay içerken bana haber verirsiniz.",
+     "en": "I'll be the reporter. And you give me news while you drink tea."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "O zaman ilk haberim hazır: Manav Rıza dün kasada dururken uyuyakalmış!",
+     "en": "Then my first news is ready: Rıza the greengrocer fell asleep yesterday while standing at the till!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ayşe, bu haber değil, dedikodu!",
+     "en": "Ayşe, that's not news, it's gossip!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Laf aramızda, mahallede ikisinin farkını kimse bilmiyor.",
+     "en": "Between us, nobody in the neighbourhood knows the difference between the two."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bence bir köşe yapalım: \"Haberin var mı?\" Komşular kendi haberlerini yazsın.",
+     "en": "I think we should make a column: \"Have you heard?\" Neighbours can write their own news."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Harika! Ama bir kural var: Kimse hakkında kötü bir şey yazmıyoruz.",
+     "en": "Great! But there's one rule: we don't write anything bad about anyone."
+    },
+    {
+     "speaker": "murat",
+     "tr": "O zaman Ayşe'nin yazacağı bir şey kalmadı!",
+     "en": "Then there's nothing left for Ayşe to write!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom'un aklına fikir ne zaman geldi?",
+      "en": "When did the idea come to Tom?"
+     },
+     "options": [
+      "Uyumaya çalışırken",
+      "Çay içerken",
+      "Yemek yaparken"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Geçen ay Tom yemek yaparken ne olmuştu?",
+      "en": "What happened last month while Tom was cooking?"
+     },
+     "options": [
+      "Mutfak yanmıştı",
+      "Telefonu kaybolmuştu",
+      "Kedi kaçmıştı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ayşe Hanım'ın ilk haberi Manav Rıza hakkında.",
+      "en": "Ayşe Hanım's first news item is about Rıza the greengrocer."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom'un kuralı ne?",
+      "en": "What is Tom's rule?"
+     },
+     "options": [
+      "Kimse hakkında kötü bir şey yazmamak",
+      "Her gün yazmak",
+      "Sadece İngilizce yazmak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "While / when: -(y)ken"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Form"
+     },
+     "explanation": {
+      "en": "Add -ken to a tense or to 'to be'. After a vowel it becomes -yken. It never changes for vowel harmony. Most often it follows the -(I)r / -mAz aorist or -(I)yor."
+     },
+     "table": [
+      [
+       "base",
+       "+ -ken",
+       "meaning"
+      ],
+      [
+       "çalışıyor",
+       "çalışırken",
+       "while working"
+      ],
+      [
+       "yürü-",
+       "yürürken",
+       "while walking"
+      ],
+      [
+       "ev",
+       "evdeyken",
+       "while at home"
+      ],
+      [
+       "öğrenci",
+       "öğrenciyken",
+       "when (I was) a student"
+      ],
+      [
+       "gel-",
+       "gelmezken",
+       "while not coming"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Çay içerken haberleri okudum.",
+       "en": "I read the news while drinking tea."
+      },
+      {
+       "tr": "Çocukken bu mahallede oturuyordum.",
+       "en": "When I was a child I lived in this neighbourhood."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Person"
+     },
+     "explanation": {
+      "en": "-ken has no person ending. The main verb tells you who."
+     },
+     "examples": [
+      {
+       "tr": "Ben evdeyken sen aradın.",
+       "en": "You called while I was at home."
+      },
+      {
+       "tr": "Biz yemek yerken misafir geldi.",
+       "en": "A guest arrived while we were eating."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Nouns and places"
+     },
+     "explanation": {
+      "en": "With nouns and locations, -ken means 'when / while (someone) was …'."
+     },
+     "examples": [
+      {
+       "tr": "Hamileyken çok kilo aldı.",
+       "en": "She put on a lot of weight while she was pregnant."
+      },
+      {
+       "tr": "Sokaktayken hep konuşur.",
+       "en": "She always talks when she's in the street."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -(y)ken"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Tom uyumaya çalış___ bir fikir buldu.",
+     "options": [
+      "ıyorken",
+      "erken",
+      "ırken"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Biz çay iç___ yağmur başladı.",
+     "options": [
+      "arken",
+      "ırken",
+      "erken"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ben öğrenci___ İzmir'de yaşıyordum.",
+     "options": [
+      "ken",
+      "eken",
+      "yken"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Murat Bey mutfak___ telefon çaldı.",
+     "options": [
+      "tadaken",
+      "tayken",
+      "takken"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ders çalış___ müzik dinler misin?",
+     "options": [
+      "erken",
+      "urken",
+      "ırken"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kâzım çay dağıtırken kuşu omzunda ___.",
+     "options": [
+      "gezerken",
+      "gezdi mi",
+      "gezer"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Herkesle iyi ___ bir komşumuz var.",
+     "options": [
+      "şikâyet eden",
+      "sinirli",
+      "geçinen"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'While I was walking, I saw Sofia.'"
+     },
+     "words": [
+      "Sofia'yı",
+      "Yürürken",
+      "gördüm"
+     ],
+     "answer": "Yürürken Sofia'yı gördüm."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bizim mahalle"
+     },
+     "audioFile": "media/b1-u01-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A narrator introduces the people of their neighbourhood. Pause after each person and ask the student to describe them in one sentence. Then compare with the Nar Çay Bahçesi neighbourhood."
+   },
+   "selfStudyNote": {
+    "en": "Listen to the description of a neighbourhood and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Muhtarın kızı ne olacak?",
+      "en": "What will the head's daughter become?"
+     },
+     "options": [
+      "Doktor",
+      "Öğretmen",
+      "Kuaför"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çaycı Kâzım nereli?",
+      "en": "Where is Kâzım the tea man from?"
+     },
+     "options": [
+      "Ege'den",
+      "Karadeniz'den",
+      "Ankara'dan"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kâzım çay dağıtırken kuşu nerede durur?",
+      "en": "Where does his bird stay while Kâzım is serving tea?"
+     },
+     "options": [
+      "Omzunda",
+      "Kafesinde",
+      "Masada"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Sema Hanım hamileyken kilo aldı ama hiç dert etmedi.",
+      "en": "Sema Hanım put on weight while she was pregnant but didn't worry about it."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Mahalledekiler Mualla Hanım'a ne diyor?",
+      "en": "What do the neighbours call Mualla Hanım?"
+     },
+     "options": [
+      "Asabi Hanım",
+      "Ayaklı Gazete",
+      "Güler Yüzlü"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Your neighbourhood"
+   },
+   "task": {
+    "en": "Describe your street or building: three people, what they are like, and what they usually do."
+   },
+   "live": {
+    "en": "Tutor asks follow-up questions with -ken: 'Sokaktayken ne yapıyor?', 'Sen çocukken mahallen nasıldı?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Mahallende kimi en çok seversin?",
+     "modelAnswer": "Fırıncıyı çok severim. Sabah işe giderken her gün ona selam veririm."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Mahallede dedikodu yapan biri var mı?",
+     "modelAnswer": "Evet, karşı komşum. Balkondayken herkesi izler ve her şeyi bilir."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Çocukken nerede oturuyordun?",
+     "modelAnswer": "Çocukken küçük bir kasabada oturuyordum. Herkes birbirini tanıyordu."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A neighbour for Nar Postası"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short portrait (6–8 sentences) of a neighbour for the 'Haberin var mı?' column. Use -(y)ken at least twice."
+   },
+   "modelAnswer": "Karşı komşumuz Nermin Hanım altmış yaşında, çok cana yakın biri. Gençken öğretmenmiş. Şimdi her sabah balkondayken çiçeklerine şarkı söyler. Pazara giderken bütün komşulara 'Bir şey lazım mı?' diye sorar. Laf aramızda, mahallenin bütün haberlerini o bilir. Ama hiç dedikodu yapmaz, sadece dinler!",
+   "selfCheckList": [
+    {
+     "en": "I described the person's character."
+    },
+    {
+     "en": "I used -(y)ken at least twice."
+    },
+    {
+     "en": "I didn't write anything unkind."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Listen to a neighbour, colleague or friend this week and write three 'news items' from your life for Nar Postası (one sentence each)."
+   }
+  }
+ ]
+}

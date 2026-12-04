@@ -1,0 +1,34 @@
+{
+ "id": "b2-u01",
+ "level": "B2",
+ "unit": 1,
+ "title": {
+  "tr": "Kariyer yolunda",
+  "en": "On the career path"
+ },
+ "summary": {
+  "en": "Two years after B1. Tom applies for his dream job at a city magazine, the friends collect advice from successful people, and Deniz applies for an exchange semester abroad. Talk about plans that didn't happen, past habits, deadlines and ways of doing things."
+ },
+ "canDo": [
+  {
+   "en": "I can talk about plans that changed: gidecektim ama …"
+  },
+  {
+   "en": "I can describe past habits and past situations with -ardı, -mıştı, -iyordu."
+  },
+  {
+   "en": "I can say 'until' with -ana kadar / -ıncaya kadar and 'without' with -maksızın."
+  },
+  {
+   "en": "I can recognise participles like akar su, bitmez tükenmez, okunası."
+  },
+  {
+   "en": "I can write a motivation letter for a job or an exchange programme."
+  }
+ ],
+ "lessons": [
+  "b2-u01-l01",
+  "b2-u01-l02",
+  "b2-u01-l03"
+ ]
+}

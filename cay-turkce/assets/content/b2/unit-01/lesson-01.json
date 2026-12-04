@@ -1,0 +1,566 @@
+{
+ "id": "b2-u01-l01",
+ "level": "B2",
+ "unit": 1,
+ "lesson": 1,
+ "title": {
+  "tr": "Hayalimdeki iş",
+  "en": "My dream job"
+ },
+ "grammarFocus": [
+  "past forms of tenses: -AcAktI, -ArdI, -mIştI, -(I)yordu",
+  "unreal past: -sAydI … -ArdI / -AcAktI"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What did you want to be when you were a child?"
+    },
+    {
+     "en": "Is there a job you almost took, or a plan that changed at the last minute?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Ask 'Çocukken ne olmak isterdin?' and 'Neredeyse yaptığın ama vazgeçtiğin bir şey var mı?'. Note any past forms the student already uses."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "kariyer",
+     "en": "career"
+    },
+    {
+     "tr": "hayalimdeki iş",
+     "en": "my dream job"
+    },
+    {
+     "tr": "iş başvurusu",
+     "en": "job application"
+    },
+    {
+     "tr": "iş görüşmesi",
+     "en": "job interview"
+    },
+    {
+     "tr": "mülakat",
+     "en": "interview (formal)"
+    },
+    {
+     "tr": "pozisyon",
+     "en": "position"
+    },
+    {
+     "tr": "deneme süresi",
+     "en": "probation period"
+    },
+    {
+     "tr": "işe alınmak",
+     "en": "to be hired"
+    },
+    {
+     "tr": "istifa etmek",
+     "en": "to resign"
+    },
+    {
+     "tr": "terfi etmek",
+     "en": "to be promoted"
+    },
+    {
+     "tr": "editör",
+     "en": "editor"
+    },
+    {
+     "tr": "dergi",
+     "en": "magazine"
+    },
+    {
+     "tr": "yazı işleri",
+     "en": "editorial office"
+    },
+    {
+     "tr": "serbest çalışmak",
+     "en": "to work freelance"
+    },
+    {
+     "tr": "özgeçmiş",
+     "en": "CV"
+    },
+    {
+     "tr": "ön yazı",
+     "en": "cover letter"
+    },
+    {
+     "tr": "referans",
+     "en": "reference"
+    },
+    {
+     "tr": "maaş beklentisi",
+     "en": "salary expectation"
+    },
+    {
+     "tr": "son başvuru tarihi",
+     "en": "deadline"
+    },
+    {
+     "tr": "kısa liste",
+     "en": "shortlist"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Gidecektim ama…",
+    "en": "I was going to go, but …"
+   },
+   "setting": {
+    "en": "Two years have passed. Tom has written for Nar Postası and freelanced for websites. Today he had an interview at İstanbul Ritmi, a big city magazine. He arrives at the tea garden late and out of breath."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Nerede kaldın? Saat ikide burada olacaktın!",
+     "en": "Where were you? You were supposed to be here at two!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Biliyorum, metroya binecektim ama metro arızalandı. Kadıköy'den buraya koşarak geldim.",
+     "en": "I know, I was going to take the metro but it broke down. I ran here from Kadıköy."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Görüşme nasıl geçti? Anlat bakalım.",
+     "en": "How did the interview go? Tell us."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Başta çok heyecanlıydım. Editör \"Daha önce nerelerde çalışmıştınız?\" diye sordu. Hazırladığım cevapların hepsini unutmuştum!",
+     "en": "At first I was very nervous. The editor asked, \"Where had you worked before?\" I had forgotten all the answers I'd prepared!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Eyvah! Peki ne dedin?",
+     "en": "Oh no! So what did you say?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Doğruyu söyledim: \"İki yıl önce bir çay bahçesinde mahalle gazetesi çıkarıyordum. Her sabah çay içerken haber toplardım.\"",
+     "en": "I told the truth: \"Two years ago I was publishing a neighbourhood newsletter in a tea garden. Every morning I'd collect news while drinking tea.\""
+    },
+    {
+     "speaker": "murat",
+     "tr": "Çok doğru! Benim çaylarım olmasaydı o gazete hiç çıkmazdı.",
+     "en": "Very true! Without my tea, that newspaper would never have come out."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Editör ne dedi?",
+     "en": "What did the editor say?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Güldü. Kendisi de gençken bir okul gazetesinde çalışırmış. Sonra Nar Postası'nın bütün sayılarını görmek istedi.",
+     "en": "She laughed. Apparently she used to work on a school newspaper when she was young. Then she wanted to see all the issues of Nar Postası."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bu çok iyi bir işaret! Keşke ben de gelseydim, onlara fotoğrafları gösterirdim.",
+     "en": "That's a very good sign! I wish I had come, I'd have shown them the photos."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kısa listede üç kişi kalmış. Cuma gününe kadar haber vereceklermiş.",
+     "en": "Apparently there are three people left on the shortlist. They'll let me know by Friday."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom saat kaçta çay bahçesinde olacaktı?",
+      "en": "What time was Tom supposed to be at the tea garden?"
+     },
+     "options": [
+      "İkide",
+      "Üçte",
+      "Dörtte"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom neden geç kaldı?",
+      "en": "Why was Tom late?"
+     },
+     "options": [
+      "Metro arızalandı",
+      "Uyuyakaldı",
+      "Görüşme uzun sürdü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom hazırladığı cevapları hatırladı.",
+      "en": "Tom remembered the answers he had prepared."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Editör gençken ne yaparmış?",
+      "en": "What did the editor use to do when she was young?"
+     },
+     "options": [
+      "Okul gazetesinde çalışırmış",
+      "Çay bahçesinde çalışırmış",
+      "Fotoğrafçıymış"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom cevabı ne zamana kadar öğrenecek?",
+      "en": "By when will Tom find out the answer?"
+     },
+     "options": [
+      "Cumaya kadar",
+      "Pazartesiye kadar",
+      "Gelecek aya kadar"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Past forms of the tenses"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)AcAktI: was going to (but didn't)"
+     },
+     "explanation": {
+      "en": "Future + -tı / -ti: a plan in the past, often one that didn't happen. Usually followed by ama."
+     },
+     "table": [
+      [
+       "person",
+       "gel-"
+      ],
+      [
+       "ben",
+       "gelecektim"
+      ],
+      [
+       "sen",
+       "gelecektin"
+      ],
+      [
+       "o",
+       "gelecekti"
+      ],
+      [
+       "biz",
+       "gelecektik"
+      ],
+      [
+       "siz",
+       "gelecektiniz"
+      ],
+      [
+       "onlar",
+       "geleceklerdi"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Metroya binecektim ama metro arızalandı.",
+       "en": "I was going to take the metro but it broke down."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(A)rdI: used to / would"
+     },
+     "explanation": {
+      "en": "Aorist + -dı: past habits and repeated actions ('used to', 'would')."
+     },
+     "examples": [
+      {
+       "tr": "Her sabah çay içerken haber toplardım.",
+       "en": "Every morning I would collect news while drinking tea."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mIştI: had done"
+     },
+     "explanation": {
+      "en": "-mış + -tı: an action completed before another past moment (past perfect)."
+     },
+     "examples": [
+      {
+       "tr": "Hazırladığım cevapların hepsini unutmuştum.",
+       "en": "I had forgotten all the answers I'd prepared."
+      },
+      {
+       "tr": "Daha önce nerelerde çalışmıştınız?",
+       "en": "Where had you worked before?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Unreal past: -sAydI … -(A)rdI"
+     },
+     "explanation": {
+      "en": "'If … had …, … would have …': -saydı in the condition, -ardı (or -acaktı) in the result."
+     },
+     "examples": [
+      {
+       "tr": "Benim çaylarım olmasaydı o gazete çıkmazdı.",
+       "en": "If it hadn't been for my tea, that paper wouldn't have come out."
+      },
+      {
+       "tr": "Gelseydim fotoğrafları gösterirdim.",
+       "en": "If I had come, I'd have shown the photos."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reported past: -(A)rmIş, -(I)yormuş, -AcAkmış"
+     },
+     "explanation": {
+      "en": "Add -mış instead of -dı when you heard it from someone else."
+     },
+     "examples": [
+      {
+       "tr": "Gençken okul gazetesinde çalışırmış.",
+       "en": "Apparently she used to work on a school paper when she was young."
+      },
+      {
+       "tr": "Cumaya kadar haber vereceklermiş.",
+       "en": "They'll let me know by Friday, apparently."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: past forms"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Dün sinemaya ___ ama çok yorgundum.",
+     "options": [
+      "giderdim",
+      "gitmiştim",
+      "gidecektim"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çocukken her yaz köyde ___.",
+     "options": [
+      "kalmıştık",
+      "kalacaktık",
+      "kalırdık"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ben geldiğimde film çoktan ___.",
+     "options": [
+      "başlamıştı",
+      "başlayacaktı",
+      "başlardı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Param olsaydı o arabayı ___.",
+     "options": [
+      "almıştım",
+      "alırdım",
+      "alacaktım mı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Erken ___ treni kaçırmazdın.",
+     "options": [
+      "kalkardın",
+      "kalksaydın",
+      "kalkacaktın"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Editör gençken bir okul gazetesinde ___.",
+     "options": [
+      "çalışacaktı",
+      "çalışırmış",
+      "çalışmıştım"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Başvurular bitti, sadece üç aday ___ kaldı.",
+     "options": [
+      "kısa listede",
+      "deneme süresinde",
+      "yazı işlerinde"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I was going to call you, but my phone died.'"
+     },
+     "words": [
+      "arayacaktım",
+      "Seni",
+      "ama",
+      "telefonum",
+      "kapandı"
+     ],
+     "answer": "Seni arayacaktım ama telefonum kapandı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir iş başvurusu hikâyesi"
+     },
+     "audioFile": "media/b2-u01-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Someone tells the story of a job application. No transcript is available. Before listening, the student predicts three things that can go wrong in an application. While listening, they note what actually happened and how the story ends."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a job application story. Note what the person was planning to do, what went wrong and how it ended. Then retell it with -acaktı and -mıştı."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Plans that changed"
+   },
+   "task": {
+    "en": "Talk about three plans in your life that changed (a job, a trip, a decision). Use -acaktı, -mıştı and -saydı … -ardı."
+   },
+   "live": {
+    "en": "Ask for details and push for the unreal past: 'O işi kabul etseydin şimdi nerede olurdun?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Hiç vazgeçtiğin bir iş oldu mu?",
+     "modelAnswer": "Evet, üniversiteden sonra bir bankada çalışacaktım ama son anda vazgeçtim."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Neden vazgeçtin?",
+     "modelAnswer": "Görüşmeye gitmeden önce ofisi görmüştüm. Pencere yoktu! Orada çalışsaydım mutsuz olurdum."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Çocukken ne olmak isterdin?",
+     "modelAnswer": "Çocukken pilot olmak isterdim. Her gün uçakların fotoğraflarını çizerdim."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A cover letter"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a cover letter (10–12 sentences) for your dream job. Mention what you had done before, what you used to do and why you are the right person."
+   },
+   "modelAnswer": "Sayın Yetkili,\nDerginizin kültür editörü ilanını büyük bir heyecanla okudum. Üniversiteden mezun olmadan önce iki yıl boyunca bir okul gazetesinde çalışmıştım. Son iki yıldır serbest yazar olarak çalışıyorum. Bu süre içinde bir mahalle gazetesi çıkardım; her hafta komşularla röportaj yapar, kültür etkinliklerini takip ederdim. Bu deneyim bana okurun ne istediğini dinlemeyi öğretti. Türkçe, İngilizce ve Fransızca biliyorum. Ekibinizde çalışmayı çok isterim.\nSaygılarımla,\nTom",
+   "selfCheckList": [
+    {
+     "en": "I used at least one -mıştı and one -ardı."
+    },
+    {
+     "en": "I explained why I am the right person."
+    },
+    {
+     "en": "I used a formal opening and closing."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find a real job advert in Turkish for a job you would like. Underline five phrases you could use in your own cover letter."
+   }
+  }
+ ]
+}

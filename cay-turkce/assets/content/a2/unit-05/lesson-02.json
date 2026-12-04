@@ -1,0 +1,664 @@
+{
+ "id": "a2-u05-l02",
+ "level": "A2",
+ "unit": 5,
+ "lesson": 2,
+ "title": {
+  "tr": "İş yemeği",
+  "en": "The business lunch"
+ },
+ "grammarFocus": [
+  "-mAdAn (without …ing)",
+  "-mAyIp (instead of …ing / not … but)",
+  "money words"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Have you ever had a job interview? How did you feel?"
+    },
+    {
+     "en": "Do you save money? What for?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Keep it light; collect money words (para, maaş, biriktirmek)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "para",
+     "en": "money"
+    },
+    {
+     "tr": "nakit",
+     "en": "cash"
+    },
+    {
+     "tr": "kredi kartı",
+     "en": "credit card"
+    },
+    {
+     "tr": "hesap",
+     "en": "bill"
+    },
+    {
+     "tr": "bahşiş",
+     "en": "tip"
+    },
+    {
+     "tr": "maaş",
+     "en": "salary"
+    },
+    {
+     "tr": "harcamak",
+     "en": "to spend"
+    },
+    {
+     "tr": "biriktirmek",
+     "en": "to save (money)"
+    },
+    {
+     "tr": "kazanmak",
+     "en": "to earn"
+    },
+    {
+     "tr": "ödemek",
+     "en": "to pay"
+    },
+    {
+     "tr": "borç",
+     "en": "debt"
+    },
+    {
+     "tr": "ucuz",
+     "en": "cheap"
+    },
+    {
+     "tr": "pahalı",
+     "en": "expensive"
+    },
+    {
+     "tr": "indirim",
+     "en": "discount"
+    },
+    {
+     "tr": "bütçe",
+     "en": "budget"
+    },
+    {
+     "tr": "iş görüşmesi",
+     "en": "job interview"
+    },
+    {
+     "tr": "patron",
+     "en": "boss"
+    },
+    {
+     "tr": "teklif",
+     "en": "offer"
+    },
+    {
+     "tr": "heyecanlı",
+     "en": "excited, nervous"
+    },
+    {
+     "tr": "güvenmek",
+     "en": "to trust"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Eskişehir'de öğle yemeği",
+    "en": "Lunch in Eskişehir"
+   },
+   "setting": {
+    "en": "Elif's interview at the book café went well. The owner, Kerem Bey, invites her to lunch to talk about the job. Afterwards she calls Sofia."
+   },
+   "lines": [
+    {
+     "speaker": "kerem",
+     "tr": "Elif Hanım, görüşmeden çok memnun kaldım. Size bir teklifim var.",
+     "en": "Elif Hanım, I was very pleased with the interview. I have an offer for you."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Teşekkür ederim. Dinliyorum.",
+     "en": "Thank you. I'm listening."
+    },
+    {
+     "speaker": "kerem",
+     "tr": "Kafe müdürü olarak başlamanızı istiyoruz. Maaş ilandaki gibi.",
+     "en": "We'd like you to start as café manager. The salary is as in the ad."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Çok güzel. Ama düşünmeden karar vermek istemiyorum. İki gün bekleyebilir misiniz?",
+     "en": "Very nice. But I don't want to decide without thinking. Can you wait two days?"
+    },
+    {
+     "speaker": "kerem",
+     "tr": "Tabii. Şimdi yemeklerimizi yiyelim. Hesap benden!",
+     "en": "Of course. Now let's eat our food. The bill is on me!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Sofia, teklif aldım!",
+     "en": "Sofia, I got an offer!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Harika! Hemen evet dedin mi?",
+     "en": "Great! Did you say yes straight away?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Hayır, hemen evet demeyip iki gün istedim. Önce Murat Bey'le konuşmak istiyorum.",
+     "en": "No, instead of saying yes right away I asked for two days. First I want to talk to Murat Bey."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Akıllıca! Maaş iyi mi?",
+     "en": "Smart! Is the salary good?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "İstanbul'dan iyi. Ayrıca Eskişehir'de kira daha ucuz. Para biriktirebilirim.",
+     "en": "Better than Istanbul. And rent is cheaper in Eskişehir. I can save money."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ama bizi bırakmadan önce bir veda partisi yapacaksın!",
+     "en": "But before you leave us, you're going to have a farewell party!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kerem Bey Elif'e ne teklif ediyor?",
+      "en": "What does Kerem Bey offer Elif?"
+     },
+     "options": [
+      "Garsonluk",
+      "Kafe müdürlüğü",
+      "Ortaklık"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Elif hemen evet dedi.",
+      "en": "Elif said yes straight away."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "She asked for two days."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif karar vermeden önce kiminle konuşmak istiyor?",
+      "en": "Who does Elif want to talk to before deciding?"
+     },
+     "options": [
+      "Annesiyle",
+      "Murat Bey'le",
+      "Tom'la"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Eskişehir'de ne daha ucuz?",
+      "en": "What is cheaper in Eskişehir?"
+     },
+     "options": [
+      "Yemek",
+      "Kira",
+      "Çay"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Without and instead of: -mAdAn and -mAyIp"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-madan / -meden = without …ing"
+     },
+     "explanation": {
+      "en": "Verb + -madan / -meden. Don't confuse it with -madan önce (before …ing) from Unit 1."
+     },
+     "examples": [
+      {
+       "tr": "Düşünmeden karar vermem.",
+       "en": "I don't decide without thinking."
+      },
+      {
+       "tr": "Kahvaltı etmeden evden çıktı.",
+       "en": "He left home without having breakfast."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mayıp / -meyip = instead of …ing / not … but"
+     },
+     "explanation": {
+      "en": "The negative of -(y)Ip: 'I didn't do X, (but) I did Y'."
+     },
+     "examples": [
+      {
+       "tr": "Hemen evet demeyip iki gün istedim.",
+       "en": "Instead of saying yes right away, I asked for two days."
+      },
+      {
+       "tr": "Otobüse binmeyip yürüdüm.",
+       "en": "I didn't take the bus, I walked."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Compare"
+     },
+     "explanation": {
+      "en": ""
+     },
+     "table": [
+      [
+       "form",
+       "meaning",
+       "example"
+      ],
+      [
+       "-(y)Ip",
+       "and then",
+       "Yiyip çıktı."
+      ],
+      [
+       "-mAyIp",
+       "didn't … but",
+       "Yemeyip çıktı."
+      ],
+      [
+       "-mAdAn",
+       "without",
+       "Yemeden çıktı."
+      ],
+      [
+       "-mAdAn önce",
+       "before",
+       "Yemeden önce çıktı."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: without / instead of"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Tom kahvaltı et___ işe gitti. Çok açtı!",
+     "options": [
+      "meyip",
+      "meden",
+      "medi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Taksiye bin___ metroyla gittim.",
+     "options": [
+      "ip",
+      "meyip",
+      "meden"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Düşün___ konuşma!",
+     "options": [
+      "erek",
+      "meyip",
+      "meden"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Parayı harca___ biriktirdim.",
+     "options": [
+      "yıp",
+      "mayıp",
+      "madan"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hesabı öde___ çıktılar! Garson koştu.",
+     "options": [
+      "yip",
+      "meyip",
+      "meden"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Elif hemen evet de___ iki gün istedi.",
+     "options": [
+      "meyip",
+      "meden",
+      "yip"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kredi kartı yok, ___ ödeyebilir miyim?",
+     "options": [
+      "bahşiş",
+      "nakit",
+      "borç"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I don't decide without thinking.'"
+     },
+     "words": [
+      "karar",
+      "vermem",
+      "Düşünmeden"
+     ],
+     "answer": "Düşünmeden karar vermem."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Paranın değeri"
+     },
+     "audioFile": "media/a2-u05-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A short talk about the history of money and some sayings about it. Ask the student which saying they agree with."
+   },
+   "selfStudyNote": {
+    "en": "Listen and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Paradan önce insanlar ne kullanmış?",
+      "en": "What did people use before money?"
+     },
+     "options": [
+      "Deniz kabukları ve değerli taşlar",
+      "Kredi kartı",
+      "Kâğıt"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Konuşmaya göre para olmadan alışveriş yapmak mümkün.",
+      "en": "According to the talk, shopping without money is possible."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "\"Para iyi bir hizmetçi, kötü bir efendidir.\" sözü ne anlatıyor?",
+      "en": "What does the saying 'Money is a good servant but a bad master' mean?"
+     },
+     "options": [
+      "Para kullanmak iyi, ama para bizi yönetmemeli.",
+      "Para kötüdür.",
+      "Çok para kazanmalıyız."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Para biriktirmenin beş kolay yolu",
+    "en": "Five easy ways to save money"
+   },
+   "text": "Ay sonunda paranız bitiyor mu? Elif'in Eskişehir'e gitmeden önce yazdığı listeyi okuyun! 1. Maaşınızı alıp hemen yüzde onunu ayrı bir hesaba koyun. 2. Markete liste yapmadan gitmeyin. Listesiz alışveriş pahalıdır. 3. Her gün dışarıda kahve almayıp evden termosla götürün. 4. Bir şeyi satın almadan önce yirmi dört saat bekleyin. Ertesi gün hâlâ istiyorsanız alın. 5. Arkadaşlarınızla dışarıda yemek yemeyip evde yemek günü yapın. Hem ucuz hem eğlenceli! Elif'e göre en önemlisi dördüncü kural: \"Beklemeden aldığım her şeyi bir ay sonra unuttum!\"",
+   "translation": {
+    "en": "Does your money run out at the end of the month? Read the list Elif wrote before going to Eskişehir! 1. When you get your salary, put ten per cent of it into a separate account straight away. 2. Don't go to the supermarket without making a list. Shopping without a list is expensive. 3. Instead of buying coffee out every day, take it from home in a thermos. 4. Wait twenty-four hours before buying something. If you still want it the next day, buy it. 5. Instead of eating out with your friends, have a cooking day at home. It's both cheap and fun! According to Elif, the most important one is the fourth rule: \"Everything I bought without waiting, I forgot a month later!\""
+   },
+   "glossary": [
+    {
+     "tr": "ay sonu",
+     "en": "end of the month"
+    },
+    {
+     "tr": "bitmek",
+     "en": "to run out"
+    },
+    {
+     "tr": "yüzde on",
+     "en": "ten per cent"
+    },
+    {
+     "tr": "ayrı",
+     "en": "separate"
+    },
+    {
+     "tr": "hesap",
+     "en": "account"
+    },
+    {
+     "tr": "liste",
+     "en": "list"
+    },
+    {
+     "tr": "termos",
+     "en": "thermos"
+    },
+    {
+     "tr": "satın almak",
+     "en": "to buy"
+    },
+    {
+     "tr": "kural",
+     "en": "rule"
+    },
+    {
+     "tr": "unutmak",
+     "en": "to forget"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Maaşın yüzde kaçını ayrı bir hesaba koymalıyız?",
+      "en": "What percentage of your salary should you put into a separate account?"
+     },
+     "options": [
+      "Beş",
+      "On",
+      "Yirmi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bir şeyi almadan önce ne kadar beklemeliyiz?",
+      "en": "How long should you wait before buying something?"
+     },
+     "options": [
+      "Bir saat",
+      "Yirmi dört saat",
+      "Bir hafta"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Elif'e göre en önemli kural beşinci kural.",
+      "en": "According to Elif, the most important rule is the fifth one."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Üçüncü kurala göre ne yapmalıyız?",
+      "en": "What should we do according to the third rule?"
+     },
+     "options": [
+      "Kahveyi evden götürmek",
+      "Kahveyi bırakmak",
+      "Daha pahalı kahve almak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Paying the bill"
+   },
+   "task": {
+    "en": "You're at a restaurant with a friend. Ask for the bill, decide who pays, ask about card or cash and leave a tip."
+   },
+   "live": {
+    "en": "Tutor plays the waiter and then the friend who insists on paying. The student uses -madan / -mayıp where possible."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "elif",
+     "tr": "Hesabı isteyelim mi?",
+     "modelAnswer": "Evet, isteyelim. Garson Bey, hesap lütfen!"
+    },
+    {
+     "speaker": "garson",
+     "tr": "Buyurun, hesabınız. Kartla mı, nakit mi?",
+     "modelAnswer": "Kartla ödeyeceğim. Bahşişi de nakit bırakırım."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Hayır, bugün ben ödüyorum!",
+     "modelAnswer": "Olmaz! Geçen sefer sen ödedin. Bu sefer düşünmeden ben ödüyorum."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Peki, ama bir dahaki sefere ben.",
+     "modelAnswer": "Anlaştık! Kalkmadan önce bir çay daha içelim mi?"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My money habits"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 6–8 sentences about how you spend and save money. Use -madan, -mayıp and -(y)Ip at least once each."
+   },
+   "modelAnswer": "Ben her ay maaşımı alıp önce kira ve faturaları öderim. Sonra biraz para biriktiririm. Markete liste yapmadan gitmem. Dışarıda pahalı kahve almayıp evde kahve yaparım. Ama kitaplara çok para harcarım! Bir kitabı görüp hemen alırım, hiç düşünmeden.",
+   "selfCheckList": [
+    {
+     "en": "I used -madan / -meden once."
+    },
+    {
+     "en": "I used -mayıp / -meyip once."
+    },
+    {
+     "en": "I used -(y)Ip once."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write down everything you spend money on for three days. Then write 3 sentences: 'Kahve almayıp evden götürebilirim.'"
+   }
+  }
+ ]
+}

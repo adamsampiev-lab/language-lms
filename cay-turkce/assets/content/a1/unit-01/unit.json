@@ -1,31 +1,31 @@
 {
-  "id": "a1-u01",
-  "level": "A1",
-  "unit": 1,
-  "title": {
-    "tr": "Merhaba, Nar Çay Bahçesi!",
-    "en": "Hello, Nar Tea Garden!"
+ "id": "a1-u01",
+ "level": "A1",
+ "unit": 1,
+ "title": {
+  "tr": "Merhaba, Nar Çay Bahçesi!",
+  "en": "Hello, Nar Tea Garden!"
+ },
+ "summary": {
+  "en": "Meet the cast at a small tea garden in Kadıköy. Greet people, say who you are and where you are from, ask what things are, and order tea and simit."
+ },
+ "canDo": [
+  {
+   "en": "I can greet people and say my name."
   },
-  "summary": {
-    "en": "Meet the cast at a small tea garden in Kadıköy. Greet people, say who you are and where you are from, ask what things are, and order tea and simit."
+  {
+   "en": "I can ask and say what something is (Bu ne?)."
   },
-  "canDo": [
-    {
-      "en": "I can greet people and say my name."
-    },
-    {
-      "en": "I can ask and say what something is (Bu ne?)."
-    },
-    {
-      "en": "I can say where I am from and ask others."
-    },
-    {
-      "en": "I can ask if something is available (… var mı?) and order with numbers."
-    }
-  ],
-  "lessons": [
-    "a1-u01-l01",
-    "a1-u01-l02",
-    "a1-u01-l03"
-  ]
+  {
+   "en": "I can say where I am from and ask others."
+  },
+  {
+   "en": "I can ask if something is available (… var mı?) and order with numbers."
+  }
+ ],
+ "lessons": [
+  "a1-u01-l01",
+  "a1-u01-l02",
+  "a1-u01-l03"
+ ]
 }

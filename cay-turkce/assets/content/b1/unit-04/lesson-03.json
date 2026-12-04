@@ -1,0 +1,624 @@
+{
+ "id": "b1-u04-l03",
+ "level": "B1",
+ "unit": 4,
+ "lesson": 3,
+ "title": {
+  "tr": "Garanti belgesi",
+  "en": "The warranty"
+ },
+ "grammarFocus": [
+  "causative -DIr / -t / -Ir / -Ar: to have something done",
+  "calling customer service"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "When something breaks at home, do you repair it yourself or call someone?"
+    },
+    {
+     "en": "Have you ever had a problem with a product under warranty?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask the student what they last had repaired. Introduce 'tamir ettirdim'."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "garanti belgesi",
+     "en": "warranty certificate"
+    },
+    {
+     "tr": "fatura",
+     "en": "invoice, bill"
+    },
+    {
+     "tr": "arıza",
+     "en": "fault"
+    },
+    {
+     "tr": "arızalı",
+     "en": "faulty"
+    },
+    {
+     "tr": "bozulmak",
+     "en": "to break down"
+    },
+    {
+     "tr": "tamir etmek",
+     "en": "to repair"
+    },
+    {
+     "tr": "tamir ettirmek",
+     "en": "to have repaired"
+    },
+    {
+     "tr": "kurmak",
+     "en": "to install"
+    },
+    {
+     "tr": "kurdurmak",
+     "en": "to have installed"
+    },
+    {
+     "tr": "servis",
+     "en": "service (repair)"
+    },
+    {
+     "tr": "servis görevlisi",
+     "en": "service technician"
+    },
+    {
+     "tr": "müşteri temsilcisi",
+     "en": "customer representative"
+    },
+    {
+     "tr": "destek hattı",
+     "en": "support line"
+    },
+    {
+     "tr": "tuşlamak",
+     "en": "to press (a key)"
+    },
+    {
+     "tr": "randevu",
+     "en": "appointment"
+    },
+    {
+     "tr": "buzdolabı",
+     "en": "fridge"
+    },
+    {
+     "tr": "çamaşır makinesi",
+     "en": "washing machine"
+    },
+    {
+     "tr": "değiştirmek",
+     "en": "to change, exchange"
+    },
+    {
+     "tr": "iade",
+     "en": "return, refund"
+    },
+    {
+     "tr": "sabırsızlanmak",
+     "en": "to grow impatient"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Yeni buzdolabı",
+    "en": "The new fridge"
+   },
+   "setting": {
+    "en": "Tom and Sofia have moved into the flat in Moda. They bought a new fridge. It has been standing in the kitchen for two days."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Buzdolabı geleli iki gün oldu, hâlâ çalışmıyor! Ben kendim açıp çalıştırayım.",
+     "en": "It's been two days since the fridge came and it still isn't working! I'll open it and switch it on myself."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Yapma! Kendin kurarsan garanti belgesi işe yaramaz. Servise kurdurmalıyız.",
+     "en": "Don't! If you install it yourself, the warranty is useless. We have to have the service install it."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "O zaman servisi ara. Ne zaman geleceklerini öğren.",
+     "en": "Then call the service. Find out when they're coming."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Tamam. … \"Teknik destek için biri, kurulum için dördü tuşlayın.\" Dördü tuşluyorum.",
+     "en": "OK. … \"For technical support press one, for installation press four.\" I'm pressing four."
+    },
+    {
+     "speaker": "temsilci",
+     "tr": "İyi günler, ben Esra. Nasıl yardımcı olabilirim?",
+     "en": "Good afternoon, I'm Esra. How can I help you?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "İyi günler. Yeni bir buzdolabı aldık, kurulum için servisi bekliyoruz.",
+     "en": "Good afternoon. We bought a new fridge, and we're waiting for the service to install it."
+    },
+    {
+     "speaker": "temsilci",
+     "tr": "Ürünün kod numarasını söyleyebilir misiniz?",
+     "en": "Could you tell me the product's code number?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bir dakika… Sofia, kod numarası nerede yazıyor?",
+     "en": "One moment… Sofia, where is the code number written?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Kapının içinde. SNT dört, dört, dört, sıfır.",
+     "en": "Inside the door. SNT four, four, four, zero."
+    },
+    {
+     "speaker": "temsilci",
+     "tr": "Teşekkürler. Görevlimiz yarın saat on dörtte gelip buzdolabınızı kuracak.",
+     "en": "Thank you. Our technician will come tomorrow at 2 p.m. and install your fridge."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Çok teşekkürler. Bu arada çamaşır makinemiz de arızalı. Onu da tamir ettirebilir miyiz?",
+     "en": "Thank you very much. By the way, our washing machine is faulty too. Can we have it repaired as well?"
+    },
+    {
+     "speaker": "temsilci",
+     "tr": "Tabii. Faturanız ve garanti belgeniz varsa görevlimize gösterin.",
+     "en": "Of course. If you have your invoice and warranty certificate, show them to our technician."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Buzdolabı geleli kaç gün oldu?",
+      "en": "How many days has it been since the fridge came?"
+     },
+     "options": [
+      "Bir",
+      "İki",
+      "Beş"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom neden Sofia'ya 'yapma' diyor?",
+      "en": "Why does Tom say 'don't' to Sofia?"
+     },
+     "options": [
+      "Garanti belgesi işe yaramaz",
+      "Buzdolabı çok ağır",
+      "Elektrik yok"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kurulum için hangi tuşa basmak gerekiyor?",
+      "en": "Which key do you press for installation?"
+     },
+     "options": [
+      "Bir",
+      "Dört",
+      "Yedi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Görevli ne zaman gelecek?",
+      "en": "When will the technician come?"
+     },
+     "options": [
+      "Yarın saat on dörtte",
+      "Bugün akşam",
+      "Gelecek hafta"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Çamaşır makinesi de arızalı.",
+      "en": "The washing machine is faulty too."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Having things done: the causative"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Meaning"
+     },
+     "explanation": {
+      "en": "The causative makes someone else do the action: yapmak (to do) → yaptırmak (to have done / make someone do). It can also make an intransitive verb transitive: çalışmak (to work) → çalıştırmak (to switch on, run)."
+     },
+     "examples": [
+      {
+       "tr": "Buzdolabını servise kurdurduk.",
+       "en": "We had the service install the fridge."
+      },
+      {
+       "tr": "Makineyi çalıştırdım.",
+       "en": "I switched on the machine."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Forms"
+     },
+     "explanation": {
+      "en": "-dır / -dir / -dur / -dür / -tır … is the most common. After a vowel or -l / -r in many verbs: -t. Some short verbs take -ır / -ir or -ar / -er."
+     },
+     "table": [
+      [
+       "suffix",
+       "verb",
+       "causative"
+      ],
+      [
+       "-DIr",
+       "yap-",
+       "yaptır-"
+      ],
+      [
+       "-DIr",
+       "kur-",
+       "kurdur-"
+      ],
+      [
+       "-DIr",
+       "tamir et-",
+       "tamir ettir-"
+      ],
+      [
+       "-t",
+       "bekle-",
+       "beklet-"
+      ],
+      [
+       "-t",
+       "oku-",
+       "okut-"
+      ],
+      [
+       "-t",
+       "otur-",
+       "oturt-"
+      ],
+      [
+       "-Ir",
+       "piş-",
+       "pişir-"
+      ],
+      [
+       "-Ir",
+       "düş-",
+       "düşür-"
+      ],
+      [
+       "-Ar",
+       "çık-",
+       "çıkar-"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Bizi çok beklettiler.",
+       "en": "They kept us waiting a long time."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Who does it: -A"
+     },
+     "explanation": {
+      "en": "The person who does the job takes -a / -e (or tarafından in formal style)."
+     },
+     "examples": [
+      {
+       "tr": "Saçımı kuaföre kestirdim.",
+       "en": "I had my hair cut by the hairdresser."
+      },
+      {
+       "tr": "Mektubu Tom'a yazdırdım.",
+       "en": "I had Tom write the letter."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: causative"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bozuk saatimi saatçiye tamir ___.",
+     "options": [
+      "ettim",
+      "ettirdim",
+      "oldum"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Buzdolabını kendimiz kurmadık, servise ___.",
+     "options": [
+      "kurduk",
+      "kurdurduk",
+      "kuruldu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Annem çocuklara odalarını ___.",
+     "options": [
+      "toplattı",
+      "toplandı",
+      "topladı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Doktor bizi bir saat ___.",
+     "options": [
+      "beklendi",
+      "bekledi",
+      "bekletti"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yemeği fırında ___.",
+     "options": [
+      "pişirdim",
+      "pişildi",
+      "piştim"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Makineyi ___ önce kullanma kılavuzunu oku.",
+     "options": [
+      "çalışmadan",
+      "çalıştırarak",
+      "çalıştırmadan"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ürün arızalıysa ___ belgesini göstermelisiniz.",
+     "options": [
+      "randevu",
+      "garanti",
+      "kira"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'We had the washing machine repaired.'"
+     },
+     "words": [
+      "makinesini",
+      "Çamaşır",
+      "tamir",
+      "ettirdik"
+     ],
+     "answer": "Çamaşır makinesini tamir ettirdik."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Servis görevlisini beklerken"
+     },
+     "audioFile": "media/b1-u04-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A couple waiting for a fridge to be installed call the service line. Compare it with the Tom and Sofia dialogue: what is the same, what is different?"
+   },
+   "selfStudyNote": {
+    "en": "Listen to a couple calling a service line and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Satıcıya göre servis görevlisi ne zaman gelecekti?",
+      "en": "According to the seller, when would the technician come?"
+     },
+     "options": [
+      "Üç gün içinde",
+      "Bir hafta içinde",
+      "Hemen"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kadın kendisi açıp çalıştırırsa ne olur?",
+      "en": "What happens if the woman opens and switches it on herself?"
+     },
+     "options": [
+      "Garanti belgesi işe yaramaz",
+      "Buzdolabı bozulur",
+      "Para iade edilir"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Müşteri temsilcisinin adı ne?",
+      "en": "What is the customer representative's name?"
+     },
+     "options": [
+      "Esra",
+      "Asuman",
+      "Filiz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Servis saat kaçta gelecek?",
+      "en": "What time will the service come?"
+     },
+     "options": [
+      "14.00",
+      "10.00",
+      "18.00"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Call the service line"
+   },
+   "task": {
+    "en": "Your tutor is a customer representative. Your washing machine, phone or laptop is broken and under warranty. Explain the problem and get an appointment."
+   },
+   "live": {
+    "en": "Play the representative: ask for the product code, the problem, the invoice date and a suitable time. Use the causative in your questions ('Tamir ettirmek mi istiyorsunuz, değiştirmek mi?')."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "temsilci",
+     "tr": "Nasıl yardımcı olabilirim?",
+     "modelAnswer": "Çamaşır makinem iki gündür çalışmıyor. Garantisi var, tamir ettirmek istiyorum."
+    },
+    {
+     "speaker": "temsilci",
+     "tr": "Faturanız var mı?",
+     "modelAnswer": "Evet, faturam ve garanti belgem var. Makineyi altı ay önce aldım."
+    },
+    {
+     "speaker": "temsilci",
+     "tr": "Görevlimiz yarın sabah gelebilir.",
+     "modelAnswer": "Sabah işteyim. Öğleden sonra gelebilir mi? Saat üç uygun."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A complaint email"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short email (6–8 sentences) to a company. Your new product broke. Explain what happened, what you have done and what you want them to do."
+   },
+   "modelAnswer": "Sayın Yetkili,\nİki hafta önce mağazanızdan bir buzdolabı aldım. Servisinize kurdurdum ama üç gündür çalışmıyor. Müşteri hizmetlerini iki kez aradım, beni yarım saat beklettiler. Garanti belgem ve faturam var. Buzdolabını en kısa zamanda tamir ettirmek ya da değiştirmek istiyorum.\nSaygılarımla,\nTom",
+   "selfCheckList": [
+    {
+     "en": "I explained the problem clearly."
+    },
+    {
+     "en": "I used the causative at least twice."
+    },
+    {
+     "en": "I said what I want (tamir, değişim or iade)."
+    },
+    {
+     "en": "I used a polite opening and closing."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find one product manual or warranty card at home. Write in Turkish: what it is, how long the warranty is and what you must do if it breaks."
+   }
+  }
+ ]
+}

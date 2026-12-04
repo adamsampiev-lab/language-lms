@@ -1,0 +1,446 @@
+{
+ "id": "c1-u07-l02",
+ "level": "C1",
+ "unit": 7,
+ "lesson": 2,
+ "title": {
+  "tr": "Sayılar ne söyler?",
+  "en": "What do numbers say?"
+ },
+ "grammarFocus": [
+  "describing trends and policy: oranında, … bakımından, … nedeniyle",
+  "scholarship and international students"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Would you study abroad on a scholarship?"
+    },
+    {
+     "en": "How are scholarships awarded in your country?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect experiences of studying abroad."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "burs",
+     "en": "scholarship"
+    },
+    {
+     "tr": "bursiyer",
+     "en": "scholarship holder"
+    },
+    {
+     "tr": "başvuru",
+     "en": "application"
+    },
+    {
+     "tr": "kabul oranı",
+     "en": "acceptance rate"
+    },
+    {
+     "tr": "kontenjan",
+     "en": "quota"
+    },
+    {
+     "tr": "uluslararası öğrenci",
+     "en": "international student"
+    },
+    {
+     "tr": "lisans",
+     "en": "bachelor's"
+    },
+    {
+     "tr": "yüksek lisans",
+     "en": "master's"
+    },
+    {
+     "tr": "doktora",
+     "en": "PhD"
+    },
+    {
+     "tr": "puan",
+     "en": "score"
+    },
+    {
+     "tr": "başarı",
+     "en": "success"
+    },
+    {
+     "tr": "ölçüt",
+     "en": "criterion"
+    },
+    {
+     "tr": "seçmek",
+     "en": "to select"
+    },
+    {
+     "tr": "dağıtmak",
+     "en": "to distribute"
+    },
+    {
+     "tr": "yıldan yıla",
+     "en": "from year to year"
+    },
+    {
+     "tr": "son on yılda",
+     "en": "in the last ten years"
+    },
+    {
+     "tr": "ikiye katlanmak",
+     "en": "to double"
+    },
+    {
+     "tr": "ülke sayısı",
+     "en": "number of countries"
+    },
+    {
+     "tr": "katılım",
+     "en": "participation"
+    },
+    {
+     "tr": "kıta",
+     "en": "continent"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Türkiye Bursları",
+    "en": "Scholarships in Türkiye"
+   },
+   "text": "Son on yılda Türkiye'ye gelen uluslararası öğrenci sayısı yaklaşık beş kat artmıştır. Bu artışın en önemli nedenlerinden biri burs programlarıdır. Her yıl yüz ellinin üzerinde ülkeden binlerce öğrenci, lisans, yüksek lisans ve doktora için başvurmaktadır.\nBaşvuranların yalnızca yüzde beşi kabul edilebilmektedir. Seçim sırasında akademik başarı, dil yeterliliği ve motivasyon mektubu ölçüt olarak kullanılmaktadır. Kabul edilen öğrenciler önce bir yıl boyunca Türkçe öğrenmekte, ardından kendi bölümlerinde eğitime başlamaktadır.\nProgramın etkisi yalnızca sayılarla ölçülemez. Mezunlarının çoğu kendi ülkelerinde Türkiye ile iletişim kuran birer köprü hâline gelmektedir. Bu nedenle burslar, yalnızca eğitim değil, uzun vadeli bir kültürel yatırım olarak da değerlendirilmektedir.",
+   "translation": {
+    "en": "In the last ten years the number of international students coming to Türkiye has increased about five times. One of the most important reasons for this increase is the scholarship programmes. Every year thousands of students from more than a hundred and fifty countries apply for bachelor's, master's and doctoral study.\nOnly five percent of applicants can be accepted. During selection, academic success, language proficiency and the motivation letter are used as criteria. Accepted students first learn Turkish for a year and then start their education in their own departments.\nThe effect of the programme cannot be measured only in numbers. Most of its graduates become bridges who communicate with Türkiye in their own countries. For this reason the scholarships are evaluated not only as education but also as a long-term cultural investment."
+   },
+   "glossary": [
+    {
+     "tr": "yeterlilik",
+     "en": "proficiency"
+    },
+    {
+     "tr": "motivasyon mektubu",
+     "en": "motivation letter"
+    },
+    {
+     "tr": "ölçüt",
+     "en": "criterion"
+    },
+    {
+     "tr": "köprü",
+     "en": "bridge"
+    },
+    {
+     "tr": "uzun vadeli",
+     "en": "long-term"
+    },
+    {
+     "tr": "yatırım",
+     "en": "investment"
+    },
+    {
+     "tr": "değerlendirmek",
+     "en": "to evaluate"
+    },
+    {
+     "tr": "kabul edilmek",
+     "en": "to be accepted"
+    },
+    {
+     "tr": "başvurmak",
+     "en": "to apply"
+    },
+    {
+     "tr": "mezun",
+     "en": "graduate"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Son on yılda uluslararası öğrenci sayısı ne kadar artmış?",
+      "en": "How much has the number of international students increased in ten years?"
+     },
+     "options": [
+      "Yaklaşık beş kat",
+      "Yüzde beş",
+      "Yarı yarıya"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Başvuranların yüzde kaçı kabul edilebilir?",
+      "en": "What percentage of applicants can be accepted?"
+     },
+     "options": [
+      "Yüzde beş",
+      "Yüzde elli",
+      "Yüzde yüz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kabul edilen öğrenciler hemen bölümlerinde başlar.",
+      "en": "Accepted students begin straight away in their departments."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Metne göre burslar neden kültürel yatırım sayılır?",
+      "en": "According to the text, why are scholarships considered a cultural investment?"
+     },
+     "options": [
+      "Mezunlar köprü görevi görür",
+      "Çok pahalıdır",
+      "Herkes kabul edilir"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Trends and reasons in reports"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Trend over time"
+     },
+     "explanation": {
+      "en": "son on yılda (in the last ten years), yıldan yıla (year by year), giderek (gradually), keskin biçimde (sharply), hafifçe (slightly)."
+     },
+     "examples": [
+      {
+       "tr": "Son on yılda öğrenci sayısı beş kat arttı.",
+       "en": "In the last ten years the number of students rose fivefold."
+      },
+      {
+       "tr": "Oran yıldan yıla azalıyor.",
+       "en": "The rate is decreasing year by year."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reasons: -dIğI için / nedeniyle / sayesinde"
+     },
+     "explanation": {
+      "en": "sayesinde (thanks to, positive), yüzünden (because of, negative), nedeniyle (because of, neutral)."
+     },
+     "examples": [
+      {
+       "tr": "Burs programı sayesinde öğrenci sayısı arttı.",
+       "en": "Thanks to the scholarship programme the number of students rose."
+      },
+      {
+       "tr": "Yüksek puan istenmesi nedeniyle kabul oranı düşüktür.",
+       "en": "Because high scores are required the acceptance rate is low."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Selecting and ranking"
+     },
+     "explanation": {
+      "en": "ölçüt olarak kullanılmak (to be used as criterion), öncelik verilmek (to be given priority), seçilmek (to be selected)."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: trends"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Burs programı ___ öğrenci sayısı arttı.",
+     "options": [
+      "sayesinde",
+      "rağmen",
+      "yüzünden"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Başvuranların yüzde beşi kabul ed___.",
+     "options": [
+      "ilmektedir",
+      "erek",
+      "iyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "___ on yılda sayı beş kat arttı.",
+     "options": [
+      "Eski",
+      "Ağır",
+      "Son"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Oran yıldan ___ azalıyor.",
+     "options": [
+      "yıl",
+      "yıllık",
+      "yıla"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yüksek puan istenmesi ___ kabul oranı düşük.",
+     "options": [
+      "sayesinde",
+      "nedeniyle",
+      "gibi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Akademik başarı ___ olarak kullanılmaktadır.",
+     "options": [
+      "sonuç",
+      "ölçüt",
+      "kabul"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The number of students increased fivefold.'"
+     },
+     "words": [
+      "beş",
+      "öğrenci",
+      "kat",
+      "arttı",
+      "sayısı"
+     ],
+     "answer": "Öğrenci sayısı beş kat arttı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Türkiye Bursları"
+     },
+     "audioFile": "media/c1-u07-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A recording about a scholarship programme and international students. No transcript is available. Before listening, ask about the student's own plans for study abroad. After listening, ask for the key figures and the requirements. This relates to a real programme: our own materials do not name it."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a recording about a scholarship programme. Note two figures, two requirements and one benefit. Write them in sentences with trend and reason expressions."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Why study abroad?"
+   },
+   "task": {
+    "en": "Argue for or against studying abroad on a scholarship. Use figures, trends and reason expressions."
+   },
+   "live": {
+    "en": "Take the opposite side. Ask: 'Hangi veriye dayanıyorsun?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "deniz",
+     "tr": "Neden yurt dışında okumalı?",
+     "modelAnswer": "Son yıllarda yurt dışında okuyan öğrenci sayısı artıyor. Bu sayede farklı bir bakış açısı kazanıyorlar."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Zorlukları neler?",
+     "modelAnswer": "Kabul oranı yüzde beş gibi düşük olduğu için rekabet çok güçlü."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Sonuçta tavsiyen ne?",
+     "modelAnswer": "Başvurmayı öneririm, çünkü kazanılacak tecrübe değerlidir."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A scholarship report"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short report (12–14 sentences) about a scholarship programme or the number of students who study abroad. Use data, trends and reasons."
+   },
+   "modelAnswer": "Uluslararası öğrenci hareketliliği son yirmi yılda yaklaşık iki katına çıkmıştır. Bu artışın temel nedeni, burs programlarının çoğalması ve uzaktan başvuru sistemlerinin yaygınlaşmasıdır. Başvuranların yalnızca küçük bir bölümü kabul edilmektedir. Programlar sayesinde pek çok genç, kendi ülkesinde bulamadığı olanaklara ulaşmaktadır.",
+   "selfCheckList": [
+    {
+     "en": "I used data and trends."
+    },
+    {
+     "en": "I used reason expressions."
+    },
+    {
+     "en": "I wrote in a neutral report register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find the number of international students in your country (approximate) and write four sentences describing the trend."
+   }
+  }
+ ]
+}

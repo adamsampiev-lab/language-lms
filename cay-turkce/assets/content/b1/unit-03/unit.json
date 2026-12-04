@@ -1,0 +1,34 @@
+{
+ "id": "b1-u03",
+ "level": "B1",
+ "unit": 3,
+ "title": {
+  "tr": "Eğitim hayatı",
+  "en": "Life in education"
+ },
+ "summary": {
+  "en": "Sofia waits for an exam result, Deniz's nephew starts kindergarten, and the tea garden turns a corner into a street library. Make wishes, talk about regrets and say what happens if …."
+ },
+ "canDo": [
+  {
+   "en": "I can make wishes with keşke and -sa / -se."
+  },
+  {
+   "en": "I can talk about past regrets with -saydı / -seydi."
+  },
+  {
+   "en": "I can make real conditions: If you study, you will pass."
+  },
+  {
+   "en": "I can talk about schools and education in my country."
+  },
+  {
+   "en": "I can understand a text about libraries and reading habits."
+  }
+ ],
+ "lessons": [
+  "b1-u03-l01",
+  "b1-u03-l02",
+  "b1-u03-l03"
+ ]
+}

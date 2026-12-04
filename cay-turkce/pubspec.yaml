@@ -76,6 +76,38 @@ flutter:
     - assets/config/
     - assets/content/
     - assets/content/a1/unit-01/
+    - assets/content/a2/unit-01/
+    - assets/content/a2/unit-02/
+    - assets/content/a2/unit-03/
+    - assets/content/a2/unit-04/
+    - assets/content/a2/unit-05/
+    - assets/content/a2/unit-06/
+    - assets/content/a2/unit-07/
+    - assets/content/a2/unit-08/
+    - assets/content/b1/unit-01/
+    - assets/content/b1/unit-02/
+    - assets/content/b1/unit-03/
+    - assets/content/b1/unit-04/
+    - assets/content/b1/unit-05/
+    - assets/content/b1/unit-06/
+    - assets/content/b1/unit-07/
+    - assets/content/b1/unit-08/
+    - assets/content/b2/unit-01/
+    - assets/content/b2/unit-02/
+    - assets/content/b2/unit-03/
+    - assets/content/b2/unit-04/
+    - assets/content/b2/unit-05/
+    - assets/content/b2/unit-06/
+    - assets/content/b2/unit-07/
+    - assets/content/b2/unit-08/
+    - assets/content/c1/unit-01/
+    - assets/content/c1/unit-02/
+    - assets/content/c1/unit-03/
+    - assets/content/c1/unit-04/
+    - assets/content/c1/unit-05/
+    - assets/content/c1/unit-06/
+    - assets/content/c1/unit-07/
+    - assets/content/c1/unit-08/
     - assets/hero/
 
   # Fonts are bundled (not loaded from Google at runtime): works offline and

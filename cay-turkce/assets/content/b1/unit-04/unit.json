@@ -1,0 +1,34 @@
+{
+ "id": "b1-u04",
+ "level": "B1",
+ "unit": 4,
+ "title": {
+  "tr": "Gelin tanış olalım",
+  "en": "Let's get to know each other"
+ },
+ "summary": {
+  "en": "Tom and Sofia talk about how long they have been learning Turkish, look for a flat with an estate agent and wait for the service man to install a new fridge. Say how long something has been going on, say what must be done and have things done by others."
+ },
+ "canDo": [
+  {
+   "en": "I can say how long I have been doing something (-alı, -dığından beri)."
+  },
+  {
+   "en": "I can say what someone must or should do (-malı / -meli)."
+  },
+  {
+   "en": "I can describe the flat I want and talk to an estate agent."
+  },
+  {
+   "en": "I can have something done (causative: yaptırmak, tamir ettirmek)."
+  },
+  {
+   "en": "I can call a customer service line and arrange an appointment."
+  }
+ ],
+ "lessons": [
+  "b1-u04-l01",
+  "b1-u04-l02",
+  "b1-u04-l03"
+ ]
+}

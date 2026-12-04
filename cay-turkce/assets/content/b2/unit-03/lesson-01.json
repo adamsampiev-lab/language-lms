@@ -1,0 +1,537 @@
+{
+ "id": "b2-u03-l01",
+ "level": "B2",
+ "unit": 3,
+ "lesson": 1,
+ "title": {
+  "tr": "Adını kim koysun?",
+  "en": "Who gets to name the baby?"
+ },
+ "grammarFocus": [
+  "indirect statements: -DIğInI / -(y)AcAğInI söylemek",
+  "noun clauses with olduğunu"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How did your parents choose your name? Does it have a meaning?"
+    },
+    {
+     "en": "Who should choose a baby's name: the parents or the grandparents?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Ask about the student's name and its meaning. Mention that in Türkiye grandparents often expect to have a say."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "bebek",
+     "en": "baby"
+    },
+    {
+     "tr": "doğum",
+     "en": "birth"
+    },
+    {
+     "tr": "doğurmak",
+     "en": "to give birth"
+    },
+    {
+     "tr": "doğum hastanesi",
+     "en": "maternity hospital"
+    },
+    {
+     "tr": "hamile",
+     "en": "pregnant"
+    },
+    {
+     "tr": "lohusa",
+     "en": "a woman who has just given birth"
+    },
+    {
+     "tr": "isim koymak",
+     "en": "to name"
+    },
+    {
+     "tr": "ad vermek",
+     "en": "to give a name"
+    },
+    {
+     "tr": "göbek adı",
+     "en": "middle name (lit. navel name)"
+    },
+    {
+     "tr": "kulağına ezan okumak",
+     "en": "to recite the call to prayer in the ear"
+    },
+    {
+     "tr": "aile büyükleri",
+     "en": "elders of the family"
+    },
+    {
+     "tr": "gelenek",
+     "en": "tradition"
+    },
+    {
+     "tr": "anlamı",
+     "en": "its meaning"
+    },
+    {
+     "tr": "nur topu gibi",
+     "en": "healthy, bonny (baby)"
+    },
+    {
+     "tr": "hayırlı olsun",
+     "en": "congratulations (on a new arrival)"
+    },
+    {
+     "tr": "Allah analı babalı büyütsün",
+     "en": "may he grow up with his mother and father"
+    },
+    {
+     "tr": "tepki göstermek",
+     "en": "to react"
+    },
+    {
+     "tr": "ikna etmek",
+     "en": "to persuade"
+    },
+    {
+     "tr": "uzlaşmak",
+     "en": "to compromise"
+    },
+    {
+     "tr": "kararlı",
+     "en": "determined"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "İsim kavgası",
+    "en": "The name fight"
+   },
+   "setting": {
+    "en": "Deniz's sister Ayla has just had a baby girl. Deniz calls Sofia from Madrid to tell her everything."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Hayırlı olsun! Bebek nasıl?",
+     "en": "Congratulations! How's the baby?"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Nur topu gibi! Ablam bebeğin çok sakin olduğunu söyledi. Ama ailede büyük bir kavga var.",
+     "en": "Bonny and healthy! My sister said the baby is very calm. But there's a big fight in the family."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Neden?",
+     "en": "Why?"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "İsim yüzünden. Babaannem bebeğe kendi adını koymaları gerektiğini söyledi: Fatma.",
+     "en": "Because of the name. My grandmother said they should give the baby her own name: Fatma."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ablan ne dedi?",
+     "en": "What did your sister say?"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Ablam bebeğe modern bir isim vereceğini söyledi: Ada. Eniştem de Ada'yı sevdiğini söyledi.",
+     "en": "My sister said she would give the baby a modern name: Ada. My brother-in-law said he liked Ada too."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Babaannen ne tepki gösterdi?",
+     "en": "How did your grandmother react?"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Hiç konuşmadı. Sadece eskiden gelinlerin büyüklere saygı gösterdiğini söyledi ve odadan çıktı.",
+     "en": "She didn't say anything. She just said that in the old days brides showed respect to the elders, and left the room."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Eyvah! Peki nasıl uzlaştılar?",
+     "en": "Oh dear! So how did they compromise?"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Annem bir fikir buldu. Bebeğin adının Ada olacağını, göbek adının da Fatma olacağını söyledi. Herkes kabul etti.",
+     "en": "My mother came up with an idea. She said the baby's name would be Ada and her middle name would be Fatma. Everyone accepted."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Harika! Ada Fatma. Çok güzel.",
+     "en": "Great! Ada Fatma. Very pretty."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Babaannem şimdi herkese torununun adının Fatma olduğunu söylüyor. Sadece biraz uzun bir Fatma!",
+     "en": "Now my grandmother tells everyone that her granddaughter's name is Fatma. Just a slightly long Fatma!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayla'ya göre bebek nasıl?",
+      "en": "According to Ayla, what is the baby like?"
+     },
+     "options": [
+      "Çok sakin",
+      "Çok ağlıyor",
+      "Hasta"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Babaanne bebeğe hangi ismi koymak istedi?",
+      "en": "What name did the grandmother want to give the baby?"
+     },
+     "options": [
+      "Fatma",
+      "Ada",
+      "Deniz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayla ne söyledi?",
+      "en": "What did Ayla say?"
+     },
+     "options": [
+      "Bebeğe modern bir isim vereceğini",
+      "Babaannesini dinleyeceğini",
+      "İsim koymayacağını"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Babaanne odadan çıkmadan önce bağırdı.",
+      "en": "The grandmother shouted before leaving the room."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sonunda bebeğin adı ne oldu?",
+      "en": "What did the baby's name end up as?"
+     },
+     "options": [
+      "Ada Fatma",
+      "Fatma",
+      "Ada Deniz"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Reporting statements"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-DIğInI söylemek: said that … (present / past)"
+     },
+     "explanation": {
+      "en": "Change the verb to -dığı / -diği + possessive + accusative (-nı / -ni). The possessive shows the original speaker's subject."
+     },
+     "table": [
+      [
+       "direct",
+       "reported"
+      ],
+      [
+       "\"Bebek çok sakin.\"",
+       "Bebeğin çok sakin olduğunu söyledi."
+      ],
+      [
+       "\"Ada'yı seviyorum.\"",
+       "Ada'yı sevdiğini söyledi."
+      ],
+      [
+       "\"Dün geldim.\"",
+       "Dün geldiğini söyledi."
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Ablam bebeğin çok sakin olduğunu söyledi.",
+       "en": "My sister said the baby was very calm."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)AcAğInI söylemek: said that … will"
+     },
+     "explanation": {
+      "en": "For the future, use -acağı / -eceği + possessive + accusative."
+     },
+     "examples": [
+      {
+       "tr": "Bebeğe modern bir isim vereceğini söyledi.",
+       "en": "She said she would give the baby a modern name."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Subject in the genitive"
+     },
+     "explanation": {
+      "en": "If the reported sentence has its own subject, it takes the genitive: bebeğin, gelinlerin, adının."
+     },
+     "examples": [
+      {
+       "tr": "Eskiden gelinlerin büyüklere saygı gösterdiğini söyledi.",
+       "en": "She said that in the old days brides showed respect to the elders."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Direct style with diye / dedi"
+     },
+     "explanation": {
+      "en": "In speech Turkish often keeps the original words and adds dedi or diye: \"Ada'yı seviyorum\" dedi."
+     },
+     "examples": [
+      {
+       "tr": "\"Yarın gelirim\" dedi.",
+       "en": "He said, \"I'll come tomorrow.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: reported statements"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Ayla bebeğin çok sakin ___ söyledi.",
+     "options": [
+      "olduğunu",
+      "oldu",
+      "olacak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom yarın erken ___ söyledi.",
+     "options": [
+      "geldi",
+      "geleceğini",
+      "gelecek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sofia Türk kahvesini çok ___ söyledi.",
+     "options": [
+      "sevdi mi",
+      "seviyor",
+      "sevdiğini"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Doktor bebeğin sağlıklı ___ söyledi.",
+     "options": [
+      "olsun",
+      "olduğunu",
+      "olmalı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Babaanne eskiden gelinlerin büyüklere saygı ___ söyledi.",
+     "options": [
+      "gösterdiğini",
+      "gösterecek mi",
+      "gösterir"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yeni doğan bir bebek için ailesine '___!' denir.",
+     "options": [
+      "Hayırlı olsun",
+      "Başınız sağ olsun",
+      "Geçmiş olsun"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Herkesin biraz vazgeçerek anlaşmaya varması: ___.",
+     "options": [
+      "ikna etmek",
+      "tepki göstermek",
+      "uzlaşmak"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'She said she would come tomorrow.'"
+     },
+     "words": [
+      "geleceğini",
+      "Yarın",
+      "söyledi"
+     ],
+     "answer": "Yarın geleceğini söyledi."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Altın top"
+     },
+     "audioFile": "media/b2-u03-l01-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Adını kim koysun?"
+     },
+     "audioFile": "media/b2-u03-l01-t2.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Track 1 is about a newborn baby; track 2 is about a young couple's decision and the family's reaction (the book asks: what did they decide, how did the elders react, what was their second decision?). No transcripts are available. Ask the student to report what each person said using -dığını söyledi."
+   },
+   "selfStudyNote": {
+    "en": "Listen to two tracks about a new baby and a young couple's decision. Note what the couple decided and how the older family members reacted. Then report it: '… olduğunu söyledi'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Names and family"
+   },
+   "task": {
+    "en": "Talk about names in your family and report what different relatives said when you or a sibling was born."
+   },
+   "live": {
+    "en": "Ask: 'Annen senin doğduğun günle ilgili ne anlattı?', 'Çocuğun olursa adını kim koyacak?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Senin adını kim koydu?",
+     "modelAnswer": "Babam koydu. Annem başka bir isim istediğini söyledi ama babam çok kararlıydı."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Annen doğduğun günü nasıl anlatıyor?",
+     "modelAnswer": "Annem o gün çok kar yağdığını ve hastaneye zor gittiklerini söylüyor."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Çocuğun olursa adını kim koyacak?",
+     "modelAnswer": "Eşimle birlikte seçeceğimizi düşünüyorum. Ama annem şimdiden bir liste hazırladığını söyledi!"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Family news"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an email (10–12 sentences) to a friend about a family event (a birth, a wedding, a reunion). Report what at least four people said."
+   },
+   "modelAnswer": "Sevgili Mariana,\nGeçen hafta kuzenimin bebeği doğdu! Doktor bebeğin çok sağlıklı olduğunu söyledi. Kuzenim ilk gece hiç uyumadığını ama çok mutlu olduğunu söyledi. Teyzem bebeğin tam bana benzediğini söyledi; bence hiç benzemiyor! Amcam da bebeğe ilk hediyesini, bir futbol topunu, alacağını söyledi. Bebeğin adı Can. Gelecek ay ziyarete gideceğim.\nSevgiler, Sofia",
+   "selfCheckList": [
+    {
+     "en": "I reported at least four people."
+    },
+    {
+     "en": "I used -dığını and -acağını."
+    },
+    {
+     "en": "I used the genitive for subjects (bebeğin, kuzenimin)."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask an older family member what they remember about the day you were born. Write their words as reported speech (4–5 sentences)."
+   }
+  }
+ ]
+}

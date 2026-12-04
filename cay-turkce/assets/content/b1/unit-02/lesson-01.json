@@ -1,0 +1,561 @@
+{
+ "id": "b1-u02-l01",
+ "level": "B1",
+ "unit": 2,
+ "lesson": 1,
+ "title": {
+  "tr": "Röportaj zamanı",
+  "en": "Interview time"
+ },
+ "grammarFocus": [
+  "reciprocal verbs -(I)ş: each other",
+  "interview questions"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which famous person would you like to interview? What would you ask?"
+    },
+    {
+     "en": "Have you ever been interviewed (for a job, a survey, the news)?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Write the student's three questions on the board; you will use them in the speaking task."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "röportaj",
+     "en": "interview (press)"
+    },
+    {
+     "tr": "röportaj yapmak",
+     "en": "to interview"
+    },
+    {
+     "tr": "soru sormak",
+     "en": "to ask a question"
+    },
+    {
+     "tr": "cevap vermek",
+     "en": "to answer"
+    },
+    {
+     "tr": "görüşmek",
+     "en": "to meet, talk with"
+    },
+    {
+     "tr": "tanışmak",
+     "en": "to get to know each other"
+    },
+    {
+     "tr": "buluşmak",
+     "en": "to meet up"
+    },
+    {
+     "tr": "anlaşmak",
+     "en": "to get on, agree"
+    },
+    {
+     "tr": "yazışmak",
+     "en": "to write to each other"
+    },
+    {
+     "tr": "selamlaşmak",
+     "en": "to greet each other"
+    },
+    {
+     "tr": "sarılmak",
+     "en": "to hug"
+    },
+    {
+     "tr": "bakışmak",
+     "en": "to look at each other"
+    },
+    {
+     "tr": "konuşmak",
+     "en": "to talk"
+    },
+    {
+     "tr": "halk ozanı",
+     "en": "folk poet"
+    },
+    {
+     "tr": "saz",
+     "en": "saz (Turkish lute)"
+    },
+    {
+     "tr": "türkü",
+     "en": "folk song"
+    },
+    {
+     "tr": "sanatçı",
+     "en": "artist"
+    },
+    {
+     "tr": "usta",
+     "en": "master"
+    },
+    {
+     "tr": "hat sanatı",
+     "en": "calligraphy"
+    },
+    {
+     "tr": "emekli olmak",
+     "en": "to retire"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Çaycıyla röportaj",
+    "en": "An interview with a tea man"
+   },
+   "setting": {
+    "en": "Tom interviews Murat Bey for the second issue of Nar Postası. Ayşe Hanım listens."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Murat Bey, Ayşe Hanım'la nasıl tanıştınız?",
+     "en": "Murat Bey, how did you and Ayşe Hanım meet?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bahçede tanıştık. O kitap okuyordu, ben çay getirdim. Bakıştık ve…",
+     "en": "We met in the garden. She was reading a book, I brought tea. We looked at each other and…"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Ve sen çayı kitabımın üstüne döktün!",
+     "en": "And you spilled the tea on my book!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Evet, ama o gün çok güzel konuştuk. Ertesi gün yine buluştuk.",
+     "en": "Yes, but we had a lovely talk that day. The next day we met again."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Hiç tartışır mısınız?",
+     "en": "Do you ever argue?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Tabii, her gün tartışırız. Ama akşam barışırız.",
+     "en": "Of course, we argue every day. But we make up in the evening."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Genelde her konuda anlaşırız. Sadece futbolda anlaşamayız.",
+     "en": "We generally agree on everything. We only can't agree about football."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Müşterilerle nasıl bir ilişkiniz var?",
+     "en": "What's your relationship with the customers like?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bizim müşterilerimizle herkes selamlaşır, sohbet eder. Bazıları yıllardır birbiriyle burada görüşür.",
+     "en": "Everyone greets each other and chats with our customers. Some of them have been meeting each other here for years."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Elif'le hâlâ görüşüyor musunuz?",
+     "en": "Do you still keep in touch with Elif?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Her hafta telefonda konuşuyoruz, Ayşe'yle de mesajlaşıyorlar. Geçen ay Eskişehir'de buluştuk, sarıldık, ağladık!",
+     "en": "We talk on the phone every week, and she and Ayşe message each other. Last month we met in Eskişehir, we hugged, we cried!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey ile Ayşe Hanım nerede tanıştılar?",
+      "en": "Where did Murat Bey and Ayşe Hanım meet?"
+     },
+     "options": [
+      "Bahçede",
+      "Okulda",
+      "Bankada"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey ilk gün ne yaptı?",
+      "en": "What did Murat Bey do on the first day?"
+     },
+     "options": [
+      "Çayı kitabın üstüne döktü",
+      "Kitabı aldı",
+      "Çiçek getirdi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey ile Ayşe Hanım hiç tartışmazlar.",
+      "en": "Murat Bey and Ayşe Hanım never argue."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hangi konuda anlaşamıyorlar?",
+      "en": "What can't they agree on?"
+     },
+     "options": [
+      "Futbol",
+      "Yemek",
+      "Müzik"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Elif ile Ayşe Hanım mesajlaşıyorlar.",
+      "en": "Elif and Ayşe Hanım message each other."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Doing things with each other: -(I)ş"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Meaning"
+     },
+     "explanation": {
+      "en": "The reciprocal suffix -ış / -iş / -uş / -üş (after a vowel -ş) means that two or more people do the action to each other or together."
+     },
+     "table": [
+      [
+       "verb",
+       "reciprocal",
+       "meaning"
+      ],
+      [
+       "gör-",
+       "görüş-",
+       "to meet",
+       "talk"
+      ],
+      [
+       "tanı-",
+       "tanış-",
+       "to get to know each other"
+      ],
+      [
+       "bul-",
+       "buluş-",
+       "to meet up"
+      ],
+      [
+       "anla-",
+       "anlaş-",
+       "to agree",
+       "get on"
+      ],
+      [
+       "yaz-",
+       "yazış-",
+       "to write to each other"
+      ],
+      [
+       "bak-",
+       "bakış-",
+       "to look at each other"
+      ],
+      [
+       "selamla-",
+       "selamlaş-",
+       "to greet each other"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Yarın buluşalım mı?",
+       "en": "Shall we meet up tomorrow?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "With -lA / birbiriyle"
+     },
+     "explanation": {
+      "en": "Use -lA (with) or birbiriyle (with each other) to say who."
+     },
+     "examples": [
+      {
+       "tr": "Ayşe'yle tanıştım.",
+       "en": "I met Ayşe."
+      },
+      {
+       "tr": "Onlar birbiriyle hiç anlaşamıyor.",
+       "en": "They can't get on with each other at all."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Fixed meanings"
+     },
+     "explanation": {
+      "en": "Some -ş verbs have a meaning of their own: görüşmek (to meet, keep in touch, discuss), anlaşmak (to agree, make a deal), barışmak (to make up), tartışmak (to argue, discuss)."
+     },
+     "examples": [
+      {
+       "tr": "Görüşürüz!",
+       "en": "See you!"
+      },
+      {
+       "tr": "Fiyatta anlaştık.",
+       "en": "We agreed on the price."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negative and ability"
+     },
+     "explanation": {
+      "en": "Negative -mA- comes after -ş: anlaşmamak. 'Can't' is -AmA-: anlaşamamak."
+     },
+     "examples": [
+      {
+       "tr": "Kardeşimle hiç anlaşamıyoruz.",
+       "en": "My brother and I can't get on at all."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: reciprocal verbs"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Sofia ile Tom üniversitede ___.",
+     "options": [
+      "tanıştılar",
+      "tanıyorlar mı",
+      "tanıdılar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yarın saat beşte kafede ___ mı?",
+     "options": [
+      "buluşalım",
+      "bulunalım",
+      "bulalım"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "İki arkadaş sokakta ___ ve konuştular.",
+     "options": [
+      "selamlıyor",
+      "selamlaştılar",
+      "selamladı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çocukken bir mektup arkadaşımla ___.",
+     "options": [
+      "yazışıyordum",
+      "yazıyordum",
+      "yazdırdım"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kardeşimle her konuda ___, ama futbolda anlaşamıyoruz.",
+     "options": [
+      "anlarız",
+      "anlatırız",
+      "anlaşırız"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kavga ettiler ama akşam ___.",
+     "options": [
+      "bakıştılar",
+      "barıştılar",
+      "buluşmadılar mı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Saz çalıp türkü söyleyen sanatçıya ___ denir.",
+     "options": [
+      "halk ozanı",
+      "muhabir",
+      "hattat"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'We met at the tea garden.'"
+     },
+     "words": [
+      "bahçesinde",
+      "Çay",
+      "tanıştık"
+     ],
+     "answer": "Çay bahçesinde tanıştık."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir halk ozanının hayatı"
+     },
+     "audioFile": "media/b1-u02-l01-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Bir sanatçıyla sohbet"
+     },
+     "audioFile": "media/b1-u02-l01-t2.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Track 1: the life of a famous folk poet and saz player. Track 2: an interview with a calligraphy master. No transcripts are available. Use the book-style task: before listening, write a list (birth place, family, first job, why famous, what they think about their art) and tick what the student hears."
+   },
+   "selfStudyNote": {
+    "en": "Listen to both tracks. For each person, note: where they were born, what their art is and one interesting fact. Then tell your tutor or say it aloud."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Interview your tutor"
+   },
+   "task": {
+    "en": "Use the questions you wrote in the warm-up. Interview your tutor (or a friend) as a reporter for Nar Postası. Use at least two reciprocal verbs."
+   },
+   "live": {
+    "en": "Answer as a famous person of the student's choice. Then swap: the student is the famous person."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Eşinizle nasıl tanıştınız?",
+     "modelAnswer": "Eşimle bir konserde tanıştık. Bakıştık, konuştuk ve ertesi gün tekrar buluştuk."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ailenizle sık görüşür müsünüz?",
+     "modelAnswer": "Annemle babamla her pazar görüşürüz, kardeşimle her gün mesajlaşırız."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Komşularınızla nasıl anlaşıyorsunuz?",
+     "modelAnswer": "Komşularımla çok iyi anlaşırım. Merdivende selamlaşırız, bazen birlikte çay içeriz."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An interview for Nar Postası"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short interview (6 questions and answers) with someone you know: a friend, a neighbour, a shopkeeper. Use at least three reciprocal verbs."
+   },
+   "modelAnswer": "Tom: Fırını ne zaman açtınız?\nHasan Usta: Yirmi yıl önce. Eşimle burada tanıştık, birlikte açtık.\nTom: Müşterilerinizle nasıl anlaşıyorsunuz?\nHasan Usta: Çok iyi. Sabah herkes selamlaşır, sohbet eder.\nTom: Çocuklarınız da burada mı çalışıyor?\nHasan Usta: Hayır, oğlum Almanya'da. Her akşam görüntülü görüşüyoruz.",
+   "selfCheckList": [
+    {
+     "en": "I wrote six questions and answers."
+    },
+    {
+     "en": "I used at least three reciprocal verbs."
+    },
+    {
+     "en": "I used polite forms (siz) for the questions."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write to someone you haven't talked to for a long time. Then write three sentences in Turkish: when you last met, how you used to keep in touch and when you will meet again."
+   }
+  }
+ ]
+}

@@ -1,0 +1,544 @@
+{
+ "id": "b2-u05-l01",
+ "level": "B2",
+ "unit": 5,
+ "lesson": 1,
+ "title": {
+  "tr": "Köy mü, şehir mi?",
+  "en": "Village or city?"
+ },
+ "grammarFocus": [
+  "reasons: -DIğI için, -DIğIndAn",
+  "comparing preferences"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Would you rather live in a village or a big city? Why?"
+    },
+    {
+     "en": "What do you miss when you are away from the city / from nature?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Make two columns (köy / şehir) and collect advantages and disadvantages in Turkish."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "köy",
+     "en": "village"
+    },
+    {
+     "tr": "kasaba",
+     "en": "small town"
+    },
+    {
+     "tr": "şehir hayatı",
+     "en": "city life"
+    },
+    {
+     "tr": "doğa",
+     "en": "nature"
+    },
+    {
+     "tr": "sakin",
+     "en": "calm"
+    },
+    {
+     "tr": "huzur",
+     "en": "peace"
+    },
+    {
+     "tr": "gürültü",
+     "en": "noise"
+    },
+    {
+     "tr": "kalabalık",
+     "en": "crowd, crowded"
+    },
+    {
+     "tr": "trafik",
+     "en": "traffic"
+    },
+    {
+     "tr": "imkân",
+     "en": "opportunity, facility"
+    },
+    {
+     "tr": "ulaşım",
+     "en": "transport"
+    },
+    {
+     "tr": "hastane",
+     "en": "hospital"
+    },
+    {
+     "tr": "meydan",
+     "en": "village square"
+    },
+    {
+     "tr": "bahçe",
+     "en": "garden"
+    },
+    {
+     "tr": "tarla",
+     "en": "field"
+    },
+    {
+     "tr": "hayvan beslemek",
+     "en": "to keep animals"
+    },
+    {
+     "tr": "emekli olmak",
+     "en": "to retire"
+    },
+    {
+     "tr": "göç etmek",
+     "en": "to migrate"
+    },
+    {
+     "tr": "tersine göç",
+     "en": "reverse migration (city to country)"
+    },
+    {
+     "tr": "kök",
+     "en": "root"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Murat Bey'in hayali",
+    "en": "Murat Bey's dream"
+   },
+   "setting": {
+    "en": "Murat Bey shows everyone photos of a small stone house in a village near İzmir."
+   },
+   "lines": [
+    {
+     "speaker": "murat",
+     "tr": "Emekli olunca bu köye taşınacağım. Bakın, taş ev, zeytin ağaçları, deniz manzarası!",
+     "en": "When I retire I'm going to move to this village. Look, a stone house, olive trees, a sea view!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Murat, sen otuz yıldır her sabah bahçeyi açtığından tatil bile yapmadın. Köyde ne yapacaksın?",
+     "en": "Murat, you haven't even had a holiday for thirty years because you open the garden every morning. What will you do in a village?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Zeytin toplayacağım, tavuk besleyeceğim. Köyde hava temiz olduğundan uzun yaşarım.",
+     "en": "I'll pick olives, keep chickens. Because the air is clean in the village, I'll live long."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ama köyde hastane yok. Hatice Nine'nin doktora sık gitmesi gerektiği için şehirde kalmanız daha iyi olmaz mı?",
+     "en": "But there's no hospital in the village. Since Hatice Nine needs to see a doctor often, wouldn't it be better to stay in the city?"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Benim için endişelenme, oğlum. Ben o köyde doğduğum için oraya dönmek istiyorum zaten.",
+     "en": "Don't worry about me, son. I want to go back there anyway, because I was born in that village."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben şehirde büyüdüğümden köy hayatını hiç bilmiyorum. Akşamları ne yapılır?",
+     "en": "Because I grew up in a city, I know nothing about village life. What do people do in the evenings?"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Akşam olunca herkes meydanda toplanır. Sonra erkenden yatılır, çünkü sabah horoz öter!",
+     "en": "When evening comes everyone gathers in the square. Then you go to bed early, because in the morning the rooster crows!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Saat beşte mi? O zaman ben köyde yaşayamam.",
+     "en": "At five? Then I can't live in a village."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Ben de şehri seviyorum. Kitapçılar, sinemalar, tiyatrolar… Köyde bunlar olmadığı için sıkılırım.",
+     "en": "I like the city too. Bookshops, cinemas, theatres… I'd get bored in a village because there aren't any."
+    },
+    {
+     "speaker": "murat",
+     "tr": "O zaman bir orta yol bulalım: Yazın köy, kışın İstanbul.",
+     "en": "Then let's find a middle way: the village in summer, Istanbul in winter."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Akıllı oğlum! Bu fikri babasından aldığı için böyle akıllı.",
+     "en": "My clever son! He's so clever because he got this idea from his father."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey neden otuz yıldır tatil yapmamış?",
+      "en": "Why hasn't Murat Bey had a holiday for thirty years?"
+     },
+     "options": [
+      "Her sabah bahçeyi açtığı için",
+      "Parası olmadığı için",
+      "Tatili sevmediği için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey'e göre köyde neden uzun yaşar?",
+      "en": "According to Murat Bey, why will he live long in a village?"
+     },
+     "options": [
+      "Hava temiz olduğu için",
+      "Doktor olduğu için",
+      "Az çalışacağı için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Nine neden köye dönmek istiyor?",
+      "en": "Why does Hatice Nine want to go back to the village?"
+     },
+     "options": [
+      "Orada doğduğu için",
+      "Şehri sevmediği için",
+      "Evi büyük olduğu için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Sofia köyde büyümüş.",
+      "en": "Sofia grew up in a village."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sonunda ne karar veriyorlar?",
+      "en": "What do they decide in the end?"
+     },
+     "options": [
+      "Yazın köy, kışın İstanbul",
+      "Hep köyde yaşamak",
+      "Hiç taşınmamak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Giving reasons: -DIğI için / -DIğIndAn"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-DIğI için"
+     },
+     "explanation": {
+      "en": "Verb + -dığı / -diği + possessive + için = 'because (someone) does / did'. It's the most common way to give a reason in one sentence."
+     },
+     "table": [
+      [
+       "person",
+       "doğ-"
+      ],
+      [
+       "ben",
+       "doğduğum için"
+      ],
+      [
+       "sen",
+       "doğduğun için"
+      ],
+      [
+       "o",
+       "doğduğu için"
+      ],
+      [
+       "biz",
+       "doğduğumuz için"
+      ],
+      [
+       "siz",
+       "doğduğunuz için"
+      ],
+      [
+       "onlar",
+       "doğdukları için"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "O köyde doğduğum için oraya dönmek istiyorum.",
+       "en": "I want to go back there because I was born in that village."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-DIğIndAn (dolayı)"
+     },
+     "explanation": {
+      "en": "-dığından means the same but is a little more formal. dolayı can be added: olduğundan dolayı."
+     },
+     "examples": [
+      {
+       "tr": "Şehirde büyüdüğümden köy hayatını bilmiyorum.",
+       "en": "Because I grew up in a city, I don't know village life."
+      },
+      {
+       "tr": "Hava temiz olduğundan uzun yaşarım.",
+       "en": "Because the air is clean, I'll live long."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "With nouns and var / yok"
+     },
+     "explanation": {
+      "en": "olduğu için, olmadığı için, var olduğu için."
+     },
+     "examples": [
+      {
+       "tr": "Köyde sinema olmadığı için sıkılırım.",
+       "en": "I'd get bored because there's no cinema in the village."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Compare çünkü and -dığı için"
+     },
+     "explanation": {
+      "en": "çünkü starts a second sentence; -dığı için puts the reason first in one sentence."
+     },
+     "examples": [
+      {
+       "tr": "Köye gitmek istiyorum, çünkü orada doğdum.",
+       "en": "I want to go to the village because I was born there."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: reasons"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Yağmur yağ___ maç iptal edildi.",
+     "options": [
+      "dığı için",
+      "acak",
+      "ınca"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ben şehirde büyü___ köy hayatını bilmiyorum.",
+     "options": [
+      "yünce",
+      "düğümden",
+      "yen"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Köyde hastane ol___ yaşlılar zorlanıyor.",
+     "options": [
+      "mazsa",
+      "mayan",
+      "madığı için"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çok çalış___ sınavı kazandı.",
+     "options": [
+      "tığı için",
+      "ınca mı",
+      "arak mı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Biz geç kal___ toplantıya alınmadık.",
+     "options": [
+      "dığın için",
+      "dığımız için",
+      "dıkları için"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Şehirden köye dönmeye ___ göç denir.",
+     "options": [
+      "tersine",
+      "iç",
+      "dış"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Köyde insanların akşam toplandığı yer: ___.",
+     "options": [
+      "kasaba",
+      "meydan",
+      "tarla"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Because the traffic was heavy, I was late.'"
+     },
+     "words": [
+      "çok",
+      "Trafik",
+      "olduğu için",
+      "geç",
+      "kaldım"
+     ],
+     "answer": "Trafik çok olduğu için geç kaldım."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Köyde hayat"
+     },
+     "audioFile": "media/b2-u05-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk comparing life in villages and cities. No transcript is available. The book asks students to choose a title (Sports and Life / Villages and Cities / Istanbul's beauty / Istanbul's social structure / Life in the village) and to mark statements about village and city life. Write a few statements on the board and ask the student to mark them true or false while listening."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about village and city life. Choose a title for it and note two differences between life in a village and in a city."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Village or city?"
+   },
+   "task": {
+    "en": "Debate with your tutor: Is it better to grow old in a village or in a city? Give at least four reasons with -dığı için / -dığından."
+   },
+   "live": {
+    "en": "Take the opposite side from the student. Push for reasons in the target forms."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "hatice",
+     "tr": "Sen köyde mi yaşamak isterdin, şehirde mi?",
+     "modelAnswer": "Şehirde, çünkü işim burada. Ama emekli olduğumda köye taşınırım, çünkü doğayı çok seviyorum."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Şehrin en kötü yanı ne?",
+     "modelAnswer": "Trafik çok olduğu için her gün iki saatim yolda geçiyor."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Köyün en kötü yanı ne?",
+     "modelAnswer": "Kültür etkinlikleri olmadığından gençler köyde sıkılıyor ve şehre göç ediyor."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My ideal place to live"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an essay (10–12 sentences): Where would you like to live when you are 70? Compare two options and give reasons."
+   },
+   "modelAnswer": "Yetmiş yaşında nerede yaşamak istediğimi çok düşünüyorum. Bir yandan küçük bir sahil kasabası istiyorum, çünkü denizi çok seviyorum. Kasabalarda hayat sakin olduğu için insanlar daha az stresli. Diğer yandan büyük şehrin imkânlarından vazgeçmek zor. Şehirde iyi hastaneler olduğundan yaşlılar için daha güvenli. Ayrıca torunlarım şehirde yaşayacağı için onları sık görmek isterim. Bu yüzden benim tercihim, şehre bir saat uzaklıkta, deniz kenarında küçük bir kasaba.",
+   "selfCheckList": [
+    {
+     "en": "I compared two places."
+    },
+    {
+     "en": "I used -dığı için / -dığından at least three times."
+    },
+    {
+     "en": "I gave a clear conclusion."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find out how many people live in villages and in cities in Türkiye today. Write two sentences about it."
+   }
+  }
+ ]
+}

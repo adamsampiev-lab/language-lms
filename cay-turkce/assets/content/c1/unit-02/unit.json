@@ -1,0 +1,34 @@
+{
+ "id": "c1-u02",
+ "level": "C1",
+ "unit": 2,
+ "title": {
+  "tr": "Değişen Dünya",
+  "en": "A Changing World"
+ },
+ "summary": {
+  "en": "The garden gets Wi-Fi and a payment app, and Hatice Nine is not impressed. Deniz sends a travel diary from Madrid, Sofia lectures on nomads and mobility, and the friends argue about artificial intelligence. Describe change over time, tell travel stories in flowing sentences and make careful predictions."
+ },
+ "canDo": [
+  {
+   "en": "I can describe how things have changed using eskiden, artık, giderek and -dIkçA."
+  },
+  {
+   "en": "I can link actions in a written narrative with -(y)ArAk, -(y)Ip and -mAdAn."
+  },
+  {
+   "en": "I can discuss the benefits and risks of technology."
+  },
+  {
+   "en": "I can make careful predictions with muhtemelen, -(y)AbIlIr, -mA ihtimali and olası."
+  },
+  {
+   "en": "I can write an essay on a technology or a journey."
+  }
+ ],
+ "lessons": [
+  "c1-u02-l01",
+  "c1-u02-l02",
+  "c1-u02-l03"
+ ]
+}

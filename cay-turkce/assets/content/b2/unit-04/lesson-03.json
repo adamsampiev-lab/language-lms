@@ -1,0 +1,517 @@
+{
+ "id": "b2-u04-l03",
+ "level": "B2",
+ "unit": 4,
+ "lesson": 3,
+ "title": {
+  "tr": "Can boğazdan gelir",
+  "en": "Life comes through the throat"
+ },
+ "grammarFocus": [
+  "-DIkçA: the more …, the more / whenever",
+  "food culture and idioms"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What is a typical family meal like in your country?"
+    },
+    {
+     "en": "Do you eat alone or with others most of the time?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Explain the saying 'Can boğazdan gelir' (Life comes through the throat: people need good food)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "mutfak kültürü",
+     "en": "food culture"
+    },
+    {
+     "tr": "sofra",
+     "en": "dining table (and the meal on it)"
+    },
+    {
+     "tr": "sofraya oturmak",
+     "en": "to sit down to eat"
+    },
+    {
+     "tr": "ikram",
+     "en": "offering food"
+    },
+    {
+     "tr": "misafirperverlik",
+     "en": "hospitality"
+    },
+    {
+     "tr": "zeytinyağlı",
+     "en": "cooked in olive oil (dish)"
+    },
+    {
+     "tr": "meze",
+     "en": "meze, small dishes"
+    },
+    {
+     "tr": "kahvaltı sofrası",
+     "en": "breakfast spread"
+    },
+    {
+     "tr": "ev yemeği",
+     "en": "home cooking"
+    },
+    {
+     "tr": "hazır yemek",
+     "en": "ready meal"
+    },
+    {
+     "tr": "fast food",
+     "en": "fast food"
+    },
+    {
+     "tr": "israf",
+     "en": "waste"
+    },
+    {
+     "tr": "artık yemek",
+     "en": "leftovers"
+    },
+    {
+     "tr": "afiyet olsun",
+     "en": "enjoy your meal"
+    },
+    {
+     "tr": "ellerinize sağlık",
+     "en": "thank you for the meal (lit. health to your hands)"
+    },
+    {
+     "tr": "elinden lezzet akıyor",
+     "en": "she/he is a great cook"
+    },
+    {
+     "tr": "ağzına sağlık",
+     "en": "well said"
+    },
+    {
+     "tr": "karnı tok",
+     "en": "full"
+    },
+    {
+     "tr": "karnı aç",
+     "en": "hungry"
+    },
+    {
+     "tr": "doymak",
+     "en": "to be full"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Nar Postası özel sayı: Sofranın dili",
+    "en": "Nar Postası special issue: The language of the table"
+   },
+   "text": "Türkiye'de yemek sadece karın doyurmak değildir. Sofra bir aileyi, bir mahalleyi, hatta yabancıları bir araya getirir. Bir Türk evine misafir olduğunuzda bunu hemen anlarsınız: Siz yedikçe ev sahibi tabağınızı doldurur, \"doydum\" dedikçe \"bir tane daha\" der.\nSofrada kullanılan sözler de bu kültürü gösterir. Yemeğe başlarken \"Afiyet olsun\", yemek bitince \"Ellerinize sağlık\" denir. Çok güzel yemek yapan birine \"Elinden lezzet akıyor\" deriz. Bu sözleri kullandıkça siz de sofranın bir parçası olursunuz.\nAncak modern hayat sofrayı değiştiriyor. Araştırmalara göre şehirlerde yaşayan insanlar ortalama olarak her gün iki öğününü tek başına yiyor. İnsanlar yalnız yedikçe daha hızlı ve daha sağlıksız yiyor. Hazır yemek siparişleri arttıkça ev yemeği azalıyor.\nBir de israf meselesi var. Türkiye'de her yıl milyonlarca ton yemek çöpe gidiyor. Oysa eski sofralarda bir kural vardı: Ekmek yere düşerse öpülüp alına konur, tabakta yemek bırakılmaz. Hatice Nine'nin dediği gibi: \"Ekmeği israf ettikçe bereketi de israf edersin.\"",
+   "translation": {
+    "en": "In Türkiye food is not just about filling your stomach. The table brings together a family, a neighbourhood, even strangers. When you are a guest in a Turkish home you understand this at once: the more you eat, the more the host fills your plate; whenever you say \"I'm full\", they say \"one more\".\nThe words used at the table also show this culture. When starting a meal people say \"Afiyet olsun\", and when the meal ends \"Ellerinize sağlık\". We say \"Elinden lezzet akıyor\" (flavour flows from her hands) to someone who cooks very well. The more you use these words, the more you become part of the table.\nBut modern life is changing the table. According to research, people living in cities eat on average two of their meals alone every day. The more people eat alone, the faster and less healthily they eat. As ready-meal orders increase, home cooking decreases.\nThen there's the question of waste. In Türkiye millions of tons of food go in the bin every year. Yet at the old tables there was a rule: if bread falls on the floor, it is kissed and raised to the forehead, and no food is left on the plate. As Hatice Nine says: \"The more bread you waste, the more abundance you waste.\""
+   },
+   "glossary": [
+    {
+     "tr": "karın doyurmak",
+     "en": "to fill one's stomach"
+    },
+    {
+     "tr": "ev sahibi",
+     "en": "host"
+    },
+    {
+     "tr": "parçası",
+     "en": "part of it"
+    },
+    {
+     "tr": "ortalama",
+     "en": "on average"
+    },
+    {
+     "tr": "sipariş",
+     "en": "order"
+    },
+    {
+     "tr": "artmak",
+     "en": "to increase"
+    },
+    {
+     "tr": "azalmak",
+     "en": "to decrease"
+    },
+    {
+     "tr": "çöp",
+     "en": "rubbish, bin"
+    },
+    {
+     "tr": "mesele",
+     "en": "matter, question"
+    },
+    {
+     "tr": "oysa",
+     "en": "yet, whereas"
+    },
+    {
+     "tr": "bereket",
+     "en": "abundance, blessing"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Türk evinde misafir yedikçe ne olur?",
+      "en": "In a Turkish home, what happens the more the guest eats?"
+     },
+     "options": [
+      "Ev sahibi tabağı doldurur",
+      "Ev sahibi kızar",
+      "Yemek biter"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yemek bitince ne denir?",
+      "en": "What is said when the meal ends?"
+     },
+     "options": [
+      "Ellerinize sağlık",
+      "Afiyet olsun",
+      "Geçmiş olsun"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Araştırmalara göre şehirde yaşayanlar her gün kaç öğünü tek başına yiyor?",
+      "en": "According to research, how many meals a day do city dwellers eat alone?"
+     },
+     "options": [
+      "İki",
+      "Bir",
+      "Üç"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Eski sofralarda yere düşen ekmek çöpe atılırdı.",
+      "en": "At old tables, bread that fell on the floor was thrown away."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hazır yemek siparişleri arttıkça ne oluyor?",
+      "en": "As ready-meal orders increase, what happens?"
+     },
+     "options": [
+      "Ev yemeği azalıyor",
+      "İsraf azalıyor",
+      "İnsanlar daha sağlıklı yiyor"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "The more …, the more: -DIkçA"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Form"
+     },
+     "explanation": {
+      "en": "Verb + -dıkça / -dikçe / -dukça / -dükçe (-tıkça … after p, ç, t, k, s, ş, h, f). It means 'the more …' or 'whenever / every time …'. No person ending."
+     },
+     "table": [
+      [
+       "verb",
+       "-DIkçA",
+       "meaning"
+      ],
+      [
+       "ye-",
+       "yedikçe",
+       "the more (you) eat"
+      ],
+      [
+       "de-",
+       "dedikçe",
+       "whenever (you) say"
+      ],
+      [
+       "kullan-",
+       "kullandıkça",
+       "the more (you) use"
+      ],
+      [
+       "art-",
+       "arttıkça",
+       "as (it) increases"
+      ],
+      [
+       "iç-",
+       "içtikçe",
+       "the more (you) drink"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Siz yedikçe ev sahibi tabağınızı doldurur.",
+       "en": "The more you eat, the more the host fills your plate."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Two changes together"
+     },
+     "explanation": {
+      "en": "-dıkça often links two changes: as one thing increases, another increases or decreases."
+     },
+     "examples": [
+      {
+       "tr": "Siparişler arttıkça ev yemeği azalıyor.",
+       "en": "As orders increase, home cooking decreases."
+      },
+      {
+       "tr": "İnsanlar yalnız yedikçe daha hızlı yiyor.",
+       "en": "The more people eat alone, the faster they eat."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Whenever"
+     },
+     "explanation": {
+      "en": "With repeated actions, -dıkça means 'whenever, every time'."
+     },
+     "examples": [
+      {
+       "tr": "Bu şarkıyı duydukça seni hatırlıyorum.",
+       "en": "Whenever I hear this song I remember you."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Food phrases"
+     },
+     "explanation": {
+      "en": "Afiyet olsun (enjoy), Ellerinize sağlık (thanks for the meal), Elinize sağlık (same, to one person), Doydum (I'm full), Bir tane daha (one more)."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -DIkçA"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Türkçe konuş___ daha kolay oluyor.",
+     "options": [
+      "tukça",
+      "ınca",
+      "arak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu şarkıyı dinle___ annemi hatırlıyorum.",
+     "options": [
+      "dikçe",
+      "yerek",
+      "yince"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Fiyatlar art___ insanlar daha az alışveriş yapıyor.",
+     "options": [
+      "ınca",
+      "tıkça",
+      "arak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sen ye___ Ayşe Hanım tabağını dolduruyor.",
+     "options": [
+      "dikçe",
+      "yeceğin sırada",
+      "yince"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yemek bitince ev sahibine '___' denir.",
+     "options": [
+      "Kolay gelsin",
+      "Afiyet olsun",
+      "Ellerinize sağlık"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yemeği çöpe atmak ___ demektir.",
+     "options": [
+      "ikram",
+      "israf",
+      "bereket"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çok güzel yemek yapan biri için '___' denir.",
+     "options": [
+      "Karnı tok",
+      "Elinden lezzet akıyor",
+      "Ağzına sağlık"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The more you read, the more you learn.'"
+     },
+     "words": [
+      "okudukça",
+      "Sen",
+      "öğrenirsin",
+      "daha çok"
+     ],
+     "answer": "Sen okudukça daha çok öğrenirsin."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Can boğazdan gelir"
+     },
+     "audioFile": "media/b2-u04-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk with surprising numbers about how much and how often people eat in a lifetime. No transcript is available. Ask the student to note the numbers they hear and say what they mean."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about eating habits. Note at least two numbers you hear and what they refer to."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Table manners"
+   },
+   "task": {
+    "en": "Compare table manners and food culture in your country and in Türkiye. Use -dıkça at least twice."
+   },
+   "live": {
+    "en": "Ask: 'Sizde misafire nasıl ikram edilir?', 'Ailenle ne sıklıkla birlikte yemek yersin?', 'Yemek israfını nasıl azaltabiliriz?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "ayse",
+     "tr": "Sizde misafire nasıl ikram edilir?",
+     "modelAnswer": "Bizde de ikram önemli ama misafir 'doydum' deyince ısrar edilmez. Türkiye'de ise doydum dedikçe tabak doluyor!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Ailenle ne sıklıkla birlikte yemek yersin?",
+     "modelAnswer": "Haftada bir, pazar günleri. Büyüdükçe birlikte yemek yemek zorlaştı."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Yemek israfını nasıl azaltabiliriz?",
+     "modelAnswer": "Artık yemekleri ertesi gün yiyebiliriz. Ben de alışverişe liste yaptıkça daha az israf ediyorum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A food culture article"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an article (12–15 sentences) about food culture in your country for Nar Postası's special issue. Include a typical meal, table manners, useful phrases and one modern change. Use -dıkça, -ince and -dığı sürece."
+   },
+   "modelAnswer": "Benim ülkemde, İspanya'da, öğle yemeği günün en önemli öğünüdür ve genellikle saat iki ile dört arasında yenir. Pazar günleri bütün aile büyükannenin evinde toplanır. Sofrada ekmek hiç eksik olmaz. Yemekten sonra hemen kalkılmaz; buna 'sobremesa' denir, yani yemekten sonraki sohbet. Sohbet uzadıkça kahveler, tatlılar gelir. Ancak şehir hayatı hızlandıkça bu gelenek de değişiyor. Gençler öğle yemeğini artık ofiste, tek başına yiyor. Bence aile bir arada olduğu sürece bu güzel gelenek yaşayacak.",
+   "selfCheckList": [
+    {
+     "en": "I described a typical meal and table manners."
+    },
+    {
+     "en": "I used -dıkça at least once."
+    },
+    {
+     "en": "I mentioned one modern change."
+    },
+    {
+     "en": "My article has an introduction and a conclusion."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Learn three Turkish food idioms (e.g. 'Ağzının tadını bilmek', 'Yemeden içmeden kesilmek'). Write a sentence with each one."
+   }
+  }
+ ]
+}

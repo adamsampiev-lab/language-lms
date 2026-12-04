@@ -1,0 +1,469 @@
+{
+ "id": "c1-u07-l03",
+ "level": "C1",
+ "unit": 7,
+ "lesson": 3,
+ "title": {
+  "tr": "Hayatımızdaki sayılar",
+  "en": "Numbers in our lives"
+ },
+ "grammarFocus": [
+  "belief and doubt: -dIğInA inanmak, -sA da, -mIş gibi",
+  "superstition and culture"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you have a lucky or unlucky number?"
+    },
+    {
+     "en": "Why do people believe in superstitions even when they think they don't?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect superstitions."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "batıl inanç",
+     "en": "superstition"
+    },
+    {
+     "tr": "uğur",
+     "en": "luck"
+    },
+    {
+     "tr": "uğurlu",
+     "en": "lucky"
+    },
+    {
+     "tr": "uğursuz",
+     "en": "unlucky"
+    },
+    {
+     "tr": "şans",
+     "en": "chance, luck"
+    },
+    {
+     "tr": "kader",
+     "en": "fate"
+    },
+    {
+     "tr": "tesadüf",
+     "en": "coincidence"
+    },
+    {
+     "tr": "nazar",
+     "en": "evil eye"
+    },
+    {
+     "tr": "nazar boncuğu",
+     "en": "evil eye bead"
+    },
+    {
+     "tr": "hurafe",
+     "en": "superstition"
+    },
+    {
+     "tr": "mantık",
+     "en": "logic"
+    },
+    {
+     "tr": "bilimsel",
+     "en": "scientific"
+    },
+    {
+     "tr": "kanıt",
+     "en": "evidence"
+    },
+    {
+     "tr": "inanmak",
+     "en": "to believe"
+    },
+    {
+     "tr": "şüphe duymak",
+     "en": "to doubt"
+    },
+    {
+     "tr": "kuşkucu",
+     "en": "sceptic"
+    },
+    {
+     "tr": "geleneksel",
+     "en": "traditional"
+    },
+    {
+     "tr": "ritüel",
+     "en": "ritual"
+    },
+    {
+     "tr": "sembol",
+     "en": "symbol"
+    },
+    {
+     "tr": "kutsal",
+     "en": "sacred"
+    },
+    {
+     "tr": "yedi",
+     "en": "seven"
+    },
+    {
+     "tr": "on üç",
+     "en": "thirteen"
+    },
+    {
+     "tr": "kırk",
+     "en": "forty"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Sayıların uğuruna inanır mısınız?",
+    "en": "Do you believe in the luck of numbers?"
+   },
+   "text": "Birçok kültürde belirli sayılara özel anlamlar yüklenir. Türkçede yedi, kırk ve üç sayıları sık sık atasözlerinde ve geleneklerde karşımıza çıkar: 'Yedi kat yer' (seven layers of earth), 'Kırk yıl hatırı vardır' (a debt of forty years), 'Üç günlük dünya' (a three-day world). Batı kültürlerinde ise on üç sayısı uğursuz kabul edilir; bazı oteller on üçüncü kat yerine on dördüncü katı numaralandırır.\nBilimsel açıdan bakıldığında, bu inançların hiçbirinin kanıtı yoktur. Buna rağmen, araştırmalara göre insanların büyük bölümü en az bir batıl inanca sahiptir. Kimi bunu şaka olarak söylese de, ciddi durumlarda yine de 'ahşaba vururlar'.\nUzmanlara göre batıl inançlar belirsizlik karşısında kontrol duygusu sağlar. Bir sınavdan önce uğurlu kalemi kullanmak, kişiye sanki durumun üzerinde bir etkisi varmış gibi hissettirir. Bu nedenle inanç ile mantık çoğu zaman bir arada yaşar.",
+   "translation": {
+    "en": "In many cultures special meanings are attached to certain numbers. In Turkish the numbers seven, forty and three often appear in proverbs and traditions: 'seven layers of earth', 'a debt of forty years', 'a three-day world'. In Western cultures thirteen is considered unlucky. Some hotels number the fourteenth floor in place of the thirteenth.\nFrom a scientific point of view none of these beliefs has any evidence. Even so, according to research, a large part of people have at least one superstition. Even if some say it as a joke, in serious situations they still 'knock on wood'.\nAccording to experts, superstitions provide a sense of control in the face of uncertainty. Using a lucky pen before an exam makes a person feel as if they had some influence over the situation. For this reason belief and logic often live together."
+   },
+   "glossary": [
+    {
+     "tr": "özel anlam yüklemek",
+     "en": "to attach special meaning"
+    },
+    {
+     "tr": "hatır",
+     "en": "favour, regard"
+    },
+    {
+     "tr": "numaralandırmak",
+     "en": "to number"
+    },
+    {
+     "tr": "batıl inanç",
+     "en": "superstition"
+    },
+    {
+     "tr": "ahşaba vurmak",
+     "en": "to knock on wood"
+    },
+    {
+     "tr": "belirsizlik",
+     "en": "uncertainty"
+    },
+    {
+     "tr": "kontrol duygusu",
+     "en": "sense of control"
+    },
+    {
+     "tr": "etkisi olmak",
+     "en": "to have influence"
+    },
+    {
+     "tr": "bir arada",
+     "en": "together"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Türkçede hangi sayılar sık geçer?",
+      "en": "Which numbers appear often in Turkish?"
+     },
+     "options": [
+      "Yedi, kırk ve üç",
+      "Bir, iki, dört",
+      "Yüz ve bin"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bazı oteller neden on üçüncü katı numaralandırmaz?",
+      "en": "Why do some hotels not number a thirteenth floor?"
+     },
+     "options": [
+      "On üç uğursuz sayılır",
+      "Kat yok",
+      "Yasak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Metne göre batıl inançların bilimsel kanıtı vardır.",
+      "en": "According to the text, superstitions have scientific evidence."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Uzmanlara göre batıl inançlar ne sağlar?",
+      "en": "According to experts, what do superstitions provide?"
+     },
+     "options": [
+      "Kontrol duygusu",
+      "Şans",
+      "Para"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Belief and doubt"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "inanmak / inanılmak"
+     },
+     "explanation": {
+      "en": "-dIğInA inanmak (to believe that …), -mAsInA inanılmaktadır (it is believed that …). Negative: -mAdIğInA inanmıyorum."
+     },
+     "examples": [
+      {
+       "tr": "Yedi sayısının uğurlu olduğuna inanıyor.",
+       "en": "He believes that the number seven is lucky."
+      },
+      {
+       "tr": "Bunun şans getirdiğine inanılmaktadır.",
+       "en": "It is believed that this brings luck."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-sA da: even if / although"
+     },
+     "explanation": {
+      "en": "Verb + -sa da / -se de: 'even if / even though'. Used to concede a point."
+     },
+     "examples": [
+      {
+       "tr": "Şaka olarak söylese de ciddi durumda yine de ahşaba vurur.",
+       "en": "Though he says it as a joke, in a serious situation he still knocks on wood."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "sanki … -mIş gibi"
+     },
+     "explanation": {
+      "en": "as if. Often with a negative: sanki bir etkisi yokmuş gibi."
+     },
+     "examples": [
+      {
+       "tr": "Sanki durumun üzerinde etkisi varmış gibi hissediyor.",
+       "en": "He feels as if he had influence over the situation."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Scepticism: …-dIğI iddia edilmektedir"
+     },
+     "explanation": {
+      "en": "It is claimed that … : used to keep distance from a claim."
+     },
+     "examples": [
+      {
+       "tr": "Bunun şans getirdiği iddia edilmektedir.",
+       "en": "It is claimed that this brings luck."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: belief and doubt"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Yedi sayısının uğurlu ol___ inanıyor.",
+     "options": [
+      "duğuna",
+      "ması",
+      "maya"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Şaka olarak söyle___ ciddi durumda yine de ahşaba vurur.",
+     "options": [
+      "yince",
+      "ken",
+      "se de"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sanki bir etkisi var___ gibi hissediyor.",
+     "options": [
+      "tı",
+      "sa",
+      "mış"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bunun şans getirdiği ___ edilmektedir.",
+     "options": [
+      "rica",
+      "iddia",
+      "söz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bilimsel açıdan bakıldığında bu inancın ___ yoktur.",
+     "options": [
+      "sayısı",
+      "kanıtı",
+      "kuşkusu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kırk yıl ___ vardır, derler.",
+     "options": [
+      "ayrı",
+      "sayısı",
+      "hatırı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'It is believed that this brings luck.'"
+     },
+     "words": [
+      "şans",
+      "inanılmaktadır",
+      "Bunun",
+      "getirdiğine"
+     ],
+     "answer": "Bunun şans getirdiğine inanılmaktadır."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Sayıların uğuruna inanır mısınız?"
+     },
+     "audioFile": "media/c1-u07-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A recording about the luck of numbers and superstition. No transcript is available. Before listening, ask for the student's own superstitions. After listening, ask the student to separate what is claimed from what is evidenced. Treat claims critically."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about the luck of numbers. Note three numbers and what they supposedly mean. Write two sentences with '-dIğInA inanılmaktadır' and one with '-sA da'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Believer or sceptic?"
+   },
+   "task": {
+    "en": "Debate: 'Superstitions are harmless.' Take a position. Use belief and doubt structures."
+   },
+   "live": {
+    "en": "Take the opposite side. Ask: 'Bunun kanıtı nedir?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Batıl inançlar zararsız mı?",
+     "modelAnswer": "Çoğu zararsızdır, ama kimi insanlar önemli kararları buna göre veriyor."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Sen inanıyor musun?",
+     "modelAnswer": "Bilimsel kanıtı olmadığı için inanmıyorum. Yine de nazar boncuğunu evimden çıkarmam."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Neden?",
+     "modelAnswer": "Çünkü onu bir inanç değil, bir gelenek olarak görüyorum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An opinion on superstition"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an opinion essay (14–16 sentences): 'Batıl inançlar: zararsız gelenek mi, yanlış bilgi mi?' Use belief and doubt structures and at least three concessions with -sA da."
+   },
+   "modelAnswer": "Batıl inançlar çoğu kültürde yüzyıllardır yaşamaktadır. Bilimsel kanıtları olmasa da insanlar onlardan vazgeçmemektedir. Kimi inançların toplumsal dayanışmayı güçlendirdiği söylenmektedir. Ancak önemli kararların batıl inançlara göre verilmesi tehlikeli olabilir. Sonuç olarak, geleneğe saygı duymak ile eleştirel düşünmek birlikte yürüyebilir.",
+   "selfCheckList": [
+    {
+     "en": "I used belief and doubt structures."
+    },
+    {
+     "en": "I used -sA da at least three times."
+    },
+    {
+     "en": "My conclusion was balanced."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask three people about a superstition they know. Write three sentences with -dIğInA inanılır."
+   }
+  }
+ ]
+}

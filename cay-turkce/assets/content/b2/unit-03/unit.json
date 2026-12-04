@@ -1,0 +1,34 @@
+{
+ "id": "b2-u03",
+ "level": "B2",
+ "unit": 3,
+ "title": {
+  "tr": "Bir ömür böyle geçti",
+  "en": "A life went by like this"
+ },
+ "summary": {
+  "en": "A new baby arrives in Deniz's family and nobody can agree on a name, Deniz writes from Madrid about student life, and Murat Bey's 90-year-old mother moves in with him and Ayşe Hanım. Report what people said, asked, wanted and wished."
+ },
+ "canDo": [
+  {
+   "en": "I can report statements: … olduğunu söyledi, … geleceğini söyledi."
+  },
+  {
+   "en": "I can report questions: … gelip gelmeyeceğini sordu, … nerede olduğunu sordu."
+  },
+  {
+   "en": "I can report requests and commands: … gelmesini istedi / söyledi."
+  },
+  {
+   "en": "I can report wishes: … mutlu olmasını diledi."
+  },
+  {
+   "en": "I can talk about the stages of life: birth, youth and old age."
+  }
+ ],
+ "lessons": [
+  "b2-u03-l01",
+  "b2-u03-l02",
+  "b2-u03-l03"
+ ]
+}

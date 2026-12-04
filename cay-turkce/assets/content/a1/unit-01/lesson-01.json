@@ -1,685 +1,675 @@
 {
-  "id": "a1-u01-l01",
-  "level": "A1",
-  "unit": 1,
-  "lesson": 1,
-  "title": {
-    "tr": "Selam, ben Tom!",
-    "en": "Hi, I'm Tom!"
-  },
-  "grammarFocus": [
-    "bu / şu / o",
-    "Bu ne?",
-    "question particle mi / mı / mu / mü",
-    "değil"
-  ],
-  "estimatedMinutes": 45,
-  "sections": [
+ "id": "a1-u01-l01",
+ "level": "A1",
+ "unit": 1,
+ "lesson": 1,
+ "title": {
+  "tr": "Selam, ben Tom!",
+  "en": "Hi, I'm Tom!"
+ },
+ "grammarFocus": [
+  "bu / şu / o",
+  "Bu ne?",
+  "question particle mi / mı / mu / mü",
+  "değil"
+ ],
+ "estimatedMinutes": 45,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
     {
-      "type": "warmup",
-      "title": {
-        "en": "Warm-up"
-      },
-      "prompts": [
-        {
-          "en": "How do you say 'hello' in your language? How many languages can you say it in?"
-        },
-        {
-          "en": "Do you already know any Turkish words? (çay? simit? merhaba?)"
-        }
-      ],
-      "liveNote": {
-        "en": "Tutor: 2–3 minutes of chat. Collect any Turkish words the student knows."
-      }
+     "en": "How do you say 'hello' in your language? How many languages can you say it in?"
     },
     {
-      "type": "vocabulary",
-      "title": {
-        "en": "Words for this lesson"
-      },
-      "items": [
-        {
-          "tr": "merhaba",
-          "en": "hello"
-        },
-        {
-          "tr": "selam",
-          "en": "hi (informal)"
-        },
-        {
-          "tr": "Hoş geldiniz!",
-          "en": "Welcome!"
-        },
-        {
-          "tr": "Hoş bulduk!",
-          "en": "Thank you! (reply to 'Welcome!')"
-        },
-        {
-          "tr": "Benim adım …",
-          "en": "My name is …"
-        },
-        {
-          "tr": "Senin adın ne?",
-          "en": "What is your name?"
-        },
-        {
-          "tr": "Memnun oldum.",
-          "en": "Nice to meet you."
-        },
-        {
-          "tr": "Ben de.",
-          "en": "Me too."
-        },
-        {
-          "tr": "evet",
-          "en": "yes"
-        },
-        {
-          "tr": "hayır",
-          "en": "no"
-        },
-        {
-          "tr": "bu / şu / o",
-          "en": "this / that / that (over there)"
-        },
-        {
-          "tr": "ne?",
-          "en": "what?"
-        },
-        {
-          "tr": "kedi",
-          "en": "cat"
-        },
-        {
-          "tr": "çay",
-          "en": "tea"
-        },
-        {
-          "tr": "simit",
-          "en": "sesame bread ring"
-        },
-        {
-          "tr": "poğaça",
-          "en": "soft savoury pastry"
-        },
-        {
-          "tr": "lütfen",
-          "en": "please"
-        },
-        {
-          "tr": "teşekkürler",
-          "en": "thanks"
-        },
-        {
-          "tr": "Buyurun.",
-          "en": "Here you are."
-        },
-        {
-          "tr": "Afiyet olsun!",
-          "en": "Enjoy your meal!"
-        }
-      ]
-    },
-    {
-      "type": "roleplayDialogue",
-      "title": {
-        "tr": "Yeni müşteri",
-        "en": "A new customer"
-      },
-      "setting": {
-        "en": "Tom walks into Nar Tea Garden for the first time. Elif is working. Pamuk the cat is on a chair."
-      },
-      "lines": [
-        {
-          "speaker": "elif",
-          "tr": "Merhaba! Hoş geldiniz!",
-          "en": "Hello! Welcome!"
-        },
-        {
-          "speaker": "tom",
-          "tr": "Hoş bulduk! Merhaba.",
-          "en": "Thank you! Hello."
-        },
-        {
-          "speaker": "elif",
-          "tr": "Ben Elif. Senin adın ne?",
-          "en": "I'm Elif. What's your name?"
-        },
-        {
-          "speaker": "tom",
-          "tr": "Benim adım Tom.",
-          "en": "My name is Tom."
-        },
-        {
-          "speaker": "elif",
-          "tr": "Memnun oldum, Tom.",
-          "en": "Nice to meet you, Tom."
-        },
-        {
-          "speaker": "tom",
-          "tr": "Ben de memnun oldum.",
-          "en": "Nice to meet you too."
-        },
-        {
-          "speaker": "pamuk",
-          "tr": "Miyav!",
-          "en": "Meow!"
-        },
-        {
-          "speaker": "tom",
-          "tr": "Aa! Bu ne? Bu bir kedi mi?",
-          "en": "Oh! What's this? Is this a cat?"
-        },
-        {
-          "speaker": "elif",
-          "tr": "Evet, bu bir kedi. Onun adı Pamuk.",
-          "en": "Yes, this is a cat. Her name is Pamuk."
-        },
-        {
-          "speaker": "tom",
-          "tr": "Pamuk mu? Çok tatlı!",
-          "en": "Pamuk? So cute!"
-        },
-        {
-          "speaker": "tom",
-          "tr": "Peki, şu ne?",
-          "en": "OK, and what's that?"
-        },
-        {
-          "speaker": "elif",
-          "tr": "Şu bir simit.",
-          "en": "That's a simit."
-        },
-        {
-          "speaker": "tom",
-          "tr": "O da simit mi?",
-          "en": "Is that one a simit too?"
-        },
-        {
-          "speaker": "elif",
-          "tr": "Hayır, o simit değil. O poğaça.",
-          "en": "No, that's not a simit. That's a poğaça."
-        },
-        {
-          "speaker": "tom",
-          "tr": "Tamam! Bir çay ve bir simit, lütfen.",
-          "en": "OK! A tea and a simit, please."
-        },
-        {
-          "speaker": "elif",
-          "tr": "Buyurun. Afiyet olsun!",
-          "en": "Here you are. Enjoy!"
-        },
-        {
-          "speaker": "tom",
-          "tr": "Teşekkürler!",
-          "en": "Thanks!"
-        }
-      ],
-      "use": {
-        "live": {
-          "en": "Read the dialogue in roles: tutor and student, then swap."
-        },
-        "selfStudy": {
-          "en": "Read the dialogue aloud on your own. Tap a line to see the English."
-        }
-      }
-    },
-    {
-      "type": "quiz",
-      "title": {
-        "en": "Did you understand?"
-      },
-      "check": "automatic",
-      "items": [
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Kedinin adı ne?",
-            "en": "What is the cat's name?"
-          },
-          "options": [
-            "Elif",
-            "Pamuk",
-            "Simit"
-          ],
-          "answer": 1
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Tom: \"Bir çay ve bir …, lütfen.\"",
-            "en": "What does Tom order with his tea?"
-          },
-          "options": [
-            "poğaça",
-            "kahve",
-            "simit"
-          ],
-          "answer": 2
-        },
-        {
-          "kind": "trueFalse",
-          "statement": {
-            "tr": "Tom: \"Hoş geldiniz!\"",
-            "en": "Tom says 'Hoş geldiniz!'"
-          },
-          "answer": false,
-          "feedback": {
-            "en": "Elif says 'Hoş geldiniz!' and Tom answers 'Hoş bulduk!'"
-          }
-        },
-        {
-          "kind": "trueFalse",
-          "statement": {
-            "tr": "Pamuk bir kedi.",
-            "en": "Pamuk is a cat."
-          },
-          "answer": true
-        }
-      ]
-    },
-    {
-      "type": "grammar",
-      "title": {
-        "en": "This, that and yes/no questions"
-      },
-      "points": [
-        {
-          "heading": {
-            "en": "bu / şu / o"
-          },
-          "explanation": {
-            "en": "bu = this (near me), şu = that (near you, or something I point at), o = that over there / he / she / it. Turkish has no word for 'is' here: 'Bu çay.' = 'This is tea.' 'bir' (one) works like 'a/an'."
-          },
-          "examples": [
-            {
-              "tr": "Bu çay.",
-              "en": "This is tea."
-            },
-            {
-              "tr": "Şu bir simit.",
-              "en": "That is a simit."
-            },
-            {
-              "tr": "O Pamuk.",
-              "en": "That is Pamuk."
-            }
-          ]
-        },
-        {
-          "heading": {
-            "en": "Asking: Bu ne?"
-          },
-          "explanation": {
-            "en": "'ne' = what. Put it where the answer goes: 'Bu ne?' → 'Bu simit.'"
-          },
-          "examples": [
-            {
-              "tr": "Bu ne? – Bu çay.",
-              "en": "What's this? – It's tea."
-            }
-          ]
-        },
-        {
-          "heading": {
-            "en": "Yes/no questions: mi / mı / mu / mü"
-          },
-          "explanation": {
-            "en": "Add the question word after the word you ask about. It is written separately, but it follows the last vowel of that word (vowel harmony): e, i → mi · a, ı → mı · o, u → mu · ö, ü → mü."
-          },
-          "table": [
-            [
-              "last vowel",
-              "question word",
-              "example"
-            ],
-            [
-              "e, i",
-              "mi",
-              "Bu kedi mi?"
-            ],
-            [
-              "a, ı",
-              "mı",
-              "Bu çay mı?"
-            ],
-            [
-              "o, u",
-              "mu",
-              "O Pamuk mu?"
-            ],
-            [
-              "ö, ü",
-              "mü",
-              "Bu üzüm mü?"
-            ]
-          ]
-        },
-        {
-          "heading": {
-            "en": "Saying 'not': değil"
-          },
-          "explanation": {
-            "en": "Put 'değil' after the noun: 'Bu simit değil.' = 'This is not a simit.'"
-          },
-          "examples": [
-            {
-              "tr": "Bu kahve mi? – Hayır, bu kahve değil. Bu çay.",
-              "en": "Is this coffee? – No, this isn't coffee. It's tea."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "practice",
-      "title": {
-        "en": "Choose the right question word"
-      },
-      "check": "automatic",
-      "items": [
-        {
-          "kind": "choice",
-          "prompt": "Bu çay ___?",
-          "options": [
-            "mi",
-            "mı",
-            "mu",
-            "mü"
-          ],
-          "answer": 1
-        },
-        {
-          "kind": "choice",
-          "prompt": "Bu kedi ___?",
-          "options": [
-            "mi",
-            "mı",
-            "mu",
-            "mü"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "choice",
-          "prompt": "O Pamuk ___?",
-          "options": [
-            "mi",
-            "mı",
-            "mu",
-            "mü"
-          ],
-          "answer": 2
-        },
-        {
-          "kind": "choice",
-          "prompt": "Şu üzüm ___?",
-          "options": [
-            "mi",
-            "mı",
-            "mu",
-            "mü"
-          ],
-          "answer": 3
-        },
-        {
-          "kind": "choice",
-          "prompt": "Bu kitap ___?",
-          "options": [
-            "mi",
-            "mı",
-            "mu",
-            "mü"
-          ],
-          "answer": 1
-        },
-        {
-          "kind": "choice",
-          "prompt": "O okul ___?",
-          "options": [
-            "mi",
-            "mı",
-            "mu",
-            "mü"
-          ],
-          "answer": 2
-        },
-        {
-          "kind": "choice",
-          "prompt": "Bu simit ___?",
-          "options": [
-            "mi",
-            "mı",
-            "mu",
-            "mü"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "choice",
-          "prompt": "Şu göl ___?",
-          "options": [
-            "mi",
-            "mı",
-            "mu",
-            "mü"
-          ],
-          "answer": 3
-        },
-        {
-          "kind": "order",
-          "prompt": {
-            "en": "Put the words in order: 'This is not coffee.'"
-          },
-          "words": [
-            "değil",
-            "Bu",
-            "kahve"
-          ],
-          "answer": "Bu kahve değil."
-        }
-      ]
-    },
-    {
-      "type": "listening",
-      "title": {
-        "en": "Listen",
-        "tr": "Dinle"
-      },
-      "visibility": "liveAndSelfStudy",
-      "items": [
-        {
-          "title": {
-            "tr": "Merhaba"
-          },
-          "audioFile": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/01_sayfa_10_merhaba.mp3",
-          "internalRef": {
-            "bookPage": 10
-          },
-          "image": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/01_sayfa_10_merhaba.jpg"
-        },
-        {
-          "title": {
-            "tr": "Tanışalım"
-          },
-          "audioFile": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/02_sayfa_11_tanisalim.mp3",
-          "internalRef": {
-            "bookPage": 11
-          },
-          "image": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/02_sayfa_11_tanisalim.jpg"
-        },
-        {
-          "title": {
-            "tr": "Alfabe öğreniyorum"
-          },
-          "audioFile": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/03_sayfa_13_alfabe_ogreniyorum.mp3",
-          "internalRef": {
-            "bookPage": 13
-          },
-          "image": "01_Input/YEDİ İKLİM TÜRKÇE/YEDİ İKLİM A1 SES DOSYALARI/03_sayfa_13_alfabe_ogreniyorum.jpg"
-        }
-      ],
-      "tutorNote": {
-        "en": "Play the track and show the picture. Then talk about it together with the words from this lesson."
-      },
-      "internalSource": "Yedi İklim Türkçe A1 – © Yunus Emre Enstitüsü (used unchanged) – internal record only, never shown in the app",
-      "selfStudyNote": {
-        "en": "Listen as many times as you like. Look at the picture while you listen."
-      }
-    },
-    {
-      "type": "reading",
-      "title": {
-        "tr": "Nar Çay Bahçesi'nde kim var?",
-        "en": "Who's at Nar Tea Garden?"
-      },
-      "text": "Bu Elif. Elif garson. Bu Murat Bey. Murat Bey çok komik. O da Pamuk. Pamuk bir kedi. Pamuk siyah değil, beyaz. Pamuk çok tembel! Bu çay. Çay çok sıcak.",
-      "translation": {
-        "en": "This is Elif. Elif is a waitress. This is Murat Bey. Murat Bey is very funny. And that is Pamuk. Pamuk is a cat. Pamuk isn't black, she's white. Pamuk is very lazy! This is tea. The tea is very hot."
-      },
-      "glossary": [
-        {
-          "tr": "garson",
-          "en": "waiter / waitress"
-        },
-        {
-          "tr": "komik",
-          "en": "funny"
-        },
-        {
-          "tr": "siyah",
-          "en": "black"
-        },
-        {
-          "tr": "beyaz",
-          "en": "white"
-        },
-        {
-          "tr": "tembel",
-          "en": "lazy"
-        },
-        {
-          "tr": "sıcak",
-          "en": "hot"
-        }
-      ],
-      "questions": [
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Elif garson mu?",
-            "en": "Is Elif a waitress?"
-          },
-          "options": [
-            "Evet",
-            "Hayır"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Pamuk siyah mı?",
-            "en": "Is Pamuk black?"
-          },
-          "options": [
-            "Evet",
-            "Hayır"
-          ],
-          "answer": 1
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Çay soğuk mu?",
-            "en": "Is the tea cold?"
-          },
-          "options": [
-            "Evet, soğuk.",
-            "Hayır, sıcak."
-          ],
-          "answer": 1
-        }
-      ]
-    },
-    {
-      "type": "speaking",
-      "title": {
-        "en": "Role-play: your first visit"
-      },
-      "task": {
-        "en": "You walk into Nar Tea Garden. Greet the waiter, say your name, ask about two things on the table with 'Bu ne?' / '… mi?', and order something."
-      },
-      "live": {
-        "en": "Tutor plays Elif. Point at real objects on your desk and ask 'Bu ne?'. Swap roles once."
-      },
-      "selfStudy": {
-        "mode": "readAloud",
-        "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
-      },
-      "turns": [
-        {
-          "speaker": "elif",
-          "tr": "Merhaba! Hoş geldiniz!",
-          "modelAnswer": "Hoş bulduk! Merhaba."
-        },
-        {
-          "speaker": "elif",
-          "tr": "Ben Elif. Senin adın ne?",
-          "modelAnswer": "Benim adım … . Memnun oldum."
-        },
-        {
-          "speaker": "elif",
-          "tr": "Ben de memnun oldum. Bu menü.",
-          "modelAnswer": "Bu ne? Bu simit mi?"
-        },
-        {
-          "speaker": "elif",
-          "tr": "Hayır, o simit değil. O poğaça.",
-          "modelAnswer": "Tamam. Bir çay ve bir poğaça, lütfen."
-        },
-        {
-          "speaker": "elif",
-          "tr": "Buyurun. Afiyet olsun!",
-          "modelAnswer": "Teşekkürler!"
-        }
-      ]
-    },
-    {
-      "type": "writing",
-      "title": {
-        "en": "Write about you"
-      },
-      "check": "selfCheck",
-      "prompt": {
-        "en": "Write 3–5 short sentences. Say hello, give your name, and name two things near you (Bu …, Şu …). Add one sentence with 'değil'."
-      },
-      "modelAnswer": "Merhaba! Benim adım Anna. Memnun oldum. Bu bir kitap. Şu bir bardak çay. Bu kahve değil, çay!",
-      "selfCheckList": [
-        {
-          "en": "I said hello."
-        },
-        {
-          "en": "I wrote 'Benim adım …'."
-        },
-        {
-          "en": "I used 'bu' or 'şu' twice."
-        },
-        {
-          "en": "I used 'değil' once."
-        }
-      ]
-    },
-    {
-      "type": "homework",
-      "optional": true,
-      "title": {
-        "en": "Homework (if your tutor gives it)"
-      },
-      "task": {
-        "en": "Take photos of 5 things at home. Label each one in Turkish: 'Bu …'. Ask your tutor about one word you don't know: '… Türkçe ne?'"
-      }
+     "en": "Do you already know any Turkish words? (çay? simit? merhaba?)"
     }
-  ]
+   ],
+   "liveNote": {
+    "en": "Tutor: 2–3 minutes of chat. Collect any Turkish words the student knows."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "merhaba",
+     "en": "hello"
+    },
+    {
+     "tr": "selam",
+     "en": "hi (informal)"
+    },
+    {
+     "tr": "Hoş geldiniz!",
+     "en": "Welcome!"
+    },
+    {
+     "tr": "Hoş bulduk!",
+     "en": "Thank you! (reply to 'Welcome!')"
+    },
+    {
+     "tr": "Benim adım …",
+     "en": "My name is …"
+    },
+    {
+     "tr": "Senin adın ne?",
+     "en": "What is your name?"
+    },
+    {
+     "tr": "Memnun oldum.",
+     "en": "Nice to meet you."
+    },
+    {
+     "tr": "Ben de.",
+     "en": "Me too."
+    },
+    {
+     "tr": "evet",
+     "en": "yes"
+    },
+    {
+     "tr": "hayır",
+     "en": "no"
+    },
+    {
+     "tr": "bu / şu / o",
+     "en": "this / that / that (over there)"
+    },
+    {
+     "tr": "ne?",
+     "en": "what?"
+    },
+    {
+     "tr": "kedi",
+     "en": "cat"
+    },
+    {
+     "tr": "çay",
+     "en": "tea"
+    },
+    {
+     "tr": "simit",
+     "en": "sesame bread ring"
+    },
+    {
+     "tr": "poğaça",
+     "en": "soft savoury pastry"
+    },
+    {
+     "tr": "lütfen",
+     "en": "please"
+    },
+    {
+     "tr": "teşekkürler",
+     "en": "thanks"
+    },
+    {
+     "tr": "Buyurun.",
+     "en": "Here you are."
+    },
+    {
+     "tr": "Afiyet olsun!",
+     "en": "Enjoy your meal!"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Yeni müşteri",
+    "en": "A new customer"
+   },
+   "setting": {
+    "en": "Tom walks into Nar Tea Garden for the first time. Elif is working. Pamuk the cat is on a chair."
+   },
+   "lines": [
+    {
+     "speaker": "elif",
+     "tr": "Merhaba! Hoş geldiniz!",
+     "en": "Hello! Welcome!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Hoş bulduk! Merhaba.",
+     "en": "Thank you! Hello."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ben Elif. Senin adın ne?",
+     "en": "I'm Elif. What's your name?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Benim adım Tom.",
+     "en": "My name is Tom."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Memnun oldum, Tom.",
+     "en": "Nice to meet you, Tom."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ben de memnun oldum.",
+     "en": "Nice to meet you too."
+    },
+    {
+     "speaker": "pamuk",
+     "tr": "Miyav!",
+     "en": "Meow!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Aa! Bu ne? Bu bir kedi mi?",
+     "en": "Oh! What's this? Is this a cat?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Evet, bu bir kedi. Onun adı Pamuk.",
+     "en": "Yes, this is a cat. Her name is Pamuk."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Pamuk mu? Çok tatlı!",
+     "en": "Pamuk? So cute!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Peki, şu ne?",
+     "en": "OK, and what's that?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Şu bir simit.",
+     "en": "That's a simit."
+    },
+    {
+     "speaker": "tom",
+     "tr": "O da simit mi?",
+     "en": "Is that one a simit too?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Hayır, o simit değil. O poğaça.",
+     "en": "No, that's not a simit. That's a poğaça."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Tamam! Bir çay ve bir simit, lütfen.",
+     "en": "OK! A tea and a simit, please."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Buyurun. Afiyet olsun!",
+     "en": "Here you are. Enjoy!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Teşekkürler!",
+     "en": "Thanks!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kedinin adı ne?",
+      "en": "What is the cat's name?"
+     },
+     "options": [
+      "Elif",
+      "Pamuk",
+      "Simit"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom: \"Bir çay ve bir …, lütfen.\"",
+      "en": "What does Tom order with his tea?"
+     },
+     "options": [
+      "poğaça",
+      "kahve",
+      "simit"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom: \"Hoş geldiniz!\"",
+      "en": "Tom says 'Hoş geldiniz!'"
+     },
+     "answer": false,
+     "feedback": {
+      "en": "Elif says 'Hoş geldiniz!' and Tom answers 'Hoş bulduk!'"
+     }
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Pamuk bir kedi.",
+      "en": "Pamuk is a cat."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "This, that and yes/no questions"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "bu / şu / o"
+     },
+     "explanation": {
+      "en": "bu = this (near me), şu = that (near you, or something I point at), o = that over there / he / she / it. Turkish has no word for 'is' here: 'Bu çay.' = 'This is tea.' 'bir' (one) works like 'a/an'."
+     },
+     "examples": [
+      {
+       "tr": "Bu çay.",
+       "en": "This is tea."
+      },
+      {
+       "tr": "Şu bir simit.",
+       "en": "That is a simit."
+      },
+      {
+       "tr": "O Pamuk.",
+       "en": "That is Pamuk."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Asking: Bu ne?"
+     },
+     "explanation": {
+      "en": "'ne' = what. Put it where the answer goes: 'Bu ne?' → 'Bu simit.'"
+     },
+     "examples": [
+      {
+       "tr": "Bu ne? – Bu çay.",
+       "en": "What's this? – It's tea."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Yes/no questions: mi / mı / mu / mü"
+     },
+     "explanation": {
+      "en": "Add the question word after the word you ask about. It is written separately, but it follows the last vowel of that word (vowel harmony): e, i → mi · a, ı → mı · o, u → mu · ö, ü → mü."
+     },
+     "table": [
+      [
+       "last vowel",
+       "question word",
+       "example"
+      ],
+      [
+       "e, i",
+       "mi",
+       "Bu kedi mi?"
+      ],
+      [
+       "a, ı",
+       "mı",
+       "Bu çay mı?"
+      ],
+      [
+       "o, u",
+       "mu",
+       "O Pamuk mu?"
+      ],
+      [
+       "ö, ü",
+       "mü",
+       "Bu üzüm mü?"
+      ]
+     ]
+    },
+    {
+     "heading": {
+      "en": "Saying 'not': değil"
+     },
+     "explanation": {
+      "en": "Put 'değil' after the noun: 'Bu simit değil.' = 'This is not a simit.'"
+     },
+     "examples": [
+      {
+       "tr": "Bu kahve mi? – Hayır, bu kahve değil. Bu çay.",
+       "en": "Is this coffee? – No, this isn't coffee. It's tea."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Choose the right question word"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bu çay ___?",
+     "options": [
+      "mi",
+      "mı",
+      "mu",
+      "mü"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu kedi ___?",
+     "options": [
+      "mi",
+      "mı",
+      "mu",
+      "mü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "O Pamuk ___?",
+     "options": [
+      "mi",
+      "mı",
+      "mu",
+      "mü"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Şu üzüm ___?",
+     "options": [
+      "mi",
+      "mı",
+      "mu",
+      "mü"
+     ],
+     "answer": 3
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu kitap ___?",
+     "options": [
+      "mi",
+      "mı",
+      "mu",
+      "mü"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "O okul ___?",
+     "options": [
+      "mi",
+      "mı",
+      "mu",
+      "mü"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu simit ___?",
+     "options": [
+      "mi",
+      "mı",
+      "mu",
+      "mü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Şu göl ___?",
+     "options": [
+      "mi",
+      "mı",
+      "mu",
+      "mü"
+     ],
+     "answer": 3
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'This is not coffee.'"
+     },
+     "words": [
+      "değil",
+      "Bu",
+      "kahve"
+     ],
+     "answer": "Bu kahve değil."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Merhaba"
+     },
+     "audioFile": "media/a1-u01-l01-t1.mp3",
+     "image": "media/a1-u01-l01-t1.jpg"
+    },
+    {
+     "title": {
+      "tr": "Tanışalım"
+     },
+     "audioFile": "media/a1-u01-l01-t2.mp3",
+     "image": "media/a1-u01-l01-t2.jpg"
+    },
+    {
+     "title": {
+      "tr": "Alfabe öğreniyorum"
+     },
+     "audioFile": "media/a1-u01-l01-t3.mp3",
+     "image": "media/a1-u01-l01-t3.jpg"
+    }
+   ],
+   "tutorNote": {
+    "en": "Play the track and show the picture. Then talk about it together with the words from this lesson."
+   },
+   "selfStudyNote": {
+    "en": "Listen as many times as you like. Look at the picture while you listen."
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Nar Çay Bahçesi'nde kim var?",
+    "en": "Who's at Nar Tea Garden?"
+   },
+   "text": "Bu Elif. Elif garson. Bu Murat Bey. Murat Bey çok komik. O da Pamuk. Pamuk bir kedi. Pamuk siyah değil, beyaz. Pamuk çok tembel! Bu çay. Çay çok sıcak.",
+   "translation": {
+    "en": "This is Elif. Elif is a waitress. This is Murat Bey. Murat Bey is very funny. And that is Pamuk. Pamuk is a cat. Pamuk isn't black, she's white. Pamuk is very lazy! This is tea. The tea is very hot."
+   },
+   "glossary": [
+    {
+     "tr": "garson",
+     "en": "waiter / waitress"
+    },
+    {
+     "tr": "komik",
+     "en": "funny"
+    },
+    {
+     "tr": "siyah",
+     "en": "black"
+    },
+    {
+     "tr": "beyaz",
+     "en": "white"
+    },
+    {
+     "tr": "tembel",
+     "en": "lazy"
+    },
+    {
+     "tr": "sıcak",
+     "en": "hot"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif garson mu?",
+      "en": "Is Elif a waitress?"
+     },
+     "options": [
+      "Evet",
+      "Hayır"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pamuk siyah mı?",
+      "en": "Is Pamuk black?"
+     },
+     "options": [
+      "Evet",
+      "Hayır"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çay soğuk mu?",
+      "en": "Is the tea cold?"
+     },
+     "options": [
+      "Evet, soğuk.",
+      "Hayır, sıcak."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Role-play: your first visit"
+   },
+   "task": {
+    "en": "You walk into Nar Tea Garden. Greet the waiter, say your name, ask about two things on the table with 'Bu ne?' / '… mi?', and order something."
+   },
+   "live": {
+    "en": "Tutor plays Elif. Point at real objects on your desk and ask 'Bu ne?'. Swap roles once."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "elif",
+     "tr": "Merhaba! Hoş geldiniz!",
+     "modelAnswer": "Hoş bulduk! Merhaba."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ben Elif. Senin adın ne?",
+     "modelAnswer": "Benim adım … . Memnun oldum."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ben de memnun oldum. Bu menü.",
+     "modelAnswer": "Bu ne? Bu simit mi?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Hayır, o simit değil. O poğaça.",
+     "modelAnswer": "Tamam. Bir çay ve bir poğaça, lütfen."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Buyurun. Afiyet olsun!",
+     "modelAnswer": "Teşekkürler!"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Write about you"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 3–5 short sentences. Say hello, give your name, and name two things near you (Bu …, Şu …). Add one sentence with 'değil'."
+   },
+   "modelAnswer": "Merhaba! Benim adım Anna. Memnun oldum. Bu bir kitap. Şu bir bardak çay. Bu kahve değil, çay!",
+   "selfCheckList": [
+    {
+     "en": "I said hello."
+    },
+    {
+     "en": "I wrote 'Benim adım …'."
+    },
+    {
+     "en": "I used 'bu' or 'şu' twice."
+    },
+    {
+     "en": "I used 'değil' once."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Take photos of 5 things at home. Label each one in Turkish: 'Bu …'. Ask your tutor about one word you don't know: '… Türkçe ne?'"
+   }
+  }
+ ]
 }

@@ -1,0 +1,460 @@
+{
+ "id": "c1-u05-l02",
+ "level": "C1",
+ "unit": 5,
+ "lesson": 2,
+ "title": {
+  "tr": "Medeniyetler",
+  "en": "Civilizations"
+ },
+ "grammarFocus": [
+  "deduction about the past: -mIş olmalI, anlaşılan, görünüşe göre",
+  "describing a civilization"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which ancient civilization interests you most?"
+    },
+    {
+     "en": "How do we know about people who left no writing?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Discuss sources of knowledge about the past."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "medeniyet",
+     "en": "civilization"
+    },
+    {
+     "tr": "uygarlık",
+     "en": "civilization"
+    },
+    {
+     "tr": "kalıntı",
+     "en": "remains"
+    },
+    {
+     "tr": "kazı",
+     "en": "excavation"
+    },
+    {
+     "tr": "arkeolog",
+     "en": "archaeologist"
+    },
+    {
+     "tr": "piramit",
+     "en": "pyramid"
+    },
+    {
+     "tr": "tapınak",
+     "en": "temple"
+    },
+    {
+     "tr": "takvim",
+     "en": "calendar"
+    },
+    {
+     "tr": "astronomi",
+     "en": "astronomy"
+    },
+    {
+     "tr": "rakam",
+     "en": "numeral"
+    },
+    {
+     "tr": "gizemli",
+     "en": "mysterious"
+    },
+    {
+     "tr": "çöküş",
+     "en": "collapse"
+    },
+    {
+     "tr": "kuraklık",
+     "en": "drought"
+    },
+    {
+     "tr": "savaş",
+     "en": "war"
+    },
+    {
+     "tr": "terk etmek",
+     "en": "to abandon"
+    },
+    {
+     "tr": "ormanlık",
+     "en": "forested"
+    },
+    {
+     "tr": "anlaşılan",
+     "en": "apparently"
+    },
+    {
+     "tr": "görünüşe göre",
+     "en": "it seems"
+    },
+    {
+     "tr": "belli ki",
+     "en": "evidently"
+    },
+    {
+     "tr": "tahmin etmek",
+     "en": "to guess"
+    },
+    {
+     "tr": "kanıt",
+     "en": "evidence"
+    },
+    {
+     "tr": "çıkarım yapmak",
+     "en": "to draw an inference"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "\"Maya\" deyince akla ne gelir?",
+    "en": "What comes to mind at 'Maya'?"
+   },
+   "text": "Orta Amerika'nın yağmur ormanlarında, bin yıl önce piramitler, tapınaklar ve gözlemevleri inşa eden Mayalar, tarihin en gizemli uygarlıklarından biridir. Takvimleri, astronomi bilgileri ve sıfır kavramına yaklaşımlarıyla dikkat çekerler.\nMayaların büyük şehirleri dokuzuncu yüzyıldan itibaren terk edilmeye başlamıştır. Arkeologlar bu çöküşün nedenini hâlâ tartışmaktadır. Bazıları uzun süren bir kuraklığın etkili olduğunu düşünür. Anlaşılan, tarımın bozulması nüfusu şehirleri bırakmaya zorlamıştır. Başka araştırmacılara göre ise sürekli savaşlar devletlerin gücünü tüketmiş olmalıdır.\nŞehirlerin kalıntılarında bulunan yazıtlar, Maya yöneticilerinin gökyüzünü izleyerek tören tarihleri belirlediğini göstermektedir. Görünüşe göre astronomi, bir bilim olmanın yanı sıra bir siyasi araçtı.\nBugün hâlâ milyonlarca Maya torunu bölgede yaşamakta ve dillerini konuşmaktadır. Bu nedenle uygarlık tamamen yok olmamış, dönüşmüştür.",
+   "translation": {
+    "en": "In the rainforests of Central America the Maya, who built pyramids, temples and observatories a thousand years ago, are one of the most mysterious civilizations in history. They attract attention for their calendar, their knowledge of astronomy and their approach to the concept of zero.\nThe great cities of the Maya began to be abandoned from the ninth century. Archaeologists still debate the cause of this collapse. Some think a long drought was effective. Apparently the deterioration of agriculture forced the population to leave the cities. According to other researchers constant wars must have exhausted the strength of the states.\nThe inscriptions found in the remains of the cities show that Maya rulers determined ceremony dates by observing the sky. It seems astronomy was not only a science but also a political tool.\nToday millions of descendants of the Maya still live in the region and speak their languages. For this reason the civilization has not completely died out, it has transformed."
+   },
+   "glossary": [
+    {
+     "tr": "gözlemevi",
+     "en": "observatory"
+    },
+    {
+     "tr": "sıfır",
+     "en": "zero"
+    },
+    {
+     "tr": "yaklaşım",
+     "en": "approach"
+    },
+    {
+     "tr": "tartışmak",
+     "en": "to debate"
+    },
+    {
+     "tr": "tarım",
+     "en": "agriculture"
+    },
+    {
+     "tr": "bozulmak",
+     "en": "to deteriorate"
+    },
+    {
+     "tr": "tüketmek",
+     "en": "to exhaust"
+    },
+    {
+     "tr": "tören",
+     "en": "ceremony"
+    },
+    {
+     "tr": "siyasi",
+     "en": "political"
+    },
+    {
+     "tr": "dönüşmek",
+     "en": "to transform"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Metne göre Mayalar nerede yaşamıştır?",
+      "en": "According to the text, where did the Maya live?"
+     },
+     "options": [
+      "Orta Amerika'nın yağmur ormanlarında",
+      "Mısır'da",
+      "Çin'de"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çöküşün olası bir nedeni nedir?",
+      "en": "What is one possible cause of the collapse?"
+     },
+     "options": [
+      "Uzun süren kuraklık",
+      "Büyük bir deprem",
+      "Salgın"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Mayaların torunları artık hiç kalmamıştır.",
+      "en": "There are no descendants of the Maya left."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Metne göre astronomi Mayalar için neydi?",
+      "en": "According to the text, what was astronomy for the Maya?"
+     },
+     "options": [
+      "Bilim ve siyasi araç",
+      "Sadece eğlence",
+      "Sadece din"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Deduction about the past"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-mIş olmalI: it must have …"
+     },
+     "explanation": {
+      "en": "Verb + -mış / -miş + olmalı. Strong deduction about the past from evidence."
+     },
+     "examples": [
+      {
+       "tr": "Savaşlar devletlerin gücünü tüketmiş olmalı.",
+       "en": "Wars must have exhausted the strength of the states."
+      },
+      {
+       "tr": "O şehir terk edilmiş olmalı.",
+       "en": "That city must have been abandoned."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Evidential adverbs"
+     },
+     "explanation": {
+      "en": "anlaşılan, görünüşe göre, belli ki, herhâlde, sanırım. They signal inference, not fact."
+     },
+     "examples": [
+      {
+       "tr": "Anlaşılan, tarım bozulmuş.",
+       "en": "Apparently agriculture deteriorated."
+      },
+      {
+       "tr": "Görünüşe göre astronomi siyasi bir araçmış.",
+       "en": "It seems astronomy was a political tool."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mIş + -(y)mIş: reported past"
+     },
+     "explanation": {
+      "en": "Verb + -mış + -(y)mış: 'it is said / reportedly it was'. Often seen in legends and uncertain accounts."
+     },
+     "examples": [
+      {
+       "tr": "Çok eski bir şehirmiş.",
+       "en": "It was reportedly a very old city."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: deduction"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Savaş devleti zayıflat___ olmalı.",
+     "options": [
+      "tı",
+      "mış",
+      "acak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "___ kuraklık etkili olmuş.",
+     "options": [
+      "Anlaşılan",
+      "Çünkü",
+      "Ne zaman"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "O şehir terk edil___ olmalı.",
+     "options": [
+      "ecek",
+      "miş",
+      "dikçe"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Görünüşe ___ tarım bozulmuş.",
+     "options": [
+      "göre",
+      "için",
+      "kadar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çok eski bir şehir___.",
+     "options": [
+      "tir",
+      "ti",
+      "miş"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kanıt yoksa kesin konuşmak yerine ___ demek daha doğru.",
+     "options": [
+      "kesinlikle",
+      "asla",
+      "muhtemelen"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'It must have been a long war.'"
+     },
+     "words": [
+      "savaş",
+      "olmalı",
+      "uzun",
+      "bir",
+      "sürmüş"
+     ],
+     "answer": "Uzun bir savaş sürmüş olmalı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Maya medeniyeti"
+     },
+     "audioFile": "media/c1-u05-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about the Maya civilization. No transcript is available. Before listening, ask what the student knows about the Maya. After listening, list claims that are facts and claims that are inferences."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about the Maya. Note three facts and two inferences. Write one inference with '-mIş olmalI' and one with 'anlaşılan'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A historical mystery"
+   },
+   "task": {
+    "en": "Present a historical or archaeological mystery. Give the evidence and offer two possible explanations with deduction forms."
+   },
+   "live": {
+    "en": "Ask: 'Kanıt nedir?', 'Başka açıklama olabilir mi?'. Check deduction forms."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Hangi gizemi anlatacaksın?",
+     "modelAnswer": "Kayıp Roanoke kolonisini anlatacağım. Bütün köy bir gecede ortadan kaybolmuş."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ne olmuş olabilir?",
+     "modelAnswer": "Anlaşılan, yerliler ve kolonistler birleşmiş olmalı. Başka bir ihtimal de kıtlıktır."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kesin bir kanıt var mı?",
+     "modelAnswer": "Hayır, bu nedenle kesin konuşmak mümkün değil."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A civilization portrait"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short portrait (12–14 sentences) of a civilization. Describe achievements, collapse and legacy, using deduction forms for uncertain points."
+   },
+   "modelAnswer": "Hititler, Anadolu'da üç bin beş yüz yıl önce büyük bir devlet kurmuştur. Başkentleri Hattuşa'da bulunan tabletlerden öğrendiğimize göre yönetim biçimleri oldukça gelişmişti. Devletin çöküşü hâlâ tartışılmaktadır. Anlaşılan, deniz kavimlerinin saldırıları ve kuraklık birlikte etkili olmuştur. Bugün Hitit kalıntıları Çorum'da gezilebilir.",
+   "selfCheckList": [
+    {
+     "en": "I used evidence and deduction forms."
+    },
+    {
+     "en": "I described achievement, collapse and legacy."
+    },
+    {
+     "en": "I wrote in a formal register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Choose an ancient site in Türkiye. Write six sentences about it, with at least two deduction forms."
+   }
+  }
+ ]
+}

@@ -1,0 +1,482 @@
+{
+ "id": "c1-u08-l02",
+ "level": "C1",
+ "unit": 8,
+ "lesson": 2,
+ "title": {
+  "tr": "Kişiliğin anahtarı: el yazısı",
+  "en": "The key to personality: handwriting"
+ },
+ "grammarFocus": [
+  "critical evaluation: iddia edilmektedir, kanıtı yoktur, -mIş gibi görünmek",
+  "popular beliefs versus science"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you think your handwriting says something about you?"
+    },
+    {
+     "en": "Which popular beliefs about personality have you heard (zodiac signs, handwriting, birth order)?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect popular beliefs. Make clear that this lesson looks at claims critically."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "el yazısı",
+     "en": "handwriting"
+    },
+    {
+     "tr": "imza",
+     "en": "signature"
+    },
+    {
+     "tr": "yazı analizi",
+     "en": "handwriting analysis"
+    },
+    {
+     "tr": "grafoloji",
+     "en": "graphology"
+    },
+    {
+     "tr": "karalama",
+     "en": "doodle, scribble"
+    },
+    {
+     "tr": "eğim",
+     "en": "slant"
+    },
+    {
+     "tr": "bastırmak",
+     "en": "to press down"
+    },
+    {
+     "tr": "harf boyutu",
+     "en": "letter size"
+    },
+    {
+     "tr": "satır",
+     "en": "line"
+    },
+    {
+     "tr": "boşluk",
+     "en": "gap"
+    },
+    {
+     "tr": "iddia",
+     "en": "claim"
+    },
+    {
+     "tr": "kanıt",
+     "en": "evidence"
+    },
+    {
+     "tr": "çürütmek",
+     "en": "to refute"
+    },
+    {
+     "tr": "kanıtlamak",
+     "en": "to prove"
+    },
+    {
+     "tr": "bilimsel",
+     "en": "scientific"
+    },
+    {
+     "tr": "şüpheci",
+     "en": "sceptical"
+    },
+    {
+     "tr": "yanıltıcı",
+     "en": "misleading"
+    },
+    {
+     "tr": "genelleme",
+     "en": "generalisation"
+    },
+    {
+     "tr": "önyargı",
+     "en": "prejudice"
+    },
+    {
+     "tr": "çıkarım",
+     "en": "inference"
+    },
+    {
+     "tr": "rastlantı",
+     "en": "coincidence"
+    },
+    {
+     "tr": "ilk bakışta",
+     "en": "at first glance"
+    },
+    {
+     "tr": "kesin",
+     "en": "certain"
+    },
+    {
+     "tr": "temkinli",
+     "en": "cautious"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "El yazısı analizi",
+    "en": "Handwriting analysis"
+   },
+   "text": "El yazısı analizi, yani grafoloji, kişinin yazısına bakarak karakteri hakkında bilgi edinilebileceğini iddia eder. Sağa yatık yazıyı dışa dönük, sola yatık yazıyı içe kapanık kişilerle ilişkilendirir. Kâğıda güçlü bastıran kişinin kararlı, hafif bastıranın ise duyarlı olduğu öne sürülür.\nAncak bilimsel araştırmalar bu iddiaları desteklememektedir. Kontrollü deneylerde, grafologların bir kişinin karakterini yazısından tahmin etme başarısı, tesadüfen elde edilecek sonuçtan farklı çıkmamıştır. Yazının eğimi, boyutu veya baskısı; öğrenilen yazı stili, kalem türü ve o anki yorgunluk gibi pek çok etkene bağlıdır.\nBuna rağmen el yazısı tamamen anlamsız değildir. Doktorlar, bazı hastalıkların erken belirtilerini yazıdaki değişikliklerde fark edebilir. Ayrıca imza, hukuki açıdan kişiyi doğrulamak için kullanılır. Yani yazı karakteri değil, bazı durumlarda sağlık durumunu ve kimliği anlatabilir.\nSonuç olarak, el yazısı analizini eğlenceli bir sohbet konusu olarak görmek makul olsa da, işe alım veya önemli bir karar için kullanmak yanıltıcıdır.",
+   "translation": {
+    "en": "Handwriting analysis, that is graphology, claims that information about a person's character can be obtained by looking at their writing. It associates right-slanting writing with extroverts and left-slanting writing with introverts. It is put forward that a person who presses hard on the paper is decisive and one who presses lightly is sensitive.\nHowever, scientific research does not support these claims. In controlled experiments the success of graphologists at predicting a person's character from writing was no different from results that would be obtained by chance. The slant, size or pressure of handwriting depends on many factors such as the learned writing style, pen type and fatigue at the time.\nEven so handwriting is not completely meaningless. Doctors may notice early signs of some illnesses in changes in handwriting. Also, a signature is used legally to verify a person. That is, in some cases writing can tell health condition and identity, not character.\nIn conclusion, though seeing handwriting analysis as a fun topic of conversation is reasonable, using it for hiring or an important decision is misleading."
+   },
+   "glossary": [
+    {
+     "tr": "iddia etmek",
+     "en": "to claim"
+    },
+    {
+     "tr": "ilişkilendirmek",
+     "en": "to associate"
+    },
+    {
+     "tr": "dışa dönük",
+     "en": "extrovert"
+    },
+    {
+     "tr": "içe kapanık",
+     "en": "introvert"
+    },
+    {
+     "tr": "öne sürmek",
+     "en": "to put forward"
+    },
+    {
+     "tr": "kontrollü deney",
+     "en": "controlled experiment"
+    },
+    {
+     "tr": "tesadüfen",
+     "en": "by chance"
+    },
+    {
+     "tr": "etken",
+     "en": "factor"
+    },
+    {
+     "tr": "doğrulamak",
+     "en": "to verify"
+    },
+    {
+     "tr": "makul",
+     "en": "reasonable"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Grafoloji ne iddia eder?",
+      "en": "What does graphology claim?"
+     },
+     "options": [
+      "Yazıdan karakter okunabileceğini",
+      "Yazının hızlı olması gerektiğini",
+      "Kalemin pahalı olması gerektiğini"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kontrollü deneyler ne göstermiştir?",
+      "en": "What have controlled experiments shown?"
+     },
+     "options": [
+      "Başarı tesadüfî sonuçtan farklı değildir",
+      "Grafologlar çok başarılıdır",
+      "Yazı değişmez"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Yazar el yazısı analizini işe alımda kullanmayı öneriyor.",
+      "en": "The author recommends using handwriting analysis in hiring."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "El yazısı hangi durumlarda yararlı bilgi verebilir?",
+      "en": "In which cases can handwriting give useful information?"
+     },
+     "options": [
+      "Sağlık belirtilerinde ve kimlik doğrulamada",
+      "Zekâ ölçümünde",
+      "İş bulmada"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Evaluating claims critically"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Distancing from a claim"
+     },
+     "explanation": {
+      "en": "… iddia edilmektedir (it is claimed), … öne sürülmektedir (it is put forward), … söylenmektedir (it is said). These show the writer does not take responsibility for the claim."
+     },
+     "examples": [
+      {
+       "tr": "Karakterin yazıdan okunabileceği iddia edilir.",
+       "en": "It is claimed that character can be read from handwriting."
+      },
+      {
+       "tr": "Bu yöntemin işe yaradığı öne sürülür.",
+       "en": "It is put forward that this method works."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Challenging evidence"
+     },
+     "explanation": {
+      "en": "bilimsel kanıtı yoktur, … desteklenmemektedir, … tesadüften farklı değildir, … yanıltıcıdır."
+     },
+     "examples": [
+      {
+       "tr": "Bu iddialar bilimsel araştırmalarla desteklenmemektedir.",
+       "en": "These claims are not supported by scientific research."
+      },
+      {
+       "tr": "Sonuçlar tesadüften farklı değildir.",
+       "en": "The results are no different from chance."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mIş gibi görünmek"
+     },
+     "explanation": {
+      "en": "to seem as if: yararlıymış gibi görünür. Warns that appearance and reality may differ."
+     },
+     "examples": [
+      {
+       "tr": "Yöntem etkiliymiş gibi görünür ama kanıtı yoktur.",
+       "en": "The method seems effective but there is no evidence."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Balanced concession: -sA da … "
+     },
+     "explanation": {
+      "en": "-sA da … -dIr / yine de: 'Even if … still …'. Concede a small truth, then reject the big claim."
+     },
+     "examples": [
+      {
+       "tr": "Eğlenceli olsa da güvenilir değildir.",
+       "en": "Although it is fun, it is not reliable."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: critical language"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Karakterin yazıdan oku___ iddia edilir.",
+     "options": [
+      "nabileceği",
+      "nur",
+      "mak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu yöntemin işe yaradığı öne ___.",
+     "options": [
+      "sürsün",
+      "sürülür",
+      "sürer"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu iddialar araştırmalarla destekle___.",
+     "options": [
+      "nmemektedir",
+      "miyor",
+      "mez"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sonuçlar tesadüf___ farklı değildir.",
+     "options": [
+      "le",
+      "e",
+      "ten"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Eğlenceli ___ güvenilir değildir.",
+     "options": [
+      "oldukça",
+      "ancak",
+      "olsa da"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yöntem etkili___ gibi görünür.",
+     "options": [
+      "ymiş",
+      "dir",
+      "miş"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'There is no scientific evidence for this claim.'"
+     },
+     "words": [
+      "iddianın",
+      "yoktur",
+      "bilimsel",
+      "Bu",
+      "kanıtı"
+     ],
+     "answer": "Bu iddianın bilimsel kanıtı yoktur."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Karalamalar ve karakter tahlili"
+     },
+     "audioFile": "media/c1-u08-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A recording about doodles and character analysis. No transcript is available. This is a popular-belief topic: treat the claims critically and tell the student explicitly that doodle analysis has no scientific support. Before listening, ask whether the student doodles. After listening, ask which claims could be tested and how."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk on doodles and personality. Note three claims. For each, write one sentence using 'iddia edilmektedir' and one using 'bilimsel kanıtı yoktur'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Is it true?"
+   },
+   "task": {
+    "en": "Take a popular belief (zodiac, handwriting, birth order). Present the claim, the evidence, and your judgement."
+   },
+   "live": {
+    "en": "Play a believer. Ask: 'Ama benim için işe yarıyor!'. Push for evidence-based language."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "elif",
+     "tr": "Hangi inancı değerlendireceksin?",
+     "modelAnswer": "Burçlara göre kişilik analizini değerlendireceğim. Burçların insan karakterini belirlediği iddia edilir."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Kanıt var mı?",
+     "modelAnswer": "Araştırmalar bu iddiayı desteklememektedir. Sonuçlar tesadüften farklı değildir."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ama eğlenceli, değil mi?",
+     "modelAnswer": "Eğlenceli olsa da önemli kararları buna göre vermek yanıltıcıdır."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A critical review"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a critical review (14–16 sentences) of a popular belief about personality. State the claim, the evidence, the counter-evidence and your conclusion."
+   },
+   "modelAnswer": "Doğum sırasının kişiliği belirlediği sıkça iddia edilir. İlk çocuğun sorumlu, ortanca çocuğun uyumlu, en küçük çocuğun ise eğlenceli olduğu öne sürülür. Ancak geniş kapsamlı araştırmalar bu iddiayı güçlü biçimde desteklememektedir. Sonuçlar, aileden aileye çok değişmektedir. Dolayısıyla doğum sırasını kişiliğin anahtarı olarak görmek yanıltıcıdır. Yine de bu inancın bir sohbet konusu olarak eğlenceli olduğu kabul edilmelidir.",
+   "selfCheckList": [
+    {
+     "en": "I stated the claim and the evidence."
+    },
+    {
+     "en": "I used distancing and challenging expressions."
+    },
+    {
+     "en": "I gave a balanced conclusion."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find a popular belief in a magazine or on a website. Write six sentences evaluating it, using at least three expressions from this lesson."
+   }
+  }
+ ]
+}

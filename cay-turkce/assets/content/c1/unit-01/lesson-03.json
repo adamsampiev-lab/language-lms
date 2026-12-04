@@ -1,0 +1,478 @@
+{
+ "id": "c1-u01-l03",
+ "level": "C1",
+ "unit": 1,
+ "lesson": 3,
+ "title": {
+  "tr": "Sağlıklı yaşam için spor",
+  "en": "Sport for a healthy life"
+ },
+ "grammarFocus": [
+  "nominalisation: -mAk, -mA, -(y)Iş; abstract nouns -lIk",
+  "arguing a case with evidence"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How much exercise do you do in a week?"
+    },
+    {
+     "en": "Is it fair that some people have more access to sport than others?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Discuss access, cost and motivation. Note any structures to reuse."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "egzersiz",
+     "en": "exercise"
+    },
+    {
+     "tr": "kondisyon",
+     "en": "fitness"
+    },
+    {
+     "tr": "kas",
+     "en": "muscle"
+    },
+    {
+     "tr": "kalp damar sağlığı",
+     "en": "cardiovascular health"
+    },
+    {
+     "tr": "kan basıncı",
+     "en": "blood pressure"
+    },
+    {
+     "tr": "kolesterol",
+     "en": "cholesterol"
+    },
+    {
+     "tr": "obezite",
+     "en": "obesity"
+    },
+    {
+     "tr": "stres",
+     "en": "stress"
+    },
+    {
+     "tr": "zihinsel sağlık",
+     "en": "mental health"
+    },
+    {
+     "tr": "uyku düzeni",
+     "en": "sleep pattern"
+    },
+    {
+     "tr": "endorfin",
+     "en": "endorphin"
+    },
+    {
+     "tr": "bağışıklık",
+     "en": "immunity"
+    },
+    {
+     "tr": "yarar",
+     "en": "benefit"
+    },
+    {
+     "tr": "zarar",
+     "en": "harm"
+    },
+    {
+     "tr": "aşırı",
+     "en": "excessive"
+    },
+    {
+     "tr": "ölçülü",
+     "en": "moderate"
+    },
+    {
+     "tr": "düzenli",
+     "en": "regular"
+    },
+    {
+     "tr": "süreklilik",
+     "en": "continuity"
+    },
+    {
+     "tr": "sakatlık",
+     "en": "injury"
+    },
+    {
+     "tr": "sağlıklı yaşam",
+     "en": "healthy living"
+    },
+    {
+     "tr": "hareketsizlik",
+     "en": "inactivity"
+    },
+    {
+     "tr": "sedanter",
+     "en": "sedentary"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Egzersiz neden bu kadar yararlı?",
+    "en": "Why is exercise so beneficial?"
+   },
+   "text": "Düzenli egzersizin yararları bugün tartışma götürmez bir gerçektir. Haftada en az yüz elli dakika orta tempolu hareketin, kalp ve damar hastalıkları riskini belirgin biçimde azalttığı bilimsel çalışmalarla ortaya konmuştur. Hareketsizlik ise yalnızca bedensel değil, zihinsel sağlığı da olumsuz etkilemektedir.\nEgzersizin en az bilinen yararlarından biri uykuya etkisidir. Düzenli spor yapan bireylerin daha çabuk uykuya daldığı ve daha derin uyuduğu gözlemlenmiştir. Bunun yanı sıra, fiziksel aktivite sırasında salgılanan endorfin hormonu ruh hâlini iyileştirmekte, stresle başa çıkma becerisini artırmaktadır.\nAncak her şeyde olduğu gibi, egzersizde de ölçü önemlidir. Aşırı antrenman, yeterli dinlenme olmaksızın sürdürüldüğünde bağışıklık sistemini zayıflatabilir ve sakatlık riskini yükseltebilir. Uzmanlar, özellikle yeni başlayanların aşamalı bir program izlemesini önermektedir.\nSonuç olarak, spor bir lüks değil, sağlıklı yaşamın temel koşullarından biridir. Önemli olan, sürekliliği sağlamak ve kendi bedenimize uygun bir tempo bulmaktır.",
+   "translation": {
+    "en": "The benefits of regular exercise are today an indisputable fact. It has been shown by scientific studies that at least a hundred and fifty minutes of moderate-pace movement a week significantly reduces the risk of heart and vascular disease. Inactivity, on the other hand, negatively affects not only physical but also mental health.\nOne of the least-known benefits of exercise is its effect on sleep. It has been observed that people who do sport regularly fall asleep faster and sleep more deeply. In addition, the hormone endorphin released during physical activity improves mood and increases the ability to cope with stress.\nBut as with everything, moderation matters in exercise too. Excessive training, when continued without enough rest, can weaken the immune system and raise the risk of injury. Experts recommend that beginners in particular follow a gradual programme.\nIn conclusion, sport is not a luxury but one of the basic conditions of healthy living. What matters is to ensure continuity and find a pace suited to our own body."
+   },
+   "glossary": [
+    {
+     "tr": "tartışma götürmez",
+     "en": "indisputable"
+    },
+    {
+     "tr": "orta tempolu",
+     "en": "moderate-paced"
+    },
+    {
+     "tr": "belirgin biçimde",
+     "en": "markedly"
+    },
+    {
+     "tr": "ortaya koymak",
+     "en": "to demonstrate"
+    },
+    {
+     "tr": "gözlemlemek",
+     "en": "to observe"
+    },
+    {
+     "tr": "salgılanmak",
+     "en": "to be secreted"
+    },
+    {
+     "tr": "başa çıkmak",
+     "en": "to cope with"
+    },
+    {
+     "tr": "ölçü",
+     "en": "moderation, measure"
+    },
+    {
+     "tr": "aşamalı",
+     "en": "gradual"
+    },
+    {
+     "tr": "koşul",
+     "en": "condition"
+    },
+    {
+     "tr": "lüks",
+     "en": "luxury"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Metne göre haftada en az ne kadar hareket önerilir?",
+      "en": "According to the text, how much movement is recommended per week?"
+     },
+     "options": [
+      "Yüz elli dakika",
+      "On dakika",
+      "Beş saat"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Endorfin hormonu ne yapar?",
+      "en": "What does the hormone endorphin do?"
+     },
+     "options": [
+      "Ruh hâlini iyileştirir ve stresle başa çıkmayı kolaylaştırır",
+      "Kasları büyütür",
+      "Uykuyu azaltır"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Metne göre aşırı antrenman her zaman yararlıdır.",
+      "en": "According to the text, excessive training is always beneficial."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Metnin sonucu nedir?",
+      "en": "What is the conclusion of the text?"
+     },
+     "options": [
+      "Spor sağlıklı yaşamın temel koşullarından biridir",
+      "Spor bir lükstür",
+      "Spor sadece gençler içindir"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Nominalisation and formal argument"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Verbal nouns: -mAk, -mA, -(y)Iş"
+     },
+     "explanation": {
+      "en": "Turkish formal writing turns verbs into nouns: egzersiz yapmak (to exercise) → egzersiz yapma alışkanlığı (the habit of exercising); düzenli yürüyüş (a regular walk) from yürümek."
+     },
+     "examples": [
+      {
+       "tr": "Spor yapmak önemlidir.",
+       "en": "Doing sport is important."
+      },
+      {
+       "tr": "Spor yapma alışkanlığı çocukluktan başlar.",
+       "en": "The habit of doing sport starts in childhood."
+      },
+      {
+       "tr": "Koşuş biçimi önemlidir.",
+       "en": "The way one runs is important."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-lIk: abstract nouns"
+     },
+     "explanation": {
+      "en": "-lık / -lik / -luk / -lük makes abstract nouns: sağlık (health), hareketsizlik (inactivity), süreklilik (continuity), yararlılık (usefulness)."
+     },
+     "examples": [
+      {
+       "tr": "Hareketsizlik zararlıdır.",
+       "en": "Inactivity is harmful."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Argument structure"
+     },
+     "explanation": {
+      "en": "Opening claim → evidence (… ortaya konmuştur, … gözlemlenmiştir) → counter-point (ancak, öte yandan) → conclusion (sonuç olarak, özetle)."
+     },
+     "examples": [
+      {
+       "tr": "Ancak her şeyde olduğu gibi egzersizde de ölçü önemlidir.",
+       "en": "But as with everything, moderation matters in exercise too."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Passive for scientific evidence"
+     },
+     "explanation": {
+      "en": "… ortaya konmuştur (has been shown), … gözlemlenmiştir (has been observed), … kanıtlanmıştır (has been proven)."
+     },
+     "examples": [
+      {
+       "tr": "Bunun sağlığa yararı kanıtlanmıştır.",
+       "en": "Its benefit to health has been proven."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: nominalisation"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Düzenli spor yap___ alışkanlığı kazanmak zordur.",
+     "options": [
+      "yış",
+      "mak",
+      "ma"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hareket___ birçok hastalığı tetikler.",
+     "options": [
+      "ler",
+      "lik",
+      "sizlik"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bunun sağlığa yararı bilimsel olarak ___.",
+     "options": [
+      "kanıtlatır",
+      "kanıtlar",
+      "kanıtlanmıştır"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Egzersiz uykuyu iyileştirir; ___ stresi azaltır.",
+     "options": [
+      "çünkü",
+      "nitekim",
+      "ayrıca"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sağlıklı bir yaşam için ___ spor yapmak gerekir.",
+     "options": [
+      "aşırı",
+      "hareketsiz",
+      "düzenli"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sürekli oturan kişilere ___ denir.",
+     "options": [
+      "aşamalı",
+      "ölçülü",
+      "sedanter"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The habit of doing sport starts in childhood.'"
+     },
+     "words": [
+      "alışkanlığı",
+      "Spor",
+      "yapma",
+      "çocuklukta",
+      "başlar"
+     ],
+     "answer": "Spor yapma alışkanlığı çocuklukta başlar."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Sporcular nasıl beslenir?"
+     },
+     "audioFile": "media/c1-u01-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about what athletes eat. No transcript is available. Before listening, ask the student what they think an athlete eats before a race. After listening, compare with a normal diet. Treat advice critically; it is general information, not medical advice."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about athletes' nutrition. Note at least three recommendations. Do they apply to ordinary people too? Why or why not?"
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Sport for all"
+   },
+   "task": {
+    "en": "Argue for or against this statement: 'Sport should be compulsory at school until the age of 18.' Use nominalisation, evidence phrases and a conclusion."
+   },
+   "live": {
+    "en": "Take the opposite side and ask for evidence ('Bunu hangi araştırma gösteriyor?'). Push for formal connectors."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "can",
+     "tr": "Spor okulda zorunlu olmalı mı?",
+     "modelAnswer": "Bence evet. Gençlerin hareketsizlik nedeniyle yaşadığı sorunlar artmaktadır."
+    },
+    {
+     "speaker": "can",
+     "tr": "Ama bazı çocuklar spordan nefret ediyor.",
+     "modelAnswer": "Haklısınız, ancak zorunluluk yalnızca yarış değil, yürüyüş ya da dans gibi seçenekleri de kapsamalıdır."
+    },
+    {
+     "speaker": "can",
+     "tr": "Sonuç olarak ne öneriyorsun?",
+     "modelAnswer": "Okullarda çeşitli spor dalları sunulmalı ve her çocuk kendi uygun olanını seçebilmelidir."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An opinion article"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an opinion article (14–16 sentences): 'Spor bir lüks müdür?' Use an argument structure (claim, evidence, counter-point, conclusion), nominalisation and at least four formal connectors."
+   },
+   "modelAnswer": "Spor bir lüks müdür? Birçok kişiye göre spor, yalnızca zamanı ve parası olanların yapabildiği bir etkinliktir. Oysa bilimsel çalışmalar, düzenli hareketin kalp sağlığından ruh sağlığına kadar pek çok alanda yararlı olduğunu ortaya koymuştur. Üstelik spor yapma alışkanlığı çocuklukta kazanıldığında ömür boyu sürmektedir. Ancak kimi şehirlerde park, spor salonu ve güvenli yürüyüş yolu bulunmaması, herkesin spor yapmasını zorlaştırmaktadır. Bu nedenle sorun bireylerden çok altyapıyla ilgilidir. Sonuç olarak spor, her insanın ulaşabilmesi gereken temel bir haktır.",
+   "selfCheckList": [
+    {
+     "en": "I used a clear argument structure."
+    },
+    {
+     "en": "I used nominalisation (-ma, -mak, -lık)."
+    },
+    {
+     "en": "I used at least four formal connectors."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Interview two people about their exercise habits. Summarise the results in five formal sentences, e.g. 'Katılımcıların çoğu haftada iki kez spor yapmaktadır.'"
+   }
+  }
+ ]
+}

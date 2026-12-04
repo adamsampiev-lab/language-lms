@@ -1,0 +1,475 @@
+{
+ "id": "c1-u03-l03",
+ "level": "C1",
+ "unit": 3,
+ "lesson": 3,
+ "title": {
+  "tr": "Hayalden mecaza",
+  "en": "From imagination to metaphor"
+ },
+ "grammarFocus": [
+  "figurative comparison: -cAsInA, -mIşçAsInA, sanki … gibi",
+  "literary expression in writing"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which sentence from a book or film has stayed with you?"
+    },
+    {
+     "en": "Do you write letters by hand? Why or why not?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Discuss handwritten letters and memorable lines."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "mecaz",
+     "en": "metaphor"
+    },
+    {
+     "tr": "benzetme",
+     "en": "simile"
+    },
+    {
+     "tr": "kişileştirme",
+     "en": "personification"
+    },
+    {
+     "tr": "abartma",
+     "en": "hyperbole"
+    },
+    {
+     "tr": "imge",
+     "en": "image, symbol"
+    },
+    {
+     "tr": "üslup",
+     "en": "style"
+    },
+    {
+     "tr": "duygu",
+     "en": "emotion"
+    },
+    {
+     "tr": "özlem",
+     "en": "longing"
+    },
+    {
+     "tr": "hasret",
+     "en": "yearning"
+    },
+    {
+     "tr": "sitem",
+     "en": "reproach"
+    },
+    {
+     "tr": "aşk mektubu",
+     "en": "love letter"
+    },
+    {
+     "tr": "sevgili",
+     "en": "beloved"
+    },
+    {
+     "tr": "bekleyiş",
+     "en": "waiting"
+    },
+    {
+     "tr": "gönül",
+     "en": "heart"
+    },
+    {
+     "tr": "kalbi çarpmak",
+     "en": "for the heart to beat"
+    },
+    {
+     "tr": "yüreği yanmak",
+     "en": "to be burning with grief"
+    },
+    {
+     "tr": "gözyaşı",
+     "en": "tear"
+    },
+    {
+     "tr": "içtenlik",
+     "en": "sincerity"
+    },
+    {
+     "tr": "sanki",
+     "en": "as if"
+    },
+    {
+     "tr": "âdeta",
+     "en": "almost, as if"
+    },
+    {
+     "tr": "neredeyse",
+     "en": "nearly"
+    },
+    {
+     "tr": "adeta",
+     "en": "virtually"
+    },
+    {
+     "tr": "hayalperest",
+     "en": "dreamer"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Çatı katındaki mektuplar",
+    "en": "The letters in the loft"
+   },
+   "text": "Nar Çay Bahçesi'nin çatı katını temizlerken Tom, eski bir sandığın içinde sararmış bir mektup destesi buldu. Üzerinde 'Gülizar'a' yazan zarflar bir şerit ile bağlanmıştı.\nMektupların ilkinde şöyle yazıyordu: 'Seni düşünürken zaman durmuş gibi oluyor. Sanki saatler bahçedeki ağaçlarda asılı kalmış, rüzgâr onları sallamıyor. Senden gelen her kelime, kurak bir toprağa yağan yağmur gibi.'\nTom, mektupları büyük bir dikkatle okudu. Bir yerde yazar şöyle diyordu: 'Gözlerim yolunda, sanki kapı çalacakmışçasına her akşam pencereye bakıyorum.' Başka bir mektupta ise: 'Beni görmeye gelmediğin için sitem etmiyorum, ama çiçekler bile seni sormaya başladı.'\nTom bu satırların yüz yıl önce yazılmış olduğunu hissederek içeri indi ve mektupları Hatice Hanım'a gösterdi. Hatice Hanım gözlüğünü takıp ilk sayfaya baktı, uzun süre bir şey söylemedi. Sonra bir fısıltıyla, âdeta bir sırrı paylaşırcasına, 'Bu benim annem,' dedi.",
+   "translation": {
+    "en": "While cleaning the loft of the Nar Tea Garden, Tom found a bundle of yellowed letters in an old chest. Envelopes marked 'To Gülizar' were tied with a ribbon.\nIn the first letter it said: 'When I think of you it is as though time stops. It is as if the hours are hung on the trees of the garden and the wind does not sway them. Every word from you is like rain on dry earth.'\nTom read the letters with great care. In one place the writer said: 'My eyes are on the road, every evening I look at the window as though the door will knock.' In another letter: 'I am not reproaching you for not coming to see me, but even the flowers have started asking after you.'\nTom, feeling that these lines had been written a hundred years ago, went downstairs and showed the letters to Hatice Hanım. Hatice Hanım put on her glasses and looked at the first page and said nothing for a long time. Then in a whisper, as if sharing a secret, she said: 'This is my mother.'"
+   },
+   "glossary": [
+    {
+     "tr": "çatı katı",
+     "en": "loft"
+    },
+    {
+     "tr": "sandık",
+     "en": "chest"
+    },
+    {
+     "tr": "sararmak",
+     "en": "to yellow"
+    },
+    {
+     "tr": "deste",
+     "en": "bundle"
+    },
+    {
+     "tr": "şerit",
+     "en": "ribbon"
+    },
+    {
+     "tr": "kurak",
+     "en": "dry"
+    },
+    {
+     "tr": "asılı kalmak",
+     "en": "to stay hanging"
+    },
+    {
+     "tr": "sallamak",
+     "en": "to sway"
+    },
+    {
+     "tr": "sitem etmek",
+     "en": "to reproach"
+    },
+    {
+     "tr": "fısıltı",
+     "en": "whisper"
+    },
+    {
+     "tr": "sır",
+     "en": "secret"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom mektupları nerede buldu?",
+      "en": "Where did Tom find the letters?"
+     },
+     "options": [
+      "Çatı katındaki eski bir sandıkta",
+      "Bahçedeki kutuda",
+      "Kütüphanede"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Mektup yazarı sevgilisinin sözlerini neye benzetiyor?",
+      "en": "What does the letter writer compare the beloved's words to?"
+     },
+     "options": [
+      "Kurak topraklara yağan yağmura",
+      "Güneşe",
+      "Rüzgâra"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Mektuplar yüz yıl önce yazılmamıştı.",
+      "en": "The letters were not written a hundred years ago."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Hanım mektupları görünce ne dedi?",
+      "en": "What did Hatice Hanım say when she saw the letters?"
+     },
+     "options": [
+      "Bu benim annem",
+      "Bunları at",
+      "Bunlar kimin?"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Figurative comparison"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Simile with gibi, sanki, âdeta"
+     },
+     "explanation": {
+      "en": "X gibi (like X). sanki … gibi (as if). âdeta / neredeyse (almost). The verb often takes -mIş or -(y)AcAk before gibi."
+     },
+     "examples": [
+      {
+       "tr": "Zaman durmuş gibi.",
+       "en": "As if time had stopped."
+      },
+      {
+       "tr": "Sanki saatler asılı kalmış.",
+       "en": "It is as if the hours stayed hanging."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mIşçAsInA / -(y)AcAkmIşçAsInA"
+     },
+     "explanation": {
+      "en": "Verb + -mışçasına: 'as though having done'. Verb + -acakmışçasına: 'as though about to do'. Used in literary writing."
+     },
+     "examples": [
+      {
+       "tr": "Kapı çalacakmışçasına pencereye baktı.",
+       "en": "He looked at the window as though the door were about to knock."
+      },
+      {
+       "tr": "Bir sırrı paylaşırcasına fısıldadı.",
+       "en": "She whispered as if sharing a secret."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-cAsInA with aorist (-(I)rcAsInA)"
+     },
+     "explanation": {
+      "en": "Verb stem + aorist + -casına: 'as if doing'. Compact, literary form."
+     },
+     "examples": [
+      {
+       "tr": "Ağlarcasına güldü.",
+       "en": "He laughed as if crying."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Metaphor and personification"
+     },
+     "explanation": {
+      "en": "Giving human qualities to things: 'çiçekler bile seni sormaya başladı' (even the flowers started asking after you). Metaphor says one thing is another: 'Gönül bir bahçedir'."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: figurative language"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Zaman dur___ gibi oldu.",
+     "options": [
+      "muş",
+      "ur",
+      "acak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kapı çal___ pencereye baktı.",
+     "options": [
+      "dığı için",
+      "ıp",
+      "acakmışçasına"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ağla___ güldü.",
+     "options": [
+      "madan",
+      "rcasına",
+      "yarak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "___ kuşlar bile üzgün.",
+     "options": [
+      "Çünkü",
+      "Fakat",
+      "Sanki"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Saatler bahçedeki ağaçlara ___ kalmış.",
+     "options": [
+      "asılı",
+      "çıplak",
+      "uzak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "'Gönül bir bahçedir' cümlesinde ___ vardır.",
+     "options": [
+      "fiil",
+      "sorun",
+      "mecaz"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'As if time had stopped.'"
+     },
+     "words": [
+      "durmuş",
+      "gibi",
+      "Sanki",
+      "zaman"
+     ],
+     "answer": "Sanki zaman durmuş gibi."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Aşk mektupları"
+     },
+     "audioFile": "media/c1-u03-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A reading or talk about love letters. No transcript is available. Before listening, ask whether the student has ever written or received a love letter. Note the emotional vocabulary and any metaphors. This may involve real writers: do not add names in our own materials."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a piece on love letters. Note three metaphors or similes. Write two of your own in Turkish with 'sanki … gibi' and '-cAsInA'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A metaphor workshop"
+   },
+   "task": {
+    "en": "Describe an emotion (longing, joy, jealousy, nostalgia) using at least three similes or metaphors."
+   },
+   "live": {
+    "en": "Give an emotion. Ask: 'Bu duygu neye benzer?'. Encourage original comparisons."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Özlem neye benzer?",
+     "modelAnswer": "Özlem, sanki içimde sessizce büyüyen bir ağaç gibi. Her gün biraz daha gölgesi genişliyor."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Peki sevinç?",
+     "modelAnswer": "Sevinç, ağlarcasına gülmek gibi. İçime sığmıyor."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kıskançlık ne?",
+     "modelAnswer": "Kıskançlık, bir bahçede yalnızca bir çiçeğin kurumasını izlemekmiş gibi. Sessiz ama acı verici."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A short love letter"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a love letter (10–12 sentences) from a fictional character to another. Use at least three similes with gibi / sanki, one -mIşçAsInA or -cAsInA form and one personification."
+   },
+   "modelAnswer": "Sevgili Gülizar, bugün pencereden bakarken bahçe sanki seni arıyormuş gibi sessizdi. Çiçekler sanki senin adımlarını bekliyormuşçasına başlarını kaldırdı. Senden bir haber gelmediği için içimde bir yağmur gibi sessiz bir hüzün birikiyor. Gel de bu bahçe yeniden konuşsun.",
+   "selfCheckList": [
+    {
+     "en": "I used at least three similes."
+    },
+    {
+     "en": "I used -mIşçAsInA or -cAsInA."
+    },
+    {
+     "en": "I used personification at least once."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find a Turkish poem or lyric you like. Underline each simile and metaphor and write a short note on what they express."
+   }
+  }
+ ]
+}

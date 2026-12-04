@@ -1,0 +1,455 @@
+{
+ "id": "c1-u06-l02",
+ "level": "C1",
+ "unit": 6,
+ "lesson": 2,
+ "title": {
+  "tr": "Sempozyum günleri",
+  "en": "Symposium days"
+ },
+ "grammarFocus": [
+  "ceremonial speech: sayın, değerli, … -mAktAn onur duyarım",
+  "formal passive and impersonal forms"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What makes an opening speech memorable?"
+    },
+    {
+     "en": "Have you ever had to speak in front of an audience?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect public-speaking experiences."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "açılış konuşması",
+     "en": "opening speech"
+    },
+    {
+     "tr": "teşekkür",
+     "en": "thanks"
+    },
+    {
+     "tr": "hoş geldiniz",
+     "en": "welcome"
+    },
+    {
+     "tr": "saygıdeğer",
+     "en": "esteemed"
+    },
+    {
+     "tr": "değerli",
+     "en": "valued"
+    },
+    {
+     "tr": "sayın",
+     "en": "dear"
+    },
+    {
+     "tr": "misafir",
+     "en": "guest"
+    },
+    {
+     "tr": "ev sahipliği",
+     "en": "hosting"
+    },
+    {
+     "tr": "bu vesileyle",
+     "en": "on this occasion"
+    },
+    {
+     "tr": "onur duymak",
+     "en": "to be honoured"
+    },
+    {
+     "tr": "gayret",
+     "en": "effort"
+    },
+    {
+     "tr": "katkı",
+     "en": "contribution"
+    },
+    {
+     "tr": "verimli",
+     "en": "productive"
+    },
+    {
+     "tr": "ümit etmek",
+     "en": "to hope"
+    },
+    {
+     "tr": "temenni etmek",
+     "en": "to wish"
+    },
+    {
+     "tr": "oturumu açmak",
+     "en": "to open the session"
+    },
+    {
+     "tr": "sözü vermek",
+     "en": "to give the floor"
+    },
+    {
+     "tr": "kapanış",
+     "en": "closing"
+    },
+    {
+     "tr": "sonuç bildirgesi",
+     "en": "final declaration"
+    },
+    {
+     "tr": "dilek",
+     "en": "wish"
+    },
+    {
+     "tr": "başarılar dilerim",
+     "en": "I wish you success"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Açılış konuşması",
+    "en": "The opening speech"
+   },
+   "text": "Sayın Rektörüm, değerli konuklar, saygıdeğer katılımcılar,\nHepinizi Yabancı Dil Olarak Türkçe Öğretimi Sempozyumu'na hoş geldiniz diyerek selamlıyorum. Bu yıl on ikinci kez düzenlenen sempozyumumuza otuz farklı ülkeden araştırmacı katılmaktadır; bu, Türkçenin dünyadaki ilgisinin bir göstergesidir.\nÜç gün boyunca on dört oturumda, seksen bildiri sunulacaktır. Konular, çocuklara Türkçe öğretiminden yapay zekânın dil öğretimindeki yerine kadar geniş bir yelpazeyi kapsamaktadır. Bu bildirilerin tamamı yayımlanacak ve bilim dünyasının hizmetine sunulacaktır.\nBu sempozyumun gerçekleşmesinde emeği geçen düzenleme kuruluna, bilimsel kurula ve gönüllü öğrencilerimize teşekkür etmeyi bir borç bilirim. Sempozyumun hepimiz için verimli geçmesini diler, saygılar sunarım.",
+   "translation": {
+    "en": "Dear Rector, esteemed guests, valued participants,\nI greet you all by saying welcome to the Teaching Turkish as a Foreign Language Symposium. Researchers from thirty different countries are taking part in our symposium, organised for the twelfth time this year. This is an indicator of the world's interest in Turkish.\nOver three days in fourteen sessions, eighty papers will be presented. The subjects cover a wide range from teaching Turkish to children to the place of artificial intelligence in language teaching. All these papers will be published and offered to the service of the scientific community.\nI consider it a duty to thank the organising committee, the scientific committee and our volunteer students whose efforts contributed to this symposium. I wish that the symposium will be productive for us all and I present my respects."
+   },
+   "glossary": [
+    {
+     "tr": "selamlamak",
+     "en": "to greet"
+    },
+    {
+     "tr": "gösterge",
+     "en": "indicator"
+    },
+    {
+     "tr": "yelpaze",
+     "en": "range"
+    },
+    {
+     "tr": "kapsamak",
+     "en": "to cover"
+    },
+    {
+     "tr": "yayımlamak",
+     "en": "to publish"
+    },
+    {
+     "tr": "emeği geçmek",
+     "en": "to contribute effort"
+    },
+    {
+     "tr": "borç bilmek",
+     "en": "to consider it a duty"
+    },
+    {
+     "tr": "gönüllü",
+     "en": "volunteer"
+    },
+    {
+     "tr": "sunmak",
+     "en": "to present"
+    },
+    {
+     "tr": "verimli",
+     "en": "productive"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sempozyum bu yıl kaçıncı kez düzenleniyor?",
+      "en": "How many times has the symposium been organised this year?"
+     },
+     "options": [
+      "On ikinci",
+      "Birinci",
+      "Yirminci"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kaç ülkeden araştırmacı katılıyor?",
+      "en": "From how many countries are researchers taking part?"
+     },
+     "options": [
+      "Otuz",
+      "On",
+      "Yüz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Bildirilerin hiçbiri yayımlanmayacak.",
+      "en": "None of the papers will be published."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Konuşmacı kimlere teşekkür ediyor?",
+      "en": "Whom does the speaker thank?"
+     },
+     "options": [
+      "Düzenleme kurulu, bilimsel kurul ve gönüllülere",
+      "Sadece rektöre",
+      "Yalnızca konuklara"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Ceremonial register"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Address formulas"
+     },
+     "explanation": {
+      "en": "Sayın (dear), değerli (valued), saygıdeğer (esteemed), muhterem (venerable). Ordered by rank: Sayın Rektörüm, değerli konuklar, saygıdeğer katılımcılar."
+     }
+    },
+    {
+     "heading": {
+      "en": "-mAktAn onur duyarım / -mAyI borç bilirim"
+     },
+     "explanation": {
+      "en": "'I am honoured to' / 'I consider it a duty to'. Verbal noun in ablative / accusative."
+     },
+     "examples": [
+      {
+       "tr": "Sizlerle birlikte olmaktan onur duyarım.",
+       "en": "I am honoured to be with you."
+      },
+      {
+       "tr": "Teşekkür etmeyi borç bilirim.",
+       "en": "I consider it a duty to thank."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Formal passive and impersonal"
+     },
+     "explanation": {
+      "en": "-ılmaktadır, -ılacaktır, -ılmıştır: used for programmes and announcements."
+     },
+     "examples": [
+      {
+       "tr": "Seksen bildiri sunulacaktır.",
+       "en": "Eighty papers will be presented."
+      },
+      {
+       "tr": "Bildiriler yayımlanacaktır.",
+       "en": "The papers will be published."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Good wishes"
+     },
+     "explanation": {
+      "en": "… diler, saygılar sunarım. … temenni ederim. … ümit ederim."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: ceremonial"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Sizlerle birlikte ol___ onur duyarım.",
+     "options": [
+      "mayı",
+      "mak",
+      "maktan"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bildiriler yayımla___.",
+     "options": [
+      "dık",
+      "nacaktır",
+      "mış"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "___ konuklar, hoş geldiniz.",
+     "options": [
+      "Değerli",
+      "Sevgili",
+      "Canım"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Teşekkür etmeyi ___ bilirim.",
+     "options": [
+      "borç",
+      "para",
+      "ilgi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sempozyumun verimli geçmesini ___.",
+     "options": [
+      "ister",
+      "diler",
+      "yer"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Programda kırk bildiri ___.",
+     "options": [
+      "sunuyoruz",
+      "sunun",
+      "sunulacaktır"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The papers will be published.'"
+     },
+     "words": [
+      "yayımlanacaktır",
+      "Bildiriler"
+     ],
+     "answer": "Bildiriler yayımlanacaktır."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "VI. Dünya Dili Türkçe Sempozyumu açılış konuşması"
+     },
+     "audioFile": "media/c1-u06-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "An opening speech at a Turkish symposium. No transcript is available. This is a real event; do not add names in our own materials. Before listening, ask what the student expects from an opening speech. After listening, ask them to identify formulas of address, thanks and wishes."
+   },
+   "selfStudyNote": {
+    "en": "Listen to an opening speech. Note the address formulas, two thanks and one wish. Rewrite two sentences into a short speech of your own."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "An opening speech"
+   },
+   "task": {
+    "en": "Give a one-minute welcome speech for an imaginary event. Use address formulas, thanks and good wishes."
+   },
+   "live": {
+    "en": "Play the audience. Ask: 'Konuşmanız kimlere?', then give feedback on register."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "murat",
+     "tr": "Sayın konuklar, hoş geldiniz.",
+     "modelAnswer": "Değerli konuklar, bu akşam bahçemizde sizleri ağırlamaktan onur duyuyorum."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Etkinliğin amacı nedir?",
+     "modelAnswer": "Bu akşamın amacı, kültürümüzü ortak bir sofrada paylaşmaktır."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Peki kapanış sözü?",
+     "modelAnswer": "Hepinize iyi akşamlar diler, saygılar sunarım."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A welcome speech"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short welcome speech (10–12 sentences) for a conference or a graduation ceremony. Use address formulas, formal passive, thanks and good wishes."
+   },
+   "modelAnswer": "Sayın misafirler, değerli öğrencilerimiz, bu mezuniyet töreninde sizleri aramızda görmekten onur duyuyorum. Bugün altmış öğrencimize diploma verilecektir. Bu başarıda emeği geçen bütün öğretmenlerimize teşekkür etmeyi borç bilirim. Hepinize başarılar diler, saygılar sunarım.",
+   "selfCheckList": [
+    {
+     "en": "I used address formulas."
+    },
+    {
+     "en": "I used formal passive forms."
+    },
+    {
+     "en": "I included thanks and good wishes."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write the opening paragraph of a speech for a school or company event, using at least five formulas from this lesson."
+   }
+  }
+ ]
+}

@@ -1,0 +1,518 @@
+{
+ "id": "b2-u03-l02",
+ "level": "B2",
+ "unit": 3,
+ "lesson": 2,
+ "title": {
+  "tr": "Kimse beni anlamıyor!",
+  "en": "Nobody understands me!"
+ },
+ "grammarFocus": [
+  "indirect questions: -(y)Ip -mAdIğInI / -(y)AcAğInI sormak, question words",
+  "reported requests: -mAsInI istemek / söylemek"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What were the biggest problems of your student years?"
+    },
+    {
+     "en": "Who did you go to when you had a problem as a young person?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Make a list of student problems with the student (money, housing, exams, loneliness)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "üniversiteli",
+     "en": "university student"
+    },
+    {
+     "tr": "yurt",
+     "en": "dormitory"
+    },
+    {
+     "tr": "ev arkadaşı",
+     "en": "flatmate"
+    },
+    {
+     "tr": "barınma",
+     "en": "housing"
+    },
+    {
+     "tr": "burs",
+     "en": "scholarship, grant"
+    },
+    {
+     "tr": "kredi",
+     "en": "student loan"
+    },
+    {
+     "tr": "ders yükü",
+     "en": "workload"
+    },
+    {
+     "tr": "not kaygısı",
+     "en": "grade anxiety"
+    },
+    {
+     "tr": "sınav stresi",
+     "en": "exam stress"
+    },
+    {
+     "tr": "yalnızlık",
+     "en": "loneliness"
+    },
+    {
+     "tr": "çekingenlik",
+     "en": "shyness"
+    },
+    {
+     "tr": "uyum sorunu",
+     "en": "adjustment problem"
+    },
+    {
+     "tr": "danışman",
+     "en": "adviser"
+    },
+    {
+     "tr": "psikolojik destek",
+     "en": "psychological support"
+    },
+    {
+     "tr": "istihdam",
+     "en": "employment"
+    },
+    {
+     "tr": "mezuniyet",
+     "en": "graduation"
+    },
+    {
+     "tr": "gelecek kaygısı",
+     "en": "worry about the future"
+    },
+    {
+     "tr": "rehberlik",
+     "en": "guidance"
+    },
+    {
+     "tr": "kendini ifade etmek",
+     "en": "to express oneself"
+    },
+    {
+     "tr": "anlaşılmak",
+     "en": "to be understood"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Madrid'den mektup",
+    "en": "A letter from Madrid"
+   },
+   "text": "Sevgili Sofia,\nMadrid'e geleli iki ay oldu. Annen bana her sabah iyi uyuyup uyumadığımı soruyor ve her akşam bir şey yiyip yemediğimi kontrol ediyor. Ona çok teşekkür ediyorum ama ilk ay çok zordu.\nİlk hafta danışmanım ders seçimimi cuma gününe kadar yapmamı istedi. Hangi derslerin Türkiye'de sayılacağını bilmiyordum. Eskişehir'deki hocama e-posta yazıp bu derslerin denk olup olmadığını sordum. Hocam iki hafta cevap vermedi!\nSonra dil sorunu başladı. Derste profesör bir şey sorduğunda ne dediğini anlıyordum ama cevap veremiyordum. Bir gün profesör bana neden hiç konuşmadığımı sordu. Çekingen olduğumu, hata yapmaktan korktuğumu söyledim. Profesör hata yapmanın öğrenmenin bir parçası olduğunu söyledi ve her derste bir soru sormamı istedi.\nŞimdi her derste en az bir soru soruyorum. Geçen hafta bir arkadaşım Türkiye'de üniversitelerin nasıl olduğunu sordu ve ben yirmi dakika İspanyolca konuştum!\nAnnen sana çok selam söyledi ve düğüne ne zaman geleceğini sordu. Bir de Tom'un onun paellasını hâlâ sevip sevmediğini merak ediyor.\nSevgiler, Deniz",
+   "translation": {
+    "en": "Dear Sofia,\nIt's been two months since I came to Madrid. Every morning your mother asks me whether I slept well and every evening she checks whether I've eaten something. I'm very grateful to her, but the first month was very hard.\nIn the first week my adviser asked me to make my course choices by Friday. I didn't know which courses would count in Türkiye. I wrote an email to my professor in Eskişehir and asked whether these courses were equivalent. My professor didn't answer for two weeks!\nThen the language problem started. When the professor asked something in class I understood what he said but I couldn't answer. One day the professor asked me why I never spoke. I said I was shy and afraid of making mistakes. The professor said that making mistakes is part of learning and asked me to ask one question in every class.\nNow I ask at least one question in every class. Last week a friend asked me what universities are like in Türkiye and I spoke Spanish for twenty minutes!\nYour mother sends you her love and asked when you're coming to the wedding. She also wonders whether Tom still likes her paella.\nLove, Deniz"
+   },
+   "glossary": [
+    {
+     "tr": "kontrol etmek",
+     "en": "to check"
+    },
+    {
+     "tr": "ders seçimi",
+     "en": "course choice"
+    },
+    {
+     "tr": "sayılmak",
+     "en": "to count, be recognised"
+    },
+    {
+     "tr": "denk",
+     "en": "equivalent"
+    },
+    {
+     "tr": "parçası",
+     "en": "part of it"
+    },
+    {
+     "tr": "merak etmek",
+     "en": "to wonder"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'nın annesi Deniz'e her sabah ne soruyor?",
+      "en": "What does Sofia's mother ask Deniz every morning?"
+     },
+     "options": [
+      "İyi uyuyup uyumadığını",
+      "Ders çalışıp çalışmadığını",
+      "Nereye gittiğini"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Danışman Deniz'den ne istedi?",
+      "en": "What did the adviser ask Deniz to do?"
+     },
+     "options": [
+      "Ders seçimini cumaya kadar yapmasını",
+      "İspanyolca sınava girmesini",
+      "Yurda taşınmasını"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Profesör Deniz'e ne sordu?",
+      "en": "What did the professor ask Deniz?"
+     },
+     "options": [
+      "Neden hiç konuşmadığını",
+      "Nereli olduğunu",
+      "Kaç yaşında olduğunu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Profesör Deniz'den her derste bir soru sormasını istedi.",
+      "en": "The professor asked Deniz to ask a question in every class."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'nın annesi neyi merak ediyor?",
+      "en": "What does Sofia's mother wonder?"
+     },
+     "options": [
+      "Tom'un paellasını hâlâ sevip sevmediğini",
+      "Deniz'in ne zaman döneceğini",
+      "Düğünün nerede olacağını"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Reporting questions and requests"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Yes / no questions: -(y)Ip -mAdIğInI"
+     },
+     "explanation": {
+      "en": "Repeat the verb: positive + -ıp + negative + -dığını. For the future: gelip gelmeyeceğini."
+     },
+     "table": [
+      [
+       "direct",
+       "reported"
+      ],
+      [
+       "\"İyi uyudun mu?\"",
+       "İyi uyuyup uyumadığımı sordu."
+      ],
+      [
+       "\"Bu dersler denk mi?\"",
+       "Bu derslerin denk olup olmadığını sordum."
+      ],
+      [
+       "\"Düğüne gelecek misin?\"",
+       "Düğüne gelip gelmeyeceğimi sordu."
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Bir şey yiyip yemediğimi kontrol ediyor.",
+       "en": "She checks whether I've eaten something."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Question-word questions"
+     },
+     "explanation": {
+      "en": "Keep the question word and use -dığını / -acağını: ne dediğini, neden konuşmadığını, ne zaman geleceğini."
+     },
+     "examples": [
+      {
+       "tr": "Profesör neden hiç konuşmadığımı sordu.",
+       "en": "The professor asked why I never spoke."
+      },
+      {
+       "tr": "Düğüne ne zaman geleceğini sordu.",
+       "en": "She asked when you're coming to the wedding."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Requests and commands: -mAsInI istemek / söylemek"
+     },
+     "explanation": {
+      "en": "Verb + -ma / -me + possessive + accusative: gelmemi istedi (she asked me to come), gitmesini söyledi (he told him to go)."
+     },
+     "table": [
+      [
+       "person",
+       "form"
+      ],
+      [
+       "ben",
+       "yapmamı istedi"
+      ],
+      [
+       "sen",
+       "yapmanı istedi"
+      ],
+      [
+       "o",
+       "yapmasını istedi"
+      ],
+      [
+       "biz",
+       "yapmamızı istedi"
+      ],
+      [
+       "siz",
+       "yapmanızı istedi"
+      ],
+      [
+       "onlar",
+       "yapmalarını istedi"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Danışmanım ders seçimimi cumaya kadar yapmamı istedi.",
+       "en": "My adviser asked me to make my course choices by Friday."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negative requests"
+     },
+     "explanation": {
+      "en": "-mamasını söyledi: told someone not to."
+     },
+     "examples": [
+      {
+       "tr": "Doktor ona sigara içmemesini söyledi.",
+       "en": "The doctor told him not to smoke."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: reported questions and requests"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Annem iyi uyuyup ___ sordu.",
+     "options": [
+      "uyumadım",
+      "uyumayacak",
+      "uyumadığımı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hocama bu derslerin denk olup ___ sordum.",
+     "options": [
+      "olmayacak",
+      "olmadı mı",
+      "olmadığını"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Profesör neden hiç ___ sordu.",
+     "options": [
+      "konuşmadım",
+      "konuşmayacak mı",
+      "konuşmadığımı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Danışman formu cumaya kadar ___ istedi.",
+     "options": [
+      "doldurmamı",
+      "dolduracağım",
+      "doldurdum"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Doktor ona sigara ___ söyledi.",
+     "options": [
+      "içmediğini",
+      "içmemesini",
+      "içmeyecek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Annen düğüne ne zaman ___ sordu.",
+     "options": [
+      "geleceğini",
+      "geldin mi",
+      "gelecek misin"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Öğrencilerin kalacak yer bulma sorunu: ___ sorunu.",
+     "options": [
+      "barınma",
+      "rehberlik",
+      "istihdam"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'She asked me to ask a question in every class.'"
+     },
+     "words": [
+      "bir",
+      "Her",
+      "soru",
+      "derste",
+      "sormamı",
+      "istedi"
+     ],
+     "answer": "Her derste bir soru sormamı istedi."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Üniversiteli gençlerin sorunları"
+     },
+     "audioFile": "media/b2-u03-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about the problems of university students. No transcript is available. Use the book-style checklist: unhealthy eating, shyness, lack of housing, transport, social life, heavy workload, dirty air, crowded classes, quality of teaching, grade anxiety, employment, expensive food. The student ticks the problems mentioned."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about university students' problems. Note at least four problems mentioned and one solution."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Reported conversation"
+   },
+   "task": {
+    "en": "Your tutor plays a student with problems. Listen, then report the conversation to a third person: what the student said, asked and wanted."
+   },
+   "live": {
+    "en": "Play an exchange student with problems (housing, loneliness, language). Then ask the learner to report it: 'Ne dedi? Ne sordu? Ne istedi?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "deniz",
+     "tr": "Ne dedi?",
+     "modelAnswer": "Yurtta çok gürültü olduğunu ve hiç uyuyamadığını söyledi."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Ne sordu?",
+     "modelAnswer": "Ev arkadaşı nasıl bulabileceğini ve burs için başvurup başvuramayacağını sordu."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Ne istedi?",
+     "modelAnswer": "Danışmanla konuşmamı ve ona yardım etmemi istedi."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Advice letter"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "A young person wrote to Nar Postası's advice column: 'Kimse beni anlamıyor!' Write a reply (10–12 sentences). First summarise what they said and asked (reported speech), then give advice."
+   },
+   "modelAnswer": "Sevgili okurumuz,\nMektubunda üniversitenin ilk yılında çok yalnız hissettiğini, ailenin seni anlamadığını yazmışsın. Arkadaş edinmenin neden bu kadar zor olduğunu ve bunun normal olup olmadığını soruyorsun. Önce şunu bil: Bu çok normal. Benim de ilk yılımda annem bana her gün mutlu olup olmadığımı sorardı ve ben hep 'iyiyim' derdim. Sana önerim, bir öğrenci kulübüne katılman. Üniversitendeki psikolojik destek birimine de gitmeni öneririm.\nSevgiyle, Nar Postası",
+   "selfCheckList": [
+    {
+     "en": "I summarised the letter with reported statements and questions."
+    },
+    {
+     "en": "I used -mAsInI or -mAnI (öneririm / isterim)."
+    },
+    {
+     "en": "My advice is kind and practical."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Interview a friend about their student years (three questions). Write up their answers in reported speech."
+   }
+  }
+ ]
+}

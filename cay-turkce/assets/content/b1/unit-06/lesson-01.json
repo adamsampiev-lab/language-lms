@@ -1,0 +1,646 @@
+{
+ "id": "b1-u06-l01",
+ "level": "B1",
+ "unit": 6,
+ "lesson": 1,
+ "title": {
+  "tr": "Bir varmış, bir yokmuş",
+  "en": "Once upon a time"
+ },
+ "grammarFocus": [
+  "passive -Il- / -In- / -n-",
+  "fable language: -mış"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What fable or fairy tale did you love as a child?"
+    },
+    {
+     "en": "Do you remember a dream that gave you an idea?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask the student to tell a fable in 3–4 sentences. Teach 'Bir varmış, bir yokmuş' (Once upon a time)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "hikâye",
+     "en": "story"
+    },
+    {
+     "tr": "öykü",
+     "en": "short story"
+    },
+    {
+     "tr": "masal",
+     "en": "fairy tale"
+    },
+    {
+     "tr": "fabl",
+     "en": "fable"
+    },
+    {
+     "tr": "yazar",
+     "en": "writer"
+    },
+    {
+     "tr": "kahraman",
+     "en": "hero, main character"
+    },
+    {
+     "tr": "olay",
+     "en": "event, plot"
+    },
+    {
+     "tr": "son",
+     "en": "ending"
+    },
+    {
+     "tr": "yarışma",
+     "en": "competition"
+    },
+    {
+     "tr": "ödül",
+     "en": "prize"
+    },
+    {
+     "tr": "jüri",
+     "en": "jury"
+    },
+    {
+     "tr": "seçilmek",
+     "en": "to be chosen"
+    },
+    {
+     "tr": "yazılmak",
+     "en": "to be written"
+    },
+    {
+     "tr": "okunmak",
+     "en": "to be read"
+    },
+    {
+     "tr": "anlatılmak",
+     "en": "to be told"
+    },
+    {
+     "tr": "kazanan",
+     "en": "winner"
+    },
+    {
+     "tr": "ağustos böceği",
+     "en": "cicada"
+    },
+    {
+     "tr": "karınca",
+     "en": "ant"
+    },
+    {
+     "tr": "mucit",
+     "en": "inventor"
+    },
+    {
+     "tr": "icat etmek",
+     "en": "to invent"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Öykü yarışması",
+    "en": "The short story competition"
+   },
+   "setting": {
+    "en": "Nar Postası has announced a short story competition. The stories are being read at the tea garden."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Yarışmaya kırk iki öykü gönderildi! Hepsi bu hafta okunacak.",
+     "en": "Forty-two stories were sent to the competition! All of them will be read this week."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Jüride kimler var?",
+     "en": "Who is on the jury?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ayşe Hanım, Can ve ben. Kazanan öykü Nar Postası'nda yayımlanacak.",
+     "en": "Ayşe Hanım, Can and me. The winning story will be published in Nar Postası."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ödül ne?",
+     "en": "What's the prize?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bir yıl boyunca bedava çay! Bu ödül benim tarafımdan verilecek.",
+     "en": "Free tea for a year! This prize will be given by me."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Bu öykü çok güzel yazılmış. Bir karınca ve bir ağustos böceği hakkında ama sonu farklı.",
+     "en": "This story is written very well. It's about an ant and a cicada, but the ending is different."
+    },
+    {
+     "speaker": "can",
+     "tr": "Nasıl farklı?",
+     "en": "How is it different?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Kışın karınca hastalanıyor. Ağustos böceği ona şarkı söylüyor ve karınca iyileşiyor. Sonunda ikisi arkadaş oluyor.",
+     "en": "In winter the ant falls ill. The cicada sings to her and the ant gets better. In the end they become friends."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Güzel bir mesaj: Müzik de bir iştir!",
+     "en": "A nice message: music is work too!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bu öykü kimin tarafından yazılmış?",
+     "en": "Who was this story written by?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "İsim yazılmamış. Sadece \"Bahçenin kedisi\" diye imzalanmış.",
+     "en": "No name is written. It's just signed \"The garden's cat\"."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Pamuk mu? Pamuk yazı yazamaz ki!",
+     "en": "Pamuk? Pamuk can't write!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kim bilir? Belki geceleri bahçede bir şeyler yapılıyor!",
+     "en": "Who knows? Maybe something is being done in the garden at night!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yarışmaya kaç öykü gönderildi?",
+      "en": "How many stories were sent to the competition?"
+     },
+     "options": [
+      "Yirmi dört",
+      "Kırk iki",
+      "Yüz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ödül ne?",
+      "en": "What is the prize?"
+     },
+     "options": [
+      "Bir yıl bedava çay",
+      "Bir kitap",
+      "Para"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayşe Hanım'ın beğendiği öyküde ne oluyor?",
+      "en": "What happens in the story Ayşe Hanım likes?"
+     },
+     "options": [
+      "Ağustos böceği karıncaya şarkı söylüyor",
+      "Karınca ağustos böceğini kovuyor",
+      "İkisi de ölüyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Öykünün altına yazarın adı yazılmış.",
+      "en": "The writer's name is written under the story."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Öykü nasıl imzalanmış?",
+      "en": "How is the story signed?"
+     },
+     "options": [
+      "Bahçenin kedisi",
+      "Murat",
+      "Sofia"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "The passive"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Form"
+     },
+     "explanation": {
+      "en": "The passive shows what happens to something, not who does it. After a consonant: -ıl / -il / -ul / -ül. After a vowel: -n. After -l: -ın / -in / -un / -ün."
+     },
+     "table": [
+      [
+       "verb",
+       "passive",
+       "meaning"
+      ],
+      [
+       "yaz-",
+       "yazıl-",
+       "to be written"
+      ],
+      [
+       "gönder-",
+       "gönderil-",
+       "to be sent"
+      ],
+      [
+       "oku-",
+       "okun-",
+       "to be read"
+      ],
+      [
+       "anlat-",
+       "anlatıl-",
+       "to be told"
+      ],
+      [
+       "bil-",
+       "bilin-",
+       "to be known"
+      ],
+      [
+       "al-",
+       "alın-",
+       "to be taken"
+      ],
+      [
+       "yap-",
+       "yapıl-",
+       "to be done",
+       "made"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Kırk iki öykü gönderildi.",
+       "en": "Forty-two stories were sent."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "tarafından"
+     },
+     "explanation": {
+      "en": "To say who did it, use [person] tarafından (by …). With pronouns: benim tarafımdan, onun tarafından."
+     },
+     "examples": [
+      {
+       "tr": "Ödül Murat Bey tarafından verilecek.",
+       "en": "The prize will be given by Murat Bey."
+      },
+      {
+       "tr": "Bu öykü kimin tarafından yazıldı?",
+       "en": "Who was this story written by?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "All tenses"
+     },
+     "explanation": {
+      "en": "The passive stem takes every tense: yazılıyor (is being written), yazıldı (was written), yazılacak (will be written), yazılır (is written, generally), yazılmış (has been written, apparently)."
+     },
+     "examples": [
+      {
+       "tr": "Kazanan öykü yayımlanacak.",
+       "en": "The winning story will be published."
+      },
+      {
+       "tr": "Türkiye'de çok çay içilir.",
+       "en": "A lot of tea is drunk in Türkiye."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Fable tense -mış"
+     },
+     "explanation": {
+      "en": "Fairy tales and fables use -mış: Bir ağustos böceği varmış. (Once there was a cicada.)"
+     },
+     "examples": [
+      {
+       "tr": "Ağustos böceği bütün yaz şarkı söylemiş.",
+       "en": "The cicada sang all summer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: passive"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bu mektup dün ___.",
+     "options": [
+      "yazıldı",
+      "yazdırdı",
+      "yazdı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Öyküler bu hafta ___.",
+     "options": [
+      "okuyacak",
+      "okutacak",
+      "okunacak"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu ev 1920'de ___.",
+     "options": [
+      "yaptı",
+      "yapındı",
+      "yapıldı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Türkiye'de çok çay ___.",
+     "options": [
+      "içirir",
+      "içilir",
+      "içer"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu sır kimse tarafından ___.",
+     "options": [
+      "bilmiyor",
+      "bilinmiş mi",
+      "bilinmiyor"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ödül Murat Bey ___ verilecek.",
+     "options": [
+      "tarafından",
+      "için",
+      "ile"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bir masalda kötü karakter genellikle sonunda ___.",
+     "options": [
+      "cezalandırılır",
+      "cezalandırır",
+      "ceza"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The story was written by a cat.'"
+     },
+     "words": [
+      "bir",
+      "Öykü",
+      "kedi",
+      "tarafından",
+      "yazıldı"
+     ],
+     "answer": "Öykü bir kedi tarafından yazıldı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Ağustos böceği ile karınca"
+     },
+     "audioFile": "media/b1-u06-l01-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Bir mucidin rüyası"
+     },
+     "audioFile": "media/b1-u06-l01-t2.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Track 1: the classic fable of the cicada and the ant (compare it with the competition story in the dialogue). Track 2: the story of an inventor who found the answer to his problem in a dream. Ask the student to retell each story in three sentences."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a fable and the story of an inventor's dream, then answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ağustos böceği yazın ne yaptı?",
+      "en": "What did the cicada do in summer?"
+     },
+     "options": [
+      "Saz çaldı ve şarkı söyledi",
+      "Yiyecek topladı",
+      "Ev yaptı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ağustos böceği karıncadan ne istedi?",
+      "en": "What did the cicada ask the ant for?"
+     },
+     "options": [
+      "Ödünç yiyecek",
+      "Para",
+      "Bir saz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Karınca ağustos böceğine yardım etti.",
+      "en": "The ant helped the cicada."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Mucit neyi icat etmek istiyordu?",
+      "en": "What did the inventor want to invent?"
+     },
+     "options": [
+      "Dikiş makinesi iğnesini",
+      "Telefonu",
+      "Ampulü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Mucit cevabı nerede buldu?",
+      "en": "Where did the inventor find the answer?"
+     },
+     "options": [
+      "Rüyasında",
+      "Bir kitapta",
+      "Okulda"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Retell a story"
+   },
+   "task": {
+    "en": "Retell a fable or fairy tale from your country with -mış. Then change the ending, like the competition story."
+   },
+   "live": {
+    "en": "Listen and help with -mış. Ask: 'Bu masalın mesajı ne?' and 'Sen sonunu nasıl değiştirirdin?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "ayse",
+     "tr": "Çocukken hangi masalı severdin?",
+     "modelAnswer": "Kırmızı Başlıklı Kız'ı çok severdim. Bir kız büyükannesine yemek götürüyormuş…"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Bu masalın mesajı ne?",
+     "modelAnswer": "Bence mesajı şu: Yabancılarla konuşmamak lazım."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Sonunu nasıl değiştirirsin?",
+     "modelAnswer": "Benim masalımda kurt vejetaryenmiş! Kız ve kurt birlikte kurabiye yemişler."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A new ending"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short fable (8–10 sentences) with -mış, or rewrite the ending of a famous one. Use the passive at least twice."
+   },
+   "modelAnswer": "Bir varmış, bir yokmuş. Bir ormanda yavaş bir kaplumbağa ile hızlı bir tavşan yaşarmış. Bir gün bir yarışma düzenlenmiş. Bütün hayvanlar davet edilmiş. Tavşan çok hızlı koşmuş ama yolda bir kafe görmüş ve çay içmek için durmuş. Kaplumbağa da gelmiş, o da oturmuş. İkisi sohbet ederken yarışmayı unutmuşlar. O gün ödül kimseye verilmemiş ama ikisi en iyi arkadaş olmuş.",
+   "selfCheckList": [
+    {
+     "en": "I started with 'Bir varmış, bir yokmuş'."
+    },
+    {
+     "en": "I used -mış throughout."
+    },
+    {
+     "en": "I used the passive at least twice."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Read a short Turkish fable or Nasreddin Hoca story online. Write down five passive verbs you find."
+   }
+  }
+ ]
+}

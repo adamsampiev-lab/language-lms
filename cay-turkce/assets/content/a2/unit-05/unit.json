@@ -1,0 +1,34 @@
+{
+ "id": "a2-u05",
+ "level": "A2",
+ "unit": 5,
+ "title": {
+  "tr": "Pazardan sofraya",
+  "en": "From market to table"
+ },
+ "summary": {
+  "en": "Market day in Kadıköy, Elif's job interview lunch in Eskişehir, and a winter shopping trip. Talk about food, money and shopping, and join actions together in one sentence."
+ },
+ "canDo": [
+  {
+   "en": "I can buy fruit and vegetables at a market."
+  },
+  {
+   "en": "I can join two actions with -(y)ıp and say how with -(y)arak."
+  },
+  {
+   "en": "I can say 'without doing' (-madan) and 'instead of doing' (-mayıp)."
+  },
+  {
+   "en": "I can talk about money, prices and saving."
+  },
+  {
+   "en": "I can shop for clothes and ask for another size."
+  }
+ ],
+ "lessons": [
+  "a2-u05-l01",
+  "a2-u05-l02",
+  "a2-u05-l03"
+ ]
+}

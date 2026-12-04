@@ -1,0 +1,552 @@
+{
+ "id": "b2-u06-l01",
+ "level": "B2",
+ "unit": 6,
+ "lesson": 1,
+ "title": {
+  "tr": "Dizlerim sızlıyor",
+  "en": "My knees are aching"
+ },
+ "grammarFocus": [
+  "concession: -mAsInA rağmen / -A rağmen",
+  "-DIğI hâlde: although",
+  "weather and forecasts"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you trust weather forecasts? Why or why not?"
+    },
+    {
+     "en": "Do you know anyone who can 'feel' the weather coming?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Teach a few weather words and the idea of folk forecasting (dizleri sızlamak, kırlangıçlar alçaktan uçmak)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "hava durumu",
+     "en": "weather forecast"
+    },
+    {
+     "tr": "hava tahmini",
+     "en": "weather prediction"
+    },
+    {
+     "tr": "meteoroloji",
+     "en": "meteorology"
+    },
+    {
+     "tr": "sıcaklık",
+     "en": "temperature"
+    },
+    {
+     "tr": "derece",
+     "en": "degree"
+    },
+    {
+     "tr": "nem",
+     "en": "humidity"
+    },
+    {
+     "tr": "basınç",
+     "en": "pressure"
+    },
+    {
+     "tr": "sağanak",
+     "en": "downpour"
+    },
+    {
+     "tr": "dolu",
+     "en": "hail"
+    },
+    {
+     "tr": "fırtına",
+     "en": "storm"
+    },
+    {
+     "tr": "şimşek",
+     "en": "lightning"
+    },
+    {
+     "tr": "gök gürültüsü",
+     "en": "thunder"
+    },
+    {
+     "tr": "sis",
+     "en": "fog"
+    },
+    {
+     "tr": "don",
+     "en": "frost"
+    },
+    {
+     "tr": "kuraklık",
+     "en": "drought"
+    },
+    {
+     "tr": "sel",
+     "en": "flood"
+    },
+    {
+     "tr": "iklim değişikliği",
+     "en": "climate change"
+    },
+    {
+     "tr": "dizleri sızlamak",
+     "en": "to have aching knees"
+    },
+    {
+     "tr": "tahmin etmek",
+     "en": "to predict"
+    },
+    {
+     "tr": "yanılmak",
+     "en": "to be wrong"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Hatice Nine'nin hava tahmini",
+    "en": "Hatice Nine's weather forecast"
+   },
+   "setting": {
+    "en": "Saturday morning. Murat Bey wants to set up tables in the garden for a big group of tourists."
+   },
+   "lines": [
+    {
+     "speaker": "murat",
+     "tr": "Hava durumu bugün güneşli olacağını söylüyor. Bütün masaları dışarı çıkaralım.",
+     "en": "The forecast says it'll be sunny today. Let's take all the tables outside."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Çıkarmayın. Hava güneşli görünmesine rağmen öğleden sonra sağanak yağacak.",
+     "en": "Don't. Even though the weather looks sunny, there'll be a downpour this afternoon."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Nereden biliyorsunuz? Telefonumdaki uygulama yüzde sıfır yağmur diyor.",
+     "en": "How do you know? The app on my phone says zero percent rain."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Dizlerim sızlıyor. Doksan yıldır dizlerim hiç yanılmadı.",
+     "en": "My knees are aching. In ninety years my knees have never been wrong."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Annem haklı olabilir. Geçen ay da meteoroloji güneşli dediği hâlde fırtına çıkmıştı.",
+     "en": "My mother could be right. Last month too, a storm broke out even though the met office said sunny."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Anne, saygısızlık etmek istemem ama bilime rağmen dizlerine mi güveneceğim?",
+     "en": "Mum, I don't mean to be disrespectful, but am I going to trust your knees over science?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bir de kırlangıçlara bakın. Çok alçaktan uçuyorlar. Bu da yağmur işaretiymiş.",
+     "en": "And look at the swallows. They're flying very low. Apparently that's a sign of rain too."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bence bilim kazanacak. Masaları çıkarıyorum!",
+     "en": "I think science will win. I'm taking the tables out!"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Peki, oğlum. Ben de içeride çay içerim.",
+     "en": "Fine, son. I'll have my tea inside, then."
+    },
+    {
+     "speaker": "murat",
+     "tr": "(öğleden sonra üçte) Tom! Masaları içeri taşı! Dolu yağıyor!",
+     "en": "(at three in the afternoon) Tom! Carry the tables inside! It's hailing!"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Uygulama güneşli dediği hâlde dolu yağdı, değil mi? Dizlerim internetten daha akıllı.",
+     "en": "It hailed even though the app said sunny, didn't it? My knees are smarter than the internet."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hava durumu ne söylüyor?",
+      "en": "What does the weather forecast say?"
+     },
+     "options": [
+      "Güneşli olacağını",
+      "Yağmur yağacağını",
+      "Kar yağacağını"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Nine yağmuru nasıl biliyor?",
+      "en": "How does Hatice Nine know about the rain?"
+     },
+     "options": [
+      "Dizleri sızlıyor",
+      "Haberleri izledi",
+      "Telefonuna baktı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'ya göre hangi hayvan yağmur işareti veriyor?",
+      "en": "According to Sofia, which animal gives a sign of rain?"
+     },
+     "options": [
+      "Kırlangıçlar",
+      "Kediler",
+      "Köpekler"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Geçen ay meteoroloji yanılmıştı.",
+      "en": "Last month the met office was wrong."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Öğleden sonra ne oldu?",
+      "en": "What happened in the afternoon?"
+     },
+     "options": [
+      "Dolu yağdı",
+      "Kar yağdı",
+      "Hava çok sıcak oldu"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Although and despite"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-mAsInA rağmen: although, despite (doing)"
+     },
+     "explanation": {
+      "en": "Verbal noun -ma / -me + possessive + -(n)a + rağmen. Very common."
+     },
+     "table": [
+      [
+       "person",
+       "çalış-"
+      ],
+      [
+       "ben",
+       "çalışmama rağmen"
+      ],
+      [
+       "sen",
+       "çalışmana rağmen"
+      ],
+      [
+       "o",
+       "çalışmasına rağmen"
+      ],
+      [
+       "biz",
+       "çalışmamıza rağmen"
+      ],
+      [
+       "siz",
+       "çalışmanıza rağmen"
+      ],
+      [
+       "onlar",
+       "çalışmalarına rağmen"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Hava güneşli görünmesine rağmen sağanak yağacak.",
+       "en": "Although the weather looks sunny, there'll be a downpour."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "noun + -A rağmen: despite"
+     },
+     "explanation": {
+      "en": "With a noun: yağmura rağmen (despite the rain), bilime rağmen (despite science), her şeye rağmen (despite everything)."
+     },
+     "examples": [
+      {
+       "tr": "Yağmura rağmen maç oynandı.",
+       "en": "The match was played despite the rain."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-DIğI hâlde: although, even though"
+     },
+     "explanation": {
+      "en": "-dığı / -diği + possessive + hâlde. It often shows surprise or disappointment: something happened that shouldn't have."
+     },
+     "examples": [
+      {
+       "tr": "Meteoroloji güneşli dediği hâlde fırtına çıktı.",
+       "en": "A storm broke out even though the met office said sunny."
+      },
+      {
+       "tr": "Çok yediği hâlde hâlâ aç.",
+       "en": "He's still hungry even though he ate a lot."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "ama / fakat vs rağmen"
+     },
+     "explanation": {
+      "en": "ama joins two sentences; rağmen and hâlde make one complex sentence."
+     },
+     "examples": [
+      {
+       "tr": "Hava güzeldi ama dışarı çıkmadık.",
+       "en": "The weather was nice but we didn't go out."
+      },
+      {
+       "tr": "Hava güzel olmasına rağmen dışarı çıkmadık.",
+       "en": "Although the weather was nice, we didn't go out."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: although / despite"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Çok çalış___ rağmen sınavı geçemedi.",
+     "options": [
+      "tığı",
+      "arak",
+      "masına"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yağmur___ rağmen piknik yaptık.",
+     "options": [
+      "da",
+      "a",
+      "ı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Uygulama güneşli de___ hâlde dolu yağdı.",
+     "options": [
+      "mesine",
+      "diği",
+      "yince"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hasta ol___ rağmen işe gitti.",
+     "options": [
+      "masına",
+      "duğu",
+      "up"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sana söyle___ hâlde neden dinlemedin?",
+     "options": [
+      "yeceğim",
+      "mem",
+      "diğim"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gökyüzünde ışık çakması: ___; arkasından gelen ses: gök gürültüsü.",
+     "options": [
+      "sis",
+      "şimşek",
+      "don"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Uzun süre yağmur yağmaması: ___.",
+     "options": [
+      "nem",
+      "sel",
+      "kuraklık"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Although it was cold, we swam in the sea.'"
+     },
+     "words": [
+      "soğuk",
+      "Hava",
+      "olmasına rağmen",
+      "denize",
+      "girdik"
+     ],
+     "answer": "Hava soğuk olmasına rağmen denize girdik."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Hava durumu"
+     },
+     "audioFile": "media/b2-u06-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A text about people who can predict the weather and how weather forecasting works. No transcript is available. Before listening, ask the student whether they believe in folk forecasting. After listening, ask what the text says about it."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a text about predicting the weather. Note one folk way of predicting the weather and one thing about scientific forecasts."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Weather and climate"
+   },
+   "task": {
+    "en": "Talk about the weather and climate in your country. Has it changed? Use rağmen and -dığı hâlde at least three times."
+   },
+   "live": {
+    "en": "Ask about extreme weather the student remembers and about climate change. Push for contrast sentences."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "hatice",
+     "tr": "Senin ülkende hava nasıldır?",
+     "modelAnswer": "Genelde ılıktır ama son yıllarda kış olmasına rağmen hiç kar yağmıyor."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Hiç fırtınaya yakalandın mı?",
+     "modelAnswer": "Evet, bir kez hava durumu güneşli dediği hâlde dağda büyük bir fırtına çıktı."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "İklim değişikliği hakkında ne düşünüyorsun?",
+     "modelAnswer": "Herkes biliyor olmasına rağmen yeterince şey yapmıyoruz. Bu beni endişelendiriyor."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A weather surprise"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short story (10–12 sentences) about a day when the weather surprised you. Use at least four contrast forms."
+   },
+   "modelAnswer": "Geçen yaz arkadaşlarımla Uludağ'a gittik. Hava durumu güneşli olacağını söylediği hâlde yanımıza montlarımızı da aldık. İyi ki almışız! Haziran olmasına rağmen zirveye vardığımızda kar yağmaya başladı. Soğuğa rağmen çok eğlendik; kardan adam yaptık. Ama dönüşte sis o kadar yoğundu ki yolu zor bulduk. O günden beri hava durumu ne derse desin, dağa her zaman mont götürüyorum.",
+   "selfCheckList": [
+    {
+     "en": "I used -masına rağmen."
+    },
+    {
+     "en": "I used -dığı hâlde."
+    },
+    {
+     "en": "I used noun + -e rağmen."
+    },
+    {
+     "en": "My story has a beginning, middle and end."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Check the weather forecast for Istanbul for the next three days on a Turkish site. Write it down in Turkish."
+   }
+  }
+ ]
+}

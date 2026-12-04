@@ -1,0 +1,679 @@
+{
+ "id": "a2-u08-l01",
+ "level": "A2",
+ "unit": 8,
+ "lesson": 1,
+ "title": {
+  "tr": "Nasıl bir insansın?",
+  "en": "What kind of person are you?"
+ },
+ "grammarFocus": [
+  "participle -(y)An: the person who …",
+  "personality adjectives"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How would your best friend describe you in three words?"
+    },
+    {
+     "en": "Do you believe in personality tests?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Collect the student's three words and translate them into Turkish together."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "kişilik",
+     "en": "personality"
+    },
+    {
+     "tr": "karakter",
+     "en": "character"
+    },
+    {
+     "tr": "sakin",
+     "en": "calm"
+    },
+    {
+     "tr": "sabırlı",
+     "en": "patient"
+    },
+    {
+     "tr": "sabırsız",
+     "en": "impatient"
+    },
+    {
+     "tr": "cömert",
+     "en": "generous"
+    },
+    {
+     "tr": "cimri",
+     "en": "stingy"
+    },
+    {
+     "tr": "konuşkan",
+     "en": "talkative"
+    },
+    {
+     "tr": "utangaç",
+     "en": "shy"
+    },
+    {
+     "tr": "çalışkan",
+     "en": "hard-working"
+    },
+    {
+     "tr": "tembel",
+     "en": "lazy"
+    },
+    {
+     "tr": "meraklı",
+     "en": "curious"
+    },
+    {
+     "tr": "dürüst",
+     "en": "honest"
+    },
+    {
+     "tr": "yardımsever",
+     "en": "helpful"
+    },
+    {
+     "tr": "iyimser",
+     "en": "optimistic"
+    },
+    {
+     "tr": "kötümser",
+     "en": "pessimistic"
+    },
+    {
+     "tr": "inatçı",
+     "en": "stubborn"
+    },
+    {
+     "tr": "esprili",
+     "en": "witty"
+    },
+    {
+     "tr": "güvenilir",
+     "en": "trustworthy"
+    },
+    {
+     "tr": "sosyal",
+     "en": "sociable"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Renk testi",
+    "en": "The colour test"
+   },
+   "setting": {
+    "en": "Sofia has found a personality test in a magazine. She tries it on everyone at the tea garden."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Bu testte en sevdiğiniz rengi seçiyorsunuz ve kişiliğinizi öğreniyorsunuz.",
+     "en": "In this test you choose your favourite colour and find out your personality."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Benim rengim mavi.",
+     "en": "My colour is blue."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Mavi seven insanlar sakin, sabırlı ve meraklıymış.",
+     "en": "People who like blue are apparently calm, patient and curious."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Sabırlı mı? Ben vapuru bekleyen en sabırsız insanım!",
+     "en": "Patient? I'm the most impatient person waiting for the ferry!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Benim rengim kırmızı, tabii. Nar gibi!",
+     "en": "My colour is red, of course. Like a pomegranate!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Kırmızıyı seven insanlar enerjik, cömert ve biraz inatçıymış.",
+     "en": "People who like red are energetic, generous and a bit stubborn, it says."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "İnatçı mı? Bu test doğru söylüyor!",
+     "en": "Stubborn? This test is telling the truth!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ayşe! Ben inatçı değilim, kararlıyım!",
+     "en": "Ayşe! I'm not stubborn, I'm determined!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Peki, Pamuk'un rengi ne? Hep beyaz minderin üstünde uyuyan bir kedi.",
+     "en": "And what's Pamuk's colour? A cat who always sleeps on the white cushion."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Beyaz! Beyazı seven insanlar… Ne yazıyor?",
+     "en": "White! People who like white… What does it say?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Huzurlu ve düzenli.",
+     "en": "Peaceful and tidy."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Huzurlu, evet. Ama düzenli mi? Bütün gün tüy döken bir kedi!",
+     "en": "Peaceful, yes. But tidy? A cat that sheds hair all day!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom'un rengi ne?",
+      "en": "What is Tom's colour?"
+     },
+     "options": [
+      "Kırmızı",
+      "Mavi",
+      "Beyaz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Teste göre kırmızıyı seven insanlar nasıl?",
+      "en": "According to the test, what are people who like red like?"
+     },
+     "options": [
+      "Enerjik ve cömert",
+      "Utangaç",
+      "Tembel"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ayşe Hanım'a göre test doğru söylüyor.",
+      "en": "According to Ayşe Hanım, the test is telling the truth."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey kendini nasıl tanımlıyor?",
+      "en": "How does Murat Bey describe himself?"
+     },
+     "options": [
+      "İnatçı",
+      "Kararlı",
+      "Sabırsız"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "The person who …: -(y)An"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Form"
+     },
+     "explanation": {
+      "en": "Verb + -an / -en (after a vowel -yan / -yen) + noun. It works like 'who / which / that' in English for the subject."
+     },
+     "table": [
+      [
+       "verb",
+       "participle",
+       "example"
+      ],
+      [
+       "sev-",
+       "seven",
+       "maviyi seven insanlar (people who like blue)"
+      ],
+      [
+       "bekle-",
+       "bekleyen",
+       "vapuru bekleyen adam (the man waiting for the ferry)"
+      ],
+      [
+       "uyu-",
+       "uyuyan",
+       "minderde uyuyan kedi (the cat sleeping on the cushion)"
+      ],
+      [
+       "iç-",
+       "içen",
+       "çay içen kadın (the woman drinking tea)"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Mavi seven insanlar sakin.",
+       "en": "People who like blue are calm."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negative"
+     },
+     "explanation": {
+      "en": "Add -ma / -me before -yan / -yen."
+     },
+     "examples": [
+      {
+       "tr": "Çay içmeyen bir Türk tanımıyorum.",
+       "en": "I don't know a Turk who doesn't drink tea."
+      },
+      {
+       "tr": "Sabah erken kalkmayan öğrenciler",
+       "en": "students who don't get up early"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "As a noun"
+     },
+     "explanation": {
+      "en": "The participle can stand alone: okuyan = the one who reads; bilen = someone who knows."
+     },
+     "examples": [
+      {
+       "tr": "Bilen var mı?",
+       "en": "Does anyone know?"
+      },
+      {
+       "tr": "Kazanan çay ısmarlar.",
+       "en": "The winner buys tea."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -(y)An"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Kitap oku___ adam kim?",
+     "options": [
+      "an",
+      "yen",
+      "yan"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bahçede oyna___ çocuklar çok mutlu.",
+     "options": [
+      "yen",
+      "yan",
+      "an"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Türkçe bil___ biri var mı?",
+     "options": [
+      "en",
+      "yen",
+      "an"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kahve iç___ insanlar sabahları enerjik.",
+     "options": [
+      "yen",
+      "an",
+      "en"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hiç spor yap___ biri sağlıklı olamaz.",
+     "options": [
+      "an",
+      "mayan",
+      "meyen"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Herkese yardım eden biri ___ bir insandır.",
+     "options": [
+      "cimri",
+      "yardımsever",
+      "tembel"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hiç konuşmayan, çok sessiz biri ___ olabilir.",
+     "options": [
+      "esprili",
+      "utangaç",
+      "konuşkan"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'People who like blue are calm.'"
+     },
+     "words": [
+      "sakin",
+      "Mavi",
+      "insanlar",
+      "seven"
+     ],
+     "answer": "Mavi seven insanlar sakin."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Hoca'dan iki fıkra"
+     },
+     "audioFile": "media/a2-u08-l01-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Renkler ve kişilik"
+     },
+     "audioFile": "media/a2-u08-l01-t2.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Track 1: two short Nasreddin Hoca stories. Track 2: a colour personality test. Ask the student which colour description fits them."
+   },
+   "selfStudyNote": {
+    "en": "Listen to both tracks and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Birinci fıkrada adam Hoca'dan ne istiyor?",
+      "en": "In the first story, what does the man want from the Hoca?"
+     },
+     "options": [
+      "Borcunu",
+      "Yorganını",
+      "Eşeğini"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İkinci fıkrada kavga edenler ne almış?",
+      "en": "In the second story, what did the people fighting take?"
+     },
+     "options": [
+      "Hoca'nın yorganını",
+      "Hoca'nın parasını",
+      "Hoca'nın kavuğunu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Teste göre maviyi seven insanlar ne yapmayı sever?",
+      "en": "According to the test, what do people who like blue like to do?"
+     },
+     "options": [
+      "Başkalarına yardım etmeyi",
+      "Yalnız yemek yemeyi",
+      "Erken kalkmayı"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Hangi çaysınız?",
+    "en": "Which tea are you?"
+   },
+   "text": "Nar Çay Bahçesi'nin eğlenceli testi! Size en uygun çayı seçin:\nDemli siyah çay: Sabah erken kalkan, çalışkan ve güvenilir insanların çayı. Siz plan yapmayı seversiniz.\nAçık çay: Sakin, sabırlı ve tatlı konuşan insanlar bu çayı içer. Herkes size sırlarını anlatır.\nElma çayı: Yeni şeyler denemeyi seven, meraklı ve sosyal insanların çayı. Turistler gibi!\nIhlamur: Hep başkalarını düşünen, yardımsever insanların çayı. Biraz da hastalanmaktan korkan insanların!\nMurat Bey'in notu: \"Her çayı seven, cömert bir çaycıyım. Ama en çok demli olanı severim!\"",
+   "translation": {
+    "en": "Nar Tea Garden's fun test! Choose the tea that suits you best:\nStrong black tea: the tea of hard-working, trustworthy people who get up early. You like making plans.\nWeak tea: calm, patient people who speak gently drink this tea. Everyone tells you their secrets.\nApple tea: the tea of curious, sociable people who love trying new things. Like tourists!\nLinden tea: the tea of helpful people who always think of others. And of people who are a bit afraid of getting ill!\nMurat Bey's note: \"I'm a generous tea man who loves every tea. But I love the strong one most!\""
+   },
+   "glossary": [
+    {
+     "tr": "uygun",
+     "en": "suitable"
+    },
+    {
+     "tr": "demli",
+     "en": "strong (tea)"
+    },
+    {
+     "tr": "açık",
+     "en": "light, weak (tea)"
+    },
+    {
+     "tr": "sır",
+     "en": "secret"
+    },
+    {
+     "tr": "denemek",
+     "en": "to try"
+    },
+    {
+     "tr": "başkaları",
+     "en": "others"
+    },
+    {
+     "tr": "düşünmek",
+     "en": "to think about"
+    },
+    {
+     "tr": "korkmak",
+     "en": "to be afraid"
+    },
+    {
+     "tr": "not",
+     "en": "note"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sabah erken kalkan insanlar hangi çayı içer?",
+      "en": "Which tea do people who get up early drink?"
+     },
+     "options": [
+      "Elma çayı",
+      "Demli siyah çay",
+      "Ihlamur"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elma çayı kimin çayı?",
+      "en": "Whose tea is apple tea?"
+     },
+     "options": [
+      "Meraklı ve sosyal insanların",
+      "Sabırsız insanların",
+      "Hasta insanların"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Açık çay içen insanlara herkes sırlarını anlatır.",
+      "en": "Everyone tells their secrets to people who drink weak tea."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey en çok hangi çayı sever?",
+      "en": "Which tea does Murat Bey like most?"
+     },
+     "options": [
+      "Açık çayı",
+      "Demli olanı",
+      "Elma çayını"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Describe people you know"
+   },
+   "task": {
+    "en": "Describe three people you know (a friend, a family member, a colleague). Use personality adjectives and -(y)an phrases."
+   },
+   "live": {
+    "en": "Tutor asks 'Nasıl biri?' and 'Neden öyle düşünüyorsun?'. Then the tutor describes someone and the student guesses who it is (a celebrity, a cast member)."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Annen nasıl biri?",
+     "modelAnswer": "Annem çok sabırlı ve yardımsever biri. Herkese yardım eden bir insan."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "En iyi arkadaşın nasıl biri?",
+     "modelAnswer": "En iyi arkadaşım çok konuşkan ve esprili. Herkesi güldüren biri."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "İş yerinde en çok kimi seviyorsun?",
+     "modelAnswer": "Her sabah herkese kahve yapan bir meslektaşım var. Çok cömert biri."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sen nasıl birisin?",
+     "modelAnswer": "Bence ben meraklı ama biraz sabırsız biriyim. Bekleyen insanları anlamam!"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A personality profile"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short profile (6–8 sentences) of yourself or someone you know: personality, habits and one funny detail. Use -(y)an / -(y)en at least three times."
+   },
+   "modelAnswer": "Kız kardeşim Lea çok sosyal biri. Her hafta sonu arkadaşlarıyla dışarı çıkan bir insan. Yeni şeyler denemeyi seven, meraklı bir kız. Biraz inatçı ama çok dürüst. Ailemizde yemek yapan tek kişi o! Sabahları geç kalkan biri, bu yüzden hep koşa koşa işe gider.",
+   "selfCheckList": [
+    {
+     "en": "I used at least four personality adjectives."
+    },
+    {
+     "en": "I used -(y)an / -(y)en at least three times."
+    },
+    {
+     "en": "I added a funny detail."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Do an online personality test in your language. Translate your result into 4–5 Turkish sentences."
+   }
+  }
+ ]
+}

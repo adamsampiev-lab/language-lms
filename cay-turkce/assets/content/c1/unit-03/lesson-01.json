@@ -1,0 +1,479 @@
+{
+ "id": "c1-u03-l01",
+ "level": "C1",
+ "unit": 3,
+ "lesson": 1,
+ "title": {
+  "tr": "Sözlerin gizemi",
+  "en": "The mystery of sayings"
+ },
+ "grammarFocus": [
+  "proverbs and idioms in discourse",
+  "conditional / generic structures: -sA … -DIr, -(y)An … -DIr"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which proverb do you remember from your language and what does it mean?"
+    },
+    {
+     "en": "Why do people use proverbs in conversation?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect proverbs from the student's language. Compare with Turkish ones."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "atasözü",
+     "en": "proverb"
+    },
+    {
+     "tr": "deyim",
+     "en": "idiom"
+    },
+    {
+     "tr": "özdeyiş",
+     "en": "aphorism"
+    },
+    {
+     "tr": "vecize",
+     "en": "maxim"
+    },
+    {
+     "tr": "kalıp söz",
+     "en": "set phrase"
+    },
+    {
+     "tr": "mecaz",
+     "en": "figure of speech"
+    },
+    {
+     "tr": "mecazi anlam",
+     "en": "figurative meaning"
+    },
+    {
+     "tr": "gerçek anlam",
+     "en": "literal meaning"
+    },
+    {
+     "tr": "hikmet",
+     "en": "wisdom"
+    },
+    {
+     "tr": "öğüt",
+     "en": "advice"
+    },
+    {
+     "tr": "nasihat",
+     "en": "counsel"
+    },
+    {
+     "tr": "ders çıkarmak",
+     "en": "to learn a lesson"
+    },
+    {
+     "tr": "akılda kalıcı",
+     "en": "memorable"
+    },
+    {
+     "tr": "benzetme",
+     "en": "simile"
+    },
+    {
+     "tr": "kuşaktan kuşağa",
+     "en": "from generation to generation"
+    },
+    {
+     "tr": "sözün gücü",
+     "en": "the power of words"
+    },
+    {
+     "tr": "tecrübe",
+     "en": "experience"
+    },
+    {
+     "tr": "pişmanlık",
+     "en": "regret"
+    },
+    {
+     "tr": "bir taşla iki kuş",
+     "en": "two birds with one stone"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Atasözü kuşağı",
+    "en": "A proverb after every question"
+   },
+   "setting": {
+    "en": "Hatice Nine answers every question with a proverb. Sofia tries to keep up."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Hatice Hanım, bu akşam çok yorgun görünüyorsunuz.",
+     "en": "Hatice Hanım, you look very tired this evening."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Ne ekersen onu biçersin kızım. Bütün gün çalıştım, şimdi yoruluyorum.",
+     "en": "You reap what you sow, my girl. I worked all day and now I'm tired."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Çiçek bahçesini sulamak da çok emek istiyor değil mi?",
+     "en": "Watering the flower garden takes a lot of effort too, doesn't it?"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Damlaya damlaya göl olur. Her gün biraz su, yaz sonunda bir bahçe.",
+     "en": "Drop by drop becomes a lake. A little water each day, a garden by the end of summer."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Peki bir şey soracağım. Eğer biri hata yaparsa ne yapmalı?",
+     "en": "One question then. If someone makes a mistake what should they do?"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Hatasız kul olmaz. Ama aynı hatayı iki kez yapana bir şey diyemem, sinek küçüktür ama mide bulandırır.",
+     "en": "There is no servant without fault. But I can't say anything to someone who makes the same mistake twice. The fly is small but turns the stomach."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bunu çevirmek zor. Atasözlerinin çoğu başka dile çevrilince tadını kaybediyor.",
+     "en": "That is hard to translate. Most proverbs lose their flavour when translated to another language."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Tabii. Atasözü, bir halkın uzun yıllar boyunca biriktirdiği tecrübenin kısa hâlidir. Çevirirsen kısalığı bozulur.",
+     "en": "Of course. A proverb is the short form of experience a people has stored over many years. If you translate it the brevity is spoiled."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bir tanesi de benim için lütfen. Sabah çok erken kalkıyorum.",
+     "en": "One for me too please. I get up very early in the morning."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Erken kalkan yol alır. Ama erken yatmayan da yorulur, oğlum.",
+     "en": "The early riser gets on. But the one who doesn't go to bed early gets tired, my son."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Hanım yorgunluğunu hangi atasözüyle açıkladı?",
+      "en": "Which proverb did Hatice Hanım use to explain her tiredness?"
+     },
+     "options": [
+      "Ne ekersen onu biçersin",
+      "Damlaya damlaya göl olur",
+      "Erken kalkan yol alır"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "'Damlaya damlaya göl olur' ne anlama gelir?",
+      "en": "What does 'Damlaya damlaya göl olur' mean?"
+     },
+     "options": [
+      "Küçük birikimler zamanla büyür",
+      "Yağmur çok yağar",
+      "Göller kurur"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Hatice Hanım atasözlerinin kolayca çevrilebildiğini düşünüyor.",
+      "en": "Hatice Hanım thinks proverbs can easily be translated."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Hanım atasözünü nasıl tanımlıyor?",
+      "en": "How does Hatice Hanım define a proverb?"
+     },
+     "options": [
+      "Bir halkın tecrübesinin kısa hâli",
+      "Bir şairin sözü",
+      "Bir hocanın ders notu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom'un uyku düzeni hakkında Hatice Hanım ne diyor?",
+      "en": "What does Hatice Hanım say about Tom's sleep pattern?"
+     },
+     "options": [
+      "Erken kalkan yol alır ama erken yatmak da gerekir",
+      "Çok uyumalısın",
+      "Kahve içme"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Proverbs and generic statements"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Structure of proverbs"
+     },
+     "explanation": {
+      "en": "Many proverbs use the conditional + -(y)An construction: -(y)An … -(y)Ir (the one who … does) and verbal -sA … -(y)Ir (if … then). Present tense is generic: it holds always."
+     },
+     "examples": [
+      {
+       "tr": "Erken kalkan yol alır.",
+       "en": "The one who gets up early makes progress."
+      },
+      {
+       "tr": "Ne ekersen onu biçersin.",
+       "en": "You reap what you sow."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Idioms vs proverbs"
+     },
+     "explanation": {
+      "en": "Idioms (deyim) are fixed phrases, usually verbs, which fit into a sentence and change tense: gözden düşmek (to fall out of favour). Proverbs (atasözü) are complete sentences that cannot be changed."
+     },
+     "examples": [
+      {
+       "tr": "Kimse onu gözden düşürmek istemedi.",
+       "en": "Nobody wanted to make him fall out of favour."
+      },
+      {
+       "tr": "Bir taşla iki kuş vurdu.",
+       "en": "He killed two birds with one stone."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Introducing a proverb"
+     },
+     "explanation": {
+      "en": "Bir atasözü der ki … (A proverb says …). Atalarımızın dediği gibi … (As our ancestors said …). Bu duruma en uygun söz şudur: … (the most suitable saying here is …)."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: proverbs"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Ne ekersen onu ___.",
+     "options": [
+      "içersin",
+      "yersin",
+      "biçersin"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Damlaya damlaya ___ olur.",
+     "options": [
+      "nehir",
+      "deniz",
+      "göl"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Atasözü ___ bir cümledir.",
+     "options": [
+      "değişen",
+      "uzun",
+      "değişmeyen"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gerçek anlamı dışında kullanılan söze ___ anlam denir.",
+     "options": [
+      "sözlük",
+      "mecazi",
+      "ilk"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Erken kalkan ___ alır.",
+     "options": [
+      "para",
+      "yol",
+      "ödül"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "'Bir taşla iki kuş' sözü, ___ yararlı olmak demektir.",
+     "options": [
+      "iki yönden",
+      "çok pahalı",
+      "hiç"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'A proverb is the short form of a people's experience.'"
+     },
+     "words": [
+      "tecrübesinin",
+      "Atasözü",
+      "kısa",
+      "halkın",
+      "hâlidir"
+     ],
+     "answer": "Atasözü halkın tecrübesinin kısa hâlidir."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Dilin tadı"
+     },
+     "audioFile": "media/c1-u03-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about the 'taste' of language, with sayings and phrases. No transcript is available. Before listening, ask for the student's favourite phrase in any language. After listening, compare idioms in the student's language with Turkish ones."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about the taste of language. Note three sayings or phrases and explain them in Turkish with 'bu söz … demektir'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A proverb in context"
+   },
+   "task": {
+    "en": "Choose three Turkish proverbs. For each explain the meaning, give a context where you would use it, and say if your language has an equivalent."
+   },
+   "live": {
+    "en": "Give the student three situations. Ask: 'Hangi atasözünü kullanırsın?'. Compare."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Bu atasözü ne demek?",
+     "modelAnswer": "Bu atasözü, küçük birikimlerin zamanla büyük sonuçlar verdiğini anlatır."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ne zaman kullanırsın?",
+     "modelAnswer": "Birisi küçük tasarruflarının önemsiz olduğunu söylerse bu sözü hatırlatırım."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Senin dilinde karşılığı var mı?",
+     "modelAnswer": "Evet, İspanyolcada da buna benzer bir söz var."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A proverb story"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short anecdote (8–10 sentences) that ends with a proverb. The story must show the meaning without explaining it."
+   },
+   "modelAnswer": "Selin'in komşusu her sabah bahçeye bir kova su taşırdı. Herkes onunla alay etti çünkü bahçe küçüktü ve su azdı. Aylar geçti. Yaz sonunda komşunun bahçesi mahalledeki tek yeşil yer olmuştu. Selin'in çiçekleri ise kurumuştu. O gün Selin anladı: Damlaya damlaya göl olur.",
+   "selfCheckList": [
+    {
+     "en": "I told a story that shows the meaning."
+    },
+    {
+     "en": "I used a proverb at the end."
+    },
+    {
+     "en": "I used clear sequence words."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Collect five Turkish proverbs from relatives or friends. Write each with the meaning and an example sentence."
+   }
+  }
+ ]
+}

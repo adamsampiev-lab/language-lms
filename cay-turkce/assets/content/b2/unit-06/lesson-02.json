@@ -1,0 +1,620 @@
+{
+ "id": "b2-u06-l02",
+ "level": "B2",
+ "unit": 6,
+ "lesson": 2,
+ "title": {
+  "tr": "Ne izliyoruz?",
+  "en": "What are we watching?"
+ },
+ "grammarFocus": [
+  "compound voice: causative + passive (yaptırıldı), reciprocal + causative (tanıştırmak)",
+  "TV programmes"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What kind of TV programmes or series do you watch?"
+    },
+    {
+     "en": "Do you think TV is still important in the age of the internet?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. List programme types in Turkish (haber, dizi, yarışma, belgesel, talk show, reality show)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "dizi",
+     "en": "TV series"
+    },
+    {
+     "tr": "bölüm",
+     "en": "episode"
+    },
+    {
+     "tr": "sezon",
+     "en": "season"
+    },
+    {
+     "tr": "yarışma programı",
+     "en": "quiz / game show"
+    },
+    {
+     "tr": "yarışmacı",
+     "en": "contestant"
+    },
+    {
+     "tr": "elenmek",
+     "en": "to be eliminated"
+    },
+    {
+     "tr": "belgesel",
+     "en": "documentary"
+    },
+    {
+     "tr": "haber bülteni",
+     "en": "news bulletin"
+    },
+    {
+     "tr": "tartışma programı",
+     "en": "debate show"
+    },
+    {
+     "tr": "reality şovu",
+     "en": "reality show"
+    },
+    {
+     "tr": "sunucu",
+     "en": "presenter"
+    },
+    {
+     "tr": "reyting",
+     "en": "ratings"
+    },
+    {
+     "tr": "yayınlamak",
+     "en": "to broadcast"
+    },
+    {
+     "tr": "yayından kaldırmak",
+     "en": "to take off air"
+    },
+    {
+     "tr": "reklam arası",
+     "en": "commercial break"
+    },
+    {
+     "tr": "kumanda",
+     "en": "remote control"
+    },
+    {
+     "tr": "abone olmak",
+     "en": "to subscribe"
+    },
+    {
+     "tr": "izleyici",
+     "en": "viewer"
+    },
+    {
+     "tr": "sansür",
+     "en": "censorship"
+    },
+    {
+     "tr": "bağımlılık",
+     "en": "addiction"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Kumanda savaşları",
+    "en": "Remote control wars"
+   },
+   "setting": {
+    "en": "Friday evening at Murat Bey and Ayşe Hanım's home. Everyone wants to watch something different."
+   },
+   "lines": [
+    {
+     "speaker": "murat",
+     "tr": "Haberleri izleyeceğim. Bütün gün haber dinlemediğim hâlde dünyada neler olduğunu bilmem lazım.",
+     "en": "I'm going to watch the news. Even though I didn't listen to the news all day, I need to know what's happening in the world."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Haberler her gün aynı. Benim dizim başlıyor! Geçen hafta Zeynep ile Kemal sonunda barıştırıldı.",
+     "en": "The news is the same every day. My series is starting! Last week Zeynep and Kemal were finally made to make up."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Barıştırıldı mı? Kim barıştırdı?",
+     "en": "Made to make up? Who made them?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Kemal'in annesi! İkisini bir yemekte tanıştırmıştı, sonra kavga ettirmişti, şimdi de barıştırdı.",
+     "en": "Kemal's mother! She had introduced them at a dinner, then made them fight, and now she's made them make up."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben yarışma programını izlemek istiyorum. Bizim komşu Recep Efendi yarışmaya katıldı!",
+     "en": "I want to watch the quiz show. Our neighbour Recep Efendi took part in the quiz!"
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Kapıcı Recep mi? Kaç soruya cevap verdirdiler ona?",
+     "en": "Recep the concierge? How many questions did they make him answer?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "On iki soruya kadar gelmiş. Son soruda elenmiş ama bütün apartmana tatlı ısmarlattı!",
+     "en": "He got up to twelve questions. He was eliminated on the last one, but he had sweets sent to the whole building!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ben belgesel izleyelim diyorum. Bu akşam Kapadokya'nın sırları anlatılıyor. Gelecek hafta oraya gideceğiz.",
+     "en": "I say let's watch a documentary. Tonight they're explaining the secrets of Cappadocia. We're going there next week."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bu evde kumanda kimin elindeyse o kazanır.",
+     "en": "In this house, whoever has the remote wins."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Kumanda bende. Hepiniz sustunuz mu? Güzel. Eski Türk filmi izliyoruz!",
+     "en": "I've got the remote. Have you all gone quiet? Good. We're watching an old Turkish film!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey ne izlemek istiyor?",
+      "en": "What does Murat Bey want to watch?"
+     },
+     "options": [
+      "Haberleri",
+      "Diziyi",
+      "Belgeseli"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Dizide Zeynep ile Kemal'i kim barıştırdı?",
+      "en": "Who made Zeynep and Kemal make up in the series?"
+     },
+     "options": [
+      "Kemal'in annesi",
+      "Zeynep'in babası",
+      "Bir arkadaşları"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Recep Efendi kaçıncı soruda elenmiş?",
+      "en": "On which question was Recep Efendi eliminated?"
+     },
+     "options": [
+      "Son soruda",
+      "İlk soruda",
+      "Beşinci soruda"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Recep Efendi bütün apartmana tatlı ısmarlattı.",
+      "en": "Recep Efendi had sweets sent to the whole building."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sonunda ne izliyorlar?",
+      "en": "What do they watch in the end?"
+     },
+     "options": [
+      "Eski bir Türk filmi",
+      "Haberleri",
+      "Belgeseli"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Combined voices"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Causative + passive"
+     },
+     "explanation": {
+      "en": "First the causative, then the passive: yap- → yaptır- → yaptırıl- (to be had done). It means someone was made to do something, or something was arranged by someone."
+     },
+     "table": [
+      [
+       "verb",
+       "causative",
+       "causative + passive"
+      ],
+      [
+       "yap-",
+       "yaptır-",
+       "yaptırıldı (was had done)"
+      ],
+      [
+       "barış-",
+       "barıştır-",
+       "barıştırıldı (were made to make up)"
+      ],
+      [
+       "öde-",
+       "ödet-",
+       "ödetildi (was made to pay)"
+      ],
+      [
+       "bekle-",
+       "beklet-",
+       "bekletildi (was kept waiting)"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Zeynep ile Kemal sonunda barıştırıldı.",
+       "en": "Zeynep and Kemal were finally made to make up."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reciprocal + causative"
+     },
+     "explanation": {
+      "en": "Reciprocal -ış + causative -tır: tanış- → tanıştır- (to introduce), buluş- → buluştur- (to bring together), görüş- → görüştür- (to put in touch)."
+     },
+     "examples": [
+      {
+       "tr": "İkisini bir yemekte tanıştırdı.",
+       "en": "She introduced the two of them at a dinner."
+      },
+      {
+       "tr": "Bu program insanları buluşturuyor.",
+       "en": "This programme brings people together."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Double causative"
+     },
+     "explanation": {
+      "en": "Some verbs take two causatives: yap- → yaptır- → yaptırt- (to get someone to have something done). Mostly spoken."
+     },
+     "examples": [
+      {
+       "tr": "Bütün apartmana tatlı ısmarlattı.",
+       "en": "He had sweets ordered for the whole building."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Order of suffixes"
+     },
+     "explanation": {
+      "en": "verb root → reflexive / reciprocal → causative → passive → negative → tense → person."
+     },
+     "examples": [
+      {
+       "tr": "tanış-tır-ıl-ma-dı-k",
+       "en": "we weren't introduced"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: combined voices"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bizi doktorda bir saat ___.",
+     "options": [
+      "beklettiler",
+      "beklediler",
+      "beklendiler"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yarışmacıya on iki soru ___.",
+     "options": [
+      "sordurdu",
+      "soruldu",
+      "sordu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "İki komşu sonunda ___.",
+     "options": [
+      "barıştırıldı",
+      "barıştırdı mı",
+      "barıştı mı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Seni annemle ___ istiyorum.",
+     "options": [
+      "tanıştırmak",
+      "tanınmak",
+      "tanışmak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ev boyandı mı? Evet, dün ___.",
+     "options": [
+      "boyandırdı",
+      "boyatıldı",
+      "boyattı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Düşük reyting aldığı için dizi ___.",
+     "options": [
+      "yayından kaldırıldı",
+      "izlendi",
+      "yayınladı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yarışmada bir soruyu bilemeyen kişi ___.",
+     "options": [
+      "elenir",
+      "abone olur",
+      "sunucu olur"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'We were introduced at a wedding.'"
+     },
+     "words": [
+      "bir",
+      "Düğünde",
+      "tanıştırıldık"
+     ],
+     "answer": "Bir düğünde tanıştırıldık."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Ne izliyoruz?"
+     },
+     "audioFile": "media/b2-u06-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Short clips from four different kinds of TV programmes. No transcript is available. For each clip, the student writes the programme type (news, series, quiz show, documentary…)."
+   },
+   "selfStudyNote": {
+    "en": "Listen to four short clips. For each one, write what kind of TV programme it is and one word that helped you decide."
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "TV mi, internet mi?",
+    "en": "TV or internet?"
+   },
+   "text": "Bir araştırmaya göre Türkiye'de insanlar günde ortalama üç saatten fazla televizyon izliyor. Gençler televizyon izlememelerine rağmen ekran başında daha da fazla vakit geçiriyor: dizileri, yarışmaları ve belgeselleri internetten, istedikleri saatte izliyorlar.\nTürk dizileri bugün dünyanın yüzden fazla ülkesinde yayınlanıyor. Bir dizi bir ülkede yayından kaldırıldığı hâlde başka bir ülkede rekor kırabiliyor. Uzmanlar bu başarıyı güçlü aile ilişkilerine, duygusal hikâyelere ve güzel manzaralara bağlıyor.\nAncak ekran bağımlılığı da büyüyen bir sorun. Pek çok aile akşam yemeğini televizyon karşısında, birbirleriyle konuşmadan yiyor. Bazı okullarda çocuklar \"ekransız hafta\" etkinlikleriyle doğaya çıkarılıyor, oyunlarla birbirleriyle tanıştırılıyor.\nHatice Nine'nin yorumu kısa: \"Bizim zamanımızda tek kanal vardı, ona rağmen kimse sıkılmazdı. Çünkü akşamları birbirimizle konuşurduk.\"",
+   "translation": {
+    "en": "According to a study, people in Türkiye watch more than three hours of television a day on average. Although young people don't watch television, they spend even more time in front of a screen: they watch series, quiz shows and documentaries online, whenever they want.\nToday Turkish series are broadcast in more than a hundred countries around the world. Even though a series is taken off air in one country, it can break records in another. Experts attribute this success to strong family relationships, emotional stories and beautiful scenery.\nHowever, screen addiction is also a growing problem. Many families eat dinner in front of the TV without talking to each other. In some schools children are taken out into nature with 'screen-free week' activities and introduced to each other through games.\nHatice Nine's comment is short: \"In our day there was only one channel, and despite that nobody got bored. Because in the evenings we talked to each other.\""
+   },
+   "glossary": [
+    {
+     "tr": "ekran başında",
+     "en": "in front of the screen"
+    },
+    {
+     "tr": "rekor kırmak",
+     "en": "to break a record"
+    },
+    {
+     "tr": "bağlamak",
+     "en": "to attribute (to)"
+    },
+    {
+     "tr": "duygusal",
+     "en": "emotional"
+    },
+    {
+     "tr": "ekransız",
+     "en": "screen-free"
+    },
+    {
+     "tr": "kanal",
+     "en": "channel"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Türkiye'de insanlar günde ortalama kaç saat televizyon izliyor?",
+      "en": "How many hours of TV a day do people in Türkiye watch on average?"
+     },
+     "options": [
+      "Üç saatten fazla",
+      "Bir saat",
+      "Altı saatten fazla"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Gençler dizileri nasıl izliyor?",
+      "en": "How do young people watch series?"
+     },
+     "options": [
+      "İnternetten, istedikleri saatte",
+      "Sadece televizyonda",
+      "Hiç izlemiyorlar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Uzmanlar Türk dizilerinin başarısını neye bağlıyor?",
+      "en": "What do experts attribute the success of Turkish series to?"
+     },
+     "options": [
+      "Aile ilişkileri, duygusal hikâyeler ve manzaralara",
+      "Ucuz olmalarına",
+      "Kısa olmalarına"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Hatice Nine'nin zamanında çok kanal vardı.",
+      "en": "In Hatice Nine's day there were many channels."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "TV and screens"
+   },
+   "task": {
+    "en": "Discuss your viewing habits and screen time. Use combined voices and contrast forms."
+   },
+   "live": {
+    "en": "Ask: 'En son hangi diziyi izledin?', 'Ekran bağımlılığı hakkında ne düşünüyorsun?', 'Çocuklar ne kadar ekran başında olmalı?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "ayse",
+     "tr": "En son hangi diziyi izledin?",
+     "modelAnswer": "Bir Türk dizisi izledim. Kırk bölüm olmasına rağmen bir haftada bitirdim!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Ekran bağımlılığı hakkında ne düşünüyorsun?",
+     "modelAnswer": "Bence ciddi bir sorun. Ben bile telefonu bırakmaya karar verdiğim hâlde her akşam saatlerce bakıyorum."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Çocuklar için ne yapılmalı?",
+     "modelAnswer": "Okullarda çocuklar daha çok doğaya çıkarılmalı ve spor yaptırılmalı."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A TV review"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a review (10–12 sentences) of a TV series or programme. Include what happens, why people watch it and your opinion. Use at least two combined voices and two contrast forms."
+   },
+   "modelAnswer": "Son zamanlarda izlediğim en iyi dizi bir aile dramı. Dizide yıllardır küs olan iki kardeş, babalarının vasiyeti yüzünden aynı evde yaşamaya zorlanıyor. Kardeşler birbirlerinden nefret etmelerine rağmen yavaş yavaş barıştırılıyor. Her bölümde yeni bir sır ortaya çıkarılıyor. Dizi düşük bütçeyle çekildiği hâlde oyuncular harika. Tek sorunu çok uzun olması: Her bölüm iki saat! Yine de herkese tavsiye ederim.",
+   "selfCheckList": [
+    {
+     "en": "I used at least two combined voices (-tırıl-, -ıştır-)."
+    },
+    {
+     "en": "I used at least two contrast forms."
+    },
+    {
+     "en": "I gave a clear opinion."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Watch ten minutes of a Turkish TV programme online. Write what type it is and three new words you heard."
+   }
+  }
+ ]
+}

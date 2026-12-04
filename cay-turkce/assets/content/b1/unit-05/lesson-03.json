@@ -1,0 +1,527 @@
+{
+ "id": "b1-u05-l03",
+ "level": "B1",
+ "unit": 5,
+ "lesson": 3,
+ "title": {
+  "tr": "Asla vazgeçmeyenler",
+  "en": "Those who never give up"
+ },
+ "grammarFocus": [
+  "biographies: doğmak, dünyaya gelmek, hayata veda etmek",
+  "-mAk zorunda kalmak in life stories",
+  "reflexive and necessity review"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you know a Paralympic athlete?"
+    },
+    {
+     "en": "What makes a person a hero?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask the student to name a person who overcame a disability or a difficult childhood."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "dünyaya gelmek",
+     "en": "to be born"
+    },
+    {
+     "tr": "hayata veda etmek",
+     "en": "to pass away"
+    },
+    {
+     "tr": "çocukluk",
+     "en": "childhood"
+    },
+    {
+     "tr": "yoksul",
+     "en": "poor"
+    },
+    {
+     "tr": "ailesini geçindirmek",
+     "en": "to support one's family"
+    },
+    {
+     "tr": "sirk",
+     "en": "circus"
+    },
+    {
+     "tr": "akrobat",
+     "en": "acrobat"
+    },
+    {
+     "tr": "beysbol",
+     "en": "baseball"
+    },
+    {
+     "tr": "halter",
+     "en": "weightlifting"
+    },
+    {
+     "tr": "felç olmak",
+     "en": "to be paralysed"
+    },
+    {
+     "tr": "madalya",
+     "en": "medal"
+    },
+    {
+     "tr": "rekor",
+     "en": "record"
+    },
+    {
+     "tr": "şampiyon",
+     "en": "champion"
+    },
+    {
+     "tr": "paralimpik",
+     "en": "Paralympic"
+    },
+    {
+     "tr": "ün",
+     "en": "fame"
+    },
+    {
+     "tr": "ünlü",
+     "en": "famous"
+    },
+    {
+     "tr": "başarmak",
+     "en": "to succeed"
+    },
+    {
+     "tr": "ilham vermek",
+     "en": "to inspire"
+    },
+    {
+     "tr": "cesaret",
+     "en": "courage"
+    },
+    {
+     "tr": "örnek olmak",
+     "en": "to be an example"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Nar Postası: Asla vazgeçmeyenler",
+    "en": "Nar Postası: Those who never gave up"
+   },
+   "text": "Bu sayımızda size ilham veren üç hayat hikâyesi anlatıyoruz. Bu kişiler gerçek değil ama onlara benzeyen binlerce insan var.\nLeyla, 1985'te Kars'ta küçük bir köyde dünyaya geldi. Doğuştan görme engelliydi. Köyünde okul yoktu, bu yüzden on yaşında İstanbul'da bir yatılı okula gitmek zorunda kaldı. Ailesini çok özlüyordu ama kendini derslere verdi. Bugün bir üniversitede tarih profesörü ve kendi yazdığı kitapları sesli kitap olarak yayımlıyor.\nYusuf, on altı yaşında bir trafik kazasında sağ bacağını kaybetti. Futbolu çok seviyordu ve bir daha oynayamayacağını düşündü. İki yıl evden çıkmadı. Sonra bir gün ampute futbol takımını keşfetti. Önce kendine güvenmesi gerekiyordu. Şimdi milli takımın kaptanı.\nNermin, çocukken ailesini geçindirmek için tarlada çalışmak zorunda kaldı ve okula gidemedi. Altmış yaşında okuma yazma öğrendi. Yetmiş yaşında ilk romanını yazdı. Diyor ki: \"Öğrenmek için yaşlı olmak diye bir şey yok. Sadece başlamak lazım.\"",
+   "translation": {
+    "en": "In this issue we tell you three life stories that inspire. These people are not real, but there are thousands of people like them.\nLeyla was born in 1985 in a small village in Kars. She was blind from birth. There was no school in her village, so at the age of ten she had to go to a boarding school in Istanbul. She missed her family very much, but she devoted herself to her lessons. Today she is a history professor at a university and publishes the books she writes as audiobooks.\nYusuf lost his right leg in a traffic accident at sixteen. He loved football and thought he would never play again. He didn't leave the house for two years. Then one day he discovered the amputee football team. First he needed to believe in himself. Now he is the captain of the national team.\nNermin, as a child, had to work in the fields to support her family and couldn't go to school. She learned to read and write at sixty. At seventy she wrote her first novel. She says: \"There's no such thing as being too old to learn. You just need to start.\""
+   },
+   "glossary": [
+    {
+     "tr": "görme engelli",
+     "en": "visually impaired"
+    },
+    {
+     "tr": "doğuştan",
+     "en": "from birth"
+    },
+    {
+     "tr": "yatılı okul",
+     "en": "boarding school"
+    },
+    {
+     "tr": "özlemek",
+     "en": "to miss"
+    },
+    {
+     "tr": "kendini vermek",
+     "en": "to devote oneself"
+    },
+    {
+     "tr": "kaybetmek",
+     "en": "to lose"
+    },
+    {
+     "tr": "keşfetmek",
+     "en": "to discover"
+    },
+    {
+     "tr": "kendine güvenmek",
+     "en": "to believe in oneself"
+    },
+    {
+     "tr": "milli takım",
+     "en": "national team"
+    },
+    {
+     "tr": "kaptan",
+     "en": "captain"
+    },
+    {
+     "tr": "tarla",
+     "en": "field"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Leyla neden İstanbul'a gitmek zorunda kaldı?",
+      "en": "Why did Leyla have to go to Istanbul?"
+     },
+     "options": [
+      "Köyünde okul yoktu",
+      "Ailesi taşındı",
+      "Hastaydı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Leyla bugün ne yapıyor?",
+      "en": "What does Leyla do today?"
+     },
+     "options": [
+      "Tarih profesörü",
+      "Doktor",
+      "Sporcu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Yusuf kazadan hemen sonra futbola başladı.",
+      "en": "Yusuf started football right after the accident."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Nermin kaç yaşında okuma yazma öğrendi?",
+      "en": "At what age did Nermin learn to read and write?"
+     },
+     "options": [
+      "On",
+      "Altmış",
+      "Yetmiş"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Nermin'e göre öğrenmek için ne lazım?",
+      "en": "According to Nermin, what is needed to learn?"
+     },
+     "options": [
+      "Sadece başlamak",
+      "Genç olmak",
+      "Para"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Telling a life story"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Life verbs"
+     },
+     "explanation": {
+      "en": "doğmak / dünyaya gelmek (to be born), büyümek (to grow up), okumak (to study), mezun olmak (to graduate), evlenmek (to marry), ölmek / hayata veda etmek (to die, formal)."
+     },
+     "examples": [
+      {
+       "tr": "1985'te Kars'ta dünyaya geldi.",
+       "en": "She was born in Kars in 1985."
+      },
+      {
+       "tr": "1924'te hayata veda etti.",
+       "en": "He passed away in 1924."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Obstacles"
+     },
+     "explanation": {
+      "en": "-mak zorunda kaldı (had to), -amadı (couldn't), -mesi gerekiyordu (needed to) explain the difficulties in a life story."
+     },
+     "examples": [
+      {
+       "tr": "Okula gidemedi.",
+       "en": "She couldn't go to school."
+      },
+      {
+       "tr": "Önce kendine güvenmesi gerekiyordu.",
+       "en": "First he needed to believe in himself."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Present biography style"
+     },
+     "explanation": {
+      "en": "Biographies in Turkish are often told in the present (the 'historical present'): 1770'te doğar, 4 yaşında müziğe başlar. You will hear this in the listening."
+     },
+     "examples": [
+      {
+       "tr": "1787'de Viyana'ya gider.",
+       "en": "In 1787 he goes to Vienna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: life stories"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Ünlü akrobat 1844'te dünyaya ___.",
+     "options": [
+      "gitti",
+      "doğdu mu",
+      "geldi"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ailesi yoksuldu, bu yüzden çalışmak ___ kaldı.",
+     "options": [
+      "gerek",
+      "lazım",
+      "zorunda"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Köyde okul yoktu, okula ___.",
+     "options": [
+      "gitmedi mi",
+      "gidemedi",
+      "gidebildi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Olimpiyatlarda altın ___ kazandı.",
+     "options": [
+      "sirk",
+      "madalya",
+      "rekor"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "109 kilo kaldırarak dünya ___ kırdı.",
+     "options": [
+      "rekoru",
+      "şampiyonu",
+      "madalyası"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Onun hikâyesi bana ___ veriyor.",
+     "options": [
+      "örnek",
+      "ilham",
+      "cesaret etmek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'He had to work to support his family.'"
+     },
+     "words": [
+      "geçindirmek",
+      "Ailesini",
+      "zorunda",
+      "için",
+      "kaldı",
+      "çalışmak"
+     ],
+     "answer": "Ailesini geçindirmek için çalışmak zorunda kaldı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bu kim?"
+     },
+     "audioFile": "media/b1-u05-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Three short biographies of real athletes who overcame physical disabilities. After each one, pause and ask: 'Bu kişi hangi engeli aştı? Ne başardı?'."
+   },
+   "selfStudyNote": {
+    "en": "Listen to three short life stories and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Birinci kişi ne iş yaptı?",
+      "en": "What did the first person do?"
+     },
+     "options": [
+      "Sirkte akrobat oldu",
+      "Doktor oldu",
+      "Futbolcu oldu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İkinci kişi hangi sporu yapıyordu?",
+      "en": "Which sport did the second person do?"
+     },
+     "options": [
+      "Beysbol",
+      "Basketbol",
+      "Halter"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Üçüncü kişi hangi sporu yapıyor?",
+      "en": "Which sport does the third person do?"
+     },
+     "options": [
+      "Halter",
+      "Yüzme",
+      "Tenis"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Üçüncü kişi Londra'da altın madalya kazandı.",
+      "en": "The third person won a gold medal in London."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Tell an inspiring story"
+   },
+   "task": {
+    "en": "Tell the life story of someone who inspires you (the person from the warm-up in Lesson 1). Use life verbs and at least two necessity forms."
+   },
+   "live": {
+    "en": "Ask follow-up questions: 'Ne zorluklar yaşadı?', 'Ondan ne öğrendin?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "can",
+     "tr": "Kimin hikâyesi sana ilham veriyor?",
+     "modelAnswer": "Büyükannemin hikâyesi. Savaştan sonra tek başına dört çocuk büyütmek zorunda kaldı."
+    },
+    {
+     "speaker": "can",
+     "tr": "Ne zorluklar yaşadı?",
+     "modelAnswer": "Okula gidemedi, çok genç yaşta çalışmak zorunda kaldı. Ama hiç vazgeçmedi."
+    },
+    {
+     "speaker": "can",
+     "tr": "Ondan ne öğrendin?",
+     "modelAnswer": "Ondan öğrendim ki her şey için önce kendine güvenmek lazım."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An inspiring life"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short biography (8–10 sentences) of a person (real or invented) who overcame an obstacle. Use dünyaya geldi, zorunda kaldı, -amadı and gerek / lazım."
+   },
+   "modelAnswer": "Ahmet 1990'da Trabzon'da dünyaya geldi. Çocukken bir hastalık yüzünden işitme kaybı yaşadı. Okulda dersleri takip etmek için dudak okumayı öğrenmek zorunda kaldı. Üniversite sınavını iki kez kazanamadı ama vazgeçmedi. Üçüncü denemede mimarlık bölümüne girdi. Bugün kendi mimarlık şirketi var ve erişilebilir binalar tasarlıyor. Ona göre bir binanın herkes için güzel olması şart.",
+   "selfCheckList": [
+    {
+     "en": "I used at least four life verbs."
+    },
+    {
+     "en": "I used zorunda kaldı and -amadı."
+    },
+    {
+     "en": "I explained the obstacle and the success."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Read about a Turkish Paralympic athlete online. Write five sentences about their life."
+   }
+  }
+ ]
+}

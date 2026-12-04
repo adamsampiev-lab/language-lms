@@ -1,0 +1,465 @@
+{
+ "id": "c1-u04-l02",
+ "level": "C1",
+ "unit": 4,
+ "lesson": 2,
+ "title": {
+  "tr": "Bitkiler",
+  "en": "Plants"
+ },
+ "grammarFocus": [
+  "purpose: -mAk için, -mAk üzere, -sIn diye, -mAsI için",
+  "describing processes and adaptation"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which plant is the most important in your life?"
+    },
+    {
+     "en": "Do you believe plants feel anything?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect plant vocabulary."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "bitki",
+     "en": "plant"
+    },
+    {
+     "tr": "çiçek",
+     "en": "flower"
+    },
+    {
+     "tr": "tohum",
+     "en": "seed"
+    },
+    {
+     "tr": "filizlenmek",
+     "en": "to sprout"
+    },
+    {
+     "tr": "kök",
+     "en": "root"
+    },
+    {
+     "tr": "yaprak",
+     "en": "leaf"
+    },
+    {
+     "tr": "gövde",
+     "en": "trunk"
+    },
+    {
+     "tr": "polen",
+     "en": "pollen"
+    },
+    {
+     "tr": "tozlaşmak",
+     "en": "to be pollinated"
+    },
+    {
+     "tr": "fotosentez",
+     "en": "photosynthesis"
+    },
+    {
+     "tr": "oksijen",
+     "en": "oxygen"
+    },
+    {
+     "tr": "karbondioksit",
+     "en": "carbon dioxide"
+    },
+    {
+     "tr": "güneş ışığı",
+     "en": "sunlight"
+    },
+    {
+     "tr": "toprak",
+     "en": "soil"
+    },
+    {
+     "tr": "sulamak",
+     "en": "to water"
+    },
+    {
+     "tr": "budamak",
+     "en": "to prune"
+    },
+    {
+     "tr": "aşılamak",
+     "en": "to graft"
+    },
+    {
+     "tr": "çiçek kültürü",
+     "en": "floriculture"
+    },
+    {
+     "tr": "sera",
+     "en": "greenhouse"
+    },
+    {
+     "tr": "türler",
+     "en": "species"
+    },
+    {
+     "tr": "nesli tükenmek",
+     "en": "to become extinct"
+    },
+    {
+     "tr": "dayanıklı",
+     "en": "resistant"
+    },
+    {
+     "tr": "uyum sağlamak",
+     "en": "to adapt"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Oksijen makineleri",
+    "en": "Oxygen machines"
+   },
+   "text": "Bitkiler, hayatımızın sessiz kahramanlarıdır. Yapraklarında güneş ışığını kullanarak karbondioksiti oksijene dönüştürürler; bu süreç sayesinde soluduğumuz havanın büyük bölümü üretilir.\nBitkiler hayatta kalmak için çeşitli stratejiler geliştirmiştir. Kaktüsler suyu kendi gövdelerinde depolamak üzere kalın bir gövde edinmiş, yapraklarını da su kaybını azaltsın diye dikenlere dönüştürmüştür. Bazı çiçekler tozlaşabilmek için böceklerin dikkatini çekecek renkler ve kokular üretir.\nİnsanlar da bitkileri yüzyıllardır çeşitli amaçlarla kullanmaktadır. Çiçek yetiştirmek için sera kurulur, meyvenin tadı artsın diye ağaçlar aşılanır. Ancak bu müdahaleler bazen bitki türlerinin çeşitliliğini azaltmaktadır.\nBu nedenle uzmanlar, bitki çeşitliliğinin korunması için tohum bankalarının kurulmasını önermektedir. Gelecek kuşaklar bu mirasa ulaşabilsin diye bugünden önlem almak gerekmektedir.",
+   "translation": {
+    "en": "Plants are the silent heroes of our life. In their leaves they convert carbon dioxide into oxygen using sunlight, and thanks to this process the largest part of the air we breathe is produced.\nPlants have developed various strategies in order to survive. Cacti have acquired a thick trunk in order to store water in their own stems and have turned their leaves into spines to reduce water loss. Some flowers produce colours and scents that will attract the attention of insects so they can be pollinated.\nHumans too have used plants for centuries for various purposes. Greenhouses are built in order to grow flowers and trees are grafted so the taste of the fruit improves. But these interventions sometimes reduce the diversity of plant species.\nFor this reason experts recommend establishing seed banks in order to protect plant diversity. It is necessary to take measures from today so that future generations can reach this heritage."
+   },
+   "glossary": [
+    {
+     "tr": "sessiz",
+     "en": "silent"
+    },
+    {
+     "tr": "dönüştürmek",
+     "en": "to convert"
+    },
+    {
+     "tr": "süreç",
+     "en": "process"
+    },
+    {
+     "tr": "strateji",
+     "en": "strategy"
+    },
+    {
+     "tr": "depolamak",
+     "en": "to store"
+    },
+    {
+     "tr": "diken",
+     "en": "spine, thorn"
+    },
+    {
+     "tr": "müdahale",
+     "en": "intervention"
+    },
+    {
+     "tr": "çeşitlilik",
+     "en": "diversity"
+    },
+    {
+     "tr": "önlem",
+     "en": "measure"
+    },
+    {
+     "tr": "tohum bankası",
+     "en": "seed bank"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bitkiler karbondioksiti neye dönüştürür?",
+      "en": "What do plants convert carbon dioxide into?"
+     },
+     "options": [
+      "Oksijene",
+      "Suya",
+      "Toprağa"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kaktüs yapraklarını neden dikenlere dönüştürmüştür?",
+      "en": "Why has the cactus turned its leaves into spines?"
+     },
+     "options": [
+      "Su kaybını azaltmak için",
+      "Hayvanlara yemek vermek için",
+      "Güzel görünmek için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Metne göre insan müdahaleleri bitki çeşitliliğini her zaman artırır.",
+      "en": "According to the text, human interventions always increase plant diversity."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Uzmanlar neyi öneriyor?",
+      "en": "What do the experts recommend?"
+     },
+     "options": [
+      "Tohum bankaları kurulmasını",
+      "Seraların kapatılmasını",
+      "Tohumların satılmasını"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Purpose clauses"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-mAk için / -mAk üzere"
+     },
+     "explanation": {
+      "en": "Verb stem + -mak için: purpose with the same subject. -mak üzere: slightly more formal, often 'in order to / with the intention of'."
+     },
+     "examples": [
+      {
+       "tr": "Hayatta kalmak için strateji geliştirdiler.",
+       "en": "They developed a strategy in order to survive."
+      },
+      {
+       "tr": "Suyu depolamak üzere kalın gövde edindi.",
+       "en": "It acquired a thick trunk in order to store water."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-sIn diye / -sIn için"
+     },
+     "explanation": {
+      "en": "Verb in the 3rd-person imperative + diye: purpose with a different subject. 'So that …'."
+     },
+     "examples": [
+      {
+       "tr": "Su kaybı azalsın diye yaprakları dikene dönüştü.",
+       "en": "Its leaves turned into spines so that water loss decreased."
+      },
+      {
+       "tr": "Gelecek kuşaklar ulaşabilsin diye önlem alınmalı.",
+       "en": "Measures must be taken so that future generations can reach it."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAsI için: nominal purpose"
+     },
+     "explanation": {
+      "en": "Verbal noun + possessive + için: 'for … to …'. Used when the subject differs."
+     },
+     "examples": [
+      {
+       "tr": "Bitkilerin büyümesi için ışık gerekir.",
+       "en": "Light is needed for plants to grow."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: purpose"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Su depola___ kalın gövde edindi.",
+     "options": [
+      "mesi",
+      "mak üzere",
+      "sın diye"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ağaçlar iyi büyü___ için güneş gerekir.",
+     "options": [
+      "mesi",
+      "sin",
+      "yerek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çocuklar öğrensin ___ bahçe yaptık.",
+     "options": [
+      "mak",
+      "diye",
+      "ken"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hayatta kal___ için çalışıyor.",
+     "options": [
+      "ma",
+      "ıyor",
+      "mak"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Seralar ___ kuruldu.",
+     "options": [
+      "çiçek yetiştirmek için",
+      "çiçekten",
+      "çiçekler yetişirken"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gelecek nesiller kullanabilsin ___ önlem alındı.",
+     "options": [
+      "ken",
+      "üzere",
+      "diye"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Seed banks are built so that species do not disappear.'"
+     },
+     "words": [
+      "diye",
+      "Tohum",
+      "kurulur",
+      "türler",
+      "kaybolmasın",
+      "bankaları"
+     ],
+     "answer": "Tohum bankaları türler kaybolmasın diye kurulur."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Çiçek kültürü"
+     },
+     "audioFile": "media/c1-u04-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about floriculture and flower culture. No transcript is available. Before listening, ask which flowers have cultural meaning for the student. After listening, ask the student to compare with Turkish flower traditions (tulip, carnation, hyacinth)."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk on flower culture. Note three flowers mentioned and what they mean. Retell one with a purpose clause: '… diye / … için'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A plant I care for"
+   },
+   "task": {
+    "en": "Describe a plant you own or admire. Explain what it needs and why, using purpose clauses."
+   },
+   "live": {
+    "en": "Ask: 'Neden sulamak gerekiyor?'. Check -mAk için, -sIn diye and -mAsI için."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "elif",
+     "tr": "Hangi bitkiye bakıyorsun?",
+     "modelAnswer": "Çatıda nane yetiştiriyorum. Çay daha taze olsun diye her sabah yapraklarını topluyorum."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ona neler gerekiyor?",
+     "modelAnswer": "Büyümesi için güneşe ve düzenli suya ihtiyacı var. Ayrıca kökleri çürümesin diye toprağı havalandırıyorum."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Bunu neden yapıyorsun?",
+     "modelAnswer": "Çünkü kendi yetiştirdiğim naneyle yapılan çay başka bir tat veriyor."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A plant text"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an informative paragraph (10–12 sentences) about a plant and how it survives. Use at least four purpose clauses of different kinds."
+   },
+   "modelAnswer": "Lale, Türkiye'de yüzyıllardır önemli bir bitkidir. Soğanları kışı atlatmak için toprağın altında saklanır. Bahar gelince çiçek açarak böceklerin dikkatini çeker. Tozlaşabilmek için parlak renkler üretir. İnsanlar da laleyi güzelliği için yetiştirir ve türlerin kaybolmaması için soğanları korur.",
+   "selfCheckList": [
+    {
+     "en": "I used at least four purpose clauses."
+    },
+    {
+     "en": "I explained how the plant survives."
+    },
+    {
+     "en": "I used an informative register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Choose a plant in your kitchen or garden. Research how it survives and write six sentences with purpose clauses."
+   }
+  }
+ ]
+}

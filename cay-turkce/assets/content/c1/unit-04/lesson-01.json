@@ -1,0 +1,492 @@
+{
+ "id": "c1-u04-l01",
+ "level": "C1",
+ "unit": 4,
+ "lesson": 1,
+ "title": {
+  "tr": "Hayvanlar",
+  "en": "Animals"
+ },
+ "grammarFocus": [
+  "comparison: benzemek, -dığı gibi, -e göre, -e kıyasla, -e oranla",
+  "animal behaviour and human behaviour"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which animal behaviour surprises you the most?"
+    },
+    {
+     "en": "Do animals have feelings like we do?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Note animals and verbs the student already knows."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "davranış",
+     "en": "behaviour"
+    },
+    {
+     "tr": "içgüdü",
+     "en": "instinct"
+    },
+    {
+     "tr": "sürü",
+     "en": "herd, flock"
+    },
+    {
+     "tr": "göç",
+     "en": "migration"
+    },
+    {
+     "tr": "avlanmak",
+     "en": "to hunt"
+    },
+    {
+     "tr": "beslenmek",
+     "en": "to feed"
+    },
+    {
+     "tr": "yuva",
+     "en": "nest"
+    },
+    {
+     "tr": "yavru",
+     "en": "baby animal"
+    },
+    {
+     "tr": "yırtıcı",
+     "en": "predator"
+    },
+    {
+     "tr": "otçul",
+     "en": "herbivore"
+    },
+    {
+     "tr": "etçil",
+     "en": "carnivore"
+    },
+    {
+     "tr": "her şeyi yiyen",
+     "en": "omnivore"
+    },
+    {
+     "tr": "kış uykusu",
+     "en": "hibernation"
+    },
+    {
+     "tr": "tehlike",
+     "en": "danger"
+    },
+    {
+     "tr": "alarm vermek",
+     "en": "to raise the alarm"
+    },
+    {
+     "tr": "koklamak",
+     "en": "to sniff"
+    },
+    {
+     "tr": "taklit etmek",
+     "en": "to imitate"
+    },
+    {
+     "tr": "öğrenmek",
+     "en": "to learn"
+    },
+    {
+     "tr": "zekâ",
+     "en": "intelligence"
+    },
+    {
+     "tr": "benzemek",
+     "en": "to resemble"
+    },
+    {
+     "tr": "kıyasla",
+     "en": "compared to"
+    },
+    {
+     "tr": "oranla",
+     "en": "in proportion to"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Pamuk ve ayna",
+    "en": "Pamuk and the mirror"
+   },
+   "setting": {
+    "en": "Pamuk the cat sits in front of the new glass door and stares at her reflection. A debate starts."
+   },
+   "lines": [
+    {
+     "speaker": "elif",
+     "tr": "Bakın Pamuk kendi yansımasına bakıyor, saatlerdir kıpırdamıyor.",
+     "en": "Look, Pamuk is looking at her own reflection and hasn't moved for hours."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kendini tanıyor mu acaba? Bence tanımıyor, başka bir kedi sanıyor.",
+     "en": "I wonder if she recognises herself. I think she doesn't, she thinks it's another cat."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Kedilerin çoğu aynada kendini tanıyamaz. Ama bazı maymunlar ve fil gibi hayvanlar tanıyabiliyor.",
+     "en": "Most cats can't recognise themselves in a mirror. But some monkeys and animals like the elephant can."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Doğada hayvanlar çoğu zaman içgüdüleriyle hareket eder. Ama insana kıyasla öğrenme biçimleri farklı.",
+     "en": "In nature animals mostly act on their instincts. But compared to humans their way of learning is different."
+    },
+    {
+     "speaker": "elif",
+     "tr": "İnsana oranla bazı hayvanların hafızası çok daha güçlü. Kargaların yüzleri yıllarca hatırladığını okumuştum.",
+     "en": "In proportion to humans some animals have much stronger memory. I'd read that crows remember faces for years."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Evet, bir araştırmaya göre kargalar kendilerine zarar veren insanları tanıyor ve arkadaşlarına haber veriyor.",
+     "en": "Yes, according to one study crows recognise people who harm them and tell their friends."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Benim gençliğimde hayvanlar bizim gibi dosttu. Eşekler hava değişirken huysuzlanır, köpekler depremi önceden anlardı.",
+     "en": "In my youth animals were friends like us. Donkeys got moody when weather changed, dogs sensed earthquakes in advance."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bunların bilimsel kanıtı sınırlı. Ama davranış değişikliklerinin gerçekten gözlemlendiği söylenir.",
+     "en": "The scientific evidence is limited. But it is said that behaviour changes really are observed."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Pamuk da bize benzemiyor mu? O da sabah kahvesini ister gibi dolaşıyor.",
+     "en": "Doesn't Pamuk resemble us? She too wanders like she wants her morning coffee."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pamuk ne yapıyor?",
+      "en": "What is Pamuk doing?"
+     },
+     "options": [
+      "Yansımasına bakıyor",
+      "Fare avlıyor",
+      "Uyuyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'ya göre hangi hayvanlar aynada kendini tanıyabilir?",
+      "en": "According to Sofia, which animals can recognise themselves in a mirror?"
+     },
+     "options": [
+      "Bazı maymunlar ve filler",
+      "Kediler",
+      "Köpekler"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom'a göre kargalar insanları hatırlamaz.",
+      "en": "According to Tom, crows do not remember people."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Hanım'a göre köpekler neyi önceden anlardı?",
+      "en": "According to Hatice Hanım, what did dogs sense in advance?"
+     },
+     "options": [
+      "Depremi",
+      "Yağmuru",
+      "Misafiri"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia hayvan sezgileri için ne diyor?",
+      "en": "What does Sofia say about animal intuition?"
+     },
+     "options": [
+      "Bilimsel kanıtı sınırlı",
+      "Kesinlikle doğru",
+      "Tamamen yanlış"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Comparison and analogy"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-e kıyasla / -e oranla / -e göre"
+     },
+     "explanation": {
+      "en": "kıyasla: 'compared with'. oranla: 'in proportion to'. göre: 'according to' or 'relative to'. All take the dative."
+     },
+     "examples": [
+      {
+       "tr": "İnsana kıyasla köpeğin kokusu çok güçlüdür.",
+       "en": "Compared with humans a dog's sense of smell is very strong."
+      },
+      {
+       "tr": "Boyuna oranla çok hızlı koşar.",
+       "en": "He runs very fast in proportion to his size."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-e benzemek / … gibi / … -dığı gibi"
+     },
+     "explanation": {
+      "en": "benzemek (to resemble) takes the dative. gibi (like) follows the noun. -dığı gibi (as): Bildiğiniz gibi, … (As you know, …)."
+     },
+     "examples": [
+      {
+       "tr": "Kedi aslana benzer.",
+       "en": "The cat resembles the lion."
+      },
+      {
+       "tr": "Dediğiniz gibi bu kolay değil.",
+       "en": "As you said this is not easy."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reported evidence"
+     },
+     "explanation": {
+      "en": "Bir araştırmaya göre … (According to a study …); … olduğu söylenmektedir / ileri sürülmektedir (it is said / claimed). Use them to separate evidence from claims."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: comparison"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "İnsana ___ köpeğin koku duyusu güçlüdür.",
+     "options": [
+      "gibi",
+      "kıyasla",
+      "ile"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kedi aslan___ benzer.",
+     "options": [
+      "a",
+      "ı",
+      "da"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Boyuna ___ çok hızlı koşar.",
+     "options": [
+      "ile",
+      "iken",
+      "oranla"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bir araştırma___ kargalar yüzleri hatırlıyor.",
+     "options": [
+      "da",
+      "tan",
+      "ya göre"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bildiğiniz ___ bu çok pahalı.",
+     "options": [
+      "için",
+      "gibi",
+      "sanki"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Köpekler depremi önceden anladığı ___.",
+     "options": [
+      "görmemektedir",
+      "ileri sürülmektedir",
+      "değildir"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'According to the study crows remember faces.'"
+     },
+     "words": [
+      "araştırmaya",
+      "kargalar",
+      "göre",
+      "yüzleri",
+      "hatırlıyor"
+     ],
+     "answer": "Araştırmaya göre kargalar yüzleri hatırlıyor."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Hayvan davranışlarının insandaki görünümleri"
+     },
+     "audioFile": "media/c1-u04-l01-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Benzerlikler"
+     },
+     "audioFile": "media/c1-u04-l01-t2.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Two recordings about animal behaviour and its echoes in human behaviour. No transcripts are available. Before listening, ask for examples of 'animal-like' human behaviour. After listening, compare behaviours the speakers see as similar. Treat any broad claims critically."
+   },
+   "selfStudyNote": {
+    "en": "Listen to two recordings about similarities between animals and humans. Note at least three similarities and evaluate whether the claims are convincing. Write sentences with kıyasla, oranla and benzemek."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "An animal and a human"
+   },
+   "task": {
+    "en": "Compare an animal with a human behaviour or character. Use kıyasla, oranla, benzemek and -dığı gibi."
+   },
+   "live": {
+    "en": "Ask: 'Hangi hayvana benziyorsun, neden?'. Give feedback on comparison structures."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "can",
+     "tr": "Hangi hayvana benziyorsun?",
+     "modelAnswer": "Karıncaya benziyorum. Boyuma oranla çok iş taşırım."
+    },
+    {
+     "speaker": "can",
+     "tr": "Neden karınca?",
+     "modelAnswer": "Çünkü sabırlıyım. Bildiğiniz gibi karıncalar hiç durmadan çalışır."
+    },
+    {
+     "speaker": "can",
+     "tr": "Peki en az benzediğin hayvan?",
+     "modelAnswer": "Kediye hiç benzemem. Ona kıyasla çok daha huzursuzum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An animal profile"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a profile (10–12 sentences) of an animal comparing it with another or with humans. Use at least four comparison structures."
+   },
+   "modelAnswer": "Kargalar, dünyanın en zeki kuşlarından biri olarak bilinir. Vücutlarına oranla beyinleri oldukça büyüktür. Bazı araştırmalara göre insan yüzlerini yıllarca hatırlayabilirler. İnsana kıyasla öğrenme biçimleri farklı olsa da, birbirlerinden öğrendikleri bilinmektedir. Bu yönüyle bize çok benzerler.",
+   "selfCheckList": [
+    {
+     "en": "I used at least four comparison structures."
+    },
+    {
+     "en": "I separated evidence from claims."
+    },
+    {
+     "en": "I wrote in a descriptive register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Watch an animal documentary in Turkish. Write six sentences that compare one animal's behaviour with a human one."
+   }
+  }
+ ]
+}

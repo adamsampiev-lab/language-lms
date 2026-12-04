@@ -1,0 +1,664 @@
+{
+ "id": "a2-u07-l01",
+ "level": "A2",
+ "unit": 7,
+ "lesson": 1,
+ "title": {
+  "tr": "Çay makinesi bozuldu!",
+  "en": "The tea machine is broken!"
+ },
+ "grammarFocus": [
+  "-mAk için (in order to / for)",
+  "household appliances"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which electrical device couldn't you live without?"
+    },
+    {
+     "en": "What broke in your home last time? Who repaired it?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Make a list of appliances in Turkish as the student mentions them."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "elektrikli",
+     "en": "electric"
+    },
+    {
+     "tr": "cihaz",
+     "en": "device"
+    },
+    {
+     "tr": "buzdolabı",
+     "en": "fridge"
+    },
+    {
+     "tr": "çamaşır makinesi",
+     "en": "washing machine"
+    },
+    {
+     "tr": "bulaşık makinesi",
+     "en": "dishwasher"
+    },
+    {
+     "tr": "fırın",
+     "en": "oven"
+    },
+    {
+     "tr": "ütü",
+     "en": "iron"
+    },
+    {
+     "tr": "elektrik süpürgesi",
+     "en": "vacuum cleaner"
+    },
+    {
+     "tr": "klima",
+     "en": "air conditioner"
+    },
+    {
+     "tr": "semaver",
+     "en": "samovar"
+    },
+    {
+     "tr": "çaydanlık",
+     "en": "teapot"
+    },
+    {
+     "tr": "fiş",
+     "en": "plug"
+    },
+    {
+     "tr": "priz",
+     "en": "socket"
+    },
+    {
+     "tr": "bozulmak",
+     "en": "to break down"
+    },
+    {
+     "tr": "bozuk",
+     "en": "broken"
+    },
+    {
+     "tr": "tamir etmek",
+     "en": "to repair"
+    },
+    {
+     "tr": "tamirci",
+     "en": "repair person"
+    },
+    {
+     "tr": "garanti",
+     "en": "warranty"
+    },
+    {
+     "tr": "servis",
+     "en": "service (repair)"
+    },
+    {
+     "tr": "kullanma kılavuzu",
+     "en": "user manual"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Bozuk makine",
+    "en": "The broken machine"
+   },
+   "setting": {
+    "en": "Monday morning, seven o'clock. The big electric tea machine at Nar Tea Garden doesn't work. The first customers are waiting."
+   },
+   "lines": [
+    {
+     "speaker": "murat",
+     "tr": "Olamaz! Çay makinesi çalışmıyor!",
+     "en": "Oh no! The tea machine isn't working!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Fişi takılı mı?",
+     "en": "Is it plugged in?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Takılı. Işığı yanıyor ama su ısınmıyor.",
+     "en": "It's plugged in. The light is on but the water isn't heating up."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kullanma kılavuzuna bakalım. Ben okuyabilirim.",
+     "en": "Let's look at the user manual. I can read it."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Kılavuz mu? Ben makineyi otuz yıldır kılavuzsuz kullanıyorum!",
+     "en": "The manual? I've been using the machine without a manual for thirty years!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Burada yazıyor: 'Makineyi temizlemek için her ay kireç çözücü kullanın.'",
+     "en": "It says here: 'Use descaler every month to clean the machine.'"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Her ay mı? Ben en son… galiba iki yıl önce temizledim.",
+     "en": "Every month? The last time I… cleaned it two years ago, I think."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Servisi aramak için numara var mı?",
+     "en": "Is there a number to call the service?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Var. Ama servis öğleden sonra gelebilirmiş.",
+     "en": "Yes. But apparently the service can only come in the afternoon."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Öğleden sonra mı? Müşteriler çay içmek için geliyor, şimdi!",
+     "en": "In the afternoon? The customers come to drink tea, now!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Sakin ol, Murat. Eski semaveri çıkaralım. Dedenin semaveri hâlâ çalışıyor.",
+     "en": "Calm down, Murat. Let's get out the old samovar. Your grandfather's samovar still works."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ayşe, sen bir dahisin! Teknoloji bozulur ama semaver bozulmaz!",
+     "en": "Ayşe, you're a genius! Technology breaks down, but a samovar doesn't!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Makinenin sorunu ne?",
+      "en": "What is the problem with the machine?"
+     },
+     "options": [
+      "Fişi takılı değil.",
+      "Su ısınmıyor.",
+      "Işığı yanmıyor."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kılavuza göre makine ne sıklıkla temizlenmeli?",
+      "en": "According to the manual, how often should the machine be cleaned?"
+     },
+     "options": [
+      "Her gün",
+      "Her ay",
+      "Her yıl"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Servis hemen gelebilir.",
+      "en": "The service can come straight away."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "They can only come in the afternoon."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sonunda çayı neyle yapıyorlar?",
+      "en": "What do they make the tea with in the end?"
+     },
+     "options": [
+      "Eski semaverle",
+      "Yeni bir makineyle",
+      "Çaydanlıkla"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "What is it for? -mAk için"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Purpose with a verb"
+     },
+     "explanation": {
+      "en": "Verb + -mak / -mek + için = (in order) to. It answers 'Neden? / Ne için?'."
+     },
+     "examples": [
+      {
+       "tr": "Müşteriler çay içmek için geliyor.",
+       "en": "The customers come to drink tea."
+      },
+      {
+       "tr": "Makineyi temizlemek için kireç çözücü kullanın.",
+       "en": "Use descaler to clean the machine."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Purpose with a noun"
+     },
+     "explanation": {
+      "en": "Noun + için = for. With pronouns: benim için, senin için."
+     },
+     "examples": [
+      {
+       "tr": "Bu hediye senin için.",
+       "en": "This present is for you."
+      },
+      {
+       "tr": "Ütü, gömlekler için.",
+       "en": "The iron is for shirts."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Ne işe yarar? (What is it used for?)"
+     },
+     "explanation": {
+      "en": "Describe devices with -mak için or -mak için kullanılır (is used to)."
+     },
+     "table": [
+      [
+       "device",
+       "what for"
+      ],
+      [
+       "buzdolabı",
+       "yiyecekleri korumak için"
+      ],
+      [
+       "ütü",
+       "kıyafetleri ütülemek için"
+      ],
+      [
+       "klima",
+       "serinlemek ya da ısınmak için"
+      ],
+      [
+       "bulaşık makinesi",
+       "bulaşıkları yıkamak için"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: purpose"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Su ısıt___ için su ısıtıcısı kullanırız.",
+     "options": [
+      "ma",
+      "mek",
+      "mak"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kıyafetleri yıka___ için çamaşır makinesi lazım.",
+     "options": [
+      "mek",
+      "mak",
+      "yıp"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom Türkçe öğren___ için İstanbul'a geldi.",
+     "options": [
+      "mak",
+      "mek",
+      "meye"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu çiçekler ___ için. Doğum günün kutlu olsun!",
+     "options": [
+      "sana",
+      "senin",
+      "sen"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yiyecekleri korumak için ___ kullanırız.",
+     "options": [
+      "ütü",
+      "fırın",
+      "buzdolabı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ekmek pişirmek için ___ lazım.",
+     "options": [
+      "priz",
+      "fırın",
+      "klima"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Makine çalışmıyor. ___ çağıralım.",
+     "options": [
+      "Fişi",
+      "Tamirciyi",
+      "Ütüyü"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The customers come to drink tea.'"
+     },
+     "words": [
+      "geliyor",
+      "için",
+      "Müşteriler",
+      "çay içmek"
+     ],
+     "answer": "Müşteriler çay içmek için geliyor."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Teknoloji ve biz"
+     },
+     "audioFile": "media/a2-u07-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A short talk about electrical devices in daily life. Ask the student to note five devices and what each one is for."
+   },
+   "selfStudyNote": {
+    "en": "Listen, note five devices and what they are for, then answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Evimizi temizlemek için ne kullanırız?",
+      "en": "What do we use to clean our home?"
+     },
+     "options": [
+      "Elektrik süpürgesi",
+      "Klima",
+      "Ütü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yiyeceklerimizi korumak için ne kullanırız?",
+      "en": "What do we use to keep our food?"
+     },
+     "options": [
+      "Fırın",
+      "Buzdolabı",
+      "Bulaşık makinesi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Konuşmaya göre teknolojik aletlerin çoğu elektrikle çalışıyor.",
+      "en": "According to the talk, most technological devices work with electricity."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Akıllı ev, akıllı mı?",
+    "en": "Smart home, is it smart?"
+   },
+   "text": "Sofia'nın kuzeni Pablo geçen ay \"akıllı ev\"e taşındı. Bu evde her şey telefonla çalışıyor. Işıkları açmak için düğmeye basmıyor, sadece \"Işıkları aç!\" diyor. Buzdolabı süt bitince markete kendisi sipariş veriyor. Robot süpürge her sabah evi temizliyor. Ama geçen hafta internet bozuldu. Pablo kapıyı açmak için telefonunu kullanamadı ve üç saat dışarıda bekledi! Buzdolabı da yanlışlıkla yirmi litre süt sipariş etmiş. Sofia gülerek \"Akıllı ev mi, deli ev mi?\" diye sordu. Pablo ise \"Hepsi gelecek için bir deneme,\" diye cevap verdi. Murat Bey'in yorumu kısa: \"Benim semaverim internet olmadan da çalışır.\"",
+   "translation": {
+    "en": "Sofia's cousin Pablo moved into a \"smart home\" last month. In this house everything works with the phone. He doesn't press a switch to turn on the lights, he just says \"Turn on the lights!\". When the milk runs out, the fridge orders from the supermarket by itself. A robot vacuum cleans the house every morning. But last week the internet broke down. Pablo couldn't use his phone to open the door and waited outside for three hours! The fridge had also ordered twenty litres of milk by mistake. Sofia asked, laughing, \"A smart house or a crazy house?\" Pablo answered, \"It's all a test for the future.\" Murat Bey's comment is short: \"My samovar works without the internet too.\""
+   },
+   "glossary": [
+    {
+     "tr": "akıllı",
+     "en": "smart"
+    },
+    {
+     "tr": "düğme",
+     "en": "button, switch"
+    },
+    {
+     "tr": "basmak",
+     "en": "to press"
+    },
+    {
+     "tr": "sipariş vermek",
+     "en": "to order"
+    },
+    {
+     "tr": "kendisi",
+     "en": "by itself"
+    },
+    {
+     "tr": "robot süpürge",
+     "en": "robot vacuum"
+    },
+    {
+     "tr": "yanlışlıkla",
+     "en": "by mistake"
+    },
+    {
+     "tr": "deli",
+     "en": "crazy"
+    },
+    {
+     "tr": "deneme",
+     "en": "test, trial"
+    },
+    {
+     "tr": "yorum",
+     "en": "comment"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pablo ışıkları nasıl açıyor?",
+      "en": "How does Pablo turn on the lights?"
+     },
+     "options": [
+      "Düğmeye basarak",
+      "Sesle",
+      "Açmıyor"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İnternet bozulunca ne oldu?",
+      "en": "What happened when the internet broke down?"
+     },
+     "options": [
+      "Pablo üç saat dışarıda bekledi.",
+      "Ev çok temiz oldu.",
+      "Işıklar söndü."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Buzdolabı yanlışlıkla iki litre süt sipariş etti.",
+      "en": "The fridge ordered two litres of milk by mistake."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia ne diye sordu?",
+      "en": "What did Sofia ask?"
+     },
+     "options": [
+      "Akıllı ev mi, deli ev mi?",
+      "Süt nerede?",
+      "İnternet ne zaman gelecek?"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Call the repair service"
+   },
+   "task": {
+    "en": "Your washing machine is broken. Call the service, explain the problem and arrange a time."
+   },
+   "live": {
+    "en": "Tutor plays the service operator and asks for details (model, problem, address, time). Then swap roles with a different device."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "gorevli",
+     "tr": "Teknik servis, buyurun.",
+     "modelAnswer": "İyi günler. Çamaşır makinem bozuldu."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Sorun ne?",
+     "modelAnswer": "Makine çalışıyor ama su boşalmıyor."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Garanti süresi bitti mi?",
+     "modelAnswer": "Hayır, makine bir yaşında. Hâlâ garantisi var."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Teknisyenimiz yarın öğleden sonra gelebilir.",
+     "modelAnswer": "Yarın saat üçten sonra evdeyim. Adresimi vereyim mi?"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Devices in my life"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 6–8 sentences about the devices you use every day and what you use them for. Say which one you could live without and which one you couldn't. Use -mak için at least three times."
+   },
+   "modelAnswer": "Her sabah uyanmak için telefonumun alarmını kullanırım. Kahve yapmak için küçük bir kahve makinem var. İşe gitmek için metroya binerim ve yolda müzik dinlemek için kulaklık takarım. Evde yemek yapmak için mikrodalga fırını çok kullanırım. Televizyon olmadan yaşayabilirim ama buzdolabı olmadan yaşayamam!",
+   "selfCheckList": [
+    {
+     "en": "I used -mak / -mek için at least three times."
+    },
+    {
+     "en": "I named at least four devices."
+    },
+    {
+     "en": "I used -(y)abil- or -(y)ama- once."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find the user manual of one device in your home. Translate 3 simple instructions into Turkish (use the -In / -yIn form from Unit 4)."
+   }
+  }
+ ]
+}

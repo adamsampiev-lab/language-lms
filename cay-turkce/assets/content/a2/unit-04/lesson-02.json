@@ -1,0 +1,701 @@
+{
+ "id": "a2-u04-l02",
+ "level": "A2",
+ "unit": 4,
+ "lesson": 2,
+ "title": {
+  "tr": "Dört mevsim, yedi bölge",
+  "en": "Four seasons, seven regions"
+ },
+ "grammarFocus": [
+  "reported commands: -mAsInI söylemek",
+  "… dedi (direct speech)",
+  "seasons and weather"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What is the weather like now where you are?"
+    },
+    {
+     "en": "Which season do you like most? Why?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Revise seasons and weather words quickly (yaz, kış, ilkbahar, sonbahar, yağmurlu, karlı)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "mevsim",
+     "en": "season"
+    },
+    {
+     "tr": "ilkbahar",
+     "en": "spring"
+    },
+    {
+     "tr": "yaz",
+     "en": "summer"
+    },
+    {
+     "tr": "sonbahar",
+     "en": "autumn"
+    },
+    {
+     "tr": "kış",
+     "en": "winter"
+    },
+    {
+     "tr": "bölge",
+     "en": "region"
+    },
+    {
+     "tr": "Karadeniz",
+     "en": "the Black Sea (region)"
+    },
+    {
+     "tr": "Akdeniz",
+     "en": "the Mediterranean (region)"
+    },
+    {
+     "tr": "yayla",
+     "en": "highland pasture"
+    },
+    {
+     "tr": "dağ",
+     "en": "mountain"
+    },
+    {
+     "tr": "orman",
+     "en": "forest"
+    },
+    {
+     "tr": "şelale",
+     "en": "waterfall"
+    },
+    {
+     "tr": "nemli",
+     "en": "humid"
+    },
+    {
+     "tr": "serin",
+     "en": "cool"
+    },
+    {
+     "tr": "yağmurlu",
+     "en": "rainy"
+    },
+    {
+     "tr": "karlı",
+     "en": "snowy"
+    },
+    {
+     "tr": "pansiyon",
+     "en": "guesthouse"
+    },
+    {
+     "tr": "rezervasyon yapmak",
+     "en": "to make a booking"
+    },
+    {
+     "tr": "kahvaltı dahil",
+     "en": "breakfast included"
+    },
+    {
+     "tr": "şemsiye",
+     "en": "umbrella"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Karadeniz'e gidiyoruz",
+    "en": "We're going to the Black Sea"
+   },
+   "setting": {
+    "en": "Sofia and Elif want to spend a long weekend in the Black Sea highlands. Sofia calls a guesthouse."
+   },
+   "lines": [
+    {
+     "speaker": "gorevli",
+     "tr": "Yayla Pansiyon, iyi günler.",
+     "en": "Receptionist: Yayla Guesthouse, good afternoon."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "İyi günler. Gelecek hafta sonu için iki kişilik bir oda istiyorum.",
+     "en": "Good afternoon. I'd like a double room for next weekend."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Kaç gece kalacaksınız?",
+     "en": "Receptionist: How many nights will you stay?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "İki gece. Cuma akşamı geliyoruz. Kahvaltı dahil mi?",
+     "en": "Two nights. We're arriving on Friday evening. Is breakfast included?"
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Evet, köy kahvaltısı dahil. Gecesi bin iki yüz lira.",
+     "en": "Receptionist: Yes, a village breakfast is included. It's one thousand two hundred lira a night."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Tamam. Hava nasıl orada?",
+     "en": "OK. What's the weather like there?"
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Yazın bile serin. Yanınıza mutlaka bir hırka ve şemsiye alın. Burada sık sık yağmur yağar.",
+     "en": "Receptionist: It's cool even in summer. Be sure to bring a cardigan and an umbrella. It often rains here."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Anladım, teşekkür ederim.",
+     "en": "I see, thank you."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ne dedi?",
+     "en": "What did he say?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Yanımıza bir hırka ve şemsiye almamızı söyledi. Yazın bile serinmiş.",
+     "en": "He told us to bring a cardigan and an umbrella. Apparently it's cool even in summer."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Şemsiye mi? Ben yazın Akdeniz'e gitmeyi seviyorum, güneşe!",
+     "en": "An umbrella? I like going to the Mediterranean in summer, to the sun!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ama Karadeniz yemyeşil. Şelaleler, ormanlar… Bir kere görmen lazım!",
+     "en": "But the Black Sea is lush green. Waterfalls, forests… You have to see it once!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia kaç gece kalacak?",
+      "en": "How many nights will Sofia stay?"
+     },
+     "options": [
+      "Bir",
+      "İki",
+      "Üç"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kahvaltı dahil değil.",
+      "en": "Breakfast isn't included."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Görevli ne almalarını söyledi?",
+      "en": "What did the receptionist tell them to bring?"
+     },
+     "options": [
+      "Güneş kremi",
+      "Hırka ve şemsiye",
+      "Mayo"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif yazın nereye gitmeyi sever?",
+      "en": "Where does Elif like to go in summer?"
+     },
+     "options": [
+      "Karadeniz'e",
+      "Akdeniz'e",
+      "Dağlara"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Passing on instructions"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Direct: … dedi"
+     },
+     "explanation": {
+      "en": "Repeat the exact words in quotation marks, then dedi (said)."
+     },
+     "examples": [
+      {
+       "tr": "Görevli \"Şemsiye alın\" dedi.",
+       "en": "The receptionist said, \"Bring an umbrella.\""
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reported: -mAsInI söylemek"
+     },
+     "explanation": {
+      "en": "Verb + -ma / -me + possessive ending (whose action) + -nı / -ni, then söyledi / istedi. 'He told me to come' = gelmemi söyledi."
+     },
+     "table": [
+      [
+       "who should do it",
+       "gel-",
+       "al-"
+      ],
+      [
+       "ben",
+       "gelmemi",
+       "almamı"
+      ],
+      [
+       "sen",
+       "gelmeni",
+       "almanı"
+      ],
+      [
+       "o",
+       "gelmesini",
+       "almasını"
+      ],
+      [
+       "biz",
+       "gelmemizi",
+       "almamızı"
+      ],
+      [
+       "siz",
+       "gelmenizi",
+       "almanızı"
+      ],
+      [
+       "onlar",
+       "gelmelerini",
+       "almalarını"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Şemsiye almamızı söyledi.",
+       "en": "He told us to bring an umbrella."
+      },
+      {
+       "tr": "Annem erken yatmamı istedi.",
+       "en": "My mum wanted me to go to bed early."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negative commands"
+     },
+     "explanation": {
+      "en": "Add -ma / -me before the ending: gelmememi, almamasını."
+     },
+     "examples": [
+      {
+       "tr": "Doktor şeker yemememi söyledi.",
+       "en": "The doctor told me not to eat sugar."
+      },
+      {
+       "tr": "Acele etmememizi söyledi.",
+       "en": "She told us not to rush."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: reported commands"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Öğretmen bize \"Kitabı açın\" dedi. → Öğretmen kitabı aç___ söyledi.",
+     "options": [
+      "masını",
+      "mamı",
+      "mamızı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Annem bana \"Erken gel\" dedi. → Annem erken gel___ söyledi.",
+     "options": [
+      "memi",
+      "mesini",
+      "menizi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Murat Bey Elif'e \"Çay yap\" dedi. → Murat Bey Elif'in çay yap___ istedi.",
+     "options": [
+      "manı",
+      "mamı",
+      "masını"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Doktor bana \"Şeker yeme\" dedi. → Doktor şeker ye___ söyledi.",
+     "options": [
+      "mememi",
+      "memi",
+      "mesini"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sofia Tom'a \"Bekle\" dedi. → Sofia Tom'un bekle___ istedi.",
+     "options": [
+      "meni",
+      "memi",
+      "mesini"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Karadeniz'de yazın bile hava ___.",
+     "options": [
+      "kurak",
+      "sıcak",
+      "serin"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kışın Erzurum'da hava çok ___ olur.",
+     "options": [
+      "sıcak",
+      "nemli",
+      "karlı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'He told us to bring an umbrella.'"
+     },
+     "words": [
+      "söyledi",
+      "almamızı",
+      "Şemsiye"
+     ],
+     "answer": "Şemsiye almamızı söyledi."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Pansiyon rezervasyonu"
+     },
+     "audioFile": "media/a2-u04-l02-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Yayla şenliği"
+     },
+     "audioFile": "media/a2-u04-l02-t2.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Track 1: a couple books a weekend at a riverside guesthouse. Track 2: a radio piece about a highland festival. Ask what each place offers."
+   },
+   "selfStudyNote": {
+    "en": "Listen to both tracks and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çift neden bir yere gitmek istiyor?",
+      "en": "Why does the couple want to go somewhere?"
+     },
+     "options": [
+      "Şehrin gürültüsünden bıktılar.",
+      "Düğüne gidiyorlar.",
+      "Ev arıyorlar."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pansiyon nerede?",
+      "en": "Where is the guesthouse?"
+     },
+     "options": [
+      "Nehir kenarında",
+      "Şehir merkezinde",
+      "Havalimanında"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Şenlik hangi bölgede?",
+      "en": "Which region is the festival in?"
+     },
+     "options": [
+      "Ege",
+      "Karadeniz",
+      "Akdeniz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Şenlik genellikle iki gün sürer.",
+      "en": "The festival usually lasts two days."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Türkiye'nin yedi bölgesi",
+    "en": "Türkiye's seven regions"
+   },
+   "text": "Türkiye'de yedi coğrafi bölge var ve her bölgenin havası farklı. Karadeniz Bölgesi yemyeşildir, çünkü her mevsim yağmur yağar. Akdeniz Bölgesi'nde yazlar sıcak ve kurak, kışlar ılık geçer. Ege'de zeytin ağaçları ve uzun plajlar var. Marmara, İstanbul'un bölgesidir; burada dört mevsimi de görmek mümkün. İç Anadolu'da yazın gündüzler sıcak, geceler serin olur. Doğu Anadolu'nun dağlarında kış çok uzun ve karlıdır. Güneydoğu Anadolu ise Türkiye'nin en sıcak bölgesidir. Rehberler turistlere bir bölgeyi seçmeden önce mevsime bakmalarını söyler.",
+   "translation": {
+    "en": "There are seven geographical regions in Türkiye and each region's weather is different. The Black Sea region is lush green because it rains in every season. In the Mediterranean region the summers are hot and dry and the winters are mild. In the Aegean there are olive trees and long beaches. Marmara is Istanbul's region; here you can see all four seasons. In Central Anatolia the days are hot in summer and the nights are cool. In the mountains of Eastern Anatolia winter is very long and snowy. South-eastern Anatolia is Türkiye's hottest region. Guides tell tourists to look at the season before choosing a region."
+   },
+   "glossary": [
+    {
+     "tr": "coğrafi",
+     "en": "geographical"
+    },
+    {
+     "tr": "farklı",
+     "en": "different"
+    },
+    {
+     "tr": "kurak",
+     "en": "dry"
+    },
+    {
+     "tr": "ılık",
+     "en": "mild"
+    },
+    {
+     "tr": "zeytin",
+     "en": "olive"
+    },
+    {
+     "tr": "plaj",
+     "en": "beach"
+    },
+    {
+     "tr": "gündüz",
+     "en": "daytime"
+    },
+    {
+     "tr": "gece",
+     "en": "night"
+    },
+    {
+     "tr": "en sıcak",
+     "en": "the hottest"
+    },
+    {
+     "tr": "seçmek",
+     "en": "to choose"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Karadeniz neden yemyeşil?",
+      "en": "Why is the Black Sea region lush green?"
+     },
+     "options": [
+      "Her mevsim yağmur yağar.",
+      "Çok güneşli.",
+      "Deniz yok."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Akdeniz'de yazlar nasıl?",
+      "en": "What are summers like in the Mediterranean?"
+     },
+     "options": [
+      "Serin ve yağmurlu",
+      "Sıcak ve kurak",
+      "Karlı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Doğu Anadolu'da kış kısa geçer.",
+      "en": "Winter is short in Eastern Anatolia."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Rehberler turistlere ne söyler?",
+      "en": "What do guides tell tourists?"
+     },
+     "options": [
+      "Mevsime bakmalarını",
+      "İstanbul'a gitmelerini",
+      "Kışın gelmelerini"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Book a room by phone"
+   },
+   "task": {
+    "en": "Call a guesthouse. Ask for a room, the price, breakfast and the weather. Then tell a friend what the receptionist told you."
+   },
+   "live": {
+    "en": "Tutor plays the receptionist and gives one instruction (e.g. 'Saat altıdan önce gelin'). The student then reports it with -mAsInI söyledi."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "gorevli",
+     "tr": "Deniz Pansiyon, buyurun.",
+     "modelAnswer": "İyi günler. Bu cumartesi için tek kişilik bir oda var mı?"
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Var. Kaç gece kalacaksınız?",
+     "modelAnswer": "Bir gece. Fiyatı ne kadar? Kahvaltı dahil mi?"
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Sekiz yüz lira, kahvaltı dahil. Lütfen saat altıdan önce gelin.",
+     "modelAnswer": "Tamam, teşekkürler. Rezervasyon yapmak istiyorum."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Görevli ne dedi?",
+     "modelAnswer": "Saat altıdan önce gelmemi söyledi. Kahvaltı da dahilmiş."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "The weather in my country"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 6–8 sentences about the regions and seasons in your country, and give a visitor two pieces of advice (e.g. 'Yanınıza … alın')."
+   },
+   "modelAnswer": "Benim ülkemde dört mevsim var. Kuzeyde kışlar çok soğuk ve karlı. Güneyde yazlar sıcak ve kurak. İlkbahar en güzel mevsim, çünkü her yer yemyeşil. Sonbaharda sık sık yağmur yağar. Kışın gelirseniz yanınıza kalın bir mont alın. Yazın gelirseniz şapka ve güneş kremi almayı unutmayın!",
+   "selfCheckList": [
+    {
+     "en": "I described at least two seasons."
+    },
+    {
+     "en": "I used weather adjectives (serin, kurak, karlı …)."
+    },
+    {
+     "en": "I gave two instructions or pieces of advice."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Check the weather forecast for three Turkish cities. Write one sentence for each: 'Yarın Trabzon'da hava yağmurlu ve serin olacak.'"
+   }
+  }
+ ]
+}

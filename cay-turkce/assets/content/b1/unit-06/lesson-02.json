@@ -1,0 +1,562 @@
+{
+ "id": "b1-u06-l02",
+ "level": "B1",
+ "unit": 6,
+ "lesson": 2,
+ "title": {
+  "tr": "Film dünyası",
+  "en": "The world of film"
+ },
+ "grammarFocus": [
+  "passive in descriptions: film çekildi, senaryo yazıldı",
+  "film genres"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which film genre do you like most? Which do you hate?"
+    },
+    {
+     "en": "Which film would you watch ten times?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Make a quick list of genres the student knows in Turkish."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "tür",
+     "en": "genre"
+    },
+    {
+     "tr": "komedi",
+     "en": "comedy"
+    },
+    {
+     "tr": "dram",
+     "en": "drama"
+    },
+    {
+     "tr": "korku filmi",
+     "en": "horror film"
+    },
+    {
+     "tr": "romantik film",
+     "en": "romantic film"
+    },
+    {
+     "tr": "tarihi film",
+     "en": "historical film"
+    },
+    {
+     "tr": "bilim kurgu",
+     "en": "science fiction"
+    },
+    {
+     "tr": "animasyon",
+     "en": "animation"
+    },
+    {
+     "tr": "senaryo",
+     "en": "script"
+    },
+    {
+     "tr": "senarist",
+     "en": "scriptwriter"
+    },
+    {
+     "tr": "çekmek",
+     "en": "to shoot (a film)"
+    },
+    {
+     "tr": "çekilmek",
+     "en": "to be shot"
+    },
+    {
+     "tr": "sahne",
+     "en": "scene"
+    },
+    {
+     "tr": "izleyici",
+     "en": "viewer, audience"
+    },
+    {
+     "tr": "gişe",
+     "en": "box office"
+    },
+    {
+     "tr": "gerilim",
+     "en": "suspense, thriller"
+    },
+    {
+     "tr": "mizah",
+     "en": "humour"
+    },
+    {
+     "tr": "gerçeküstü",
+     "en": "surreal, supernatural"
+    },
+    {
+     "tr": "uyarlanmak",
+     "en": "to be adapted"
+    },
+    {
+     "tr": "dublaj",
+     "en": "dubbing"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Hangi film?",
+    "en": "Which film?"
+   },
+   "setting": {
+    "en": "It's film night at Tom and Sofia's flat. Can and Deniz are there. Nobody can choose a film."
+   },
+   "lines": [
+    {
+     "speaker": "deniz",
+     "tr": "Korku filmi izleyelim! Gerilimi çok severim.",
+     "en": "Let's watch a horror film! I love suspense."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Olmaz, sonra hiç uyuyamam. Romantik bir film izleyelim.",
+     "en": "No way, then I can't sleep at all. Let's watch a romantic film."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Romantik filmlerde her şey baştan bilinir: İki kişi tanışır, ayrılır, sonunda evlenir.",
+     "en": "In romantic films everything is known from the start: two people meet, split up and get married in the end."
+    },
+    {
+     "speaker": "can",
+     "tr": "Bu tarihi film nasıl? İstanbul'un fethi anlatılıyor. Film Kapadokya'da çekilmiş.",
+     "en": "How about this historical film? It tells the conquest of Istanbul. The film was shot in Cappadocia."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Tarihi filmlerde olaylar biraz değiştirilir ama. Belgesel gibi değildir.",
+     "en": "But in historical films the events are changed a bit. It's not like a documentary."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ya bu bilim kurgu? Bir romandan uyarlanmış. Senaryosu ünlü bir yazar tarafından yazılmış.",
+     "en": "What about this sci-fi? It's adapted from a novel. Its script was written by a famous writer."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bilim kurgu sevmem. Uzay gemileri, robotlar…",
+     "en": "I don't like sci-fi. Spaceships, robots…"
+    },
+    {
+     "speaker": "can",
+     "tr": "O zaman komedi! Herkes güler, kimse korkmaz, kimse ağlamaz.",
+     "en": "Then a comedy! Everyone laughs, nobody gets scared, nobody cries."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Bu Türk komedisi geçen yıl gişede bir numaraydı. Milyonlarca izleyici tarafından izlendi.",
+     "en": "This Turkish comedy was number one at the box office last year. It was watched by millions of viewers."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Altyazılı mı, dublajlı mı?",
+     "en": "Is it subtitled or dubbed?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Türk filmi, Tom! Altyazıya gerek yok. Artık Türkçe biliyoruz!",
+     "en": "It's a Turkish film, Tom! No need for subtitles. We know Turkish now!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Deniz hangi tür filmi seviyor?",
+      "en": "Which genre does Deniz like?"
+     },
+     "options": [
+      "Korku",
+      "Romantik",
+      "Animasyon"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom'a göre romantik filmlerde ne olur?",
+      "en": "According to Tom, what happens in romantic films?"
+     },
+     "options": [
+      "Her şey baştan bilinir",
+      "Herkes ölür",
+      "Kimse evlenmez"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tarihi film nerede çekilmiş?",
+      "en": "Where was the historical film shot?"
+     },
+     "options": [
+      "Kapadokya'da",
+      "İstanbul'da",
+      "Antalya'da"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Bilim kurgu filmi bir romandan uyarlanmış.",
+      "en": "The sci-fi film was adapted from a novel."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sonunda hangi filmi seçiyorlar?",
+      "en": "Which film do they choose in the end?"
+     },
+     "options": [
+      "Bir Türk komedisi",
+      "Bir korku filmi",
+      "Bir belgesel"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Describing how a film is made"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Passive with -mış"
+     },
+     "explanation": {
+      "en": "Use -mış with the passive for information you have read or heard: 'apparently it was …'."
+     },
+     "examples": [
+      {
+       "tr": "Film Kapadokya'da çekilmiş.",
+       "en": "The film was (apparently) shot in Cappadocia."
+      },
+      {
+       "tr": "Bir romandan uyarlanmış.",
+       "en": "It's adapted from a novel."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "General passive with the aorist"
+     },
+     "explanation": {
+      "en": "The aorist passive describes what is generally done: 'In comedies, funny events are told.'"
+     },
+     "examples": [
+      {
+       "tr": "Komedi filmlerinde gülünç olaylar anlatılır.",
+       "en": "In comedies, funny events are told."
+      },
+      {
+       "tr": "Korku filmlerinde gerilim yüksek tutulur.",
+       "en": "In horror films, suspense is kept high."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Double-passive verbs"
+     },
+     "explanation": {
+      "en": "Verbs ending in -l take -In: bil- → bilin-, bul- → bulun-, çal- → çalın-. Verbs with 'et-' → edil-: izlemek → izlenmek, ama tamir etmek → tamir edilmek."
+     },
+     "examples": [
+      {
+       "tr": "Film milyonlarca kişi tarafından izlendi.",
+       "en": "The film was watched by millions of people."
+      },
+      {
+       "tr": "Kayıp kedi bulundu.",
+       "en": "The lost cat was found."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: describing films"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bu film 2023'te ___.",
+     "options": [
+      "çekildi",
+      "çekindi",
+      "çekti"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Film bir romandan ___.",
+     "options": [
+      "uyarlanmış",
+      "uyarlatmış",
+      "uyarlamış"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Komedi filmlerinde gülünç olaylar ___.",
+     "options": [
+      "anlatılmaz mı",
+      "anlatılır",
+      "anlatır"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kayıp kedi sonunda ___.",
+     "options": [
+      "buldu",
+      "bulundurdu",
+      "bulundu"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Film milyonlarca izleyici tarafından ___.",
+     "options": [
+      "izledi",
+      "izletti",
+      "izlendi"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gelecekteki teknolojiler genellikle ___ filmlerinde gösterilir.",
+     "options": [
+      "bilim kurgu",
+      "romantik",
+      "tarihi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yabancı film Türkçe sesle izleniyorsa ___ filmdir.",
+     "options": [
+      "altyazılı",
+      "dublajlı",
+      "belgesel"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The film was shot in Istanbul.'"
+     },
+     "words": [
+      "İstanbul'da",
+      "Film",
+      "çekildi"
+     ],
+     "answer": "Film İstanbul'da çekildi."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Film türleri"
+     },
+     "audioFile": "media/b1-u06-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Short descriptions of five film genres. Pause after each one and ask the student to guess the genre before it is named, then give one example film."
+   },
+   "selfStudyNote": {
+    "en": "Listen to descriptions of film genres and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hangi filmler insanları güldürmek için hazırlanır?",
+      "en": "Which films are made to make people laugh?"
+     },
+     "options": [
+      "Komedi",
+      "Korku",
+      "Tarihi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tarihi filmler belgesellerden nasıl ayrılır?",
+      "en": "How are historical films different from documentaries?"
+     },
+     "options": [
+      "Olaylar izleyiciler için yeniden şekillendirilir",
+      "Daha kısadır",
+      "Siyah beyazdır"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hangi filmlerde uzay araçları sık sık gösterilir?",
+      "en": "In which films are spaceships often shown?"
+     },
+     "options": [
+      "Bilim kurgu",
+      "Romantik",
+      "Komedi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Korku filmlerinde gerilim yüksek seviyededir.",
+      "en": "In horror films suspense is at a high level."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Recommend a film"
+   },
+   "task": {
+    "en": "Recommend a film to your tutor. Say what genre it is, where and when it was shot, who it was made by and why it should be watched."
+   },
+   "live": {
+    "en": "Ask questions in the passive: 'Nerede çekildi?', 'Kim tarafından yönetildi?', 'Bir kitaptan mı uyarlandı?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "deniz",
+     "tr": "En sevdiğin film hangisi?",
+     "modelAnswer": "En sevdiğim film eski bir İtalyan filmi. 1988'de çekildi ve bir sinema hakkında."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Kim tarafından yönetildi?",
+     "modelAnswer": "Ünlü bir İtalyan yönetmen tarafından yönetildi. Müziği de çok güzel."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Neden izlenmeli?",
+     "modelAnswer": "Çünkü sinema sevgisi çok güzel anlatılıyor. İzlerken hem gülüyorsun hem ağlıyorsun."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A film page"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short film page (6–8 sentences) for a film you know: genre, where and when it was shot, who it was directed by, the story and your opinion. Use at least four passive verbs."
+   },
+   "modelAnswer": "Film: Kış Uykusu\nTür: Dram\nFilm 2014'te Kapadokya'da çekildi. Ünlü bir Türk yönetmen tarafından yönetildi. Filmde bir otel sahibinin hayatı anlatılıyor. Film çok uzun ama her sahne çok güzel düşünülmüş. Cannes'da büyük ödül kazandı. Bence herkes tarafından izlenmeli, ama önce bir çay demleyin!",
+   "selfCheckList": [
+    {
+     "en": "I gave the genre, place and year."
+    },
+    {
+     "en": "I used at least four passive verbs."
+    },
+    {
+     "en": "I gave my opinion."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find the box office top 5 in Türkiye this week. Write the genre of each film."
+   }
+  }
+ ]
+}

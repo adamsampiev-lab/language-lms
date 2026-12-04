@@ -1,0 +1,497 @@
+{
+ "id": "c1-u06-l01",
+ "level": "C1",
+ "unit": 6,
+ "lesson": 1,
+ "title": {
+  "tr": "Sempozyuma hazırlık",
+  "en": "Preparing for the symposium"
+ },
+ "grammarFocus": [
+  "formal requests and invitations: rica ederim, -mAnIzI rica ederiz, memnuniyet duyarız",
+  "formal email structure"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Have you ever attended a conference or symposium?"
+    },
+    {
+     "en": "What is the difference between a formal and a friendly email?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect conference experiences."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "sempozyum",
+     "en": "symposium"
+    },
+    {
+     "tr": "kongre",
+     "en": "congress"
+    },
+    {
+     "tr": "bildiri",
+     "en": "paper"
+    },
+    {
+     "tr": "özet",
+     "en": "abstract"
+    },
+    {
+     "tr": "başvuru",
+     "en": "application"
+    },
+    {
+     "tr": "kayıt",
+     "en": "registration"
+    },
+    {
+     "tr": "davet",
+     "en": "invitation"
+    },
+    {
+     "tr": "davetiye",
+     "en": "invitation card"
+    },
+    {
+     "tr": "program",
+     "en": "programme"
+    },
+    {
+     "tr": "oturum",
+     "en": "session"
+    },
+    {
+     "tr": "oturum başkanı",
+     "en": "session chair"
+    },
+    {
+     "tr": "konuşmacı",
+     "en": "speaker"
+    },
+    {
+     "tr": "katılımcı",
+     "en": "participant"
+    },
+    {
+     "tr": "bilimsel kurul",
+     "en": "scientific committee"
+    },
+    {
+     "tr": "düzenleme kurulu",
+     "en": "organising committee"
+    },
+    {
+     "tr": "son başvuru tarihi",
+     "en": "application deadline"
+    },
+    {
+     "tr": "rica etmek",
+     "en": "to request"
+    },
+    {
+     "tr": "memnuniyet duymak",
+     "en": "to be pleased"
+    },
+    {
+     "tr": "bilgilerinize sunarız",
+     "en": "we submit for your information"
+    },
+    {
+     "tr": "saygılarımla",
+     "en": "with respect"
+    },
+    {
+     "tr": "ilgili",
+     "en": "relevant"
+    },
+    {
+     "tr": "ek",
+     "en": "attachment"
+    },
+    {
+     "tr": "konaklama",
+     "en": "accommodation"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Davetiye geldi",
+    "en": "The invitation has arrived"
+   },
+   "setting": {
+    "en": "Sofia receives an email from a language teaching symposium. The friends read it together at the garden."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Bakın, bana bir sempozyumdan e-posta geldi. Bildiri sunmamı rica ediyorlar.",
+     "en": "Look, I got an email from a symposium. They're asking me to present a paper."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ne harika! Ne diyor?",
+     "en": "How wonderful! What does it say?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Şöyle: 'Sayın Dr. Sofia García, Yabancı Dil Olarak Türkçe Öğretimi Sempozyumu'nda bir bildiri sunmanızı rica ederiz. Özetinizi on beş mart tarihine kadar göndermenizi hatırlatırız.'",
+     "en": "It says: 'Dear Dr Sofia García, we request that you present a paper at the Teaching Turkish as a Foreign Language Symposium. We remind you to send your abstract by the fifteenth of March.'"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Resmî yazıların dili çok farklı değil mi? Hep 'rica ederiz', 'memnuniyet duyarız'.",
+     "en": "The language of official letters is very different, isn't it? Always 'we request', 'we are pleased'."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Evet, eskiden mektupların sonuna 'saygılarımla' yazardık, hâlâ da yazılıyor.",
+     "en": "Yes, in the past we wrote 'with respect' at the end of letters and it's still written."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben de cevap yazmalıyım: 'Davetiniz için teşekkür ederim. Katılmaktan memnuniyet duyacağım.'",
+     "en": "I should write a reply too: 'Thank you for your invitation. I will be pleased to take part.'"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Konuşma konunu söyle diye de soruyorlar mı?",
+     "en": "Do they also ask you to state your topic?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Evet. Özetimde 'Dilbilgisi öğretiminde atasözlerinin rolü' konusunu işlemeyi düşünüyorum.",
+     "en": "Yes. In my abstract I'm thinking of dealing with 'The role of proverbs in grammar teaching'."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Ben size bir atasözü hatırlatayım: Başlamak, bitirmenin yarısıdır.",
+     "en": "Let me remind you of a proverb: Starting is half of finishing."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'ya e-posta nereden geldi?",
+      "en": "Where did Sofia's email come from?"
+     },
+     "options": [
+      "Bir sempozyumdan",
+      "Bir üniversiteden öğrencisinden",
+      "Elif'ten"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Özetini ne zamana kadar göndermeli?",
+      "en": "By when must she send her abstract?"
+     },
+     "options": [
+      "On beş mart",
+      "Bir nisan",
+      "Bu hafta sonu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Resmî yazılarda genellikle 'sevgilerle' kullanılır.",
+      "en": "In official letters 'with love' is usually used."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia bildiri konusu olarak ne seçmiş?",
+      "en": "What topic has Sofia chosen for her paper?"
+     },
+     "options": [
+      "Dilbilgisi öğretiminde atasözlerinin rolü",
+      "Edebiyat tarihi",
+      "Çeviri teknikleri"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Hanım hangi atasözünü hatırlattı?",
+      "en": "Which proverb did Hatice Hanım recall?"
+     },
+     "options": [
+      "Başlamak bitirmenin yarısıdır",
+      "Sabrın sonu selamettir",
+      "Acele işe şeytan karışır"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Formal requests and invitations"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "rica ederim / rica ederiz"
+     },
+     "explanation": {
+      "en": "I / we request. Often: Verbal noun + possessive + accusative + rica ederiz. Used by organisations."
+     },
+     "examples": [
+      {
+       "tr": "Bildiri göndermenizi rica ederiz.",
+       "en": "We request that you send a paper."
+      },
+      {
+       "tr": "Özetinizi mart ayına kadar iletmenizi rica ederim.",
+       "en": "I request that you forward your abstract by March."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "memnuniyet duymak / memnun olmak"
+     },
+     "explanation": {
+      "en": "formal 'we will be pleased'. -mAktAn memnuniyet duyarız. Alternative: -ArsanIz memnun oluruz."
+     },
+     "examples": [
+      {
+       "tr": "Katılmanızdan memnuniyet duyarız.",
+       "en": "We will be pleased to have you participate."
+      },
+      {
+       "tr": "Katılırsanız memnun oluruz.",
+       "en": "We would be glad if you participated."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reminding and informing"
+     },
+     "explanation": {
+      "en": "hatırlatırız (we remind), bilgilerinize sunarız (we submit for your information), bilgi verilmesini rica ederiz (we request to be informed)."
+     }
+    },
+    {
+     "heading": {
+      "en": "Email structure"
+     },
+     "explanation": {
+      "en": "Sayın … (Dear) → body → Saygılarımla (With respect) / Saygılarımızla. Date and name below. No contractions or slang."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: formal requests"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Özeti gönder___ rica ederiz.",
+     "options": [
+      "diniz",
+      "menizi",
+      "se"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Katıl___ memnuniyet duyarız.",
+     "options": [
+      "manızdan",
+      "dan",
+      "ınca"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Davetiniz ___ teşekkür ederim.",
+     "options": [
+      "ile",
+      "dan",
+      "için"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Resmî mektup 'Sayın' ile başlar, ___ ile biter.",
+     "options": [
+      "öpüyorum",
+      "sevgilerle",
+      "saygılarımla"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Katılırsanız ___ oluruz.",
+     "options": [
+      "kızgın",
+      "üzgün",
+      "memnun"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Son başvuru tarihini ___.",
+     "options": [
+      "yiyiz",
+      "yazarız",
+      "hatırlatırız"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'We request that you send your abstract.'"
+     },
+     "words": [
+      "göndermenizi",
+      "Özetinizi",
+      "rica",
+      "ederiz"
+     ],
+     "answer": "Özetinizi göndermenizi rica ederiz."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Sempozyuma ulaşım"
+     },
+     "audioFile": "media/c1-u06-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A recording about how to get to the symposium (transport information). No transcript is available. Before listening, ask how the student finds their way to unfamiliar venues. Listen for locations, times and instructions."
+   },
+   "selfStudyNote": {
+    "en": "Listen to directions for travelling to the symposium. Note the routes and times. Write a short formal email that tells a guest how to get there."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A formal phone call"
+   },
+   "task": {
+    "en": "Role play: ring a conference office, introduce yourself formally, ask about registration and deadlines, thank them."
+   },
+   "live": {
+    "en": "Play the office. Ask: 'Hangi oturuma katılmak istersiniz?'. Check formal register."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Alo, sempozyum sekreteryası mı?",
+     "modelAnswer": "Evet, buyurun. Size nasıl yardımcı olabilirim?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Kayıt için bilgi almak istiyorum.",
+     "modelAnswer": "Elbette. Adınızı ve kurumunuzu rica edebilir miyim?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Son başvuru tarihi ne zaman?",
+     "modelAnswer": "Son başvuru tarihi on beş marttır. Hatırlatırız."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An invitation email"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a formal email (10–12 sentences) inviting a colleague to a symposium and asking them to send a proposal."
+   },
+   "modelAnswer": "Sayın Dr. Mehmet Demir, Yabancı Dil Olarak Türkçe Öğretimi Sempozyumu'nda bir bildiri sunmanızı rica ederiz. Özetinizi on beş mart tarihine kadar göndermenizi hatırlatırız. Katılımınızdan memnuniyet duyarız. Konaklama bilgileri ekte yer almaktadır. Saygılarımızla, Düzenleme Kurulu",
+   "selfCheckList": [
+    {
+     "en": "I used a formal salutation and closing."
+    },
+    {
+     "en": "I used rica ederiz and memnuniyet duyarız."
+    },
+    {
+     "en": "I included deadline and attachment information."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write a formal reply accepting an invitation to give a talk. Use at least four formal phrases from this lesson."
+   }
+  }
+ ]
+}

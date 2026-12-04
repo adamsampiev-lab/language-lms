@@ -1,0 +1,463 @@
+{
+ "id": "c1-u05-l01",
+ "level": "C1",
+ "unit": 5,
+ "lesson": 1,
+ "title": {
+  "tr": "Yazının macerası",
+  "en": "The adventure of writing"
+ },
+ "grammarFocus": [
+  "historical narration: -mIş, passive past, -(y)Ip, sonra / ardından",
+  "the story of scripts and alphabets"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How many writing systems can you recognise?"
+    },
+    {
+     "en": "Why did people invent writing?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect scripts the student knows."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "yazı",
+     "en": "writing, script"
+    },
+    {
+     "tr": "alfabe",
+     "en": "alphabet"
+    },
+    {
+     "tr": "harf",
+     "en": "letter"
+    },
+    {
+     "tr": "hiyeroglif",
+     "en": "hieroglyph"
+    },
+    {
+     "tr": "çivi yazısı",
+     "en": "cuneiform"
+    },
+    {
+     "tr": "tablet",
+     "en": "tablet"
+    },
+    {
+     "tr": "papirüs",
+     "en": "papyrus"
+    },
+    {
+     "tr": "ortaya çıkmak",
+     "en": "to emerge"
+    },
+    {
+     "tr": "icat etmek",
+     "en": "to invent"
+    },
+    {
+     "tr": "yaymak",
+     "en": "to spread"
+    },
+    {
+     "tr": "kullanımdan kalkmak",
+     "en": "to fall out of use"
+    },
+    {
+     "tr": "harf devrimi",
+     "en": "alphabet reform"
+    },
+    {
+     "tr": "eski Türkçe",
+     "en": "Old Turkic"
+    },
+    {
+     "tr": "Göktürk yazıtları",
+     "en": "Göktürk inscriptions"
+    },
+    {
+     "tr": "Arap alfabesi",
+     "en": "Arabic script"
+    },
+    {
+     "tr": "Latin alfabesi",
+     "en": "Latin alphabet"
+    },
+    {
+     "tr": "dönem",
+     "en": "period"
+    },
+    {
+     "tr": "çağ",
+     "en": "age"
+    },
+    {
+     "tr": "belge",
+     "en": "document"
+    },
+    {
+     "tr": "yazıt",
+     "en": "inscription"
+    },
+    {
+     "tr": "kayıt",
+     "en": "record"
+    },
+    {
+     "tr": "okuma yazma",
+     "en": "literacy"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Yazı nasıl ortaya çıktı?",
+    "en": "How did writing emerge?"
+   },
+   "text": "İnsanlık tarihinin en büyük buluşlarından biri olan yazı, yaklaşık beş bin yıl önce Mezopotamya'da ortaya çıkmıştır. İlk yazılar, tüccarların mal sayımlarını kaydetmek amacıyla kil tabletlere çizilen basit işaretlerden oluşmuştur. Zamanla bu işaretler birer hece ve ses karşılığına dönüşmüş, çivi yazısı denen sistem doğmuştur.\nMısır'da ise hiyeroglif adı verilen resimli yazı kullanılmış, bu yazı papirüs üzerine yazılmıştır. Daha sonra Fenikeliler yirmi iki harfli bir alfabe geliştirmiş; bu alfabe Yunanlılar ve Romalılar aracılığıyla Avrupa'ya yayılmıştır.\nTürklerin bilinen en eski yazılı belgeleri ise Orhun Yazıtları'dır. Sekizinci yüzyılda taşlara kazınan bu metinler, hem bir devletin tarihini hem de bir dilin ilk yazılı örneğini bugüne taşımıştır. Türkler sonraki yüzyıllarda Uygur, Arap ve Latin alfabelerini kullanmıştır. 1928'de yapılan harf devrimiyle Latin alfabesi kabul edilmiş, okuma yazma oranı kısa sürede yükselmiştir.\nBugün ekranlarda gördüğümüz harfler, bu uzun yolculuğun son durağıdır; ancak muhtemelen son değildir.",
+   "translation": {
+    "en": "Writing, one of the greatest inventions in human history, emerged about five thousand years ago in Mesopotamia. The first writings consisted of simple signs scratched on clay tablets in order to record merchants' counts of goods. In time these signs turned into syllables and sounds and the system called cuneiform was born.\nIn Egypt a pictorial script called hieroglyph was used and was written on papyrus. Later the Phoenicians developed an alphabet of twenty-two letters. This alphabet spread to Europe through the Greeks and Romans.\nThe oldest known written documents of the Turks are the Orkhon Inscriptions. These texts, carved on stone in the eighth century, have carried to today both the history of a state and the first written specimen of a language. In later centuries the Turks used Uighur, Arabic and Latin alphabets. With the alphabet reform of 1928 the Latin alphabet was adopted and the literacy rate rose in a short time.\nThe letters we see on screens today are the last stop of this long journey, but probably not the last."
+   },
+   "glossary": [
+    {
+     "tr": "buluş",
+     "en": "invention"
+    },
+    {
+     "tr": "Mezopotamya",
+     "en": "Mesopotamia"
+    },
+    {
+     "tr": "tüccar",
+     "en": "merchant"
+    },
+    {
+     "tr": "sayım",
+     "en": "count"
+    },
+    {
+     "tr": "kil",
+     "en": "clay"
+    },
+    {
+     "tr": "hece",
+     "en": "syllable"
+    },
+    {
+     "tr": "Fenikeli",
+     "en": "Phoenician"
+    },
+    {
+     "tr": "yazıt",
+     "en": "inscription"
+    },
+    {
+     "tr": "kazımak",
+     "en": "to carve"
+    },
+    {
+     "tr": "örnek",
+     "en": "specimen"
+    },
+    {
+     "tr": "durak",
+     "en": "stop"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yazı yaklaşık ne zaman ve nerede ortaya çıkmıştır?",
+      "en": "When and where did writing roughly emerge?"
+     },
+     "options": [
+      "Beş bin yıl önce Mezopotamya'da",
+      "Bin yıl önce Çin'de",
+      "Yüz yıl önce Avrupa'da"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İlk yazılar ne amaçla kullanılmıştır?",
+      "en": "For what purpose were the first writings used?"
+     },
+     "options": [
+      "Mal sayımını kaydetmek için",
+      "Şiir yazmak için",
+      "Mektup yazmak için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Orhun Yazıtları Latin harfleriyle yazılmıştır.",
+      "en": "The Orkhon Inscriptions were written in Latin letters."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "1928'de ne olmuştur?",
+      "en": "What happened in 1928?"
+     },
+     "options": [
+      "Latin alfabesi kabul edilmiştir",
+      "Arap alfabesi yasaklanmıştır",
+      "Yazıtlar bulunmuştur"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Historical narration"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-mIş past in historical writing"
+     },
+     "explanation": {
+      "en": "In history writing -mIş is the usual tense: it is detached, factual, reporting events we did not see."
+     },
+     "examples": [
+      {
+       "tr": "Yazı Mezopotamya'da ortaya çıkmıştır.",
+       "en": "Writing emerged in Mesopotamia."
+      },
+      {
+       "tr": "Fenikeliler bir alfabe geliştirmiştir.",
+       "en": "The Phoenicians developed an alphabet."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Passive past with agent: -(I)l- … tarafından"
+     },
+     "explanation": {
+      "en": "Verb + -ıl- + -mış. Agent: tarafından or aracılığıyla (through)."
+     },
+     "examples": [
+      {
+       "tr": "Alfabe Romalılar aracılığıyla yayılmıştır.",
+       "en": "The alphabet was spread through the Romans."
+      },
+      {
+       "tr": "Yazıtlar sekizinci yüzyılda taşlara kazınmıştır.",
+       "en": "The inscriptions were carved on stones in the eighth century."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Narrative connectors"
+     },
+     "explanation": {
+      "en": "daha sonra (later), ardından (after that), zamanla (in time), sonraki yüzyıllarda (in later centuries), nihayet (at last)."
+     },
+     "examples": [
+      {
+       "tr": "Zamanla işaretler sese dönüşmüştür.",
+       "en": "In time the signs turned into sounds."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: narration"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Yazı Mezopotamya'da ortaya çık___.",
+     "options": [
+      "mıştır",
+      "acak",
+      "tı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu alfabe Romalılar ___ yayılmıştır.",
+     "options": [
+      "yüzünden",
+      "aracılığıyla",
+      "tarafına"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yazıtlar taşlara ___.",
+     "options": [
+      "kazır",
+      "kazınmıştır",
+      "kazıyor"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "___ işaretler sese dönüşmüştür.",
+     "options": [
+      "Zaten",
+      "Hele",
+      "Zamanla"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Türkler ___ alfabeleri kullandı.",
+     "options": [
+      "Uygur, Arap ve Latin",
+      "hiçbir",
+      "sadece Çin"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Alfabe devrimi ___ yapıldı.",
+     "options": [
+      "1628'de",
+      "1928'de",
+      "1028'de"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The alphabet was spread through the Greeks.'"
+     },
+     "words": [
+      "alfabe",
+      "aracılığıyla",
+      "Yunanlılar",
+      "yayılmıştır"
+     ],
+     "answer": "Alfabe Yunanlılar aracılığıyla yayılmıştır."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Dilimizi yazıyoruz ve okuyoruz"
+     },
+     "audioFile": "media/c1-u05-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about how we write and read our language. No transcript is available. Before listening, ask about the student's writing habits. After listening, ask which letters or spellings cause trouble in Turkish."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk on writing and reading Turkish. Note three points about the alphabet or spelling and compare them with your own language."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A written word"
+   },
+   "task": {
+    "en": "Choose a script or writing system and present its history in two minutes. Use historical narration and narrative connectors."
+   },
+   "live": {
+    "en": "Ask: 'Bunu nereden biliyorsun?', 'Kimler tarafından kullanılmış?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Hangi yazıyı anlatacaksın?",
+     "modelAnswer": "Çivi yazısını anlatacağım. Mezopotamya'da ortaya çıkmış ve kil tabletlere yazılmıştır."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Neden önemli?",
+     "modelAnswer": "Çünkü ilk yazılı kayıtlar bu sayede günümüze ulaşmıştır."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Sonra ne olmuş?",
+     "modelAnswer": "Zamanla başka sistemlerle yer değiştirmiş ve kullanımdan kalkmıştır."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A history paragraph"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a paragraph (10–12 sentences) about the history of a writing system or an invention. Use -mIş, passive past with agent and at least four narrative connectors."
+   },
+   "modelAnswer": "Matbaa, on beşinci yüzyılda Avrupa'da geliştirilmiştir. Daha sonra kısa sürede birçok ülkeye yayılmıştır. Osmanlı Devleti'nde ise ilk matbaa çok daha geç kurulmuştur. Zamanla kitaplar ucuzlamış ve okuma yazma oranı artmıştır. Nihayet bilgi, birkaç kişinin değil, herkesin olmuştur.",
+   "selfCheckList": [
+    {
+     "en": "I used -mIş in a factual register."
+    },
+    {
+     "en": "I used at least four connectors."
+    },
+    {
+     "en": "I used a passive past with an agent."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Read a short text about the history of an invention. Retell it in six sentences with narrative connectors."
+   }
+  }
+ ]
+}

@@ -1,0 +1,541 @@
+{
+ "id": "b2-u08-l02",
+ "level": "B2",
+ "unit": 8,
+ "lesson": 2,
+ "title": {
+  "tr": "Telkâri ustası",
+  "en": "The filigree master"
+ },
+ "grammarFocus": [
+  "-(y)Ip kal-: freeze, be left in a state",
+  "-(y)A yaz-: almost",
+  "crafts and tradition"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which traditional craft do you know in your country?"
+    },
+    {
+     "en": "Why do traditional crafts disappear? Can they be saved?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Introduce telkâri (silver filigree) and Mardin. Show a photo if available."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "el sanatları",
+     "en": "handicrafts"
+    },
+    {
+     "tr": "telkâri",
+     "en": "silver filigree"
+    },
+    {
+     "tr": "gümüş",
+     "en": "silver"
+    },
+    {
+     "tr": "altın",
+     "en": "gold"
+    },
+    {
+     "tr": "tel",
+     "en": "wire"
+    },
+    {
+     "tr": "işlemek",
+     "en": "to embroider, to work (metal)"
+    },
+    {
+     "tr": "usta",
+     "en": "master craftsman"
+    },
+    {
+     "tr": "çırak",
+     "en": "apprentice"
+    },
+    {
+     "tr": "atölye",
+     "en": "workshop"
+    },
+    {
+     "tr": "el emeği",
+     "en": "handwork"
+    },
+    {
+     "tr": "geleneksel",
+     "en": "traditional"
+    },
+    {
+     "tr": "yaşatmak",
+     "en": "to keep alive"
+    },
+    {
+     "tr": "tanıtmak",
+     "en": "to promote"
+    },
+    {
+     "tr": "Mardin",
+     "en": "Mardin (south-east Turkish city)"
+    },
+    {
+     "tr": "taş ev",
+     "en": "stone house"
+    },
+    {
+     "tr": "belgesel",
+     "en": "documentary"
+    },
+    {
+     "tr": "televizyon ekibi",
+     "en": "TV crew"
+    },
+    {
+     "tr": "emek",
+     "en": "labour, effort"
+    },
+    {
+     "tr": "kaybolmak",
+     "en": "to disappear"
+    },
+    {
+     "tr": "unutulmak",
+     "en": "to be forgotten"
+    },
+    {
+     "tr": "devam ettirmek",
+     "en": "to carry on"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Mardin'de atölye",
+    "en": "A workshop in Mardin"
+   },
+   "setting": {
+    "en": "Tom and Sofia, travelling in southern Türkiye before the wedding, visit the workshop of Usta Abdullah, a filigree master. A Spanish TV crew is also there."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Usta, bu inceliği nasıl yapıyorsunuz? Gümüş teller saç kadar ince!",
+     "en": "Master, how do you make this delicacy? The silver threads are as fine as hair!"
+    },
+    {
+     "speaker": "usta",
+     "tr": "Çocukken babamdan öğrendim. Bir tel on bin kez eğilir, bükülür, sonra bir çiçek olur.",
+     "en": "I learned as a child from my father. One wire is bent ten thousand times and then becomes a flower."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Şu çiçeğe bakınca neredeyse ağlayacaktım. Bu kadar nazik bir şeyi insan elleriyle yapıyor!",
+     "en": "When I looked at this flower I almost cried. A person makes something so delicate with their hands!"
+    },
+    {
+     "speaker": "usta",
+     "tr": "Evet, ama zor. Gençler bu işi öğrenmek istemiyor. Telkâri tez kaybolur, diye korkuyorum.",
+     "en": "Yes, but it's hard. Young people don't want to learn this work. I fear telkâri will soon disappear."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Siz bunu nasıl yaşatıyorsunuz?",
+     "en": "How do you keep it alive?"
+    },
+    {
+     "speaker": "usta",
+     "tr": "Çırak yetiştiriyorum, atölyeyi turistlere açıyorum. Geçen ay İspanya televizyonu geldi. Kameraya baktığımda şaşırıp kaldım, ne diyeceğimi bilemedim!",
+     "en": "I train apprentices, I open the workshop to tourists. Last month Spanish TV came. When I looked at the camera I was stunned and didn't know what to say!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Biz de şimdi şaşırıp kaldık. Bu işi Avrupa'ya tanıtmak için bizim de yapabileceğimiz bir şey var mı?",
+     "en": "We're stunned now too. Is there anything we could do to promote this work in Europe?"
+    },
+    {
+     "speaker": "usta",
+     "tr": "Fotoğraf çekin, hikâyemi anlatın. Bir yüzük de yaptırabilirsiniz!",
+     "en": "Take photographs, tell my story. You could also have a ring made!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Sofia, düşünüyorum… Bu usta bizim düğün yüzüğümüzü yapabilir mi?",
+     "en": "Sofia, I'm thinking… Could this master make our wedding ring?"
+    },
+    {
+     "speaker": "usta",
+     "tr": "Elbette. Ama bu kez balonla gelmeyin, ben Mardin'de balon yok diye mutluyum!",
+     "en": "Of course. But don't come by balloon this time, I'm happy there are no balloons in Mardin!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Telkâri ustası işini kimden öğrenmiş?",
+      "en": "Who did the filigree master learn his work from?"
+     },
+     "options": [
+      "Babasından",
+      "Okuldan",
+      "Televizyondan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia çiçeğe bakınca ne yapacaktı?",
+      "en": "What did Sofia almost do when she looked at the flower?"
+     },
+     "options": [
+      "Ağlayacaktı",
+      "Gülecekti",
+      "Alacaktı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Usta neden korkuyor?",
+      "en": "What does the master fear?"
+     },
+     "options": [
+      "Telkâri'nin kaybolmasından",
+      "Paranın bitmesinden",
+      "Turistlerden"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Usta kameraya bakınca çok rahat konuştu.",
+      "en": "The master spoke very comfortably when he looked at the camera."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom ustadan ne istiyor?",
+      "en": "What does Tom want from the master?"
+     },
+     "options": [
+      "Düğün yüzüğünü yapmasını",
+      "Çırak olmayı",
+      "Bir tablo"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Aspect with compound verbs (2)"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)A yaz-: almost (did)"
+     },
+     "explanation": {
+      "en": "Verb stem + -a / -e + yaz- (past): the action nearly happened but didn't."
+     },
+     "table": [
+      [
+       "verb",
+       "compound",
+       "meaning"
+      ],
+      [
+       "düş-",
+       "düşeyazdı",
+       "almost fell"
+      ],
+      [
+       "ağla-",
+       "ağlayayazdı",
+       "almost cried"
+      ],
+      [
+       "unut-",
+       "unutayazdı",
+       "almost forgot"
+      ],
+      [
+       "kaç-",
+       "kaçırayazdı",
+       "(almost) missed"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Çiçeğe bakınca ağlayayazdım.",
+       "en": "When I looked at the flower I almost cried."
+      },
+      {
+       "tr": "Treni kaçırayazdık.",
+       "en": "We almost missed the train."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)Ip kal-: be left, freeze in a state"
+     },
+     "explanation": {
+      "en": "-ıp + kal-: you stop in an unexpected state, often from surprise."
+     },
+     "examples": [
+      {
+       "tr": "Kameraya baktığımda şaşırıp kaldım.",
+       "en": "When I looked at the camera I was frozen in surprise."
+      },
+      {
+       "tr": "Sorunun karşısında düşünüp kaldı.",
+       "en": "He stood there thinking in front of the question."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)A kal-: stay in that state"
+     },
+     "explanation": {
+      "en": "-a + kal-: someone remains in a state or position, rooted to the spot."
+     },
+     "examples": [
+      {
+       "tr": "Olduğum yerde donakaldım.",
+       "en": "I froze on the spot."
+      },
+      {
+       "tr": "Kapıda bakakaldı.",
+       "en": "She stood staring at the door."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Compare -ayaz-, -ıp kal-, -a kal-"
+     },
+     "explanation": {
+      "en": "-ayaz- = nearly did; -ıp kal- = stuck after the event; -a kal- = frozen in position."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: aspect (2)"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Merdivenden düş___ kurtuldum.",
+     "options": [
+      "eceğim",
+      "ünce",
+      "eyazdım"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Haberi duyunca şaşır___ kaldım.",
+     "options": [
+      "ıp",
+      "arak",
+      "ınca"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kapıda bak___ kaldı.",
+     "options": [
+      "ıver",
+      "akaldı",
+      "ıp yaz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ders çalışırken uyu___ yazdım.",
+     "options": [
+      "yor",
+      "yıp",
+      "ya"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sınavı kaçır___ yazdık.",
+     "options": [
+      "a",
+      "ıp",
+      "ıver"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gümüş tellerle yapılan geleneksel el sanatı: ___.",
+     "options": [
+      "kilim",
+      "telkâri",
+      "halı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ustanın yanında zanaat öğrenen kişi: ___.",
+     "options": [
+      "sunucu",
+      "misafir",
+      "çırak"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I almost forgot your birthday.'"
+     },
+     "words": [
+      "doğum günü",
+      "Senin",
+      "unutayazdım"
+     ],
+     "answer": "Senin doğum gününü unutayazdım."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Atölye ziyareti"
+     },
+     "audioFile": "media/b2-u08-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "An interview with a filigree master and a Spanish TV crew in Mardin. No transcript is available. The book's task: what is the main theme of the interview? Write four statements on the board (the master works more with silver than gold, great effort goes into keeping the art alive, he promotes the art in Europe, Spanish TV came to promote Mardin food) and ask the student to mark each true or false."
+   },
+   "selfStudyNote": {
+    "en": "Listen to an interview with a craftsman. Note what the craft is, what the main problem is and one thing being done about it."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A craft to save"
+   },
+   "task": {
+    "en": "Talk about a craft or tradition in your country that is disappearing. Explain why it matters and how to keep it alive. Use -ayaz-, -ıp kal- and -iver- at least once each."
+   },
+   "live": {
+    "en": "Ask: 'Bu zanaat neden kayboluyor?', 'Gençler neden öğrenmek istemiyor?', 'Teknoloji bunu nasıl kurtarabilir?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "usta",
+     "tr": "Ülkende kaybolan bir el sanatı var mı?",
+     "modelAnswer": "Evet, bizde el dokuması halı yapan çok az usta kaldı. Bu sanat kaybolayazdı."
+    },
+    {
+     "speaker": "usta",
+     "tr": "Neden öğrenmek istemiyorlar?",
+     "modelAnswer": "Çok yavaş ve düşük gelirli olduğu için. Gençler bu işi yapmak yerine şehirde çalışmayı tercih ediyor."
+    },
+    {
+     "speaker": "usta",
+     "tr": "Nasıl kurtarabiliriz?",
+     "modelAnswer": "Atölyeleri turistlere açıp çırak yetiştirebiliriz. Bir halıyı internette satıverirsek daha çok kişi öğrenir."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A craft report"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a report (12–15 sentences) about a traditional craft: how it is made, who does it, the main problem and a solution. Use all aspect verbs from the unit (-iver-, -ip dur-, -ip kal-, -ayaz-) at least once."
+   },
+   "modelAnswer": "Telkâri, gümüş tellerin bükülmesiyle yapılan bir sanattır. Usta bir telkâri işçisi bir gümüş teli on binlerce kez eğer. İlk kez bir telkâri çiçeği gördüğümde şaşırıp kaldım. Bu sanat, gençler öğrenmek istemediği için kaybolayazdı. Şimdi bazı ustalar atölyelerini turistlere açıyor. Bir turist atölyeye girdiğinde ustaya bakıp duruyor, çünkü her tel bir hikâye anlatıyor. Bence telkâri hem müzelerde hem günlük hayatta yaşatılmalı.",
+   "selfCheckList": [
+    {
+     "en": "I used at least four aspect structures."
+    },
+    {
+     "en": "I gave a problem and a solution."
+    },
+    {
+     "en": "My report is clear and well organised."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Search for a video of a Turkish craft being made (ebru, çini, halı, telkâri). Write four sentences about what you saw."
+   }
+  }
+ ]
+}

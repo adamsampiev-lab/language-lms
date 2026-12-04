@@ -1,0 +1,627 @@
+{
+ "id": "b2-u02-l03",
+ "level": "B2",
+ "unit": 2,
+ "lesson": 3,
+ "title": {
+  "tr": "Komşu komşunun külüne muhtaçtır",
+  "en": "Neighbours need each other"
+ },
+ "grammarFocus": [
+  "participle -mIş: pişmiş, evlenmiş, unutulmuş",
+  "past habits with -ArmIş in stories",
+  "time clauses review"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you know your neighbours? How well?"
+    },
+    {
+     "en": "What do you do when the electricity goes off?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Explain the proverb 'Komşu komşunun külüne muhtaçtır' (Neighbours need even each other's ashes)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "komşuluk",
+     "en": "neighbourliness"
+    },
+    {
+     "tr": "apartman",
+     "en": "apartment building"
+    },
+    {
+     "tr": "yönetici",
+     "en": "building manager"
+    },
+    {
+     "tr": "kapıcı",
+     "en": "concierge"
+    },
+    {
+     "tr": "elektrik kesildi",
+     "en": "the power went off"
+    },
+    {
+     "tr": "gaz lambası",
+     "en": "oil lamp"
+    },
+    {
+     "tr": "mum",
+     "en": "candle"
+    },
+    {
+     "tr": "karanlık",
+     "en": "dark"
+    },
+    {
+     "tr": "tabak",
+     "en": "plate"
+    },
+    {
+     "tr": "komşuya tabak göndermek",
+     "en": "to send food to a neighbour"
+    },
+    {
+     "tr": "boş tabak geri verilmez",
+     "en": "an empty plate is never returned"
+    },
+    {
+     "tr": "ödünç almak",
+     "en": "to borrow"
+    },
+    {
+     "tr": "ödünç vermek",
+     "en": "to lend"
+    },
+    {
+     "tr": "kazan",
+     "en": "cauldron, large pot"
+    },
+    {
+     "tr": "pişmiş",
+     "en": "cooked"
+    },
+    {
+     "tr": "kurutulmuş",
+     "en": "dried"
+    },
+    {
+     "tr": "unutulmuş",
+     "en": "forgotten"
+    },
+    {
+     "tr": "kırılmış",
+     "en": "broken"
+    },
+    {
+     "tr": "eskimiş",
+     "en": "worn out"
+    },
+    {
+     "tr": "yaşlanmış",
+     "en": "aged"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Elektrikler kesilince",
+    "en": "When the power went off"
+   },
+   "setting": {
+    "en": "A summer evening in Tom and Sofia's building in Moda. The power goes off. The neighbours gather on the stairs with candles."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Aaa, elektrikler kesildi! Tüh, yazdığım raporu kaydetmemiştim!",
+     "en": "Oh, the power's gone off! Damn, I hadn't saved the report I was writing!"
+    },
+    {
+     "speaker": "komsu",
+     "tr": "(merdivenden) Komşular, bende mum var! Gelin, merdivende oturalım.",
+     "en": "(from the stairs) Neighbours, I've got candles! Come, let's sit on the stairs."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Nermin Teyze, siz eskiden elektrik olmadan ne yapardınız?",
+     "en": "Auntie Nermin, what did you use to do without electricity in the old days?"
+    },
+    {
+     "speaker": "komsu",
+     "tr": "Ben küçükken köyde akşam olduğunda bütün aile gaz lambasının etrafında otururmuş. Dedem hikâyeler anlatırmış, biz dinlermişiz.",
+     "en": "When I was little, in the village, when evening came the whole family would sit around the oil lamp. My grandfather would tell stories and we'd listen."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Neden \"-mış\" diyorsunuz? Siz de oradaydınız!",
+     "en": "Why do you say \"-mış\"? You were there too!"
+    },
+    {
+     "speaker": "komsu",
+     "tr": "Çok küçüktüm, annem anlattı. Ben sadece dedemin sesini hatırlıyorum.",
+     "en": "I was very little, my mother told me. I only remember my grandfather's voice."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Dedeniz hangi hikâyeleri anlatırdı?",
+     "en": "Which stories did your grandfather tell?"
+    },
+    {
+     "speaker": "komsu",
+     "tr": "En çok Nasreddin Hoca'yı. \"Kazan doğurdu\" hikâyesini bilir misiniz?",
+     "en": "Mostly Nasreddin Hoca. Do you know the story \"The cauldron gave birth\"?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Biliyorum! Hoca komşusundan ödünç aldığı kazanı geri verirken içine küçük bir tencere koyuyor…",
+     "en": "I know it! When the Hoca returns the cauldron he borrowed from his neighbour, he puts a little pot inside…"
+    },
+    {
+     "speaker": "komsu",
+     "tr": "Aferin! Bak, karanlıkta bile Türkçe öğreniyorsunuz. Bir de benim pişmiş börekten yiyin. Boş tabak geri verilmez, ona göre!",
+     "en": "Well done! See, you learn Turkish even in the dark. And have some of my freshly cooked börek. An empty plate is never returned, mind you!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Yarın tabağı kurabiyeyle doldurup getiririz. Komşu komşunun külüne muhtaçtır!",
+     "en": "Tomorrow we'll fill the plate with cookies and bring it back. Neighbours need each other!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elektrikler kesildiğinde Sofia ne yapıyordu?",
+      "en": "What was Sofia doing when the power went off?"
+     },
+     "options": [
+      "Rapor yazıyordu",
+      "Yemek yapıyordu",
+      "Uyuyordu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Nermin Teyze küçükken akşamları aile ne yaparmış?",
+      "en": "When Nermin Teyze was little, what did the family do in the evenings?"
+     },
+     "options": [
+      "Gaz lambasının etrafında oturup hikâye dinlermiş",
+      "Televizyon izlermiş",
+      "Erken yatarmış"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Nermin Teyze o akşamları çok iyi hatırlıyor.",
+      "en": "Nermin Teyze remembers those evenings very well."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Nermin Teyze'nin dedesi en çok kimin hikâyelerini anlatırmış?",
+      "en": "Whose stories did Nermin Teyze's grandfather tell most?"
+     },
+     "options": [
+      "Nasreddin Hoca'nın",
+      "Keloğlan'ın",
+      "Karagöz'ün"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom ve Sofia tabağı nasıl geri verecek?",
+      "en": "How will Tom and Sofia return the plate?"
+     },
+     "options": [
+      "Kurabiyeyle doldurup",
+      "Boş olarak",
+      "Hiç vermeyecekler"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "The -mIş participle and stories"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-mIş as an adjective"
+     },
+     "explanation": {
+      "en": "-mış can describe a noun in a finished state: pişmiş börek (cooked börek), evlenmiş çift (married couple), unutulmuş bir şarkı (a forgotten song)."
+     },
+     "table": [
+      [
+       "phrase",
+       "meaning"
+      ],
+      [
+       "pişmiş börek",
+       "cooked börek"
+      ],
+      [
+       "kurutulmuş meyve",
+       "dried fruit"
+      ],
+      [
+       "kırılmış bardak",
+       "broken glass"
+      ],
+      [
+       "yaşlanmış bir adam",
+       "an aged man"
+      ],
+      [
+       "evlenmiş çift",
+       "married couple"
+      ],
+      [
+       "emekli olmuş öğretmen",
+       "retired teacher"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Benim pişmiş börekten yiyin.",
+       "en": "Have some of my cooked börek."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Childhood memories with -(A)rmIş"
+     },
+     "explanation": {
+      "en": "When you tell a memory you only know from others, Turkish uses -ırmış / -ermiş. If you remember it yourself, use -ırdı."
+     },
+     "examples": [
+      {
+       "tr": "Dedem hikâyeler anlatırmış.",
+       "en": "My grandfather would tell stories (so I'm told)."
+      },
+      {
+       "tr": "Dedemin sesini hatırlıyorum.",
+       "en": "I remember my grandfather's voice."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Time clauses together"
+     },
+     "explanation": {
+      "en": "-ken, -ince, -dığında, -dığı sırada, -ana kadar, -dıktan sonra: link events in a story."
+     },
+     "examples": [
+      {
+       "tr": "Akşam olduğunda herkes otururmuş.",
+       "en": "When evening came, everyone would sit."
+      },
+      {
+       "tr": "Kazanı geri verirken içine bir tencere koyuyor.",
+       "en": "When he returns the cauldron, he puts a pot inside."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -mış participle"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Masada ___ bir bardak vardı, dikkat et!",
+     "options": [
+      "kıracak",
+      "kırılmış",
+      "kıran"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu ___ bir şarkı, kimse hatırlamıyor.",
+     "options": [
+      "unutacak",
+      "unutan",
+      "unutulmuş"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Annemin dediğine göre ben bebekken hiç ___.",
+     "options": [
+      "uyumadım",
+      "uyumazmışım",
+      "uyumazdım"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Elektrikler kesil___ herkes merdivene çıktı.",
+     "options": [
+      "ecek",
+      "meden",
+      "ince"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Dedem akşam ol___ hikâye anlatırmış.",
+     "options": [
+      "acak",
+      "madan",
+      "duğunda"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Komşudan bir şey ___ aldım, yarın geri vereceğim.",
+     "options": [
+      "ödünç",
+      "hediye",
+      "borç vermek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Have some of the cooked börek.'"
+     },
+     "words": [
+      "börekten",
+      "Pişmiş",
+      "yiyin"
+     ],
+     "answer": "Pişmiş börekten yiyin."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Yüzük nerede?"
+     },
+     "audioFile": "media/b2-u02-l03-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Kazan doğurdu"
+     },
+     "audioFile": "media/b2-u02-l03-t2.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Track 1: two people during a power cut talk about how evenings used to be (no transcript). Ask the student to note the old habits they mention. Track 2: the Nasreddin Hoca story 'Kazan doğurdu' (also mentioned in the dialogue). Ask the student to retell it with -mış."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a conversation during a power cut and a Nasreddin Hoca story. Note two old habits from the first track. Then retell the Hoca story in your own words."
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Apartmanımızın panosu",
+    "en": "Our building's noticeboard"
+   },
+   "text": "DUYURU 1 – Yönetimden: Yarın 10.00–16.00 arası bakım çalışması nedeniyle elektrikler kesilecekmiş. Elektrik şirketi böyle bildirdi. Buzdolaplarınızı açık bırakmayın.\nDUYURU 2 – 3 numaradan Nermin Teyze: Dün akşam merdivende unutulmuş mavi bir şal buldum. Sahibi bende alabilir.\nDUYURU 3 – 7 numaradan Tom ve Sofia: Nişanlandık! 20 Eylül'de bütün komşularımızı Nar Çay Bahçesi'ne bekliyoruz. Elektrik kesilirse mum da getirin!\nDUYURU 4 – Kapıcı Recep Efendi: Çatıda kurutulmuş çamaşırları akşam saat altıya kadar toplayın lütfen. Yağmur yağacakmış.\nNOT (el yazısıyla): Kim bu sabah kapımın önüne bir tabak dolma bırakmış? Tabağı geri vereceğim ama boş değil! – 5 numara",
+   "translation": {
+    "en": "NOTICE 1 – From the management: Apparently the electricity will be cut tomorrow between 10.00 and 16.00 because of maintenance work. The electricity company informed us of this. Don't leave your fridges open.\nNOTICE 2 – Nermin Teyze from flat 3: Last night I found a blue shawl left on the stairs. The owner can collect it from me.\nNOTICE 3 – Tom and Sofia from flat 7: We're engaged! We're expecting all our neighbours at Nar Tea Garden on 20 September. If the power goes off, bring candles too!\nNOTICE 4 – Recep Efendi, the concierge: Please collect the laundry drying on the roof by six in the evening. Apparently it's going to rain.\nNOTE (handwritten): Who left a plate of dolma in front of my door this morning? I'll return the plate, but not empty! – flat 5"
+   },
+   "glossary": [
+    {
+     "tr": "duyuru",
+     "en": "notice"
+    },
+    {
+     "tr": "yönetim",
+     "en": "management"
+    },
+    {
+     "tr": "bakım",
+     "en": "maintenance"
+    },
+    {
+     "tr": "bildirmek",
+     "en": "to inform"
+    },
+    {
+     "tr": "şal",
+     "en": "shawl"
+    },
+    {
+     "tr": "sahibi",
+     "en": "its owner"
+    },
+    {
+     "tr": "çatı",
+     "en": "roof"
+    },
+    {
+     "tr": "çamaşır",
+     "en": "laundry"
+    },
+    {
+     "tr": "el yazısı",
+     "en": "handwriting"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elektrikler neden kesilecek?",
+      "en": "Why will the power be cut?"
+     },
+     "options": [
+      "Bakım çalışması",
+      "Fırtına",
+      "Borç"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Nermin Teyze ne buldu?",
+      "en": "What did Nermin Teyze find?"
+     },
+     "options": [
+      "Mavi bir şal",
+      "Bir anahtar",
+      "Bir tabak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kapıcıya göre yarın hava güneşli olacakmış.",
+      "en": "According to the concierge, it will be sunny tomorrow."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "5 numara tabağı nasıl geri verecek?",
+      "en": "How will flat 5 return the plate?"
+     },
+     "options": [
+      "Dolu olarak",
+      "Boş olarak",
+      "Hiç vermeyecek"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Neighbours then and now"
+   },
+   "task": {
+    "en": "Compare neighbourliness when your parents or grandparents were young with today. Use -ardı / -armış and -dığında."
+   },
+   "live": {
+    "en": "Ask: 'Annen küçükken komşuluk nasılmış?', 'Bugün komşularınla ne kadar görüşüyorsun?', 'Komşuluğu nasıl canlandırabiliriz?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "komsu",
+     "tr": "Annen küçükken komşuluk nasılmış?",
+     "modelAnswer": "Annem küçükken bütün komşular birbirini tanırmış. Biri hastalandığında herkes çorba götürürmüş."
+    },
+    {
+     "speaker": "komsu",
+     "tr": "Bugün sen komşularınla görüşüyor musun?",
+     "modelAnswer": "Pek görüşmüyorum. Asansörde karşılaştığımızda sadece selamlaşıyoruz."
+    },
+    {
+     "speaker": "komsu",
+     "tr": "Komşuluğu nasıl canlandırabiliriz?",
+     "modelAnswer": "Bence apartmanda yılda bir kez bir yemek düzenlenebilir. Herkes pişmiş bir yemek getirir."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A notice for your building"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write two or three notices (10–12 sentences in total) for your building's noticeboard: one about a lost item, one invitation and one piece of reported news."
+   },
+   "modelAnswer": "DUYURU – 4 numaradan Mariana: Dün akşam asansörde unutulmuş siyah bir şemsiye buldum, sahibi bende alabilir.\nDAVET – Cumartesi akşamı bahçede komşu yemeği yapıyoruz. Herkes pişmiş bir yemek getirsin, tatlılar benden!\nHABER – Yöneticimizin dediğine göre gelecek ay asansör yenilenecekmiş. Bir hafta merdiven kullanacakmışız. Şimdiden spora başlayın!",
+   "selfCheckList": [
+    {
+     "en": "I used the -mış participle at least twice."
+    },
+    {
+     "en": "I used a reported form (-ecekmiş, -iyormuş)."
+    },
+    {
+     "en": "My notices are short and clear."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Do one small thing for a neighbour this week (say hello, offer help, share food). Write three sentences about it."
+   }
+  }
+ ]
+}

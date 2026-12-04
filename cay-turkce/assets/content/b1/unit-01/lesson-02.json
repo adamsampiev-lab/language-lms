@@ -1,0 +1,657 @@
+{
+ "id": "b1-u01-l02",
+ "level": "B1",
+ "unit": 1,
+ "lesson": 2,
+ "title": {
+  "tr": "Akşam haberleri",
+  "en": "The evening news"
+ },
+ "grammarFocus": [
+  "past continuous -(I)yordu",
+  "-(I)yordu with -(y)ken"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Where do you get your news: TV, phone, newspaper, friends?"
+    },
+    {
+     "en": "What was the last big news story you remember?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask 'Haberi duyduğunda ne yapıyordun?' and help the student answer with -iyordum."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "haber bülteni",
+     "en": "news bulletin"
+    },
+    {
+     "tr": "spiker",
+     "en": "newsreader"
+    },
+    {
+     "tr": "manşet",
+     "en": "headline"
+    },
+    {
+     "tr": "son dakika",
+     "en": "breaking news"
+    },
+    {
+     "tr": "olay",
+     "en": "event, incident"
+    },
+    {
+     "tr": "kaza",
+     "en": "accident"
+    },
+    {
+     "tr": "yangın",
+     "en": "fire"
+    },
+    {
+     "tr": "deprem",
+     "en": "earthquake"
+    },
+    {
+     "tr": "hava durumu",
+     "en": "weather forecast"
+    },
+    {
+     "tr": "trafik",
+     "en": "traffic"
+    },
+    {
+     "tr": "tanık",
+     "en": "witness"
+    },
+    {
+     "tr": "yaralanmak",
+     "en": "to be injured"
+    },
+    {
+     "tr": "kurtarmak",
+     "en": "to rescue"
+    },
+    {
+     "tr": "itfaiye",
+     "en": "fire brigade"
+    },
+    {
+     "tr": "olay yeri",
+     "en": "scene"
+    },
+    {
+     "tr": "açıklama yapmak",
+     "en": "to make a statement"
+    },
+    {
+     "tr": "yayınlamak",
+     "en": "to broadcast, publish"
+    },
+    {
+     "tr": "meydana gelmek",
+     "en": "to happen"
+    },
+    {
+     "tr": "şans eseri",
+     "en": "luckily"
+    },
+    {
+     "tr": "ilginç",
+     "en": "interesting"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Son dakika: Pamuk kayıp!",
+    "en": "Breaking news: Pamuk is missing!"
+   },
+   "setting": {
+    "en": "Pamuk the cat has disappeared for a day. Tom interviews everyone for the first issue of Nar Postası."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Murat Bey, Pamuk'u en son ne zaman gördünüz?",
+     "en": "Murat Bey, when did you last see Pamuk?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Dün sabah. Ben çay demliyordum, Pamuk da her zamanki gibi minderinde uyuyordu.",
+     "en": "Yesterday morning. I was brewing tea, and Pamuk was sleeping on her cushion as usual."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ya siz, Ayşe Hanım? O sırada ne yapıyordunuz?",
+     "en": "And you, Ayşe Hanım? What were you doing at that time?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Ben bahçeyi süpürüyordum. Bir balıkçı geçiyordu, Pamuk birden kalktı.",
+     "en": "I was sweeping the garden. A fishmonger was passing, and suddenly Pamuk got up."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben de oradaydım! Ders çalışıyordum. Pamuk balıkçının arkasından koşuyordu.",
+     "en": "I was there too! I was studying. Pamuk was running after the fishmonger."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Demek ki olay saat dokuz civarında meydana geldi. Tanıklarımız var.",
+     "en": "So the incident happened at about nine o'clock. We have witnesses."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Tom, bu bir kedi, cinayet dosyası değil!",
+     "en": "Tom, this is a cat, not a murder case!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "(telefonda) Merhaba! Neden bu kadar gürültü var?",
+     "en": "(on the phone) Hello! Why is there so much noise?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Elif, Pamuk kayboldu! Dün balıkçının arkasından gidiyordu.",
+     "en": "Elif, Pamuk is missing! Yesterday she was going after the fishmonger."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ben de sizi bunun için arıyordum! Pamuk balıkçının teknesinde, Moda iskelesinde uyuyor. Balıkçı fotoğrafını gönderdi.",
+     "en": "That's exactly why I was calling you! Pamuk is asleep on the fisherman's boat at Moda pier. The fisherman sent a photo."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Manşet hazır: \"Pamuk denizde! Şans eseri kimse yaralanmadı.\"",
+     "en": "The headline is ready: \"Pamuk at sea! Luckily nobody was hurt.\""
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pamuk kaybolduğunda Murat Bey ne yapıyordu?",
+      "en": "What was Murat Bey doing when Pamuk disappeared?"
+     },
+     "options": [
+      "Bahçeyi süpürüyordu",
+      "Çay demliyordu",
+      "Ders çalışıyordu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayşe Hanım o sırada ne yapıyordu?",
+      "en": "What was Ayşe Hanım doing at that time?"
+     },
+     "options": [
+      "Bahçeyi süpürüyordu",
+      "Telefonda konuşuyordu",
+      "Uyuyordu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Pamuk bir balıkçının arkasından gidiyordu.",
+      "en": "Pamuk was going after a fishmonger."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pamuk şimdi nerede?",
+      "en": "Where is Pamuk now?"
+     },
+     "options": [
+      "Bir teknede",
+      "Bir evde",
+      "Bir ağaçta"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Elif de onları aramak istiyordu.",
+      "en": "Elif also wanted to call them."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Past continuous: -(I)yordu"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Form"
+     },
+     "explanation": {
+      "en": "Verb + -(I)yor + -du + person ending. It describes an action that was in progress in the past. -du never changes for harmony after -yor."
+     },
+     "table": [
+      [
+       "person",
+       "gel-",
+       "çalış-"
+      ],
+      [
+       "ben",
+       "geliyordum",
+       "çalışıyordum"
+      ],
+      [
+       "sen",
+       "geliyordun",
+       "çalışıyordun"
+      ],
+      [
+       "o",
+       "geliyordu",
+       "çalışıyordu"
+      ],
+      [
+       "biz",
+       "geliyorduk",
+       "çalışıyorduk"
+      ],
+      [
+       "siz",
+       "geliyordunuz",
+       "çalışıyordunuz"
+      ],
+      [
+       "onlar",
+       "geliyorlardı",
+       "çalışıyorlardı"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Pamuk minderinde uyuyordu.",
+       "en": "Pamuk was sleeping on her cushion."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Background and event"
+     },
+     "explanation": {
+      "en": "Use -iyordu for the background (what was going on) and -dı for the short event that happened."
+     },
+     "examples": [
+      {
+       "tr": "Ben çay demliyordum, telefon çaldı.",
+       "en": "I was brewing tea, the phone rang."
+      },
+      {
+       "tr": "Ders çalışıyordum, Pamuk birden kalktı.",
+       "en": "I was studying and suddenly Pamuk got up."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negative and question"
+     },
+     "explanation": {
+      "en": "Negative: -mIyordu. Question: -(I)yor muydu?"
+     },
+     "examples": [
+      {
+       "tr": "Kimse dinlemiyordu.",
+       "en": "Nobody was listening."
+      },
+      {
+       "tr": "O sırada uyuyor muydun?",
+       "en": "Were you sleeping at that time?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Past habits"
+     },
+     "explanation": {
+      "en": "-iyordu also describes how life used to be: 'Eskiden …'."
+     },
+     "examples": [
+      {
+       "tr": "Eskiden İzmir'de yaşıyordum.",
+       "en": "I used to live in İzmir."
+      },
+      {
+       "tr": "Çocukken her yaz köye gidiyorduk.",
+       "en": "When we were children we went to the village every summer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -(I)yordu"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Ben kitap ___, kapı çaldı.",
+     "options": [
+      "okuyorum",
+      "okudum",
+      "okuyordum"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Siz o sırada ne ___?",
+     "options": [
+      "yaptınız mı",
+      "yapıyorsunuz",
+      "yapıyordunuz"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çocuklar bahçede ___, yağmur başladı.",
+     "options": [
+      "oynuyorlar",
+      "oynadılar mı",
+      "oynuyorlardı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kaza olduğunda trafik çok yavaş ___.",
+     "options": [
+      "ilerledi mi",
+      "ilerliyor",
+      "ilerliyordu"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Telefon çaldığında uyu___ musun?",
+     "options": [
+      "yor",
+      "yordu",
+      "du"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Eskiden her sabah gazete ___, şimdi telefondan okuyorum.",
+     "options": [
+      "alıyorum",
+      "aldım mı",
+      "alıyordum"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Son dakika haberini ___ okudu.",
+     "options": [
+      "spiker",
+      "tanık",
+      "itfaiye"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I was cooking when you called.'"
+     },
+     "words": [
+      "ararken",
+      "Sen",
+      "yemek",
+      "yapıyordum",
+      "beni",
+      "ben"
+     ],
+     "answer": "Sen beni ararken ben yemek yapıyordum."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Akşam haberleri"
+     },
+     "audioFile": "media/b1-u01-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "An evening news bulletin. No transcript is available, so use it for gist: play once, ask the student how many news items they heard and what each one was about. Play again and collect one detail per item."
+   },
+   "selfStudyNote": {
+    "en": "Listen to the evening news. Write down how many news items there are and one key word for each. Then say one item aloud in Turkish."
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Nar Postası – Sayı 1",
+    "en": "Nar Postası – Issue 1"
+   },
+   "text": "SON DAKİKA: PAMUK DENİZDE!\nDün sabah saat dokuz civarında Nar Çay Bahçesi'nin ünlü kedisi Pamuk kayboldu. O sırada Murat Bey çay demliyordu, Ayşe Hanım bahçeyi süpürüyordu. Tanıklara göre Pamuk bir balıkçının arkasından koşuyordu. Bütün gün herkes Pamuk'u arıyordu. Akşam saatlerinde Eskişehir'den gelen bir telefon olayı çözdü: Pamuk, Moda iskelesindeki bir teknede uyuyordu. Balıkçı Yusuf Usta açıklama yaptı: \"Ben ağlarımı topluyordum, baktım teknede beyaz bir kedi var. Ona bir balık verdim, hemen uyudu.\" Pamuk akşam bahçeye döndü. Şans eseri kimse yaralanmadı, sadece bir balık eksildi.\nHAVA DURUMU: Yarın İstanbul'da hava güneşli. Bahçede çay içmek için harika bir gün!",
+   "translation": {
+    "en": "BREAKING NEWS: PAMUK AT SEA!\nYesterday morning at around nine, Pamuk, the famous cat of Nar Tea Garden, disappeared. At that time Murat Bey was brewing tea and Ayşe Hanım was sweeping the garden. According to witnesses, Pamuk was running after a fishmonger. Everyone was looking for Pamuk all day. In the evening a phone call from Eskişehir solved the case: Pamuk was sleeping on a boat at Moda pier. The fisherman, Yusuf Usta, made a statement: \"I was collecting my nets and saw a white cat on the boat. I gave her a fish and she fell asleep at once.\" Pamuk returned to the garden in the evening. Luckily nobody was hurt; only one fish is missing.\nWEATHER: Tomorrow it will be sunny in Istanbul. A great day for tea in the garden!"
+   },
+   "glossary": [
+    {
+     "tr": "sayı",
+     "en": "issue (of a magazine)"
+    },
+    {
+     "tr": "civarında",
+     "en": "around"
+    },
+    {
+     "tr": "çözmek",
+     "en": "to solve"
+    },
+    {
+     "tr": "iskele",
+     "en": "pier"
+    },
+    {
+     "tr": "tekne",
+     "en": "boat"
+    },
+    {
+     "tr": "ağ",
+     "en": "net"
+    },
+    {
+     "tr": "toplamak",
+     "en": "to gather"
+    },
+    {
+     "tr": "dönmek",
+     "en": "to return"
+    },
+    {
+     "tr": "eksilmek",
+     "en": "to go missing, decrease"
+    },
+    {
+     "tr": "güneşli",
+     "en": "sunny"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Telefon nereden geldi?",
+      "en": "Where did the phone call come from?"
+     },
+     "options": [
+      "Eskişehir'den",
+      "Ankara'dan",
+      "Moda'dan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yusuf Usta Pamuk'u gördüğünde ne yapıyordu?",
+      "en": "What was Yusuf Usta doing when he saw Pamuk?"
+     },
+     "options": [
+      "Ağlarını topluyordu",
+      "Balık satıyordu",
+      "Çay içiyordu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Pamuk balığı yedikten sonra hemen uyudu.",
+      "en": "Pamuk fell asleep straight after eating the fish."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yarın hava nasıl olacak?",
+      "en": "What will the weather be like tomorrow?"
+     },
+     "options": [
+      "Yağmurlu",
+      "Güneşli",
+      "Karlı"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Where were you when …?"
+   },
+   "task": {
+    "en": "Answer questions about the past with -iyordum and tell a short story about a surprising moment."
+   },
+   "live": {
+    "en": "Tutor asks about real moments: 'Dün akşam saat sekizde ne yapıyordun?', 'Son büyük haberi duyduğunda neredeydin?'. Then the student interviews the tutor like a reporter."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Dün akşam saat sekizde ne yapıyordun?",
+     "modelAnswer": "Dün akşam saat sekizde yemek yapıyordum ve müzik dinliyordum."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bu sabah işe giderken ne oldu?",
+     "modelAnswer": "Bu sabah otobüste kitap okuyordum, birden otobüs durdu ve herkes düştü!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Çocukken yazları ne yapıyordun?",
+     "modelAnswer": "Çocukken yazları anneannemin köyüne gidiyordum, bütün gün denizde yüzüyordum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A short news item"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short news item (6–8 sentences) about something small that happened near you, like Nar Postası's story. Include a headline, the time, what people were doing (-iyordu) and what happened (-dı)."
+   },
+   "modelAnswer": "MANŞET: OTOBÜSTE DOĞUM GÜNÜ!\nDün akşam 18.00 civarında 14 numaralı otobüste ilginç bir olay meydana geldi. Yolcular eve dönüyordu, herkes telefonuna bakıyordu. Birden yaşlı bir adam ayağa kalktı ve 'Bugün doksan yaşındayım!' dedi. Şoför otobüsü durdurdu ve bütün yolcular şarkı söyledi. Bir kadın çantasından bir kek çıkardı. Adam çok mutluydu.",
+   "selfCheckList": [
+    {
+     "en": "My item has a headline."
+    },
+    {
+     "en": "I used -iyordu for background and -dı for events."
+    },
+    {
+     "en": "I answered: when, where, what happened?"
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Watch or read one news story in Turkish (e.g. a news site's short videos). Write the headline and two sentences: what was happening and what happened."
+   }
+  }
+ ]
+}

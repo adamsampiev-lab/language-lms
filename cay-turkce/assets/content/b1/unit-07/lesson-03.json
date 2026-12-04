@@ -1,0 +1,711 @@
+{
+ "id": "b1-u07-l03",
+ "level": "B1",
+ "unit": 7,
+ "lesson": 3,
+ "title": {
+  "tr": "Sürpriz parti",
+  "en": "The surprise party"
+ },
+ "grammarFocus": [
+  "participle -(y)AcAk: the one who will … / the thing I will …",
+  "-(y)AcAk + possessive",
+  "birthday and anniversary wishes"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How do you celebrate birthdays in your country?"
+    },
+    {
+     "en": "What is the best surprise you have ever had?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Teach 'İyi ki doğdun!' and 'Nice mutlu yıllara!'."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "doğum günü",
+     "en": "birthday"
+    },
+    {
+     "tr": "yıl dönümü",
+     "en": "anniversary"
+    },
+    {
+     "tr": "evlilik yıl dönümü",
+     "en": "wedding anniversary"
+    },
+    {
+     "tr": "düğün",
+     "en": "wedding"
+    },
+    {
+     "tr": "nişan",
+     "en": "engagement"
+    },
+    {
+     "tr": "sürpriz parti",
+     "en": "surprise party"
+    },
+    {
+     "tr": "davet etmek",
+     "en": "to invite"
+    },
+    {
+     "tr": "davetli",
+     "en": "guest (invited)"
+    },
+    {
+     "tr": "pasta",
+     "en": "cake"
+    },
+    {
+     "tr": "mum",
+     "en": "candle"
+    },
+    {
+     "tr": "mum üflemek",
+     "en": "to blow out candles"
+    },
+    {
+     "tr": "hediye",
+     "en": "present"
+    },
+    {
+     "tr": "hediye paketi",
+     "en": "gift wrap"
+    },
+    {
+     "tr": "süsleme",
+     "en": "decoration"
+    },
+    {
+     "tr": "balon",
+     "en": "balloon"
+    },
+    {
+     "tr": "kutlamak",
+     "en": "to celebrate"
+    },
+    {
+     "tr": "iyi ki doğdun",
+     "en": "happy birthday (lit. good that you were born)"
+    },
+    {
+     "tr": "nice mutlu yıllara",
+     "en": "many happy returns"
+    },
+    {
+     "tr": "nice yıllara",
+     "en": "to many more years"
+    },
+    {
+     "tr": "mutluluklar",
+     "en": "congratulations (on a wedding)"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Gizli plan",
+    "en": "The secret plan"
+   },
+   "setting": {
+    "en": "Next month is Murat Bey and Ayşe Hanım's 30th wedding anniversary. Tom, Sofia, Can and Deniz are planning a surprise party. Elif joins by video call."
+   },
+   "lines": [
+    {
+     "speaker": "elif",
+     "tr": "Partide olacak her şeyi bir listeye yazalım.",
+     "en": "Let's write everything that will be at the party on a list."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Önce gelecek misafirler. Davet edeceğimiz kişileri kim seçecek?",
+     "en": "First the guests who will come. Who's going to choose the people we'll invite?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ben. Mahallede tanıyacağım herkesi çağıracağım!",
+     "en": "Me. I'll invite everyone I know in the neighbourhood!"
+    },
+    {
+     "speaker": "can",
+     "tr": "Tom, bahçeye sığacak kadar insan çağır. Yüz kişi değil!",
+     "en": "Tom, invite as many people as will fit in the garden. Not a hundred!"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Pastayı kim yapacak? Ayşe Hanım'ın yapacağı pasta en güzeli ama bu sefer o yapamaz.",
+     "en": "Who'll make the cake? The cake Ayşe Hanım would make is the best, but this time she can't."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ben Eskişehir'den bir pasta getireceğim. Kafede çalışan aşçımız harika pasta yapıyor.",
+     "en": "I'll bring a cake from Eskişehir. The cook who works at our café makes great cakes."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Murat Bey'i partiye kim getirecek? Bu en zor iş!",
+     "en": "Who will bring Murat Bey to the party? That's the hardest job!"
+    },
+    {
+     "speaker": "can",
+     "tr": "Ona \"Bahçede çözülecek bir sorun var\" deriz. Hemen gelir.",
+     "en": "We tell him \"There's a problem to sort out in the garden.\" He'll come at once."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ayşe Hanım'a da ne söyleyeceğiz?",
+     "en": "And what will we tell Ayşe Hanım?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ayşe Hanım'a hiçbir şey söylemeyeceğiz. Ona yardım edeceği bir iş vereceğiz: \"Kitap kulübü için kurabiye lazım.\"",
+     "en": "We won't tell Ayşe Hanım anything. We'll give her a job to help with: \"We need cookies for the book club.\""
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Ve Pamuk'a takacağımız kırmızı bir papyon!",
+     "en": "And a red bow tie for Pamuk to wear!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ne kutlanacak?",
+      "en": "What will be celebrated?"
+     },
+     "options": [
+      "Otuzuncu evlilik yıl dönümü",
+      "Murat Bey'in doğum günü",
+      "Bahçenin açılışı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Misafirleri kim davet edecek?",
+      "en": "Who will invite the guests?"
+     },
+     "options": [
+      "Tom",
+      "Sofia",
+      "Elif"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pastayı kim getirecek?",
+      "en": "Who will bring the cake?"
+     },
+     "options": [
+      "Elif",
+      "Ayşe Hanım",
+      "Deniz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey'e ne söyleyecekler?",
+      "en": "What will they tell Murat Bey?"
+     },
+     "options": [
+      "Bahçede çözülecek bir sorun var",
+      "Doğum günün kutlu olsun",
+      "Tatile gidiyoruz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ayşe Hanım'a partiyi anlatacaklar.",
+      "en": "They will tell Ayşe Hanım about the party."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Future participles: -(y)AcAk"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)AcAk: the one who will …"
+     },
+     "explanation": {
+      "en": "Verb + -acak / -ecek (after a vowel -yacak / -yecek) + noun, when the noun is the subject: gelecek misafirler (the guests who will come)."
+     },
+     "examples": [
+      {
+       "tr": "Partiye gelecek misafirler",
+       "en": "the guests who will come to the party"
+      },
+      {
+       "tr": "Bahçede çözülecek bir sorun",
+       "en": "a problem to be solved in the garden"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)AcAğ- + possessive: the thing I will …"
+     },
+     "explanation": {
+      "en": "When the noun is the object, add a possessive: davet edeceğimiz kişiler (the people we will invite). k → ğ before the vowel."
+     },
+     "table": [
+      [
+       "person",
+       "yap-"
+      ],
+      [
+       "ben",
+       "yapacağım"
+      ],
+      [
+       "sen",
+       "yapacağın"
+      ],
+      [
+       "o",
+       "yapacağı"
+      ],
+      [
+       "biz",
+       "yapacağımız"
+      ],
+      [
+       "siz",
+       "yapacağınız"
+      ],
+      [
+       "onlar",
+       "yapacakları"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Davet edeceğimiz kişiler",
+       "en": "the people we will invite"
+      },
+      {
+       "tr": "Ayşe Hanım'ın yapacağı pasta",
+       "en": "the cake Ayşe Hanım would make"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Three participles together"
+     },
+     "explanation": {
+      "en": "-(y)An: subject, any time. -DIk: object, present or past. -(y)AcAk: subject or object, future."
+     },
+     "table": [
+      [
+       "participle",
+       "example",
+       "meaning"
+      ],
+      [
+       "-(y)An",
+       "pasta yapan aşçı",
+       "the cook who makes cakes"
+      ],
+      [
+       "-DIk",
+       "yaptığım pasta",
+       "the cake I made"
+      ],
+      [
+       "-(y)AcAk",
+       "yapacağım pasta",
+       "the cake I will make"
+      ]
+     ]
+    },
+    {
+     "heading": {
+      "en": "Wishes"
+     },
+     "explanation": {
+      "en": "Birthday: İyi ki doğdun! / Nice mutlu yıllara! Anniversary: Nice mutlu yıllara! Wedding: Mutluluklar! / Bir yastıkta kocayın! (Grow old on one pillow!)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -(y)AcAk"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Partiye ___ misafirler saat yedide gelecek.",
+     "options": [
+      "gelecek",
+      "geldiği",
+      "gelen mi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Davet ___ kişilerin listesini yaptık.",
+     "options": [
+      "eden mi",
+      "edeceğimiz",
+      "edecek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu yaz ___ şehir Kapadokya.",
+     "options": [
+      "gidecek",
+      "gittiğim mi",
+      "gideceğim"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yarın ___ sınav çok zor olacak.",
+     "options": [
+      "girecek",
+      "gireceğimiz",
+      "girdiği mi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Doğum gününde arkadaşına ne dersin? '___!'",
+     "options": [
+      "Başın sağ olsun",
+      "Geçmiş olsun",
+      "İyi ki doğdun"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yeni evlenenlere ne denir? '___!'",
+     "options": [
+      "Kolay gelsin",
+      "Mutluluklar",
+      "Afiyet olsun"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Pastanın üzerindeki ___ üfledi ve bir dilek tuttu.",
+     "options": [
+      "mumları",
+      "hediyeleri",
+      "balonları"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'These are the people we will invite.'"
+     },
+     "words": [
+      "davet",
+      "Bunlar",
+      "kişiler",
+      "edeceğimiz"
+     ],
+     "answer": "Bunlar davet edeceğimiz kişiler."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Dünyada doğum günü kutlamaları"
+     },
+     "audioFile": "media/b1-u07-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Birthday traditions in Türkiye and around the world. Ask the student which tradition is closest to their own and which surprised them."
+   },
+   "selfStudyNote": {
+    "en": "Listen to birthday traditions around the world and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Türkiye'de doğum günü kutlanan çocuk ne yapar?",
+      "en": "In Türkiye, what does the birthday child do?"
+     },
+     "options": [
+      "Pastanın üzerindeki mumları üfler",
+      "Dans etmez",
+      "Hediye verir"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Japonya'da hangi yaşlardaki çocuklar için özel kutlama yapılır?",
+      "en": "In Japan, for children of which ages is a special celebration held?"
+     },
+     "options": [
+      "Üç, beş ve yedi",
+      "Bir ve iki",
+      "On ve on beş"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Arjantin ve Meksika'da kızlar için kaç yaşında özel kutlama yapılır?",
+      "en": "At what age is a special celebration held for girls in Argentina and Mexico?"
+     },
+     "options": [
+      "On beş",
+      "On sekiz",
+      "Yirmi bir"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Bazı Avrupa ülkelerinde yirmi birinci yaş gününde pastanın üzerinde bir anahtar olur.",
+      "en": "In some European countries there is a key on the cake on the 21st birthday."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Davetiye",
+    "en": "The invitation"
+   },
+   "text": "SÜRPRİZ!\nSevgili komşumuz,\nMurat Bey ve Ayşe Hanım'ın 30. evlilik yıl dönümünü kutlayacağımız sürpriz partiye davetlisiniz!\nTarih: 14 Mayıs Cumartesi, saat 18.00\nYer: Nar Çay Bahçesi (tabii ki!)\nGetireceğiniz tek şey: Murat Bey veya Ayşe Hanım'la yaşadığınız en güzel anı. Anıları bir kutuya koyacağız ve partinin sonunda onlara vereceğiz.\nLÜTFEN DİKKAT: Murat Bey'in duyacağı yerde partiden bahsetmeyin! Ayşe Hanım'a da hiçbir şey söylemeyin, çünkü o her şeyi Murat Bey'e anlatır.\nKatılıp katılamayacağınızı Tom'a mesajla bildirin.\nSevgilerle, Nar Postası ekibi",
+   "translation": {
+    "en": "SURPRISE!\nDear neighbour,\nYou are invited to the surprise party where we will celebrate Murat Bey and Ayşe Hanım's 30th wedding anniversary!\nDate: Saturday 14 May, 6 p.m.\nPlace: Nar Tea Garden (of course!)\nThe only thing you will bring: the most beautiful memory you have with Murat Bey or Ayşe Hanım. We will put the memories in a box and give it to them at the end of the party.\nPLEASE NOTE: Don't mention the party where Murat Bey can hear! And don't tell Ayşe Hanım anything, because she tells Murat Bey everything.\nLet Tom know by message whether you can come.\nWith love, the Nar Postası team"
+   },
+   "glossary": [
+    {
+     "tr": "davetli",
+     "en": "invited guest"
+    },
+    {
+     "tr": "anı",
+     "en": "memory"
+    },
+    {
+     "tr": "kutu",
+     "en": "box"
+    },
+    {
+     "tr": "dikkat",
+     "en": "attention"
+    },
+    {
+     "tr": "bahsetmek",
+     "en": "to mention"
+    },
+    {
+     "tr": "katılmak",
+     "en": "to attend"
+    },
+    {
+     "tr": "bildirmek",
+     "en": "to let know"
+    },
+    {
+     "tr": "ekip",
+     "en": "team"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Parti ne zaman?",
+      "en": "When is the party?"
+     },
+     "options": [
+      "14 Mayıs Cumartesi",
+      "30 Mayıs Pazar",
+      "14 Haziran"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Misafirler ne getirecek?",
+      "en": "What will the guests bring?"
+     },
+     "options": [
+      "Bir anı",
+      "Bir hediye",
+      "Bir pasta"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ayşe Hanım'a partiden bahsedilebilir.",
+      "en": "The party can be mentioned to Ayşe Hanım."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Misafirler katılıp katılmayacaklarını kime bildirecek?",
+      "en": "Who will the guests tell whether they can come?"
+     },
+     "options": [
+      "Tom'a",
+      "Murat Bey'e",
+      "Elif'e"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Plan a celebration"
+   },
+   "task": {
+    "en": "Plan a birthday or anniversary party with your tutor. Decide the guests, food, place, music and the surprise. Use -(y)acak participles."
+   },
+   "live": {
+    "en": "Ask: 'Davet edeceğin kişiler kimler?', 'Yapacağımız yemekler neler?', 'Çalacağımız şarkılar?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Partiye gelecek kişiler kimler?",
+     "modelAnswer": "Davet edeceğim kişiler en yakın arkadaşlarım ve iş arkadaşlarım. Toplam yirmi kişi."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Partide yiyeceğimiz yemekler neler?",
+     "modelAnswer": "Herkesin seveceği basit yemekler: börek, salata ve tabii ki büyük bir pasta."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sürpriz ne olacak?",
+     "modelAnswer": "Doğum günü olan kişinin çocukluk fotoğraflarını göstereceğiz!"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A memory for the box"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write the memory card (6–8 sentences) for Murat Bey and Ayşe Hanım's memory box, or a card for someone important to you. Use all three participles if you can."
+   },
+   "modelAnswer": "Sevgili Murat Bey ve Ayşe Hanım,\nBahçeye ilk geldiğim günü hiç unutmayacağım. Türkçe bilmeyen, kaybolmuş bir öğrenciydim. Murat Bey bana ilk çayımı ve ilk Türkçe kelimelerimi verdi: 'Afiyet olsun!' Ayşe Hanım'ın yaptığı börekleri yemeden geçen bir haftam olmadı. Birlikte geçireceğimiz daha çok yıl olsun! Nice mutlu yıllara!\nSevgilerle, Tom",
+   "selfCheckList": [
+    {
+     "en": "I used at least one -(y)an participle."
+    },
+    {
+     "en": "I used at least one -dık participle."
+    },
+    {
+     "en": "I used at least one -(y)acak participle."
+    },
+    {
+     "en": "I ended with a suitable wish."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write down the birthdays of three friends or family members and the Turkish message you will send each of them."
+   }
+  }
+ ]
+}

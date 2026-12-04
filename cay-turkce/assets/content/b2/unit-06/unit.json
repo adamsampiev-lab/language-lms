@@ -1,0 +1,34 @@
+{
+ "id": "b2-u06",
+ "level": "B2",
+ "unit": 6,
+ "title": {
+  "tr": "Doğa ve sırlar",
+  "en": "Nature and secrets"
+ },
+ "summary": {
+  "en": "Hatice Nine's knees predict rain despite the forecast, the friends argue about what to watch on TV, and on a trip to Cappadocia Tom and Sofia live through an experience they keep secret for a while. Express contrast ('although', 'despite') and describe complex actions with combined voices."
+ },
+ "canDo": [
+  {
+   "en": "I can express contrast with -dığı hâlde, -masına rağmen and -e rağmen."
+  },
+  {
+   "en": "I can say 'although … was going to' with -acağı hâlde."
+  },
+  {
+   "en": "I can understand and use combined voices: yaptırıldı, tanıştırıldı, barıştırıldı."
+  },
+  {
+   "en": "I can talk about the weather, forecasts and nature."
+  },
+  {
+   "en": "I can tell the story of an unusual experience."
+  }
+ ],
+ "lessons": [
+  "b2-u06-l01",
+  "b2-u06-l02",
+  "b2-u06-l03"
+ ]
+}

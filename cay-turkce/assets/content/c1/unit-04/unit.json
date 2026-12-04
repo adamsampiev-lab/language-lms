@@ -1,0 +1,34 @@
+{
+ "id": "c1-u04",
+ "level": "C1",
+ "unit": 4,
+ "title": {
+  "tr": "Canlılar Âlemi",
+  "en": "The World of Living Things"
+ },
+ "summary": {
+  "en": "Pamuk the cat is at the centre of an animal behaviour debate, Elif plants a herb bed on the roof, and the friends argue about how much nature a city can keep. Compare behaviours with precision, state purposes and write balanced recommendations."
+ },
+ "canDo": [
+  {
+   "en": "I can compare animals and humans with benzemek, -dığı gibi, -e göre, -e kıyasla."
+  },
+  {
+   "en": "I can express purpose with -mAk için, -mAk üzere, -sIn diye and -mAsI için."
+  },
+  {
+   "en": "I can explain how plants and animals adapt to their environment."
+  },
+  {
+   "en": "I can formulate formal obligation and advice with -mAlIdIr and gerekmektedir."
+  },
+  {
+   "en": "I can write a balanced essay on conservation versus use."
+  }
+ ],
+ "lessons": [
+  "c1-u04-l01",
+  "c1-u04-l02",
+  "c1-u04-l03"
+ ]
+}

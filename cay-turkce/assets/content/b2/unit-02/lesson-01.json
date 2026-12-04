@@ -1,0 +1,575 @@
+{
+ "id": "b2-u02-l01",
+ "level": "B2",
+ "unit": 2,
+ "lesson": 1,
+ "title": {
+  "tr": "Kız isteme",
+  "en": "Asking for the bride's hand"
+ },
+ "grammarFocus": [
+  "-DIğI zaman / -DIğIndA: when",
+  "-(y)AcAğI zaman: when (future)",
+  "wedding and engagement vocabulary"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How do people get engaged in your country?"
+    },
+    {
+     "en": "What is the strangest wedding tradition you know?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Ask about engagements and weddings in the student's culture. Introduce 'kız isteme' and 'tuzlu kahve'."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "evlilik teklifi",
+     "en": "marriage proposal"
+    },
+    {
+     "tr": "evlenme teklif etmek",
+     "en": "to propose"
+    },
+    {
+     "tr": "kız istemek",
+     "en": "to ask for a woman's hand (formally, with family)"
+    },
+    {
+     "tr": "söz",
+     "en": "promise ceremony"
+    },
+    {
+     "tr": "nişan",
+     "en": "engagement"
+    },
+    {
+     "tr": "nişanlı",
+     "en": "fiancé(e)"
+    },
+    {
+     "tr": "yüzük takmak",
+     "en": "to put on a ring"
+    },
+    {
+     "tr": "düğün",
+     "en": "wedding"
+    },
+    {
+     "tr": "gelin",
+     "en": "bride"
+    },
+    {
+     "tr": "damat",
+     "en": "groom"
+    },
+    {
+     "tr": "kayınpeder",
+     "en": "father-in-law"
+    },
+    {
+     "tr": "kayınvalide",
+     "en": "mother-in-law"
+    },
+    {
+     "tr": "görücü usulü",
+     "en": "arranged introduction"
+    },
+    {
+     "tr": "tuzlu kahve",
+     "en": "salty coffee (a test for the groom)"
+    },
+    {
+     "tr": "çeyiz",
+     "en": "trousseau"
+    },
+    {
+     "tr": "kına gecesi",
+     "en": "henna night"
+    },
+    {
+     "tr": "nikâh",
+     "en": "civil marriage ceremony"
+    },
+    {
+     "tr": "balayı",
+     "en": "honeymoon"
+    },
+    {
+     "tr": "mutluluklar",
+     "en": "congratulations"
+    },
+    {
+     "tr": "bir yastıkta kocayın",
+     "en": "grow old together"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Tuzlu kahve",
+    "en": "Salty coffee"
+   },
+   "setting": {
+    "en": "Tom has decided to propose to Sofia. Before that, he asks Murat Bey and Ayşe Hanım for advice."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Sofia'ya evlenme teklif edeceğim. Ama Türk usulü yapmak istiyorum. Ne yapmalıyım?",
+     "en": "I'm going to propose to Sofia. But I want to do it the Turkish way. What should I do?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Türkiye'de bir erkek evlenmek istediği zaman ailesiyle birlikte kızın evine gider. Buna \"kız isteme\" denir.",
+     "en": "In Türkiye, when a man wants to get married, he goes to the woman's home with his family. That's called \"kız isteme\"."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Kız, misafirler geldiğinde kahve yapar. Ama damat adayının kahvesine tuz koyar!",
+     "en": "When the guests arrive, the woman makes coffee. But she puts salt in the prospective groom's coffee!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Tuz mu? Neden?",
+     "en": "Salt? Why?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Damat kahveyi içtiği sırada yüzünü buruşturmazsa kızı gerçekten seviyor demektir.",
+     "en": "If the groom doesn't make a face while drinking the coffee, it means he really loves her."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ama Sofia'nın ailesi Madrid'de. Benimkiler de Kanada'da.",
+     "en": "But Sofia's family is in Madrid. And mine are in Canada."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "O zaman biz senin ailen oluruz. Kızı isteyeceğimiz zaman ben de gelirim, Murat da gelir.",
+     "en": "Then we'll be your family. When we go to ask for her hand, I'll come and Murat will come too."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ben konuşmayı yaparım: \"Allah'ın emri, peygamberin kavliyle kızınızı oğlumuza istiyoruz.\"",
+     "en": "I'll make the speech: \"By God's command and the Prophet's word, we ask for your daughter for our son.\""
+    },
+    {
+     "speaker": "tom",
+     "tr": "Peki Sofia'nın ailesi yerine kim olacak?",
+     "en": "And who will stand in for Sofia's family?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Elif! Sofia'nın en yakın arkadaşı. Eskişehir'den gelecekmiş, dün söyledi.",
+     "en": "Elif! Sofia's best friend. Apparently she's coming from Eskişehir, she said yesterday."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bir sorun var: Ben kahveyi şekersiz bile içemiyorum.",
+     "en": "There's one problem: I can't even drink coffee without sugar."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Aşk için içeceksin, oğlum! Ben Ayşe'yi istediğimde kahvede yarım kilo tuz vardı.",
+     "en": "You'll drink it for love, son! When I asked for Ayşe's hand there was half a kilo of salt in the coffee."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Türkiye'de bir erkek evlenmek istediği zaman ne yapar?",
+      "en": "In Türkiye, what does a man do when he wants to marry?"
+     },
+     "options": [
+      "Ailesiyle kızın evine gider",
+      "Kıza mektup yazar",
+      "Düğün salonu kiralar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kız damat adayının kahvesine ne koyar?",
+      "en": "What does the woman put in the prospective groom's coffee?"
+     },
+     "options": [
+      "Tuz",
+      "Şeker",
+      "Biber"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Damat kahveyi içerken yüzünü buruşturmazsa ne demektir?",
+      "en": "What does it mean if the groom doesn't make a face while drinking?"
+     },
+     "options": [
+      "Kızı gerçekten seviyor",
+      "Kahveyi seviyor",
+      "Hasta"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'nın ailesi yerine kim olacak?",
+      "en": "Who will stand in for Sofia's family?"
+     },
+     "options": [
+      "Elif",
+      "Deniz",
+      "Can"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey Ayşe Hanım'ı istediğinde kahvede hiç tuz yoktu.",
+      "en": "When Murat Bey asked for Ayşe Hanım's hand there was no salt in the coffee."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "When …"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-DIğI zaman / -DIğIndA"
+     },
+     "explanation": {
+      "en": "Verb + -dığı / -diği + possessive + zaman, or + -nda / -nde. Both mean 'when'. The possessive shows who."
+     },
+     "table": [
+      [
+       "person",
+       "iste-",
+       "gel-"
+      ],
+      [
+       "ben",
+       "istediğim zaman"
+      ],
+      [
+       "istediğimde",
+       "geldiğim zaman"
+      ],
+      [
+       "geldiğimde"
+      ],
+      [
+       "sen",
+       "istediğin zaman"
+      ],
+      [
+       "istediğinde",
+       "geldiğin zaman"
+      ],
+      [
+       "geldiğinde"
+      ],
+      [
+       "o",
+       "istediği zaman"
+      ],
+      [
+       "istediğinde",
+       "geldiği zaman"
+      ],
+      [
+       "geldiğinde"
+      ],
+      [
+       "biz",
+       "istediğimiz zaman"
+      ],
+      [
+       "istediğimizde",
+       "geldiğimiz zaman"
+      ],
+      [
+       "geldiğimizde"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Misafirler geldiğinde kahve yapar.",
+       "en": "When the guests arrive, she makes coffee."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-DIğI sırada: while, at the moment when"
+     },
+     "explanation": {
+      "en": "Focuses on the exact moment."
+     },
+     "examples": [
+      {
+       "tr": "Kahveyi içtiği sırada yüzünü buruşturmazsa…",
+       "en": "If he doesn't make a face while (at the moment) he drinks the coffee…"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)AcAğI zaman / -(y)AcAğI sırada: when (future)"
+     },
+     "explanation": {
+      "en": "For a future or planned moment. It is less common than -ince or -dığında, but you'll hear it in plans."
+     },
+     "examples": [
+      {
+       "tr": "Kızı isteyeceğimiz zaman ben de gelirim.",
+       "en": "When we go to ask for her hand, I'll come too."
+      },
+      {
+       "tr": "Yola çıkacağım sırada telefon çaldı.",
+       "en": "Just as I was about to set out, the phone rang."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Compare -(y)Ince"
+     },
+     "explanation": {
+      "en": "-ince (when, as soon as) has no person ending. -dığında is more precise about who and is common in writing."
+     },
+     "examples": [
+      {
+       "tr": "Eve gelince ara.",
+       "en": "Call when you get home."
+      },
+      {
+       "tr": "Sen eve geldiğinde ben uyuyordum.",
+       "en": "When you got home I was asleep."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: when"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Ben eve gel___ herkes uyuyordu.",
+     "options": [
+      "diğimde",
+      "en",
+      "eceğimde"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Misafirler gel___ kahve hazırdı.",
+     "options": [
+      "dikçe",
+      "ecek",
+      "diğinde"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom kahveyi iç___ sırada herkes ona bakıyordu.",
+     "options": [
+      "en",
+      "tiği",
+      "ecek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kızı iste___ zaman biz de geleceğiz.",
+     "options": [
+      "yeceğimiz",
+      "diğimiz",
+      "yen"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Murat Bey Ayşe Hanım'ı iste___ kahvede çok tuz vardı.",
+     "options": [
+      "yeceğinde",
+      "yen",
+      "diğinde"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Düğünden önce gelinin elleri boyanır, buna ___ gecesi denir.",
+     "options": [
+      "nikâh",
+      "kına",
+      "balayı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Evlenen çifte ne denir? '___!'",
+     "options": [
+      "Kolay gelsin",
+      "Geçmiş olsun",
+      "Mutluluklar"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'When I arrived, everyone had already eaten.'"
+     },
+     "words": [
+      "geldiğimde",
+      "Ben",
+      "herkes",
+      "yemişti",
+      "çoktan"
+     ],
+     "answer": "Ben geldiğimde herkes çoktan yemişti."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Dünyada farklı düğünler"
+     },
+     "audioFile": "media/b2-u02-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Wedding traditions in different countries. No transcript is available. Before listening, show the student a list of countries and ask them to guess one tradition for each. While listening, they match what they hear to the country."
+   },
+   "selfStudyNote": {
+    "en": "Listen to wedding traditions from different countries. Note at least three traditions and which country they come from."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Weddings in your culture"
+   },
+   "task": {
+    "en": "Describe a wedding you went to and compare it with Turkish traditions. Use -dığında / -dığı zaman at least three times."
+   },
+   "live": {
+    "en": "Ask: 'Gelin geldiğinde ne oldu?', 'Siz evlendiğinizde / evleneceğiniz zaman nasıl bir düğün istersiniz?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "ayse",
+     "tr": "En son hangi düğüne gittin?",
+     "modelAnswer": "Geçen yaz kuzenimin düğününe gittim. Gelin geldiğinde herkes ayağa kalktı ve alkışladı."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Sizde de kız isteme gibi bir gelenek var mı?",
+     "modelAnswer": "Tam olarak yok. Ama bir erkek evlenmek istediği zaman kızın babasıyla konuşur."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Evleneceğin zaman nasıl bir düğün istersin?",
+     "modelAnswer": "Evleneceğim zaman küçük bir düğün isterim, sadece yakın arkadaşlar ve aile."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An invitation and a wish"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short wedding or engagement invitation (5–6 sentences) and a congratulation message (3–4 sentences)."
+   },
+   "modelAnswer": "DAVETİYE\nSevgili dostlarımız,\nSofia ile Tom'un nişan törenine sizi de bekliyoruz. Tören 20 Eylül Cumartesi saat 17.00'de Nar Çay Bahçesi'nde yapılacak. Geldiğinizde lütfen bahçe kapısındaki deftere bir dilek yazın.\n\nTEBRİK\nSevgili Sofia ve Tom, nişanınız kutlu olsun! Sizi ilk tanıştığınız gün gördüğümde zaten biliyordum. Bir yastıkta kocayın!",
+   "selfCheckList": [
+    {
+     "en": "My invitation has a date, time and place."
+    },
+    {
+     "en": "I used -dığında or -dığı zaman."
+    },
+    {
+     "en": "I used a traditional wish."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask a Turkish friend or search online: what happens at a kına gecesi? Write four sentences."
+   }
+  }
+ ]
+}

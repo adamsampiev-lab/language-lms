@@ -1,0 +1,34 @@
+{
+ "id": "a2-u04",
+ "level": "A2",
+ "unit": 4,
+ "title": {
+  "tr": "Güzel Türkiye",
+  "en": "Beautiful Türkiye"
+ },
+ "summary": {
+  "en": "Tom's parents visit and the friends travel: an ancient city, a weekend in the Black Sea highlands and a dessert class. Talk about places, seasons and food, and pass on instructions."
+ },
+ "canDo": [
+  {
+   "en": "I can talk about likes and plans with verbal nouns (gezmeyi seviyorum)."
+  },
+  {
+   "en": "I can describe Türkiye's regions and the weather in different seasons."
+  },
+  {
+   "en": "I can book a room by phone."
+  },
+  {
+   "en": "I can pass on what someone told me to do (… söyledi)."
+  },
+  {
+   "en": "I can follow and give a simple recipe."
+  }
+ ],
+ "lessons": [
+  "a2-u04-l01",
+  "a2-u04-l02",
+  "a2-u04-l03"
+ ]
+}

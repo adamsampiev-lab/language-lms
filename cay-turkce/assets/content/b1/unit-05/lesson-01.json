@@ -1,0 +1,649 @@
+{
+ "id": "b1-u05-l01",
+ "level": "B1",
+ "unit": 5,
+ "lesson": 1,
+ "title": {
+  "tr": "Kendi ayakları üstünde",
+  "en": "Standing on their own feet"
+ },
+ "grammarFocus": [
+  "reflexive -n- / -l-: to do to oneself",
+  "kendi, kendim, kendi kendine"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Who is a person you admire because they never gave up?"
+    },
+    {
+     "en": "What does 'independence' mean to you?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask about the admired person. Keep the answer for the writing task in Lesson 3."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "engel",
+     "en": "obstacle, barrier"
+    },
+    {
+     "tr": "engelli",
+     "en": "disabled person"
+    },
+    {
+     "tr": "tekerlekli sandalye",
+     "en": "wheelchair"
+    },
+    {
+     "tr": "erişilebilir",
+     "en": "accessible"
+    },
+    {
+     "tr": "rampa",
+     "en": "ramp"
+    },
+    {
+     "tr": "bağımsız",
+     "en": "independent"
+    },
+    {
+     "tr": "yıkanmak",
+     "en": "to wash oneself"
+    },
+    {
+     "tr": "giyinmek",
+     "en": "to get dressed"
+    },
+    {
+     "tr": "soyunmak",
+     "en": "to get undressed"
+    },
+    {
+     "tr": "taranmak",
+     "en": "to comb one's hair"
+    },
+    {
+     "tr": "hazırlanmak",
+     "en": "to get ready"
+    },
+    {
+     "tr": "kendi",
+     "en": "own, self"
+    },
+    {
+     "tr": "kendi kendine",
+     "en": "by oneself"
+    },
+    {
+     "tr": "kendini geliştirmek",
+     "en": "to improve oneself"
+    },
+    {
+     "tr": "antrenman",
+     "en": "training"
+    },
+    {
+     "tr": "maraton",
+     "en": "marathon"
+    },
+    {
+     "tr": "azim",
+     "en": "determination"
+    },
+    {
+     "tr": "besteci",
+     "en": "composer"
+    },
+    {
+     "tr": "sağır",
+     "en": "deaf"
+    },
+    {
+     "tr": "işitme",
+     "en": "hearing"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Can'ın sabahı",
+    "en": "Can's morning"
+   },
+   "setting": {
+    "en": "Tom is writing a profile of Can for Nar Postası. Can is training for the Istanbul wheelchair marathon."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Can, maraton için nasıl hazırlanıyorsun?",
+     "en": "Can, how are you getting ready for the marathon?"
+    },
+    {
+     "speaker": "can",
+     "tr": "Her sabah beşte kalkıyorum. Yıkanıyorum, giyiniyorum ve altıda antrenmana çıkıyorum.",
+     "en": "I get up at five every morning. I wash, get dressed and go out to train at six."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Hepsini kendin mi yapıyorsun?",
+     "en": "Do you do all of it yourself?"
+    },
+    {
+     "speaker": "can",
+     "tr": "Tabii, kendi kendime yaşıyorum. Evimi kendim için erişilebilir yaptım.",
+     "en": "Of course, I live on my own. I made my home accessible for myself."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben bile sabah beşte kalkamıyorum! Saçımı taramaya bile zamanım olmuyor.",
+     "en": "Even I can't get up at five! I don't even have time to comb my hair."
+    },
+    {
+     "speaker": "can",
+     "tr": "Bence en büyük engel merdivenler değil, insanların düşünceleri.",
+     "en": "I think the biggest barrier isn't the stairs, it's people's thinking."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ne demek istiyorsun?",
+     "en": "What do you mean?"
+    },
+    {
+     "speaker": "can",
+     "tr": "İnsanlar beni görünce hemen yardım etmek istiyor. Teşekkür ederim ama önce sormaları lazım: \"Yardım ister misin?\"",
+     "en": "When people see me they want to help straight away. I thank them, but they need to ask first: \"Do you want help?\""
+    },
+    {
+     "speaker": "murat",
+     "tr": "Haklısın. Bizim bahçenin girişinde de bir basamak var. Bir rampa yaptırmamız gerek.",
+     "en": "You're right. There's a step at the entrance of our garden too. We need to have a ramp built."
+    },
+    {
+     "speaker": "can",
+     "tr": "İşte bu harika olur! O zaman maratondan sonra kutlamayı burada yaparız.",
+     "en": "That would be great! Then we'll have the celebration here after the marathon."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Can her sabah kaçta kalkıyor?",
+      "en": "What time does Can get up every morning?"
+     },
+     "options": [
+      "Beşte",
+      "Altıda",
+      "Yedide"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Can kendi kendine yaşıyor.",
+      "en": "Can lives on his own."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Can'a göre en büyük engel ne?",
+      "en": "According to Can, what is the biggest barrier?"
+     },
+     "options": [
+      "Merdivenler",
+      "İnsanların düşünceleri",
+      "Hava durumu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İnsanlar önce ne sormalı?",
+      "en": "What should people ask first?"
+     },
+     "options": [
+      "Yardım ister misin?",
+      "Adın ne?",
+      "Nereye gidiyorsun?"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey ne yaptırmak istiyor?",
+      "en": "What does Murat Bey want to have built?"
+     },
+     "options": [
+      "Bir rampa",
+      "Bir merdiven",
+      "Bir asansör"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Doing something to yourself"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Reflexive -n- / -In-"
+     },
+     "explanation": {
+      "en": "Many verbs take -n / -ın / -in / -un / -ün to mean 'to do it to oneself'. After -l, the suffix is -In (yıka-n, sil-in)."
+     },
+     "table": [
+      [
+       "verb",
+       "reflexive",
+       "meaning"
+      ],
+      [
+       "yıka-",
+       "yıkan-",
+       "to wash oneself"
+      ],
+      [
+       "giy-",
+       "giyin-",
+       "to get dressed"
+      ],
+      [
+       "soy-",
+       "soyun-",
+       "to get undressed"
+      ],
+      [
+       "tara-",
+       "taran-",
+       "to comb one's hair"
+      ],
+      [
+       "hazırla-",
+       "hazırlan-",
+       "to get ready"
+      ],
+      [
+       "sev-",
+       "sevin-",
+       "to be pleased"
+      ],
+      [
+       "öv-",
+       "övün-",
+       "to boast"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Sabah yıkanıyorum ve giyiniyorum.",
+       "en": "In the morning I wash and get dressed."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reflexive -l- (for recognition)"
+     },
+     "explanation": {
+      "en": "A few verbs use -l: sıkılmak (to get bored), kapılmak (to be carried away). You'll meet -l- again as a passive in the next unit."
+     }
+    },
+    {
+     "heading": {
+      "en": "kendi + possessive"
+     },
+     "explanation": {
+      "en": "kendim (myself), kendin (yourself), kendisi (himself / herself), kendimiz, kendiniz, kendileri. kendi kendime = by myself, on my own."
+     },
+     "table": [
+      [
+       "person",
+       "self",
+       "by oneself"
+      ],
+      [
+       "ben",
+       "kendim",
+       "kendi kendime"
+      ],
+      [
+       "sen",
+       "kendin",
+       "kendi kendine"
+      ],
+      [
+       "o",
+       "kendisi",
+       "kendi kendine"
+      ],
+      [
+       "biz",
+       "kendimiz",
+       "kendi kendimize"
+      ],
+      [
+       "siz",
+       "kendiniz",
+       "kendi kendinize"
+      ],
+      [
+       "onlar",
+       "kendileri",
+       "kendi kendilerine"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Bunu kendim yaptım.",
+       "en": "I did this myself."
+      },
+      {
+       "tr": "Kendi kendine Türkçe öğrendi.",
+       "en": "She learned Turkish on her own."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "kendi + noun"
+     },
+     "explanation": {
+      "en": "kendi + possessive noun means 'one's own': kendi evim (my own house), kendi arabası (his own car)."
+     },
+     "examples": [
+      {
+       "tr": "Kendi işini kurdu.",
+       "en": "He set up his own business."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: reflexive and kendi"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Sabahları önce ___, sonra kahvaltı yaparım.",
+     "options": [
+      "yıkatırım",
+      "yıkanırım",
+      "yıkarım"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çocuklar okula gitmek için ___.",
+     "options": [
+      "hazırlatıyor",
+      "hazırlanıyor",
+      "hazırlıyor"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu pastayı kimse yapmadı, ___ yaptım.",
+     "options": [
+      "kendim",
+      "kendisi",
+      "kendin"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ödevini ___ yapmalısın, annene yaptırma!",
+     "options": [
+      "kendileri",
+      "kendim",
+      "kendin"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Can kendi ___ yaşıyor.",
+     "options": [
+      "kendimize",
+      "kendime",
+      "kendine"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hava soğuk, kalın ___.",
+     "options": [
+      "giy",
+      "giydir",
+      "giyin"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tekerlekli sandalye kullanan biri için bina ___ olmalı.",
+     "options": [
+      "erişilebilir",
+      "bağımsız",
+      "sağır"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'She set up her own business.'"
+     },
+     "words": [
+      "işini",
+      "Kendi",
+      "kurdu"
+     ],
+     "answer": "Kendi işini kurdu."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Büyük bir bestecinin hayatı"
+     },
+     "audioFile": "media/b1-u05-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "The life of a famous composer who became deaf. Before listening, ask the student what they know about him. After listening, link it to Can's quote: the biggest barrier is in people's minds."
+   },
+   "selfStudyNote": {
+    "en": "Listen to the life story of a famous composer and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Besteci hangi şehirde doğdu?",
+      "en": "In which city was the composer born?"
+     },
+     "options": [
+      "Bonn",
+      "Viyana",
+      "Berlin"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İlk müzik eğitimini kimden aldı?",
+      "en": "Who did he get his first music lessons from?"
+     },
+     "options": [
+      "Babasından",
+      "Mozart'tan",
+      "Annesinden"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Mozart'a öğrenci olmak için nereye gitti?",
+      "en": "Where did he go to become Mozart's student?"
+     },
+     "options": [
+      "Viyana'ya",
+      "Paris'e",
+      "Londra'ya"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Sağır olduktan sonra hiç beste yapmadı.",
+      "en": "After he became deaf he never composed again."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kendini nasıl yetiştirdi?",
+      "en": "How did he educate himself?"
+     },
+     "options": [
+      "Kendi kendine",
+      "Pahalı okullarda",
+      "Hiç çalışmadan"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Your morning"
+   },
+   "task": {
+    "en": "Describe your morning routine using reflexive verbs. Then talk about something you learned or did by yourself."
+   },
+   "live": {
+    "en": "Ask 'Kendi kendine ne öğrendin?' and 'Kendini nasıl geliştiriyorsun?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Sabahları nasıl hazırlanıyorsun?",
+     "modelAnswer": "Yedide kalkıyorum, yıkanıyorum, giyiniyorum ve kahvemi içip çıkıyorum."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kendi kendine öğrendiğin bir şey var mı?",
+     "modelAnswer": "Gitar çalmayı kendi kendime öğrendim. İnternetteki videolardan."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kendini nasıl geliştiriyorsun?",
+     "modelAnswer": "Her gün biraz kitap okuyorum ve haftada iki kez Türkçe dersi alıyorum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A profile for Nar Postası"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short profile (6–8 sentences) of a person who lives independently or overcame an obstacle. Use reflexive verbs and kendi."
+   },
+   "modelAnswer": "Komşum Selma Teyze seksen yaşında ama her şeyi kendisi yapıyor. Her sabah erkenden kalkıp hazırlanıyor ve pazara gidiyor. Kendi bahçesinde domates yetiştiriyor. Geçen yıl internet kullanmayı kendi kendine öğrendi. Şimdi torunlarıyla görüntülü konuşuyor. Ona göre yaş sadece bir sayı!",
+   "selfCheckList": [
+    {
+     "en": "I used at least three reflexive verbs."
+    },
+    {
+     "en": "I used kendi / kendisi / kendi kendine."
+    },
+    {
+     "en": "I explained why this person is inspiring."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find out how accessible your street, office or school is. Write three sentences: what is good and what needs to change."
+   }
+  }
+ ]
+}

@@ -1,0 +1,531 @@
+{
+ "id": "b1-u08-l01",
+ "level": "B1",
+ "unit": 8,
+ "lesson": 1,
+ "title": {
+  "tr": "Seversin, kavuşamazsın",
+  "en": "You love, but you can't be together"
+ },
+ "grammarFocus": [
+  "review: -(y)ken, -iyordu, -mış in stories",
+  "review: passive"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you know a famous love story from your country?"
+    },
+    {
+     "en": "Do love stories in films and books usually end happily?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask the student for a love story they know. Introduce the idea of halk hikâyesi (folk story) and âşık (minstrel poet)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "halk hikâyesi",
+     "en": "folk story"
+    },
+    {
+     "tr": "âşık",
+     "en": "minstrel poet, also lover"
+    },
+    {
+     "tr": "âşık olmak",
+     "en": "to fall in love"
+    },
+    {
+     "tr": "sevgili",
+     "en": "beloved"
+    },
+    {
+     "tr": "kavuşmak",
+     "en": "to be united, to come together"
+    },
+    {
+     "tr": "ayrılmak",
+     "en": "to be separated"
+    },
+    {
+     "tr": "kaçırmak",
+     "en": "to kidnap"
+    },
+    {
+     "tr": "şart koşmak",
+     "en": "to set a condition"
+    },
+    {
+     "tr": "padişah",
+     "en": "sultan"
+    },
+    {
+     "tr": "şah",
+     "en": "shah"
+    },
+    {
+     "tr": "kale",
+     "en": "castle"
+    },
+    {
+     "tr": "yola düşmek",
+     "en": "to set out on the road"
+    },
+    {
+     "tr": "iz sürmek",
+     "en": "to follow a trail"
+    },
+    {
+     "tr": "zindan",
+     "en": "dungeon"
+    },
+    {
+     "tr": "kurtarmak",
+     "en": "to rescue"
+    },
+    {
+     "tr": "razı olmak",
+     "en": "to agree"
+    },
+    {
+     "tr": "kader",
+     "en": "fate"
+    },
+    {
+     "tr": "sadakat",
+     "en": "faithfulness"
+    },
+    {
+     "tr": "mezar",
+     "en": "grave"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Kerem ile Aslı (kendi anlatımımızla)",
+    "en": "Kerem and Aslı (in our own words)"
+   },
+   "text": "Anadolu'da anlatılan en ünlü aşk hikâyelerinden biri Kerem ile Aslı'nın hikâyesidir. Bu hikâye yüzyıllardır âşıklar tarafından sazla anlatılır.\nBir zamanlar Isfahan'da zengin bir hükümdarın oğlu Kerem yaşarmış. Kerem, sarayda çalışan bir adamın kızı Aslı'yı bir bahçede görmüş ve hemen âşık olmuş. Aslı da Kerem'i seviyormuş. Ama Aslı'nın babası bu evliliği istemiyormuş, çünkü aileleri farklı dinlerdenmiş.\nBir gece Aslı'nın ailesi Kerem'e haber vermeden şehirden kaçmış. Kerem bunu duyunca sazını almış ve yola düşmüş. Yıllarca dağlarda, şehirlerde Aslı'nın izini sürmüş. Giderken türküler söylüyormuş; dağlara, kuşlara, ırmaklara \"Aslı'yı gördünüz mü?\" diye soruyormuş.\nSonunda Aslı'yı bulmuş. Aslı'nın babası evlenmelerine razı olmuş gibi görünmüş ama düğün gecesi kızının elbisesine sihirli düğmeler dikmiş. Kerem düğmeleri açmaya çalışırken içindeki aşk ateşi onu yakmış. Aslı da onun külleri yanında ölmüş.\nHikâyenin mesajı Anadolu'da bir atasözüyle anlatılır: Seversin, kavuşamazsın; işte bu aşktır.",
+   "translation": {
+    "en": "One of the most famous love stories told in Anatolia is the story of Kerem and Aslı. This story has been told by minstrels with the saz for centuries.\nOnce upon a time Kerem, the son of a rich ruler, lived in Isfahan. Kerem saw Aslı, the daughter of a man who worked in the palace, in a garden and fell in love at once. Aslı loved Kerem too. But Aslı's father didn't want this marriage, because their families were of different religions.\nOne night Aslı's family fled the city without telling Kerem. When Kerem heard this, he took his saz and set out on the road. For years he followed Aslı's trail through mountains and cities. As he travelled he sang folk songs, asking the mountains, birds and rivers, \"Have you seen Aslı?\"\nIn the end he found Aslı. Aslı's father seemed to agree to the marriage, but on the wedding night he sewed magic buttons onto his daughter's dress. While Kerem was trying to open the buttons, the fire of love inside him burned him. Aslı died beside his ashes.\nThe message of the story is told in Anatolia with a saying: You love, but you cannot be together; that is love."
+   },
+   "glossary": [
+    {
+     "tr": "hükümdar",
+     "en": "ruler"
+    },
+    {
+     "tr": "saray",
+     "en": "palace"
+    },
+    {
+     "tr": "din",
+     "en": "religion"
+    },
+    {
+     "tr": "haber vermek",
+     "en": "to tell, inform"
+    },
+    {
+     "tr": "ırmak",
+     "en": "river"
+    },
+    {
+     "tr": "görünmek",
+     "en": "to seem"
+    },
+    {
+     "tr": "düğme",
+     "en": "button"
+    },
+    {
+     "tr": "dikmek",
+     "en": "to sew"
+    },
+    {
+     "tr": "sihirli",
+     "en": "magic"
+    },
+    {
+     "tr": "ateş",
+     "en": "fire"
+    },
+    {
+     "tr": "yakmak",
+     "en": "to burn"
+    },
+    {
+     "tr": "kül",
+     "en": "ash"
+    },
+    {
+     "tr": "atasözü",
+     "en": "proverb"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kerem Aslı'yı ilk nerede gördü?",
+      "en": "Where did Kerem first see Aslı?"
+     },
+     "options": [
+      "Bir bahçede",
+      "Bir pazarda",
+      "Bir düğünde"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Aslı'nın babası evliliği neden istemiyordu?",
+      "en": "Why didn't Aslı's father want the marriage?"
+     },
+     "options": [
+      "Aileleri farklı dinlerdendi",
+      "Kerem fakirdi",
+      "Aslı çok gençti"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kerem yolda ne yapıyordu?",
+      "en": "What was Kerem doing on the road?"
+     },
+     "options": [
+      "Türküler söylüyordu",
+      "Ticaret yapıyordu",
+      "Uyuyordu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Hikâyenin sonu mutlu.",
+      "en": "The story has a happy ending."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bu hikâye yüzyıllardır kimler tarafından anlatılır?",
+      "en": "Who has this story been told by for centuries?"
+     },
+     "options": [
+      "Âşıklar",
+      "Öğretmenler",
+      "Gazeteciler"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Review: telling a story"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Story tenses"
+     },
+     "explanation": {
+      "en": "-mış (fairy tales, legends), -dı (events you are sure of), -iyordu / -iyormuş (background)."
+     },
+     "examples": [
+      {
+       "tr": "Kerem yaşarmış.",
+       "en": "Kerem lived (they say)."
+      },
+      {
+       "tr": "Türküler söylüyormuş.",
+       "en": "He was singing folk songs (they say)."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-ken and -ince"
+     },
+     "explanation": {
+      "en": "-(y)ken (while), -ince (when, as soon as) link events."
+     },
+     "examples": [
+      {
+       "tr": "Kerem bunu duyunca yola düşmüş.",
+       "en": "When Kerem heard this, he set out."
+      },
+      {
+       "tr": "Düğmeleri açmaya çalışırken yanmış.",
+       "en": "While trying to open the buttons, he burned."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Passive for traditions"
+     },
+     "explanation": {
+      "en": "The passive is common when we talk about how stories and traditions are passed on."
+     },
+     "examples": [
+      {
+       "tr": "Bu hikâye âşıklar tarafından anlatılır.",
+       "en": "This story is told by minstrels."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: story review"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bir zamanlar bir padişah ___.",
+     "options": [
+      "vardı mı",
+      "var olacak",
+      "varmış"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kerem Aslı'yı ___ hemen âşık olmuş.",
+     "options": [
+      "görmeli",
+      "görürken",
+      "görünce"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kerem yolda ___ türkü söylüyormuş.",
+     "options": [
+      "giderken",
+      "gitmeli",
+      "gidince"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu hikâye yüzyıllardır ___.",
+     "options": [
+      "anlatılır",
+      "anlatıyormuş mu",
+      "anlatır"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Babası evlenmelerine razı ___ gibi görünmüş.",
+     "options": [
+      "olmuş",
+      "olmalı",
+      "olsa"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sevdiği kişiyle bir araya gelmek: ___.",
+     "options": [
+      "ayrılmak",
+      "kavuşmak",
+      "kaçırmak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'When he heard the news, he set out on the road.'"
+     },
+     "words": [
+      "duyunca",
+      "Haberi",
+      "düştü",
+      "yola"
+     ],
+     "answer": "Haberi duyunca yola düştü."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir halk hikâyesi: Emrah ile Selvihan"
+     },
+     "audioFile": "media/b1-u08-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Another classic folk love story, set in eastern Anatolia. After listening, compare it with Kerem ile Aslı: how are the two stories similar? Does this one end differently?"
+   },
+   "selfStudyNote": {
+    "en": "Listen to another Anatolian love story and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hikâye hangi kale kentinde başlıyor?",
+      "en": "In which castle town does the story begin?"
+     },
+     "options": [
+      "Erciş",
+      "Bursa",
+      "Edirne"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Selvihan Şah'a ne şart koştu?",
+      "en": "What condition did Selvihan set for the Shah?"
+     },
+     "options": [
+      "Bir bağ yetiştirecek ve bağ üzüm verecek",
+      "Çok altın verecek",
+      "Bir kale yapacak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Emrah Selvihan'ı bulmak için kaç yıl yol aldı?",
+      "en": "How many years did Emrah travel to find Selvihan?"
+     },
+     "options": [
+      "Yedi",
+      "İki",
+      "Yirmi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Şah onların birbirini sevdiğini anlayınca Selvihan'ı Emrah'a verdi.",
+      "en": "When the Shah understood that they loved each other, he gave Selvihan to Emrah."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Retell a love story"
+   },
+   "task": {
+    "en": "Retell Kerem ile Aslı or a love story from your country in your own words. Your tutor will interrupt with questions."
+   },
+   "live": {
+    "en": "Interrupt with 'Sonra ne olmuş?', 'O sırada Aslı ne yapıyormuş?', 'Sence sonu nasıl olmalıydı?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "ayse",
+     "tr": "Hikâye nasıl başlıyor?",
+     "modelAnswer": "Bir varmış bir yokmuş, Isfahan'da Kerem adında bir genç yaşarmış. Bir gün bahçede Aslı'yı görmüş."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "O sırada Aslı ne yapıyormuş?",
+     "modelAnswer": "Aslı da onu seviyormuş ama babası istemiyormuş."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Sence sonu nasıl olmalı?",
+     "modelAnswer": "Bence mutlu bitmeli! Keşke babası düğmeleri dikmeseydi."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A story with a new ending"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Retell Kerem ile Aslı in 8–10 sentences, but give it a happy ending. Use -mış, -ken, -ince and at least one passive verb."
+   },
+   "modelAnswer": "Bir zamanlar Isfahan'da Kerem adında bir genç yaşarmış. Bahçede gezerken Aslı'yı görmüş ve âşık olmuş. Aslı'nın babası bu evliliği istemiyormuş. Aile şehirden kaçınca Kerem sazını alıp yola düşmüş. Yıllarca aramış. Sonunda bir köyde Aslı'yı bulmuş. Babası düğmeleri dikerken Aslı onları gizlice değiştirmiş! Düğün gecesi düğmeler kolayca açılmış. Kırk gün kırk gece düğün yapılmış ve onlar ermiş muradına.",
+   "selfCheckList": [
+    {
+     "en": "I used -mış throughout."
+    },
+    {
+     "en": "I used -ken and -ince."
+    },
+    {
+     "en": "I used at least one passive verb."
+    },
+    {
+     "en": "I gave the story a new ending."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find another Turkish folk love story (Tahir ile Zühre, Leyla ile Mecnun, Ferhat ile Şirin). Write three sentences about it."
+   }
+  }
+ ]
+}

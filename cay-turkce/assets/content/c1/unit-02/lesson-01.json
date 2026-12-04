@@ -1,0 +1,481 @@
+{
+ "id": "c1-u02-l01",
+ "level": "C1",
+ "unit": 2,
+ "lesson": 1,
+ "title": {
+  "tr": "Dünden bugüne",
+  "en": "From yesterday to today"
+ },
+ "grammarFocus": [
+  "describing change: eskiden, artık, giderek, -dIkçA",
+  "contrast: oysa, halbuki, -DIğI hâlde"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What was the biggest change in daily life in the last ten years?"
+    },
+    {
+     "en": "What do you miss from the time before smartphones?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Ask for one thing that has improved and one that has got worse. Note the vocabulary of change."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "değişim",
+     "en": "change"
+    },
+    {
+     "tr": "gelişme",
+     "en": "development"
+    },
+    {
+     "tr": "eskiden",
+     "en": "in the past"
+    },
+    {
+     "tr": "artık",
+     "en": "now, no longer"
+    },
+    {
+     "tr": "giderek",
+     "en": "gradually"
+    },
+    {
+     "tr": "alışkanlık",
+     "en": "habit"
+    },
+    {
+     "tr": "yaygınlaşmak",
+     "en": "to become widespread"
+    },
+    {
+     "tr": "ortadan kalkmak",
+     "en": "to disappear"
+    },
+    {
+     "tr": "yerini almak",
+     "en": "to replace"
+    },
+    {
+     "tr": "dijital",
+     "en": "digital"
+    },
+    {
+     "tr": "çevrim içi",
+     "en": "online"
+    },
+    {
+     "tr": "temassız ödeme",
+     "en": "contactless payment"
+    },
+    {
+     "tr": "mektup",
+     "en": "letter"
+    },
+    {
+     "tr": "haberleşme",
+     "en": "communication"
+    },
+    {
+     "tr": "uzaktan çalışma",
+     "en": "remote work"
+    },
+    {
+     "tr": "bağımlılık",
+     "en": "dependence, addiction"
+    },
+    {
+     "tr": "mahremiyet",
+     "en": "privacy"
+    },
+    {
+     "tr": "yavaşlamak",
+     "en": "to slow down"
+    },
+    {
+     "tr": "hızlanmak",
+     "en": "to speed up"
+    },
+    {
+     "tr": "oysa",
+     "en": "whereas"
+    },
+    {
+     "tr": "halbuki",
+     "en": "however, yet"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Bahçeye internet geldi",
+    "en": "The garden gets internet"
+   },
+   "setting": {
+    "en": "Elif has installed Wi-Fi and a card terminal in the garden. Murat Bey and Hatice Nine have mixed feelings."
+   },
+   "lines": [
+    {
+     "speaker": "elif",
+     "tr": "Artık hesabı telefonla da ödeyebilirsiniz. Nakit taşımak zorunda değilsiniz.",
+     "en": "Now you can also pay the bill with your phone. You don't have to carry cash."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Eskiden herkes hesabı elden öderdi. Bahçenin kasasında sesi duyulan madeni paralar vardı.",
+     "en": "In the past everybody paid by hand. The garden's till had coins you could hear."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Ben bu telefona hâlâ güvenmiyorum. Eskiden mektup yazardık, şimdi herkes ekrana bakıyor, kimse kimseye bakmıyor.",
+     "en": "I still don't trust this phone. We used to write letters and now everybody looks at a screen, nobody looks at anyone."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Haklısınız Hatice Hanım, ama işin bir de öbür yüzü var. Uzaktaki aileler artık her gün görüntülü konuşabiliyor.",
+     "en": "You're right, Hatice Hanım, but there is another side. Families far away can now talk on video every day."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Gazetecilik de değişti. Haber artık gazeteden önce ekrana düşüyor. Oysa eskiden bir haberin matbaaya girmesi günler sürerdi.",
+     "en": "Journalism has changed too. News now hits the screen before the paper. Whereas in the past it took days for a story to get to the press."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Haber hızlandıkça doğruluğu azalmış, bence.",
+     "en": "As news got faster, its accuracy has dropped, I think."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bazen öyle, bu doğru. Hızlandıkça hata riski de artıyor.",
+     "en": "Sometimes that's so. The faster it gets, the more the risk of error grows."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Yine de bahçede çay hâlâ semaverde demleniyor. Bazı şeyler değişmiyor.",
+     "en": "Still, in the garden the tea is still brewed in the samovar. Some things don't change."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif bahçede hangi yeniliği başlattı?",
+      "en": "What innovation did Elif introduce in the garden?"
+     },
+     "options": [
+      "Telefonla ödeme",
+      "Yeni semaver",
+      "Canlı müzik"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Hanım teknolojiye neden güvenmiyor?",
+      "en": "Why doesn't Hatice Hanım trust technology?"
+     },
+     "options": [
+      "İnsanlar birbirine bakmıyor",
+      "Çok pahalı",
+      "Çok yavaş"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Sofia'ya göre teknolojinin hiçbir yararı yoktur.",
+      "en": "According to Sofia, technology has no benefits."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom'a göre haber hızlandıkça ne oluyor?",
+      "en": "According to Tom, what happens as news gets faster?"
+     },
+     "options": [
+      "Hata riski artıyor",
+      "Haberler azalıyor",
+      "Gazeteler çoğalıyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Bahçede çay artık semaverde demlenmiyor.",
+      "en": "In the garden tea is no longer brewed in the samovar."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Describing change"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "eskiden / artık / giderek / hâlâ"
+     },
+     "explanation": {
+      "en": "eskiden = in the past. artık = now (and not before) or no longer (with negative). giderek = gradually. hâlâ = still."
+     },
+     "examples": [
+      {
+       "tr": "Eskiden mektup yazardık, artık mesaj atıyoruz.",
+       "en": "In the past we wrote letters, now we send messages."
+      },
+      {
+       "tr": "Şehir giderek büyüyor.",
+       "en": "The city is gradually growing."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-dIkçA: the more … the more …"
+     },
+     "explanation": {
+      "en": "Verb stem + -dıkça / -dikçe / -dukça / -dükçe. The same verb or a related one appears in the main clause: the change in one goes with the change in the other."
+     },
+     "examples": [
+      {
+       "tr": "Teknoloji geliştikçe hayat kolaylaşıyor.",
+       "en": "As technology develops life gets easier."
+      },
+      {
+       "tr": "Hızlandıkça risk artıyor.",
+       "en": "The faster it gets, the more the risk grows."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Contrast: oysa, halbuki, -DIğI hâlde"
+     },
+     "explanation": {
+      "en": "oysa / halbuki start a sentence that contradicts the previous one. -dığı hâlde: 'although' with a possessed verbal noun."
+     },
+     "examples": [
+      {
+       "tr": "Bunu biliyordu, oysa kimseye söylemedi.",
+       "en": "He knew it, yet told no one."
+      },
+      {
+       "tr": "Çok çalıştığı hâlde başaramadı.",
+       "en": "Although he worked hard he did not succeed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: change"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "___ herkes mektup yazardı.",
+     "options": [
+      "Eskiden",
+      "Artık",
+      "Giderek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hava soğu___ insanlar eve çekiliyor.",
+     "options": [
+      "tıkça",
+      "dukça",
+      "dıkça"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Fiyatlar ___ yükseliyor.",
+     "options": [
+      "giderek",
+      "eskiden",
+      "halbuki"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Eski telefonu çalışıyordu, ___ yenisini aldı.",
+     "options": [
+      "artık",
+      "oysa",
+      "dikçe"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çok yorgun ___ toplantıya katıldı.",
+     "options": [
+      "oldukça",
+      "olduğu hâlde",
+      "olunca"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Artık kimse nakit taşı___.",
+     "options": [
+      "yor",
+      "mıyor",
+      "ıyordu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The more you read, the more you learn.'"
+     },
+     "words": [
+      "Okudukça",
+      "öğreniyorsunuz",
+      "daha",
+      "çok"
+     ],
+     "answer": "Okudukça daha çok öğreniyorsunuz."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Deveyle 22 yıl seyahat"
+     },
+     "audioFile": "media/c1-u02-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about a very long journey by camel. No transcript is available. Before listening, ask: 'Deveyle seyahat etmek nasıl bir şey olabilir?'. Listen for the traveller's reasons, the route and what changed along the way. This is a real traveller's story in the original audio: do not add names in our own materials."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a story of a very long journey. Note why the traveller set off, three places and one thing that changed in the traveller's life. Retell with 'başlangıçta … giderek …'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Then and now"
+   },
+   "task": {
+    "en": "Compare how something was in your childhood with how it is now (shopping, school, travel, friendship). Use eskiden, artık, giderek and -dIkçA."
+   },
+   "live": {
+    "en": "Pick a topic and ask: 'Hangisini daha çok seviyorsun, neden?'. Give feedback on the contrast structures."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Çocukluğunda alışveriş nasıldı?",
+     "modelAnswer": "Eskiden mahalledeki bakkaldan alışveriş yapardık. Artık market sitesinden sipariş veriyoruz."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Peki ne kaybettik?",
+     "modelAnswer": "Bence insanlarla sohbet etmeyi kaybettik. Teknoloji geliştikçe yalnızlaşıyoruz."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ne kazandık?",
+     "modelAnswer": "Zaman kazandık. Oysa eskiden saatlerce kuyrukta beklerdik."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Then and now"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short essay (10–12 sentences) comparing one part of everyday life then and now. Use at least two -dIkçA sentences and one oysa / halbuki."
+   },
+   "modelAnswer": "Eskiden şehirler arası yolculuk günler sürerdi. Artık bir günde bir kıtadan öbürüne geçebiliyoruz. Ulaşım hızlandıkça dünya küçülüyor. Oysa insanlar birbirini eskisinden daha iyi tanımıyor. Teknoloji geliştikçe iletişim kolaylaşıyor, halbuki yüz yüze konuşma azalıyor. Sonuç olarak değişim hem fırsat hem tehdittir.",
+   "selfCheckList": [
+    {
+     "en": "I used -dIkçA at least twice."
+    },
+    {
+     "en": "I used oysa or halbuki."
+    },
+    {
+     "en": "I gave a balanced conclusion."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask an older person how a daily activity used to be. Write five sentences using eskiden, artık and giderek."
+   }
+  }
+ ]
+}

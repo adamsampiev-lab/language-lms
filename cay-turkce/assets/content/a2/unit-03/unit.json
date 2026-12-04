@@ -1,0 +1,34 @@
+{
+ "id": "a2-u03",
+ "level": "A2",
+ "unit": 3,
+ "title": {
+  "tr": "Boş zamanlarımızda",
+  "en": "In our free time"
+ },
+ "summary": {
+  "en": "Elif starts a book club, the friends choose a film for an outdoor cinema night, and Murat Bey finds a new sport. Talk about habits, opinions and hobbies."
+ },
+ "canDo": [
+  {
+   "en": "I can talk about my habits and routines with the aorist (-ır / -er)."
+  },
+  {
+   "en": "I can give my opinion with bence / bana göre."
+  },
+  {
+   "en": "I can link ideas with hem … hem, ne … ne, ya … ya."
+  },
+  {
+   "en": "I can suggest and choose an activity with a friend."
+  },
+  {
+   "en": "I can ask and answer questions in a short interview."
+  }
+ ],
+ "lessons": [
+  "a2-u03-l01",
+  "a2-u03-l02",
+  "a2-u03-l03"
+ ]
+}

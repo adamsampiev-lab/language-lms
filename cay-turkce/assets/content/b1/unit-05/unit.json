@@ -1,0 +1,34 @@
+{
+ "id": "b1-u05",
+ "level": "B1",
+ "unit": 5,
+ "title": {
+  "tr": "Engelleri kaldıralım",
+  "en": "Let's remove the barriers"
+ },
+ "summary": {
+  "en": "Can prepares for a wheelchair marathon, the friends plan a film night at a festival, and Nar Postası publishes stories of people who never gave up. Talk about what people do for themselves, what is necessary and what someone had to do."
+ },
+ "canDo": [
+  {
+   "en": "I can talk about daily routines with reflexive verbs (giyinmek, hazırlanmak)."
+  },
+  {
+   "en": "I can use kendi and kendi kendine correctly."
+  },
+  {
+   "en": "I can say what is necessary: -mak lazım, gerek, şart."
+  },
+  {
+   "en": "I can say what someone had to do: -mak zorunda kaldı."
+  },
+  {
+   "en": "I can tell the life story of someone who overcame obstacles."
+  }
+ ],
+ "lessons": [
+  "b1-u05-l01",
+  "b1-u05-l02",
+  "b1-u05-l03"
+ ]
+}

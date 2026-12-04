@@ -1,0 +1,729 @@
+{
+ "id": "a2-u04-l03",
+ "level": "A2",
+ "unit": 4,
+ "lesson": 3,
+ "title": {
+  "tr": "Tatlı yiyelim, tatlı konuşalım",
+  "en": "Let's eat sweet, let's talk sweet"
+ },
+ "grammarFocus": [
+  "imperative in recipes (-In / -yIn)",
+  "reported commands review",
+  "-mAk için (to / in order to)"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What's your favourite dessert?"
+    },
+    {
+     "en": "Do you cook? What is the last thing you made?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Collect kitchen verbs the student knows (pişirmek, karıştırmak, kesmek…)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "tatlı",
+     "en": "dessert"
+    },
+    {
+     "tr": "sütlaç",
+     "en": "rice pudding"
+    },
+    {
+     "tr": "süt",
+     "en": "milk"
+    },
+    {
+     "tr": "pirinç",
+     "en": "rice"
+    },
+    {
+     "tr": "şeker",
+     "en": "sugar"
+    },
+    {
+     "tr": "tarçın",
+     "en": "cinnamon"
+    },
+    {
+     "tr": "un",
+     "en": "flour"
+    },
+    {
+     "tr": "yumurta",
+     "en": "egg"
+    },
+    {
+     "tr": "tencere",
+     "en": "pot"
+    },
+    {
+     "tr": "kase",
+     "en": "bowl"
+    },
+    {
+     "tr": "kaşık",
+     "en": "spoon"
+    },
+    {
+     "tr": "karıştırmak",
+     "en": "to stir"
+    },
+    {
+     "tr": "kaynatmak",
+     "en": "to boil"
+    },
+    {
+     "tr": "pişirmek",
+     "en": "to cook"
+    },
+    {
+     "tr": "eklemek",
+     "en": "to add"
+    },
+    {
+     "tr": "soğutmak",
+     "en": "to cool down"
+    },
+    {
+     "tr": "dökmek",
+     "en": "to pour"
+    },
+    {
+     "tr": "kısık ateş",
+     "en": "low heat"
+    },
+    {
+     "tr": "tarif",
+     "en": "recipe"
+    },
+    {
+     "tr": "ikram etmek",
+     "en": "to offer (food)"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Sütlaç kursu",
+    "en": "The rice pudding class"
+   },
+   "setting": {
+    "en": "Murat Bey's wife Ayşe Hanım is teaching Sofia and Tom how to make rice pudding in the tea garden's small kitchen."
+   },
+   "lines": [
+    {
+     "speaker": "ayse",
+     "tr": "Önce pirinci yıkayın ve suyla on dakika kaynatın.",
+     "en": "First wash the rice and boil it in water for ten minutes."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ne kadar su?",
+     "en": "How much water?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Bir su bardağı. Sonra sütü ekleyin ve sürekli karıştırın.",
+     "en": "One glass. Then add the milk and stir continuously."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Neden sürekli karıştırıyoruz?",
+     "en": "Why do we stir all the time?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Sütün dibi tutmaması için. Kısık ateşte pişirin, acele etmeyin!",
+     "en": "So that the milk doesn't stick to the bottom. Cook it on low heat, don't rush!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ayşe Hanım ne dedi? Ben dinlemiyordum, telefonuma bakıyordum.",
+     "en": "What did Ayşe Hanım say? I wasn't listening, I was looking at my phone."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sürekli karıştırmamızı ve acele etmememizi söyledi. Telefonu da bırakmanı istiyor!",
+     "en": "She told us to stir all the time and not to rush. And she wants you to put your phone down!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Şimdi şekeri ekleyin. Kıvamı koyulaşınca kaselere dökün.",
+     "en": "Now add the sugar. When it thickens, pour it into the bowls."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Hemen yiyebilir miyiz?",
+     "en": "Can we eat it right away?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Hayır! Önce soğutun, sonra üstüne tarçın serpin. Sabır, tatlı yemenin sırrıdır.",
+     "en": "No! First cool it, then sprinkle cinnamon on top. Patience is the secret of eating dessert."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bir kase de bana ayırın lütfen!",
+     "en": "Please save a bowl for me too!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Önce ne yapmak lazım?",
+      "en": "What do you need to do first?"
+     },
+     "options": [
+      "Sütü kaynatmak",
+      "Pirinci yıkayıp kaynatmak",
+      "Şeker eklemek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Neden sürekli karıştırıyorlar?",
+      "en": "Why do they keep stirring?"
+     },
+     "options": [
+      "Sütün dibi tutmaması için",
+      "Çabuk pişmesi için",
+      "Soğuması için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom dikkatle dinliyordu.",
+      "en": "Tom was listening carefully."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "He was looking at his phone."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tatlının üstüne ne serpiyorlar?",
+      "en": "What do they sprinkle on top?"
+     },
+     "options": [
+      "Şeker",
+      "Tarçın",
+      "Fındık"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Giving and passing on instructions"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Imperative: polite plural"
+     },
+     "explanation": {
+      "en": "Verb + -ın / -in / -un / -ün (after a vowel -yın / -yin …). Recipes and signs use this form. Negative: -mayın / -meyin."
+     },
+     "table": [
+      [
+       "verb",
+       "sen",
+       "siz"
+      ],
+      [
+       "ekle-",
+       "ekle",
+       "ekleyin"
+      ],
+      [
+       "karıştır-",
+       "karıştır",
+       "karıştırın"
+      ],
+      [
+       "dök-",
+       "dök",
+       "dökün"
+      ],
+      [
+       "et- (acele et-)",
+       "acele et",
+       "acele etmeyin"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Sütü ekleyin ve karıştırın.",
+       "en": "Add the milk and stir."
+      },
+      {
+       "tr": "Acele etmeyin!",
+       "en": "Don't rush!"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reporting again"
+     },
+     "explanation": {
+      "en": "\"Karıştırın!\" dedi. → Karıştırmamızı söyledi. \"Acele etmeyin!\" → Acele etmememizi söyledi."
+     },
+     "examples": [
+      {
+       "tr": "Telefonu bırakmanı istiyor.",
+       "en": "She wants you to put down the phone."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Purpose: -mAk için / -mAmAsI için"
+     },
+     "explanation": {
+      "en": "-mak için = (in order) to. For 'so that … not', use -mama / -meme + possessive + için."
+     },
+     "examples": [
+      {
+       "tr": "Tatlı yapmak için süt lazım.",
+       "en": "You need milk to make dessert."
+      },
+      {
+       "tr": "Sütün dibi tutmaması için karıştırın.",
+       "en": "Stir so that the milk doesn't stick."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: recipes"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Pirinci yıka___.",
+     "options": [
+      "ın",
+      "yın",
+      "yin"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sütü ekle___.",
+     "options": [
+      "yın",
+      "yin",
+      "in"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tencereyi ocaktan al___.",
+     "options": [
+      "yın",
+      "in",
+      "ın"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kısık ateşte pişir___.",
+     "options": [
+      "ın",
+      "un",
+      "in"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Acele et___!",
+     "options": [
+      "mayın",
+      "meyın",
+      "meyin"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ayşe Hanım tarçın serp___ söyledi.",
+     "options": [
+      "mesini",
+      "menizi",
+      "memizi"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sütlaç yap___ için pirinç lazım.",
+     "options": [
+      "mak",
+      "ma",
+      "mek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Cook it on low heat.'"
+     },
+     "words": [
+      "pişirin",
+      "ateşte",
+      "Kısık"
+     ],
+     "answer": "Kısık ateşte pişirin."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Tatlı ikramı"
+     },
+     "audioFile": "media/a2-u04-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A hotel owner announces a dessert evening. Ask the student to list the desserts they hear."
+   },
+   "selfStudyNote": {
+    "en": "Listen and note the names of the desserts. Then answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bu gece hangi tatlılar ikram edilecek?",
+      "en": "Which desserts will be offered tonight?"
+     },
+     "options": [
+      "Sütlü tatlılar",
+      "Baklava",
+      "Dondurma"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tariflerin yeri neresi?",
+      "en": "Where are the recipes?"
+     },
+     "options": [
+      "Tatlıların yanındaki küçük masada",
+      "Odalarda",
+      "Resepsiyonda"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Yarın aşure ve lokum ikram edilecek.",
+      "en": "Tomorrow aşure and Turkish delight will be offered."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Misafir çift tarifleri ne yapacak?",
+      "en": "What will the guest couple do with the recipes?"
+     },
+     "options": [
+      "Evde birlikte yapacaklar.",
+      "Arkadaşlarına verecekler.",
+      "Atacaklar."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Ayşe Hanım'ın ayva tatlısı",
+    "en": "Ayşe Hanım's quince dessert"
+   },
+   "text": "Malzemeler: 2 ayva, 1 su bardağı şeker, 1 su bardağı su, 5–6 karanfil, kaymak.\nHazırlanışı: Ayvaları yıkayın ve ikiye kesin. Çekirdeklerini atmayın! Ayvaları bir tencereye koyun. Üstüne şekeri, suyu, karanfilleri ve çekirdekleri ekleyin. Çekirdekler tatlıya güzel bir kırmızı renk verir. Tencerenin kapağını kapatın ve kısık ateşte bir buçuk saat pişirin. Ayvalar kıpkırmızı olunca ocağı kapatın. Soğuduktan sonra servis tabağına alın ve üstüne bir kaşık kaymak koyun. Ayşe Hanım'ın sırrı: Tatlıyı bir gece buzdolabında bekletin. Ertesi gün daha lezzetli olur!",
+   "translation": {
+    "en": "Ingredients: 2 quinces, 1 glass of sugar, 1 glass of water, 5–6 cloves, clotted cream.\nMethod: Wash the quinces and cut them in half. Don't throw away the seeds! Put the quinces in a pot. Add the sugar, water, cloves and seeds on top. The seeds give the dessert a nice red colour. Close the lid and cook on low heat for an hour and a half. When the quinces turn bright red, turn off the stove. After it cools, put it on a serving plate and add a spoonful of clotted cream on top. Ayşe Hanım's secret: let the dessert rest in the fridge overnight. The next day it's even tastier!"
+   },
+   "glossary": [
+    {
+     "tr": "malzeme",
+     "en": "ingredient"
+    },
+    {
+     "tr": "ayva",
+     "en": "quince"
+    },
+    {
+     "tr": "karanfil",
+     "en": "clove"
+    },
+    {
+     "tr": "kaymak",
+     "en": "clotted cream"
+    },
+    {
+     "tr": "hazırlanış",
+     "en": "preparation"
+    },
+    {
+     "tr": "kesmek",
+     "en": "to cut"
+    },
+    {
+     "tr": "çekirdek",
+     "en": "seed"
+    },
+    {
+     "tr": "kapak",
+     "en": "lid"
+    },
+    {
+     "tr": "ocak",
+     "en": "stove"
+    },
+    {
+     "tr": "servis tabağı",
+     "en": "serving plate"
+    },
+    {
+     "tr": "buzdolabı",
+     "en": "fridge"
+    },
+    {
+     "tr": "bekletmek",
+     "en": "to let rest"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çekirdekleri neden atmıyoruz?",
+      "en": "Why don't we throw away the seeds?"
+     },
+     "options": [
+      "Tatlıya kırmızı renk verir.",
+      "Çok pahalı.",
+      "Çok tatlı."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayvalar ne kadar pişer?",
+      "en": "How long do the quinces cook?"
+     },
+     "options": [
+      "On dakika",
+      "Bir buçuk saat",
+      "Bir gece"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kaymağı pişirmeden önce ekliyoruz.",
+      "en": "We add the clotted cream before cooking."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayşe Hanım'ın sırrı ne?",
+      "en": "What's Ayşe Hanım's secret?"
+     },
+     "options": [
+      "Çok şeker eklemek",
+      "Tatlıyı bir gece buzdolabında bekletmek",
+      "Yüksek ateşte pişirmek"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Teach a recipe"
+   },
+   "task": {
+    "en": "Explain how to make a simple dish or drink from your country, step by step, using the polite imperative."
+   },
+   "live": {
+    "en": "The tutor 'cooks' along and asks questions (Ne kadar? Ne zaman? Neden?). At the end the tutor repeats two steps with -mAmIzI söyledin."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Bugün ne yapıyoruz?",
+     "modelAnswer": "Bugün Türk kahvesi yapıyoruz. Çok kolay!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Önce ne yapalım?",
+     "modelAnswer": "Önce cezveye bir fincan soğuk su koyun."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sonra?",
+     "modelAnswer": "Bir tatlı kaşığı kahve ve isterseniz şeker ekleyin. Karıştırın."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ne kadar pişirelim?",
+     "modelAnswer": "Kısık ateşte pişirin. Köpük yükselince ocaktan alın ve fincana dökün."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My recipe card"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a recipe for a simple dish you like: a list of ingredients (malzemeler) and 6–8 steps with the polite imperative (-In / -yIn). Add one tip with -mAk için."
+   },
+   "modelAnswer": "Menemen. Malzemeler: 2 domates, 1 biber, 3 yumurta, zeytinyağı, tuz. Biberi küçük küçük doğrayın. Tavaya zeytinyağı koyun ve biberi beş dakika pişirin. Domatesleri rendeleyin ve ekleyin. On dakika pişirin. Sonra yumurtaları kırın ve yavaşça karıştırın. Tuz ekleyin. Sıcak sıcak ekmekle yiyin! Lezzetli olması için domatesler çok olgun olmalı.",
+   "selfCheckList": [
+    {
+     "en": "I listed the ingredients."
+    },
+    {
+     "en": "I used the polite imperative at least five times."
+    },
+    {
+     "en": "I used -mak için or -maması için once."
+    }
+   ]
+  },
+  {
+   "type": "unitReview",
+   "title": {
+    "en": "Unit 4 review: match the halves"
+   },
+   "check": "automatic",
+   "style": "matching",
+   "pairs": [
+    [
+     "Efes'i görmek",
+     "istiyorum."
+    ],
+    [
+     "Annem yürümeyi",
+     "sevmez."
+    ],
+    [
+     "Kalıntılara dokunmak",
+     "yasak."
+    ],
+    [
+     "Şemsiye almamızı",
+     "söyledi."
+    ],
+    [
+     "Karadeniz her mevsim",
+     "yağmurludur."
+    ],
+    [
+     "Sütü ekleyin ve",
+     "karıştırın."
+    ],
+    [
+     "Tatlı yapmak için",
+     "süt lazım."
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Cook a simple Turkish dish at home (or watch a video recipe). Write down 5 instructions you heard or used, in the -In / -yIn form."
+   }
+  }
+ ]
+}

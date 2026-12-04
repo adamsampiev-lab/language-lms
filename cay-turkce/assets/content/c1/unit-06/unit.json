@@ -1,0 +1,34 @@
+{
+ "id": "c1-u06",
+ "level": "C1",
+ "unit": 6,
+ "title": {
+  "tr": "Bilimin Gözüyle",
+  "en": "Through the Eyes of Science"
+ },
+ "summary": {
+  "en": "Sofia is invited to present a paper at a language teaching symposium. She prepares her proposal with help from the friends, attends the symposium days and gives her talk. Write formal invitations and emails, follow and give ceremonial speeches, and present research in an academic register."
+ },
+ "canDo": [
+  {
+   "en": "I can write formal emails and invitations with rica ederiz, -mAsInI rica ederim, memnun oluruz."
+  },
+  {
+   "en": "I can follow and give an opening speech with ceremonial formulas."
+  },
+  {
+   "en": "I can present research with öncelikle, ikinci olarak, sonuç olarak, görülmektedir."
+  },
+  {
+   "en": "I can write an abstract and a conference registration form."
+  },
+  {
+   "en": "I can discuss and compare cultures in an academic way."
+  }
+ ],
+ "lessons": [
+  "c1-u06-l01",
+  "c1-u06-l02",
+  "c1-u06-l03"
+ ]
+}

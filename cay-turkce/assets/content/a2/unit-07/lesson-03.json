@@ -1,0 +1,705 @@
+{
+ "id": "a2-u07-l03",
+ "level": "A2",
+ "unit": 7,
+ "lesson": 3,
+ "title": {
+  "tr": "Alo, veteriner mi?",
+  "en": "Hello, is that the vet?"
+ },
+ "grammarFocus": [
+  "-mAk üzere (about to)",
+  "-mAk üzere (in order to, formal)",
+  "review: için, diye"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you have a pet, or did you have one as a child?"
+    },
+    {
+     "en": "What do you know about street animals in Istanbul?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Teach 'sokak kedisi / sokak köpeği' and ask the student's opinion."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "evcil hayvan",
+     "en": "pet"
+    },
+    {
+     "tr": "sokak hayvanı",
+     "en": "street animal"
+    },
+    {
+     "tr": "veteriner",
+     "en": "vet"
+    },
+    {
+     "tr": "klinik",
+     "en": "clinic"
+    },
+    {
+     "tr": "aşı",
+     "en": "vaccine"
+    },
+    {
+     "tr": "muayene",
+     "en": "examination"
+    },
+    {
+     "tr": "kusmak",
+     "en": "to vomit"
+    },
+    {
+     "tr": "iştahsız",
+     "en": "without appetite"
+    },
+    {
+     "tr": "halsiz",
+     "en": "weak, listless"
+    },
+    {
+     "tr": "ilaç",
+     "en": "medicine"
+    },
+    {
+     "tr": "mama",
+     "en": "pet food"
+    },
+    {
+     "tr": "kap",
+     "en": "bowl (for food)"
+    },
+    {
+     "tr": "bakmak",
+     "en": "to look after"
+    },
+    {
+     "tr": "sahiplenmek",
+     "en": "to adopt"
+    },
+    {
+     "tr": "besleme",
+     "en": "feeding"
+    },
+    {
+     "tr": "barınak",
+     "en": "animal shelter"
+    },
+    {
+     "tr": "bitki",
+     "en": "plant"
+    },
+    {
+     "tr": "saksı",
+     "en": "flowerpot"
+    },
+    {
+     "tr": "sulamak",
+     "en": "to water"
+    },
+    {
+     "tr": "zehirli",
+     "en": "poisonous"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Pamuk hasta",
+    "en": "Pamuk is ill"
+   },
+   "setting": {
+    "en": "Pamuk hasn't eaten anything since yesterday. Sofia calls the vet. Murat Bey is very worried."
+   },
+   "lines": [
+    {
+     "speaker": "gorevli",
+     "tr": "Moda Veteriner Kliniği, buyurun.",
+     "en": "Moda Veterinary Clinic, hello."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Merhaba. Kedimiz dünden beri hiçbir şey yemiyor. Çok halsiz.",
+     "en": "Hello. Our cat hasn't eaten anything since yesterday. She's very weak."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Kaç yaşında? Kustu mu?",
+     "en": "How old is she? Has she vomited?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "On yaşında. Bu sabah bir kere kustu. Galiba bir bitki yedi.",
+     "en": "She's ten. She vomited once this morning. I think she ate a plant."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Hangi bitki? Bazı bitkiler kediler için zehirli.",
+     "en": "Which plant? Some plants are poisonous for cats."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bilmiyorum. Bahçedeki saksılardan birinden.",
+     "en": "I don't know. From one of the pots in the garden."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Hemen getirin. Doktor da çıkmak üzere ama sizi bekleyecek.",
+     "en": "Bring her straight away. The doctor is about to leave, but she'll wait for you."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ne dedi? Ne dedi?",
+     "en": "What did she say? What did she say?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Hemen getirmemizi söyledi. Doktor çıkmak üzereymiş ama bizi bekleyecek.",
+     "en": "She told us to bring her straight away. The doctor was about to leave, but she'll wait for us."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Taksi! Ben ağlamak üzereyim…",
+     "en": "Taxi! I'm about to cry…"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Sakin olun Murat Bey. Pamuk güçlü bir kedi. İyi olacak.",
+     "en": "Calm down, Murat Bey. Pamuk is a strong cat. She'll be fine."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pamuk ne zamandan beri yemiyor?",
+      "en": "Since when hasn't Pamuk been eating?"
+     },
+     "options": [
+      "Dünden beri",
+      "Bir haftadır",
+      "Bu sabahtan beri"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'ya göre Pamuk ne yedi?",
+      "en": "According to Sofia, what did Pamuk eat?"
+     },
+     "options": [
+      "Bir balık",
+      "Bir bitki",
+      "Mama"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Doktor çıkmak üzere ama onları bekleyecek.",
+      "en": "The doctor is about to leave but will wait for them."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey nasıl hissediyor?",
+      "en": "How does Murat Bey feel?"
+     },
+     "options": [
+      "Çok endişeli",
+      "Çok mutlu",
+      "Kızgın"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "About to: -mAk üzere"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "About to happen"
+     },
+     "explanation": {
+      "en": "-mak / -mek üzere + olmak (or a person ending) = to be about to. Very common in speech."
+     },
+     "table": [
+      [
+       "person",
+       "example",
+       "meaning"
+      ],
+      [
+       "ben",
+       "ağlamak üzereyim",
+       "I'm about to cry"
+      ],
+      [
+       "o",
+       "çıkmak üzere",
+       "she's about to leave"
+      ],
+      [
+       "biz",
+       "varmak üzereyiz",
+       "we're about to arrive"
+      ],
+      [
+       "film",
+       "başlamak üzere",
+       "the film is about to start"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Doktor çıkmak üzere.",
+       "en": "The doctor is about to leave."
+      },
+      {
+       "tr": "Tren kalkmak üzere!",
+       "en": "The train is about to leave!"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Past: about to … (when …)"
+     },
+     "explanation": {
+      "en": "Use üzereydi / üzereydim for 'was about to'."
+     },
+     "examples": [
+      {
+       "tr": "Tam çıkmak üzereydim, telefon çaldı.",
+       "en": "I was just about to leave when the phone rang."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Formal purpose"
+     },
+     "explanation": {
+      "en": "In formal or written Turkish, -mak üzere can also mean 'in order to', like -mak için."
+     },
+     "examples": [
+      {
+       "tr": "Kız, büyükannesine yemek götürmek üzere yola çıkmış.",
+       "en": "The girl set off to take food to her grandmother."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: about to"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Acele et! Film başla___.",
+     "options": [
+      "mak üzere",
+      "mak için",
+      "yıp"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Biz eve var___ üzereyiz.",
+     "options": [
+      "mak",
+      "mek",
+      "ma"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tam uyu___ üzereydim, kapı çaldı.",
+     "options": [
+      "mek",
+      "mak",
+      "yarak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Pamuk iyileşmek ___. Yemek yemeye başladı.",
+     "options": [
+      "diye",
+      "üzere",
+      "için"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kediler için bazı bitkiler ___.",
+     "options": [
+      "faydalı",
+      "zehirli",
+      "evcil"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kediyi ___ götürmeliyiz. Çok hasta.",
+     "options": [
+      "veterinere",
+      "saksıya",
+      "barınağa"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sokak hayvanlarına bakmak için ___ var.",
+     "options": [
+      "barınak",
+      "aşı",
+      "muayene"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The train is about to leave!'"
+     },
+     "words": [
+      "kalkmak",
+      "Tren",
+      "üzere"
+     ],
+     "answer": "Tren kalkmak üzere!"
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir masal"
+     },
+     "audioFile": "media/a2-u07-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A well-known European fairy tale told in Turkish with -mış. Ask the student to notice 'götürmek üzere' and 'diye sormuş'."
+   },
+   "selfStudyNote": {
+    "en": "Listen to the tale. Notice -mak üzere and diye sormuş. Then answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kız ormana neden gitmiş?",
+      "en": "Why did the girl go to the forest?"
+     },
+     "options": [
+      "Büyükannesine yiyecek götürmek için",
+      "Çiçek toplamak için",
+      "Oyun oynamak için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kurt kıza ne diye sormuş?",
+      "en": "What did the wolf ask the girl?"
+     },
+     "options": [
+      "'Nereye böyle?'",
+      "'Adın ne?'",
+      "'Kaç yaşındasın?'"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kurt kısa yoldan büyükannenin evine gitmiş.",
+      "en": "The wolf went to the grandmother's house by a shortcut."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "İstanbul'un sokak kedileri",
+    "en": "The street cats of Istanbul"
+   },
+   "text": "İstanbul'da yüz binlerce sokak kedisi yaşıyor. Kediler bu şehrin bir parçası: Vapurlarda, camilerde, dükkânlarda, hatta kütüphanelerde görebilirsiniz. Birçok İstanbullu her sabah kapısının önüne mama ve su koyuyor. Bazı semtlerde belediye kediler için küçük kulübeler yaptı. Esnaf da kedilere bakıyor: Kadıköy'de bir kitapçının kedisi on iki yıldır vitrinde uyuyor ve turistler onu görmek üzere dükkâna geliyor. Ama sokak hayvanlarının sağlığı için aşı ve kısırlaştırma çok önemli. Veterinerlere göre bir sokak kedisini sahiplenmek de çok güzel bir fikir. Pamuk da on yıl önce Nar Çay Bahçesi'ne sokaktan gelmişti!",
+   "translation": {
+    "en": "Hundreds of thousands of street cats live in Istanbul. Cats are part of this city: you can see them on ferries, in mosques, in shops, even in libraries. Many Istanbulites put food and water in front of their door every morning. In some neighbourhoods the municipality has built little houses for the cats. Shopkeepers look after the cats too: in Kadıköy, a bookshop's cat has been sleeping in the shop window for twelve years and tourists come into the shop to see her. But vaccination and neutering are very important for the health of street animals. According to vets, adopting a street cat is also a very nice idea. Pamuk, too, came to Nar Tea Garden from the street ten years ago!"
+   },
+   "glossary": [
+    {
+     "tr": "yüz binlerce",
+     "en": "hundreds of thousands"
+    },
+    {
+     "tr": "parça",
+     "en": "part"
+    },
+    {
+     "tr": "cami",
+     "en": "mosque"
+    },
+    {
+     "tr": "dükkân",
+     "en": "shop"
+    },
+    {
+     "tr": "hatta",
+     "en": "even"
+    },
+    {
+     "tr": "semt",
+     "en": "neighbourhood"
+    },
+    {
+     "tr": "kulübe",
+     "en": "hut, little house"
+    },
+    {
+     "tr": "esnaf",
+     "en": "shopkeepers"
+    },
+    {
+     "tr": "vitrin",
+     "en": "shop window"
+    },
+    {
+     "tr": "kısırlaştırma",
+     "en": "neutering"
+    },
+    {
+     "tr": "sahiplenmek",
+     "en": "to adopt"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İstanbul'da kaç sokak kedisi var?",
+      "en": "How many street cats are there in Istanbul?"
+     },
+     "options": [
+      "Yüzlerce",
+      "Yüz binlerce",
+      "On"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kitapçının kedisi kaç yıldır vitrinde uyuyor?",
+      "en": "For how many years has the bookshop cat been sleeping in the window?"
+     },
+     "options": [
+      "İki",
+      "On iki",
+      "Yirmi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Veterinerlere göre sokak kedisi sahiplenmek kötü bir fikir.",
+      "en": "According to vets, adopting a street cat is a bad idea."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pamuk nereden geldi?",
+      "en": "Where did Pamuk come from?"
+     },
+     "options": [
+      "Sokaktan",
+      "Bir barınaktan",
+      "Bir mağazadan"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Call the vet"
+   },
+   "task": {
+    "en": "Your pet (or a street cat you feed) is ill. Call the vet, describe the problem and arrange an appointment."
+   },
+   "live": {
+    "en": "Tutor plays the clinic receptionist. Add urgency: 'Doktor çıkmak üzere'. The student must react quickly."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "gorevli",
+     "tr": "Veteriner kliniği, buyurun.",
+     "modelAnswer": "İyi günler. Köpeğim çok halsiz, sabahtan beri su içmiyor."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Kaç yaşında? Başka bir belirti var mı?",
+     "modelAnswer": "Beş yaşında. Bir kere kustu ve iştahsız."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Aşıları tam mı?",
+     "modelAnswer": "Evet, geçen ay aşı oldu."
+    },
+    {
+     "speaker": "gorevli",
+     "tr": "Doktor çıkmak üzere. Hemen gelebilir misiniz?",
+     "modelAnswer": "Evet, hemen geliyorum! On dakika içinde oradayım."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An animal in my life"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 6–8 sentences about a pet or an animal you know (yours, a friend's, a street animal). Describe it, say how you look after it, and tell one moment when something was about to happen (-mak üzereydi)."
+   },
+   "modelAnswer": "Benim bir köpeğim var. Adı Fıstık, üç yaşında. Her sabah onu yürüyüşe çıkarırım. Fıstık topla oynamayı çok sever. Geçen hafta parkta bir kediyi gördü ve koşmak üzereydi. Tam o anda onu çağırdım ve durdu! Aferin Fıstık! Akşamları mama kabını doldurmak için beni mutfakta bekler.",
+   "selfCheckList": [
+    {
+     "en": "I described the animal."
+    },
+    {
+     "en": "I said how I look after it."
+    },
+    {
+     "en": "I used -mak üzere / üzereydi once."
+    }
+   ]
+  },
+  {
+   "type": "unitReview",
+   "title": {
+    "en": "Unit 7 review: match the halves"
+   },
+   "check": "automatic",
+   "style": "matching",
+   "pairs": [
+    [
+     "Müşteriler çay içmek",
+     "için geliyor."
+    ],
+    [
+     "Buzdolabı",
+     "yiyecekleri korumak için."
+    ],
+    [
+     "'Kaç saat?' diye",
+     "sordu."
+    ],
+    [
+     "'Yarım saat' diye",
+     "cevap verdi."
+    ],
+    [
+     "Tren kalkmak",
+     "üzere!"
+    ],
+    [
+     "Tam çıkmak üzereydim,",
+     "telefon çaldı."
+    ],
+    [
+     "Bazı bitkiler kediler için",
+     "zehirli."
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find out which three houseplants are poisonous for cats or dogs. Write them in Turkish: '… kediler için zehirli.'"
+   }
+  }
+ ]
+}

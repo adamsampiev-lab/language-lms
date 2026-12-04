@@ -1,0 +1,482 @@
+{
+ "id": "b1-u08-l03",
+ "level": "B1",
+ "unit": 8,
+ "lesson": 3,
+ "title": {
+  "tr": "Murat Bey'in hayatı",
+  "en": "Murat Bey's life"
+ },
+ "grammarFocus": [
+  "review: participles -(y)An, -DIk, -(y)AcAk",
+  "review: causative and passive",
+  "telling a whole life story"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "If someone wrote your biography, what would the title be?"
+    },
+    {
+     "en": "Which three moments of your life would you put in it?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask for the title and three moments. Keep them for the final writing task."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "hayat hikâyesi",
+     "en": "life story"
+    },
+    {
+     "tr": "biyografi",
+     "en": "biography"
+    },
+    {
+     "tr": "otobiyografi",
+     "en": "autobiography"
+    },
+    {
+     "tr": "anı",
+     "en": "memory"
+    },
+    {
+     "tr": "dönüm noktası",
+     "en": "turning point"
+    },
+    {
+     "tr": "çocukluk",
+     "en": "childhood"
+    },
+    {
+     "tr": "gençlik",
+     "en": "youth"
+    },
+    {
+     "tr": "yaşlılık",
+     "en": "old age"
+    },
+    {
+     "tr": "göç etmek",
+     "en": "to migrate"
+    },
+    {
+     "tr": "memleket",
+     "en": "hometown"
+    },
+    {
+     "tr": "özlem",
+     "en": "longing"
+    },
+    {
+     "tr": "hayal kırıklığı",
+     "en": "disappointment"
+    },
+    {
+     "tr": "pişmanlık",
+     "en": "regret"
+    },
+    {
+     "tr": "gurur",
+     "en": "pride"
+    },
+    {
+     "tr": "gurur duymak",
+     "en": "to be proud"
+    },
+    {
+     "tr": "teşekkür borçlu olmak",
+     "en": "to owe thanks"
+    },
+    {
+     "tr": "konuşma yapmak",
+     "en": "to give a speech"
+    },
+    {
+     "tr": "kadeh kaldırmak",
+     "en": "to raise a glass, toast"
+    },
+    {
+     "tr": "duygulanmak",
+     "en": "to be moved"
+    },
+    {
+     "tr": "ömür boyu",
+     "en": "for a lifetime"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Murat Bey'in konuşması",
+    "en": "Murat Bey's speech"
+   },
+   "text": "Sürpriz partinin sonunda herkes sustu. Murat Bey ayağa kalktı, elinde bir çay bardağı vardı.\n\"Sevgili dostlar, bu sürprizi hazırlayan herkese teşekkür ederim. Ben aslında konuşma yapmayı bilmem, ben çay demlemeyi bilirim. Ama bugün size hayatımı anlatacağım.\n1964'te İzmir'de doğdum. Babam balıkçıydı. Çocukken her sabah babamla denize açılırken, onun teknede demlediği çayı içerdim. Belki de çay sevgim oradan geliyor.\nÜniversite için İstanbul'a geldim. Yıllarca bir bankada çalıştım. Herkes 'İyi bir işin var' diyordu ama ben mutlu değildim. Bir akşam eve dönerken bu bahçeyi gördüm. Bu, hayatımın dönüm noktasıydı.\nİlk yıl çok zordu. Keşke o zaman bu kadar endişelenmeseydim! Çünkü sonra Ayşe geldi. Okuduğu kitabın üstüne çay döktüğüm kadın, otuz yıldır yanımda.\nBu bahçeye gelen herkes benim ailem oldu: Elif, ilk günden beri yanımızda olan kızımız. Tom, Türkçe bilmeden gelen ve şimdi bizim gazetemizi çıkaran oğlumuz. Sofia, Can, Deniz… Hepiniz.\nHayatta pişman olduğum bir şey yok. Sadece bir dileğim var: Bu bahçe benden sonra da açık kalsın. Burada demlenecek çaylar, yazılacak öyküler, kurulacak dostluklar olsun.\"\nAyşe Hanım ağlıyordu. Tom bile duygulanmıştı. Pamuk ise kırmızı papyonuyla minderinde uyuyordu.",
+   "translation": {
+    "en": "At the end of the surprise party everyone went quiet. Murat Bey stood up with a glass of tea in his hand.\n\"Dear friends, thank you to everyone who prepared this surprise. I don't really know how to give speeches; I know how to brew tea. But today I'm going to tell you about my life.\nI was born in İzmir in 1964. My father was a fisherman. As a child, every morning as I went out to sea with my father, I drank the tea he brewed on the boat. Maybe my love of tea comes from there.\nI came to Istanbul for university. For years I worked at a bank. Everyone said 'You have a good job', but I wasn't happy. One evening while going home I saw this garden. That was the turning point of my life.\nThe first year was very hard. If only I hadn't worried so much then! Because then Ayşe came. The woman whose book I spilled tea on has been by my side for thirty years.\nEveryone who comes to this garden became my family: Elif, our daughter who has been with us since the first day. Tom, our son who came without any Turkish and now publishes our newspaper. Sofia, Can, Deniz… All of you.\nI have no regrets in life. I have only one wish: let this garden stay open after me too. Let there be teas to be brewed, stories to be written and friendships to be made here.\"\nAyşe Hanım was crying. Even Tom was moved. Pamuk, meanwhile, was sleeping on her cushion in her red bow tie."
+   },
+   "glossary": [
+    {
+     "tr": "susmak",
+     "en": "to go quiet"
+    },
+    {
+     "tr": "dost",
+     "en": "friend"
+    },
+    {
+     "tr": "aslında",
+     "en": "actually"
+    },
+    {
+     "tr": "denize açılmak",
+     "en": "to go out to sea"
+    },
+    {
+     "tr": "tekne",
+     "en": "boat"
+    },
+    {
+     "tr": "endişelenmek",
+     "en": "to worry"
+    },
+    {
+     "tr": "yanında olmak",
+     "en": "to be by someone's side"
+    },
+    {
+     "tr": "demlenmek",
+     "en": "to be brewed"
+    },
+    {
+     "tr": "kurulmak",
+     "en": "to be formed"
+    },
+    {
+     "tr": "dostluk",
+     "en": "friendship"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey nerede doğdu?",
+      "en": "Where was Murat Bey born?"
+     },
+     "options": [
+      "İzmir'de",
+      "İstanbul'da",
+      "Eskişehir'de"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey'in babası ne iş yapıyordu?",
+      "en": "What did Murat Bey's father do?"
+     },
+     "options": [
+      "Balıkçıydı",
+      "Bankacıydı",
+      "Çaycıydı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey'in hayatının dönüm noktası ne?",
+      "en": "What was the turning point of Murat Bey's life?"
+     },
+     "options": [
+      "Bahçeyi görmesi",
+      "Üniversiteye başlaması",
+      "Bankada çalışması"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey'in hayatta pişman olduğu çok şey var.",
+      "en": "Murat Bey has many regrets in life."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey'in dileği ne?",
+      "en": "What is Murat Bey's wish?"
+     },
+     "options": [
+      "Bahçenin ondan sonra da açık kalması",
+      "Tatile gitmek",
+      "Yeni bir bahçe açmak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Review: participles, passive and causative together"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Participles"
+     },
+     "explanation": {
+      "en": "-(y)An (who does), -DIk (that I did / do), -(y)AcAk (that will be done)."
+     },
+     "examples": [
+      {
+       "tr": "Bu sürprizi hazırlayan herkes",
+       "en": "everyone who prepared this surprise"
+      },
+      {
+       "tr": "Okuduğu kitap",
+       "en": "the book she was reading"
+      },
+      {
+       "tr": "Demlenecek çaylar",
+       "en": "teas to be brewed"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Passive participles"
+     },
+     "explanation": {
+      "en": "Participles can be passive: yazılacak öyküler (stories to be written), kurulan dostluklar (friendships that are formed)."
+     },
+     "examples": [
+      {
+       "tr": "Burada yazılacak öyküler olsun.",
+       "en": "Let there be stories to be written here."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Causative in life stories"
+     },
+     "explanation": {
+      "en": "okutmak (to send someone to school), büyütmek (to raise), yaptırmak (to have built)."
+     },
+     "examples": [
+      {
+       "tr": "Babam beni zor şartlarda okuttu.",
+       "en": "My father put me through school in hard conditions."
+      },
+      {
+       "tr": "Bahçeye bir rampa yaptırdık.",
+       "en": "We had a ramp built in the garden."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: B1 final review"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bu sürprizi ___ herkese teşekkür ederim.",
+     "options": [
+      "hazırlayan",
+      "hazırladığım",
+      "hazırlayacağı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ayşe'nin ___ kitabın üstüne çay döktüm.",
+     "options": [
+      "okuyacak",
+      "okuduğu",
+      "okuyan"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Burada ___ çaylar olsun.",
+     "options": [
+      "demleyecek",
+      "demlediği",
+      "demlenecek"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Babam beni zor şartlarda ___.",
+     "options": [
+      "okundu",
+      "okudu",
+      "okuttu"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu bahçe otuz yıl önce ___.",
+     "options": [
+      "kurdurdu mu",
+      "kuruldu",
+      "kurdu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bir insanın hayatını değiştiren önemli an: ___.",
+     "options": [
+      "dönüm noktası",
+      "özlem",
+      "hayal kırıklığı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Everyone who comes to this garden became my family.'"
+     },
+     "words": [
+      "gelen",
+      "Bu",
+      "ailem",
+      "herkes",
+      "bahçeye",
+      "oldu"
+     ],
+     "answer": "Bu bahçeye gelen herkes ailem oldu."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Harika bir çocuk: Bir piyanistin hayatı"
+     },
+     "audioFile": "media/b1-u08-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "The life of a famous Turkish pianist who was a child prodigy. No transcript is available. Before listening, write the timeline headings on the board (2 yaşında, 5 yaşında, 7 yaşında, 16 yaşından beri) and ask the student to fill in what happened at each age."
+   },
+   "selfStudyNote": {
+    "en": "Listen to the life of a famous pianist. Make a timeline: what happened at 2, 5, 7 and 16 years old? Then tell the story aloud."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "My life in five moments"
+   },
+   "task": {
+    "en": "Tell your life story in five moments (the three from the warm-up plus two more). Use a range of B1 grammar."
+   },
+   "live": {
+    "en": "This is the final B1 speaking task. Listen without interrupting for 3–4 minutes. Then ask two follow-up questions and give feedback on the best sentence and one thing to improve."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Nerede doğdun, çocukluğun nasıldı?",
+     "modelAnswer": "Toronto'da doğdum. Çocukken her kış buz pateni yapıyorduk."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Hayatının dönüm noktası neydi?",
+     "modelAnswer": "Üniversitedeyken bir yaz İstanbul'a geldim. O yazdan beri hayatım değişti."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Pişman olduğun bir şey var mı?",
+     "modelAnswer": "Keşke Türkçeyi daha erken öğrenmeye başlasaydım. Ama geç olsun, güç olmasın!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Gelecekte yapacağın en önemli şey ne?",
+     "modelAnswer": "Kendi kitabımı yazmak istiyorum. Yazacağım kitabın adı bile hazır: Bir Bardak Çay."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My life story"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write your own life story (12–15 sentences) or the story of someone you love. This is your final B1 writing task: use as many B1 forms as you can."
+   },
+   "modelAnswer": "1995'te Madrid'de doğdum. Çocukken büyükannemin evinde oturuyorduk. O, bana kitap okumayı öğreten kişiydi. Lisedeyken ilk kez Türkiye'ye geldim ve İstanbul'a âşık oldum. Üniversiteyi bitirince buraya taşındım. Türkçeye başladığımdan beri hayatım çok değişti. İlk yıl çok zordu, keşke o kadar endişelenmeseydim! Bir çay bahçesinde tanıştığım insanlar benim ikinci ailem oldu. Şimdi yüksek lisans yapıyorum ve bir seyahat acentesinde çalışıyorum. Gelecekte açacağım küçük bir kitapçının hayalini kuruyorum. Eğer bu hayal gerçekleşirse, kitapçının adı Nar olacak.",
+   "selfCheckList": [
+    {
+     "en": "I used past tenses (-dı, -iyordu)."
+    },
+    {
+     "en": "I used -ken or -ince."
+    },
+    {
+     "en": "I used a conditional or a wish."
+    },
+    {
+     "en": "I used at least three participles."
+    },
+    {
+     "en": "I wrote about the past, present and future."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Congratulations on finishing B1! Record yourself telling your life story (3 minutes) and listen to it. Note three things you're proud of."
+   }
+  }
+ ]
+}

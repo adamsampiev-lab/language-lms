@@ -1,0 +1,761 @@
+{
+ "id": "a2-u03-l01",
+ "level": "A2",
+ "unit": 3,
+ "lesson": 1,
+ "title": {
+  "tr": "Çay bahçesinde kitap kulübü",
+  "en": "A book club at the tea garden"
+ },
+ "grammarFocus": [
+  "aorist (geniş zaman): -Ir / -Ar / -r",
+  "frequency words"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you like reading? What kind of books do you read?"
+    },
+    {
+     "en": "When and where do you usually read?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask 'Ne sıklıkla okursun?' and teach her zaman / genellikle / bazen / hiç as they come up."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "okumak",
+     "en": "to read"
+    },
+    {
+     "tr": "okur",
+     "en": "reader"
+    },
+    {
+     "tr": "kitap kulübü",
+     "en": "book club"
+    },
+    {
+     "tr": "roman",
+     "en": "novel"
+    },
+    {
+     "tr": "şiir",
+     "en": "poem, poetry"
+    },
+    {
+     "tr": "yazar",
+     "en": "writer"
+    },
+    {
+     "tr": "sayfa",
+     "en": "page"
+    },
+    {
+     "tr": "kütüphane",
+     "en": "library"
+    },
+    {
+     "tr": "ödünç almak",
+     "en": "to borrow"
+    },
+    {
+     "tr": "her zaman",
+     "en": "always"
+    },
+    {
+     "tr": "genellikle",
+     "en": "usually"
+    },
+    {
+     "tr": "sık sık",
+     "en": "often"
+    },
+    {
+     "tr": "bazen",
+     "en": "sometimes"
+    },
+    {
+     "tr": "nadiren",
+     "en": "rarely"
+    },
+    {
+     "tr": "hiç",
+     "en": "never (with a negative verb)"
+    },
+    {
+     "tr": "ayda bir",
+     "en": "once a month"
+    },
+    {
+     "tr": "haftada iki kez",
+     "en": "twice a week"
+    },
+    {
+     "tr": "buluşmak",
+     "en": "to meet up"
+    },
+    {
+     "tr": "sohbet etmek",
+     "en": "to chat"
+    },
+    {
+     "tr": "sessiz",
+     "en": "quiet"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Kitap kulübü",
+    "en": "The book club"
+   },
+   "setting": {
+    "en": "Elif has put up a poster in the tea garden: 'Kitap kulübü – her ayın ilk pazarı'. Tom and Sofia read it."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Kitap kulübü mü? Elif, bu senin fikrin mi?",
+     "en": "A book club? Elif, is this your idea?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Evet! Ayda bir buluşuruz, bir kitap okuruz ve onu konuşuruz.",
+     "en": "Yes! We meet once a month, read a book and talk about it."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ne güzel! Ben her gece yatmadan önce okurum.",
+     "en": "How nice! I read every night before going to bed."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ben sık sık okumam ama vapurda bazen okurum.",
+     "en": "I don't read often, but I sometimes read on the ferry."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Hangi kitapları seversin, Tom?",
+     "en": "What kind of books do you like, Tom?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Polisiye romanları severim. Şiir hiç okumam.",
+     "en": "I like crime novels. I never read poetry."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ben şiir okurum! Her sabah çaydan önce bir şiir okurum.",
+     "en": "I read poetry! Every morning before tea I read a poem."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Murat Bey, siz de gelir misiniz?",
+     "en": "Murat Bey, will you come too?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Gelirim tabii. Kulüpte çay benden!",
+     "en": "Of course I'll come. The tea at the club is on me!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Kitapları nereden alacağız?",
+     "en": "Where will we get the books?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Kütüphaneden ödünç alırız. Ya da bahçedeki kitap kutusundan.",
+     "en": "We'll borrow them from the library. Or from the book box in the garden."
+    },
+    {
+     "speaker": "pamuk",
+     "tr": "Miyav.",
+     "en": "Meow."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Pamuk da gelir. O her zaman kitapların üstünde uyur!",
+     "en": "Pamuk will come too. She always sleeps on top of the books!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kitap kulübü ne sıklıkla buluşacak?",
+      "en": "How often will the book club meet?"
+     },
+     "options": [
+      "Haftada bir",
+      "Ayda bir",
+      "Her gün"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia ne zaman okur?",
+      "en": "When does Sofia read?"
+     },
+     "options": [
+      "Vapurda",
+      "Yatmadan önce",
+      "Sabah"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom şiir okumayı sever.",
+      "en": "Tom likes reading poetry."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "He never reads poetry; he likes crime novels."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey kulüp için ne yapacak?",
+      "en": "What will Murat Bey do for the club?"
+     },
+     "options": [
+      "Kitap alacak.",
+      "Çay ikram edecek.",
+      "Şiir yazacak."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Habits and offers: the aorist"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Use"
+     },
+     "explanation": {
+      "en": "The aorist (geniş zaman) is for habits, general truths, offers and promises: 'I read every night', 'Cats sleep a lot', 'I'll come!'."
+     },
+     "examples": [
+      {
+       "tr": "Her gece okurum.",
+       "en": "I read every night."
+      },
+      {
+       "tr": "Kediler çok uyur.",
+       "en": "Cats sleep a lot."
+      },
+      {
+       "tr": "Gelirim tabii!",
+       "en": "Of course I'll come!"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Forms"
+     },
+     "explanation": {
+      "en": "After a vowel: -r (okur). Most one-syllable verbs take -ar / -er (yazar, sever). Longer verbs take -ır / -ir / -ur / -ür (konuşur). Learn these 13 one-syllable exceptions with -ır / -ir / -ur / -ür: al-, bil-, bul-, dur-, gel-, gör-, kal-, ol-, öl-, san-, var-, ver-, vur-."
+     },
+     "table": [
+      [
+       "verb",
+       "ben",
+       "sen",
+       "o"
+      ],
+      [
+       "oku-",
+       "okurum",
+       "okursun",
+       "okur"
+      ],
+      [
+       "yaz-",
+       "yazarım",
+       "yazarsın",
+       "yazar"
+      ],
+      [
+       "sev-",
+       "severim",
+       "seversin",
+       "sever"
+      ],
+      [
+       "gel-",
+       "gelirim",
+       "gelirsin",
+       "gelir"
+      ],
+      [
+       "konuş-",
+       "konuşurum",
+       "konuşursun",
+       "konuşur"
+      ]
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negative"
+     },
+     "explanation": {
+      "en": "-maz / -mez for sen, o, siz, onlar; but -mam / -mem for ben and -mayız / -meyiz for biz."
+     },
+     "table": [
+      [
+       "person",
+       "oku-",
+       "sev-"
+      ],
+      [
+       "ben",
+       "okumam",
+       "sevmem"
+      ],
+      [
+       "sen",
+       "okumazsın",
+       "sevmezsin"
+      ],
+      [
+       "o",
+       "okumaz",
+       "sevmez"
+      ],
+      [
+       "biz",
+       "okumayız",
+       "sevmeyiz"
+      ],
+      [
+       "onlar",
+       "okumazlar",
+       "sevmezler"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Şiir hiç okumam.",
+       "en": "I never read poetry."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Questions and offers"
+     },
+     "explanation": {
+      "en": "Question: okur musun?, gelir misiniz? Polite requests and offers often use the aorist."
+     },
+     "examples": [
+      {
+       "tr": "Çay içer misiniz?",
+       "en": "Would you like some tea?"
+      },
+      {
+       "tr": "Pencereyi açar mısın?",
+       "en": "Could you open the window?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: the aorist"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Ben her sabah gazete oku___.",
+     "options": [
+      "yorum",
+      "rım",
+      "rum"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sofia çok güzel resim yap___.",
+     "options": [
+      "er",
+      "ır",
+      "ar"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Biz pazar günleri geç kalk___.",
+     "options": [
+      "eriz",
+      "arız",
+      "ırız"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Murat Bey kahve iç___, sadece çay içer.",
+     "options": [
+      "maz",
+      "mem",
+      "mez"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ben şiir yaz___.",
+     "options": [
+      "mem",
+      "maz",
+      "mam"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kitap kulübüne gel___ misin?",
+     "options": [
+      "er",
+      "ar",
+      "ir"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Pamuk her zaman güneşte uyu___.",
+     "options": [
+      "ur",
+      "r",
+      "ar"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çay iç___ misiniz?",
+     "options": [
+      "er",
+      "ar",
+      "ir"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I sometimes read on the ferry.'"
+     },
+     "words": [
+      "okurum",
+      "Vapurda",
+      "bazen"
+     ],
+     "answer": "Vapurda bazen okurum."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Kitap saati"
+     },
+     "audioFile": "media/a2-u03-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A girl talks about her family's evening reading hour. Before listening, ask: 'Senin ailende kitap okunur mu?'"
+   },
+   "selfStudyNote": {
+    "en": "Listen and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Aile her akşam kaç saat kitap okur?",
+      "en": "How long does the family read every evening?"
+     },
+     "options": [
+      "Yarım saat",
+      "Bir saat",
+      "İki saat"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kitap saatinde herkes gürültü yapar.",
+      "en": "Everyone makes noise during reading hour."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Okuduktan sonra ne yaparlar?",
+      "en": "What do they do after reading?"
+     },
+     "options": [
+      "Televizyon izlerler.",
+      "Kitaplar hakkında konuşurlar.",
+      "Uyurlar."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Konuşan kişiye göre insanın en iyi dostu nedir?",
+      "en": "According to the speaker, what is a person's best friend?"
+     },
+     "options": [
+      "Köpek",
+      "Kitap",
+      "Televizyon"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Bahçedeki kitap kutusu",
+    "en": "The book box in the garden"
+   },
+   "text": "Nar Çay Bahçesi'nin kapısının yanında küçük, kırmızı bir kutu var. Bu bir kitap kutusu. Kuralı çok basit: Bir kitap alırsın, bir kitap bırakırsın. Kutuyu iki yıl önce Elif yaptı. İlk gün içinde sadece beş kitap vardı. Şimdi kutuda her zaman otuz kırk kitap olur. Öğrenciler ders kitaplarını bırakır, turistler İngilizce ya da Almanca romanlar bırakır. Murat Bey bazen eski şiir kitaplarını koyar. Kutu hiç boş kalmaz. Bir kere biri kutuya bir yemek kitabı bıraktı. Ertesi gün kitabın içinde bir not vardı: \"Tarif harika, teşekkürler!\"",
+   "translation": {
+    "en": "Next to the door of Nar Tea Garden there is a small red box. It's a book box. The rule is very simple: you take a book, you leave a book. Elif made the box two years ago. On the first day there were only five books in it. Now there are always thirty or forty books in the box. Students leave their textbooks, tourists leave English or German novels. Murat Bey sometimes puts in old poetry books. The box is never empty. Once someone left a cookbook in the box. The next day there was a note inside the book: \"The recipe is great, thanks!\""
+   },
+   "glossary": [
+    {
+     "tr": "kapı",
+     "en": "door"
+    },
+    {
+     "tr": "kutu",
+     "en": "box"
+    },
+    {
+     "tr": "kural",
+     "en": "rule"
+    },
+    {
+     "tr": "basit",
+     "en": "simple"
+    },
+    {
+     "tr": "bırakmak",
+     "en": "to leave"
+    },
+    {
+     "tr": "koymak",
+     "en": "to put"
+    },
+    {
+     "tr": "boş",
+     "en": "empty"
+    },
+    {
+     "tr": "bir kere",
+     "en": "once"
+    },
+    {
+     "tr": "ertesi gün",
+     "en": "the next day"
+    },
+    {
+     "tr": "not",
+     "en": "note"
+    },
+    {
+     "tr": "tarif",
+     "en": "recipe"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kitap kutusunun kuralı ne?",
+      "en": "What's the rule of the book box?"
+     },
+     "options": [
+      "Kitaplar ücretsiz değil.",
+      "Bir kitap alırsın, bir kitap bırakırsın.",
+      "Sadece Türkçe kitaplar."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kutuyu kim yaptı?",
+      "en": "Who made the box?"
+     },
+     "options": [
+      "Murat Bey",
+      "Elif",
+      "Tom"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kutu bazen boş kalır.",
+      "en": "The box is sometimes empty."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yemek kitabındaki notta ne yazıyordu?",
+      "en": "What did the note in the cookbook say?"
+     },
+     "options": [
+      "Tarif harika.",
+      "Kitap çok eski.",
+      "Kitabı geri istiyorum."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Your reading and free-time habits"
+   },
+   "task": {
+    "en": "Answer Elif's questions about your habits with the aorist and frequency words."
+   },
+   "live": {
+    "en": "Tutor plays Elif, then the student interviews the tutor with the same questions."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "elif",
+     "tr": "Ne sıklıkla kitap okursun?",
+     "modelAnswer": "Haftada iki üç kez okurum. Genellikle akşamları okurum."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Hangi kitapları seversin?",
+     "modelAnswer": "Tarih romanlarını severim ama bilim kurgu hiç okumam."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Kitapları satın alır mısın, yoksa kütüphaneden mi alırsın?",
+     "modelAnswer": "Genellikle kütüphaneden ödünç alırım."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Kitap kulübümüze gelir misin?",
+     "modelAnswer": "Tabii, gelirim! Ben de bir kitap getiririm."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My week"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 6–8 sentences about your usual week. Use the aorist and at least four frequency words (her zaman, genellikle, sık sık, bazen, nadiren, hiç)."
+   },
+   "modelAnswer": "Hafta içi genellikle yedide kalkarım. Her zaman kahvaltı ederim. İşe metroyla giderim. Akşamları sık sık spor yaparım. Bazen arkadaşlarımla sinemaya giderim. Televizyonu nadiren izlerim. Pazar günleri hiç çalışmam, sadece dinlenirim.",
+   "selfCheckList": [
+    {
+     "en": "I used the aorist (-r / -ar / -er / -ır …)."
+    },
+    {
+     "en": "I used at least four frequency words."
+    },
+    {
+     "en": "I used one negative (-mam / -maz)."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Leave a short book recommendation for the club: 'Bu kitabı tavsiye ederim çünkü …' (3–4 sentences). Read it to your tutor next lesson."
+   }
+  }
+ ]
+}

@@ -1,0 +1,605 @@
+{
+ "id": "b1-u07-l01",
+ "level": "B1",
+ "unit": 7,
+ "lesson": 1,
+ "title": {
+  "tr": "Yeni yıl gelenekleri",
+  "en": "New Year traditions"
+ },
+ "grammarFocus": [
+  "participle -(y)An review",
+  "participle -DIk: what I did / saw / ate"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How do people celebrate New Year in your country?"
+    },
+    {
+     "en": "What is the most unusual tradition you know?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask about the student's last New Year's Eve: where, with whom, what they ate."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "kutlama",
+     "en": "celebration"
+    },
+    {
+     "tr": "kutlamak",
+     "en": "to celebrate"
+    },
+    {
+     "tr": "gelenek",
+     "en": "tradition"
+    },
+    {
+     "tr": "geleneksel",
+     "en": "traditional"
+    },
+    {
+     "tr": "yılbaşı",
+     "en": "New Year's Eve"
+    },
+    {
+     "tr": "gece yarısı",
+     "en": "midnight"
+    },
+    {
+     "tr": "havai fişek",
+     "en": "fireworks"
+    },
+    {
+     "tr": "süslemek",
+     "en": "to decorate"
+    },
+    {
+     "tr": "süs",
+     "en": "decoration"
+    },
+    {
+     "tr": "çam ağacı",
+     "en": "pine tree"
+    },
+    {
+     "tr": "dilek tutmak",
+     "en": "to make a wish"
+    },
+    {
+     "tr": "inanmak",
+     "en": "to believe"
+    },
+    {
+     "tr": "inanış",
+     "en": "belief"
+    },
+    {
+     "tr": "uğur",
+     "en": "good luck"
+    },
+    {
+     "tr": "uğursuz",
+     "en": "unlucky"
+    },
+    {
+     "tr": "bereket",
+     "en": "abundance"
+    },
+    {
+     "tr": "üzüm tanesi",
+     "en": "grape"
+    },
+    {
+     "tr": "şans getirmek",
+     "en": "to bring luck"
+    },
+    {
+     "tr": "kutlu olsun",
+     "en": "happy (celebration)"
+    },
+    {
+     "tr": "yeni yılınız kutlu olsun",
+     "en": "happy New Year"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Gece yarısı on iki üzüm",
+    "en": "Twelve grapes at midnight"
+   },
+   "setting": {
+    "en": "It's 31 December. The friends are at Tom and Sofia's flat. Everyone brought something for the New Year."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Gece yarısına beş dakika kaldı! Herkes üzümlerini aldı mı?",
+     "en": "Five minutes to midnight! Has everyone got their grapes?"
+    },
+    {
+     "speaker": "can",
+     "tr": "Üzüm mü? Neden?",
+     "en": "Grapes? Why?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "İspanya'da gece yarısı on iki üzüm yeriz. Her üzüm bir ayı simgeler. Saat on ikide bitiren kişinin dileği gerçekleşir.",
+     "en": "In Spain we eat twelve grapes at midnight. Each grape represents a month. The person who finishes by twelve gets their wish."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Benim annemin gönderdiği kurabiyeler de var. Kanada'da yaptığımız gibi.",
+     "en": "There are also the cookies my mother sent. Like the ones we make in Canada."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Benim getirdiğim şey daha önemli: Nar! Türkiye'de bazı ailelerde yılbaşında kapının önünde nar kırılır. Bereket getirdiğine inanılır.",
+     "en": "What I brought is more important: a pomegranate! In some families in Türkiye a pomegranate is broken in front of the door at New Year. It's believed to bring abundance."
+    },
+    {
+     "speaker": "murat",
+     "tr": "(telefonda) Nar mı dediniz? Bizim bahçenin narı mı?",
+     "en": "(on the phone) Did you say pomegranate? Our garden's pomegranate?"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Evet, Murat Bey! Sizin verdiğiniz nar!",
+     "en": "Yes, Murat Bey! The pomegranate you gave us!"
+    },
+    {
+     "speaker": "can",
+     "tr": "Benim tuttuğum dilek basit: Yeni yılda bütün binalarda rampa olsun!",
+     "en": "The wish I'm making is simple: let there be a ramp in every building in the new year!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Üç, iki, bir… Mutlu yıllar!",
+     "en": "Three, two, one… Happy New Year!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Sofia, sen on iki üzümü bitirdin mi?",
+     "en": "Sofia, did you finish the twelve grapes?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Hayır, dokuzuncu üzümde güldüm. Ama gördüğüm en güzel yılbaşı bu!",
+     "en": "No, I laughed at the ninth grape. But this is the most beautiful New Year's Eve I've ever seen!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'nın ülkesinde gece yarısı ne yenir?",
+      "en": "What is eaten at midnight in Sofia's country?"
+     },
+     "options": [
+      "On iki üzüm",
+      "Bir nar",
+      "Kurabiye"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kurabiyeleri kim gönderdi?",
+      "en": "Who sent the cookies?"
+     },
+     "options": [
+      "Tom'un annesi",
+      "Murat Bey",
+      "Deniz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bazı ailelerde yılbaşında kapının önünde ne kırılır?",
+      "en": "What is broken in front of the door in some families at New Year?"
+     },
+     "options": [
+      "Nar",
+      "Tabak",
+      "Yumurta"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Can'ın dileği bütün binalarda rampa olması.",
+      "en": "Can's wish is for every building to have a ramp."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia kaçıncı üzümde güldü?",
+      "en": "At which grape did Sofia laugh?"
+     },
+     "options": [
+      "Üçüncü",
+      "Dokuzuncu",
+      "On ikinci"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Describing with participles: -(y)An and -DIk"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)An: the one who does / the thing that does"
+     },
+     "explanation": {
+      "en": "The person or thing is the subject of the verb: on iki üzümü bitiren kişi (the person who finishes the twelve grapes)."
+     },
+     "examples": [
+      {
+       "tr": "Saat on ikide bitiren kişinin dileği gerçekleşir.",
+       "en": "The person who finishes by twelve gets their wish."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-DIk + possessive: the thing that I / you … (did)"
+     },
+     "explanation": {
+      "en": "When the noun is the object (or place, time) of the verb, use -dık / -dik / -duk / -dük (-tık …) + possessive. The possessive shows who did it."
+     },
+     "table": [
+      [
+       "person",
+       "getir-",
+       "gör-"
+      ],
+      [
+       "ben",
+       "getirdiğim",
+       "gördüğüm"
+      ],
+      [
+       "sen",
+       "getirdiğin",
+       "gördüğün"
+      ],
+      [
+       "o",
+       "getirdiği",
+       "gördüğü"
+      ],
+      [
+       "biz",
+       "getirdiğimiz",
+       "gördüğümüz"
+      ],
+      [
+       "siz",
+       "getirdiğiniz",
+       "gördüğünüz"
+      ],
+      [
+       "onlar",
+       "getirdikleri",
+       "gördükleri"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Benim getirdiğim nar",
+       "en": "the pomegranate I brought"
+      },
+      {
+       "tr": "Annemin gönderdiği kurabiyeler",
+       "en": "the cookies my mother sent"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Present or past"
+     },
+     "explanation": {
+      "en": "-DIk is used for present and past: okuduğum kitap = the book I read / am reading. The context tells the time."
+     },
+     "examples": [
+      {
+       "tr": "Gördüğüm en güzel yılbaşı bu.",
+       "en": "This is the most beautiful New Year's Eve I've seen."
+      },
+      {
+       "tr": "Tuttuğum dilek basit.",
+       "en": "The wish I'm making is simple."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "k → ğ"
+     },
+     "explanation": {
+      "en": "Before a vowel, -dık becomes -dığ-: -dığım, -diğin, -duğu, -düğümüz."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -(y)An and -DIk"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bu, annemin ___ kurabiye.",
+     "options": [
+      "yapan",
+      "yaptığı",
+      "yaptığım"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Dün ___ film çok güzeldi.",
+     "options": [
+      "izlediğimiz",
+      "izleyen",
+      "izlediği mi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gece yarısı on iki üzüm ___ kişinin dileği gerçekleşir.",
+     "options": [
+      "yiyen",
+      "yediği",
+      "yediğim"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Senin ___ hediyeyi çok sevdim.",
+     "options": [
+      "aldığım",
+      "aldığın",
+      "alan"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu, ___ en güzel yılbaşı!",
+     "options": [
+      "gördüğüm",
+      "görüyorum",
+      "gören"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yılbaşında evleri ___ insanlar çok mutlu görünüyor.",
+     "options": [
+      "süsleyen",
+      "süslediği",
+      "süslediğim"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gece yarısı gökyüzünde renkli ___ vardı.",
+     "options": [
+      "üzüm taneleri",
+      "çam ağaçları",
+      "havai fişekler"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'This is the book I read last year.'"
+     },
+     "words": [
+      "okuduğum",
+      "Bu",
+      "yıl",
+      "geçen",
+      "kitap"
+     ],
+     "answer": "Bu geçen yıl okuduğum kitap."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Dünyada yılbaşı"
+     },
+     "audioFile": "media/b1-u07-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "New Year traditions in three countries. After listening, the student compares them with their own country and with the dialogue (Sofia's grapes, Deniz's pomegranate)."
+   },
+   "selfStudyNote": {
+    "en": "Listen to New Year traditions from around the world and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Japonya'da yeni yıl kutlamaları kaç gün sürer?",
+      "en": "How many days do New Year celebrations last in Japan?"
+     },
+     "options": [
+      "Bir",
+      "Üç",
+      "Yedi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Japonya'da bu üç günde gülen insanlar için neye inanılır?",
+      "en": "In Japan, what is believed about people who laugh during these three days?"
+     },
+     "options": [
+      "Kötülüklerden kurtulacaklarına",
+      "Zengin olacaklarına",
+      "Evleneceklerine"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hindistan'da çam ağacı yerine neler süslenir?",
+      "en": "What is decorated instead of a pine tree in India?"
+     },
+     "options": [
+      "Muz ve mango ağaçları",
+      "Evler",
+      "Arabalar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "İspanya'da her üzüm bir ayı simgeler.",
+      "en": "In Spain each grape represents a month."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Our traditions"
+   },
+   "task": {
+    "en": "Describe a celebration in your country. Use -(y)an and -dık at least three times."
+   },
+   "live": {
+    "en": "Ask about food, clothes, people and beliefs. Model: 'Yılbaşında yediğiniz özel bir yemek var mı?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Yılbaşında yediğiniz özel bir yemek var mı?",
+     "modelAnswer": "Evet, annemin her yıl yaptığı bir tatlı var. Sadece yılbaşında yapılır."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Yılbaşını kimlerle geçirirsin?",
+     "modelAnswer": "Genellikle çok sevdiğim arkadaşlarımla geçiririm. Ailemle de gece yarısı telefonda konuşurum."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ülkende şans getiren bir gelenek var mı?",
+     "modelAnswer": "Gece yarısı kırmızı bir şey giyen kişiye yeni yılda şans geldiğine inanılır."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "New Year in my country"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a paragraph (8–10 sentences) about New Year or another celebration in your country for Nar Postası. Use -(y)an and -dık participles."
+   },
+   "modelAnswer": "Benim ülkemde yılbaşı en sevdiğimiz kutlamadır. Aralığın başında evleri süsleriz. Yılbaşı gecesi ailece yediğimiz özel bir yemek var. Gece yarısı sokağa çıkan insanlar havai fişekleri izler. Benim en çok sevdiğim gelenek, yeni yıl için yazdığımız dilek kâğıtları. Bu kâğıtları bir kutuya koyarız ve bir yıl sonra açarız. Gerçekleşen dilekleri okumak çok eğlenceli!",
+   "selfCheckList": [
+    {
+     "en": "I used at least three -(y)an participles."
+    },
+    {
+     "en": "I used at least three -dık participles."
+    },
+    {
+     "en": "I described food, people and one belief."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask a Turkish friend or colleague about a New Year tradition in their family. Write it in three sentences."
+   }
+  }
+ ]
+}

@@ -1,0 +1,620 @@
+{
+ "id": "b2-u01-l03",
+ "level": "B2",
+ "unit": 1,
+ "lesson": 3,
+ "title": {
+  "tr": "Değişim programı",
+  "en": "The exchange programme"
+ },
+ "grammarFocus": [
+  "participles -(A)r / -(I)r, -mAz, -(y)AsI",
+  "past forms review",
+  "a motivation letter"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Have you ever studied or worked abroad? Would you like to?"
+    },
+    {
+     "en": "What do you lose and what do you gain when you live abroad?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Ask the student about exchange programmes in their country (Erasmus etc.)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "değişim programı",
+     "en": "exchange programme"
+    },
+    {
+     "tr": "burs",
+     "en": "scholarship"
+    },
+    {
+     "tr": "dönem",
+     "en": "semester, term"
+    },
+    {
+     "tr": "başvuru formu",
+     "en": "application form"
+    },
+    {
+     "tr": "niyet mektubu",
+     "en": "letter of intent"
+    },
+    {
+     "tr": "motivasyon mektubu",
+     "en": "motivation letter"
+    },
+    {
+     "tr": "not ortalaması",
+     "en": "grade point average"
+    },
+    {
+     "tr": "dil yeterliliği",
+     "en": "language proficiency"
+    },
+    {
+     "tr": "kabul almak",
+     "en": "to be accepted"
+    },
+    {
+     "tr": "konaklama",
+     "en": "accommodation"
+    },
+    {
+     "tr": "yurt",
+     "en": "dormitory"
+    },
+    {
+     "tr": "denklik",
+     "en": "equivalence (of courses)"
+    },
+    {
+     "tr": "kültür şoku",
+     "en": "culture shock"
+    },
+    {
+     "tr": "uyum sağlamak",
+     "en": "to adapt"
+    },
+    {
+     "tr": "akar su",
+     "en": "running water"
+    },
+    {
+     "tr": "bitmez tükenmez",
+     "en": "never-ending"
+    },
+    {
+     "tr": "okunası",
+     "en": "worth reading"
+    },
+    {
+     "tr": "görülmeye değer",
+     "en": "worth seeing"
+    },
+    {
+     "tr": "geçer not",
+     "en": "pass mark"
+    },
+    {
+     "tr": "çıkmaz sokak",
+     "en": "dead end"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Deniz'in başvurusu",
+    "en": "Deniz's application"
+   },
+   "setting": {
+    "en": "Deniz, now in her last year of university in Eskişehir, wants to spend a semester in Madrid on an exchange programme. She visits Sofia in Istanbul for help."
+   },
+   "lines": [
+    {
+     "speaker": "deniz",
+     "tr": "Son başvuru tarihi cuma. Motivasyon mektubunu yazana kadar uyumayacağım!",
+     "en": "The deadline is Friday. I won't sleep until I've written the motivation letter!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sakin ol. Ben de üniversitedeyken İstanbul'a gelecektim ama başvuruyu son gün yapmıştım ve sistem çökmüştü!",
+     "en": "Calm down. When I was at university I was going to come to Istanbul too, but I'd applied on the last day and the system had crashed!"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Eyvah! O zaman bugün bitireyim. Ne yazmalıyım?",
+     "en": "Oh no! Then I'll finish it today. What should I write?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Neden Madrid'i seçtiğini yaz. Okunası bir mektup olsun; bitmez tükenmez cümleler değil.",
+     "en": "Write why you chose Madrid. Make it a letter worth reading, not never-ending sentences."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Not ortalamam yeterli, İspanyolca dil belgem de var. Ama konaklama beni korkutuyor.",
+     "en": "My grade point average is enough, and I have a Spanish language certificate. But accommodation scares me."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Benim annem Madrid'de yaşıyor. Gelip gidersin, gerekirse bizde kalırsın.",
+     "en": "My mother lives in Madrid. You can drop by, and if necessary you can stay with us."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Gerçekten mi? Bu akar suyun yolunu bulması gibi bir şey! Her şey kendiliğinden çözülüyor.",
+     "en": "Really? It's like running water finding its way! Everything is sorting itself out."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ama kültür şokuna hazırlıklı ol: Madrid'de akşam yemeği saat on gibi yenir.",
+     "en": "But be ready for culture shock: in Madrid dinner is eaten at about ten."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "On mu? Ben dokuzda uyurum!",
+     "en": "Ten? I sleep at nine!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "O zaman uyum sağlayıncaya kadar öğleden sonra şekerleme yaparsın. İspanyollar gibi!",
+     "en": "Then until you adapt you'll take an afternoon nap. Like the Spanish!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Son başvuru tarihi ne zaman?",
+      "en": "When is the deadline?"
+     },
+     "options": [
+      "Cuma",
+      "Pazartesi",
+      "Gelecek ay"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'nın üniversitedeki başvurusunda ne olmuştu?",
+      "en": "What had happened to Sofia's application at university?"
+     },
+     "options": [
+      "Sistem çökmüştü",
+      "Kabul almıştı",
+      "Burs kazanmıştı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Deniz'i ne korkutuyor?",
+      "en": "What scares Deniz?"
+     },
+     "options": [
+      "Konaklama",
+      "Dil",
+      "Not ortalaması"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Sofia'nın annesi Madrid'de yaşıyor.",
+      "en": "Sofia's mother lives in Madrid."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Madrid'de akşam yemeği saat kaçta yenir?",
+      "en": "What time is dinner eaten in Madrid?"
+     },
+     "options": [
+      "Yaklaşık onda",
+      "Altıda",
+      "Sekizde"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "More participles: -(A)r, -mAz, -(y)AsI"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(A)r / -(I)r and -mAz as adjectives"
+     },
+     "explanation": {
+      "en": "The aorist and its negative can describe a noun: something that does / doesn't do that, generally. Many are fixed phrases."
+     },
+     "table": [
+      [
+       "phrase",
+       "meaning"
+      ],
+      [
+       "akar su",
+       "running water"
+      ],
+      [
+       "yanar dağ",
+       "volcano"
+      ],
+      [
+       "bitmez tükenmez",
+       "never-ending"
+      ],
+      [
+       "çıkmaz sokak",
+       "dead end"
+      ],
+      [
+       "geçer not",
+       "pass mark"
+      ],
+      [
+       "tükenmez kalem",
+       "ballpoint pen"
+      ],
+      [
+       "okur yazar",
+       "literate"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Bitmez tükenmez cümleler yazma.",
+       "en": "Don't write never-ending sentences."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)AsI: worth doing / dying to"
+     },
+     "explanation": {
+      "en": "Verb + -ası / -esi: something worth doing or something you really want to do. Common in speech and writing."
+     },
+     "examples": [
+      {
+       "tr": "Okunası bir mektup",
+       "en": "a letter worth reading"
+      },
+      {
+       "tr": "Görülesi bir şehir",
+       "en": "a city worth seeing"
+      },
+      {
+       "tr": "Yiyesim geldi.",
+       "en": "I fancy eating it."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Participle families"
+     },
+     "explanation": {
+      "en": "You now know -(y)An, -DIk, -(y)AcAk, -(A)r, -mAz, -(y)AsI and -mIş (as in pişmiş tavuk = cooked chicken). Each one describes a noun from a different angle."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: participles"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bu sokaktan çıkamazsın, ___ sokak.",
+     "options": [
+      "çıkmaz",
+      "yanar",
+      "akar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu kitap çok güzel, gerçekten ___ bir kitap.",
+     "options": [
+      "okunmaz",
+      "okuyan",
+      "okunası"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sınavda ___ not 60.",
+     "options": [
+      "geçen",
+      "geçmiş",
+      "geçer"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Toplantı bitmez ___ sürdü.",
+     "options": [
+      "biten",
+      "tükenmez",
+      "bitmiş"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Deniz uyum sağla___ kadar şekerleme yapacak.",
+     "options": [
+      "dıkça",
+      "yarak",
+      "yıncaya"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yurt dışında öğrenim görmek için ___ programına başvurdu.",
+     "options": [
+      "konaklama",
+      "denklik",
+      "değişim"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yeni bir ülkeye gidince yaşanan şaşkınlık: kültür ___.",
+     "options": [
+      "yurdu",
+      "şoku",
+      "notu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Istanbul is a city worth seeing.'"
+     },
+     "words": [
+      "görülesi",
+      "İstanbul",
+      "bir",
+      "şehir"
+     ],
+     "answer": "İstanbul görülesi bir şehir."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Değişim toplantısı"
+     },
+     "audioFile": "media/b2-u01-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "An information meeting about an international exchange programme. No transcript is available. Before listening, the student writes four questions they would ask at such a meeting. While listening, they tick the questions that are answered."
+   },
+   "selfStudyNote": {
+    "en": "Listen to an information meeting about an exchange programme. Note who can apply, what documents are needed and one piece of advice."
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Deniz'in motivasyon mektubu",
+    "en": "Deniz's motivation letter"
+   },
+   "text": "Sayın Seçim Kurulu,\nAdım Deniz Aydın, Eskişehir'de Türk Dili ve Edebiyatı bölümünde son sınıf öğrencisiyim. Madrid'deki üniversitenizde bir dönem okumak için başvuruyorum.\nÇocukken babam bana her akşam Don Kişot'un hikâyelerini anlatırdı. O zamandan beri İspanyol edebiyatını okunası en güzel edebiyatlardan biri olarak görüyorum. Lisede kendi kendime İspanyolca öğrenmeye başlamıştım; geçen yıl B2 dil belgemi aldım.\nMezun olduktan sonra çevirmen olmak istiyorum. İki dil arasındaki köprüyü kuruncaya kadar çalışmaya hazırım. Madrid'de geçireceğim dönemde hem derslerime hem de İspanyol kültürüne uyum sağlamaksızın bu hedefe ulaşamayacağımı biliyorum.\nNot ortalamam 3,4. Üniversitemizin kitap kulübünü iki yıldır yönetiyorum.\nBaşvurumu değerlendirmenizi saygılarımla arz ederim.\nDeniz Aydın",
+   "translation": {
+    "en": "Dear Selection Committee,\nMy name is Deniz Aydın and I am a final-year student in the Turkish Language and Literature department in Eskişehir. I am applying to study for one semester at your university in Madrid.\nWhen I was a child, my father would tell me Don Quixote stories every evening. Since then I have seen Spanish literature as one of the most beautiful literatures worth reading. I had started learning Spanish on my own in high school; last year I got my B2 language certificate.\nAfter graduating I want to become a translator. I am ready to work until I build a bridge between the two languages. I know I cannot reach this goal without adapting both to my lessons and to Spanish culture during my semester in Madrid.\nMy grade point average is 3.4. I have been running our university's book club for two years.\nI respectfully submit my application for your consideration.\nDeniz Aydın"
+   },
+   "glossary": [
+    {
+     "tr": "seçim kurulu",
+     "en": "selection committee"
+    },
+    {
+     "tr": "son sınıf",
+     "en": "final year"
+    },
+    {
+     "tr": "edebiyat",
+     "en": "literature"
+    },
+    {
+     "tr": "köprü kurmak",
+     "en": "to build a bridge"
+    },
+    {
+     "tr": "yönetmek",
+     "en": "to run, manage"
+    },
+    {
+     "tr": "değerlendirmek",
+     "en": "to assess"
+    },
+    {
+     "tr": "saygılarımla arz ederim",
+     "en": "I respectfully submit (very formal)"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Deniz hangi bölümde okuyor?",
+      "en": "Which department does Deniz study in?"
+     },
+     "options": [
+      "Türk Dili ve Edebiyatı",
+      "Turizm",
+      "Hukuk"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Deniz'in babası çocukken ona ne anlatırdı?",
+      "en": "What would Deniz's father tell her as a child?"
+     },
+     "options": [
+      "Don Kişot'un hikâyelerini",
+      "Masallar",
+      "Tarih"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Deniz mezun olduktan sonra ne olmak istiyor?",
+      "en": "What does Deniz want to be after graduating?"
+     },
+     "options": [
+      "Çevirmen",
+      "Öğretmen",
+      "Gazeteci"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Deniz İspanyolcayı bir kursta öğrenmeye başlamıştı.",
+      "en": "Deniz had started learning Spanish on a course."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Pros and cons of studying abroad"
+   },
+   "task": {
+    "en": "Discuss with your tutor: Should every university student spend a semester abroad? Give arguments for and against."
+   },
+   "live": {
+    "en": "Take the opposite side. Use the unit grammar in your arguments ('Yurt dışına gitmeseydim bu kadar bağımsız olmazdım')."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "deniz",
+     "tr": "Sence her öğrenci yurt dışında okumalı mı?",
+     "modelAnswer": "Bence evet. Ben gitmeseydim bu kadar bağımsız bir insan olmazdım."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Ama çok pahalı değil mi?",
+     "modelAnswer": "Haklısın, ama burs almaksızın gitmek gerçekten zor. Bu yüzden burslar artırılmalı."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Kültür şoku yaşadın mı?",
+     "modelAnswer": "İlk ay yaşadım. Uyum sağlayıncaya kadar her gün ailemi arardım."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A motivation letter"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a motivation letter (10–12 sentences) for an exchange programme, a scholarship or a volunteer project. Use past forms (-ardı, -mıştı), -ıncaya kadar / -maksızın and one participle from this lesson."
+   },
+   "modelAnswer": "Sayın Seçim Kurulu,\nAdım Mariana Silva. Brezilyalıyım ve iki yıldır İstanbul'da yaşıyorum. Türkiye'deki gönüllü öğretmenlik projenize başvuruyorum. Çocukken annem bir köy okulunda öğretmendi; okuldan sonra ona yardım ederdim. İstanbul'a gelmeden önce Brezilya'da üç yıl gönüllü İngilizce dersi vermiştim. Proje bitinceye kadar tam zamanlı çalışmaya hazırım. Bu projenin unutulmaz bir deneyim olacağına inanıyorum.\nSaygılarımla,\nMariana Silva",
+   "selfCheckList": [
+    {
+     "en": "I explained who I am and what I'm applying for."
+    },
+    {
+     "en": "I used -ardı and -mıştı."
+    },
+    {
+     "en": "I used -ıncaya kadar or -maksızın."
+    },
+    {
+     "en": "I used a formal opening and closing."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Look up one exchange or scholarship programme for Türkiye (e.g. Türkiye Bursları). Write down three conditions for applying."
+   }
+  }
+ ]
+}

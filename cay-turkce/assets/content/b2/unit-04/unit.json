@@ -1,0 +1,34 @@
+{
+ "id": "b2-u04",
+ "level": "B2",
+ "unit": 4,
+ "title": {
+  "tr": "Mutfakta kim var?",
+  "en": "Who's in the kitchen?"
+ },
+ "summary": {
+  "en": "Tom tries a fashionable diet, Hatice Nine teaches Ayşe Hanım her secret mantı recipe on a very chaotic day, and Nar Postası publishes a special issue on Turkish food culture. Talk about duration, conditions, 'the more … the more' and 'as soon as'."
+ },
+ "canDo": [
+  {
+   "en": "I can talk about duration with boyunca and süresince."
+  },
+  {
+   "en": "I can say 'as long as' with -dığı sürece."
+  },
+  {
+   "en": "I can say 'the more …, the more …' with -dıkça."
+  },
+  {
+   "en": "I can say 'as soon as' with -ar … -maz and -ince."
+  },
+  {
+   "en": "I can describe recipes, diets and food culture critically."
+  }
+ ],
+ "lessons": [
+  "b2-u04-l01",
+  "b2-u04-l02",
+  "b2-u04-l03"
+ ]
+}

@@ -1,0 +1,604 @@
+{
+ "id": "b1-u03-l02",
+ "level": "B1",
+ "unit": 3,
+ "lesson": 2,
+ "title": {
+  "tr": "Okula başlıyoruz",
+  "en": "Starting school"
+ },
+ "grammarFocus": [
+  "real conditional -sA + aorist / future",
+  "-(y)sA with nouns: if it is …"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "At what age did you start school? Do you remember your first day?"
+    },
+    {
+     "en": "What is the best age to start learning a foreign language?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask about the school system in the student's country (ages, levels)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "eğitim",
+     "en": "education"
+    },
+    {
+     "tr": "okul öncesi",
+     "en": "pre-school"
+    },
+    {
+     "tr": "anaokulu",
+     "en": "kindergarten"
+    },
+    {
+     "tr": "kreş",
+     "en": "nursery"
+    },
+    {
+     "tr": "ilkokul",
+     "en": "primary school"
+    },
+    {
+     "tr": "ortaokul",
+     "en": "middle school"
+    },
+    {
+     "tr": "lise",
+     "en": "high school"
+    },
+    {
+     "tr": "üniversite",
+     "en": "university"
+    },
+    {
+     "tr": "öğretmen",
+     "en": "teacher"
+    },
+    {
+     "tr": "veli",
+     "en": "parent (of a pupil)"
+    },
+    {
+     "tr": "sınıf",
+     "en": "class, year"
+    },
+    {
+     "tr": "ödev",
+     "en": "homework"
+    },
+    {
+     "tr": "yetenek",
+     "en": "talent, ability"
+    },
+    {
+     "tr": "gelişim",
+     "en": "development"
+    },
+    {
+     "tr": "paylaşmak",
+     "en": "to share"
+    },
+    {
+     "tr": "sosyalleşmek",
+     "en": "to socialise"
+    },
+    {
+     "tr": "özgüven",
+     "en": "self-confidence"
+    },
+    {
+     "tr": "zorunlu",
+     "en": "compulsory"
+    },
+    {
+     "tr": "ücretsiz",
+     "en": "free of charge"
+    },
+    {
+     "tr": "karne",
+     "en": "school report"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Efe'nin ilk günü",
+    "en": "Efe's first day"
+   },
+   "setting": {
+    "en": "Deniz is in Istanbul for the weekend. Her nephew Efe is starting kindergarten on Monday. Deniz is more nervous than Efe."
+   },
+   "lines": [
+    {
+     "speaker": "deniz",
+     "tr": "Efe pazartesi anaokuluna başlıyor. Ağlarsa ne yapacağız?",
+     "en": "Efe starts kindergarten on Monday. What will we do if he cries?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Ağlarsa biraz bekleyin. Çocuklar arkadaş bulursa hemen susar.",
+     "en": "If he cries, wait a bit. If children find friends, they stop at once."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Peki öğretmeni sevmezse?",
+     "en": "And if he doesn't like the teacher?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Öğretmen iyiyse çocuk mutlaka sever. Ben otuz yıl öğretmenlik yaptım, biliyorum.",
+     "en": "If the teacher is good, the child always likes her. I was a teacher for thirty years, I know."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Anaokulu çok mu önemli? Benim ülkemde çocuklar beş yaşında okula başlıyor.",
+     "en": "Is kindergarten so important? In my country children start school at five."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Çok önemli! Çocuk erken yaşta paylaşmayı öğrenirse, büyüyünce daha sosyal olur.",
+     "en": "Very important! If a child learns to share at an early age, they'll be more sociable when they grow up."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ben anaokuluna hiç gitmedim, yine de çok sosyalim!",
+     "en": "I never went to kindergarten, and I'm still very sociable!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Murat, sen anaokuluna gitseydin belki daha az konuşurdun!",
+     "en": "Murat, if you had gone to kindergarten, maybe you'd talk less!"
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Efe'ye ne hediye alayım?",
+     "en": "What present shall I buy Efe?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Renkli bir çanta al. Çantasını severse, okula da sevinerek gider.",
+     "en": "Buy a colourful bag. If he likes his bag, he'll go to school happily."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Efe ne zaman anaokuluna başlıyor?",
+      "en": "When does Efe start kindergarten?"
+     },
+     "options": [
+      "Pazartesi",
+      "Cuma",
+      "Gelecek ay"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayşe Hanım'a göre çocuk ağlarsa ne yapmalı?",
+      "en": "According to Ayşe Hanım, what should you do if the child cries?"
+     },
+     "options": [
+      "Biraz beklemek",
+      "Eve götürmek",
+      "Öğretmene kızmak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom'un ülkesinde çocuklar beş yaşında okula başlıyor.",
+      "en": "In Tom's country children start school at five."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey anaokuluna gitti mi?",
+      "en": "Did Murat Bey go to kindergarten?"
+     },
+     "options": [
+      "Evet",
+      "Hayır",
+      "Bilmiyor"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia Efe için ne öneriyor?",
+      "en": "What does Sofia suggest for Efe?"
+     },
+     "options": [
+      "Renkli bir çanta",
+      "Bir kitap",
+      "Bir oyuncak araba"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "If …: the conditional -sA"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Real condition"
+     },
+     "explanation": {
+      "en": "Verb + -sa / -se + person ending, then the result in the aorist, the future or an imperative."
+     },
+     "table": [
+      [
+       "person",
+       "çalış-",
+       "gel-"
+      ],
+      [
+       "ben",
+       "çalışırsam",
+       "gelirsem"
+      ],
+      [
+       "sen",
+       "çalışırsan",
+       "gelirsen"
+      ],
+      [
+       "o",
+       "çalışırsa",
+       "gelirse"
+      ],
+      [
+       "biz",
+       "çalışırsak",
+       "gelirsek"
+      ],
+      [
+       "siz",
+       "çalışırsanız",
+       "gelirseniz"
+      ],
+      [
+       "onlar",
+       "çalışırlarsa",
+       "gelirlerse"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Çalışırsan sınavı geçersin.",
+       "en": "If you study, you'll pass the exam."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Two forms"
+     },
+     "explanation": {
+      "en": "The aorist + -sa (gelirse) is the most common form for real conditions. The plain -sa (gelse) is more hypothetical: 'if he came …'."
+     },
+     "examples": [
+      {
+       "tr": "Efe ağlarsa biraz bekleyin.",
+       "en": "If Efe cries, wait a bit."
+      },
+      {
+       "tr": "Zengin olsam bir okul açarım.",
+       "en": "If I were rich I'd open a school."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "With nouns: -(y)sa / -(y)se"
+     },
+     "explanation": {
+      "en": "With nouns and adjectives, add -(y)sa / -(y)se: iyiyse (if it is good), öğretmense (if he is a teacher), evdeyse (if she is at home)."
+     },
+     "examples": [
+      {
+       "tr": "Öğretmen iyiyse çocuk mutlu olur.",
+       "en": "If the teacher is good, the child will be happy."
+      },
+      {
+       "tr": "Hava güzelse parka gideriz.",
+       "en": "If the weather is nice, we'll go to the park."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negative"
+     },
+     "explanation": {
+      "en": "-mazsa / -mezse with the aorist: gelmezse (if he doesn't come)."
+     },
+     "examples": [
+      {
+       "tr": "Öğretmeni sevmezse ne yapacağız?",
+       "en": "What will we do if he doesn't like the teacher?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: conditional"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Erken ___ otobüsü kaçırmazsın.",
+     "options": [
+      "kalksaydın",
+      "kalkarsa",
+      "kalkarsan"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hava güzel___ bahçede ders yaparız.",
+     "options": [
+      "sa",
+      "se",
+      "yse"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çocuk okulu ___ başarılı olur.",
+     "options": [
+      "sevmezse",
+      "sevse mi",
+      "severse"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Efe ağlar___ biraz bekleyin.",
+     "options": [
+      "san",
+      "sa",
+      "se"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Öğretmen evde___ ona telefon et.",
+     "options": [
+      "yse",
+      "se",
+      "ysa"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ödevini ___ televizyon izleyemezsin.",
+     "options": [
+      "bitirmezsen",
+      "bitirseydin",
+      "bitirirsen"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Okul öncesi eğitimde çocuklar ___ öğrenir.",
+     "options": [
+      "karne",
+      "zorunlu",
+      "paylaşmayı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'If you study, you'll pass the exam.'"
+     },
+     "words": [
+      "sınavı",
+      "Çalışırsan",
+      "geçersin"
+     ],
+     "answer": "Çalışırsan sınavı geçersin."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Okul öncesi eğitim"
+     },
+     "audioFile": "media/b1-u03-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A short talk about why pre-school education matters. Before listening, ask the student to guess two benefits. After listening, compare the numbers with the student's country."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about pre-school education and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Okul öncesi eğitimde çocuklar ne öğrenir?",
+      "en": "What do children learn in pre-school education?"
+     },
+     "options": [
+      "Paylaşmayı ve birlikte çalışmayı",
+      "Araba sürmeyi",
+      "Yabancı dil sınavını"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Üç yaşına kadar bir çocuğun beyni bir yetişkinden kaç kat fazla çalışır?",
+      "en": "Up to age three, how many times more does a child's brain work than an adult's?"
+     },
+     "options": [
+      "2,5 kat",
+      "10 kat",
+      "Yarısı kadar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Okul öncesi eğitim alan çocuklar okumayı daha hızlı öğrenir.",
+      "en": "Children who have pre-school education learn to read faster."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Konuşmacıya göre eğitim kimlerden oluşan bir platformdur?",
+      "en": "According to the speaker, education is a platform made of whom?"
+     },
+     "options": [
+      "Öğrenci, öğretmen ve veli",
+      "Sadece öğretmen",
+      "Sadece aile"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Schools in your country"
+   },
+   "task": {
+    "en": "Describe the school system in your country and give your opinion. Use at least three 'if' sentences."
+   },
+   "live": {
+    "en": "Ask: 'Çocuğun olursa hangi okula gönderirsin?', 'Bakan olsan neyi değiştirirsin?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Senin ülkende okul kaç yaşında başlıyor?",
+     "modelAnswer": "Benim ülkemde çocuklar altı yaşında ilkokula başlıyor. Anaokulu zorunlu değil."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Çocuğun olursa hangi okula gönderirsin?",
+     "modelAnswer": "Çocuğum olursa onu küçük bir okula gönderirim. Sınıflar küçükse öğretmen her çocukla ilgilenir."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Eğitim bakanı olsan neyi değiştirirsin?",
+     "modelAnswer": "Bakan olsam daha az sınav yaparım, daha çok sanat ve spor dersi koyarım."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Advice for a new parent"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short message (6–8 sentences) to a friend whose child is starting school. Use at least four 'if' sentences."
+   },
+   "modelAnswer": "Sevgili Ayla, Can'ın okula başladığını duydum, çok heyecanlı! İlk gün ağlarsa endişelenme, bu çok normal. Öğretmeniyle konuşursan daha rahat olursun. Can arkadaş bulursa okulu hemen sever. Akşamları onunla kitap okursan okumayı daha hızlı öğrenir. Bir sorun olursa beni ara! Sevgiler, Sofia",
+   "selfCheckList": [
+    {
+     "en": "I used at least four 'if' sentences."
+    },
+    {
+     "en": "I used -(y)sa / -(y)se with a noun at least once."
+    },
+    {
+     "en": "I gave friendly advice."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask a Turkish friend or search online: At what age do children in Türkiye start school, and how many years of school are compulsory? Write three sentences."
+   }
+  }
+ ]
+}

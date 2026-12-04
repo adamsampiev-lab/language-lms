@@ -1,0 +1,729 @@
+{
+ "id": "a2-u02-l03",
+ "level": "A2",
+ "unit": 2,
+ "lesson": 3,
+ "title": {
+  "tr": "Dikkat, bisiklet!",
+  "en": "Watch out, bike!"
+ },
+ "grammarFocus": [
+  "review: gibi, kadar",
+  "-DAn … -A kadar (from … to/until)",
+  "telling what happened (past tense)"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How do you get around your city? Is it safe?"
+    },
+    {
+     "en": "Have you ever had a small accident (bike, car, scooter)?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Let the student tell a short story in the past tense. Don't correct too much yet."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "trafik",
+     "en": "traffic"
+    },
+    {
+     "tr": "kaza",
+     "en": "accident"
+    },
+    {
+     "tr": "kaza yapmak",
+     "en": "to have an accident"
+    },
+    {
+     "tr": "bisiklet",
+     "en": "bicycle"
+    },
+    {
+     "tr": "scooter",
+     "en": "e-scooter"
+    },
+    {
+     "tr": "yaya",
+     "en": "pedestrian"
+    },
+    {
+     "tr": "sürücü",
+     "en": "driver"
+    },
+    {
+     "tr": "kask",
+     "en": "helmet"
+    },
+    {
+     "tr": "kırmızı ışık",
+     "en": "red light"
+    },
+    {
+     "tr": "hız",
+     "en": "speed"
+    },
+    {
+     "tr": "yavaş",
+     "en": "slow"
+    },
+    {
+     "tr": "dikkatli",
+     "en": "careful"
+    },
+    {
+     "tr": "düşmek",
+     "en": "to fall"
+    },
+    {
+     "tr": "çarpmak",
+     "en": "to crash into"
+    },
+    {
+     "tr": "yaralanmak",
+     "en": "to get hurt"
+    },
+    {
+     "tr": "ambulans",
+     "en": "ambulance"
+    },
+    {
+     "tr": "acil servis",
+     "en": "emergency room"
+    },
+    {
+     "tr": "kol",
+     "en": "arm"
+    },
+    {
+     "tr": "bacak",
+     "en": "leg"
+    },
+    {
+     "tr": "kırılmak",
+     "en": "to break"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Acil serviste",
+    "en": "In the emergency room"
+   },
+   "setting": {
+    "en": "Tom fell off his bike on the way to the tea garden. Sofia takes him to the emergency room. A nurse comes over."
+   },
+   "lines": [
+    {
+     "speaker": "hemsire",
+     "tr": "Geçmiş olsun. Ne oldu?",
+     "en": "Nurse: Get well soon. What happened?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bisikletten düştüm. Kolum çok ağrıyor.",
+     "en": "I fell off my bike. My arm hurts a lot."
+    },
+    {
+     "speaker": "hemsire",
+     "tr": "Nasıl düştünüz?",
+     "en": "Nurse: How did you fall?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bir scooter kırmızı ışıkta geçti ve önüme çıktı. Hemen fren yaptım ve düştüm.",
+     "en": "An e-scooter went through a red light and pulled out in front of me. I braked straight away and fell."
+    },
+    {
+     "speaker": "hemsire",
+     "tr": "Kask takıyor muydunuz?",
+     "en": "Nurse: Were you wearing a helmet?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Evet, neyse ki taktım.",
+     "en": "Yes, luckily I did."
+    },
+    {
+     "speaker": "hemsire",
+     "tr": "Çok iyi. Şimdi röntgen çekeceğiz. Saat üçe kadar burada beklemelisiniz.",
+     "en": "Nurse: Very good. Now we'll take an X-ray. You must wait here until three o'clock."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Üçe kadar mı? İki saat!",
+     "en": "Until three? That's two hours!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Önemli değil. Kolum kırılmadı, değil mi?",
+     "en": "It doesn't matter. My arm isn't broken, is it?"
+    },
+    {
+     "speaker": "hemsire",
+     "tr": "Bilmiyorum, röntgenden sonra doktor söyleyecek.",
+     "en": "Nurse: I don't know, the doctor will tell you after the X-ray."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Murat Bey'i arayayım. Bahçeden buraya kadar çay getirir!",
+     "en": "Let me call Murat Bey. He'll bring tea all the way here from the garden!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Lütfen getirmesin! Hastanede çay olmaz!",
+     "en": "Please don't let him! No tea in the hospital!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom neden düştü?",
+      "en": "Why did Tom fall?"
+     },
+     "options": [
+      "Yol buzluydu.",
+      "Bir scooter önüne çıktı.",
+      "Çok hızlı gitti."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom kask takmıyordu.",
+      "en": "Tom wasn't wearing a helmet."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom saat kaça kadar bekleyecek?",
+      "en": "Until what time will Tom wait?"
+     },
+     "options": [
+      "İkiye kadar",
+      "Üçe kadar",
+      "Beşe kadar"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Hemşire Tom'un kolu kırıldı diyor.",
+      "en": "The nurse says Tom's arm is broken."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "She doesn't know yet; the doctor will say after the X-ray."
+     }
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "From … to / until: -DAn … -A kadar"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Time and place"
+     },
+     "explanation": {
+      "en": "-dan / -den = from, -a / -e kadar = until, as far as. Use it for times and for places."
+     },
+     "table": [
+      [
+       "from",
+       "until"
+      ],
+      [
+       "as far as",
+       "example"
+      ],
+      [
+       "sabah",
+       "akşama kadar",
+       "sabahtan akşama kadar"
+      ],
+      [
+       "Kadıköy",
+       "Moda'ya kadar",
+       "Kadıköy'den Moda'ya kadar"
+      ],
+      [
+       "dokuz",
+       "beşe kadar",
+       "dokuzdan beşe kadar"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Saat üçe kadar beklemelisiniz.",
+       "en": "You must wait until three o'clock."
+      },
+      {
+       "tr": "Bahçeden buraya kadar yürüdü.",
+       "en": "He walked all the way from the garden to here."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Watch the buffer letter"
+     },
+     "explanation": {
+      "en": "After a vowel the -a / -e needs -y-: Moda'ya, Kadıköy'e, saat ikiye kadar."
+     },
+     "examples": [
+      {
+       "tr": "Saat ikiye kadar",
+       "en": "until two o'clock"
+      },
+      {
+       "tr": "Sahile kadar",
+       "en": "as far as the beach"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Telling what happened"
+     },
+     "explanation": {
+      "en": "For a story use the -dı past. Link the events with önce, sonra and -dıktan sonra from Unit 1."
+     },
+     "examples": [
+      {
+       "tr": "Fren yaptım ve düştüm.",
+       "en": "I braked and fell."
+      },
+      {
+       "tr": "Düştükten sonra Sofia'yı aradım.",
+       "en": "After I fell, I called Sofia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Sabah___ akşama kadar çalıştım.",
+     "options": [
+      "dan",
+      "tan",
+      "ten"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kadıköy'den Üsküdar'___ kadar yürüdük.",
+     "options": [
+      "ı",
+      "a",
+      "e"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Saat beş___ kadar buradayım.",
+     "options": [
+      "e",
+      "a",
+      "ye"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Pazartesiden cuma___ kadar ders var.",
+     "options": [
+      "a",
+      "ya",
+      "ye"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom, Sofia ___ dikkatli değil.",
+     "options": [
+      "kadar",
+      "gibi",
+      "daha"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Scooter kırmızı ışıkta geç___.",
+     "options": [
+      "ti",
+      "tı",
+      "di"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kolum çok ağrı___.",
+     "options": [
+      "yorsun",
+      "yor",
+      "yorum"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'You must wait until three.'"
+     },
+     "words": [
+      "beklemelisiniz",
+      "Saat",
+      "kadar",
+      "üçe"
+     ],
+     "answer": "Saat üçe kadar beklemelisiniz."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Trafik haberi"
+     },
+     "audioFile": "media/a2-u02-l03-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Hastane anonsu"
+     },
+     "audioFile": "media/a2-u02-l03-t2.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Track 1: a short traffic news report. Ask: Ne oldu? Kim yaralandı? Track 2: a hospital announcement. Ask what is needed."
+   },
+   "selfStudyNote": {
+    "en": "Listen to both tracks and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kazada kaç kişi yaralandı?",
+      "en": "How many people were hurt in the accident?"
+     },
+     "options": [
+      "Bir",
+      "Üç",
+      "Hiç"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tır sürücüsü neden kaza yaptı?",
+      "en": "Why did the lorry driver have an accident?"
+     },
+     "options": [
+      "Telefonla konuşuyordu.",
+      "Araçta uyudu.",
+      "Çok hızlıydı."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Yaralı sürücüyü ambulansla hastaneye götürdüler.",
+      "en": "They took the injured driver to hospital by ambulance."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hastane anonsunda ne isteniyor?",
+      "en": "What is asked for in the hospital announcement?"
+     },
+     "options": [
+      "Kan",
+      "Doktor",
+      "Ambulans"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Kadıköy'de yeni scooter kuralı",
+    "en": "New e-scooter rule in Kadıköy"
+   },
+   "text": "Kadıköy'de scooter kazaları çok arttı. Bu yüzden belediye yeni bir kural getirdi: Bundan sonra scooter kullanıcıları saatte on beş kilometreden daha hızlı gidemeyecek. Ayrıca sahil yolunda, Moda'dan Fenerbahçe'ye kadar, scooter yasak olacak. Kask takmak da zorunlu. Bisikletçiler bu habere çok sevindi. Bir bisikletçi \"Scooterlar kurşun gibi hızlı geçiyordu. Artık sahil daha güvenli olacak,\" dedi. Kural gelecek aydan itibaren başlayacak.",
+   "translation": {
+    "en": "E-scooter accidents have increased a lot in Kadıköy. That's why the municipality has introduced a new rule: from now on e-scooter users won't be able to go faster than fifteen kilometres an hour. Also, scooters will be banned on the seaside road from Moda to Fenerbahçe. Wearing a helmet is compulsory too. Cyclists were very happy about this news. One cyclist said, \"Scooters were passing as fast as bullets. Now the seaside will be safer.\" The rule will start from next month."
+   },
+   "glossary": [
+    {
+     "tr": "artmak",
+     "en": "to increase"
+    },
+    {
+     "tr": "belediye",
+     "en": "municipality"
+    },
+    {
+     "tr": "kural",
+     "en": "rule"
+    },
+    {
+     "tr": "kullanıcı",
+     "en": "user"
+    },
+    {
+     "tr": "saatte",
+     "en": "per hour"
+    },
+    {
+     "tr": "yasak",
+     "en": "forbidden"
+    },
+    {
+     "tr": "zorunlu",
+     "en": "compulsory"
+    },
+    {
+     "tr": "sevinmek",
+     "en": "to be glad"
+    },
+    {
+     "tr": "kurşun",
+     "en": "bullet"
+    },
+    {
+     "tr": "güvenli",
+     "en": "safe"
+    },
+    {
+     "tr": "-dan itibaren",
+     "en": "starting from"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Scooterlar saatte en fazla kaç kilometre gidebilecek?",
+      "en": "What is the maximum speed for e-scooters?"
+     },
+     "options": [
+      "On",
+      "On beş",
+      "Yirmi beş"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Scooter nerede yasak olacak?",
+      "en": "Where will e-scooters be banned?"
+     },
+     "options": [
+      "Bütün Kadıköy'de",
+      "Moda'dan Fenerbahçe'ye kadar sahil yolunda",
+      "Sadece parklarda"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kask takmak zorunlu değil.",
+      "en": "Wearing a helmet isn't compulsory."
+     },
+     "answer": false
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kural gelecek ay başlayacak.",
+      "en": "The rule will start next month."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Tell what happened"
+   },
+   "task": {
+    "en": "You saw a small accident in the street. Tell the police officer what happened."
+   },
+   "live": {
+    "en": "Tutor plays the police officer and asks for details (Saat kaçta? Nerede? Kim?). The student uses the past tense."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "polis",
+     "tr": "Merhaba. Kazayı gördünüz mü?",
+     "modelAnswer": "Evet, gördüm. Her şeyi anlatabilirim."
+    },
+    {
+     "speaker": "polis",
+     "tr": "Kaza saat kaçta oldu?",
+     "modelAnswer": "Saat sekiz buçukta oldu."
+    },
+    {
+     "speaker": "polis",
+     "tr": "Ne oldu, anlatır mısınız?",
+     "modelAnswer": "Bir araba kırmızı ışıkta geçti ve bir bisiklete çarptı."
+    },
+    {
+     "speaker": "polis",
+     "tr": "Bisikletçi yaralandı mı?",
+     "modelAnswer": "Biraz yaralandı ama kask takıyordu. Ambulans geldi."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Traffic in my city"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 6–8 sentences about traffic in your city: how people get around, from where to where you travel every day, what the problems are, and one idea to make it better."
+   },
+   "modelAnswer": "Benim şehrimde trafik çok yoğun. İnsanlar genellikle arabayla gidiyor. Ben her gün evden işe kadar otobüsle gidiyorum. Sabah yediden dokuza kadar yollar çok kalabalık. Bisiklet yolu çok az. Bence şehirde daha çok bisiklet yolu olmalı. Ayrıca toplu taşıma da daha ucuz olmalı.",
+   "selfCheckList": [
+    {
+     "en": "I used -dan … -a kadar once."
+    },
+    {
+     "en": "I used an intensified adjective or gibi / kadar."
+    },
+    {
+     "en": "I gave one idea with -malı / -meli."
+    }
+   ]
+  },
+  {
+   "type": "unitReview",
+   "title": {
+    "en": "Unit 2 review: match the halves"
+   },
+   "check": "automatic",
+   "style": "matching",
+   "pairs": [
+    [
+     "Çok yaşa!",
+     "Sen de gör!"
+    ],
+    [
+     "Geçmiş olsun!",
+     "Teşekkür ederim."
+    ],
+    [
+     "Kar gibi",
+     "bembeyaz"
+    ],
+    [
+     "Bu sahil benim evim",
+     "gibi."
+    ],
+    [
+     "Sabahtan akşama",
+     "kadar"
+    ],
+    [
+     "Evde dinlenmeli",
+     "siniz."
+    ],
+    [
+     "Plastik şişe doğada",
+     "450 yıl kalıyor."
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Draw a simple map of your way to work or school. Write 4 sentences: 'Evden … kadar yürüyorum. … sonra …'"
+   }
+  }
+ ]
+}

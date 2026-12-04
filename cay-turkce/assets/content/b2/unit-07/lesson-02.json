@@ -1,0 +1,476 @@
+{
+ "id": "b2-u07-l02",
+ "level": "B2",
+ "unit": 7,
+ "lesson": 2,
+ "title": {
+  "tr": "Verimli çalışma",
+  "en": "Studying efficiently"
+ },
+ "grammarFocus": [
+  "-DIğI takdirde / -mAsI durumunda / -mAsI hâlinde: in case, if (formal)",
+  "warnings and rules"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Where and when do you study best?"
+    },
+    {
+     "en": "What distracts you the most?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Collect the student's distractions. Introduce 'dikkati dağılmak' and 'verimli çalışmak'."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "verimli",
+     "en": "efficient, productive"
+    },
+    {
+     "tr": "çalışma masası",
+     "en": "desk"
+    },
+    {
+     "tr": "çalışma ortamı",
+     "en": "study environment"
+    },
+    {
+     "tr": "gürültü",
+     "en": "noise"
+    },
+    {
+     "tr": "ses geçirmez",
+     "en": "soundproof"
+    },
+    {
+     "tr": "aydınlatma",
+     "en": "lighting"
+    },
+    {
+     "tr": "düzenli",
+     "en": "tidy, regular"
+    },
+    {
+     "tr": "ara vermek",
+     "en": "to take a break"
+    },
+    {
+     "tr": "mola",
+     "en": "break"
+    },
+    {
+     "tr": "telefonu kapatmak",
+     "en": "to switch off the phone"
+    },
+    {
+     "tr": "dikkat dağıtmak",
+     "en": "to distract"
+    },
+    {
+     "tr": "motivasyonu artırmak",
+     "en": "to raise motivation"
+    },
+    {
+     "tr": "engellemek",
+     "en": "to prevent"
+    },
+    {
+     "tr": "durum",
+     "en": "situation, case"
+    },
+    {
+     "tr": "takdirde",
+     "en": "in the event that"
+    },
+    {
+     "tr": "sınav haftası",
+     "en": "exam week"
+    },
+    {
+     "tr": "uyku düzeni",
+     "en": "sleep routine"
+    },
+    {
+     "tr": "kafein",
+     "en": "caffeine"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Sınav haftası kuralları",
+    "en": "Exam week rules"
+   },
+   "text": "Sofia'nın yüksek lisans sınavları iki hafta sonra başlıyor. Arkadaşları ona Nar Çay Bahçesi'nin duvarına şu \"sınav haftası kurallarını\" astı:\n1. Çalışma masanızı düzenli tutun. Masanız karışık olduğu takdirde dikkatiniz dağılır.\n2. Gürültülü ortamlarda çalışmanız durumunda verimliliğiniz düşer. Kütüphane ya da sessiz bir oda tercih edin.\n3. Telefonunuzu başka bir odaya bırakın. Bildirimleri açık tuttuğunuz takdirde her beş dakikada bir dikkatiniz dağılacaktır.\n4. Her elli dakikada on dakika mola verin. Mola vermemeniz hâlinde zihniniz yorulur ve öğrendiklerinizi unutursunuz.\n5. Sabah çalışıp öğleden sonra tekrar edin. Geç saatlerde çalışmak yerine erken uyuyun.\n6. Sınavdan önceki gece yeni konu çalışmayın. Uykusuz kaldığınız takdirde başarınız düşebilir.\n7. Bu kuralları unuttuğunuz takdirde Murat Bey size bedava çay vermeyi bırakacaktır. (Bu kural en önemlisidir.)",
+   "translation": {
+    "en": "Sofia's master's exams begin in two weeks. Her friends hung these 'exam week rules' on the wall of Nar Tea Garden:\n1. Keep your desk tidy. If your desk is messy, you will get distracted.\n2. If you study in noisy environments, your efficiency will drop. Choose a library or a quiet room.\n3. Leave your phone in another room. If you keep notifications on, you'll get distracted every five minutes.\n4. Take a ten-minute break every fifty minutes. If you don't take breaks, your mind gets tired and you forget what you've learned.\n5. Study in the morning and revise in the afternoon. Instead of studying late, go to bed early.\n6. Don't study new topics the night before the exam. If you stay sleepless, your success may drop.\n7. If you forget these rules, Murat Bey will stop giving you free tea. (This rule is the most important.)"
+   },
+   "glossary": [
+    {
+     "tr": "asmak",
+     "en": "to hang up"
+    },
+    {
+     "tr": "karışık",
+     "en": "messy"
+    },
+    {
+     "tr": "bildirim",
+     "en": "notification"
+    },
+    {
+     "tr": "mola vermek",
+     "en": "to take a break"
+    },
+    {
+     "tr": "zihin",
+     "en": "mind"
+    },
+    {
+     "tr": "uykusuz",
+     "en": "sleepless"
+    },
+    {
+     "tr": "bırakmak",
+     "en": "to stop, leave"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Masa karışık olduğu takdirde ne olur?",
+      "en": "What happens if the desk is messy?"
+     },
+     "options": [
+      "Dikkat dağılır",
+      "Verim artar",
+      "Sınav kolay olur"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Her elli dakikada ne yapılmalı?",
+      "en": "What should be done every fifty minutes?"
+     },
+     "options": [
+      "On dakika mola verilmeli",
+      "Yeni konu çalışılmalı",
+      "Telefon açılmalı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sınavdan önceki gece neyi yapmamalı?",
+      "en": "What shouldn't you do the night before the exam?"
+     },
+     "options": [
+      "Yeni konu çalışmamalı",
+      "Uyumamalı",
+      "Çay içmemeli"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Yedinci kural ciddi bir bilimsel kuraldır.",
+      "en": "The seventh rule is a serious scientific rule."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Formal conditions"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-DIğI takdirde: in the event that, if"
+     },
+     "explanation": {
+      "en": "Verb + -dığı / -diği + possessive + takdirde. Formal, used in rules, contracts and warnings."
+     },
+     "table": [
+      [
+       "person",
+       "unut-"
+      ],
+      [
+       "ben",
+       "unuttuğum takdirde"
+      ],
+      [
+       "sen",
+       "unuttuğun takdirde"
+      ],
+      [
+       "o",
+       "unuttuğu takdirde"
+      ],
+      [
+       "biz",
+       "unuttuğumuz takdirde"
+      ],
+      [
+       "siz",
+       "unuttuğunuz takdirde"
+      ],
+      [
+       "onlar",
+       "unuttukları takdirde"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Bildirimleri açık tuttuğunuz takdirde dikkatiniz dağılır.",
+       "en": "If you keep notifications on, you will get distracted."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAsI durumunda / -mAsI hâlinde: in case of"
+     },
+     "explanation": {
+      "en": "Verbal noun + possessive + durumunda / hâlinde: 'if / in case … happens'."
+     },
+     "examples": [
+      {
+       "tr": "Gürültülü ortamda çalışmanız durumunda verimliliğiniz düşer.",
+       "en": "If you study in a noisy environment, your efficiency drops."
+      },
+      {
+       "tr": "Mola vermemeniz hâlinde zihniniz yorulur.",
+       "en": "If you don't take breaks, your mind gets tired."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "noun + durumunda / hâlinde"
+     },
+     "explanation": {
+      "en": "Yangın durumunda asansörü kullanmayın. (In case of fire, don't use the lift.)"
+     },
+     "examples": [
+      {
+       "tr": "Acil durumda 112'yi arayın.",
+       "en": "In an emergency call 112."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Formal vs everyday"
+     },
+     "explanation": {
+      "en": "Everyday: -sa / -ırsa. Formal written: -dığı takdirde, -ması durumunda, -ması hâlinde."
+     },
+     "examples": [
+      {
+       "tr": "Gelmezsen ararım.",
+       "en": "If you don't come, I'll call."
+      },
+      {
+       "tr": "Gelmediğiniz takdirde sizi arayacağız.",
+       "en": "If you don't come, we shall call you."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: formal conditions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Yangın çıktığı ___ asansörü kullanmayın.",
+     "options": [
+      "takdirde",
+      "zaman",
+      "sürece"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ödevinizi zamanında teslim etme___ durumunda puan kırılır.",
+     "options": [
+      "diğiniz",
+      "acağınız",
+      "meniz"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Mola ver___ hâlinde yorulursunuz.",
+     "options": [
+      "erek",
+      "diğiniz",
+      "memeniz"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kurallara uy___ takdirde cezayla karşılaşırsınız.",
+     "options": [
+      "mak",
+      "madığınız",
+      "yınca"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Acil ___ 112'yi arayın.",
+     "options": [
+      "boyunca",
+      "sürece",
+      "durumda"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Telefon gibi dikkatimizi dağıtan şey: ___.",
+     "options": [
+      "verimli",
+      "ses geçirmez",
+      "dikkat dağıtıcı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'In case of rain, the match will be postponed.'"
+     },
+     "words": [
+      "durumunda",
+      "Yağmur",
+      "ertelenecek",
+      "yağması",
+      "maç"
+     ],
+     "answer": "Yağmur yağması durumunda maç ertelenecek."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Neler yapılmamalı?"
+     },
+     "audioFile": "media/b2-u07-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about what NOT to do when studying. No transcript is available. The book gives statements to tick (studying at the desk helps concentration, noisy places lower efficiency, music while studying, TV on, soundproof walls…). Use six such statements as a true/false task while listening."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about studying. Note three things you should NOT do when studying."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A study consultation"
+   },
+   "task": {
+    "en": "Your tutor is a student who can't concentrate. Give advice using formal conditions, then reformulate the advice in everyday Turkish."
+   },
+   "live": {
+    "en": "Play a student who is exhausted and distracted. Ask for advice. Ask the student to say the same advice twice: once formally, once in everyday speech."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "mariana",
+     "tr": "Hiç dikkatimi toplayamıyorum. Ne yapayım?",
+     "modelAnswer": "Telefonunu başka bir odaya bıraktığın takdirde dikkatin daha az dağılır."
+    },
+    {
+     "speaker": "mariana",
+     "tr": "Gece geç saatte çalışıyorum.",
+     "modelAnswer": "Uykusuz kaldığın takdirde verimin düşer. Bence erken yatman daha iyi."
+    },
+    {
+     "speaker": "mariana",
+     "tr": "Şunu sade söyler misin?",
+     "modelAnswer": "Tabii! Telefonu başka odaya koyarsan daha iyi odaklanırsın."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Rules for a shared space"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write six rules (formal style) for a shared space: a study room, library, office or flat. Use -dığı takdirde, -ması durumunda and -ması hâlinde at least once each."
+   },
+   "modelAnswer": "ORTAK ÇALIŞMA ODASI KURALLARI\n1. Odada telefonla konuşmanız durumunda lütfen dışarı çıkın.\n2. Kullandığınız masayı temiz bıraktığınız takdirde herkes daha rahat çalışır.\n3. Odaya yiyecek getirmeniz hâlinde çöpünüzü kendiniz atın.\n4. Gürültü yaptığınız takdirde görevli sizi uyaracaktır.\n5. Işıkları kapatmayı unuttuğunuz takdirde ertesi gün sizden ücret alınabilir.\n6. Bir sorun olması durumunda 202 numaralı odaya başvurun.",
+   "selfCheckList": [
+    {
+     "en": "I wrote six rules."
+    },
+    {
+     "en": "I used the three formal condition structures."
+    },
+    {
+     "en": "My style is formal."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Read a formal notice (e.g. rules of a library, a flat, or a website's terms). Underline all the condition phrases."
+   }
+  }
+ ]
+}

@@ -1,0 +1,698 @@
+{
+ "id": "a2-u03-l03",
+ "level": "A2",
+ "unit": 3,
+ "lesson": 3,
+ "title": {
+  "tr": "Murat Bey masa tenisi oynuyor",
+  "en": "Murat Bey plays table tennis"
+ },
+ "grammarFocus": [
+  "hem … hem (de)",
+  "ne … ne (de)",
+  "ister … ister",
+  "aorist review"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you do any sport? How often?"
+    },
+    {
+     "en": "What is a hobby you'd like to start?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Write the student's sports and hobbies down; you'll use them in the grammar practice."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "spor yapmak",
+     "en": "to do sport"
+    },
+    {
+     "tr": "yüzmek",
+     "en": "to swim"
+    },
+    {
+     "tr": "koşmak",
+     "en": "to run"
+    },
+    {
+     "tr": "yürüyüş yapmak",
+     "en": "to go for a walk"
+    },
+    {
+     "tr": "masa tenisi",
+     "en": "table tennis"
+    },
+    {
+     "tr": "takım",
+     "en": "team"
+    },
+    {
+     "tr": "maç",
+     "en": "match"
+    },
+    {
+     "tr": "kazanmak",
+     "en": "to win"
+    },
+    {
+     "tr": "kaybetmek",
+     "en": "to lose"
+    },
+    {
+     "tr": "antrenman",
+     "en": "training"
+    },
+    {
+     "tr": "spor salonu",
+     "en": "gym"
+    },
+    {
+     "tr": "hobi",
+     "en": "hobby"
+    },
+    {
+     "tr": "örgü örmek",
+     "en": "to knit"
+    },
+    {
+     "tr": "resim yapmak",
+     "en": "to paint"
+    },
+    {
+     "tr": "gitar çalmak",
+     "en": "to play the guitar"
+    },
+    {
+     "tr": "kurs",
+     "en": "course"
+    },
+    {
+     "tr": "sağlıklı",
+     "en": "healthy"
+    },
+    {
+     "tr": "zinde",
+     "en": "fit, energetic"
+    },
+    {
+     "tr": "yaş",
+     "en": "age"
+    },
+    {
+     "tr": "yaşlı",
+     "en": "old (person)"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Yeni bir hobi",
+    "en": "A new hobby"
+   },
+   "setting": {
+    "en": "Murat Bey comes into the tea garden with a table tennis bat. Everyone is surprised."
+   },
+   "lines": [
+    {
+     "speaker": "elif",
+     "tr": "Murat Bey, elinizde ne var?",
+     "en": "Murat Bey, what's that in your hand?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Masa tenisi raketi! Bugünden itibaren her salı ve perşembe antrenman yapacağım.",
+     "en": "A table tennis bat! From today I'll train every Tuesday and Thursday."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Harika! Ben de masa tenisi oynarım. Hem eğlenceli hem de sağlıklı bir spor.",
+     "en": "Great! I play table tennis too. It's both fun and healthy."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Doktorum söyledi: Ne yürüyorsun ne de spor yapıyorsun. Bu yüzden başladım.",
+     "en": "My doctor said: You neither walk nor do any sport. That's why I started."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben de yüzerim. İster yaz ister kış, her sabah denize girerim.",
+     "en": "I swim too. Summer or winter, I go into the sea every morning."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kışın mı? Deniz buz gibi!",
+     "en": "In winter? The sea is ice cold!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Alışırsın. Sonra kendini çok zinde hissedersin.",
+     "en": "You get used to it. Then you feel really energetic."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ben ne yüzerim ne de koşarım. Ama örgü örerim!",
+     "en": "I neither swim nor run. But I knit!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Örgü de bir spor sayılır mı?",
+     "en": "Does knitting count as a sport?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Parmaklar için sayılır!",
+     "en": "It does for your fingers!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Murat Bey, cumartesi bir maç yapalım mı?",
+     "en": "Murat Bey, shall we play a match on Saturday?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Yapalım! Ama kaybeden herkese çay ısmarlar.",
+     "en": "Let's! But the loser buys everyone tea."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey neden spora başladı?",
+      "en": "Why did Murat Bey start doing sport?"
+     },
+     "options": [
+      "Doktoru söyledi.",
+      "Tom istedi.",
+      "Televizyonda gördü."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey ne zaman antrenman yapacak?",
+      "en": "When will Murat Bey train?"
+     },
+     "options": [
+      "Her gün",
+      "Salı ve perşembe",
+      "Hafta sonları"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Sofia sadece yazın yüzer.",
+      "en": "Sofia only swims in summer."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "She swims every morning, summer or winter."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif hangi hobiyi yapar?",
+      "en": "What hobby does Elif do?"
+     },
+     "options": [
+      "Yüzme",
+      "Koşu",
+      "Örgü"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Both, neither, whether: paired words"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "hem … hem (de) = both … and"
+     },
+     "explanation": {
+      "en": "Puts two positive things together."
+     },
+     "examples": [
+      {
+       "tr": "Masa tenisi hem eğlenceli hem de sağlıklı.",
+       "en": "Table tennis is both fun and healthy."
+      },
+      {
+       "tr": "Hem yüzerim hem koşarım.",
+       "en": "I both swim and run."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "ne … ne (de) = neither … nor"
+     },
+     "explanation": {
+      "en": "In standard Turkish the verb stays positive: the 'ne … ne' already makes it negative."
+     },
+     "examples": [
+      {
+       "tr": "Ne yüzerim ne de koşarım.",
+       "en": "I neither swim nor run."
+      },
+      {
+       "tr": "Ne çay ne kahve istiyorum.",
+       "en": "I want neither tea nor coffee."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "ister … ister = whether … or"
+     },
+     "explanation": {
+      "en": "Means 'it doesn't matter which'."
+     },
+     "examples": [
+      {
+       "tr": "İster yaz ister kış, denize girerim.",
+       "en": "Summer or winter, I go into the sea."
+      },
+      {
+       "tr": "İster gel ister gelme.",
+       "en": "Come or don't come, it's up to you."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Quick comparison"
+     },
+     "explanation": {
+      "en": ""
+     },
+     "table": [
+      [
+       "pair",
+       "meaning",
+       "verb"
+      ],
+      [
+       "hem … hem",
+       "both … and",
+       "positive"
+      ],
+      [
+       "ne … ne",
+       "neither … nor",
+       "positive"
+      ],
+      [
+       "ya … ya",
+       "either … or",
+       "positive"
+      ],
+      [
+       "ister … ister",
+       "whether … or",
+       "positive"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: paired words"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Elif ___ güzel şarkı söyler ___ de gitar çalar.",
+     "options": [
+      "ne / ne",
+      "ya / ya",
+      "hem / hem"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ben ___ et ___ balık yerim. Vejetaryenim.",
+     "options": [
+      "ister / ister",
+      "hem / hem",
+      "ne / ne"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "___ yağmur yağsın ___ kar, Sofia denize girer.",
+     "options": [
+      "Ne / ne",
+      "İster / ister",
+      "Hem / hem"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu akşam ___ sinemaya ___ da tiyatroya gidelim. Karar ver!",
+     "options": [
+      "ya / ya",
+      "hem / hem",
+      "ne / ne"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom ___ yorgun ___ de aç. Hemen eve gitmek istiyor.",
+     "options": [
+      "hem / hem",
+      "ne / ne",
+      "ya / ya"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Murat Bey eskiden ___ yürürdü ___ spor yapardı.",
+     "options": [
+      "hem / hem",
+      "ister / ister",
+      "ne / ne"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sofia her sabah yüz___.",
+     "options": [
+      "er",
+      "ar",
+      "ür"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I neither swim nor run.'"
+     },
+     "words": [
+      "ne de",
+      "Ne",
+      "koşarım",
+      "yüzerim"
+     ],
+     "answer": "Ne yüzerim ne de koşarım."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Kim ne yapıyor?"
+     },
+     "audioFile": "media/a2-u03-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Three people talk about their hobbies. Pause after each person and ask: 'Mesleği ne? Hobisi ne?'"
+   },
+   "selfStudyNote": {
+    "en": "Listen to three people and match each person with their hobby below."
+   }
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Listening: who does what?"
+   },
+   "check": "automatic",
+   "style": "matching",
+   "pairs": [
+    [
+     "Funda",
+     "örgü örer ve ahşap boyama kursuna gider"
+    ],
+    [
+     "Yusuf",
+     "ebru kursuna gider ve yürüyüş yapar"
+    ],
+    [
+     "Deniz",
+     "gitar çalar ve yüzer"
+    ]
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Röportaj: Moda'nın deniz ninesi",
+    "en": "Interview: Moda's sea granny"
+   },
+   "text": "Nermin Hanım yetmiş sekiz yaşında ve elli yıldır her sabah Moda'da denize giriyor. Onunla konuştuk.\n– Nermin Hanım, ne zaman yüzmeye başladınız?\n– Yirmi sekiz yaşında başladım. O zamandan beri ister yaz ister kış, her sabah yüzerim.\n– Kışın soğuk değil mi?\n– Soğuk tabii! Ama denizden çıktıktan sonra kendimi on sekiz yaşında gibi hissederim.\n– Başka spor yapar mısınız?\n– Hem yürürüm hem de bahçemde çalışırım. Ama ne sigara içerim ne de çok şeker yerim.\n– Gençlere ne tavsiye edersiniz?\n– Telefonu bırakın, denize gelin!",
+   "translation": {
+    "en": "Nermin Hanım is seventy-eight and has been going into the sea at Moda every morning for fifty years. We talked to her.\n– Nermin Hanım, when did you start swimming?\n– I started at twenty-eight. Since then, summer or winter, I swim every morning.\n– Isn't it cold in winter?\n– Of course it's cold! But after I come out of the sea I feel eighteen.\n– Do you do any other sport?\n– I both walk and work in my garden. But I neither smoke nor eat much sugar.\n– What do you advise young people?\n– Put down your phone and come to the sea!"
+   },
+   "glossary": [
+    {
+     "tr": "röportaj",
+     "en": "interview"
+    },
+    {
+     "tr": "yıldır",
+     "en": "for … years"
+    },
+    {
+     "tr": "o zamandan beri",
+     "en": "since then"
+    },
+    {
+     "tr": "kendini … hissetmek",
+     "en": "to feel …"
+    },
+    {
+     "tr": "sigara içmek",
+     "en": "to smoke"
+    },
+    {
+     "tr": "şeker",
+     "en": "sugar"
+    },
+    {
+     "tr": "tavsiye etmek",
+     "en": "to advise"
+    },
+    {
+     "tr": "genç",
+     "en": "young person"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Nermin Hanım kaç yaşında?",
+      "en": "How old is Nermin Hanım?"
+     },
+     "options": [
+      "Elli",
+      "Yetmiş sekiz",
+      "Yirmi sekiz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kaç yıldır denize giriyor?",
+      "en": "For how many years has she been going into the sea?"
+     },
+     "options": [
+      "On",
+      "Elli",
+      "Yetmiş"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Nermin Hanım sigara içer.",
+      "en": "Nermin Hanım smokes."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Gençlere ne tavsiye ediyor?",
+      "en": "What does she advise young people?"
+     },
+     "options": [
+      "Daha çok çalışmalarını",
+      "Telefonu bırakıp denize gelmelerini",
+      "Erken yatmalarını"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Interview a classmate"
+   },
+   "task": {
+    "en": "You are a reporter for the tea garden's newsletter. Interview someone about their sport and hobbies. Then answer the same questions yourself."
+   },
+   "live": {
+    "en": "Tutor answers the student's questions first, then they swap. Encourage hem … hem, ne … ne and the aorist."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Hangi sporları yaparsın?",
+     "modelAnswer": "Hem yüzerim hem de bisiklete binerim."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ne sıklıkla spor yaparsın?",
+     "modelAnswer": "Haftada üç kez spor salonuna giderim."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Hiç yapmadığın bir spor var mı?",
+     "modelAnswer": "Var. Ne futbol oynarım ne de basketbol. Takım sporlarını sevmem."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Boş zamanlarında başka ne yaparsın?",
+     "modelAnswer": "Bazen resim yaparım. İster yağmur yağsın ister güneş olsun, pazar günleri resim yaparım."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A profile for a hobby club"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "You want to join a hobby or sports club. Write a short profile (6–8 sentences) about your free time. Use the aorist and at least two paired words (hem … hem, ne … ne, ya … ya, ister … ister)."
+   },
+   "modelAnswer": "Merhaba, benim adım Lena. Otuz iki yaşındayım. Boş zamanlarımda hem kitap okurum hem de yürüyüş yaparım. İster yağmur yağsın ister kar, pazar sabahları ormanda yürürüm. Ne futbol ne de basketbol oynarım ama masa tenisini çok severim. Bu yüzden kulübünüze katılmak istiyorum. Haftada iki akşam boşum.",
+   "selfCheckList": [
+    {
+     "en": "I used the aorist at least three times."
+    },
+    {
+     "en": "I used two paired words."
+    },
+    {
+     "en": "I said why I want to join."
+    }
+   ]
+  },
+  {
+   "type": "unitReview",
+   "title": {
+    "en": "Unit 3 review: match the halves"
+   },
+   "check": "automatic",
+   "style": "matching",
+   "pairs": [
+    [
+     "Her gece yatmadan önce",
+     "kitap okurum."
+    ],
+    [
+     "Bence",
+     "bu film çok komik."
+    ],
+    [
+     "Ya çay",
+     "ya da kahve içelim."
+    ],
+    [
+     "Hem eğlenceli",
+     "hem de sağlıklı."
+    ],
+    [
+     "Ne yüzerim",
+     "ne de koşarım."
+    ],
+    [
+     "İster yaz",
+     "ister kış."
+    ],
+    [
+     "İnsanlar gülmek ister.",
+     "Bu yüzden komediyi seçiyorum."
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find a sports or hobby course in your city. Write 4 sentences about it in Turkish: what, where, when, how much."
+   }
+  }
+ ]
+}

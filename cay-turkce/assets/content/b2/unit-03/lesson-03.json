@@ -1,0 +1,518 @@
+{
+ "id": "b2-u03-l03",
+ "level": "B2",
+ "unit": 3,
+ "lesson": 3,
+ "title": {
+  "tr": "Tahta çanaklar",
+  "en": "The wooden bowls"
+ },
+ "grammarFocus": [
+  "reported wishes: -mAsInI dilemek",
+  "all reported speech together",
+  "old age"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How do families look after older relatives in your country?"
+    },
+    {
+     "en": "What do you want your life to be like at 80?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Discuss: living with grandparents, care homes, living alone. No right answer, just opinions."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "yaşlılık",
+     "en": "old age"
+    },
+    {
+     "tr": "yaşlı",
+     "en": "old (person)"
+    },
+    {
+     "tr": "torun",
+     "en": "grandchild"
+    },
+    {
+     "tr": "dede",
+     "en": "grandfather"
+    },
+    {
+     "tr": "nine / babaanne / anneanne",
+     "en": "grandmother"
+    },
+    {
+     "tr": "huzurevi",
+     "en": "care home"
+    },
+    {
+     "tr": "bakım",
+     "en": "care"
+    },
+    {
+     "tr": "bakmak",
+     "en": "to look after"
+    },
+    {
+     "tr": "yalnız yaşamak",
+     "en": "to live alone"
+    },
+    {
+     "tr": "emekli",
+     "en": "retired"
+    },
+    {
+     "tr": "hafıza",
+     "en": "memory"
+    },
+    {
+     "tr": "unutkanlık",
+     "en": "forgetfulness"
+    },
+    {
+     "tr": "eli titremek",
+     "en": "to have shaky hands"
+    },
+    {
+     "tr": "işitme",
+     "en": "hearing"
+    },
+    {
+     "tr": "görme",
+     "en": "sight"
+    },
+    {
+     "tr": "değer vermek",
+     "en": "to value"
+    },
+    {
+     "tr": "hürmet",
+     "en": "respect (for elders)"
+    },
+    {
+     "tr": "vefa borcu",
+     "en": "debt of gratitude"
+    },
+    {
+     "tr": "ömür",
+     "en": "lifetime"
+    },
+    {
+     "tr": "uzun ömürlü olmak",
+     "en": "to live long"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Hatice Nine geliyor",
+    "en": "Grandma Hatice is coming"
+   },
+   "setting": {
+    "en": "Murat Bey's mother, Hatice Nine, is 90. She has lived alone in İzmir until now, but she has decided to move in with Murat Bey and Ayşe Hanım."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Murat Bey, anneniz İstanbul'a mı geliyor?",
+     "en": "Murat Bey, is your mother coming to Istanbul?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Evet. Doktoru artık yalnız yaşamamasını söyledi. Ben de ona bizimle yaşayıp yaşamayacağını sordum.",
+     "en": "Yes. Her doctor told her not to live alone any more. So I asked her whether she would live with us."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Önce \"Ben kimseye yük olmam\" dedi. Sonra İzmir'deki evini çok sevdiğini ama torunlarını daha çok özlediğini söyledi.",
+     "en": "At first she said, \"I won't be a burden to anyone.\" Then she said she loved her house in İzmir, but she missed her grandchildren more."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Huzurevini hiç düşünmediniz mi?",
+     "en": "Didn't you ever think of a care home?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bazı arkadaşlarım bunu önerdi. Güzel huzurevleri de var. Ama annem bize her zaman bakmıştı; şimdi bizim ona bakmamız gerektiğini düşünüyorum.",
+     "en": "Some friends suggested it. There are good care homes too. But my mother always looked after us; now I think we should look after her."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bu bana bir hikâyeyi hatırlattı: Tahta çanaklar. Biliyor musunuz?",
+     "en": "That reminds me of a story: the wooden bowls. Do you know it?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Biliyorum. Yaşlı bir dedenin eli titrediği için tabakları kırarmış. Oğlu ona tahta bir çanak verip mutfakta tek başına yemesini istemiş.",
+     "en": "I know it. An old grandfather broke the plates because his hands shook. His son gave him a wooden bowl and asked him to eat alone in the kitchen."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ve bir gün küçük torun tahta oyuncaklarla oynuyormuş. Babası ne yaptığını sormuş. Çocuk babasına, \"Sen yaşlanınca yemek yemen için tahta çanak yapıyorum\" demiş.",
+     "en": "And one day the little grandson was playing with pieces of wood. His father asked what he was doing. The child said to his father, \"I'm making a wooden bowl for you to eat from when you get old.\""
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ve baba utanmış, değil mi?",
+     "en": "And the father was ashamed, wasn't he?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Evet. O akşamdan sonra dedenin sofraya dönmesini istemişler. Kırılan tabakları da kimse dert etmemiş.",
+     "en": "Yes. After that evening they asked the grandfather to come back to the table. And nobody minded the broken plates any more."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Annem cumartesi geliyor. Sizden tek bir şey istiyorum: Onunla bol bol sohbet etmenizi. En çok yalnızlıktan korkuyor.",
+     "en": "My mother is coming on Saturday. I ask you only one thing: that you chat with her a lot. She's most afraid of loneliness."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Doktor Hatice Nine'ye ne söyledi?",
+      "en": "What did the doctor tell Hatice Nine?"
+     },
+     "options": [
+      "Artık yalnız yaşamamasını",
+      "Spor yapmasını",
+      "Tatile gitmesini"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Nine önce ne dedi?",
+      "en": "What did Hatice Nine say at first?"
+     },
+     "options": [
+      "Kimseye yük olmayacağını",
+      "Hemen geleceğini",
+      "İzmir'i sevmediğini"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hikâyede oğul babasından ne istemiş?",
+      "en": "In the story, what did the son ask his father to do?"
+     },
+     "options": [
+      "Mutfakta tek başına yemesini",
+      "Evden gitmesini",
+      "Tabakları yıkamasını"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Torun ne yapıyormuş?",
+      "en": "What was the grandson doing?"
+     },
+     "options": [
+      "Babası için tahta çanak yapıyormuş",
+      "Uyuyormuş",
+      "Ödev yapıyormuş"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey misafirlerden Hatice Nine ile sohbet etmelerini istiyor.",
+      "en": "Murat Bey asks the guests to chat with Hatice Nine."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Reporting wishes, and putting it all together"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-mAsInI dilemek / temenni etmek"
+     },
+     "explanation": {
+      "en": "Wishes are reported like requests: -ma + possessive + accusative + dilemek."
+     },
+     "examples": [
+      {
+       "tr": "Herkes bebeğin sağlıklı olmasını diledi.",
+       "en": "Everyone wished for the baby to be healthy."
+      },
+      {
+       "tr": "Size uzun bir ömür sürmenizi dilerim.",
+       "en": "I wish you a long life."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Summary of reported speech"
+     },
+     "explanation": {
+      "en": "Statements: -dığını / -acağını söyledi. Yes / no questions: -ıp -madığını sordu. Wh- questions: ne / nerede … -dığını sordu. Requests: -masını istedi / söyledi. Wishes: -masını diledi."
+     },
+     "table": [
+      [
+       "type",
+       "direct",
+       "reported"
+      ],
+      [
+       "statement",
+       "\"Torunlarımı özlüyorum.\"",
+       "Torunlarını özlediğini söyledi."
+      ],
+      [
+       "question",
+       "\"Bizimle yaşar mısın?\"",
+       "Bizimle yaşayıp yaşamayacağını sordum."
+      ],
+      [
+       "request",
+       "\"Mutfakta ye.\"",
+       "Mutfakta yemesini istedi."
+      ],
+      [
+       "wish",
+       "\"Mutlu ol.\"",
+       "Mutlu olmasını diledi."
+      ]
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reported speech in stories with -mış"
+     },
+     "explanation": {
+      "en": "In a folk tale, the reporting verb is often in -mış: sormuş, demiş, istemiş."
+     },
+     "examples": [
+      {
+       "tr": "Babası ne yaptığını sormuş.",
+       "en": "His father asked what he was doing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: all reported speech"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Herkes yeni evlilere mutlu ___ diledi.",
+     "options": [
+      "olmalarını",
+      "olacaklar",
+      "olduklarını"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Doktor ona artık yalnız ___ söyledi.",
+     "options": [
+      "yaşamamasını",
+      "yaşamaz",
+      "yaşamadığını"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Murat Bey annesine bizimle yaşayıp ___ sordu.",
+     "options": [
+      "yaşamayacağını",
+      "yaşamaz mı",
+      "yaşamadı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hatice Nine torunlarını çok ___ söyledi.",
+     "options": [
+      "özlediğini",
+      "özlemesini",
+      "özler mi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Babası çocuğa ne ___ sormuş.",
+     "options": [
+      "yapsın",
+      "yapmasını",
+      "yaptığını"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yaşlıların bakıldığı ve birlikte yaşadığı yer: ___.",
+     "options": [
+      "huzurevi",
+      "yurt",
+      "hastane"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I wish you a long life.'"
+     },
+     "words": [
+      "bir",
+      "Size",
+      "ömür",
+      "uzun",
+      "dilerim"
+     ],
+     "answer": "Size uzun bir ömür dilerim."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Tahta çanaklar"
+     },
+     "audioFile": "media/b2-u03-l03-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Yaşlılığa hazır mısınız?"
+     },
+     "audioFile": "media/b2-u03-l03-t2.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Track 1 is the folk tale of the wooden bowls (the book asks students to put pictures in order; ask the student to retell the events in order instead). Track 2 is a talk about how the body changes with age (sight, hearing, memory). No transcripts are available."
+   },
+   "selfStudyNote": {
+    "en": "Listen to the folk tale of the wooden bowls and a talk about ageing. Retell the tale in five sentences, and note two changes in the body that come with age."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Old age"
+   },
+   "task": {
+    "en": "Discuss how families should care for older people. Report what different people in your life think about it."
+   },
+   "live": {
+    "en": "Ask: 'Annen baban yaşlanınca ne yapmak istediğini söylüyor?', 'Sence yaşlılar torunlarıyla mı yaşamalı?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "murat",
+     "tr": "Annen baban yaşlanınca nerede yaşamak istediklerini söylüyor?",
+     "modelAnswer": "Annem kendi evinde kalmak istediğini ama yakınında biri olmasını istediğini söylüyor."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Sence yaşlılar huzurevinde mutlu olabilir mi?",
+     "modelAnswer": "Bazıları olabilir. Bir arkadaşım dedesinin huzurevinde çok arkadaş edindiğini söyledi."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Seksen yaşında nasıl bir hayat dilerdin?",
+     "modelAnswer": "Sağlıklı olmayı, kitap okumayı ve torunlarımla sohbet etmeyi dilerdim."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A talk with an older person"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Talk to an older person you know (or imagine one). Write up the conversation (12–15 sentences) in reported speech: what you asked, what they said, what they asked you to do and what they wished for you."
+   },
+   "modelAnswer": "Geçen hafta komşumuz Nermin Teyze'yle uzun bir sohbet ettim. Ona gençliğinde neler yaptığını sordum. Gençken bir fabrikada çalıştığını ve her akşam okula gittiğini söyledi. En büyük pişmanlığının ne olduğunu sordum. Daha çok seyahat etmediği için pişman olduğunu söyledi. Sonra bana evli olup olmadığımı sordu! Benden haftada bir kez ona gazete okumamı istedi, çünkü gözleri artık iyi görmüyormuş. Gitmeden önce bana sağlıklı ve mutlu bir ömür sürmemi diledi.",
+   "selfCheckList": [
+    {
+     "en": "I reported statements, questions, requests and wishes."
+    },
+    {
+     "en": "I used at least six reported verbs."
+    },
+    {
+     "en": "I described the person and the situation."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Read the full 'Tahta çanaklar' story online or ask someone to tell it. Write it in 6–8 sentences with -mış."
+   }
+  }
+ ]
+}

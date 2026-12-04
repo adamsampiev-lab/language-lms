@@ -1,0 +1,517 @@
+{
+ "id": "b2-u07-l01",
+ "level": "B2",
+ "unit": 7,
+ "lesson": 1,
+ "title": {
+  "tr": "Herkes farklı öğrenir",
+  "en": "Everyone learns differently"
+ },
+ "grammarFocus": [
+  "-mAk yerine / -mAktAnsA: instead of, rather than",
+  "learning styles"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How do you learn best: by seeing, by hearing, or by doing?"
+    },
+    {
+     "en": "What was the worst way you were ever taught something?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Introduce 'görerek, duyarak, yaparak öğrenmek'. Ask which suits the student."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "öğrenme biçimi",
+     "en": "learning style"
+    },
+    {
+     "tr": "görsel",
+     "en": "visual"
+    },
+    {
+     "tr": "işitsel",
+     "en": "auditory"
+    },
+    {
+     "tr": "dokunsal",
+     "en": "tactile, hands-on"
+    },
+    {
+     "tr": "dikkat",
+     "en": "attention"
+    },
+    {
+     "tr": "dikkatini toplamak",
+     "en": "to concentrate"
+    },
+    {
+     "tr": "dikkati dağılmak",
+     "en": "to get distracted"
+    },
+    {
+     "tr": "sıkılmak",
+     "en": "to get bored"
+    },
+    {
+     "tr": "ezberlemek",
+     "en": "to memorise"
+    },
+    {
+     "tr": "anlamak",
+     "en": "to understand"
+    },
+    {
+     "tr": "tekrar etmek",
+     "en": "to repeat, revise"
+    },
+    {
+     "tr": "not tutmak",
+     "en": "to take notes"
+    },
+    {
+     "tr": "şema",
+     "en": "diagram"
+    },
+    {
+     "tr": "harita çizmek",
+     "en": "to draw a map"
+    },
+    {
+     "tr": "yerinde duramamak",
+     "en": "to be unable to sit still"
+    },
+    {
+     "tr": "hayal kurmak",
+     "en": "to daydream"
+    },
+    {
+     "tr": "verim",
+     "en": "efficiency, productivity"
+    },
+    {
+     "tr": "yöntem",
+     "en": "method"
+    },
+    {
+     "tr": "denemek",
+     "en": "to try"
+    },
+    {
+     "tr": "alışkanlık",
+     "en": "habit"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Sofia öğretmen oluyor",
+    "en": "Sofia becomes a teacher"
+   },
+   "setting": {
+    "en": "Sofia has started giving Turkish lessons on Saturdays at the tea garden. Mariana, Can and a new student, Yuki, attend. Afterwards, Sofia is worried."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Dersten sonra çok şaşkınım. Aynı şeyi anlattığım hâlde herkes başka bir şey anlamış!",
+     "en": "After the lesson I'm very confused. Although I explained the same thing, everyone understood something different!"
+    },
+    {
+     "speaker": "can",
+     "tr": "Çünkü herkes farklı öğreniyor. Ben not tutmak yerine şema çiziyorum. Görsel biriyim.",
+     "en": "Because everyone learns differently. Instead of taking notes, I draw diagrams. I'm a visual person."
+    },
+    {
+     "speaker": "mariana",
+     "tr": "Ben dinleyerek öğreniyorum. Kitap okumaktansa podcast dinlemeyi tercih ederim.",
+     "en": "I learn by listening. I prefer listening to podcasts rather than reading books."
+    },
+    {
+     "speaker": "yuki",
+     "tr": "Ben yerimde duramıyorum. Oturup dinlemek yerine yürürken ezberliyorum.",
+     "en": "I can't sit still. Instead of sitting and listening, I memorise while walking."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bu durumda ben ne yapacağım? Üç farklı ders mi hazırlamalıyım?",
+     "en": "In that case what shall I do? Do I have to prepare three different lessons?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bence ders hazırlamaktansa çay demlemek daha kolay. Öğrenciler çay içerken zaten her şeyi öğreniyor!",
+     "en": "I think brewing tea is easier than preparing lessons. Students learn everything anyway while drinking tea!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Murat Bey, ciddiyim!",
+     "en": "Murat Bey, I'm serious!"
+    },
+    {
+     "speaker": "can",
+     "tr": "Basit: Her derste biraz görsel, biraz işitsel, biraz da hareket ekle. Tahtaya yazmak yerine kelimeleri bahçede saklayabilirsin, öğrenciler arayıp bulur.",
+     "en": "Simple: add a bit of visual, a bit of auditory and a bit of movement to each lesson. Instead of writing on the board, you can hide the words in the garden and students search for them."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Harika! Böylece Yuki de yerinde durmaz, Mariana da dinler, sen de çizersin.",
+     "en": "Great! That way Yuki doesn't stay still, Mariana listens and you draw."
+    },
+    {
+     "speaker": "yuki",
+     "tr": "Sadece bir şart: Kelimeleri nar ağacına saklamayın, tırmanamam!",
+     "en": "Only one condition: don't hide the words in the pomegranate tree, I can't climb!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Can ders sırasında ne yapıyor?",
+      "en": "What does Can do during lessons?"
+     },
+     "options": [
+      "Not tutmak yerine şema çiziyor",
+      "Uyuyor",
+      "Telefonla oynuyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Mariana hangisini tercih ediyor?",
+      "en": "What does Mariana prefer?"
+     },
+     "options": [
+      "Podcast dinlemeyi",
+      "Kitap okumayı",
+      "Film izlemeyi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yuki nasıl ezberliyor?",
+      "en": "How does Yuki memorise?"
+     },
+     "options": [
+      "Yürürken",
+      "Yatarken",
+      "Yazarak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey'e göre ders hazırlamak çay demlemekten kolay.",
+      "en": "According to Murat Bey, preparing lessons is easier than brewing tea."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Can'ın önerisi ne?",
+      "en": "What is Can's suggestion?"
+     },
+     "options": [
+      "Her derse biraz görsel, işitsel ve hareket eklemek",
+      "Hiç ders yapmamak",
+      "Sadece kitap kullanmak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Instead of and rather than"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-mAk yerine: instead of doing"
+     },
+     "explanation": {
+      "en": "Infinitive + yerine. The subject of both clauses is usually the same."
+     },
+     "examples": [
+      {
+       "tr": "Not tutmak yerine şema çiziyorum.",
+       "en": "Instead of taking notes, I draw diagrams."
+      },
+      {
+       "tr": "Oturmak yerine yürürken ezberliyorum.",
+       "en": "Instead of sitting, I memorise while walking."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAktAnsA: rather than"
+     },
+     "explanation": {
+      "en": "Infinitive + -tansa / -tense (-dansa after voiced consonant): expresses a preference — 'I prefer X to Y'."
+     },
+     "examples": [
+      {
+       "tr": "Kitap okumaktansa podcast dinlemeyi tercih ederim.",
+       "en": "I prefer listening to podcasts rather than reading books."
+      },
+      {
+       "tr": "Ders hazırlamaktansa çay demlemek kolay.",
+       "en": "Brewing tea is easier than preparing lessons."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "noun + yerine / -dansa"
+     },
+     "explanation": {
+      "en": "With nouns: kahve yerine çay (tea instead of coffee); kitaptansa film (film rather than a book)."
+     },
+     "examples": [
+      {
+       "tr": "Kahve yerine çay içiyorum.",
+       "en": "I drink tea instead of coffee."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAdAn vs -mAk yerine"
+     },
+     "explanation": {
+      "en": "-madan = without doing; -mak yerine = instead of doing."
+     },
+     "examples": [
+      {
+       "tr": "Çalışmadan geçemezsin.",
+       "en": "You can't pass without studying."
+      },
+      {
+       "tr": "Çalışmak yerine uyudu.",
+       "en": "He slept instead of studying."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: instead of"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Televizyon izle___ yerine kitap oku.",
+     "options": [
+      "yerek",
+      "ince",
+      "mek"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Şehirde yaşa___ köyde yaşamayı tercih ederim.",
+     "options": [
+      "mak için",
+      "maktansa",
+      "madan"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kahve yerine ___ içiyorum.",
+     "options": [
+      "yemek",
+      "içmek",
+      "çay"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Taksiye bin___ yerine yürüdüm.",
+     "options": [
+      "meyip",
+      "mekten",
+      "mek"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ders çalış___ yerine film izledi.",
+     "options": [
+      "mak",
+      "madan",
+      "acağı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Öğrenme biçimi sesle ilgili olan kişi: ___ öğrenen.",
+     "options": [
+      "işitsel",
+      "dokunsal",
+      "görsel"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Derste çok sıkılan kişinin ___ dağılır.",
+     "options": [
+      "dikkati",
+      "verimi",
+      "yöntemi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Instead of complaining, do something.'"
+     },
+     "words": [
+      "yerine",
+      "Şikâyet",
+      "bir şey",
+      "etmek",
+      "yap"
+     ],
+     "answer": "Şikâyet etmek yerine bir şey yap."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Farklı öğrenenler farklı davranırlar"
+     },
+     "audioFile": "media/b2-u07-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about visual, auditory and hands-on learners and how each behaves. No transcript is available. The book asks students to tick the sentences that describe each type ('I get bored quickly', 'I speak fast', 'I can't sit still'…). Write six such sentences on the board and ask the student to match them to the three types."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about three kinds of learners. Note one behaviour for each type. Which type are you?"
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "How I learn"
+   },
+   "task": {
+    "en": "Describe how you learn languages. Compare yourself with a friend. Use -mak yerine and -maktansa at least twice each."
+   },
+   "live": {
+    "en": "Ask: 'Kelimeleri nasıl ezberliyorsun?', 'Okumaktansa dinlemeyi mi tercih edersin?'. Offer an alternative study method and ask the student to react."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Kelimeleri nasıl ezberliyorsun?",
+     "modelAnswer": "Liste yazmak yerine kelimelerle kısa hikâyeler yazıyorum. Bu daha kalıcı oluyor."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Okumaktansa dinlemeyi mi tercih edersin?",
+     "modelAnswer": "Evet, okumaktansa dinlemeyi tercih ederim. Metroda podcast dinliyorum."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Dil öğrenirken ne yapmaktan sıkılıyorsun?",
+     "modelAnswer": "Uzun gramer açıklamaları dinlemekten sıkılıyorum. Anlatmak yerine örnek vermelerini isterim."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My study method"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short text (10–12 sentences) about how you study best. Describe your learning style, compare methods and recommend one. Use -mak yerine and -maktansa."
+   },
+   "modelAnswer": "Ben görsel öğrenen biriyim. Not tutmak yerine renkli şemalar çiziyorum ve her konunun bir haritasını yapıyorum. Kitap okumaktansa video izlemeyi tercih ederim, çünkü görüntü bende daha kalıcı oluyor. Gramer kurallarını ezberlemek yerine örnek cümleler yazıyorum. Sınavdan önce bütün gece çalışmaktansa her gün yarım saat tekrar yapıyorum. Bence en önemli şey, kendi yöntemini bulmak.",
+   "selfCheckList": [
+    {
+     "en": "I used -mak yerine at least twice."
+    },
+    {
+     "en": "I used -maktansa at least once."
+    },
+    {
+     "en": "I described my learning style clearly."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Try one new study method this week (flashcards, mind maps, reading aloud). Write three sentences about how it went."
+   }
+  }
+ ]
+}

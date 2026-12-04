@@ -1,0 +1,34 @@
+{
+ "id": "b2-u02",
+ "level": "B2",
+ "unit": 2,
+ "title": {
+  "tr": "Değerlerimiz",
+  "en": "Our values"
+ },
+ "summary": {
+  "en": "Tom asks Sofia to marry him and learns the Turkish 'kız isteme' tradition the hard way, Elif and Sofia talk about lifelong friendship, and a power cut brings the neighbours of the building together for an evening of old stories. Talk about when things happen and pass on what you heard."
+ },
+ "canDo": [
+  {
+   "en": "I can describe wedding and engagement traditions."
+  },
+  {
+   "en": "I can say when something happens with -dığı zaman, -dığında, -dığı sırada."
+  },
+  {
+   "en": "I can talk about the future 'when' with -acağı zaman."
+  },
+  {
+   "en": "I can report what I heard in any tense: geliyormuş, gelecekmiş, gelirmiş."
+  },
+  {
+   "en": "I can describe people and things with the -mış participle (evlenmiş çift, pişmiş yemek)."
+  }
+ ],
+ "lessons": [
+  "b2-u02-l01",
+  "b2-u02-l02",
+  "b2-u02-l03"
+ ]
+}

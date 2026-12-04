@@ -1,0 +1,630 @@
+{
+ "id": "b1-u04-l02",
+ "level": "B1",
+ "unit": 4,
+ "lesson": 2,
+ "title": {
+  "tr": "Evim evim, güzel evim",
+  "en": "Home sweet home"
+ },
+ "grammarFocus": [
+  "obligation -mAlI / -mAmAlI",
+  "describing a flat",
+  "talking to an estate agent"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Describe your dream home in three sentences."
+    },
+    {
+     "en": "What is most important for you in a home: location, size, price or light?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Draw a quick floor plan of the student's home and label the rooms in Turkish."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "emlakçı",
+     "en": "estate agent"
+    },
+    {
+     "tr": "kiralık",
+     "en": "for rent"
+    },
+    {
+     "tr": "satılık",
+     "en": "for sale"
+    },
+    {
+     "tr": "kira",
+     "en": "rent"
+    },
+    {
+     "tr": "depozito",
+     "en": "deposit"
+    },
+    {
+     "tr": "ev sahibi",
+     "en": "landlord"
+    },
+    {
+     "tr": "kiracı",
+     "en": "tenant"
+    },
+    {
+     "tr": "daire",
+     "en": "flat"
+    },
+    {
+     "tr": "müstakil ev",
+     "en": "detached house"
+    },
+    {
+     "tr": "iki oda bir salon",
+     "en": "two bedrooms and a living room"
+    },
+    {
+     "tr": "metrekare",
+     "en": "square metre"
+    },
+    {
+     "tr": "kat",
+     "en": "floor"
+    },
+    {
+     "tr": "asansör",
+     "en": "lift"
+    },
+    {
+     "tr": "balkon",
+     "en": "balcony"
+    },
+    {
+     "tr": "manzara",
+     "en": "view"
+    },
+    {
+     "tr": "eşyalı",
+     "en": "furnished"
+    },
+    {
+     "tr": "eşyasız",
+     "en": "unfurnished"
+    },
+    {
+     "tr": "aidat",
+     "en": "service charge"
+    },
+    {
+     "tr": "merkezi",
+     "en": "central"
+    },
+    {
+     "tr": "güvenli",
+     "en": "safe"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Emlakçıda",
+    "en": "At the estate agent's"
+   },
+   "setting": {
+    "en": "Tom and Sofia want to move in together. They visit an estate agent in Kadıköy, Hakan Bey."
+   },
+   "lines": [
+    {
+     "speaker": "emlakci",
+     "tr": "Hoş geldiniz! Nasıl bir ev arıyorsunuz?",
+     "en": "Welcome! What kind of home are you looking for?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "İki oda bir salon olmalı. Salon büyük ve aydınlık olmalı.",
+     "en": "It must be two bedrooms and a living room. The living room must be big and bright."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Bir de balkonu olmalı. Ben sabahları balkonda kahve içmeliyim.",
+     "en": "And it must have a balcony. I have to drink my coffee on the balcony in the mornings."
+    },
+    {
+     "speaker": "emlakci",
+     "tr": "Moda'da çok güzel bir daire var. Dördüncü kat, deniz manzaralı.",
+     "en": "There's a very nice flat in Moda. Fourth floor, with a sea view."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Asansör var mı? Tom her gün dört kat merdiven çıkmamalı, çok tembeldir!",
+     "en": "Is there a lift? Tom shouldn't climb four floors of stairs every day, he's very lazy!"
+    },
+    {
+     "speaker": "emlakci",
+     "tr": "Maalesef asansör yok. Ama kirası uygun: ayda yirmi beş bin lira.",
+     "en": "Unfortunately there's no lift. But the rent is reasonable: twenty-five thousand lira a month."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Aidat ne kadar? Depozito vermeli miyiz?",
+     "en": "How much is the service charge? Do we have to pay a deposit?"
+    },
+    {
+     "speaker": "emlakci",
+     "tr": "Aidat bin lira. İki kira depozito vermelisiniz.",
+     "en": "The service charge is a thousand lira. You must pay two months' rent as a deposit."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ev eşyalı mı?",
+     "en": "Is the flat furnished?"
+    },
+    {
+     "speaker": "emlakci",
+     "tr": "Hayır, eşyasız. Ama ev sahibi çok iyi bir insan, kedileri de seviyor.",
+     "en": "No, unfurnished. But the landlord is a very nice person, and he likes cats too."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kedi mi? Pamuk'u yanımıza almalıyız o zaman!",
+     "en": "Cats? Then we should take Pamuk with us!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Tom! Pamuk'u Murat Bey'den ayıramazsın!",
+     "en": "Tom! You can't separate Pamuk from Murat Bey!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Salon nasıl olmalı?",
+      "en": "What should the living room be like?"
+     },
+     "options": [
+      "Büyük ve aydınlık",
+      "Küçük ve sessiz",
+      "Eşyalı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Daire kaçıncı katta?",
+      "en": "Which floor is the flat on?"
+     },
+     "options": [
+      "İkinci",
+      "Dördüncü",
+      "Onuncu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Binada asansör var.",
+      "en": "There is a lift in the building."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kaç kira depozito vermeleri gerekiyor?",
+      "en": "How many months' rent must they pay as a deposit?"
+     },
+     "options": [
+      "Bir",
+      "İki",
+      "Üç"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ev eşyalı.",
+      "en": "The flat is furnished."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Must, should: -mAlI"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Form"
+     },
+     "explanation": {
+      "en": "Verb + -malı / -meli + person ending (like 'to be'). It expresses obligation, necessity or strong advice."
+     },
+     "table": [
+      [
+       "person",
+       "git-",
+       "çalış-"
+      ],
+      [
+       "ben",
+       "gitmeliyim",
+       "çalışmalıyım"
+      ],
+      [
+       "sen",
+       "gitmelisin",
+       "çalışmalısın"
+      ],
+      [
+       "o",
+       "gitmeli",
+       "çalışmalı"
+      ],
+      [
+       "biz",
+       "gitmeliyiz",
+       "çalışmalıyız"
+      ],
+      [
+       "siz",
+       "gitmelisiniz",
+       "çalışmalısınız"
+      ],
+      [
+       "onlar",
+       "gitmeliler",
+       "çalışmalılar"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "İki kira depozito vermelisiniz.",
+       "en": "You must pay two months' rent as a deposit."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negative and question"
+     },
+     "explanation": {
+      "en": "Negative: -mamalı / -memeli. Question: -malı mı? + person."
+     },
+     "examples": [
+      {
+       "tr": "Tom dört kat merdiven çıkmamalı.",
+       "en": "Tom shouldn't climb four floors of stairs."
+      },
+      {
+       "tr": "Depozito vermeli miyiz?",
+       "en": "Do we have to pay a deposit?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Describing requirements"
+     },
+     "explanation": {
+      "en": "-malı is also used for what something must be like: olmalı (must be), olmamalı (mustn't be)."
+     },
+     "examples": [
+      {
+       "tr": "Salon büyük olmalı.",
+       "en": "The living room must be big."
+      },
+      {
+       "tr": "Ev çok pahalı olmamalı.",
+       "en": "The flat mustn't be too expensive."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -mAlI"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Yeni evin balkonu ___.",
+     "options": [
+      "olsa",
+      "olmalı",
+      "olmalıyım"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sınavdan önce iyi ___.",
+     "options": [
+      "uyumalı mısın",
+      "uyumalıyız mı",
+      "uyumalısın"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kirayı her ayın beşinde ___.",
+     "options": [
+      "ödemeliyiz",
+      "ödemelisin mi",
+      "ödemeli miyiz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu kadar geç ___. Yarın erken kalkacaksın.",
+     "options": [
+      "yatmamalı mı",
+      "yatmamalısın",
+      "yatmalısın"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Depozito vermeli ___?",
+     "options": [
+      "mıyız",
+      "misiniz mi",
+      "miyiz"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Evin eşyaları yok, yani ev ___.",
+     "options": [
+      "eşyasız",
+      "müstakil",
+      "eşyalı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Evin sahibine ___, evde oturan kişiye kiracı denir.",
+     "options": [
+      "ev sahibi",
+      "komşu",
+      "emlakçı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The flat must have a balcony.'"
+     },
+     "words": [
+      "olmalı",
+      "balkonu",
+      "Evin"
+     ],
+     "answer": "Evin balkonu olmalı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Emlakçıda"
+     },
+     "audioFile": "media/b1-u04-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A conversation at an estate agent's. No transcript is available. Before listening, the student lists five features of the home the customers might want. While listening, they tick the features they hear and note the price if they catch it."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a conversation at an estate agent's. Note three features of the home the customers want and whether they like what they see."
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Kiralık daire ilanları",
+    "en": "Flats for rent"
+   },
+   "text": "İLAN 1 – MODA: 2+1, 95 m², 4. kat, deniz manzaralı, büyük balkon. Asansör yok. Eşyasız. Kira: 25.000 TL, aidat 1.000 TL. Evcil hayvan kabul edilir.\nİLAN 2 – YELDEĞİRMENİ: 1+1, 55 m², 2. kat, merkezi konum, metroya 3 dakika. Eşyalı. Kira: 22.000 TL. Sigara içilmemeli, evcil hayvan kabul edilmez.\nİLAN 3 – FENERBAHÇE: 3+1, 140 m², bahçeli müstakil ev, sessiz ve güvenli sokak. Kira: 45.000 TL. Kiracı en az iki yıl oturmalı.\nSofia'nın notu: \"İlan 1 en iyisi. Ama Tom her gün dört kat merdiven çıkmalı. Belki spor yapar!\"",
+   "translation": {
+    "en": "AD 1 – MODA: 2 bedrooms + living room, 95 m², 4th floor, sea view, big balcony. No lift. Unfurnished. Rent: 25,000 TL, service charge 1,000 TL. Pets accepted.\nAD 2 – YELDEĞİRMENİ: 1 bedroom + living room, 55 m², 2nd floor, central location, 3 minutes to the metro. Furnished. Rent: 22,000 TL. No smoking, pets not accepted.\nAD 3 – FENERBAHÇE: 3 bedrooms + living room, 140 m², detached house with garden, quiet and safe street. Rent: 45,000 TL. The tenant must stay at least two years.\nSofia's note: \"Ad 1 is the best. But Tom will have to climb four floors of stairs every day. Maybe he'll do some exercise!\""
+   },
+   "glossary": [
+    {
+     "tr": "2+1",
+     "en": "two bedrooms and a living room"
+    },
+    {
+     "tr": "konum",
+     "en": "location"
+    },
+    {
+     "tr": "evcil hayvan",
+     "en": "pet"
+    },
+    {
+     "tr": "kabul etmek",
+     "en": "to accept"
+    },
+    {
+     "tr": "bahçeli",
+     "en": "with a garden"
+    },
+    {
+     "tr": "en az",
+     "en": "at least"
+    },
+    {
+     "tr": "sigara içmek",
+     "en": "to smoke"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hangi evde evcil hayvan kabul edilmiyor?",
+      "en": "In which home are pets not accepted?"
+     },
+     "options": [
+      "İlan 1",
+      "İlan 2",
+      "İlan 3"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "En büyük ev hangisi?",
+      "en": "Which is the biggest home?"
+     },
+     "options": [
+      "İlan 1",
+      "İlan 2",
+      "İlan 3"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "İlan 2'deki ev eşyalı.",
+      "en": "The flat in ad 2 is furnished."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İlan 3'te kiracı en az kaç yıl oturmalı?",
+      "en": "In ad 3, how many years must the tenant stay at least?"
+     },
+     "options": [
+      "Bir",
+      "İki",
+      "Beş"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "At the estate agent's"
+   },
+   "task": {
+    "en": "Your tutor is an estate agent. Describe the home you want, ask about rent, deposit, floor and pets, and decide."
+   },
+   "live": {
+    "en": "Play the estate agent. Offer a flat with one problem (no lift, no balcony, noisy street). Make the student negotiate with -malı."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "emlakci",
+     "tr": "Nasıl bir ev arıyorsunuz?",
+     "modelAnswer": "İki oda bir salon bir daire arıyorum. Metroya yakın olmalı."
+    },
+    {
+     "speaker": "emlakci",
+     "tr": "Bütçeniz ne kadar?",
+     "modelAnswer": "Kira en fazla yirmi bin lira olmalı."
+    },
+    {
+     "speaker": "emlakci",
+     "tr": "Bu dairenin balkonu yok ama çok merkezi.",
+     "modelAnswer": "Balkon benim için çok önemli. Balkonu olmalı, yoksa başka bir ev bakmalıyız."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An advert for your home"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a rental advert for your own home (or your dream home) and a short list of rules for the tenant."
+   },
+   "modelAnswer": "KİRALIK DAİRE – KADIKÖY\n2+1, 85 m², 3. kat, asansörlü, güney cephe, çok aydınlık. Eşyalı. Kira: 24.000 TL.\nKiracı için kurallar: Kira her ayın birinde ödenmeli. Evde sigara içilmemeli. Gece on birden sonra yüksek sesle müzik dinlenmemeli. Kedi olabilir ama köpek olmamalı!",
+   "selfCheckList": [
+    {
+     "en": "I described the home (rooms, size, floor, price)."
+    },
+    {
+     "en": "I wrote at least three rules with -malı / -mamalı."
+    },
+    {
+     "en": "My advert is clear and short."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Look at a Turkish property website (e.g. a rental listing site). Choose one flat and describe it in five sentences."
+   }
+  }
+ ]
+}

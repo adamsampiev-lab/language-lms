@@ -1,0 +1,556 @@
+{
+ "id": "b1-u08-l02",
+ "level": "B1",
+ "unit": 8,
+ "lesson": 2,
+ "title": {
+  "tr": "Başarının sırrı",
+  "en": "The secret of success"
+ },
+ "grammarFocus": [
+  "review: -mAlI, -mAk lazım / gerek",
+  "review: conditional -sA",
+  "review: -DIğIndAn beri"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "'Wanting is half of succeeding.' Do you agree?"
+    },
+    {
+     "en": "What is the biggest success of your life so far?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Discuss the saying 'İstemek başarmanın yarısıdır.' Collect two opinions."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "başarı",
+     "en": "success"
+    },
+    {
+     "tr": "başarmak",
+     "en": "to succeed"
+    },
+    {
+     "tr": "birinci olmak",
+     "en": "to come first"
+    },
+    {
+     "tr": "derece",
+     "en": "rank, degree"
+    },
+    {
+     "tr": "düzenli",
+     "en": "regular, organised"
+    },
+    {
+     "tr": "disiplin",
+     "en": "discipline"
+    },
+    {
+     "tr": "özet çıkarmak",
+     "en": "to summarise"
+    },
+    {
+     "tr": "not almak",
+     "en": "to take notes"
+    },
+    {
+     "tr": "tekrar etmek",
+     "en": "to revise, repeat"
+    },
+    {
+     "tr": "son ana bırakmak",
+     "en": "to leave to the last minute"
+    },
+    {
+     "tr": "erteleme",
+     "en": "procrastination"
+    },
+    {
+     "tr": "hedef koymak",
+     "en": "to set a goal"
+    },
+    {
+     "tr": "motivasyon",
+     "en": "motivation"
+    },
+    {
+     "tr": "yetenek",
+     "en": "talent"
+    },
+    {
+     "tr": "çaba",
+     "en": "effort"
+    },
+    {
+     "tr": "azim",
+     "en": "determination"
+    },
+    {
+     "tr": "tavsiye etmek",
+     "en": "to recommend"
+    },
+    {
+     "tr": "sabırlı olmak",
+     "en": "to be patient"
+    },
+    {
+     "tr": "vazgeçmemek",
+     "en": "not to give up"
+    },
+    {
+     "tr": "kendine inanmak",
+     "en": "to believe in oneself"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Sofia'nın tavsiyeleri",
+    "en": "Sofia's advice"
+   },
+   "setting": {
+    "en": "Sofia has finished the first year of her master's with top marks. Mariana, who started Turkish last year, asks for her secret."
+   },
+   "lines": [
+    {
+     "speaker": "mariana",
+     "tr": "Sofia, yüksek lisansa başladığından beri hep en yüksek notları alıyorsun. Sırrın ne?",
+     "en": "Sofia, ever since you started your master's you've always got the highest marks. What's your secret?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sır yok! Ama birkaç kuralım var. Birincisi: Hiçbir işimi son ana bırakmam.",
+     "en": "There's no secret! But I have a few rules. First: I never leave anything to the last minute."
+    },
+    {
+     "speaker": "mariana",
+     "tr": "Ben her şeyi son gece yapıyorum…",
+     "en": "I do everything the night before…"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "İşte bu yüzden yorulursun. Her gün az ama düzenli çalışmalısın. Günde on saat değil, iki saat yeter.",
+     "en": "That's exactly why you get tired. You should study a little but regularly every day. Not ten hours a day, two hours is enough."
+    },
+    {
+     "speaker": "mariana",
+     "tr": "Peki ders çalışırken ne yapıyorsun?",
+     "en": "And what do you do while studying?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Yazarak çalışıyorum. Her dersten sonra kısa bir özet çıkarıyorum. Özet çıkarırsan unutmazsın.",
+     "en": "I study by writing. After each lesson I write a short summary. If you write a summary, you won't forget."
+    },
+    {
+     "speaker": "can",
+     "tr": "Ve telefonunu başka bir odaya koymak lazım! Ben maratona hazırlanırken bunu öğrendim.",
+     "en": "And you need to put your phone in another room! I learned that while preparing for the marathon."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Benim tavsiyem farklı: Her gün çay bahçesine gelmek gerek. Murat Bey'le konuşursan Türkçen hızla ilerler!",
+     "en": "My advice is different: you need to come to the tea garden every day. If you talk with Murat Bey, your Turkish will improve fast!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Tom haklı. En önemlisi de kendine inanman gerek. Ben de bir yıl önce sınav sonucunu beklerken çok korkuyordum, hatırlıyor musunuz?",
+     "en": "Tom's right. And most important, you need to believe in yourself. A year ago I was very scared while waiting for my exam result too, remember?"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'nın birinci kuralı ne?",
+      "en": "What is Sofia's first rule?"
+     },
+     "options": [
+      "Hiçbir işi son ana bırakmamak",
+      "Her gün on saat çalışmak",
+      "Hiç uyumamak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia'ya göre günde kaç saat çalışmak yeter?",
+      "en": "According to Sofia, how many hours a day is enough?"
+     },
+     "options": [
+      "İki",
+      "On",
+      "Altı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia ders çalışırken ne yapıyor?",
+      "en": "What does Sofia do while studying?"
+     },
+     "options": [
+      "Özet çıkarıyor",
+      "Müzik dinliyor",
+      "Film izliyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Can'a göre telefonu başka bir odaya koymak lazım.",
+      "en": "According to Can, you need to put your phone in another room."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom ne tavsiye ediyor?",
+      "en": "What does Tom recommend?"
+     },
+     "options": [
+      "Çay bahçesine gelip Murat Bey'le konuşmak",
+      "Kitap okumak",
+      "Kurs değiştirmek"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Review: advice and conditions"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Advice"
+     },
+     "explanation": {
+      "en": "-malısın (you should), -mak lazım / gerek (it's necessary), -man gerek (you need to), -mamalısın (you shouldn't)."
+     },
+     "examples": [
+      {
+       "tr": "Düzenli çalışmalısın.",
+       "en": "You should study regularly."
+      },
+      {
+       "tr": "Kendine inanman gerek.",
+       "en": "You need to believe in yourself."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "If …"
+     },
+     "explanation": {
+      "en": "-ırsa / -erse + present or future result. -sa (hypothetical), -saydı (past regret)."
+     },
+     "examples": [
+      {
+       "tr": "Özet çıkarırsan unutmazsın.",
+       "en": "If you write a summary, you won't forget."
+      },
+      {
+       "tr": "Keşke daha erken başlasaydım.",
+       "en": "If only I had started earlier."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Since and while"
+     },
+     "explanation": {
+      "en": "-dığından beri (since), -alı (since), -ken (while)."
+     },
+     "examples": [
+      {
+       "tr": "Başladığından beri en yüksek notları alıyorsun.",
+       "en": "Since you started, you've been getting the highest marks."
+      },
+      {
+       "tr": "Sınav sonucunu beklerken korkuyordum.",
+       "en": "I was scared while waiting for the exam result."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: B1 review"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Her gün düzenli ___.",
+     "options": [
+      "çalışmalı mı",
+      "çalışmalısın",
+      "çalışsaydın"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Özet ___ unutmazsın.",
+     "options": [
+      "çıkarırken",
+      "çıkarırsan",
+      "çıkarmalısın"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Keşke sınavdan önce daha çok ___.",
+     "options": [
+      "çalışmalıyım",
+      "çalışsaydım",
+      "çalışırsam"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Türkçeye ___ beri çok şey öğrendim.",
+     "options": [
+      "başlayalı",
+      "başladığımdan",
+      "başlarken"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sınav sonucunu ___ çok heyecanlıydım.",
+     "options": [
+      "beklerken",
+      "beklemeli",
+      "bekleyince"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "İşlerini her zaman son ana bırakan bir öğrencinin sorunu ___.",
+     "options": [
+      "başarı",
+      "disiplin",
+      "erteleme"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'You need to believe in yourself.'"
+     },
+     "words": [
+      "inanman",
+      "Kendine",
+      "gerek"
+     ],
+     "answer": "Kendine inanman gerek."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir başarı öyküsü"
+     },
+     "audioFile": "media/b1-u08-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "The story of a student who came first in a national university exam without a room of her own to study in. After listening, compare her advice with Sofia's."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a success story and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Öğrenci hangi puanda Türkiye birincisi oldu?",
+      "en": "In which score did the student come first in Türkiye?"
+     },
+     "options": [
+      "Dil",
+      "Matematik",
+      "Fen"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Evde neden fazla ders çalışamadı?",
+      "en": "Why couldn't she study much at home?"
+     },
+     "options": [
+      "Özel bir odası yoktu ve kışın ev soğuktu",
+      "Çok yorgundu",
+      "Çalışıyordu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Boş zamanlarının çoğunu nerede geçirdi?",
+      "en": "Where did she spend most of her free time?"
+     },
+     "options": [
+      "Okulda ders çalışarak",
+      "Sinemada",
+      "Arkadaşlarıyla"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Günde on saat ders çalışıyordu.",
+      "en": "She studied ten hours a day."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Öğrencilere ne tavsiye ediyor?",
+      "en": "What does she recommend to students?"
+     },
+     "options": [
+      "Yazarak ve özet çıkararak çalışmayı",
+      "Gece çalışmayı",
+      "Hiç çalışmamayı"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Give study advice"
+   },
+   "task": {
+    "en": "Give advice to a new Turkish learner. Use at least three different advice forms and two 'if' sentences."
+   },
+   "live": {
+    "en": "Play a new learner with bad habits (studies only the night before, never speaks). Ask for help."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "mariana",
+     "tr": "Kelimeleri hep unutuyorum. Ne yapmalıyım?",
+     "modelAnswer": "Her gün on kelime yazmalısın. Kelimeleri cümle içinde kullanırsan unutmazsın."
+    },
+    {
+     "speaker": "mariana",
+     "tr": "Konuşmaktan korkuyorum.",
+     "modelAnswer": "Hata yapmaktan korkmamalısın. Herkes hata yapar. Bir çay bahçesine gidip konuşman lazım!"
+    },
+    {
+     "speaker": "mariana",
+     "tr": "Hiç zamanım yok.",
+     "modelAnswer": "Günde yirmi dakika yeter. Otobüsteyken bile Türkçe podcast dinleyebilirsin."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Ten rules for success"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 'My 10 rules for learning Turkish' for Nar Postası. Use a variety of B1 forms."
+   },
+   "modelAnswer": "Türkçe öğrenmek için on kuralım:\n1. Her gün düzenli çalışmalısın.\n2. Hiçbir işini son ana bırakmamalısın.\n3. Kelimeleri yazarak öğrenirsen unutmazsın.\n4. Türk dizilerini altyazılı izlemek lazım.\n5. Hata yapmaktan korkmamalısın.\n6. Türk arkadaşlarınla buluşup konuşman gerek.\n7. Kendine küçük hedefler koymalısın.\n8. Yorulursan bir çay molası ver!\n9. Başladığından beri neler öğrendiğine bak.\n10. Kendine inan!",
+   "selfCheckList": [
+    {
+     "en": "I wrote ten rules."
+    },
+    {
+     "en": "I used at least four different grammar forms."
+    },
+    {
+     "en": "My rules are practical."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Choose one of your ten rules and follow it every day this week. Write two sentences about how it went."
+   }
+  }
+ ]
+}

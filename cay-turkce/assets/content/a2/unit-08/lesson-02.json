@@ -1,0 +1,672 @@
+{
+ "id": "a2-u08-l02",
+ "level": "A2",
+ "unit": 8,
+ "lesson": 2,
+ "title": {
+  "tr": "Başarının anahtarı",
+  "en": "The key to success"
+ },
+ "grammarFocus": [
+  "-(y)An review",
+  "past tense in life stories",
+  "CV language: mezun olmak, çalışmak, öğrenmek"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What does 'success' mean to you?"
+    },
+    {
+     "en": "Who is a successful person you admire? Why?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask about the person they admire and collect past-tense verbs (doğdu, okudu, kazandı)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "başarı",
+     "en": "success"
+    },
+    {
+     "tr": "başarılı",
+     "en": "successful"
+    },
+    {
+     "tr": "başarmak",
+     "en": "to achieve"
+    },
+    {
+     "tr": "hedef",
+     "en": "goal"
+    },
+    {
+     "tr": "azim",
+     "en": "determination"
+    },
+    {
+     "tr": "çalışmak",
+     "en": "to work, study"
+    },
+    {
+     "tr": "mezun olmak",
+     "en": "to graduate"
+    },
+    {
+     "tr": "diploma",
+     "en": "diploma"
+    },
+    {
+     "tr": "tecrübe",
+     "en": "experience"
+    },
+    {
+     "tr": "beceri",
+     "en": "skill"
+    },
+    {
+     "tr": "yabancı dil",
+     "en": "foreign language"
+    },
+    {
+     "tr": "öz geçmiş",
+     "en": "CV"
+    },
+    {
+     "tr": "doğum tarihi",
+     "en": "date of birth"
+    },
+    {
+     "tr": "eğitim",
+     "en": "education"
+    },
+    {
+     "tr": "iş deneyimi",
+     "en": "work experience"
+    },
+    {
+     "tr": "referans",
+     "en": "reference"
+    },
+    {
+     "tr": "ödül",
+     "en": "award, prize"
+    },
+    {
+     "tr": "kazanmak",
+     "en": "to win"
+    },
+    {
+     "tr": "vazgeçmemek",
+     "en": "not to give up"
+    },
+    {
+     "tr": "hayal",
+     "en": "dream"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Elif'in ilk ayı",
+    "en": "Elif's first month"
+   },
+   "setting": {
+    "en": "Elif is back in Istanbul for a weekend. She tells everyone about her first month as a café manager."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Elif! Müdürlük nasıl gidiyor?",
+     "en": "Elif! How's being a manager going?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Çok iyi! Kerem Bey ilk ayın sonunda beni 'ayın çalışanı' seçti.",
+     "en": "Very well! Kerem Bey chose me as 'employee of the month' at the end of the first month."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Tebrikler! Ne yaptın?",
+     "en": "Congratulations! What did you do?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Kafede sadece kahve satan bir yer değil, kitap okuyan insanların buluştuğu bir yer yaptım. Her cuma kitap kulübü var.",
+     "en": "I turned the café from a place that only sells coffee into a place where people who read meet. There's a book club every Friday."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bizim kitap kulübü fikrini götürmüşsün!",
+     "en": "You took our book club idea!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Evet, ama bir değişiklik yaptım: Çay ben demliyorum. Kahve içen öğrenciler artık çay da içiyor!",
+     "en": "Yes, but I made one change: I brew the tea. The students who drink coffee now drink tea too!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Başarının sırrı ne, kızım?",
+     "en": "What's the secret of success, dear?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Murat Bey'den öğrendim: Müşteriyi dinlemek ve hiç vazgeçmemek.",
+     "en": "I learned it from Murat Bey: listening to the customer and never giving up."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Gördünüz mü? Ben iyi bir öğretmenim!",
+     "en": "Did you see? I'm a good teacher!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ve çok mütevazı!",
+     "en": "And very modest!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kerem Bey Elif'i ne seçti?",
+      "en": "What did Kerem Bey choose Elif as?"
+     },
+     "options": [
+      "Ayın çalışanı",
+      "Kafe ortağı",
+      "Yeni patron"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif kafede ne başlattı?",
+      "en": "What did Elif start at the café?"
+     },
+     "options": [
+      "Kitap kulübü",
+      "Müzik geceleri",
+      "Yemek kursu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kafedeki öğrenciler artık sadece kahve içiyor.",
+      "en": "The students at the café now only drink coffee."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif'e göre başarının sırrı ne?",
+      "en": "According to Elif, what is the secret of success?"
+     },
+     "options": [
+      "Müşteriyi dinlemek ve vazgeçmemek",
+      "Çok para kazanmak",
+      "Erken kalkmak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Telling a life story"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Life events"
+     },
+     "explanation": {
+      "en": "Use the -dı past for facts you're sure of; use years with -de / -da: 1990'da, 2015 yılında."
+     },
+     "table": [
+      [
+       "event",
+       "Turkish"
+      ],
+      [
+       "was born",
+       "… yılında doğdu"
+      ],
+      [
+       "went to school",
+       "… okuluna gitti"
+      ],
+      [
+       "graduated",
+       "…dan mezun oldu"
+      ],
+      [
+       "started work",
+       "işe başladı"
+      ],
+      [
+       "got married",
+       "evlendi"
+      ],
+      [
+       "won an award",
+       "ödül kazandı"
+      ]
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)An in descriptions"
+     },
+     "explanation": {
+      "en": "Participles make descriptions shorter: 'a café that sells coffee', 'students who drink tea'."
+     },
+     "examples": [
+      {
+       "tr": "Kahve satan bir yer",
+       "en": "a place that sells coffee"
+      },
+      {
+       "tr": "Kitap okuyan insanlar",
+       "en": "people who read"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Linking with Unit 1 grammar"
+     },
+     "explanation": {
+      "en": "Use -dıktan sonra, -madan önce and -mış (for things you heard) from Unit 1."
+     },
+     "examples": [
+      {
+       "tr": "Liseyi bitirdikten sonra İstanbul'a geldi.",
+       "en": "After finishing high school he came to Istanbul."
+      },
+      {
+       "tr": "Çocukken çok utangaçmış.",
+       "en": "Apparently he was very shy as a child."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: life stories"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Elif 2001 yılında doğ___.",
+     "options": [
+      "dı",
+      "tu",
+      "du"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Üniversiteden 2023'te mezun ol___.",
+     "options": [
+      "tu",
+      "du",
+      "dı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kafede kitap oku___ insanlar buluşuyor.",
+     "options": [
+      "an",
+      "yen",
+      "yan"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Liseyi bitir___ sonra çalışmaya başladı.",
+     "options": [
+      "meden",
+      "dıktan",
+      "dikten"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hiç vazgeç___ insanlar başarılı olur.",
+     "options": [
+      "mayan",
+      "meyen",
+      "en"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Öz geçmişe ___ ve iş deneyimini yazmalısın.",
+     "options": [
+      "hayalini",
+      "eğitimini",
+      "ödülünü"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yarışmada birinci oldu ve bir ___ kazandı.",
+     "options": [
+      "hedef",
+      "beceri",
+      "ödül"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'After finishing high school he came to Istanbul.'"
+     },
+     "words": [
+      "bitirdikten sonra",
+      "Liseyi",
+      "geldi",
+      "İstanbul'a"
+     ],
+     "answer": "Liseyi bitirdikten sonra İstanbul'a geldi."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir başarı hikâyesi"
+     },
+     "audioFile": "media/a2-u08-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A famous football goalkeeper and coach tells his own life story. Ask the student to note the years and what happened in each."
+   },
+   "selfStudyNote": {
+    "en": "Listen and note the years. Then answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Konuşan kişi hangi yıl doğdu?",
+      "en": "In what year was the speaker born?"
+     },
+     "options": [
+      "1952",
+      "1972",
+      "1987"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Takımda kaç yıl kalecilik yaptı?",
+      "en": "For how many years was he the team's goalkeeper?"
+     },
+     "options": [
+      "Beş",
+      "On beş",
+      "Otuz dört"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Türkiye 2002 Dünya Şampiyonası'nda kaçıncı oldu?",
+      "en": "What place did Türkiye get in the 2002 World Cup?"
+     },
+     "options": [
+      "Birinci",
+      "İkinci",
+      "Üçüncü"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Futbola başlamadan önce bir süre öğretmenlik yaptı.",
+      "en": "He worked as a teacher for a while."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Simitçi Gül Hanım",
+    "en": "Gül Hanım the simit seller"
+   },
+   "text": "Gül Hanım 1975'te Sivas'ın küçük bir köyünde doğdu. Ailesi fakirdi, bu yüzden ortaokuldan sonra okula devam edemedi. Yirmi yaşında evlenip İstanbul'a geldi. Önce bir fırında çalıştı ve simit yapmayı öğrendi. Kırk yaşında kendi küçük fırınını açtı. İlk yıllar çok zordu, ama Gül Hanım hiç vazgeçmedi. Gece üçte kalkıp sabaha kadar simit yaptı. Bugün Gül Hanım'ın fırını Kadıköy'ün en ünlü fırını. Fırında on iki kadın çalışıyor; hepsi okula devam edemeyen kadınlar. Gül Hanım elli yaşında liseyi bitirdi ve geçen yıl \"Yılın Girişimci Kadını\" ödülünü kazandı. Murat Bey'in bahçesindeki simitler de Gül Hanım'ın fırınından geliyor!",
+   "translation": {
+    "en": "Gül Hanım was born in 1975 in a small village in Sivas. Her family was poor, so she couldn't continue school after middle school. At twenty she got married and came to Istanbul. First she worked in a bakery and learned to make simit. At forty she opened her own small bakery. The first years were very hard, but Gül Hanım never gave up. She got up at three at night and made simit until the morning. Today Gül Hanım's bakery is the most famous bakery in Kadıköy. Twelve women work there; all of them are women who couldn't continue their education. Gül Hanım finished high school at fifty and last year won the \"Woman Entrepreneur of the Year\" award. The simit at Murat Bey's garden comes from Gül Hanım's bakery too!"
+   },
+   "glossary": [
+    {
+     "tr": "fakir",
+     "en": "poor"
+    },
+    {
+     "tr": "ortaokul",
+     "en": "middle school"
+    },
+    {
+     "tr": "devam etmek",
+     "en": "to continue"
+    },
+    {
+     "tr": "fırın",
+     "en": "bakery"
+    },
+    {
+     "tr": "kendi",
+     "en": "own"
+    },
+    {
+     "tr": "ilk yıllar",
+     "en": "the first years"
+    },
+    {
+     "tr": "ünlü",
+     "en": "famous"
+    },
+    {
+     "tr": "girişimci",
+     "en": "entrepreneur"
+    },
+    {
+     "tr": "ödül",
+     "en": "award"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Gül Hanım nerede doğdu?",
+      "en": "Where was Gül Hanım born?"
+     },
+     "options": [
+      "İstanbul'da",
+      "Sivas'ın bir köyünde",
+      "Ankara'da"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Gül Hanım kaç yaşında kendi fırınını açtı?",
+      "en": "At what age did Gül Hanım open her own bakery?"
+     },
+     "options": [
+      "Yirmi",
+      "Kırk",
+      "Elli"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Fırında çalışan kadınların hepsi üniversite mezunu.",
+      "en": "All the women working in the bakery are university graduates."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Gül Hanım geçen yıl ne kazandı?",
+      "en": "What did Gül Hanım win last year?"
+     },
+     "options": [
+      "Bir ödül",
+      "Bir araba",
+      "Bir yarışma"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A job interview"
+   },
+   "task": {
+    "en": "You're applying for a job at a café or a language school. Answer the interviewer's questions about your education, experience and skills."
+   },
+   "live": {
+    "en": "Tutor plays the interviewer (Kerem Bey). Push the student to give details and dates. Swap roles at the end."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "kerem",
+     "tr": "Bize biraz kendinizden bahseder misiniz?",
+     "modelAnswer": "Tabii. Adım Lena. 1996'da Berlin'de doğdum."
+    },
+    {
+     "speaker": "kerem",
+     "tr": "Eğitiminiz nedir?",
+     "modelAnswer": "2019'da Berlin Üniversitesi'nden mezun oldum. İşletme okudum."
+    },
+    {
+     "speaker": "kerem",
+     "tr": "İş deneyiminiz var mı?",
+     "modelAnswer": "Evet, üç yıl bir kafede çalıştım. Sonra bir otelde resepsiyonist oldum."
+    },
+    {
+     "speaker": "kerem",
+     "tr": "Hangi dilleri konuşuyorsunuz?",
+     "modelAnswer": "Almanca, İngilizce ve biraz Türkçe konuşabiliyorum. Türkçe öğrenmeye devam ediyorum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My CV and a short story of my life"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short CV (name, date of birth, education, work experience, languages, hobbies) and then 5–6 sentences telling your life story in the past tense."
+   },
+   "modelAnswer": "Ad Soyad: Lena Fischer. Doğum tarihi: 12.04.1996. Eğitim: Berlin Üniversitesi, İşletme (2015–2019). İş deneyimi: Kafe Mond, garson (2016–2019); Otel Spree, resepsiyonist (2019–2024). Diller: Almanca, İngilizce, Türkçe (A2). Hobiler: yüzme, fotoğraf.\nBen 1996'da Berlin'de doğdum. Üniversiteyi bitirdikten sonra bir otelde çalıştım. 2024'te İstanbul'a taşındım. Şimdi Türkçe öğreniyorum. Hedefim Türkiye'de turizm alanında çalışmak.",
+   "selfCheckList": [
+    {
+     "en": "I filled in all the CV parts."
+    },
+    {
+     "en": "I used the -dı past with years."
+    },
+    {
+     "en": "I used -dıktan sonra or -madan önce once."
+    },
+    {
+     "en": "I wrote my goal."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write the life story of someone in your family in 6 sentences. Use -mış for things you only heard about."
+   }
+  }
+ ]
+}

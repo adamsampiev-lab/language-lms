@@ -1,0 +1,34 @@
+{
+ "id": "b1-u08",
+ "level": "B1",
+ "unit": 8,
+ "title": {
+  "tr": "Bir ömür",
+  "en": "A lifetime"
+ },
+ "summary": {
+  "en": "A classic Anatolian love story, the secrets of success, and the surprise anniversary party where Murat Bey tells the story of his life. Tell long stories, give advice and use everything you learned in B1."
+ },
+ "canDo": [
+  {
+   "en": "I can retell a folk story in my own words."
+  },
+  {
+   "en": "I can talk about success and give study advice."
+  },
+  {
+   "en": "I can tell the story of a person's life in detail."
+  },
+  {
+   "en": "I can use B1 grammar together: -ken, -iyordu, -sa, -malı, passive and participles."
+  },
+  {
+   "en": "I can write my own short life story."
+  }
+ ],
+ "lessons": [
+  "b1-u08-l01",
+  "b1-u08-l02",
+  "b1-u08-l03"
+ ]
+}

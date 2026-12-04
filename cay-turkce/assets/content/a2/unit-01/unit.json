@@ -1,0 +1,34 @@
+{
+ "id": "a2-u01",
+ "level": "A2",
+ "unit": 1,
+ "title": {
+  "tr": "Dün, bugün, yarın",
+  "en": "Yesterday, today, tomorrow"
+ },
+ "summary": {
+  "en": "Six months later at Nar Tea Garden. Tom has a job, Murat Bey tells old stories, and Elif gets an offer from another city. Talk about the order of events, retell things you heard, and plan a trip."
+ },
+ "canDo": [
+  {
+   "en": "I can say in what order I do things (before / after)."
+  },
+  {
+   "en": "I can talk about the main events of someone's life."
+  },
+  {
+   "en": "I can retell a story or news I heard from someone else (-mış)."
+  },
+  {
+   "en": "I can understand a simple job ad and a station announcement."
+  },
+  {
+   "en": "I can plan a short trip to another city."
+  }
+ ],
+ "lessons": [
+  "a2-u01-l01",
+  "a2-u01-l02",
+  "a2-u01-l03"
+ ]
+}

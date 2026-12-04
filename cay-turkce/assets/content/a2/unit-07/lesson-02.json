@@ -1,0 +1,634 @@
+{
+ "id": "a2-u07-l02",
+ "level": "A2",
+ "unit": 7,
+ "lesson": 2,
+ "title": {
+  "tr": "Ekran başında",
+  "en": "In front of the screen"
+ },
+ "grammarFocus": [
+  "… diye sormak (to ask …)",
+  "… diye cevap vermek (to answer …)",
+  "reporting questions"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How many hours a day do you spend in front of a screen?"
+    },
+    {
+     "en": "Do you watch TV, or only online videos?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask 'Günde kaç saat?' and collect the numbers for a quick class 'survey'."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "ekran",
+     "en": "screen"
+    },
+    {
+     "tr": "ekran süresi",
+     "en": "screen time"
+    },
+    {
+     "tr": "televizyon",
+     "en": "television"
+    },
+    {
+     "tr": "dizi",
+     "en": "TV series"
+    },
+    {
+     "tr": "kanal",
+     "en": "channel"
+    },
+    {
+     "tr": "program",
+     "en": "programme"
+    },
+    {
+     "tr": "haber",
+     "en": "news"
+    },
+    {
+     "tr": "reklam",
+     "en": "advert"
+    },
+    {
+     "tr": "sosyal medya",
+     "en": "social media"
+    },
+    {
+     "tr": "uygulama",
+     "en": "app"
+    },
+    {
+     "tr": "bağımlı",
+     "en": "addicted"
+    },
+    {
+     "tr": "anket",
+     "en": "survey"
+    },
+    {
+     "tr": "soru sormak",
+     "en": "to ask a question"
+    },
+    {
+     "tr": "cevap vermek",
+     "en": "to answer"
+    },
+    {
+     "tr": "diye",
+     "en": "(introduces a quote: '…' saying)"
+    },
+    {
+     "tr": "zararlı",
+     "en": "harmful"
+    },
+    {
+     "tr": "faydalı",
+     "en": "useful"
+    },
+    {
+     "tr": "uyku",
+     "en": "sleep"
+    },
+    {
+     "tr": "göz",
+     "en": "eye"
+    },
+    {
+     "tr": "dinlendirmek",
+     "en": "to rest (something)"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Kaç saat?",
+    "en": "How many hours?"
+   },
+   "setting": {
+    "en": "Sofia is doing a survey about screen time for her university course. She's asking the people at the tea garden."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Tom, günde kaç saat ekrana bakıyorsun?",
+     "en": "Tom, how many hours a day do you look at a screen?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Hmm… iş için dört saat, akşamları da dizi için iki saat. Altı saat galiba.",
+     "en": "Hmm… four hours for work, and two hours for series in the evenings. Six hours, I think."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Altı saat! Peki, telefonunu ilk ne zaman eline alıyorsun?",
+     "en": "Six hours! And when do you first pick up your phone?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Gözümü açar açmaz.",
+     "en": "As soon as I open my eyes."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Murat Bey, siz kaç saat televizyon izliyorsunuz?",
+     "en": "Murat Bey, how many hours of TV do you watch?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Sadece akşam haberlerini izlerim. Yarım saat.",
+     "en": "I only watch the evening news. Half an hour."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ya telefon?",
+     "en": "And the phone?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Telefonu konuşmak için kullanırım, kızım. Bakmak için değil!",
+     "en": "I use the phone to talk, dear. Not to look at!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Sofia, sana kim ne dedi? Sonuçlar ne?",
+     "en": "Sofia, who said what to you? What are the results?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben Murat Bey'e 'Kaç saat televizyon izliyorsunuz?' diye sordum. O da 'Yarım saat' diye cevap verdi. Sen en çok ekrana bakan kişisin!",
+     "en": "I asked Murat Bey, 'How many hours of TV do you watch?' And he answered, 'Half an hour.' You're the person who looks at screens the most!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ama Pamuk'a sormadın. O günde on altı saat uyuyor, hiç ekrana bakmıyor!",
+     "en": "But you didn't ask Pamuk. She sleeps sixteen hours a day, she never looks at a screen!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom günde kaç saat ekrana bakıyor?",
+      "en": "How many hours a day does Tom look at a screen?"
+     },
+     "options": [
+      "İki",
+      "Dört",
+      "Altı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey ne izliyor?",
+      "en": "What does Murat Bey watch?"
+     },
+     "options": [
+      "Diziler",
+      "Akşam haberleri",
+      "Maçlar"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey telefonu bakmak için kullanıyor.",
+      "en": "Murat Bey uses his phone to look at it."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "He uses it to talk."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom telefonunu ne zaman eline alıyor?",
+      "en": "When does Tom pick up his phone?"
+     },
+     "options": [
+      "Gözünü açar açmaz",
+      "Kahvaltıdan sonra",
+      "İşte"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Reporting questions and answers with diye"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "diye + sormak / cevap vermek"
+     },
+     "explanation": {
+      "en": "Put the exact words first (in quotation marks), then diye, then the verb: sordu, cevap verdi, düşündü, bağırdı."
+     },
+     "examples": [
+      {
+       "tr": "'Kaç saat?' diye sordu.",
+       "en": "He asked, 'How many hours?'"
+      },
+      {
+       "tr": "'Yarım saat' diye cevap verdi.",
+       "en": "He answered, 'Half an hour.'"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "diye vs dedi"
+     },
+     "explanation": {
+      "en": "With demek (to say) you don't need diye: '…' dedi. With other speaking verbs you need diye."
+     },
+     "table": [
+      [
+       "verb",
+       "example"
+      ],
+      [
+       "demek",
+       "'Merhaba' dedi."
+      ],
+      [
+       "sormak",
+       "'Nasılsın?' diye sordu."
+      ],
+      [
+       "cevap vermek",
+       "'İyiyim' diye cevap verdi."
+      ],
+      [
+       "bağırmak",
+       "'Dikkat!' diye bağırdı."
+      ]
+     ]
+    },
+    {
+     "heading": {
+      "en": "Asking the question first"
+     },
+     "explanation": {
+      "en": "Remember the question word or mi / mı stays inside the quote."
+     },
+     "examples": [
+      {
+       "tr": "Sofia 'Telefonunu ne zaman alıyorsun?' diye sordu.",
+       "en": "Sofia asked, 'When do you pick up your phone?'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: diye"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Garson 'Ne alırsınız?' ___ sordu.",
+     "options": [
+      "diye",
+      "dedim",
+      "dedi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom 'Bilmiyorum' diye cevap ___.",
+     "options": [
+      "dedi",
+      "verdi",
+      "sordu"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Murat Bey 'Hoş geldiniz!' ___.",
+     "options": [
+      "diye",
+      "diye sordu",
+      "dedi"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çocuk 'Anne, neredesin?' diye ___.",
+     "options": [
+      "dedi",
+      "cevap verdi",
+      "bağırdı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sofia Elif'e 'Ne zaman geliyorsun?' diye ___.",
+     "options": [
+      "cevap verdi",
+      "sordu",
+      "dedi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Günde sekiz saat ekrana bakmak gözler için ___.",
+     "options": [
+      "zararlı",
+      "faydalı",
+      "rahat"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu ___ çok faydalı: Türkçe kelime öğretiyor.",
+     "options": [
+      "reklam",
+      "kanal",
+      "uygulama"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'He answered, Half an hour.'"
+     },
+     "words": [
+      "cevap verdi",
+      "'Yarım saat'",
+      "diye"
+     ],
+     "answer": "'Yarım saat' diye cevap verdi."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Niçin televizyon?"
+     },
+     "audioFile": "media/a2-u07-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Three people explain why and how much they watch TV. Pause after each person and ask: 'Ne izliyor? Neden?'"
+   },
+   "selfStudyNote": {
+    "en": "Listen to three people and answer the questions below."
+   }
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Listening: who watches what?"
+   },
+   "check": "automatic",
+   "style": "matching",
+   "pairs": [
+    [
+     "Ömer",
+     "dinlenmek için futbol maçlarını izler"
+    ],
+    [
+     "Emine",
+     "televizyonu arkadaş gibi görür, diziler izler"
+    ],
+    [
+     "Canan",
+     "çok az izler, sadece ekonomi haberlerini takip eder"
+    ]
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Anket sonuçları: Kadıköy'de ekran süresi",
+    "en": "Survey results: screen time in Kadıköy"
+   },
+   "text": "Sofia otuz kişiye beş soru sordu. İşte sonuçlar: Katılanlar günde ortalama beş buçuk saat ekrana bakıyor. Gençler en çok sosyal medya için, yaşlılar ise haber izlemek için ekran kullanıyor. Katılanların yarısı \"Telefonuma bağımlı mısınız?\" sorusuna \"Biraz\" diye cevap verdi. Sadece üç kişi \"Hiç değilim\" dedi; bunlardan biri Murat Bey'di. Yirmi kişi \"Yatmadan önce telefona bakıyor musunuz?\" diye sorulunca \"Evet\" dedi. Uzmanlara göre uyumadan bir saat önce ekranı kapatmak uyku için çok faydalı. Sofia'nın önerisi: Her pazar \"ekransız saat\" yapın ve o saatte bir arkadaşınızla çay için!",
+   "translation": {
+    "en": "Sofia asked thirty people five questions. Here are the results: the participants look at a screen for an average of five and a half hours a day. Young people use screens mostly for social media, older people for watching the news. Half of the participants answered \"A little\" to the question \"Are you addicted to your phone?\" Only three people said \"Not at all\"; one of them was Murat Bey. Twenty people said \"Yes\" when they were asked \"Do you look at your phone before going to bed?\" According to experts, turning off screens an hour before sleeping is very good for your sleep. Sofia's suggestion: have a \"screen-free hour\" every Sunday and drink tea with a friend during that hour!"
+   },
+   "glossary": [
+    {
+     "tr": "katılan",
+     "en": "participant"
+    },
+    {
+     "tr": "ortalama",
+     "en": "average"
+    },
+    {
+     "tr": "yarı",
+     "en": "half"
+    },
+    {
+     "tr": "bağımlı",
+     "en": "addicted"
+    },
+    {
+     "tr": "sorulunca",
+     "en": "when asked"
+    },
+    {
+     "tr": "uzman",
+     "en": "expert"
+    },
+    {
+     "tr": "kapatmak",
+     "en": "to turn off"
+    },
+    {
+     "tr": "faydalı",
+     "en": "useful, beneficial"
+    },
+    {
+     "tr": "öneri",
+     "en": "suggestion"
+    },
+    {
+     "tr": "ekransız",
+     "en": "screen-free"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia kaç kişiye soru sordu?",
+      "en": "How many people did Sofia ask?"
+     },
+     "options": [
+      "On",
+      "Otuz",
+      "Yüz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Katılanlar günde ortalama kaç saat ekrana bakıyor?",
+      "en": "On average, how many hours a day do participants look at a screen?"
+     },
+     "options": [
+      "Üç",
+      "Beş buçuk",
+      "Sekiz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey telefonuna bağımlı.",
+      "en": "Murat Bey is addicted to his phone."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia ne öneriyor?",
+      "en": "What does Sofia suggest?"
+     },
+     "options": [
+      "Her pazar ekransız bir saat",
+      "Yeni bir telefon",
+      "Daha çok dizi"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Do a mini survey"
+   },
+   "task": {
+    "en": "Ask your tutor three questions about screen time. Then report the questions and answers with diye sordum / diye cevap verdi."
+   },
+   "live": {
+    "en": "Tutor answers the student's questions, then asks the student to report them. Swap: the tutor interviews the student."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Bana ne sordun?",
+     "modelAnswer": "Sana 'Günde kaç saat telefona bakıyorsun?' diye sordum."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben ne cevap verdim?",
+     "modelAnswer": "Sen 'Yaklaşık üç saat' diye cevap verdin."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Başka ne sordun?",
+     "modelAnswer": "'En çok hangi uygulamayı kullanıyorsun?' diye sordum. Sen 'Haritaları' diye cevap verdin."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sence ekran süresi zararlı mı?",
+     "modelAnswer": "Bence çok fazla olursa zararlı. Ama iş için faydalı da olabilir."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My screen day"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 6–8 sentences about your screen habits yesterday. Then report one question someone asked you and your answer (… diye sordu, … diye cevap verdim)."
+   },
+   "modelAnswer": "Dün yaklaşık yedi saat ekrana baktım. Sabah haberleri okumak için tabletimi kullandım. İşte bilgisayar başında beş saat çalıştım. Akşam bir dizi izledim. Annem beni aradı ve 'Neden bu kadar yorgunsun?' diye sordu. Ben 'Bütün gün ekrana baktım' diye cevap verdim. Bu hafta yatmadan önce telefona bakmayacağım.",
+   "selfCheckList": [
+    {
+     "en": "I said how much time I spent and on which devices."
+    },
+    {
+     "en": "I used diye sordu once."
+    },
+    {
+     "en": "I used diye cevap verdim once."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Check your phone's screen-time report. Write 3 sentences about it in Turkish, e.g. 'En çok … uygulamasını kullanmışım.'"
+   }
+  }
+ ]
+}

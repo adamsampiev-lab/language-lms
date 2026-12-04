@@ -28,5 +28,125 @@
     "role": {
       "en": "The tea garden's lazy white cat"
     }
+  },
+  "clerk": {
+    "name": "Gişe görevlisi",
+    "role": {
+      "en": "Ticket clerk (minor role, used in role-plays)"
+    }
+  },
+  "eczaci": {
+    "name": "Eczacı",
+    "role": {
+      "en": "Pharmacist (minor role)"
+    }
+  },
+  "hemsire": {
+    "name": "Hemşire",
+    "role": {
+      "en": "Nurse (minor role)"
+    }
+  },
+  "polis": {
+    "name": "Polis",
+    "role": {
+      "en": "Police officer (minor role)"
+    }
+  },
+  "gorevli": {
+    "name": "Görevli",
+    "role": {
+      "en": "Receptionist / staff member (minor role)"
+    }
+  },
+  "ayse": {
+    "name": "Ayşe Hanım",
+    "role": {
+      "en": "Murat Bey's wife, a great cook, about 58"
+    }
+  },
+  "pazarci": {
+    "name": "Pazarcı",
+    "role": {
+      "en": "Market seller (minor role)"
+    }
+  },
+  "kerem": {
+    "name": "Kerem Bey",
+    "role": {
+      "en": "Owner of a book café in Eskişehir"
+    }
+  },
+  "garson": {
+    "name": "Garson",
+    "role": {
+      "en": "Waiter (minor role)"
+    }
+  },
+  "deniz": {
+    "name": "Deniz",
+    "role": {
+      "en": "Elif's flatmate in Eskişehir, a university student"
+    }
+  },
+  "can": {
+    "name": "Can",
+    "role": {
+      "en": "Sofia's friend, a wheelchair user who works for a local accessibility association"
+    }
+  },
+  "mariana": {
+    "name": "Mariana",
+    "role": {
+      "en": "Student in Tom's and Sofia's circle (minor role, B1)"
+    }
+  },
+  "emlakci": {
+    "name": "Emlakçı",
+    "role": {
+      "en": "Estate agent (minor role)"
+    }
+  },
+  "temsilci": {
+    "name": "Temsilci",
+    "role": {
+      "en": "Customer service representative (minor role)"
+    }
+  },
+  "hatice": {
+    "name": "Hatice Nine",
+    "role": {
+      "en": "Murat Bey's 90-year-old mother who gives life advice (B2 and C1)"
+    }
+  },
+  "komsu": {
+    "name": "Komşu",
+    "role": {
+      "en": "Neighbour (minor role)"
+    }
+  },
+  "pilar": {
+    "name": "Pilar",
+    "role": {
+      "en": "Sofia's relative or friend from Spain (minor role)"
+    }
+  },
+  "yuki": {
+    "name": "Yuki",
+    "role": {
+      "en": "Japanese classmate or friend (minor role)"
+    }
+  },
+  "usta": {
+    "name": "Usta",
+    "role": {
+      "en": "Craftsperson or master (minor role)"
+    }
+  },
+  "radyo": {
+    "name": "Radyo",
+    "role": {
+      "en": "Radio newsreader (voice only)"
+    }
   }
 }

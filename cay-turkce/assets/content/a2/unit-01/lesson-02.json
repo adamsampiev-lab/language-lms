@@ -1,0 +1,810 @@
+{
+ "id": "a2-u01-l02",
+ "level": "A2",
+ "unit": 1,
+ "lesson": 2,
+ "title": {
+  "tr": "Bir varmış, bir yokmuş",
+  "en": "Once upon a time"
+ },
+ "grammarFocus": [
+  "-mIş (reported / heard past)",
+  "-mIş in stories",
+  "-(y)mIş with nouns"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What is a story or fairy tale from your childhood? Who told it to you?"
+    },
+    {
+     "en": "Did you hear any interesting news this week? Who did you hear it from?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Point out the difference between things the student saw themselves and things they only heard. That is the idea of today's grammar."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "masal",
+     "en": "fairy tale"
+    },
+    {
+     "tr": "efsane",
+     "en": "legend"
+    },
+    {
+     "tr": "hikâye",
+     "en": "story"
+    },
+    {
+     "tr": "Bir varmış, bir yokmuş.",
+     "en": "Once upon a time."
+    },
+    {
+     "tr": "eski",
+     "en": "old"
+    },
+    {
+     "tr": "fotoğraf",
+     "en": "photo"
+    },
+    {
+     "tr": "dede",
+     "en": "grandfather"
+    },
+    {
+     "tr": "nine / babaanne",
+     "en": "grandmother"
+    },
+    {
+     "tr": "köy",
+     "en": "village"
+    },
+    {
+     "tr": "kral",
+     "en": "king"
+    },
+    {
+     "tr": "prenses",
+     "en": "princess"
+    },
+    {
+     "tr": "ağaç",
+     "en": "tree"
+    },
+    {
+     "tr": "tohum",
+     "en": "seed"
+    },
+    {
+     "tr": "dikmek",
+     "en": "to plant"
+    },
+    {
+     "tr": "büyümek",
+     "en": "to grow"
+    },
+    {
+     "tr": "söylemek",
+     "en": "to say / tell"
+    },
+    {
+     "tr": "anlatmak",
+     "en": "to tell / explain"
+    },
+    {
+     "tr": "duymak",
+     "en": "to hear"
+    },
+    {
+     "tr": "galiba",
+     "en": "apparently / I think"
+    },
+    {
+     "tr": "demek ki",
+     "en": "so / that means"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Eski fotoğraf",
+    "en": "The old photo"
+   },
+   "setting": {
+    "en": "Sofia is helping Murat Bey clean a cupboard at the tea garden. She finds an old black-and-white photo."
+   },
+   "lines": [
+    {
+     "speaker": "sofia",
+     "tr": "Murat Bey, bakın! Çok eski bir fotoğraf buldum.",
+     "en": "Murat Bey, look! I found a very old photo."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Aa, bu benim dedem! Fotoğrafı nerede buldun?",
+     "en": "Oh, that's my grandfather! Where did you find the photo?"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Dolabın içinde. Dedeniz de çay bahçesinde mi çalışmış?",
+     "en": "Inside the cupboard. Did your grandfather work in a tea garden too?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Evet, babam öyle anlattı. Dedem İzmir'de küçük bir kahvehane açmış.",
+     "en": "Yes, that's what my father told me. My grandfather opened a small coffee house in İzmir."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Siz o kahvehaneyi hiç gördünüz mü?",
+     "en": "Did you ever see that coffee house?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Hayır, ben doğmadan önce kapanmış. Ama çok meşhurmuş.",
+     "en": "No, it closed before I was born. But apparently it was very famous."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Neden meşhurmuş?",
+     "en": "Why was it famous?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Dedem her müşteriye bir masal anlatırmış. İnsanlar masal için gelirmiş, çay için değil!",
+     "en": "My grandfather used to tell every customer a fairy tale. People came for the tales, not for the tea!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ne güzel! Siz de bir masal biliyor musunuz?",
+     "en": "How lovely! Do you know a tale too?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Tabii. Bahçedeki nar ağacının masalını biliyorum. Otur, anlatayım.",
+     "en": "Of course. I know the tale of the pomegranate tree in the garden. Sit down, I'll tell you."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Yine mi nar ağacı? Bu masalı yüz kere duydum!",
+     "en": "The pomegranate tree again? I've heard this tale a hundred times!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Sofia duymamış ama!",
+     "en": "But Sofia hasn't heard it!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Fotoğraftaki kişi kim?",
+      "en": "Who is the person in the photo?"
+     },
+     "options": [
+      "Murat Bey'in babası",
+      "Murat Bey'in dedesi",
+      "Elif'in dedesi"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey dedesinin kahvehanesini gördü.",
+      "en": "Murat Bey saw his grandfather's coffee house."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "It closed before he was born. He only heard about it, so he says 'kapanmış'."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kahvehane neden meşhurmuş?",
+      "en": "Why was the coffee house famous?"
+     },
+     "options": [
+      "Çayı çok güzelmiş.",
+      "Dede masal anlatırmış.",
+      "Çok büyükmüş."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Elif nar ağacının masalını daha önce duydu.",
+      "en": "Elif has heard the pomegranate tree tale before."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "-mış: I didn't see it, I heard it"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Two past tenses"
+     },
+     "explanation": {
+      "en": "-dı / -di / -du / -dü = I saw it or I'm sure. -mış / -miş / -muş / -müş = I heard it, I read it, or I just found out. Stories, legends and fairy tales use -mış."
+     },
+     "examples": [
+      {
+       "tr": "Ali dün geldi.",
+       "en": "Ali came yesterday. (I saw him.)"
+      },
+      {
+       "tr": "Ali dün gelmiş.",
+       "en": "Apparently Ali came yesterday. (Someone told me.)"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Forms"
+     },
+     "explanation": {
+      "en": "Verb stem + -mış / -miş / -muş / -müş + person ending. The vowel follows the last vowel of the verb."
+     },
+     "table": [
+      [
+       "",
+       "gel- (e/i)",
+       "al- (a/ı)",
+       "oku- (o/u)",
+       "gör- (ö/ü)"
+      ],
+      [
+       "ben",
+       "gelmişim",
+       "almışım",
+       "okumuşum",
+       "görmüşüm"
+      ],
+      [
+       "sen",
+       "gelmişsin",
+       "almışsın",
+       "okumuşsun",
+       "görmüşsün"
+      ],
+      [
+       "o",
+       "gelmiş",
+       "almış",
+       "okumuş",
+       "görmüş"
+      ],
+      [
+       "biz",
+       "gelmişiz",
+       "almışız",
+       "okumuşuz",
+       "görmüşüz"
+      ],
+      [
+       "siz",
+       "gelmişsiniz",
+       "almışsınız",
+       "okumuşsunuz",
+       "görmüşsünüz"
+      ],
+      [
+       "onlar",
+       "gelmişler",
+       "almışlar",
+       "okumuşlar",
+       "görmüşler"
+      ]
+     ]
+    },
+    {
+     "heading": {
+      "en": "Negative and question"
+     },
+     "explanation": {
+      "en": "Negative: add -ma / -me before -mış. Question: mi / mı / mu / mü after -mış."
+     },
+     "examples": [
+      {
+       "tr": "Sofia bu masalı duymamış.",
+       "en": "Sofia hasn't heard this tale (apparently)."
+      },
+      {
+       "tr": "Kahvehane kapanmış mı?",
+       "en": "Has the coffee house closed?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "With nouns and adjectives: -(y)mış"
+     },
+     "explanation": {
+      "en": "'It was (I heard)': add -mış after a noun or adjective, -ymış after a vowel."
+     },
+     "examples": [
+      {
+       "tr": "Kahvehane çok meşhurmuş.",
+       "en": "Apparently the coffee house was very famous."
+      },
+      {
+       "tr": "Dedem çok iyi bir insanmış.",
+       "en": "My grandfather was a very good person, they say."
+      },
+      {
+       "tr": "Hava İzmir'de güneşliymiş.",
+       "en": "Apparently the weather was sunny in İzmir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -mış"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bir varmış, bir yok___.",
+     "options": [
+      "mış",
+      "miş",
+      "muş"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kral çok zengin___.",
+     "options": [
+      "müş",
+      "miş",
+      "mış"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Prenses her gün bahçede otur___.",
+     "options": [
+      "ırmış",
+      "ürmüş",
+      "urmuş"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Elif'in kuzeni Eskişehir'e taşın___.",
+     "options": [
+      "muş",
+      "mış",
+      "miş"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Biz bu haberi duy___.",
+     "options": [
+      "mamışız",
+      "mamışlar",
+      "mamışsın"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Pamuk süt iç___ mi?",
+     "options": [
+      "miş",
+      "mış",
+      "müş"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sen dün çok güzel şarkı söyle___!",
+     "options": [
+      "mişsin",
+      "mişiz",
+      "mışsın"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "O kahvehane çok küçük___.",
+     "options": [
+      "müş",
+      "mış",
+      "miş"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "'Dün yağmur yağdı.' → Yağmuru gördüm.",
+      "en": "'Dün yağmur yağdı.' = I saw the rain myself."
+     },
+     "answer": true
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "'Dün yağmur yağmış.' → Yağmuru gördüm.",
+      "en": "'Dün yağmur yağmış.' = I saw the rain myself."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "-mış means you didn't see it: you heard about it or saw the wet street afterwards."
+     }
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir aile"
+     },
+     "audioFile": "media/a2-u01-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Play the track. Before listening, ask: 'Ailede kaç kişi var?' After listening, do the questions below together."
+   },
+   "selfStudyNote": {
+    "en": "Listen once for the general idea, then again for the details. Answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yaren gelecekte ne olmak istiyor?",
+      "en": "What does Yaren want to be in the future?"
+     },
+     "options": [
+      "Doktor",
+      "Uçak mühendisi",
+      "Öğretmen"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sedat'ın hayali ne?",
+      "en": "What is Sedat's dream?"
+     },
+     "options": [
+      "Mimar olmak",
+      "Ressam olmak",
+      "Aşçı olmak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Anne ne iş yapıyor?",
+      "en": "What does the mother do?"
+     },
+     "options": [
+      "Bankacı",
+      "Müzik öğretmeni",
+      "Mühendis"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Baba şu anda mutfakta yemek yapıyor.",
+      "en": "The father is cooking in the kitchen right now."
+     },
+     "answer": true
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Aile öğleden sonra kış tatili için plan yapacak.",
+      "en": "The family will make a plan for the winter holiday in the afternoon."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "They are planning the summer holiday."
+     }
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Nar ağacının masalı",
+    "en": "The tale of the pomegranate tree"
+   },
+   "text": "Bir varmış, bir yokmuş. Çok eski zamanlarda Kadıköy'de küçük bir köy varmış. Bu köyde Gül adında bir kız yaşarmış. Gül her sabah denize gidermiş ve balıkçılara çay götürürmüş. Bir gün yaşlı bir balıkçı Gül'e kırmızı bir tohum vermiş. \"Bu tohumu dik,\" demiş. \"Ama ona sudan önce bir masal anlat.\" Gül tohumu bahçesine dikmiş. Her akşam ağacı sulamadan önce ona bir masal anlatmış. Ağaç çok hızlı büyümüş. Bir yıl sonra ağaçta yüz tane kırmızı nar varmış. Köydeki insanlar narları yedikten sonra hiç kavga etmemişler ve hep gülmüşler. O ağaç hâlâ oradaymış. Altında da bir çay bahçesi varmış. Murat Bey'e göre ağaç bugün de masal dinlemeyi çok seviyormuş!",
+   "translation": {
+    "en": "Once upon a time, very long ago, there was a small village in Kadıköy. In this village lived a girl called Gül. Every morning Gül went to the sea and took tea to the fishermen. One day an old fisherman gave Gül a red seed. \"Plant this seed,\" he said. \"But tell it a tale before giving it water.\" Gül planted the seed in her garden. Every evening, before watering the tree, she told it a tale. The tree grew very quickly. One year later there were a hundred red pomegranates on the tree. After the people in the village ate the pomegranates, they never fought and always laughed. That tree is still there, they say. And under it there is a tea garden. According to Murat Bey, the tree still loves listening to tales today!"
+   },
+   "glossary": [
+    {
+     "tr": "yaşamak",
+     "en": "to live"
+    },
+    {
+     "tr": "deniz",
+     "en": "sea"
+    },
+    {
+     "tr": "balıkçı",
+     "en": "fisherman"
+    },
+    {
+     "tr": "götürmek",
+     "en": "to take (somewhere)"
+    },
+    {
+     "tr": "yaşlı",
+     "en": "old (person)"
+    },
+    {
+     "tr": "sulamak",
+     "en": "to water"
+    },
+    {
+     "tr": "hızlı",
+     "en": "fast"
+    },
+    {
+     "tr": "kavga etmek",
+     "en": "to fight / argue"
+    },
+    {
+     "tr": "gülmek",
+     "en": "to laugh"
+    },
+    {
+     "tr": "hâlâ",
+     "en": "still"
+    },
+    {
+     "tr": "altında",
+     "en": "under it"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Gül her sabah ne yaparmış?",
+      "en": "What did Gül do every morning?"
+     },
+     "options": [
+      "Balık tutarmış.",
+      "Balıkçılara çay götürürmüş.",
+      "Okula gidermiş."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Balıkçı Gül'e ne vermiş?",
+      "en": "What did the fisherman give Gül?"
+     },
+     "options": [
+      "Bir nar",
+      "Bir tohum",
+      "Bir bardak çay"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Gül ağacı sulamadan önce ne yaparmış?",
+      "en": "What did Gül do before watering the tree?"
+     },
+     "options": [
+      "Masal anlatırmış.",
+      "Şarkı söylermiş.",
+      "Çay içermiş."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "İnsanlar narları yedikten sonra hep kavga etmişler.",
+      "en": "After eating the pomegranates, people always fought."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "They never fought and always laughed."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Put the story in order"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Once upon a time there was a small village.'"
+     },
+     "words": [
+      "küçük",
+      "Bir zamanlar",
+      "köy",
+      "bir",
+      "varmış"
+     ],
+     "answer": "Bir zamanlar küçük bir köy varmış."
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The fisherman gave Gül a seed.'"
+     },
+     "words": [
+      "bir tohum",
+      "Balıkçı",
+      "vermiş",
+      "Gül'e"
+     ],
+     "answer": "Balıkçı Gül'e bir tohum vermiş."
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'The tree grew very fast.'"
+     },
+     "words": [
+      "hızlı",
+      "Ağaç",
+      "büyümüş",
+      "çok"
+     ],
+     "answer": "Ağaç çok hızlı büyümüş."
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Did you hear the news?"
+   },
+   "task": {
+    "en": "Elif tells you news she heard. You pass it on to Tom with -mış."
+   },
+   "live": {
+    "en": "Tutor plays Elif and reads the news. The student retells each piece to 'Tom' using -mış. Then the student invents one piece of gossip about the cast."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "elif",
+     "tr": "Sofia dün Pamuk'a yeni bir yatak aldı.",
+     "modelAnswer": "Tom, duydun mu? Sofia dün Pamuk'a yeni bir yatak almış."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Murat Bey İzmir'e gidecek ve orada bir bahçeye bakacak.",
+     "modelAnswer": "Murat Bey İzmir'e gidecekmiş. Orada bir bahçeye bakacakmış."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Pamuk bütün gece uyumadı!",
+     "modelAnswer": "Pamuk bütün gece uyumamış!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Yeni garson çok çalışkan.",
+     "modelAnswer": "Yeni garson çok çalışkanmış."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Write a mini tale"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short tale (6–8 sentences). Start with 'Bir varmış, bir yokmuş.' Use -mış for every event. Your tale can be about an animal, an object or a place you know."
+   },
+   "modelAnswer": "Bir varmış, bir yokmuş. Büyük bir şehirde küçük bir kedi yaşarmış. Kedinin adı Duman'mış. Duman her gün bir çay bahçesine gidermiş. Bir gün çay bahçesinde bir simit bulmuş. Simiti yemeden önce etrafına bakmış. Bir kuş da simiti istiyormuş! Duman simiti kuşla paylaşmış. O günden sonra ikisi çok iyi arkadaş olmuşlar.",
+   "selfCheckList": [
+    {
+     "en": "I started with 'Bir varmış, bir yokmuş.'"
+    },
+    {
+     "en": "I used -mış / -miş / -muş / -müş for the events."
+    },
+    {
+     "en": "I used -mış with a noun or adjective once (e.g. 'çok küçükmüş')."
+    },
+    {
+     "en": "My tale has a beginning, a middle and an end."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask an older person in your family about their childhood. Write 5 sentences about what they told you, with -mış: 'Dedem küçükken köyde yaşamış.'"
+   }
+  }
+ ]
+}

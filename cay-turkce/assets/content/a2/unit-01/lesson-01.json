@@ -1,0 +1,803 @@
+{
+ "id": "a2-u01-l01",
+ "level": "A2",
+ "unit": 1,
+ "lesson": 1,
+ "title": {
+  "tr": "Tom'un yoğun günü",
+  "en": "Tom's busy day"
+ },
+ "grammarFocus": [
+  "-DAn önce / -DAn sonra",
+  "-mAdAn önce",
+  "-DIktAn sonra"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What do you always do before you leave home in the morning?"
+    },
+    {
+     "en": "What is the first thing you do after you get home?"
+    },
+    {
+     "en": "Kahvaltıdan önce ne yapıyorsun? (Try to answer in Turkish!)"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Collect the student's routine on the screen as a list with times. You will reuse it in the grammar part."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "uyanmak",
+     "en": "to wake up"
+    },
+    {
+     "tr": "kalkmak",
+     "en": "to get up"
+    },
+    {
+     "tr": "giyinmek",
+     "en": "to get dressed"
+    },
+    {
+     "tr": "duş almak",
+     "en": "to take a shower"
+    },
+    {
+     "tr": "dişlerini fırçalamak",
+     "en": "to brush your teeth"
+    },
+    {
+     "tr": "evden çıkmak",
+     "en": "to leave home"
+    },
+    {
+     "tr": "işe gitmek",
+     "en": "to go to work"
+    },
+    {
+     "tr": "ders vermek",
+     "en": "to teach (a class)"
+    },
+    {
+     "tr": "ders almak",
+     "en": "to take lessons"
+    },
+    {
+     "tr": "öğle arası",
+     "en": "lunch break"
+    },
+    {
+     "tr": "yorulmak",
+     "en": "to get tired"
+    },
+    {
+     "tr": "yorgun",
+     "en": "tired"
+    },
+    {
+     "tr": "dinlenmek",
+     "en": "to rest"
+    },
+    {
+     "tr": "yoğun",
+     "en": "busy"
+    },
+    {
+     "tr": "vapur",
+     "en": "ferry"
+    },
+    {
+     "tr": "dil okulu",
+     "en": "language school"
+    },
+    {
+     "tr": "önce",
+     "en": "before / first"
+    },
+    {
+     "tr": "sonra",
+     "en": "after / then"
+    },
+    {
+     "tr": "hemen",
+     "en": "immediately"
+    },
+    {
+     "tr": "genellikle",
+     "en": "usually"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Yorgun öğretmen",
+    "en": "The tired teacher"
+   },
+   "setting": {
+    "en": "Six months later. It is evening at Nar Tea Garden. Tom comes in with a heavy bag and sits down. Elif brings tea."
+   },
+   "lines": [
+    {
+     "speaker": "elif",
+     "tr": "Tom! Hoş geldin. Çok yorgun görünüyorsun.",
+     "en": "Tom! Welcome. You look very tired."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Hoş bulduk. Evet, bugün çok yoğundu.",
+     "en": "Thanks. Yes, today was very busy."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Yeni işin nasıl gidiyor?",
+     "en": "How is your new job going?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Güzel ama zor. Bir dil okulunda İngilizce dersi veriyorum.",
+     "en": "Good but hard. I teach English at a language school."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Sabah kaçta başlıyorsun?",
+     "en": "What time do you start in the morning?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Dokuzda. Ama evden çıkmadan önce bir saat Türkçe çalışıyorum.",
+     "en": "At nine. But before I leave home, I study Turkish for an hour."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Bravo! Kahvaltı da ediyor musun?",
+     "en": "Well done! Do you have breakfast too?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Tabii. Kahvaltıdan sonra vapura biniyorum. Vapurda simit yiyorum.",
+     "en": "Of course. After breakfast I take the ferry. I eat a simit on the ferry."
+    },
+    {
+     "speaker": "elif",
+     "tr": "İki kahvaltı! Peki, dersten sonra ne yapıyorsun?",
+     "en": "Two breakfasts! And what do you do after class?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Öğle arasından sonra iki ders daha var. Dersleri bitirdikten sonra buraya geliyorum.",
+     "en": "After the lunch break there are two more classes. After I finish my classes, I come here."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Çok doğru! Eve gitmeden önce bir çay içmek lazım.",
+     "en": "Quite right! Before going home, you need to drink a tea."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Kesinlikle, Murat Bey. Çaydan sonra kendimi çok iyi hissediyorum.",
+     "en": "Absolutely, Murat Bey. After tea I feel great."
+    },
+    {
+     "speaker": "pamuk",
+     "tr": "Miyav.",
+     "en": "Meow."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Pamuk da yorgun. Bütün gün uyudu!",
+     "en": "Pamuk is tired too. She slept all day!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom ne iş yapıyor?",
+      "en": "What is Tom's job?"
+     },
+     "options": [
+      "Garson",
+      "İngilizce öğretmeni",
+      "Öğrenci"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom evden çıkmadan önce ne yapıyor?",
+      "en": "What does Tom do before he leaves home?"
+     },
+     "options": [
+      "Türkçe çalışıyor.",
+      "Uyuyor.",
+      "Vapura biniyor."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom vapurda kahve içiyor.",
+      "en": "Tom drinks coffee on the ferry."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "He eats a simit on the ferry."
+     }
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Tom dersleri bitirdikten sonra çay bahçesine geliyor.",
+      "en": "Tom comes to the tea garden after he finishes his classes."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pamuk bugün ne yaptı?",
+      "en": "What did Pamuk do today?"
+     },
+     "options": [
+      "Çalıştı.",
+      "Uyudu.",
+      "Vapura bindi."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Before and after"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "With a noun: -DAn önce / -DAn sonra"
+     },
+     "explanation": {
+      "en": "Put -dan / -den / -tan / -ten on the noun, then önce (before) or sonra (after). Use -tan / -ten after ç, f, h, k, p, s, ş, t."
+     },
+     "examples": [
+      {
+       "tr": "kahvaltıdan önce",
+       "en": "before breakfast"
+      },
+      {
+       "tr": "dersten sonra",
+       "en": "after class"
+      },
+      {
+       "tr": "işten sonra",
+       "en": "after work"
+      },
+      {
+       "tr": "yemekten önce",
+       "en": "before the meal"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "With a verb: -mAdAn önce (before …ing)"
+     },
+     "explanation": {
+      "en": "Verb stem + -madan / -meden + önce. The subject can be anyone; the verb doesn't change."
+     },
+     "table": [
+      [
+       "verb",
+       "+ -mAdAn önce",
+       "meaning"
+      ],
+      [
+       "çık-",
+       "çıkmadan önce",
+       "before leaving"
+      ],
+      [
+       "git-",
+       "gitmeden önce",
+       "before going"
+      ],
+      [
+       "uyu-",
+       "uyumadan önce",
+       "before sleeping"
+      ],
+      [
+       "ye-",
+       "yemeden önce",
+       "before eating"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Evden çıkmadan önce kahve içerim.",
+       "en": "Before I leave home, I drink coffee."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "With a verb: -DIktAn sonra (after …ing)"
+     },
+     "explanation": {
+      "en": "Verb stem + -dıktan / -dikten / -duktan / -dükten + sonra (-t- after ç, f, h, k, p, s, ş, t). The vowel follows the last vowel of the verb."
+     },
+     "table": [
+      [
+       "verb",
+       "+ -DIktAn sonra",
+       "meaning"
+      ],
+      [
+       "kalk-",
+       "kalktıktan sonra",
+       "after getting up"
+      ],
+      [
+       "gel-",
+       "geldikten sonra",
+       "after coming"
+      ],
+      [
+       "oku-",
+       "okuduktan sonra",
+       "after reading"
+      ],
+      [
+       "gör-",
+       "gördükten sonra",
+       "after seeing"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Duş aldıktan sonra giyindim.",
+       "en": "After I took a shower, I got dressed."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Two ways to say the same thing"
+     },
+     "explanation": {
+      "en": "A noun is shorter, a verb gives more detail. Both are correct."
+     },
+     "examples": [
+      {
+       "tr": "Kahvaltıdan sonra = Kahvaltı ettikten sonra",
+       "en": "after breakfast = after having breakfast"
+      },
+      {
+       "tr": "Dersten önce = Derse girmeden önce",
+       "en": "before class = before going into class"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Before or after?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Yemek___ önce ellerimi yıkarım.",
+     "options": [
+      "den",
+      "tan",
+      "ten"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Okul___ sonra parka gittik.",
+     "options": [
+      "den",
+      "tan",
+      "dan"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "İş___ sonra spor yapıyorum.",
+     "options": [
+      "ten",
+      "den",
+      "tan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Uyu___ önce kitap okurum.",
+     "options": [
+      "madan",
+      "meden",
+      "dıktan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Eve gel___ sonra duş aldım.",
+     "options": [
+      "dikten",
+      "dıktan",
+      "meden"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Dişlerimi fırçala___ önce kahvaltı ederim.",
+     "options": [
+      "dıktan",
+      "madan",
+      "meden"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Filmi gör___ sonra kitabını okudum.",
+     "options": [
+      "duktan",
+      "dükten",
+      "dikten"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kahvaltı et___ önce duş alırım.",
+     "options": [
+      "meden",
+      "tikten",
+      "madan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Mektubu oku___ sonra çok mutlu oldu.",
+     "options": [
+      "dükten",
+      "duktan",
+      "dıktan"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'After work I come to the tea garden.'"
+     },
+     "words": [
+      "sonra",
+      "çay bahçesine",
+      "İşten",
+      "geliyorum"
+     ],
+     "answer": "İşten sonra çay bahçesine geliyorum."
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Before I go to sleep, I drink tea.'"
+     },
+     "words": [
+      "önce",
+      "çay",
+      "Uyumadan",
+      "içerim"
+     ],
+     "answer": "Uyumadan önce çay içerim."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir hayat hikâyesi"
+     },
+     "audioFile": "media/a2-u01-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Play the track twice. First time: the student just listens. Second time: they answer the questions below."
+   },
+   "selfStudyNote": {
+    "en": "Listen twice, then answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Konuşan kişi nerede doğdu?",
+      "en": "Where was the speaker born?"
+     },
+     "options": [
+      "Ankara'da",
+      "Trabzon'da",
+      "İstanbul'da"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Üniversiteyi bitirdikten sonra ne yaptı?",
+      "en": "What did he do after finishing university?"
+     },
+     "options": [
+      "İşe başladı.",
+      "Yurt dışına gitti.",
+      "Askere gitti."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kaç çocuğu var?",
+      "en": "How many children does he have?"
+     },
+     "options": [
+      "Bir",
+      "İki",
+      "Üç"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Hafta sonları ailesiyle sinemaya veya tiyatroya gidiyor.",
+      "en": "At weekends he sometimes goes to the cinema or theatre with his family."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Murat Bey'in hayatı",
+    "en": "Murat Bey's life"
+   },
+   "text": "Murat Bey 1964'te İzmir'de doğdu. Babası balıkçıydı. Murat Bey liseyi bitirdikten sonra İstanbul'a geldi ve on beş yıl vapurda çalıştı. Her sabah vapur kalkmadan önce yolculara çay dağıttı. \"O yıllarda binlerce bardak çay yaptım,\" diyor. 1995'te Ayşe Hanım'la evlendi. Evlendikten sonra vapurdaki işini bıraktı ve Kadıköy'de küçük bir bahçe kiraladı. Bahçede eski bir nar ağacı vardı. Bahçenin adı bu yüzden Nar Çay Bahçesi oldu. Murat Bey artık altmış iki yaşında. Emekli olmadan önce bir şey daha yapmak istiyor: İzmir'de ikinci bir çay bahçesi açmak!",
+   "translation": {
+    "en": "Murat Bey was born in İzmir in 1964. His father was a fisherman. After finishing high school, Murat Bey came to Istanbul and worked on a ferry for fifteen years. Every morning before the ferry left, he handed out tea to the passengers. \"In those years I made thousands of glasses of tea,\" he says. In 1995 he married Ayşe Hanım. After getting married, he left his job on the ferry and rented a small garden in Kadıköy. There was an old pomegranate tree in the garden. That's why the garden's name became Nar Tea Garden. Murat Bey is now sixty-two. Before he retires, he wants to do one more thing: open a second tea garden in İzmir!"
+   },
+   "glossary": [
+    {
+     "tr": "doğmak",
+     "en": "to be born"
+    },
+    {
+     "tr": "balıkçı",
+     "en": "fisherman"
+    },
+    {
+     "tr": "lise",
+     "en": "high school"
+    },
+    {
+     "tr": "bitirmek",
+     "en": "to finish"
+    },
+    {
+     "tr": "yolcu",
+     "en": "passenger"
+    },
+    {
+     "tr": "dağıtmak",
+     "en": "to hand out"
+    },
+    {
+     "tr": "evlenmek",
+     "en": "to get married"
+    },
+    {
+     "tr": "bırakmak",
+     "en": "to leave / quit"
+    },
+    {
+     "tr": "kiralamak",
+     "en": "to rent"
+    },
+    {
+     "tr": "nar",
+     "en": "pomegranate"
+    },
+    {
+     "tr": "emekli olmak",
+     "en": "to retire"
+    },
+    {
+     "tr": "açmak",
+     "en": "to open"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey liseden sonra ne yaptı?",
+      "en": "What did Murat Bey do after high school?"
+     },
+     "options": [
+      "Balıkçı oldu.",
+      "Vapurda çalıştı.",
+      "Çay bahçesi açtı."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey ne zaman vapurdaki işini bıraktı?",
+      "en": "When did Murat Bey leave his job on the ferry?"
+     },
+     "options": [
+      "Evlendikten sonra",
+      "Evlenmeden önce",
+      "Emekli olduktan sonra"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bahçenin adı neden Nar Çay Bahçesi?",
+      "en": "Why is the garden called Nar Tea Garden?"
+     },
+     "options": [
+      "Murat Bey narı çok seviyor.",
+      "Bahçede eski bir nar ağacı vardı.",
+      "Ayşe Hanım'ın fikri."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey emekli olmadan önce İzmir'de bir çay bahçesi açmak istiyor.",
+      "en": "Before he retires, Murat Bey wants to open a tea garden in İzmir."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Talk about your day"
+   },
+   "task": {
+    "en": "Elif asks about your day. Answer with önce / sonra, -madan önce and -dıktan sonra."
+   },
+   "live": {
+    "en": "Tutor plays Elif and asks follow-up questions (Saat kaçta? Neden?). Then the student asks the tutor about their day."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "elif",
+     "tr": "Sabah uyandıktan sonra ilk ne yapıyorsun?",
+     "modelAnswer": "Uyandıktan sonra hemen duş alıyorum."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Evden çıkmadan önce kahvaltı ediyor musun?",
+     "modelAnswer": "Evet, evden çıkmadan önce kahvaltı ediyorum. Genellikle peynir ve zeytin yiyorum."
+    },
+    {
+     "speaker": "elif",
+     "tr": "İşten ya da dersten sonra ne yapıyorsun?",
+     "modelAnswer": "İşten sonra spor salonuna gidiyorum."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Uyumadan önce ne yapmayı seviyorsun?",
+     "modelAnswer": "Uyumadan önce biraz kitap okumayı seviyorum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "My day, step by step"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write 6–8 sentences about your day yesterday (dün), from morning to night. Use at least two of: -dan önce, -dan sonra, -madan önce, -dıktan sonra."
+   },
+   "modelAnswer": "Dün sabah yedide uyandım. Kalktıktan sonra duş aldım ve giyindim. Evden çıkmadan önce kahvaltı ettim. Sekiz buçukta otobüse bindim. Öğle yemeğinden sonra bir toplantıya girdim. İşten sonra markete gittim. Eve geldikten sonra yemek yaptım. Uyumadan önce biraz Türkçe çalıştım.",
+   "selfCheckList": [
+    {
+     "en": "I used the past tense (-dı / -di / -du / -dü)."
+    },
+    {
+     "en": "I used -madan önce or -meden önce once."
+    },
+    {
+     "en": "I used -dıktan sonra (or -dikten / -duktan / -dükten) once."
+    },
+    {
+     "en": "My sentences follow the order of the day."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask a friend or family member about their morning. Write 5 sentences about it in Turkish with önce and sonra, e.g. 'Annem kahvaltıdan önce yürüyüş yapıyor.'"
+   }
+  }
+ ]
+}

@@ -1,0 +1,520 @@
+{
+ "id": "c1-u07-l01",
+ "level": "C1",
+ "unit": 7,
+ "lesson": 1,
+ "title": {
+  "tr": "Abaküsten bilgisayara",
+  "en": "From the abacus to the computer"
+ },
+ "grammarFocus": [
+  "numbers, fractions, percentages",
+  "describing quantity: yaklaşık, en az, en fazla, … katı"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Are you good with numbers?"
+    },
+    {
+     "en": "Which number is important in your life?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect numbers the student uses daily."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "sayı",
+     "en": "number"
+    },
+    {
+     "tr": "rakam",
+     "en": "numeral"
+    },
+    {
+     "tr": "sıfır",
+     "en": "zero"
+    },
+    {
+     "tr": "yarım",
+     "en": "half"
+    },
+    {
+     "tr": "çeyrek",
+     "en": "quarter"
+    },
+    {
+     "tr": "üçte bir",
+     "en": "one third"
+    },
+    {
+     "tr": "yüzde",
+     "en": "percent"
+    },
+    {
+     "tr": "oran",
+     "en": "ratio"
+    },
+    {
+     "tr": "ortalama",
+     "en": "average"
+    },
+    {
+     "tr": "toplam",
+     "en": "total"
+    },
+    {
+     "tr": "fark",
+     "en": "difference"
+    },
+    {
+     "tr": "çarpmak",
+     "en": "to multiply"
+    },
+    {
+     "tr": "bölmek",
+     "en": "to divide"
+    },
+    {
+     "tr": "toplamak",
+     "en": "to add"
+    },
+    {
+     "tr": "çıkarmak",
+     "en": "to subtract"
+    },
+    {
+     "tr": "yaklaşık",
+     "en": "approximately"
+    },
+    {
+     "tr": "en az",
+     "en": "at least"
+    },
+    {
+     "tr": "en fazla",
+     "en": "at most"
+    },
+    {
+     "tr": "kat",
+     "en": "times, -fold"
+    },
+    {
+     "tr": "çift",
+     "en": "even, pair"
+    },
+    {
+     "tr": "tek",
+     "en": "odd"
+    },
+    {
+     "tr": "abaküs",
+     "en": "abacus"
+    },
+    {
+     "tr": "hesap makinesi",
+     "en": "calculator"
+    },
+    {
+     "tr": "bilgisayar",
+     "en": "computer"
+    },
+    {
+     "tr": "algoritma",
+     "en": "algorithm"
+    },
+    {
+     "tr": "ikili sistem",
+     "en": "binary system"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Tablo",
+    "en": "The spreadsheet"
+   },
+   "setting": {
+    "en": "Can shows the friends a spreadsheet of the café's last six months. Elif checks the figures."
+   },
+   "lines": [
+    {
+     "speaker": "can",
+     "tr": "Bakın, altı aylık satış tablosunu hazırladım. Toplam geliri hesapladım.",
+     "en": "Look, I've prepared the six-month sales table. I calculated the total income."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ocak ayında yaklaşık yüz bin lira satmışız. Haziranda ise bunun iki katını.",
+     "en": "In January we'd sold about a hundred thousand lira. And in June twice that."
+    },
+    {
+     "speaker": "can",
+     "tr": "Evet. Yaz aylarında satışlar yüzde elli oranında arttı. Çay satışları ise yüzde yirmi azaldı.",
+     "en": "Yes. In summer months sales rose by fifty percent. Tea sales, however, dropped by twenty percent."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Neden azaldı? Soğuk içecekler mi?",
+     "en": "Why did it drop? Cold drinks?"
+    },
+    {
+     "speaker": "can",
+     "tr": "Evet. Müşterilerin üçte biri buzlu limonata tercih etti.",
+     "en": "Yes. A third of customers preferred iced lemonade."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Peki ortalama sipariş ne kadar?",
+     "en": "And what's the average order?"
+    },
+    {
+     "speaker": "can",
+     "tr": "Kişi başına ortalama altmış beş lira. En az sipariş yirmi lira, en fazla iki yüz lira.",
+     "en": "On average sixty-five lira per person. The smallest order was twenty lira, the largest two hundred."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sayılar çok şey anlatıyor ama her şeyi değil. Müşterilerin neden geldiğini tablo söyleyemez.",
+     "en": "Numbers say a lot but not everything. A table cannot tell why customers come."
+    },
+    {
+     "speaker": "hatice",
+     "tr": "Ben de yarın yedi sayısını hesaba katarım. Yedi benim şans sayım.",
+     "en": "I'll take the number seven into account tomorrow too. Seven is my lucky number."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Haziranda satışlar ocağa göre kaç kat oldu?",
+      "en": "How many times higher were June sales than January?"
+     },
+     "options": [
+      "İki kat",
+      "Yarım",
+      "Üç kat"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çay satışları ne kadar azaldı?",
+      "en": "By how much did tea sales decrease?"
+     },
+     "options": [
+      "Yüzde yirmi",
+      "Yüzde elli",
+      "Yüzde on"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Müşterilerin ne kadarı buzlu limonata seçti?",
+      "en": "What proportion of customers chose iced lemonade?"
+     },
+     "options": [
+      "Üçte biri",
+      "Yarısı",
+      "Beşte biri"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ortalama sipariş yüz liradır.",
+      "en": "The average order is a hundred lira."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hatice Hanım'ın şans sayısı kaçtır?",
+      "en": "What is Hatice Hanım's lucky number?"
+     },
+     "options": [
+      "Yedi",
+      "Üç",
+      "Bir"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Numbers in a text"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Percentages, fractions and times"
+     },
+     "explanation": {
+      "en": "yüzde elli (50%), üçte bir (1/3), yarım (1/2), çeyrek (1/4), iki kat / iki katı (twice, two-fold), üç kat (three times)."
+     },
+     "examples": [
+      {
+       "tr": "Satışlar iki katına çıktı.",
+       "en": "Sales doubled."
+      },
+      {
+       "tr": "Müşterilerin üçte biri geldi.",
+       "en": "A third of the customers came."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Quantity expressions"
+     },
+     "explanation": {
+      "en": "yaklaşık (approximately), en az / en fazla (at least / at most), … kadar (about), -dAn fazla / -dAn az (more than / fewer than), ortalama (on average)."
+     },
+     "examples": [
+      {
+       "tr": "En az yirmi lira ödedi.",
+       "en": "He paid at least twenty lira."
+      },
+      {
+       "tr": "Yüzden fazla müşteri geldi.",
+       "en": "More than a hundred customers came."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Increase and decrease"
+     },
+     "explanation": {
+      "en": "artmak, yükselmek, çoğalmak, azalmak, düşmek, gerilemek; … oranında (by …%), … kadar (by) : yüzde elli oranında arttı."
+     },
+     "examples": [
+      {
+       "tr": "Fiyatlar yüzde on oranında düştü.",
+       "en": "Prices fell by ten percent."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: numbers"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Satışlar iki ___ çıktı.",
+     "options": [
+      "katına",
+      "kat",
+      "katı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Müşterilerin ___ biri geldi.",
+     "options": [
+      "üçüncü",
+      "üç",
+      "üçte"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Fiyatlar yüzde on ___ düştü.",
+     "options": [
+      "ile",
+      "oranında",
+      "kadarı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yüz___ fazla kişi katıldı.",
+     "options": [
+      "den",
+      "e",
+      "i"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sipariş ortalama altmış beş ___.",
+     "options": [
+      "lirayı",
+      "lira",
+      "liradır"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "En ___ yirmi lira ödemelisiniz.",
+     "options": [
+      "az",
+      "çok",
+      "fazla"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Sales rose by fifty percent.'"
+     },
+     "words": [
+      "elli",
+      "arttı",
+      "yüzde",
+      "Satışlar",
+      "oranında"
+     ],
+     "answer": "Satışlar yüzde elli oranında arttı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Pablo Picasso ve 4 rakamı"
+     },
+     "audioFile": "media/c1-u07-l01-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Satrancın hikâyesi ve uslu sayılar"
+     },
+     "audioFile": "media/c1-u07-l01-t2.mp3"
+    },
+    {
+     "title": {
+      "tr": "Matematiğin hayatımızdaki yeri ve önemi"
+     },
+     "audioFile": "media/c1-u07-l01-t3.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Three recordings about numbers: an artist and the number four, the story of chess and well-behaved numbers, and the place of mathematics in life. No transcripts are available. Before listening, ask which numbers the student finds interesting. After each recording, ask for one key fact. These recordings mention real people and claims: do not add names in our own materials."
+   },
+   "selfStudyNote": {
+    "en": "Listen to three short recordings about numbers. For each one note one fact, and one claim you would like to check. Write three sentences using numbers, fractions or percentages."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A figure report"
+   },
+   "task": {
+    "en": "Present a short report on a set of figures (your income, steps per day, study hours, city population). Describe the figures, the trend and give one explanation."
+   },
+   "live": {
+    "en": "Ask: 'Bu oran nasıl hesaplandı?', 'Sizce neden arttı?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Hangi veriyi sunuyorsun?",
+     "modelAnswer": "Haftalık yürüyüş sürem. Ortalama günde kırk dakika yürüyorum."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Zamanla ne değişti?",
+     "modelAnswer": "Son üç ayda yürüyüş sürem yüzde otuz oranında arttı."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Neden?",
+     "modelAnswer": "Çünkü hava ısındı ve arabayı kullanmak yerine yürümeye başladım."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A figure paragraph"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short report paragraph (10–12 sentences) about a table of data (sales, population, exam results). Use percentages, fractions and trend verbs."
+   },
+   "modelAnswer": "Kadıköy'deki kafelerin sayısı son beş yılda yüzde kırk oranında artmıştır. Müşterilerin yarısı hafta sonu, üçte biri ise hafta içi akşamları tercih etmektedir. Ortalama harcama kişi başına altmış liradır. Verilere göre kafe sayısı iki katına çıkmıştır.",
+   "selfCheckList": [
+    {
+     "en": "I used percentages and fractions."
+    },
+    {
+     "en": "I used trend verbs."
+    },
+    {
+     "en": "I wrote in a neutral reporting register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find a statistic in a Turkish news story. Rewrite it in three sentences, using percentage, fraction and increase / decrease language."
+   }
+  }
+ ]
+}

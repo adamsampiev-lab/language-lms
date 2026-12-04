@@ -1,0 +1,34 @@
+{
+ "id": "a2-u06",
+ "level": "A2",
+ "unit": 6,
+ "title": {
+  "tr": "Duygular",
+  "en": "Feelings"
+ },
+ "summary": {
+  "en": "Elif has moved to Eskişehir and writes home, the friends talk about what makes them happy, and Murat Bey tells a Nasreddin Hoca story. Talk about feelings, abilities and possibilities."
+ },
+ "canDo": [
+  {
+   "en": "I can say what I can and can't do (-ebilirim / -emem)."
+  },
+  {
+   "en": "I can ask for permission and make polite requests (-ebilir miyim?)."
+  },
+  {
+   "en": "I can talk about possibilities (olabilir)."
+  },
+  {
+   "en": "I can write a personal letter or email about my news."
+  },
+  {
+   "en": "I can understand and retell a short funny story."
+  }
+ ],
+ "lessons": [
+  "a2-u06-l01",
+  "a2-u06-l02",
+  "a2-u06-l03"
+ ]
+}

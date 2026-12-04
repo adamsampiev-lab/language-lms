@@ -1,0 +1,34 @@
+{
+ "id": "b1-u01",
+ "level": "B1",
+ "unit": 1,
+ "title": {
+  "tr": "Haberin var mı?",
+  "en": "Have you heard?"
+ },
+ "summary": {
+  "en": "A year has passed. The tea garden starts its own neighbourhood newsletter, Nar Postası, and everyone has news to share. Talk about what was happening when something else happened, and tell a story from the past."
+ },
+ "canDo": [
+  {
+   "en": "I can describe the people in my neighbourhood."
+  },
+  {
+   "en": "I can say what I was doing when something happened (-iyordu)."
+  },
+  {
+   "en": "I can say 'while …' with -(y)ken."
+  },
+  {
+   "en": "I can understand and retell a short news item."
+  },
+  {
+   "en": "I can tell the story of how something started."
+  }
+ ],
+ "lessons": [
+  "b1-u01-l01",
+  "b1-u01-l02",
+  "b1-u01-l03"
+ ]
+}

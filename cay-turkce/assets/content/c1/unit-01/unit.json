@@ -1,0 +1,34 @@
+{
+ "id": "c1-u01",
+ "level": "C1",
+ "unit": 1,
+ "title": {
+  "tr": "Spor",
+  "en": "Sport"
+ },
+ "summary": {
+  "en": "Three years after B2. The Nar Çay Bahçesi now hosts a monthly talk series. The first one is about sport: Can finishes the Istanbul marathon, the friends discuss the history of the Olympic Games, and Tom writes a magazine report on traditional Turkish sports. Read and write in a news register and build precise, formal sentences."
+ },
+ "canDo": [
+  {
+   "en": "I can follow and produce news-style reports on sport and events."
+  },
+  {
+   "en": "I can use the formal progressive -mAktA and the reporting forms -DIğI bildirildi / -mAsI beklenmektedir."
+  },
+  {
+   "en": "I can summarise an informational text paragraph by paragraph."
+  },
+  {
+   "en": "I can describe traditional sports and their history."
+  },
+  {
+   "en": "I can argue for the value of sport for health and society."
+  }
+ ],
+ "lessons": [
+  "c1-u01-l01",
+  "c1-u01-l02",
+  "c1-u01-l03"
+ ]
+}

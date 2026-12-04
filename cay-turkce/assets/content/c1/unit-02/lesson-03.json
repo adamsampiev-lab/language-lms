@@ -1,0 +1,460 @@
+{
+ "id": "c1-u02-l03",
+ "level": "C1",
+ "unit": 2,
+ "lesson": 3,
+ "title": {
+  "tr": "Yakın gelecek",
+  "en": "The near future"
+ },
+ "grammarFocus": [
+  "probability and prediction: muhtemelen, -(y)AbIlIr, -mA ihtimali, olası",
+  "balanced argument about technology"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which job will artificial intelligence do better than humans in ten years?"
+    },
+    {
+     "en": "What should never be handed to a machine?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Note the opinions and the hedging language the student uses."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "yapay zekâ",
+     "en": "artificial intelligence"
+    },
+    {
+     "tr": "algoritma",
+     "en": "algorithm"
+    },
+    {
+     "tr": "otomasyon",
+     "en": "automation"
+    },
+    {
+     "tr": "robot",
+     "en": "robot"
+    },
+    {
+     "tr": "veri",
+     "en": "data"
+    },
+    {
+     "tr": "gizlilik",
+     "en": "privacy"
+    },
+    {
+     "tr": "denetim",
+     "en": "control, supervision"
+    },
+    {
+     "tr": "önyargı",
+     "en": "bias"
+    },
+    {
+     "tr": "işsizlik",
+     "en": "unemployment"
+    },
+    {
+     "tr": "verimlilik",
+     "en": "efficiency"
+    },
+    {
+     "tr": "tehdit",
+     "en": "threat"
+    },
+    {
+     "tr": "fırsat",
+     "en": "opportunity"
+    },
+    {
+     "tr": "muhtemelen",
+     "en": "probably"
+    },
+    {
+     "tr": "olasılık",
+     "en": "probability"
+    },
+    {
+     "tr": "ihtimal",
+     "en": "chance"
+    },
+    {
+     "tr": "büyük olasılıkla",
+     "en": "most likely"
+    },
+    {
+     "tr": "öngörmek",
+     "en": "to foresee"
+    },
+    {
+     "tr": "sorumluluk",
+     "en": "responsibility"
+    },
+    {
+     "tr": "etik",
+     "en": "ethics"
+    },
+    {
+     "tr": "geliştirmek",
+     "en": "to develop"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Yapay zekâ ve gelecek",
+    "en": "Artificial intelligence and the future"
+   },
+   "text": "Yapay zekânın önümüzdeki on yılda hayatımızı köklü biçimde değiştirmesi büyük olasılıkla kaçınılmazdır. Tıpta hastalıkların daha erken saptanabileceği, ulaşımda kazaların azalabileceği, eğitimde her öğrencinin kendi hızında ilerleyebileceği öngörülmektedir.\nAncak her ilerlemenin bir bedeli olabilir. Bazı mesleklerin ortadan kalkması muhtemeldir; kimi uzmanlar, rutin işlerin büyük bölümünün otomasyona devredilmesi ihtimalinin yüksek olduğunu söylemektedir. Veri gizliliği ve algoritmaların taşıyabileceği önyargılar da ciddi tartışma konularıdır.\nDolayısıyla asıl soru, yapay zekânın neler yapabileceği değil, bizim ondan neler yapmasını isteyeceğimizdir. Teknoloji yalnızca araçtır; araçların hayra mı şerre mi kullanılacağına insan karar verecektir. Bu nedenle etik kuralların, denetim mekanizmalarının ve eğitimin teknolojiyle birlikte geliştirilmesi gerekmektedir.",
+   "translation": {
+    "en": "It is most likely unavoidable that artificial intelligence will change our lives fundamentally over the next ten years. It is foreseen that in medicine diseases could be detected earlier, in transport accidents could decrease and in education every student could progress at their own pace.\nBut every advance may carry a price. It is probable that some professions will disappear. Some experts say there is a high chance that a large part of routine jobs will be handed over to automation. Data privacy and the biases algorithms may carry are also serious subjects of debate.\nTherefore the real question is not what artificial intelligence will be able to do but what we will want it to do. Technology is only a tool and humans will decide whether tools are used for good or ill. For this reason ethical rules, control mechanisms and education need to be developed together with technology."
+   },
+   "glossary": [
+    {
+     "tr": "köklü",
+     "en": "fundamental"
+    },
+    {
+     "tr": "kaçınılmaz",
+     "en": "unavoidable"
+    },
+    {
+     "tr": "saptamak",
+     "en": "to detect"
+    },
+    {
+     "tr": "öngörmek",
+     "en": "to foresee"
+    },
+    {
+     "tr": "bedel",
+     "en": "price"
+    },
+    {
+     "tr": "devretmek",
+     "en": "to hand over"
+    },
+    {
+     "tr": "mekanizma",
+     "en": "mechanism"
+    },
+    {
+     "tr": "hayır",
+     "en": "good"
+    },
+    {
+     "tr": "şer",
+     "en": "evil, ill"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Metne göre yapay zekâ tıpta ne sağlayabilir?",
+      "en": "According to the text, what could AI provide in medicine?"
+     },
+     "options": [
+      "Hastalıkların daha erken saptanması",
+      "Doktorsuz hastaneler",
+      "Ücretsiz ilaç"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Metinde hangi risk belirtiliyor?",
+      "en": "Which risk is mentioned in the text?"
+     },
+     "options": [
+      "Bazı mesleklerin ortadan kalkması",
+      "Elektriğin kesilmesi",
+      "Telefonların pahalanması"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Metne göre asıl soru yapay zekânın ne yapabileceğidir.",
+      "en": "According to the text, the real question is what AI can do."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yazar sonuçta neyi öneriyor?",
+      "en": "What does the author finally recommend?"
+     },
+     "options": [
+      "Etik ve denetimin teknolojiyle birlikte geliştirilmesini",
+      "Teknolojiyi yasaklamayı",
+      "Hiçbir şey yapmamayı"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Probability and prediction"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Adverbs of probability"
+     },
+     "explanation": {
+      "en": "kesinlikle (certainly), büyük olasılıkla (most likely), muhtemelen (probably), belki (perhaps), herhâlde (presumably), olasılıkla (probably, formal)."
+     },
+     "examples": [
+      {
+       "tr": "Muhtemelen yarın yağmur yağacak.",
+       "en": "It will probably rain tomorrow."
+      },
+      {
+       "tr": "Büyük olasılıkla toplantı ertelenecek.",
+       "en": "The meeting will most likely be postponed."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)AbIlIr: possibility"
+     },
+     "explanation": {
+      "en": "Verb stem + -ebilir / -abilir. Can also be added to the passive: saptanabilir (can be detected). Negative: -mAyAbIlIr."
+     },
+     "examples": [
+      {
+       "tr": "Kazalar azalabilir.",
+       "en": "Accidents may decrease."
+      },
+      {
+       "tr": "Hastalıklar erken saptanabilir.",
+       "en": "Diseases can be detected early."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mA ihtimali / olasılığı"
+     },
+     "explanation": {
+      "en": "Verbal noun + possessive + ihtimali / olasılığı + yüksek / düşük / var. 'The possibility that …'."
+     },
+     "examples": [
+      {
+       "tr": "Yağmur yağma ihtimali yüksek.",
+       "en": "The chance of rain is high."
+      },
+      {
+       "tr": "Bu mesleğin ortadan kalkma olasılığı düşüktür.",
+       "en": "The likelihood of this job disappearing is low."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Hedging"
+     },
+     "explanation": {
+      "en": "… söylenebilir (it can be said), … öngörülmektedir (it is foreseen), … gibi görünmektedir (it seems that). These soften claims in academic writing."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: prediction"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "___ yarın hava açacak.",
+     "options": [
+      "Dün",
+      "Muhtemelen",
+      "Hiçbir zaman"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu işin başarılı ol___ ihtimali yüksek.",
+     "options": [
+      "yor",
+      "ma",
+      "dığı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yapay zekâ birçok sorunu çöz___.",
+     "options": [
+      "düm",
+      "ümseyebilir",
+      "ebilir"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sonuçlar yarın açıklan___.",
+     "options": [
+      "sa",
+      "abilir",
+      "mış"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu iddiayı tek başına kanıtlamak ___ zordur.",
+     "options": [
+      "muhtemelen",
+      "herhâlde",
+      "oldukça"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "___ bu yıl da büyüme devam edecek.",
+     "options": [
+      "Çünkü",
+      "Büyük olasılıkla",
+      "Ne zaman"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'It is likely that some jobs will disappear.'"
+     },
+     "words": [
+      "bazı",
+      "ortadan",
+      "muhtemeldir",
+      "kalkması",
+      "mesleklerin"
+     ],
+     "answer": "Bazı mesleklerin ortadan kalkması muhtemeldir."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Yapay zekâ"
+     },
+     "audioFile": "media/c1-u02-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk on artificial intelligence. No transcript is available. Before listening, ask for the student's views. After listening, ask which claims need evidence and which are predictions. Treat predictions critically."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk on artificial intelligence. Note three benefits and three risks. Mark which statements are facts and which are predictions."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Machine or human?"
+   },
+   "task": {
+    "en": "Take a position on this: 'In the future, teachers will be replaced by machines.' Use probability expressions, -(y)AbIlIr and a balanced conclusion."
+   },
+   "live": {
+    "en": "Take the other side. Ask: 'Bunun ihtimali ne kadar?'. Check hedging and register."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "Öğretmenlerin yerini makineler alabilir mi?",
+     "modelAnswer": "Bazı görevlerini üstlenebilirler ama bence tamamen yerini almaları pek olası değil."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Neden olası değil?",
+     "modelAnswer": "Çünkü öğrenmek yalnızca bilgi aktarmak değildir. İnsan ilişkisi, motivasyon ve örnek olmak da gerekir."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Peki yapay zekâdan nasıl yararlanılabilir?",
+     "modelAnswer": "Ödev düzeltmek ve kişiselleştirilmiş alıştırmalar hazırlamak gibi işlerde büyük yardım sağlayabilir."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "An opinion essay"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an essay (14–16 sentences): 'Teknolojinin Faydaları ve Zararları'. Use probability expressions, -(y)AbIlIr, -dIkçA and -(y)ArAk. Finish with a balanced conclusion."
+   },
+   "modelAnswer": "Teknoloji günlük hayatımızı büyük ölçüde kolaylaştırmıştır. Hastalıklar daha erken saptanabilmekte, uzak insanlar birbirini görebilmektedir. Ancak teknoloji geliştikçe mahremiyet sorunları da artmaktadır. Muhtemelen önümüzdeki yıllarda bazı meslekler ortadan kalkacaktır. Bu nedenle bireylerin ve devletlerin hazırlıklı olması gerekir. Sonuç olarak teknoloji bir araçtır; onu iyiye ya da kötüye kullanmak bize bağlıdır.",
+   "selfCheckList": [
+    {
+     "en": "I used probability expressions."
+    },
+    {
+     "en": "I used -(y)AbIlIr and -dIkçA."
+    },
+    {
+     "en": "My conclusion was balanced."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Choose one technology you use daily. Write 8 sentences: how it changed your life, what risks it carries, and what will probably happen next."
+   }
+  }
+ ]
+}

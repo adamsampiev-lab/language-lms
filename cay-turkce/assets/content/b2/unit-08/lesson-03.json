@@ -1,0 +1,488 @@
+{
+ "id": "b2-u08-l03",
+ "level": "B2",
+ "unit": 8,
+ "lesson": 3,
+ "title": {
+  "tr": "Damdan düştüm",
+  "en": "I fell off the roof"
+ },
+ "grammarFocus": [
+  "-(y)A gel-: for a long time",
+  "B2 review",
+  "proverbs and humour"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What is the funniest thing that ever happened to you?"
+    },
+    {
+     "en": "Do you have a proverb about neighbours in your language?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Teach 'Gülme komşuna, gelir başına' (Don't laugh at your neighbour, it will happen to you)."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "fıkra",
+     "en": "joke, anecdote"
+    },
+    {
+     "tr": "gülünç",
+     "en": "funny, ridiculous"
+    },
+    {
+     "tr": "komik",
+     "en": "funny"
+    },
+    {
+     "tr": "espri",
+     "en": "joke, wit"
+    },
+    {
+     "tr": "alay etmek",
+     "en": "to mock"
+    },
+    {
+     "tr": "atasözü",
+     "en": "proverb"
+    },
+    {
+     "tr": "söz",
+     "en": "saying"
+    },
+    {
+     "tr": "ibret",
+     "en": "lesson, example"
+    },
+    {
+     "tr": "âdet",
+     "en": "custom"
+    },
+    {
+     "tr": "gelenek",
+     "en": "tradition"
+    },
+    {
+     "tr": "misafirlik",
+     "en": "visit"
+    },
+    {
+     "tr": "konuk ağırlamak",
+     "en": "to host guests"
+    },
+    {
+     "tr": "yatak",
+     "en": "bed"
+    },
+    {
+     "tr": "ev sahibi olmak",
+     "en": "to be a host"
+    },
+    {
+     "tr": "ağırlama",
+     "en": "hosting"
+    },
+    {
+     "tr": "ters gitmek",
+     "en": "to go wrong"
+    },
+    {
+     "tr": "telaş",
+     "en": "rush"
+    },
+    {
+     "tr": "kurtulmak",
+     "en": "to escape"
+    },
+    {
+     "tr": "ömür boyu",
+     "en": "for a lifetime"
+    },
+    {
+     "tr": "bir şeye alışmak",
+     "en": "to get used to"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Damdan düştüm",
+    "en": "I fell off the roof"
+   },
+   "text": "Bir gün Hatice Nine'nin köyünde Ahmet Efendi evinin damını tamir ediyordu. Birden ayağı kaydı ve dam kenarından aşağı yuvarlandı. Neyse ki aşağıda samanlık vardı; hiçbir yeri incinmedi, ama o ana kadar yirmi yıldır dam tamiri yapa yapa geldiği hâlde ilk kez düşüyordu.\nKomşular koşup geldiler. Biri gülmeye başladı: \"Ahmet Efendi, sen yirmi yıldır damdan düşmez miydin?\" Ahmet Efendi yerde yatarak cevap verdi: \"Düşmeyen düştü! Gülme komşuna, gelir başına.\"\nÜç ay sonra gülen komşunun ineği kaçtı ve ahırdan çıkıp bütün köyün bahçesini yedi. Ahmet Efendi komşusuna bakıp kaldı. Sonra ağır ağır yaklaştı ve çok sakin bir sesle şöyle dedi: \"Damdan düşenin hâlinden damdan düşen anlar.\"\nKöyde bu söz hâlâ söylenir. Ve her gülünç bir olaydan sonra yaşlılar ibret olsun diye aynı şeyi tekrarlar: \"Gülme komşuna.\"",
+   "translation": {
+    "en": "One day in Hatice Nine's village, Ahmet Efendi was repairing his roof. Suddenly his foot slipped and he rolled off the roof's edge. Luckily there was a haystack below; he wasn't hurt anywhere, but he had been repairing roofs for twenty years, and this was the first time he'd fallen.\nThe neighbours came running. One started laughing: \"Ahmet Efendi, haven't you not fallen off a roof for twenty years?\" Lying on the ground, Ahmet Efendi replied: \"The one who never fell, fell! Don't laugh at your neighbour; it will happen to you.\"\nThree months later the laughing neighbour's cow escaped, left the barn and ate the whole village's gardens. Ahmet Efendi stood staring at his neighbour. Then he slowly approached and said in a very calm voice: \"Only someone who has fallen off a roof understands someone who has fallen off a roof.\"\nThis saying is still told in the village. And after every funny incident the elders repeat the same thing as a lesson: \"Don't laugh at your neighbour.\""
+   },
+   "glossary": [
+    {
+     "tr": "dam",
+     "en": "flat roof"
+    },
+    {
+     "tr": "ayağı kaymak",
+     "en": "to slip"
+    },
+    {
+     "tr": "yuvarlanmak",
+     "en": "to roll"
+    },
+    {
+     "tr": "samanlık",
+     "en": "haystack"
+    },
+    {
+     "tr": "incinmek",
+     "en": "to be hurt"
+    },
+    {
+     "tr": "ahır",
+     "en": "barn"
+    },
+    {
+     "tr": "inek",
+     "en": "cow"
+    },
+    {
+     "tr": "ağır ağır",
+     "en": "slowly"
+    },
+    {
+     "tr": "yaklaşmak",
+     "en": "to approach"
+    },
+    {
+     "tr": "ibret olsun",
+     "en": "let it be a lesson"
+    },
+    {
+     "tr": "tekrarlamak",
+     "en": "to repeat"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ahmet Efendi ne yapıyordu?",
+      "en": "What was Ahmet Efendi doing?"
+     },
+     "options": [
+      "Evinin damını tamir ediyordu",
+      "Ahıra gidiyordu",
+      "Çay içiyordu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Neden incinmedi?",
+      "en": "Why wasn't he hurt?"
+     },
+     "options": [
+      "Aşağıda samanlık vardı",
+      "Çok hafifti",
+      "Ağaca tutundu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Gülen komşuya üç ay sonra ne oldu?",
+      "en": "What happened to the laughing neighbour three months later?"
+     },
+     "options": [
+      "İneği kaçtı",
+      "Evi yandı",
+      "Hasta oldu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ahmet Efendi komşusuna bağırdı.",
+      "en": "Ahmet Efendi shouted at his neighbour."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "-(y)A gel- and B2 review"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)A gel-: have been … for a long time"
+     },
+     "explanation": {
+      "en": "Verb stem + -a / -e + gel-: a long-lasting process that has been going on until now, often with 'yıllardır / hep'."
+     },
+     "table": [
+      [
+       "verb",
+       "compound",
+       "meaning"
+      ],
+      [
+       "yap-",
+       "yapagelmek",
+       "to have been doing"
+      ],
+      [
+       "yaşa-",
+       "yaşagelmek",
+       "to have lived on"
+      ],
+      [
+       "sür-",
+       "süregelmek",
+       "to continue"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Yirmi yıldır dam tamiri yapa yapa geldi.",
+       "en": "He's been repairing roofs for twenty years."
+      },
+      {
+       "tr": "Bu gelenek yüzyıllardır süregelmiştir.",
+       "en": "This tradition has continued for centuries."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)A -(y)A: while doing repeatedly"
+     },
+     "explanation": {
+      "en": "The doubled form -a -a means 'by doing repeatedly' or 'while ongoing'. It often combines with -a gel-."
+     },
+     "examples": [
+      {
+       "tr": "Yapa yapa öğrendi.",
+       "en": "He learned by doing."
+      },
+      {
+       "tr": "Düşe kalka yürümeyi öğrendi.",
+       "en": "She learned to walk, falling and getting up."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "B2 grammar in one place"
+     },
+     "explanation": {
+      "en": "Past forms (-acaktı, -ardı, -mıştı), time clauses (-dığında, -ana kadar, -dıkça, -ar -maz), reported speech, reasons (-dığı için), contrast (-masına rağmen, -dığı hâlde), conditions (-dığı takdirde, -ması durumunda), instead (-mak yerine, -maktansa), voices and aspect verbs (-iver-, -ip dur-, -ayaz-, -a kal-, -a gel-)."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: B2 review"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bu gelenek yüzyıllardır sür___.",
+     "options": [
+      "egelmiştir",
+      "ince",
+      "edir"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yap___ yapa öğrendi.",
+     "options": [
+      "a",
+      "ınca",
+      "ıp"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hâlâ yemek yap___ geliyor.",
+     "options": [
+      "ınca",
+      "a",
+      "ıp"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gülme ___, gelir başına.",
+     "options": [
+      "komşuna",
+      "ineğe",
+      "atasözüne"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çok sevinince ağla___. (suddenly)",
+     "options": [
+      "yazdı",
+      "yıverdi",
+      "yıp kaldı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Merdivende düş___ kurtuldu. (almost)",
+     "options": [
+      "ünce",
+      "edur",
+      "eyazdı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kendisi de düşmüş, bu yüzden: 'Damdan düşenin hâlinden damdan düşen ___.'",
+     "options": [
+      "anlatır",
+      "anlar",
+      "söyler"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'This tradition has continued for centuries.'"
+     },
+     "words": [
+      "yüzyıllardır",
+      "Bu",
+      "süregelmiştir",
+      "gelenek"
+     ],
+     "answer": "Bu gelenek yüzyıllardır süregelmiştir."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Avrupalı öğrenciler Türk kültürünü öğreniyor"
+     },
+     "audioFile": "media/b2-u08-l03-t1.mp3"
+    },
+    {
+     "title": {
+      "tr": "Damdan düştüm"
+     },
+     "audioFile": "media/b2-u08-l03-t2.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Track 1: a report about European students on a project about Turkish culture and village hospitality (the book asks about the project's aim and who came). Track 2: the story of 'Damdan düştüm'. No transcripts are available. Ask the student to summarise the first in three sentences and retell the second with the aspect verbs from this unit."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a report about European students learning about Turkish culture and to the story 'Damdan düştüm'. Note the aim of the project and the lesson of the story."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "B2 final: My cultural story"
+   },
+   "task": {
+    "en": "Tell your tutor a story about a time you hosted or were a guest in another culture. Include at least eight different structures from the B2 level (past forms, time clauses, reported speech, reasons, contrast, conditions, instead, aspect verbs)."
+   },
+   "live": {
+    "en": "This is the final B2 speaking task. Listen for 3–4 minutes without interrupting. Then give feedback on the three best sentences and one structure to improve."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "pilar",
+     "tr": "Bir misafirlik hikâyesi anlat.",
+     "modelAnswer": "Geçen yıl Mardin'de bir ailenin evinde kaldım. Kapıdan girer girmez bana su, sonra Türk kahvesi ikram ettiler."
+    },
+    {
+     "speaker": "pilar",
+     "tr": "Zor bir an oldu mu?",
+     "modelAnswer": "Çok yediğim için doydum dediğim hâlde tabağımı doldurmaya devam ettiler. Sonunda gülüp kaldım."
+    },
+    {
+     "speaker": "pilar",
+     "tr": "Bu deneyimden ne öğrendin?",
+     "modelAnswer": "Misafirperverliğin sadece yemek ikram etmek olmadığını, sohbet etmek ve zaman ayırmak olduğunu öğrendim."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "B2 final: A cultural story"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write your final B2 text (15–20 sentences): a story about hospitality, a tradition or a cultural misunderstanding. Use as many B2 structures as you can: past forms, time clauses, reported speech, reasons, contrast, conditions, instead of, and aspect verbs."
+   },
+   "modelAnswer": "Geçen yıl bir arkadaşımın düğününe Mardin'e gittim. Düğün evine girer girmez bana bir bardak su ikram edildi. Su içerken evin sahibi, düğünün üç gün süreceğini söyledi. Ben bir gece kalacağım hâlde üç gün kalmaya ikna edildim! Ertesi gün kına gecesinde dans ettirildim ve bütün gece kahkaha attım. Yorgun olmama rağmen sabahlara kadar sohbet ettik. Ayrılacağım sırada gelinin annesi bana bir telkâri yüzük hediye etti. Ağlayayazdım. Bu deneyimden sonra bir şeyi anladım: Misafirperverlik, sadece kapıyı açmak değil, kalbi açmaktır. Yaşadığım sürece o üç günü unutmayacağım.",
+   "selfCheckList": [
+    {
+     "en": "I used at least eight different B2 structures."
+    },
+    {
+     "en": "I wrote at least 15 sentences."
+    },
+    {
+     "en": "My story has an introduction, a main event and a conclusion."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Congratulations on finishing B2! Choose one structure from each unit and write one sentence with it. Read them aloud."
+   }
+  }
+ ]
+}

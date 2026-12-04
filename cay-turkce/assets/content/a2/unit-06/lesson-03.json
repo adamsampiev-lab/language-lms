@@ -1,0 +1,713 @@
+{
+ "id": "a2-u06-l03",
+ "level": "A2",
+ "unit": 6,
+ "lesson": 3,
+ "title": {
+  "tr": "Gülelim, eğlenelim",
+  "en": "Let's laugh and have fun"
+ },
+ "grammarFocus": [
+  "-(y)Abil review",
+  "-mIş in jokes (review)",
+  "telling a funny story"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What makes you laugh? A comedian, a film, a friend?"
+    },
+    {
+     "en": "Do you know any funny stories or jokes from your country?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Introduce Nasreddin Hoca if the student doesn't know him: a folk character from the 13th century, famous for clever, funny stories."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "fıkra",
+     "en": "joke, funny anecdote"
+    },
+    {
+     "tr": "şaka",
+     "en": "joke, prank"
+    },
+    {
+     "tr": "komedyen",
+     "en": "comedian"
+    },
+    {
+     "tr": "gülmek",
+     "en": "to laugh"
+    },
+    {
+     "tr": "güldürmek",
+     "en": "to make laugh"
+    },
+    {
+     "tr": "kahkaha",
+     "en": "loud laughter"
+    },
+    {
+     "tr": "espri",
+     "en": "witty remark"
+    },
+    {
+     "tr": "komik",
+     "en": "funny"
+    },
+    {
+     "tr": "akıllı",
+     "en": "clever"
+    },
+    {
+     "tr": "saf",
+     "en": "naive"
+    },
+    {
+     "tr": "komşu",
+     "en": "neighbour"
+    },
+    {
+     "tr": "kazan",
+     "en": "large pot"
+    },
+    {
+     "tr": "ödünç vermek",
+     "en": "to lend"
+    },
+    {
+     "tr": "geri vermek",
+     "en": "to give back"
+    },
+    {
+     "tr": "doğurmak",
+     "en": "to give birth"
+    },
+    {
+     "tr": "ölmek",
+     "en": "to die"
+    },
+    {
+     "tr": "inanmak",
+     "en": "to believe"
+    },
+    {
+     "tr": "şaşırmak",
+     "en": "to be surprised"
+    },
+    {
+     "tr": "sonunda",
+     "en": "in the end"
+    },
+    {
+     "tr": "hikâye anlatmak",
+     "en": "to tell a story"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Murat Bey'in fıkrası",
+    "en": "Murat Bey's joke"
+   },
+   "setting": {
+    "en": "Saturday evening. Elif is visiting from Eskişehir. Everyone is at the tea garden and Murat Bey wants to tell a joke."
+   },
+   "lines": [
+    {
+     "speaker": "murat",
+     "tr": "Size bir Nasreddin Hoca fıkrası anlatabilir miyim?",
+     "en": "May I tell you a Nasreddin Hoca joke?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Yine mi? Bütün fıkralarınızı biliyorum!",
+     "en": "Again? I know all your jokes!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bunu bilemezsin, yeni öğrendim!",
+     "en": "You can't know this one, I just learned it!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Anlatın, anlatın! Ben Nasreddin Hoca'yı çok seviyorum.",
+     "en": "Tell it, tell it! I love Nasreddin Hoca."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bir gün Hoca komşusundan bir kazan istemiş…",
+     "en": "One day the Hoca asked his neighbour for a pot…"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Kazan ne demek?",
+     "en": "What does 'kazan' mean?"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Çok büyük bir tencere.",
+     "en": "A very big pot."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Lütfen sözümü kesmeyin! Gülemezsiniz sonra!",
+     "en": "Please don't interrupt me! You won't be able to laugh afterwards!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Tamam, tamam. Sustuk.",
+     "en": "OK, OK. We're quiet."
+    },
+    {
+     "speaker": "murat",
+     "tr": "… ve sonunda Hoca \"Kazanın doğurduğuna inandın, öldüğüne neden inanmıyorsun?\" demiş.",
+     "en": "… and in the end the Hoca said, \"You believed the pot gave birth, so why don't you believe it died?\""
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ha ha ha! Çok akıllıca!",
+     "en": "Ha ha ha! Very clever!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Tamam, itiraf ediyorum. Bu fıkrayı bilmiyordum!",
+     "en": "OK, I admit it. I didn't know this joke!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey ne anlatmak istiyor?",
+      "en": "What does Murat Bey want to tell?"
+     },
+     "options": [
+      "Bir masal",
+      "Bir fıkra",
+      "Bir haber"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kazan ne demek?",
+      "en": "What does 'kazan' mean?"
+     },
+     "options": [
+      "Çok büyük bir tencere",
+      "Bir bardak",
+      "Bir kedi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey konuşurken herkes sözünü kesiyor.",
+      "en": "Everyone interrupts Murat Bey while he's talking."
+     },
+     "answer": true,
+     "feedback": {
+      "en": "Sofia asks a question, and he asks them not to interrupt."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif sonunda ne itiraf ediyor?",
+      "en": "What does Elif admit in the end?"
+     },
+     "options": [
+      "Fıkrayı bilmediğini",
+      "Fıkrayı sevmediğini",
+      "Çok yorgun olduğunu"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Telling a funny story"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Use -mış for the story"
+     },
+     "explanation": {
+      "en": "Jokes and folk stories use -mış (Unit 1): you didn't see it, it's a story. The punchline is often a quote with demiş (he said)."
+     },
+     "examples": [
+      {
+       "tr": "Bir gün Hoca komşusundan bir kazan istemiş.",
+       "en": "One day the Hoca asked his neighbour for a pot."
+      },
+      {
+       "tr": "Hoca \"…\" demiş.",
+       "en": "The Hoca said \"…\"."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Story linkers"
+     },
+     "explanation": {
+      "en": "Use these to keep the story moving."
+     },
+     "table": [
+      [
+       "linker",
+       "meaning"
+      ],
+      [
+       "bir gün",
+       "one day"
+      ],
+      [
+       "sonra",
+       "then"
+      ],
+      [
+       "birkaç gün sonra",
+       "a few days later"
+      ],
+      [
+       "ama",
+       "but"
+      ],
+      [
+       "bunun üzerine",
+       "upon this"
+      ],
+      [
+       "sonunda",
+       "in the end"
+      ]
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)Abil in stories"
+     },
+     "explanation": {
+      "en": "Characters can / can't do things: this often creates the joke."
+     },
+     "examples": [
+      {
+       "tr": "Komşu kazanını geri alamamış.",
+       "en": "The neighbour couldn't get his pot back."
+      },
+      {
+       "tr": "Hoca mektubu okuyamamış.",
+       "en": "The Hoca couldn't read the letter."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: storytelling"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Bir gün Hoca pazara git___.",
+     "options": [
+      "mış",
+      "miş",
+      "muş"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Komşu çok şaşır___.",
+     "options": [
+      "mış",
+      "muş",
+      "miş"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Komşu kazanını geri al___.",
+     "options": [
+      "ememiş",
+      "abilmiş mi",
+      "amamış"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Birkaç gün ___ Hoca kazanı geri getirmiş.",
+     "options": [
+      "sonra",
+      "önce",
+      "kadar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hoca: \"Kazan doğurdu\" de___.",
+     "options": [
+      "müş",
+      "mış",
+      "miş"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Fıkra çok komikti. Hepimiz çok gül___.",
+     "options": [
+      "dük",
+      "dik",
+      "tük"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Murat Bey çok güzel fıkra anlat___.",
+     "options": [
+      "amaz",
+      "ebilir",
+      "abilir"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'In the end the neighbour couldn't say anything.'"
+     },
+     "words": [
+      "bir şey",
+      "Sonunda",
+      "diyememiş",
+      "komşu"
+     ],
+     "answer": "Sonunda komşu bir şey diyememiş."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir fıkra"
+     },
+     "audioFile": "media/a2-u06-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A short Nasreddin Hoca story about a letter. Ask the student to explain the punchline in their own words."
+   },
+   "selfStudyNote": {
+    "en": "Listen to the story and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Adam Hoca'dan ne istiyor?",
+      "en": "What does the man want from the Hoca?"
+     },
+     "options": [
+      "Mektubu okumasını",
+      "Para",
+      "Kazan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Hoca mektubu okuyabildi.",
+      "en": "The Hoca was able to read the letter."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "The handwriting was messy and he couldn't read it."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hoca sonunda ne yapıyor?",
+      "en": "What does the Hoca do in the end?"
+     },
+     "options": [
+      "Kavuğunu adamın başına koyuyor.",
+      "Mektubu yırtıyor.",
+      "Evine gidiyor."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Kazan doğurdu",
+    "en": "The pot gave birth"
+   },
+   "text": "Bir gün Nasreddin Hoca komşusundan büyük bir kazan ödünç almış. Birkaç gün sonra kazanı geri götürmüş. Ama kazanın içinde küçük bir tencere varmış. Komşu şaşırmış: \"Hocam, bu tencere ne?\" Hoca gülümsemiş: \"Kazanın doğurdu!\" Komşu çok sevinmiş ve tencereyi almış. Birkaç hafta sonra Hoca kazanı tekrar istemiş. Komşu hemen vermiş. Ama bu sefer Hoca kazanı hiç geri getirmemiş. Komşu sonunda Hoca'nın kapısını çalmış: \"Hocam, kazanım nerede?\" Hoca üzgün üzgün cevap vermiş: \"Başın sağ olsun, kazanın öldü.\" Komşu kızmış: \"Kazan ölür mü hiç?\" Hoca da demiş ki: \"Doğurduğuna inandın da öldüğüne neden inanmıyorsun?\"",
+   "translation": {
+    "en": "One day Nasreddin Hoca borrowed a big pot from his neighbour. A few days later he took the pot back. But there was a small pan inside the pot. The neighbour was surprised: \"Hoca, what's this pan?\" The Hoca smiled: \"Your pot gave birth!\" The neighbour was very happy and took the pan. A few weeks later the Hoca asked for the pot again. The neighbour gave it straight away. But this time the Hoca never brought the pot back. In the end the neighbour knocked on the Hoca's door: \"Hoca, where is my pot?\" The Hoca answered sadly: \"My condolences, your pot died.\" The neighbour got angry: \"Can a pot die?\" And the Hoca said: \"You believed it gave birth, so why don't you believe it died?\""
+   },
+   "glossary": [
+    {
+     "tr": "ödünç almak",
+     "en": "to borrow"
+    },
+    {
+     "tr": "geri götürmek",
+     "en": "to take back"
+    },
+    {
+     "tr": "tencere",
+     "en": "pan, small pot"
+    },
+    {
+     "tr": "gülümsemek",
+     "en": "to smile"
+    },
+    {
+     "tr": "sevinmek",
+     "en": "to be glad"
+    },
+    {
+     "tr": "bu sefer",
+     "en": "this time"
+    },
+    {
+     "tr": "kapıyı çalmak",
+     "en": "to knock on the door"
+    },
+    {
+     "tr": "Başın sağ olsun.",
+     "en": "My condolences."
+    },
+    {
+     "tr": "kızmak",
+     "en": "to get angry"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hoca kazanı ilk kez geri getirdiğinde içinde ne varmış?",
+      "en": "When the Hoca first brought the pot back, what was inside?"
+     },
+     "options": [
+      "Küçük bir tencere",
+      "Yemek",
+      "Para"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Komşu tencereyi görünce ne yapmış?",
+      "en": "What did the neighbour do when he saw the pan?"
+     },
+     "options": [
+      "Kızmış",
+      "Sevinip almış",
+      "Hoca'ya geri vermiş"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "İkinci sefer Hoca kazanı hemen geri getirmiş.",
+      "en": "The second time, the Hoca brought the pot back immediately."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Fıkranın sonunda Hoca ne söylüyor?",
+      "en": "What does the Hoca say at the end of the story?"
+     },
+     "options": [
+      "Kazanın öldü.",
+      "Kazanın kayboldu.",
+      "Kazanın kırıldı."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Retell the story"
+   },
+   "task": {
+    "en": "Retell 'Kazan doğurdu' in your own words. Use -mış, story linkers and at least one -(y)ama-."
+   },
+   "live": {
+    "en": "Tutor listens and asks 'Sonra ne olmuş?' to keep the student going. Then the student tells a funny story from their own culture."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "murat",
+     "tr": "Bir gün ne olmuş?",
+     "modelAnswer": "Bir gün Hoca komşusundan bir kazan ödünç almış."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Kazanı geri götürünce ne olmuş?",
+     "modelAnswer": "Kazanın içinde küçük bir tencere varmış. Hoca 'Kazanın doğurdu' demiş."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Sonra?",
+     "modelAnswer": "Birkaç hafta sonra Hoca kazanı tekrar almış ama geri getirmemiş."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Sonunda ne olmuş?",
+     "modelAnswer": "Hoca 'Kazanın öldü' demiş. Komşu itiraz edememiş, çünkü doğurduğuna inanmış!"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A funny story"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short funny story (7–9 sentences): a joke from your country, or something funny that happened to you or a friend. Use -mış (if you heard it) or -dı (if it happened to you), and at least one -(y)abil / -(y)ama form."
+   },
+   "modelAnswer": "Bir gün arkadaşım Ben Türkiye'de bir lokantaya gitmiş. Türkçesi çok azmış. Menüyü okuyamamış ve rastgele bir yemek göstermiş. Garson gülümseyip gitmiş. Biraz sonra masaya kocaman bir tabak işkembe çorbası gelmiş! Ben şaşırmış ama yemiş. Sonunda bu çorbayı çok sevmiş. Şimdi her hafta işkembe çorbası içebiliyor!",
+   "selfCheckList": [
+    {
+     "en": "I used -mış or -dı consistently."
+    },
+    {
+     "en": "I used story linkers (bir gün, sonra, sonunda)."
+    },
+    {
+     "en": "I used -(y)abil- or -(y)ama- once."
+    },
+    {
+     "en": "My story has a funny ending."
+    }
+   ]
+  },
+  {
+   "type": "unitReview",
+   "title": {
+    "en": "Unit 6 review: match the halves"
+   },
+   "check": "automatic",
+   "style": "matching",
+   "pairs": [
+    [
+     "Çaysız",
+     "yaşayamam."
+    ],
+    [
+     "Oturabilir",
+     "miyim?"
+    ],
+    [
+     "Yarın yağmur",
+     "yağabilir."
+    ],
+    [
+     "Bu akşam gelemeyebilirim.",
+     "Çok yorgunum."
+    ],
+    [
+     "Başın sağ olsun.",
+     "My condolences."
+    ],
+    [
+     "Sevgili Elif,",
+     "Sevgilerle, Tom"
+    ],
+    [
+     "Kazanın doğurduğuna inandın da",
+     "öldüğüne neden inanmıyorsun?"
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find another Nasreddin Hoca story (in Turkish or English). Prepare to tell it in Turkish in 5–6 sentences next lesson."
+   }
+  }
+ ]
+}

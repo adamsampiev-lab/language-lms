@@ -1,0 +1,740 @@
+{
+ "id": "a2-u02-l01",
+ "level": "A2",
+ "unit": 2,
+ "lesson": 1,
+ "title": {
+  "tr": "Hapşu! Çok yaşa!",
+  "en": "Atchoo! Bless you!"
+ },
+ "grammarFocus": [
+  "intensified adjectives (bembeyaz, sapsarı)",
+  "health words",
+  "-mAlI review"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What do you do when you have a cold?"
+    },
+    {
+     "en": "Do you have a home remedy from your country (tea, soup, honey…)?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Collect the student's home remedies and say them in Turkish together."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "hasta",
+     "en": "ill"
+    },
+    {
+     "tr": "hastalık",
+     "en": "illness"
+    },
+    {
+     "tr": "grip",
+     "en": "flu"
+    },
+    {
+     "tr": "nezle",
+     "en": "a cold"
+    },
+    {
+     "tr": "öksürmek",
+     "en": "to cough"
+    },
+    {
+     "tr": "hapşırmak",
+     "en": "to sneeze"
+    },
+    {
+     "tr": "Çok yaşa!",
+     "en": "Bless you!"
+    },
+    {
+     "tr": "Sen de gör!",
+     "en": "Thanks! (reply to 'Çok yaşa!')"
+    },
+    {
+     "tr": "ateş",
+     "en": "fever"
+    },
+    {
+     "tr": "baş ağrısı",
+     "en": "headache"
+    },
+    {
+     "tr": "boğaz ağrısı",
+     "en": "sore throat"
+    },
+    {
+     "tr": "burun akıntısı",
+     "en": "runny nose"
+    },
+    {
+     "tr": "ilaç",
+     "en": "medicine"
+    },
+    {
+     "tr": "eczane",
+     "en": "pharmacy"
+    },
+    {
+     "tr": "ıhlamur",
+     "en": "linden tea"
+    },
+    {
+     "tr": "bal",
+     "en": "honey"
+    },
+    {
+     "tr": "dinlenmek",
+     "en": "to rest"
+    },
+    {
+     "tr": "Geçmiş olsun!",
+     "en": "Get well soon!"
+    },
+    {
+     "tr": "yorgunluk",
+     "en": "tiredness"
+    },
+    {
+     "tr": "bahar",
+     "en": "spring"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Murat Bey hasta",
+    "en": "Murat Bey is ill"
+   },
+   "setting": {
+    "en": "A rainy spring morning. Murat Bey is behind the counter with a red nose. Elif comes in."
+   },
+   "lines": [
+    {
+     "speaker": "murat",
+     "tr": "Hapşu!",
+     "en": "Atchoo!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Çok yaşa, Murat Bey!",
+     "en": "Bless you, Murat Bey!"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Sen de gör, kızım. Hapşu!",
+     "en": "Thank you, dear. Atchoo!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Geçmiş olsun! Yüzünüz bembeyaz. Ateşiniz var mı?",
+     "en": "Get well soon! Your face is completely white. Do you have a fever?"
+    },
+    {
+     "speaker": "murat",
+     "tr": "Biraz var galiba. Başım da ağrıyor. Bu bahar beni yine yakaladı!",
+     "en": "A little, I think. My head hurts too. Spring caught me again!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Bugün evde dinlenmelisiniz. Ben buradayım.",
+     "en": "You should rest at home today. I'm here."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Olmaz! Bugün cumartesi, bahçe çok kalabalık olacak.",
+     "en": "No way! It's Saturday today, the garden will be packed."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Murat Bey, burnunuz kıpkırmızı. Müşterilere de hastalık bulaştırırsınız.",
+     "en": "Murat Bey, your nose is bright red. You'll pass the illness to the customers too."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Haklısın. Peki, ama önce bir ıhlamur içeyim.",
+     "en": "You're right. All right, but first let me drink a linden tea."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ben size sıcacık bir ıhlamur yapayım. İçine biraz bal ve limon koyarım.",
+     "en": "I'll make you a nice hot linden tea. I'll put some honey and lemon in it."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Annem de öyle yapardı. Sağ ol, kızım.",
+     "en": "My mother used to do that too. Thanks, dear."
+    },
+    {
+     "speaker": "pamuk",
+     "tr": "Miyav!",
+     "en": "Meow!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Pamuk da 'Geçmiş olsun' diyor!",
+     "en": "Pamuk is saying 'Get well soon' too!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey'in nesi var?",
+      "en": "What's wrong with Murat Bey?"
+     },
+     "options": [
+      "Bacağı ağrıyor.",
+      "Nezle olmuş.",
+      "Çok mutlu."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Murat Bey'in yüzü kıpkırmızı.",
+      "en": "Murat Bey's face is bright red."
+     },
+     "answer": false,
+     "feedback": {
+      "en": "His face is white (bembeyaz); his nose is red."
+     }
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif ne yapacak?",
+      "en": "What will Elif do?"
+     },
+     "options": [
+      "Eczaneye gidecek.",
+      "Ihlamur yapacak.",
+      "Bahçeyi kapatacak."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Bugün bahçe çok kalabalık olacak.",
+      "en": "The garden will be very crowded today."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Very, very: intensified adjectives"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "How it works"
+     },
+     "explanation": {
+      "en": "Take the first syllable of the adjective up to the first vowel, add p, m, r or s, then the whole adjective. Each word has a fixed form, so learn them as words."
+     },
+     "table": [
+      [
+       "adjective",
+       "intensified",
+       "meaning"
+      ],
+      [
+       "beyaz",
+       "bembeyaz",
+       "completely white"
+      ],
+      [
+       "kırmızı",
+       "kıpkırmızı",
+       "bright red"
+      ],
+      [
+       "sıcak",
+       "sımsıcak",
+       "really warm"
+      ],
+      [
+       "temiz",
+       "tertemiz",
+       "spotless"
+      ],
+      [
+       "yeşil",
+       "yemyeşil",
+       "lush green"
+      ],
+      [
+       "kara",
+       "kapkara",
+       "pitch black"
+      ],
+      [
+       "sarı",
+       "sapsarı",
+       "bright yellow"
+      ],
+      [
+       "yeni",
+       "yepyeni",
+       "brand new"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Yüzünüz bembeyaz.",
+       "en": "Your face is completely white."
+      },
+      {
+       "tr": "Deniz tertemiz.",
+       "en": "The sea is spotlessly clean."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Not every adjective"
+     },
+     "explanation": {
+      "en": "Only some common adjectives (mostly colours and basic qualities) have this form. For others, use çok: çok yorgun, çok hasta."
+     },
+     "examples": [
+      {
+       "tr": "Çok yorgunum.",
+       "en": "I'm very tired."
+      },
+      {
+       "tr": "Bahçe çok kalabalık.",
+       "en": "The garden is very crowded."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Advice with -mAlI (review)"
+     },
+     "explanation": {
+      "en": "Verb + -malı / -meli + person ending = should / must."
+     },
+     "examples": [
+      {
+       "tr": "Evde dinlenmelisiniz.",
+       "en": "You should rest at home."
+      },
+      {
+       "tr": "Bol su içmelisin.",
+       "en": "You should drink lots of water."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Make it stronger"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Kar ___.",
+     "options": [
+      "bembeyaz",
+      "kıpkırmızı",
+      "yemyeşil"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Domates ___.",
+     "options": [
+      "kıpkırmızı",
+      "sapsarı",
+      "kapkara"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ağaçlar baharda ___ oluyor.",
+     "options": [
+      "kapkara",
+      "bembeyaz",
+      "yemyeşil"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Limon ___.",
+     "options": [
+      "sapsarı",
+      "kıpkırmızı",
+      "yemyeşil"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gece çok karanlık, gökyüzü ___.",
+     "options": [
+      "bembeyaz",
+      "sapsarı",
+      "kapkara"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yeni bir telefon aldım. ___ bir telefon!",
+     "options": [
+      "Tertemiz",
+      "Yepyeni",
+      "Sımsıcak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ateşin var. Hemen doktora git___.",
+     "options": [
+      "malısın",
+      "meliyim",
+      "melisin"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hastayım, bugün evde kal___.",
+     "options": [
+      "meliyim",
+      "malıyım",
+      "malısın"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'You should drink lots of water.'"
+     },
+     "words": [
+      "içmelisin",
+      "su",
+      "Bol"
+     ],
+     "answer": "Bol su içmelisin."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Baharda dikkat!"
+     },
+     "audioFile": "media/a2-u02-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A short TV health report about spring illnesses. Ask the student to note the three illnesses and one piece of advice for each."
+   },
+   "selfStudyNote": {
+    "en": "Listen and note three illnesses and one piece of advice. Then answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bahar yorgunluğu için ne öneriliyor?",
+      "en": "What is suggested for spring tiredness?"
+     },
+     "options": [
+      "Bol su içmek ve yürümek",
+      "Çok uyumak",
+      "Hiç dışarı çıkmamak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Astım için evde ne yapmalıyız?",
+      "en": "What should we do at home for asthma?"
+     },
+     "options": [
+      "Odayı havalandırmak",
+      "Pencereleri kapatmak",
+      "Halı almak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Bahar nezlesi genellikle çocukları etkiliyor.",
+      "en": "Spring colds usually affect children."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hangi yiyecek iyileşmeyi hızlandırıyor?",
+      "en": "Which food speeds up recovery?"
+     },
+     "options": [
+      "Çikolata",
+      "Sarımsak",
+      "Ekmek"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveOnly",
+   "items": [
+    {
+     "title": {
+      "tr": "Bir şarkı"
+     },
+     "audioFile": "media/a2-u02-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A well-known Turkish pop song about home remedies. Live class only (music rights). Use it for fun: ask the student to catch the names of herbs and spices."
+   },
+   "selfStudyNote": {
+    "en": ""
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Bahar yorgunluğuna beş öneri",
+    "en": "Five tips against spring tiredness"
+   },
+   "text": "Bahar geldi, ağaçlar yemyeşil, ama siz yorgun musunuz? Yalnız değilsiniz! Baharda birçok insan kendini halsiz hissediyor. İşte Kadıköy Eczanesi'nden beş kolay öneri: Bir: Her gün en az iki litre su için. İki: Sabahları yirmi dakika yürüyün. Güneş size iyi gelecek. Üç: Tabağınızı rengârenk yapın: kıpkırmızı domates, yemyeşil salata, sapsarı limon. Dört: Gece on bir buçuktan önce yatın. Beş: Telefonunuzu yatak odasına götürmeyin! Bu önerilere rağmen iki haftadan fazla yorgunsanız doktora gidin.",
+   "translation": {
+    "en": "Spring is here, the trees are lush green, but are you tired? You're not alone! In spring many people feel weak. Here are five easy tips from Kadıköy Pharmacy: One: Drink at least two litres of water every day. Two: Walk for twenty minutes in the mornings. The sun will do you good. Three: Make your plate colourful: bright red tomatoes, lush green salad, bright yellow lemons. Four: Go to bed before half past eleven at night. Five: Don't take your phone into the bedroom! If you are still tired for more than two weeks despite these tips, go to a doctor."
+   },
+   "glossary": [
+    {
+     "tr": "halsiz",
+     "en": "weak, drained"
+    },
+    {
+     "tr": "kendini hissetmek",
+     "en": "to feel (yourself)"
+    },
+    {
+     "tr": "öneri",
+     "en": "suggestion"
+    },
+    {
+     "tr": "en az",
+     "en": "at least"
+    },
+    {
+     "tr": "iyi gelmek",
+     "en": "to do (someone) good"
+    },
+    {
+     "tr": "rengârenk",
+     "en": "colourful"
+    },
+    {
+     "tr": "yatmak",
+     "en": "to go to bed"
+    },
+    {
+     "tr": "rağmen",
+     "en": "despite"
+    },
+    {
+     "tr": "fazla",
+     "en": "more than"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Her gün kaç litre su içmeliyiz?",
+      "en": "How many litres of water should we drink every day?"
+     },
+     "options": [
+      "Bir",
+      "En az iki",
+      "Beş"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sabahları ne yapmalıyız?",
+      "en": "What should we do in the mornings?"
+     },
+     "options": [
+      "Yürümek",
+      "Uyumak",
+      "Kahve içmek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Telefonu yatak odasına götürmek iyi bir fikir.",
+      "en": "Taking your phone to the bedroom is a good idea."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ne zaman doktora gitmeliyiz?",
+      "en": "When should we go to the doctor?"
+     },
+     "options": [
+      "Bir gün sonra",
+      "İki haftadan fazla yorgunsak",
+      "Hiçbir zaman"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "At the pharmacy"
+   },
+   "task": {
+    "en": "You feel ill. Go to the pharmacy, say what's wrong and ask for advice."
+   },
+   "live": {
+    "en": "Tutor plays the pharmacist and asks follow-up questions (Ne zamandan beri? Ateşiniz var mı?). Then swap."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "eczaci",
+     "tr": "İyi günler, buyurun. Nasıl yardımcı olabilirim?",
+     "modelAnswer": "İyi günler. Biraz hastayım. Boğazım ağrıyor ve öksürüyorum."
+    },
+    {
+     "speaker": "eczaci",
+     "tr": "Geçmiş olsun. Ateşiniz var mı?",
+     "modelAnswer": "Hayır, ateşim yok ama çok yorgunum."
+    },
+    {
+     "speaker": "eczaci",
+     "tr": "Bu pastilleri günde üç kez alın. Bol su için.",
+     "modelAnswer": "Teşekkürler. Ihlamur da iyi gelir mi?"
+    },
+    {
+     "speaker": "eczaci",
+     "tr": "Tabii, ıhlamur ve bal çok iyi gelir.",
+     "modelAnswer": "Çok teşekkür ederim. Ne kadar?"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A get-well message"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "A friend is ill. Write them a short message (5–6 sentences): say 'Geçmiş olsun', ask how they are, and give three pieces of advice with -malısın / -melisin."
+   },
+   "modelAnswer": "Canım, geçmiş olsun! Nasılsın? Bugün evde dinlenmelisin. Bol bol su ve ıhlamur içmelisin. Sımsıcak bir çorba da iyi gelir. Ateşin düşmezse doktora gitmelisin. Yarın sana portakal getiririm!",
+   "selfCheckList": [
+    {
+     "en": "I wrote 'Geçmiş olsun'."
+    },
+    {
+     "en": "I gave three pieces of advice with -malı / -meli."
+    },
+    {
+     "en": "I used one intensified adjective (sımsıcak, tertemiz …)."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write a list of 5 things in your home with intensified adjectives, e.g. 'Mutfağım tertemiz.', 'Defterim yepyeni.'"
+   }
+  }
+ ]
+}

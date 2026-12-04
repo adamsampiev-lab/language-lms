@@ -1,0 +1,543 @@
+{
+ "id": "c1-u01-l01",
+ "level": "C1",
+ "unit": 1,
+ "lesson": 1,
+ "title": {
+  "tr": "Daha hızlı, daha yüksek, daha güçlü",
+  "en": "Faster, higher, stronger"
+ },
+ "grammarFocus": [
+  "formal progressive -mAktA / -mAktAdIr",
+  "news-style reporting: … bildirildi, … açıklandı, … kaydedildi"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Which sporting moment do you remember most from television?"
+    },
+    {
+     "en": "Should the Olympic Games continue in their current form? Why or why not?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect two sporting memories. Ask: 'Bu anı neden unutamıyorsun?'. Note formal words the student already uses."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "olimpiyat oyunları",
+     "en": "Olympic Games"
+    },
+    {
+     "tr": "olimpiyat ateşi",
+     "en": "Olympic flame"
+    },
+    {
+     "tr": "meşale",
+     "en": "torch"
+    },
+    {
+     "tr": "madalya",
+     "en": "medal"
+    },
+    {
+     "tr": "derece",
+     "en": "rank, record"
+    },
+    {
+     "tr": "rekor",
+     "en": "record"
+    },
+    {
+     "tr": "rekor kırmak",
+     "en": "to break a record"
+    },
+    {
+     "tr": "müsabaka",
+     "en": "competition (formal)"
+    },
+    {
+     "tr": "yarışmacı",
+     "en": "competitor"
+    },
+    {
+     "tr": "sporcu",
+     "en": "athlete"
+    },
+    {
+     "tr": "hakem",
+     "en": "referee"
+    },
+    {
+     "tr": "saha",
+     "en": "field, pitch"
+    },
+    {
+     "tr": "istatistik",
+     "en": "statistics"
+    },
+    {
+     "tr": "kürekçi",
+     "en": "rower"
+    },
+    {
+     "tr": "güreşçi",
+     "en": "wrestler"
+    },
+    {
+     "tr": "final",
+     "en": "final"
+    },
+    {
+     "tr": "elemek",
+     "en": "to eliminate"
+    },
+    {
+     "tr": "tespit etmek",
+     "en": "to establish"
+    },
+    {
+     "tr": "kaydedilmek",
+     "en": "to be recorded"
+    },
+    {
+     "tr": "açıklanmak",
+     "en": "to be announced"
+    },
+    {
+     "tr": "beklenmek",
+     "en": "to be expected"
+    },
+    {
+     "tr": "düzenlenmek",
+     "en": "to be organised"
+    },
+    {
+     "tr": "ev sahipliği yapmak",
+     "en": "to host"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Maratondan sonra",
+    "en": "After the marathon"
+   },
+   "setting": {
+    "en": "Sunday evening at the garden. Can finished the Istanbul marathon in 3 hours 41 minutes. Everyone listens to the radio news bulletin about the race."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Şişt! Radyo maraton haberini veriyor.",
+     "en": "Shh! The radio is giving the marathon news."
+    },
+    {
+     "speaker": "radyo",
+     "tr": "Dün düzenlenen İstanbul Maratonu'nda bu yıl rekor katılım kaydedildi. Yarışa yetmiş bin sporcunun katıldığı bildirilmektedir.",
+     "en": "At yesterday's Istanbul Marathon a record turnout was registered this year. It is reported that seventy thousand athletes took part in the race."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Yetmiş bin! Can, sen kaçıncı oldun?",
+     "en": "Seventy thousand! Can, where did you come in?"
+    },
+    {
+     "speaker": "can",
+     "tr": "Kendi kategorimde on ikinci oldum. Süremi on dört dakika düzelttim.",
+     "en": "Twelfth in my category. I improved my time by fourteen minutes."
+    },
+    {
+     "speaker": "radyo",
+     "tr": "Tekerlekli sandalye kategorisinde birinciliği ise Fenerbahçeli Mert Çelik kazandı. Sporcunun kendi rekorunu yeniden kırdığı açıklanmaktadır.",
+     "en": "In the wheelchair category the first place was won by Mert Çelik of Fenerbahçe. It is announced that the athlete broke his own record again."
+    },
+    {
+     "speaker": "can",
+     "tr": "Mert benim antrenörüm! Gelecek yıl onu yenmeyi düşünüyorum.",
+     "en": "Mert is my coach! Next year I plan to beat him."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ben olimpiyatları düşünüyorum. Eski Yunan'da sporcular çıplak yarışırmış, doğru mu?",
+     "en": "I'm thinking about the Olympics. In ancient Greece the athletes apparently competed naked, is that right?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Evet, bu Olympia'da böyle yapılırmış. Kadınların izlemesi bile yasakmış.",
+     "en": "Yes, that's how it was done at Olympia. Even women watching was apparently forbidden."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Modern olimpiyatlar 1896'da Atina'da başladı. Bugün ise yüz doksandan fazla ülkenin katılması beklenmektedir.",
+     "en": "The modern Olympics began in 1896 in Athens. Today more than a hundred and ninety countries are expected to take part."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Beni en çok etkileyen hikâye bir kürekçinin hikâyesi. Final yarışında nehirden geçen ördek ailesini görünce durup yol vermiş!",
+     "en": "The story that moves me most is a rower's. In the final race, when he saw a family of ducks crossing the river, he stopped and let them pass!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Gerçek mi bu? İnanılır gibi değil.",
+     "en": "Is that true? It's hard to believe."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Olimpiyat kayıtlarında bu olay yer almaktadır, öyle diyorlar. Yarışı kazanıp kazanmadığını ise kimse hatırlamıyor!",
+     "en": "This event is included in the Olympic records, so they say. But nobody remembers whether he won the race!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Can kaçıncı oldu?",
+      "en": "Where did Can come in?"
+     },
+     "options": [
+      "Kendi kategorisinde on ikinci",
+      "Birinci",
+      "Üçüncü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Radyo habere göre maratona kaç sporcu katıldı?",
+      "en": "According to the radio, how many athletes took part in the marathon?"
+     },
+     "options": [
+      "Yetmiş bin",
+      "Yedi bin",
+      "Yedi yüz bin"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Mert Çelik kimdir?",
+      "en": "Who is Mert Çelik?"
+     },
+     "options": [
+      "Can'ın antrenörü, tekerlekli sandalye birincisi",
+      "Bir hakem",
+      "Bir gazeteci"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Eski Olimpiyatlar'da kadınlar da yarışabiliyordu.",
+      "en": "Women could also compete in the ancient Olympics."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Ayşe Hanım'ı en çok etkileyen hikâye hangisi?",
+      "en": "Which story moved Ayşe Hanım most?"
+     },
+     "options": [
+      "Ördeklere yol veren kürekçinin",
+      "Maraton şampiyonunun",
+      "Çıplak atletlerin"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "The language of news reports"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-mAktA / -mAktAdIr: formal progressive"
+     },
+     "explanation": {
+      "en": "Verb stem + -makta / -mekte (+ -dır). It replaces -(I)yor in news and formal writing: describes a situation that is going on or generally true."
+     },
+     "table": [
+      [
+       "everyday",
+       "formal"
+      ],
+      [
+       "Sporcular yarışıyor.",
+       "Sporcular yarışmaktadır."
+      ],
+      [
+       "Kar yağıyor.",
+       "Kar yağmaktadır."
+      ],
+      [
+       "Katılım artıyor.",
+       "Katılım artmaktadır."
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Yarışa yetmiş bin sporcunun katıldığı bildirilmektedir.",
+       "en": "It is reported that seventy thousand athletes took part in the race."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "… bildirildi / açıklandı / kaydedildi"
+     },
+     "explanation": {
+      "en": "Passive reporting verbs: bildirildi (was reported), açıklandı (was announced), kaydedildi (was recorded), belirtildi (was stated). They are followed by a nominal clause in -dığı / -acağı."
+     },
+     "examples": [
+      {
+       "tr": "Sporcunun kendi rekorunu kırdığı açıklandı.",
+       "en": "It was announced that the athlete broke his own record."
+      },
+      {
+       "tr": "Yarının hava durumunun yağışlı olacağı bildirildi.",
+       "en": "It was reported that tomorrow's weather will be rainy."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAsI beklenmektedir / bekleniyor"
+     },
+     "explanation": {
+      "en": "'It is expected that …': verbal noun + possessive + beklenmektedir."
+     },
+     "examples": [
+      {
+       "tr": "Yüz doksandan fazla ülkenin katılması beklenmektedir.",
+       "en": "More than a hundred and ninety countries are expected to take part."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Everyday vs news"
+     },
+     "explanation": {
+      "en": "Everyday: Maraton çok kalabalıktı. News: Maratona rekor katılım kaydedildi. Notice: passive, nominal clauses, no subject."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: news register"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Kar yağış___ ve hava soğumaktadır.",
+     "options": [
+      "ıyor",
+      "ı",
+      "ta"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sporcunun rekor kırdığı ___.",
+     "options": [
+      "açıklandı",
+      "açıkladı",
+      "açıklar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu yıl yüz bin kişinin yarışa katıl___ beklenmektedir.",
+     "options": [
+      "acağı",
+      "dığı",
+      "ması"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hava sıcaklığı hızla düş___.",
+     "options": [
+      "ecek",
+      "ünce",
+      "mektedir"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Olimpiyat ateşini yakmak için kullanılan şey: ___.",
+     "options": [
+      "rekor",
+      "meşale",
+      "derece"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yarışmayı yöneten ve kuralları uygulayan kişi: ___.",
+     "options": [
+      "hakem",
+      "güreşçi",
+      "kürekçi"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yeni bir rekor ___ demek, eski dereceyi geçmek demektir.",
+     "options": [
+      "düzenlemek",
+      "kırmak",
+      "kaydetmek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'It was announced that the race will be held next week.'"
+     },
+     "words": [
+      "yarışın",
+      "Gelecek",
+      "yapılacağı",
+      "hafta",
+      "açıklandı"
+     ],
+     "answer": "Yarışın gelecek hafta yapılacağı açıklandı."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Olimpiyat oyunlarında yaşanmış ilginç olaylar"
+     },
+     "audioFile": "media/c1-u01-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about curious incidents in Olympic history. No transcript is available. Before listening, ask the student which Olympic stories they know. While listening, note the year and place of each incident (the book's exercise matches events with Olympic years: Olympia, 1896 Athens, 1912 Stockholm, 1928 Amsterdam, 1948 London, 1960 Rome, 1976 Montreal, 1996 Atlanta, 2012 London). Give the student the list of years and ask them to match as they listen."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about curious incidents at the Olympic Games. Note at least four incidents with the year and place, and retell one in the formal register: '… olduğu kaydedilmiştir'."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A sports bulletin"
+   },
+   "task": {
+    "en": "Present a short sports bulletin (2 minutes) as a radio newsreader. Use -mAktA and at least three reporting forms."
+   },
+   "live": {
+    "en": "Give the student three facts about a real or invented event. Ask them to turn the facts into a radio news item. Then swap and ask follow-up questions as a listener."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Dünkü maçı haber olarak anlat.",
+     "modelAnswer": "Dün oynanan derbi maçında takımımız üç sıfır galip gelmiştir. Maçın uzatma dakikalarında atılan golün yılın golü seçildiği bildirilmektedir."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Yarınki yarış hakkında ne biliyoruz?",
+     "modelAnswer": "Yarın düzenlenecek bisiklet turuna dünyanın elli ülkesinden sporcunun katılması beklenmektedir."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Sporcunun açıklaması neydi?",
+     "modelAnswer": "Şampiyon sporcu, rekoru kırmak için dört yıl çalıştığını açıkladı."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A short news item"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short news item (8–10 sentences) about a real or invented sports event. Use the formal progressive and at least three reporting forms."
+   },
+   "modelAnswer": "İSTANBUL MARATONU'NA REKOR KATILIM\nDün düzenlenen İstanbul Maratonu'nda bu yıl rekor katılım kaydedilmiştir. Yarışa yetmiş bin sporcunun katıldığı bildirilmektedir. Yarışın tekerlekli sandalye kategorisinde birinciliği Mert Çelik kazanmıştır. Sporcunun kendi rekorunu yeniden kırdığı açıklanmıştır. Organizasyon komitesi, gelecek yıl katılımcı sayısının yüz bine ulaşmasının beklendiğini belirtmiştir. Maraton sırasında ciddi bir kaza yaşanmadığı bildirilmiştir.",
+   "selfCheckList": [
+    {
+     "en": "I used -mAktA / -mAktAdIr."
+    },
+    {
+     "en": "I used at least three reporting forms (bildirildi, açıklandı, kaydedildi, belirtildi, beklenmektedir)."
+    },
+    {
+     "en": "I wrote in a neutral, factual register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find a sports news article in Turkish. Underline all the formal verb forms (-mAktA, -dığı bildirildi). Rewrite two sentences in everyday language."
+   }
+  }
+ ]
+}

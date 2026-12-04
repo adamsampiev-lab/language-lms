@@ -1,0 +1,526 @@
+{
+ "id": "b1-u03-l03",
+ "level": "B1",
+ "unit": 3,
+ "lesson": 3,
+ "title": {
+  "tr": "Kitapların dünyası",
+  "en": "The world of books"
+ },
+ "grammarFocus": [
+  "conditionals review",
+  "-sAydI … -Ardı (unreal past) for recognition",
+  "reading habits"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How many books did you read last year?"
+    },
+    {
+     "en": "Do you prefer paper books, e-books or audiobooks?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask about the student's favourite library or bookshop."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "kütüphane",
+     "en": "library"
+    },
+    {
+     "tr": "kitaplık",
+     "en": "bookcase"
+    },
+    {
+     "tr": "kitapçı",
+     "en": "bookshop"
+    },
+    {
+     "tr": "ödünç almak",
+     "en": "to borrow"
+    },
+    {
+     "tr": "iade etmek",
+     "en": "to return"
+    },
+    {
+     "tr": "raf",
+     "en": "shelf"
+    },
+    {
+     "tr": "okur",
+     "en": "reader"
+    },
+    {
+     "tr": "okuma alışkanlığı",
+     "en": "reading habit"
+    },
+    {
+     "tr": "yazar",
+     "en": "author"
+    },
+    {
+     "tr": "roman",
+     "en": "novel"
+    },
+    {
+     "tr": "şiir",
+     "en": "poem"
+    },
+    {
+     "tr": "sesli kitap",
+     "en": "audiobook"
+    },
+    {
+     "tr": "gönüllü",
+     "en": "volunteer"
+    },
+    {
+     "tr": "bağış",
+     "en": "donation"
+    },
+    {
+     "tr": "bağışlamak",
+     "en": "to donate"
+    },
+    {
+     "tr": "ücretsiz",
+     "en": "free"
+    },
+    {
+     "tr": "durak",
+     "en": "stop (bus)"
+    },
+    {
+     "tr": "kumsal",
+     "en": "beach"
+    },
+    {
+     "tr": "özendirmek",
+     "en": "to encourage"
+    },
+    {
+     "tr": "vakit geçirmek",
+     "en": "to spend time"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Nar Kitaplığı açılıyor",
+    "en": "Nar Library opens"
+   },
+   "text": "Ayşe Hanım otuz yıl önce bahçenin bir köşesine küçük bir kitaplık koymuştu. Ama son yıllarda kimse oradan kitap almıyordu. Kitaplar eskimiş, raflar tozlanmıştı. Bir gün Sofia, \"Bu kitaplığı bir sokak kütüphanesine çevirsek nasıl olur?\" diye sordu.\nFikir çok basitti: Bir kitap getirirsen, bir kitap alırsın. Kitabı bitirirsen geri getirirsin ya da bir arkadaşına verirsin. Kayıt yok, ceza yok, ücret yok.\nNar Postası'nda küçük bir ilan çıktı: \"Evinizde okumadığınız kitaplar varsa bize bağışlayın!\" Bir haftada üç yüz kitap geldi. Necati Amca bütün tarih kitaplarını getirdi, Efe resimli bir çocuk kitabı bağışladı. Tom'un annesi bile Kanada'dan bir kutu İngilizce roman gönderdi.\nŞimdi bahçeye gelen müşteriler çaylarını içerken kitap okuyor. Murat Bey memnun: \"Kitap okuyan müşteri daha çok çay içer! Keşke bu fikri otuz yıl önce düşünseydik!\"",
+   "translation": {
+    "en": "Thirty years ago Ayşe Hanım had put a small bookcase in one corner of the garden. But in recent years nobody took books from it. The books had become old and the shelves dusty. One day Sofia asked, \"What if we turned this bookcase into a street library?\"\nThe idea was very simple: if you bring a book, you take a book. If you finish the book, you bring it back or give it to a friend. No registration, no fine, no fee.\nA small advert appeared in Nar Postası: \"If you have books at home that you don't read, donate them to us!\" Three hundred books arrived in a week. Uncle Necati brought all his history books; Efe donated a picture book for children. Even Tom's mother sent a box of English novels from Canada.\nNow customers who come to the garden read while they drink their tea. Murat Bey is pleased: \"Customers who read drink more tea! If only we had thought of this idea thirty years ago!\""
+   },
+   "glossary": [
+    {
+     "tr": "eskimek",
+     "en": "to get old"
+    },
+    {
+     "tr": "tozlanmak",
+     "en": "to get dusty"
+    },
+    {
+     "tr": "çevirmek",
+     "en": "to turn into"
+    },
+    {
+     "tr": "kayıt",
+     "en": "registration"
+    },
+    {
+     "tr": "ceza",
+     "en": "fine, penalty"
+    },
+    {
+     "tr": "ücret",
+     "en": "fee"
+    },
+    {
+     "tr": "ilan",
+     "en": "advert"
+    },
+    {
+     "tr": "resimli",
+     "en": "illustrated"
+    },
+    {
+     "tr": "kutu",
+     "en": "box"
+    },
+    {
+     "tr": "memnun",
+     "en": "pleased"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kitaplığı bahçeye kim koymuştu?",
+      "en": "Who had put the bookcase in the garden?"
+     },
+     "options": [
+      "Ayşe Hanım",
+      "Murat Bey",
+      "Sofia"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sokak kütüphanesinin kuralı ne?",
+      "en": "What is the street library's rule?"
+     },
+     "options": [
+      "Bir kitap getirirsen bir kitap alırsın",
+      "Her kitap için para ödersin",
+      "Sadece bir hafta okursun"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kitap almak için kayıt yaptırmak gerekiyor.",
+      "en": "You have to register to take a book."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bir haftada kaç kitap geldi?",
+      "en": "How many books arrived in a week?"
+     },
+     "options": [
+      "Otuz",
+      "Üç yüz",
+      "Üç bin"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey neden memnun?",
+      "en": "Why is Murat Bey pleased?"
+     },
+     "options": [
+      "Kitap okuyan müşteri daha çok çay içiyor",
+      "Kitap satıyor",
+      "Bahçe sessiz"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "More about conditions"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Suggestions: … -sAk nasıl olur?"
+     },
+     "explanation": {
+      "en": "'What if we …?' / 'How about …?' uses -sa + biz + nasıl olur?"
+     },
+     "examples": [
+      {
+       "tr": "Bir kütüphane açsak nasıl olur?",
+       "en": "What if we opened a library?"
+      },
+      {
+       "tr": "Yarın gitsek nasıl olur?",
+       "en": "How about going tomorrow?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Conditions with var / yok"
+     },
+     "explanation": {
+      "en": "varsa (if there is / if you have), yoksa (if there isn't / otherwise)."
+     },
+     "examples": [
+      {
+       "tr": "Evinizde eski kitaplar varsa bize getirin.",
+       "en": "If you have old books at home, bring them to us."
+      },
+      {
+       "tr": "Acele et, yoksa geç kalacağız.",
+       "en": "Hurry up, otherwise we'll be late."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Unreal past (for recognition)"
+     },
+     "explanation": {
+      "en": "-saydı … -ardı: 'If … had …, … would have …'. You will practise it more later. For now, recognise it."
+     },
+     "examples": [
+      {
+       "tr": "Anaokuluna gitseydin daha az konuşurdun.",
+       "en": "If you had gone to kindergarten, you would talk less."
+      },
+      {
+       "tr": "Erken gelseydin onu görürdün.",
+       "en": "If you had come early, you would have seen her."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: conditions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Okumadığınız kitaplar ___ bize bağışlayın.",
+     "options": [
+      "varsa",
+      "olsa mı",
+      "yoksa"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bahçede bir kütüphane aç___ nasıl olur?",
+     "options": [
+      "saydık",
+      "arsak",
+      "sak"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kitabı bitirir___ geri getirirsin.",
+     "options": [
+      "sen",
+      "san",
+      "sek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Acele et, ___ kütüphane kapanacak.",
+     "options": [
+      "yoksa",
+      "varsa",
+      "eğer"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kütüphaneden bir kitap ___ aldım.",
+     "options": [
+      "bağış",
+      "ödünç",
+      "iade"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kitabı iki hafta sonra ___ etmen gerekiyor.",
+     "options": [
+      "iade",
+      "ödünç",
+      "bağış"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'If you have time, read this novel.'"
+     },
+     "words": [
+      "bu",
+      "Vaktin",
+      "romanı",
+      "oku",
+      "varsa"
+     ],
+     "answer": "Vaktin varsa bu romanı oku."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Dünyadaki ilginç kütüphaneler"
+     },
+     "audioFile": "media/b1-u03-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Interesting libraries around the world: on a beach, on a bus, in a phone box, on mules. After listening, ask the student which library they would like to visit and why."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a text about unusual libraries around the world and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bulgaristan'daki kütüphane nerede?",
+      "en": "Where is the library in Bulgaria?"
+     },
+     "options": [
+      "Bir kumsalda",
+      "Bir dağda",
+      "Bir trende"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Brezilyalı otobüs şoförü ne yaptı?",
+      "en": "What did the Brazilian bus driver do?"
+     },
+     "options": [
+      "Otobüste kütüphane yarattı",
+      "Kitap yazdı",
+      "Kitapçı açtı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Venezuela'da kitapları köy çocuklarına ne taşıyor?",
+      "en": "What carries books to village children in Venezuela?"
+     },
+     "options": [
+      "Katırlar",
+      "Kamyonlar",
+      "Bisikletler"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "İstanbul'da durak kütüphanesi projesinde yirmi bin kitap var.",
+      "en": "There are twenty thousand books in the bus stop library project in Istanbul."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Your reading life"
+   },
+   "task": {
+    "en": "Talk about your reading habits and a book that changed you. Then plan a library for your street with your tutor."
+   },
+   "live": {
+    "en": "Ask what kind of library the student would open and where. Encourage 'varsa', 'yoksa' and '… nasıl olur?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "sofia",
+     "tr": "En son hangi kitabı okudun?",
+     "modelAnswer": "En son bir Türk romanı okudum. Biraz zordu ama çok sevdim."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Kütüphaneye gider misin?",
+     "modelAnswer": "Eskiden her hafta gidiyordum. Şimdi zamanım varsa sesli kitap dinliyorum."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sokağına bir kütüphane açsan nerede açarsın?",
+     "modelAnswer": "Otobüs durağına küçük bir kitaplık koysak nasıl olur? İnsanlar beklerken okur."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A notice for a street library"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a notice (6–8 sentences) for a street library in your building or street. Explain the rules with 'if' sentences."
+   },
+   "modelAnswer": "SOKAK KÜTÜPHANEMİZ AÇILDI!\nApartmanımızın girişinde artık küçük bir kütüphane var. Kuralımız çok basit: Bir kitap getirirseniz bir kitap alırsınız. Kitabı bitirirseniz geri getirin ya da bir komşunuza verin. Evinizde okumadığınız kitaplar varsa lütfen bağışlayın. Çocuk kitapları varsa en alt rafa koyun. Bir sorunuz olursa 5 numaraya gelin. İyi okumalar!",
+   "selfCheckList": [
+    {
+     "en": "I wrote a title."
+    },
+    {
+     "en": "I explained at least three rules with -sa / -se."
+    },
+    {
+     "en": "I used varsa or yoksa."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Donate or swap one book this week, or borrow a Turkish book from a library. Write two sentences about it."
+   }
+  }
+ ]
+}

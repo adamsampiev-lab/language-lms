@@ -1,0 +1,639 @@
+{
+ "id": "b2-u02-l02",
+ "level": "B2",
+ "unit": 2,
+ "lesson": 2,
+ "title": {
+  "tr": "Can dostu",
+  "en": "A soul friend"
+ },
+ "grammarFocus": [
+  "reported forms of all tenses: -(I)yormuş, -(y)AcAkmış, -(A)rmış, -mIşmış",
+  "friendship idioms"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Who is your oldest friend? How did you meet?"
+    },
+    {
+     "en": "What makes a real friend?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Teach 'can dostu', 'kan kardeşi' and 'yol arkadaşı'."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "can dostu",
+     "en": "soul friend, very close friend"
+    },
+    {
+     "tr": "kan kardeşi",
+     "en": "blood brother / sister"
+    },
+    {
+     "tr": "sırdaş",
+     "en": "confidant"
+    },
+    {
+     "tr": "yol arkadaşı",
+     "en": "travelling companion, companion in life"
+    },
+    {
+     "tr": "vefa",
+     "en": "loyalty, faithfulness"
+    },
+    {
+     "tr": "vefalı",
+     "en": "loyal"
+    },
+    {
+     "tr": "vefasız",
+     "en": "disloyal"
+    },
+    {
+     "tr": "güvenmek",
+     "en": "to trust"
+    },
+    {
+     "tr": "sır tutmak",
+     "en": "to keep a secret"
+    },
+    {
+     "tr": "arkasından konuşmak",
+     "en": "to talk behind someone's back"
+    },
+    {
+     "tr": "kırılmak",
+     "en": "to be hurt (emotionally)"
+    },
+    {
+     "tr": "küsmek",
+     "en": "to stop speaking (after a quarrel)"
+    },
+    {
+     "tr": "gönlünü almak",
+     "en": "to make it up to someone"
+    },
+    {
+     "tr": "dert ortağı",
+     "en": "someone to share troubles with"
+    },
+    {
+     "tr": "iyi gün dostu",
+     "en": "fair-weather friend"
+    },
+    {
+     "tr": "zor günde",
+     "en": "in hard times"
+    },
+    {
+     "tr": "dostluk",
+     "en": "friendship"
+    },
+    {
+     "tr": "özlemek",
+     "en": "to miss"
+    },
+    {
+     "tr": "ihmal etmek",
+     "en": "to neglect"
+    },
+    {
+     "tr": "araya mesafe girmek",
+     "en": "to drift apart"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Elif ile Sofia",
+    "en": "Elif and Sofia"
+   },
+   "setting": {
+    "en": "Elif has come to Istanbul for the engagement. She and Sofia sit up late, talking."
+   },
+   "lines": [
+    {
+     "speaker": "elif",
+     "tr": "Biliyor musun, Deniz'den duydum: Madrid'e gidiyormuş! Burs da almış.",
+     "en": "Do you know, I heard from Deniz: apparently she's going to Madrid! And she got a scholarship."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Evet, annemde kalacakmış. Annem çok sevinmiş, ona İspanyolca yemek tarifleri öğretecekmiş.",
+     "en": "Yes, apparently she'll stay at my mother's. My mother's very happy, apparently she's going to teach her Spanish recipes."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Seninle tanıştığımız günü hatırlıyor musun? Sen Türkçe tek kelime bilmiyordun.",
+     "en": "Do you remember the day we met? You didn't know a single word of Turkish."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Biliyordum! \"Bir çay, lütfen.\" Ama sen bana elma çayı getirmiştin, hâlâ unutmadım.",
+     "en": "I did! \"One tea, please.\" But you'd brought me apple tea, I still haven't forgotten."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Murat Bey'e göre turistler elma çayı severmiş! Yanlış bir bilgiymiş.",
+     "en": "According to Murat Bey, tourists love apple tea! That turned out to be wrong."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sen Eskişehir'e gittiğinde çok korkmuştum. \"Uzaklaşırsak arkadaşlığımız biter\" diye düşünmüştüm.",
+     "en": "When you went to Eskişehir I was really scared. I'd thought \"If we're far apart, our friendship will end\"."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Ama bitmedi. Her pazar konuştuk. Sen ağladığında ben de ağladım, sen sınavı kazandığında ben bütün kafeye pasta ısmarladım.",
+     "en": "But it didn't end. We talked every Sunday. When you cried, I cried too; when you passed the exam I bought cake for the whole café."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Sen benim can dostumsun. İspanyolların bir sözü var: Dostunu söyle, kim olduğunu söyleyeyim.",
+     "en": "You're my soul friend. The Spanish have a saying: tell me who your friends are and I'll tell you who you are."
+    },
+    {
+     "speaker": "elif",
+     "tr": "Bizde de var: \"Dost kara günde belli olur.\" Ve şimdi en güzel günündesin, nişanlanıyorsun!",
+     "en": "We have one too: \"A friend shows in dark days.\" And now you're in your best days, you're getting engaged!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif kimden duymuş?",
+      "en": "Who did Elif hear it from?"
+     },
+     "options": [
+      "Deniz'den",
+      "Tom'dan",
+      "Murat Bey'den"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Deniz Madrid'de nerede kalacakmış?",
+      "en": "Where will Deniz apparently stay in Madrid?"
+     },
+     "options": [
+      "Sofia'nın annesinde",
+      "Yurtta",
+      "Otelde"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif Sofia'ya ilk gün ne getirmişti?",
+      "en": "What had Elif brought Sofia on the first day?"
+     },
+     "options": [
+      "Elma çayı",
+      "Kahve",
+      "Siyah çay"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Sofia, Elif Eskişehir'e gittiğinde arkadaşlıklarının biteceğinden korkmuştu.",
+      "en": "Sofia had been afraid their friendship would end when Elif went to Eskişehir."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Türk atasözüne göre dost ne zaman belli olur?",
+      "en": "According to the Turkish proverb, when does a friend show?"
+     },
+     "options": [
+      "Kara günde",
+      "Düğünde",
+      "Bayramda"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Reported forms of every tense"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Adding -mış"
+     },
+     "explanation": {
+      "en": "To pass on something you heard, add -mış (-mış / -miş / -muş / -müş) to the tense instead of -dı, or after it."
+     },
+     "table": [
+      [
+       "tense",
+       "direct",
+       "reported"
+      ],
+      [
+       "present",
+       "gidiyor",
+       "gidiyormuş"
+      ],
+      [
+       "future",
+       "kalacak",
+       "kalacakmış"
+      ],
+      [
+       "aorist",
+       "sever",
+       "severmiş"
+      ],
+      [
+       "past",
+       "aldı",
+       "almış"
+      ],
+      [
+       "past perfect",
+       "almıştı",
+       "almışmış"
+      ],
+      [
+       "to be",
+       "yanlış",
+       "yanlışmış"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Madrid'e gidiyormuş.",
+       "en": "Apparently she's going to Madrid."
+      },
+      {
+       "tr": "Burs almış.",
+       "en": "Apparently she got a scholarship."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "When to use it"
+     },
+     "explanation": {
+      "en": "Hearsay (I was told), discovery (I've just realised) and surprise. For things you saw yourself, use -dı."
+     },
+     "examples": [
+      {
+       "tr": "Turistler elma çayı severmiş!",
+       "en": "Tourists apparently love apple tea!"
+      },
+      {
+       "tr": "Yanlış bir bilgiymiş.",
+       "en": "It turned out to be wrong information."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Person endings"
+     },
+     "explanation": {
+      "en": "Person endings come after -mış: gidiyormuşum, gidecekmişsin, severmişiz."
+     },
+     "examples": [
+      {
+       "tr": "Ben çocukken çok konuşurmuşum.",
+       "en": "Apparently I used to talk a lot as a child."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: reported forms"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Deniz'den duydum, Madrid'e ___.",
+     "options": [
+      "gidiyordu",
+      "gidiyormuş",
+      "gitti"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Annesi ona tarifler ___.",
+     "options": [
+      "öğretecekmiş",
+      "öğretti",
+      "öğretecekti"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Babamın dediğine göre ben çocukken çok ___.",
+     "options": [
+      "konuşurdum",
+      "konuşurmuşum",
+      "konuştum"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ahmet dün bir kaza ___. Hiç bilmiyordum!",
+     "options": [
+      "geçirdi",
+      "geçirmiş",
+      "geçirecek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Haberlere göre yarın kar ___.",
+     "options": [
+      "yağdı",
+      "yağacaktı",
+      "yağacakmış"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sırlarını anlattığın yakın arkadaşa ___ denir.",
+     "options": [
+      "yol arkadaşı",
+      "iyi gün dostu",
+      "sırdaş"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sadece iyi günlerde yanında olan arkadaşa ___ denir.",
+     "options": [
+      "can dostu",
+      "iyi gün dostu",
+      "sırdaş"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Apparently they are getting married next year.'"
+     },
+     "words": [
+      "seneye",
+      "evleniyorlarmış",
+      "Onlar"
+     ],
+     "answer": "Onlar seneye evleniyorlarmış."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Kan kardeşliği"
+     },
+     "audioFile": "media/b2-u02-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A conversation about the old tradition of blood brotherhood. No transcript is available. Use the book-style task: before listening, write these points on the board and ask the student to tick the ones mentioned: the meaning of the word, whether men and women can be blood siblings, the rules, whether it still exists today."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a conversation about 'kan kardeşliği' (blood brotherhood). Note what it means, one rule and whether people still do it today."
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Dostluk üzerine",
+    "en": "On friendship"
+   },
+   "text": "Türk kültüründe dostluk çok önemli bir değerdir. Eskiden iki genç birbirine sonsuza kadar sadık kalmak istediği zaman parmaklarını hafifçe keser ve kanlarını birleştirirmiş. Böylece kan kardeşi olurlarmış. Bu kardeşlik bazen gerçek kardeşlikten bile güçlüymüş: Kan kardeşinin ailesi senin ailen, düşmanı senin düşmanın sayılırmış.\nBugün kimse parmağını kesmiyor ama dostlukla ilgili atasözleri hâlâ çok kullanılıyor. \"Dost kara günde belli olur\" sözü, gerçek dostun zor günlerde yanınızda olduğunu söyler. \"Bir fincan kahvenin kırk yıl hatırı vardır\" sözü ise küçük bir iyiliğin bile unutulmaması gerektiğini anlatır.\nModern hayatta dostluklar için en büyük tehlike mesafe ve zamansızlık. Araştırmalara göre insanlar otuzlu yaşlarda en çok arkadaş kaybediyormuş; işler, aileler ve taşınmalar araya giriyormuş. Uzmanlar küçük bir öneride bulunuyor: Haftada bir kez bir dostunuzu arayın. Sadece \"Seni düşündüm\" demek bile bir dostluğu yıllarca yaşatabilir.",
+   "translation": {
+    "en": "In Turkish culture friendship is a very important value. In the past, when two young people wanted to stay loyal to each other forever, they would cut their fingers lightly and join their blood. That way they became blood siblings. This brotherhood was sometimes even stronger than real brotherhood: your blood brother's family was considered your family, his enemy your enemy.\nToday nobody cuts their finger, but proverbs about friendship are still widely used. \"A friend shows in dark days\" says that a real friend is by your side in hard times. \"A cup of coffee is remembered for forty years\" explains that even a small kindness should not be forgotten.\nIn modern life the biggest danger to friendships is distance and lack of time. According to research, people apparently lose the most friends in their thirties; work, families and moving house get in the way. Experts make a small suggestion: call one friend once a week. Just saying \"I thought of you\" can keep a friendship alive for years."
+   },
+   "glossary": [
+    {
+     "tr": "sadık",
+     "en": "loyal"
+    },
+    {
+     "tr": "sonsuza kadar",
+     "en": "forever"
+    },
+    {
+     "tr": "birleştirmek",
+     "en": "to join"
+    },
+    {
+     "tr": "düşman",
+     "en": "enemy"
+    },
+    {
+     "tr": "saymak",
+     "en": "to consider"
+    },
+    {
+     "tr": "hatır",
+     "en": "remembrance, consideration"
+    },
+    {
+     "tr": "iyilik",
+     "en": "kindness"
+    },
+    {
+     "tr": "tehlike",
+     "en": "danger"
+    },
+    {
+     "tr": "mesafe",
+     "en": "distance"
+    },
+    {
+     "tr": "zamansızlık",
+     "en": "lack of time"
+    },
+    {
+     "tr": "uzman",
+     "en": "expert"
+    },
+    {
+     "tr": "yaşatmak",
+     "en": "to keep alive"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Eskiden kan kardeşi olmak için ne yapılırmış?",
+      "en": "What was done in the past to become blood siblings?"
+     },
+     "options": [
+      "Parmaklar kesilip kanlar birleştirilirmiş",
+      "Yüzük takılırmış",
+      "Kahve içilirmiş"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "'Bir fincan kahvenin kırk yıl hatırı vardır' ne anlatır?",
+      "en": "What does 'A cup of coffee is remembered for forty years' express?"
+     },
+     "options": [
+      "Küçük bir iyilik bile unutulmamalı",
+      "Kahve çok pahalı",
+      "Kırk yıl sonra kahve içilir"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Araştırmalara göre insanlar yirmili yaşlarda en çok arkadaş kaybediyormuş.",
+      "en": "According to research, people lose the most friends in their twenties."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Uzmanlar ne öneriyor?",
+      "en": "What do experts suggest?"
+     },
+     "options": [
+      "Haftada bir kez bir dostu aramak",
+      "Her gün buluşmak",
+      "Yeni arkadaşlar bulmak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Pass on the news"
+   },
+   "task": {
+    "en": "Your tutor tells you three pieces of news about people you know. Pass each one on to a third person using reported forms. Then talk about your closest friendship."
+   },
+   "live": {
+    "en": "Give three short news items in direct speech. The student retells them with -mış forms. Then discuss: 'Bir dostluğu ne bitirir?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "elif",
+     "tr": "Kerem Bey ikinci bir kafe açıyor.",
+     "modelAnswer": "Duydun mu? Kerem Bey ikinci bir kafe açıyormuş!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Can maratonda üçüncü oldu.",
+     "modelAnswer": "Can maratonda üçüncü olmuş. Çok sevinmiş!"
+    },
+    {
+     "speaker": "elif",
+     "tr": "Sence bir dostluğu ne bitirir?",
+     "modelAnswer": "Bence arkadaşının arkasından konuşmak. Güven bir kere kırılırsa geri gelmez."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A letter to an old friend"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a letter (10–12 sentences) to a friend you haven't seen for a long time. Remember how you met, pass on news you heard about common friends (reported forms) and suggest meeting."
+   },
+   "modelAnswer": "Sevgili Ana,\nNasılsın? En son görüştüğümüzde ikimiz de üniversitedeydik, inanabiliyor musun? Geçen hafta Carlos'la karşılaştım. Sen Lizbon'a taşınmışsın, bir kitapçıda çalışıyormuşsun! Çok sevindim. Carlos da evlenmiş, iki çocuğu varmış. Seninle tanıştığımız günü hiç unutmuyorum: Yağmurda tek bir şemsiyenin altında otobüs bekliyorduk. Haziranda Lizbon'a geleceğim. Buluşalım mı?\nSevgiler, Sofia",
+   "selfCheckList": [
+    {
+     "en": "I remembered a shared past moment."
+    },
+    {
+     "en": "I passed on news with at least three reported forms."
+    },
+    {
+     "en": "I suggested meeting."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Call or message an old friend this week. Then write three sentences of news you learned, using -mış."
+   }
+  }
+ ]
+}

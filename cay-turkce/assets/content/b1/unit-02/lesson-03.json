@@ -1,0 +1,648 @@
+{
+ "id": "b1-u02-l03",
+ "level": "B1",
+ "unit": 2,
+ "lesson": 3,
+ "title": {
+  "tr": "Gazetenin geleceği var mı?",
+  "en": "Do newspapers have a future?"
+ },
+ "grammarFocus": [
+  "giving opinions: bence, bana göre, katılıyorum",
+  "agreeing and disagreeing",
+  "reciprocal verbs review"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Do you read newspapers on paper? Why or why not?"
+    },
+    {
+     "en": "Which do you trust more: a newspaper or social media?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Write 'Bence…' on the board and get two opinions from the student."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "gazete",
+     "en": "newspaper"
+    },
+    {
+     "tr": "dergi",
+     "en": "magazine"
+    },
+    {
+     "tr": "köşe yazarı",
+     "en": "columnist"
+    },
+    {
+     "tr": "okur",
+     "en": "reader"
+    },
+    {
+     "tr": "yayımlamak",
+     "en": "to publish"
+    },
+    {
+     "tr": "matbaa",
+     "en": "printing press"
+    },
+    {
+     "tr": "basılı",
+     "en": "printed"
+    },
+    {
+     "tr": "dijital",
+     "en": "digital"
+    },
+    {
+     "tr": "sosyal medya",
+     "en": "social media"
+    },
+    {
+     "tr": "güvenilir",
+     "en": "reliable"
+    },
+    {
+     "tr": "yalan haber",
+     "en": "fake news"
+    },
+    {
+     "tr": "görüş",
+     "en": "opinion, view"
+    },
+    {
+     "tr": "bence",
+     "en": "I think"
+    },
+    {
+     "tr": "bana göre",
+     "en": "in my opinion"
+    },
+    {
+     "tr": "katılmak",
+     "en": "to agree (with)"
+    },
+    {
+     "tr": "haklısın",
+     "en": "you're right"
+    },
+    {
+     "tr": "sanmıyorum",
+     "en": "I don't think so"
+    },
+    {
+     "tr": "bir yandan … diğer yandan",
+     "en": "on the one hand … on the other hand"
+    },
+    {
+     "tr": "tartışma",
+     "en": "debate"
+    },
+    {
+     "tr": "ikna etmek",
+     "en": "to persuade"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Büyük tartışma",
+    "en": "The big debate"
+   },
+   "setting": {
+    "en": "Nar Postası has fifty readers. Tom wants to stop printing it and publish it only online. Not everyone agrees."
+   },
+   "lines": [
+    {
+     "speaker": "tom",
+     "tr": "Bence artık kâğıda basmayalım. Herkes haberleri telefondan okuyor.",
+     "en": "I think we should stop printing on paper. Everyone reads the news on their phone."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Ben sana katılmıyorum. Bizim müşterilerimizin yarısı yetmiş yaşında!",
+     "en": "I don't agree with you. Half of our customers are seventy years old!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Bana göre basılı gazete daha güvenilir. Sosyal medyada çok yalan haber var.",
+     "en": "In my opinion a printed newspaper is more reliable. There's a lot of fake news on social media."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Haklısınız ama dijital gazete çok daha ucuz. Bir yandan kâğıt tasarrufu yaparız, diğer yandan daha çok okura ulaşırız.",
+     "en": "You're right, but a digital newspaper is much cheaper. On the one hand we save paper, on the other hand we reach more readers."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Neden ikisini birden yapmıyoruz? Bahçede kâğıt, internette dijital.",
+     "en": "Why don't we do both? Paper in the garden, digital online."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Hem de kâğıt gazete çay bardağının altına çok iyi gider!",
+     "en": "And a paper newspaper is very good under a tea glass!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Murat Bey, gazete çay altlığı değil!",
+     "en": "Murat Bey, a newspaper isn't a coaster!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Sofia haklı. Böylece herkes mutlu olur, kimse kimseyle tartışmaz.",
+     "en": "Sofia's right. That way everyone's happy, and nobody argues with anybody."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Tamam, ikna oldum. Ama kâğıt gazetenin son sayfası benim köşem olacak!",
+     "en": "OK, I'm persuaded. But the last page of the paper edition will be my column!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom ne istiyor?",
+      "en": "What does Tom want?"
+     },
+     "options": [
+      "Gazeteyi sadece internette yayımlamak",
+      "Daha çok kâğıt basmak",
+      "Gazeteyi kapatmak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey neden katılmıyor?",
+      "en": "Why does Murat Bey disagree?"
+     },
+     "options": [
+      "Müşterilerin yarısı yaşlı",
+      "Kâğıt ucuz",
+      "İnterneti sevmiyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ayşe Hanım'a göre sosyal medya daha güvenilir.",
+      "en": "According to Ayşe Hanım, social media is more reliable."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia ne öneriyor?",
+      "en": "What does Sofia suggest?"
+     },
+     "options": [
+      "İkisini birden yapmak",
+      "Gazeteyi satmak",
+      "Sadece kâğıt"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sonunda Tom ne istiyor?",
+      "en": "What does Tom want in the end?"
+     },
+     "options": [
+      "Kendi köşesini",
+      "Daha çok para",
+      "Yeni bir telefon"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Opinions, agreeing and disagreeing"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Giving an opinion"
+     },
+     "explanation": {
+      "en": "bence / bana göre / bence de (I think so too) / sence? (what do you think?) / bana kalırsa (if you ask me) / düşünüyorum ki … (I think that …)."
+     },
+     "examples": [
+      {
+       "tr": "Bence dijital gazete daha pratik.",
+       "en": "I think a digital newspaper is more practical."
+      },
+      {
+       "tr": "Sence?",
+       "en": "What do you think?"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Agreeing"
+     },
+     "explanation": {
+      "en": "Katılıyorum. (I agree.) / Sana katılıyorum. (I agree with you.) / Haklısın. (You're right.) / Kesinlikle! (Absolutely!) / Ben de öyle düşünüyorum."
+     },
+     "examples": [
+      {
+       "tr": "Ayşe Hanım'a katılıyorum.",
+       "en": "I agree with Ayşe Hanım."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Disagreeing politely"
+     },
+     "explanation": {
+      "en": "Katılmıyorum. / Pek sanmıyorum. (I don't really think so.) / Haklısın ama … / Bir yandan haklısın, diğer yandan …"
+     },
+     "examples": [
+      {
+       "tr": "Haklısınız ama dijital gazete daha ucuz.",
+       "en": "You're right, but a digital newspaper is cheaper."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "katılmak + dative"
+     },
+     "explanation": {
+      "en": "katılmak takes -A: birine / bir fikre katılmak."
+     },
+     "examples": [
+      {
+       "tr": "Bu fikre katılmıyorum.",
+       "en": "I don't agree with this idea."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: opinions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "___ göre sosyal medya güvenilir değil.",
+     "options": [
+      "Bana",
+      "Beni",
+      "Ben"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sana ___, gazete çok önemli.",
+     "options": [
+      "katılıyor musun",
+      "katılıyorum",
+      "katıldım mı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu fikr___ katılmıyorum.",
+     "options": [
+      "e",
+      "de",
+      "i"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bir yandan ucuz, diğer ___ pratik değil.",
+     "options": [
+      "yandan",
+      "yan",
+      "taraf"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom sonunda ikna ___.",
+     "options": [
+      "etti",
+      "oldu",
+      "yaptı"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Gazetede kendi köşesi olan yazara ___ denir.",
+     "options": [
+      "köşe yazarı",
+      "okur",
+      "muhabir"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'I don't think so, but you can be right.'"
+     },
+     "words": [
+      "ama",
+      "Pek",
+      "sanmıyorum",
+      "haklı",
+      "olabilirsin"
+     ],
+     "answer": "Pek sanmıyorum ama haklı olabilirsin."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Geçmişten günümüze gazete"
+     },
+     "audioFile": "media/b1-u02-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A short talk about the history of newspapers from Rome and China to today. Before listening, ask the student to guess where the first newspaper appeared. After listening, discuss: will paper newspapers disappear?"
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about the history of newspapers and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İlk gazete nerede yayımlandı?",
+      "en": "Where was the first newspaper published?"
+     },
+     "options": [
+      "Çin'de",
+      "İngiltere'de",
+      "Türkiye'de"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "'Gazete' kelimesi nereden geliyor?",
+      "en": "Where does the word 'gazete' come from?"
+     },
+     "options": [
+      "Küçük bir Venedik parasından",
+      "Bir Roma imparatorundan",
+      "Bir Çin şehrinden"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "İlk gazeteler haftada bir sayı çıkıyordu.",
+      "en": "The first newspapers came out once a week."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Gazetelerin hızla gelişmesine ne yol açtı?",
+      "en": "What made newspapers develop quickly?"
+     },
+     "options": [
+      "Matbaanın keşfi",
+      "Telefon",
+      "Radyo"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Tom'un köşesi: Kâğıdın kokusu",
+    "en": "Tom's column: The smell of paper"
+   },
+   "text": "Geçen hafta bahçede büyük bir tartışma yaptık. Ben dijital gazeteyi savunuyordum, Murat Bey ve Ayşe Hanım kâğıt gazeteyi. Bence haklıydım: İnternet hızlı, ucuz ve herkes telefonunu her yere götürüyor. Ama sonra bir şey oldu. Bir sabah bahçeye geldiğimde yaşlı bir müşterimiz, Necati Amca, Nar Postası'nı okuyordu. Gözlüğünü takmış, sayfaları yavaş yavaş çeviriyordu. Gazeteyi bitirince yanındaki kadına verdi. Onlar daha önce hiç konuşmamışlardı. O gün tanıştılar ve bir saat sohbet ettiler. Telefondaki bir haberi kimseyle böyle paylaşamazsınız. Bana kalırsa iki gazetenin de geleceği var. Ama kâğıt gazete insanları birbirine yaklaştırıyor. Bu yüzden Sofia'ya katılıyorum: İkisi birden!",
+   "translation": {
+    "en": "Last week we had a big debate in the garden. I was defending the digital newspaper; Murat Bey and Ayşe Hanım the paper one. I thought I was right: the internet is fast and cheap, and everyone takes their phone everywhere. But then something happened. One morning when I came to the garden, one of our older customers, Uncle Necati, was reading Nar Postası. He had put on his glasses and was turning the pages slowly. When he finished the paper, he gave it to the woman next to him. They had never talked before. That day they got to know each other and chatted for an hour. You can't share a news story on a phone with someone like that. If you ask me, both papers have a future. But a paper newspaper brings people closer to each other. So I agree with Sofia: both!"
+   },
+   "glossary": [
+    {
+     "tr": "savunmak",
+     "en": "to defend"
+    },
+    {
+     "tr": "götürmek",
+     "en": "to take"
+    },
+    {
+     "tr": "gözlük takmak",
+     "en": "to put on glasses"
+    },
+    {
+     "tr": "sayfa çevirmek",
+     "en": "to turn a page"
+    },
+    {
+     "tr": "paylaşmak",
+     "en": "to share"
+    },
+    {
+     "tr": "yaklaştırmak",
+     "en": "to bring closer"
+    },
+    {
+     "tr": "geleceği olmak",
+     "en": "to have a future"
+    },
+    {
+     "tr": "amca",
+     "en": "uncle (also for older men)"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom tartışmada neyi savunuyordu?",
+      "en": "What was Tom defending in the debate?"
+     },
+     "options": [
+      "Dijital gazeteyi",
+      "Kâğıt gazeteyi",
+      "Radyoyu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Necati Amca gazeteyi bitirince ne yaptı?",
+      "en": "What did Uncle Necati do when he finished the paper?"
+     },
+     "options": [
+      "Yanındaki kadına verdi",
+      "Attı",
+      "Eve götürdü"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Necati Amca ile kadın daha önce tanışıyorlardı.",
+      "en": "Uncle Necati and the woman already knew each other."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom'a göre kâğıt gazete ne yapıyor?",
+      "en": "According to Tom, what does a paper newspaper do?"
+     },
+     "options": [
+      "İnsanları birbirine yaklaştırıyor",
+      "Daha çok para kazandırıyor",
+      "Daha hızlı haber veriyor"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Debate"
+   },
+   "task": {
+    "en": "Debate one topic with your tutor. Take one side, give two reasons and answer the other side politely. Topics: paper vs digital news; working from home vs the office; social media: good or bad?"
+   },
+   "live": {
+    "en": "Take the opposite side. Push the student to use 'katılmıyorum', 'haklısın ama', 'bir yandan … diğer yandan'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Sence evden çalışmak daha mı iyi?",
+     "modelAnswer": "Bence evet. Bir yandan yolda zaman kaybetmiyorsun, diğer yandan daha sakin çalışıyorsun."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ama ofiste insanlarla görüşüyorsun.",
+     "modelAnswer": "Haklısın ama insanlarla internetten de görüşebiliriz."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Sosyal medya güvenilir mi?",
+     "modelAnswer": "Pek sanmıyorum. Bence çok fazla yalan haber var, bu yüzden haberleri birkaç yerden kontrol ediyorum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Your opinion column"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short column (8–10 sentences) for Nar Postası on one of the debate topics. Give your opinion, two reasons, one point from the other side and a conclusion."
+   },
+   "modelAnswer": "Bana göre evden çalışmak geleceğin çalışma şekli. Birincisi, her gün iki saat yolda kaybetmiyoruz. İkincisi, daha sakin bir ortamda çalışabiliyoruz. Tabii ki ofisin de iyi yanları var: Meslektaşlarımızla yüz yüze görüşüyor, birlikte öğle yemeği yiyoruz. Bir yandan bunlar önemli, diğer yandan haftada bir gün buluşmak yeterli. Sonuç olarak bence en iyi çözüm: Haftada dört gün evden, bir gün ofisten çalışmak.",
+   "selfCheckList": [
+    {
+     "en": "I gave my opinion clearly."
+    },
+    {
+     "en": "I gave two reasons."
+    },
+    {
+     "en": "I mentioned the other side."
+    },
+    {
+     "en": "I wrote a conclusion (sonuç olarak …)."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Read the headlines of one Turkish news website. Choose one headline and write your opinion about it in three sentences."
+   }
+  }
+ ]
+}

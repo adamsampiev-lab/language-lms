@@ -1,0 +1,546 @@
+{
+ "id": "b2-u01-l02",
+ "level": "B2",
+ "unit": 1,
+ "lesson": 2,
+ "title": {
+  "tr": "Zirvedekilerden öğütler",
+  "en": "Advice from the top"
+ },
+ "grammarFocus": [
+  "-(y)AnA kadar / -(y)IncAyA kadar: until",
+  "-mAksIzIn: without",
+  "giving advice at B2"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "What's the best piece of career advice you've ever received?"
+    },
+    {
+     "en": "Is talent or hard work more important for success?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Collect two pieces of advice and rephrase them in Turkish with the student."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "öğüt",
+     "en": "advice (formal)"
+    },
+    {
+     "tr": "tavsiye",
+     "en": "recommendation"
+    },
+    {
+     "tr": "zirve",
+     "en": "summit, top"
+    },
+    {
+     "tr": "girişimci",
+     "en": "entrepreneur"
+    },
+    {
+     "tr": "iş insanı",
+     "en": "businessperson"
+    },
+    {
+     "tr": "risk almak",
+     "en": "to take a risk"
+    },
+    {
+     "tr": "fırsat",
+     "en": "opportunity"
+    },
+    {
+     "tr": "hedef",
+     "en": "goal"
+    },
+    {
+     "tr": "hata",
+     "en": "mistake"
+    },
+    {
+     "tr": "hatadan ders almak",
+     "en": "to learn from a mistake"
+    },
+    {
+     "tr": "dürüst",
+     "en": "honest"
+    },
+    {
+     "tr": "güven",
+     "en": "trust"
+    },
+    {
+     "tr": "güvenilir",
+     "en": "trustworthy"
+    },
+    {
+     "tr": "iflas etmek",
+     "en": "to go bankrupt"
+    },
+    {
+     "tr": "nakit akışı",
+     "en": "cash flow"
+    },
+    {
+     "tr": "kendini geliştirmek",
+     "en": "to improve oneself"
+    },
+    {
+     "tr": "eleştiri",
+     "en": "criticism"
+    },
+    {
+     "tr": "yılmadan",
+     "en": "without giving up"
+    },
+    {
+     "tr": "ısrarla",
+     "en": "persistently"
+    },
+    {
+     "tr": "sabır",
+     "en": "patience"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Nar Postası özel sayı: Başarı nasıl gelir?",
+    "en": "Nar Postası special issue: How does success come?"
+   },
+   "text": "Tom Nar Postası'nın son sayısı için mahallenin başarılı insanlarına aynı soruyu sordu: \"Gençlere ne öğüt verirsiniz?\"\nFırıncı Hasan Usta (32 yıllık fırıncı): \"Ekmek, hamur kendi kendine kabarıncaya kadar beklenir. İş de öyle. Sabretmeksizin hiçbir şey olmaz. Ben ilk on yıl her sabah dörtte kalktım, bir gün bile tatil yapmaksızın çalıştım.\"\nElif (Eskişehir'de kafe müdürü): \"Müşteriyi dinleyin. Ben bir müşteri gülümseyene kadar onunla konuşurum. Bir de hata yapmaktan korkmayın, ama aynı hatayı iki kez yapmayın.\"\nKerem Bey (kitap kafe sahibi): \"Parayı iyi hesaplayın. Yeni açılan işlerin çoğu nakit akışını düzenleyemediği için batar. Hesap kitap yapmaksızın yatırım yapmayın.\"\nMurat Bey (Nar Çay Bahçesi): \"Benim öğüdüm basit: Sevdiğiniz işi yapın. Ben bankada çalışırken her akşam eve yorgun dönerdim. Çay bahçesini açtığımdan beri otuz yıl geçti ve bir gün bile yorulmadım. Tamam, belki bir gün…\"",
+   "translation": {
+    "en": "Tom asked the successful people of the neighbourhood the same question for the latest issue of Nar Postası: \"What advice would you give young people?\"\nHasan Usta the baker (a baker for 32 years): \"With bread, you wait until the dough rises by itself. Work is the same. Nothing happens without patience. For the first ten years I got up at four every morning and worked without taking a single day off.\"\nElif (café manager in Eskişehir): \"Listen to the customer. I talk to a customer until they smile. And don't be afraid of making mistakes, but don't make the same mistake twice.\"\nKerem Bey (book café owner): \"Calculate the money well. Most new businesses fail because they can't manage their cash flow. Don't invest without doing your sums.\"\nMurat Bey (Nar Tea Garden): \"My advice is simple: do the work you love. When I worked at the bank I'd come home tired every evening. Thirty years have passed since I opened the tea garden and I haven't been tired for a single day. OK, maybe one day…\""
+   },
+   "glossary": [
+    {
+     "tr": "hamur",
+     "en": "dough"
+    },
+    {
+     "tr": "kabarmak",
+     "en": "to rise"
+    },
+    {
+     "tr": "tatil yapmak",
+     "en": "to take a holiday"
+    },
+    {
+     "tr": "gülümsemek",
+     "en": "to smile"
+    },
+    {
+     "tr": "hesaplamak",
+     "en": "to calculate"
+    },
+    {
+     "tr": "batmak",
+     "en": "to go under"
+    },
+    {
+     "tr": "hesap kitap yapmak",
+     "en": "to do one's sums"
+    },
+    {
+     "tr": "yatırım",
+     "en": "investment"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hasan Usta'ya göre işte en önemli şey ne?",
+      "en": "According to Hasan Usta, what is most important in work?"
+     },
+     "options": [
+      "Sabır",
+      "Para",
+      "Şans"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Elif bir müşteriyle ne zamana kadar konuşur?",
+      "en": "Until when does Elif talk to a customer?"
+     },
+     "options": [
+      "Müşteri gülümseyene kadar",
+      "Kafe kapanıncaya kadar",
+      "Çay bitene kadar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Kerem Bey'e göre yeni işlerin çoğu nakit akışı yüzünden batar.",
+      "en": "According to Kerem Bey, most new businesses fail because of cash flow."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Murat Bey'in öğüdü ne?",
+      "en": "What is Murat Bey's advice?"
+     },
+     "options": [
+      "Sevdiğiniz işi yapın",
+      "Bankada çalışın",
+      "Erken kalkın"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Until and without"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)AnA kadar / -(y)IncAyA kadar"
+     },
+     "explanation": {
+      "en": "Both mean 'until'. -ana kadar is more common in speech. After a vowel: -yana / -yene, -yınca(ya) kadar."
+     },
+     "table": [
+      [
+       "verb",
+       "-AnA kadar",
+       "-IncAyA kadar"
+      ],
+      [
+       "gel-",
+       "gelene kadar",
+       "gelinceye kadar"
+      ],
+      [
+       "bitir-",
+       "bitirene kadar",
+       "bitirinceye kadar"
+      ],
+      [
+       "gülümse-",
+       "gülümseyene kadar",
+       "gülümseyinceye kadar"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Hamur kabarıncaya kadar beklenir.",
+       "en": "You wait until the dough rises."
+      },
+      {
+       "tr": "Müşteri gülümseyene kadar konuşurum.",
+       "en": "I talk until the customer smiles."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "With a subject"
+     },
+     "explanation": {
+      "en": "The subject of the 'until' clause stays in the nominative: Ben gelene kadar bekle. (Wait until I come.)"
+     },
+     "examples": [
+      {
+       "tr": "Sen dönene kadar burada olacağım.",
+       "en": "I'll be here until you come back."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAksIzIn: without (doing)"
+     },
+     "explanation": {
+      "en": "Verb + -maksızın / -meksizin. It's more formal than -madan."
+     },
+     "examples": [
+      {
+       "tr": "Bir gün bile tatil yapmaksızın çalıştım.",
+       "en": "I worked without taking a single day off."
+      },
+      {
+       "tr": "Hesap yapmaksızın yatırım yapmayın.",
+       "en": "Don't invest without doing your sums."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAdAn vs -mAksIzIn"
+     },
+     "explanation": {
+      "en": "Both mean 'without'. -madan is everyday; -maksızın is written and formal. -madan also means 'before' with önce."
+     },
+     "examples": [
+      {
+       "tr": "Kahvaltı yapmadan çıktı.",
+       "en": "He left without having breakfast."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: until / without"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Ben gel___ kadar bekler misin?",
+     "options": [
+      "ince",
+      "ken",
+      "ene"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hamur kabar___ kadar fırına koymayın.",
+     "options": [
+      "ıncaya",
+      "arak",
+      "madan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Hiç ara vermek___ sekiz saat çalıştı.",
+     "options": [
+      "ten",
+      "sizin",
+      "siz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sınav bit___ kadar kimse dışarı çıkamaz.",
+     "options": [
+      "ene",
+      "ince mi",
+      "meden"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Sözleşmeyi oku___ imzalamayın.",
+     "options": [
+      "madan",
+      "yınca",
+      "ana kadar"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yeni bir işe başlarken ___ almaktan korkmamalısınız.",
+     "options": [
+      "iflas",
+      "nakit",
+      "risk"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Para giriş çıkışını iyi yönetemeyen şirketler ___ eder.",
+     "options": [
+      "terfi",
+      "istifa",
+      "iflas"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Don't leave until I come back.'"
+     },
+     "words": [
+      "ben",
+      "Ayrılma",
+      "dönene",
+      "kadar"
+     ],
+     "answer": "Ben dönene kadar ayrılma."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Zirvedekilerden altın öğütler"
+     },
+     "audioFile": "media/b2-u01-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "Three well-known Turkish businesspeople give advice to young people. Ask the student which piece of advice they agree with most and to compare it with the advice in the Nar Postası reading."
+   },
+   "selfStudyNote": {
+    "en": "Listen to three successful businesspeople giving advice and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Birinci konuşmacı gençlere önce ne yapmalarını öneriyor?",
+      "en": "What does the first speaker recommend young people do first?"
+     },
+     "options": [
+      "Aynada kendilerine bakıp kendilerini tanımaya çalışmalarını",
+      "Hemen şirket kurmalarını",
+      "Yurt dışına gitmelerini"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Birinci konuşmacıya göre hatalar konusunda nasıl olmalıyız?",
+      "en": "According to the first speaker, how should we be about our mistakes?"
+     },
+     "options": [
+      "Gerçekçi olmalı, ne kendimizi ne başkalarını hep suçlamalıyız",
+      "Hep başkalarını suçlamalıyız",
+      "Hiç düşünmemeliyiz"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İkinci konuşmacıya göre yeni şirketlerin çoğu neden iflas ediyor?",
+      "en": "According to the second speaker, why do most new companies go bankrupt?"
+     },
+     "options": [
+      "Nakit akışını düzenleyemedikleri için",
+      "Çalışanları olmadığı için",
+      "Reklam yapmadıkları için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Üçüncü konuşmacıya göre bir günden bir güne zengin olunmaz.",
+      "en": "According to the third speaker, you don't get rich overnight."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Your advice"
+   },
+   "task": {
+    "en": "You are a successful person in your field. Your tutor interviews you for Nar Postası. Give advice with -ana kadar, -maksızın and imperative forms."
+   },
+   "live": {
+    "en": "Play the interviewer. Ask: 'Başarının sırrı ne?', 'En büyük hatanız neydi?', 'Gençlere ne öğüt verirsiniz?'."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "tom",
+     "tr": "Başarının sırrı ne?",
+     "modelAnswer": "Bence sabır. Ben ilk projem başarılı olana kadar beş kez denedim."
+    },
+    {
+     "speaker": "tom",
+     "tr": "En büyük hatanız neydi?",
+     "modelAnswer": "Düşünmeksizin çok hızlı karar verdim ve çok para kaybettim. O hatadan çok ders aldım."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Gençlere ne öğüt verirsiniz?",
+     "modelAnswer": "Kendinizi tanıyıncaya kadar acele etmeyin. Sevdiğiniz işi bulana kadar aramaya devam edin."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Advice column"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write an advice column (10–12 sentences) for young people starting their career. Use -ana kadar / -ıncaya kadar and -maksızın / -madan at least twice each."
+   },
+   "modelAnswer": "Kariyerine yeni başlayan gençlere birkaç öğüdüm var. Önce kendinizi tanıyın; ne istediğinizi bilene kadar büyük kararlar vermeyin. İlk işinizde mükemmel olmayı beklemeksizin çalışın ve öğrenin. Hata yaptığınızda kendinizi suçlamadan ondan ders alın. Bir sözleşmeyi dikkatlice okumadan asla imzalamayın. Hedefinize ulaşıncaya kadar yılmadan devam edin. Ve unutmayın: Sevdiğiniz işi bulana kadar aramaya değer.",
+   "selfCheckList": [
+    {
+     "en": "I used -ana kadar / -ıncaya kadar twice."
+    },
+    {
+     "en": "I used -maksızın / -madan twice."
+    },
+    {
+     "en": "My advice is clear and practical."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Ask someone you admire for one piece of career advice. Write it in Turkish with a short explanation."
+   }
+  }
+ ]
+}

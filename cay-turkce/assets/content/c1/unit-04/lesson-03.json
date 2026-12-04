@@ -1,0 +1,451 @@
+{
+ "id": "c1-u04-l03",
+ "level": "C1",
+ "unit": 4,
+ "lesson": 3,
+ "title": {
+  "tr": "Modern hayat ve canlılar âlemi",
+  "en": "Modern life and the living world"
+ },
+ "grammarFocus": [
+  "formal obligation and recommendation: -mAlIdIr, -mAsI gerekmektedir, -mAsI şarttır",
+  "unreal conditionals: -sAydI, -(y)DI"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Does your city have enough green space?"
+    },
+    {
+     "en": "What would you change to protect nature near you?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 5 minutes. Collect environmental concerns."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "koruma",
+     "en": "protection"
+    },
+    {
+     "tr": "tutumluluk",
+     "en": "thrift"
+    },
+    {
+     "tr": "sürdürülebilir",
+     "en": "sustainable"
+    },
+    {
+     "tr": "doğal yaşam",
+     "en": "wildlife"
+    },
+    {
+     "tr": "biyolojik çeşitlilik",
+     "en": "biodiversity"
+    },
+    {
+     "tr": "ekosistem",
+     "en": "ecosystem"
+    },
+    {
+     "tr": "yaşam alanı",
+     "en": "habitat"
+    },
+    {
+     "tr": "yok olmak",
+     "en": "to die out"
+    },
+    {
+     "tr": "nesli tükenmek",
+     "en": "to become extinct"
+    },
+    {
+     "tr": "millî park",
+     "en": "national park"
+    },
+    {
+     "tr": "koruma altına almak",
+     "en": "to put under protection"
+    },
+    {
+     "tr": "yasaklamak",
+     "en": "to ban"
+    },
+    {
+     "tr": "yasal düzenleme",
+     "en": "legal regulation"
+    },
+    {
+     "tr": "sorumluluk",
+     "en": "responsibility"
+    },
+    {
+     "tr": "tüketim",
+     "en": "consumption"
+    },
+    {
+     "tr": "atık",
+     "en": "waste"
+    },
+    {
+     "tr": "geri dönüşüm",
+     "en": "recycling"
+    },
+    {
+     "tr": "farkındalık",
+     "en": "awareness"
+    },
+    {
+     "tr": "yapmalıdır",
+     "en": "must do"
+    },
+    {
+     "tr": "gerekmektedir",
+     "en": "is required"
+    },
+    {
+     "tr": "şarttır",
+     "en": "is a must"
+    },
+    {
+     "tr": "zorunludur",
+     "en": "is compulsory"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Tutumluluk mu, koruma mı?",
+    "en": "Thrift or protection?"
+   },
+   "text": "Modern hayatın hızı, doğal yaşamı tehdit eden en önemli etkenlerden biridir. Şehirler genişledikçe hayvanların yaşam alanları daralmakta, biyolojik çeşitlilik azalmaktadır.\nBu duruma karşı iki farklı yaklaşım vardır. Birincisi, doğal kaynakların tutumlu kullanılmasını savunur: Su ve enerji tasarrufu yapılmalı, atıklar azaltılmalıdır. İkincisi ise koruma yaklaşımıdır: Bazı alanlar tamamen insan müdahalesinden uzak tutulmalı, millî parklar genişletilmelidir.\nHer iki yaklaşım da gereklidir, ancak yeterli değildir. Bireylerin tüketim alışkanlıklarını değiştirmesi, devletlerin yasal düzenlemeler yapması ve şirketlerin sürdürülebilir üretime geçmesi birlikte gerçekleşmelidir.\nEğer elli yıl önce bu önlemler alınmış olsaydı, bugün birçok türün nesli tükenmemiş olurdu. Gelecek için ise zaman hâlâ vardır; ancak hareket etmek şarttır.",
+   "translation": {
+    "en": "The speed of modern life is one of the most important factors threatening wildlife. As cities expand, animal habitats are shrinking and biodiversity is decreasing.\nThere are two different approaches to this situation. The first advocates using natural resources thriftily: water and energy must be saved, waste must be reduced. The second is the protection approach: some areas must be kept completely away from human interference, national parks must be expanded.\nBoth approaches are necessary but not sufficient. Individuals changing their consumption habits, states making legal regulations and companies moving to sustainable production must take place together.\nIf these measures had been taken fifty years ago, today the extinction of many species would not have happened. For the future there is still time, but it is a must to act."
+   },
+   "glossary": [
+    {
+     "tr": "etken",
+     "en": "factor"
+    },
+    {
+     "tr": "daralmak",
+     "en": "to narrow"
+    },
+    {
+     "tr": "tutumlu",
+     "en": "thrifty"
+    },
+    {
+     "tr": "tasarruf",
+     "en": "saving"
+    },
+    {
+     "tr": "yaklaşım",
+     "en": "approach"
+    },
+    {
+     "tr": "müdahale",
+     "en": "interference"
+    },
+    {
+     "tr": "yasal düzenleme",
+     "en": "legal regulation"
+    },
+    {
+     "tr": "sürdürülebilir",
+     "en": "sustainable"
+    },
+    {
+     "tr": "nesli tükenmek",
+     "en": "to become extinct"
+    },
+    {
+     "tr": "şart",
+     "en": "must"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Metne göre doğal yaşamı tehdit eden ne?",
+      "en": "According to the text, what threatens wildlife?"
+     },
+     "options": [
+      "Modern hayatın hızı ve şehirleşme",
+      "Kuraklık",
+      "Av sezonu"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Koruma yaklaşımı ne savunur?",
+      "en": "What does the protection approach advocate?"
+     },
+     "options": [
+      "Bazı alanların insan müdahalesinden uzak tutulmasını",
+      "Su tasarrufunu",
+      "Daha çok şehir kurmayı"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Yazar tek bir yaklaşımın yeterli olduğunu düşünüyor.",
+      "en": "The author thinks a single approach is sufficient."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yazara göre elli yıl önce önlem alınsaydı ne olurdu?",
+      "en": "According to the author, what would have happened if measures had been taken fifty years ago?"
+     },
+     "options": [
+      "Birçok türün nesli tükenmezdi",
+      "Şehirler büyümezdi",
+      "Hiçbir şey değişmezdi"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Formal obligation and unreal conditions"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Formal obligation: -mAlIdIr, gerekmektedir, şarttır"
+     },
+     "explanation": {
+      "en": "Verb stem + -malıdır / -melidir (must, formal). Verbal noun + gerekmektedir / şarttır / zorunludur (it is required / a must / compulsory)."
+     },
+     "examples": [
+      {
+       "tr": "Atıklar azaltılmalıdır.",
+       "en": "Waste must be reduced."
+      },
+      {
+       "tr": "Önlem alınması gerekmektedir.",
+       "en": "It is necessary to take measures."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Unreal past: -sAydI / -mIş olsaydI"
+     },
+     "explanation": {
+      "en": "Verb + -saydı / -seydi expresses an impossible past condition. The result has -(y)AcAk + -DI or -mAzdI: Alınmış olsaydı, nesli tükenmemiş olurdu."
+     },
+     "examples": [
+      {
+       "tr": "Önlem alınsaydı bugün daha iyi olurdu.",
+       "en": "If measures had been taken it would be better today."
+      },
+      {
+       "tr": "Önceden bilseydim gelirdim.",
+       "en": "If I had known in advance I would have come."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Recommending with hedging"
+     },
+     "explanation": {
+      "en": "Uzmanlar … önermektedir (experts recommend …). Önerilir ki … (it is recommended that …). Yarar sağlayacağı düşünülmektedir (it is thought that it will help)."
+     }
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: obligation and conditions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Atıklar azaltıl___.",
+     "options": [
+      "malıdır",
+      "mış",
+      "ıyor"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Önlem alınma___ gerekmektedir.",
+     "options": [
+      "sı",
+      "mış",
+      "dan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Önlem al___ bugün daha iyi olurdu.",
+     "options": [
+      "ınsa",
+      "ınsaydı",
+      "ınca"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Önceden bil___ gelirdim.",
+     "options": [
+      "se",
+      "seydim",
+      "sem"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu alanların korunması ___.",
+     "options": [
+      "şartıyla",
+      "şarttır",
+      "şart değildir"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Doğal kaynaklar tutumlu ___.",
+     "options": [
+      "kullandı",
+      "kullanır",
+      "kullanılmalıdır"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Waste must be reduced.'"
+     },
+     "words": [
+      "azaltılmalıdır",
+      "Atıklar"
+     ],
+     "answer": "Atıklar azaltılmalıdır."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "İsim bulma sanatı"
+     },
+     "audioFile": "media/c1-u04-l03-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about the art of naming (naming things, people or products). No transcript is available. Before listening, ask how the student chose a name for a pet, a child or a business. After listening, ask what makes a name good."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk on naming. Note two criteria for a good name and one example. Use '… -mAlIdIr' to write advice for choosing a name."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "A conservation debate"
+   },
+   "task": {
+    "en": "Debate: 'Should a nearby forest be opened for a new housing project?' One side argues for development and the other for protection. Use formal obligation and unreal conditions."
+   },
+   "live": {
+    "en": "Take the other side. Ask: 'Önlem alınmasaydı ne olurdu?'. Push for formal expressions."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "murat",
+     "tr": "Orman neden korunmalı?",
+     "modelAnswer": "Orman, şehrin akciğeridir. Bu nedenle yapılaşmaya açılmamalıdır."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Konut sorunu ne olacak?",
+     "modelAnswer": "Evet, konut gereklidir, ancak mevcut boş binaların kullanılması öncelikli olmalıdır."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Orman yok olsaydı ne olurdu?",
+     "modelAnswer": "Orman yok olsaydı, hem hava kirliliği artardı hem de birçok tür nesli tükenirdi."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A recommendation text"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a short recommendation text (12–14 sentences): 'Şehrimizde doğayı korumak için ne yapılmalı?' Use at least four formal obligation forms and one unreal condition."
+   },
+   "modelAnswer": "Şehrimizin yeşil alanları giderek daralmaktadır. Bu nedenle mevcut parkların korunması ve yenilerinin açılması gerekmektedir. Yapılaşma planları doğal alanlara göre düzenlenmelidir. Bireylerin de atık miktarını azaltması şarttır. Önlem alınmasaydı bugün şehrimizde tek bir ağaç kalmazdı. Gelecek için hâlâ zaman vardır; ancak hareket etmek zorunludur.",
+   "selfCheckList": [
+    {
+     "en": "I used at least four formal obligation forms."
+    },
+    {
+     "en": "I used one unreal condition."
+    },
+    {
+     "en": "I used a recommendation register."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find an environmental problem in your area. Write six formal sentences describing it and recommending measures."
+   }
+  }
+ ]
+}

@@ -1,0 +1,684 @@
+{
+ "id": "a2-u05-l01",
+ "level": "A2",
+ "unit": 5,
+ "lesson": 1,
+ "title": {
+  "tr": "Salı pazarında",
+  "en": "At the Tuesday market"
+ },
+ "grammarFocus": [
+  "-(y)Ip (… and then)",
+  "-(y)ArAk (by …ing / while …ing)"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Where do you buy fruit and vegetables: a supermarket or a market?"
+    },
+    {
+     "en": "What fruit is in season now where you live?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Revise fruit and vegetable names the student already knows."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "pazar",
+     "en": "open-air market"
+    },
+    {
+     "tr": "tezgâh",
+     "en": "stall"
+    },
+    {
+     "tr": "pazarcı",
+     "en": "market seller"
+    },
+    {
+     "tr": "meyve",
+     "en": "fruit"
+    },
+    {
+     "tr": "sebze",
+     "en": "vegetable"
+    },
+    {
+     "tr": "kilo",
+     "en": "kilo"
+    },
+    {
+     "tr": "yarım kilo",
+     "en": "half a kilo"
+    },
+    {
+     "tr": "taze",
+     "en": "fresh"
+    },
+    {
+     "tr": "olgun",
+     "en": "ripe"
+    },
+    {
+     "tr": "çürük",
+     "en": "rotten"
+    },
+    {
+     "tr": "tatmak",
+     "en": "to taste"
+    },
+    {
+     "tr": "soymak",
+     "en": "to peel"
+    },
+    {
+     "tr": "kabuk",
+     "en": "peel, shell"
+    },
+    {
+     "tr": "dilimlemek",
+     "en": "to slice"
+    },
+    {
+     "tr": "kırmak",
+     "en": "to break, crack"
+    },
+    {
+     "tr": "ceviz",
+     "en": "walnut"
+    },
+    {
+     "tr": "fındık",
+     "en": "hazelnut"
+    },
+    {
+     "tr": "incir",
+     "en": "fig"
+    },
+    {
+     "tr": "kurutmak",
+     "en": "to dry"
+    },
+    {
+     "tr": "pazarlık etmek",
+     "en": "to bargain"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Pazarda",
+    "en": "At the market"
+   },
+   "setting": {
+    "en": "Tuesday morning. Tom and Ayşe Hanım are shopping at the big market in Kadıköy."
+   },
+   "lines": [
+    {
+     "speaker": "pazarci",
+     "tr": "Buyurun abla, buyurun! Domates taze, incir bal gibi!",
+     "en": "Come on, sister, come on! The tomatoes are fresh, the figs are sweet as honey!"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "İncirler kaç lira?",
+     "en": "How much are the figs?"
+    },
+    {
+     "speaker": "pazarci",
+     "tr": "Kilosu yüz yirmi lira. Bir tane tadın!",
+     "en": "A hundred and twenty lira a kilo. Taste one!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "İnciri yıkamadan yiyebilir miyim?",
+     "en": "Can I eat a fig without washing it?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Hayır, önce yıkayıp sonra ye. Kabuğunu soyabilirsin de.",
+     "en": "No, wash it first and then eat it. You can also peel it."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Mmm! Gerçekten bal gibi. Bir kilo alalım.",
+     "en": "Mmm! It really is like honey. Let's get a kilo."
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Bir de ceviz lazım. Cevizi kabuğuyla alıp evde kırarak yiyeceğiz.",
+     "en": "We also need walnuts. We'll buy the walnuts in their shells and eat them by cracking them at home."
+    },
+    {
+     "speaker": "tom",
+     "tr": "Ayşe Hanım, siz pazarlık etmiyor musunuz?",
+     "en": "Ayşe Hanım, don't you bargain?"
+    },
+    {
+     "speaker": "ayse",
+     "tr": "Biraz ederim. Abi, iki kilo alırsam yüz liraya olur mu?",
+     "en": "A little. Brother, if I take two kilos, will you do it for a hundred lira?"
+    },
+    {
+     "speaker": "pazarci",
+     "tr": "Sizin için olur, abla. Gülerek veriyorum!",
+     "en": "For you, yes, sister. I'm giving it with a smile!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Vay! Pazarlık yaparak para kazandık.",
+     "en": "Wow! We saved money by bargaining."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "İncirlerin kilosu kaç lira?",
+      "en": "How much is a kilo of figs?"
+     },
+     "options": [
+      "Yüz",
+      "Yüz yirmi",
+      "İki yüz"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Ayşe Hanım'a göre inciri yıkamadan yiyebiliriz.",
+      "en": "According to Ayşe Hanım, we can eat a fig without washing it."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Cevizleri nasıl yiyecekler?",
+      "en": "How will they eat the walnuts?"
+     },
+     "options": [
+      "Kırarak",
+      "Pişirerek",
+      "Soyarak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pazarlıktan sonra kaç liraya anlaştılar?",
+      "en": "What price did they agree on after bargaining?"
+     },
+     "options": [
+      "Yüz",
+      "Yüz yirmi",
+      "İki yüz kırk"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Joining actions: -(y)Ip and -(y)ArAk"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-(y)Ip = … and (then) …"
+     },
+     "explanation": {
+      "en": "Replaces 've' between two verbs with the same subject and tense. Only the last verb shows tense and person. Vowel: -ıp / -ip / -up / -üp; after a vowel -yıp, -yip …"
+     },
+     "table": [
+      [
+       "verb",
+       "+ -(y)Ip",
+       "example"
+      ],
+      [
+       "yıka-",
+       "yıkayıp",
+       "İnciri yıkayıp yedim."
+      ],
+      [
+       "al-",
+       "alıp",
+       "Cevizi alıp kırdık."
+      ],
+      [
+       "gel-",
+       "gelip",
+       "Eve gelip uyudu."
+      ],
+      [
+       "otur-",
+       "oturup",
+       "Oturup çay içtik."
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Önce yıkayıp sonra ye.",
+       "en": "Wash it first and then eat it."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-(y)ArAk = by …ing / while …ing"
+     },
+     "explanation": {
+      "en": "Shows how something is done or what happens at the same time. Vowel: -arak / -erek; after a vowel -yarak / -yerek."
+     },
+     "table": [
+      [
+       "verb",
+       "+ -(y)ArAk",
+       "example"
+      ],
+      [
+       "kır-",
+       "kırarak",
+       "Cevizi kırarak yeriz."
+      ],
+      [
+       "gül-",
+       "gülerek",
+       "Gülerek veriyorum."
+      ],
+      [
+       "soy-",
+       "soyarak",
+       "Portakalı soyarak yeriz."
+      ],
+      [
+       "dinle-",
+       "dinleyerek",
+       "Müzik dinleyerek koştum."
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Pazarlık yaparak para kazandık.",
+       "en": "We saved money by bargaining."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: -(y)Ip and -(y)ArAk"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Elmayı yıka___ yedim.",
+     "options": [
+      "yıp",
+      "ıp",
+      "yarak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Eve gel___ hemen uyudu.",
+     "options": [
+      "ıp",
+      "ip",
+      "yip"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Fındığı kır___ yeriz.",
+     "options": [
+      "erek",
+      "arak",
+      "ıp"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Müzik dinle___ ders çalışırım.",
+     "options": [
+      "yerek",
+      "erek",
+      "yarak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom pazara git___ incir aldı.",
+     "options": [
+      "ıp",
+      "erek",
+      "ip"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Portakalı soy___ yeriz.",
+     "options": [
+      "arak",
+      "up",
+      "yarak"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Kitabı al___ okudum.",
+     "options": [
+      "ip",
+      "ıp",
+      "arak"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'We eat walnuts by cracking them.'"
+     },
+     "words": [
+      "yeriz",
+      "kırarak",
+      "Cevizleri"
+     ],
+     "answer": "Cevizleri kırarak yeriz."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Meyveleri nasıl yeriz?"
+     },
+     "audioFile": "media/a2-u05-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A short explanation of how we eat different fruits. Pause and ask: 'Bunu nasıl yeriz? Soyarak mı, kırarak mı?'"
+   },
+   "selfStudyNote": {
+    "en": "Listen and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Hangi meyveleri soymaya gerek yok?",
+      "en": "Which fruits don't need peeling?"
+     },
+     "options": [
+      "Elma, kiraz, üzüm",
+      "Portakal, mandalina",
+      "Ceviz, fındık"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Fındık ve cevizi nasıl yeriz?",
+      "en": "How do we eat hazelnuts and walnuts?"
+     },
+     "options": [
+      "Kabuklarını kırarak",
+      "Dilimleyerek",
+      "Pişirerek"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "İncir ve kayısıyı uzun süre saklamak için kuruturuz.",
+      "en": "We dry figs and apricots to keep them for a long time."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Kiraz ve üzümü nasıl yeriz?",
+      "en": "How do we eat cherries and grapes?"
+     },
+     "options": [
+      "Tane tane",
+      "Dilim dilim",
+      "Kırarak"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Kadıköy Salı Pazarı",
+    "en": "Kadıköy Tuesday Market"
+   },
+   "text": "Kadıköy'ün en büyük pazarı salı ve cuma günleri kurulur. Pazarcılar sabah beşte gelip tezgâhlarını kurar. Saat sekizde pazar çok kalabalık değildir ama en taze sebzeler o saatte satılır. Pazarda her şeyi tadarak almak mümkün. Pazarcılar bağırarak müşteri çağırır: \"Domatesin hası burada!\" Akşama doğru fiyatlar düşer, bu yüzden bazı insanlar pazara akşam gidip ucuz alışveriş yapar. Pazarın en güzel yanı ise insanlar: Komşular burada karşılaşıp sohbet eder. Bez çantanızı almadan pazara gitmeyin!",
+   "translation": {
+    "en": "Kadıköy's biggest market is set up on Tuesdays and Fridays. The sellers come at five in the morning and set up their stalls. At eight the market isn't crowded yet, but the freshest vegetables are sold at that time. At the market you can buy everything after tasting it. The sellers call customers by shouting: \"The best tomatoes are here!\" Towards evening the prices drop, which is why some people go to the market in the evening and shop cheaply. But the best thing about the market is the people: neighbours meet here and chat. Don't go to the market without your cloth bag!"
+   },
+   "glossary": [
+    {
+     "tr": "kurulmak",
+     "en": "to be set up"
+    },
+    {
+     "tr": "kurmak",
+     "en": "to set up"
+    },
+    {
+     "tr": "satılmak",
+     "en": "to be sold"
+    },
+    {
+     "tr": "bağırmak",
+     "en": "to shout"
+    },
+    {
+     "tr": "çağırmak",
+     "en": "to call"
+    },
+    {
+     "tr": "has",
+     "en": "real, best"
+    },
+    {
+     "tr": "akşama doğru",
+     "en": "towards evening"
+    },
+    {
+     "tr": "fiyat",
+     "en": "price"
+    },
+    {
+     "tr": "düşmek",
+     "en": "to drop"
+    },
+    {
+     "tr": "karşılaşmak",
+     "en": "to run into each other"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pazar hangi günler kurulur?",
+      "en": "On which days is the market set up?"
+     },
+     "options": [
+      "Salı ve cuma",
+      "Cumartesi ve pazar",
+      "Her gün"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "En taze sebzeler ne zaman satılır?",
+      "en": "When are the freshest vegetables sold?"
+     },
+     "options": [
+      "Sabah erken",
+      "Öğlen",
+      "Akşam"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Akşama doğru fiyatlar yükselir.",
+      "en": "Towards evening the prices go up."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Pazarın en güzel yanı ne?",
+      "en": "What's the best thing about the market?"
+     },
+     "options": [
+      "Fiyatlar",
+      "İnsanlar",
+      "Müzik"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Buy fruit at the market"
+   },
+   "task": {
+    "en": "You're at a market stall. Ask about prices, taste something, buy two things and try to bargain."
+   },
+   "live": {
+    "en": "Tutor plays the market seller, uses 'abla / abi' and pushes extra products. Then swap."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "pazarci",
+     "tr": "Buyurun, ne istersiniz?",
+     "modelAnswer": "Merhaba. Elmalar kaç lira?"
+    },
+    {
+     "speaker": "pazarci",
+     "tr": "Kilosu altmış lira. Çok tatlı, bir tane tadın!",
+     "modelAnswer": "Gerçekten çok tatlı. Bir kilo elma alayım."
+    },
+    {
+     "speaker": "pazarci",
+     "tr": "Başka bir şey?",
+     "modelAnswer": "Yarım kilo da üzüm istiyorum. Yıkamadan yiyebilir miyim?"
+    },
+    {
+     "speaker": "pazarci",
+     "tr": "Yıkayıp yiyin, abla. Toplam yüz lira.",
+     "modelAnswer": "Doksan liraya olur mu?"
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Shopping and cooking"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Describe a meal you made recently (6–8 sentences): where you bought the ingredients and how you prepared it. Use -(y)Ip at least twice and -(y)ArAk at least once."
+   },
+   "modelAnswer": "Geçen cumartesi pazara gidip sebze aldım. Domatesleri ve biberleri tadarak seçtim. Eve gelip hepsini yıkadım. Patlıcanları soyup dilimledim. Sonra yemeği müzik dinleyerek pişirdim. Arkadaşlarımı arayıp akşam yemeğine çağırdım. Hep beraber gülerek yedik.",
+   "selfCheckList": [
+    {
+     "en": "I used -(y)Ip at least twice."
+    },
+    {
+     "en": "I used -(y)ArAk at least once."
+    },
+    {
+     "en": "Only the last verb in each sentence has the tense ending."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Go to a market or shop and note 5 prices in Turkish. Write sentences like: 'Domatesin kilosu kırk lira.'"
+   }
+  }
+ ]
+}

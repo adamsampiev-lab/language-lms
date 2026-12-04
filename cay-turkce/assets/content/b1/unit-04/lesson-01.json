@@ -1,0 +1,605 @@
+{
+ "id": "b1-u04-l01",
+ "level": "B1",
+ "unit": 4,
+ "lesson": 1,
+ "title": {
+  "tr": "Ne zamandan beri?",
+  "en": "Since when?"
+ },
+ "grammarFocus": [
+  "-AlI: since (time passed)",
+  "-DIğIndAn beri: since",
+  "-DI … -AlI"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "How long have you been learning Turkish?"
+    },
+    {
+     "en": "What is the hardest and the most fun thing about learning a language?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Ask 'Ne zamandan beri Türkçe öğreniyorsun?' and 'Türkçeye başlayalı kaç ay oldu?' and write the student's answers on the board."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "yabancı dil",
+     "en": "foreign language"
+    },
+    {
+     "tr": "ana dil",
+     "en": "mother tongue"
+    },
+    {
+     "tr": "öğrenmek",
+     "en": "to learn"
+    },
+    {
+     "tr": "kursa yazılmak",
+     "en": "to enrol on a course"
+    },
+    {
+     "tr": "kayıt yaptırmak",
+     "en": "to register"
+    },
+    {
+     "tr": "seviye",
+     "en": "level"
+    },
+    {
+     "tr": "ilerlemek",
+     "en": "to progress"
+    },
+    {
+     "tr": "sabır",
+     "en": "patience"
+    },
+    {
+     "tr": "sabretmek",
+     "en": "to be patient"
+    },
+    {
+     "tr": "zaman yönetimi",
+     "en": "time management"
+    },
+    {
+     "tr": "ne zamandan beri?",
+     "en": "since when?"
+    },
+    {
+     "tr": "-den beri",
+     "en": "since"
+    },
+    {
+     "tr": "çoktan",
+     "en": "long ago, already"
+    },
+    {
+     "tr": "şimdiye kadar",
+     "en": "until now"
+    },
+    {
+     "tr": "izlenim",
+     "en": "impression"
+    },
+    {
+     "tr": "fayda",
+     "en": "benefit"
+    },
+    {
+     "tr": "işe yaramak",
+     "en": "to be useful"
+    },
+    {
+     "tr": "kapı açmak",
+     "en": "to open doors"
+    },
+    {
+     "tr": "rehber",
+     "en": "guide"
+    },
+    {
+     "tr": "çevirmen",
+     "en": "translator"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "tr": "Kaç yıl oldu?",
+    "en": "How many years has it been?"
+   },
+   "setting": {
+    "en": "A new customer, Mariana from Brazil, sits next to Tom and Sofia. She has just started learning Turkish."
+   },
+   "lines": [
+    {
+     "speaker": "mariana",
+     "tr": "Merhaba! Türkçeniz çok iyi. Ne zamandan beri Türkiye'de yaşıyorsunuz?",
+     "en": "Hello! Your Turkish is very good. How long have you been living in Türkiye?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "İstanbul'a geleli üç yıl oldu. Türkçeyi geldiğimden beri öğreniyorum.",
+     "en": "It's been three years since I came to Istanbul. I've been learning Turkish since I arrived."
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Ben buraya taşınalı iki buçuk yıl oldu. Ama Türkçeye İspanya'dayken başladım.",
+     "en": "It's been two and a half years since I moved here. But I started Turkish while I was in Spain."
+    },
+    {
+     "speaker": "mariana",
+     "tr": "Ben Türkçeye başlayalı daha bir ay olmadı. Çok zor!",
+     "en": "It hasn't even been a month since I started Turkish. It's very hard!"
+    },
+    {
+     "speaker": "tom",
+     "tr": "İlk aylarda ben de çok zorlanıyordum. Bu bahçeye geldiğimden beri her şey değişti.",
+     "en": "I struggled a lot in the first months too. Everything has changed since I started coming to this garden."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Çünkü Tom bahçeye geldiğinden beri her gün benimle konuşuyor. Ben en iyi öğretmenim!",
+     "en": "Because since Tom started coming to the garden, he talks to me every day. I'm the best teacher!"
+    },
+    {
+     "speaker": "sofia",
+     "tr": "Bir dil öğrenmek sabır istiyor. Ama her kapıyı açan bir anahtar gibi.",
+     "en": "Learning a language takes patience. But it's like a key that opens every door."
+    },
+    {
+     "speaker": "mariana",
+     "tr": "Peki, ne yapmalıyım?",
+     "en": "So, what should I do?"
+    },
+    {
+     "speaker": "tom",
+     "tr": "Her gün biraz konuşmalısın. Hata yapmaktan korkmamalısın.",
+     "en": "You should talk a little every day. You shouldn't be afraid of making mistakes."
+    },
+    {
+     "speaker": "murat",
+     "tr": "Bir de her gün buraya gelip çay içmelisin!",
+     "en": "And you should come here and drink tea every day!"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read the dialogue in roles: tutor and student, then swap."
+    },
+    "selfStudy": {
+     "en": "Read the dialogue aloud on your own. Tap a line to see the English."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Did you understand?"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom İstanbul'a geleli kaç yıl oldu?",
+      "en": "How long has it been since Tom came to Istanbul?"
+     },
+     "options": [
+      "İki yıl",
+      "Üç yıl",
+      "Beş yıl"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Sofia Türkçeye nerede başladı?",
+      "en": "Where did Sofia start Turkish?"
+     },
+     "options": [
+      "İstanbul'da",
+      "İspanya'da",
+      "Brezilya'da"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Mariana Türkçeye başlayalı bir yıl oldu.",
+      "en": "It has been a year since Mariana started Turkish."
+     },
+     "answer": false
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Tom'a göre Mariana ne yapmalı?",
+      "en": "According to Tom, what should Mariana do?"
+     },
+     "options": [
+      "Her gün biraz konuşmalı",
+      "Sadece kitap okumalı",
+      "Bir yıl beklemeli"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Since …: -AlI and -DIğIndAn beri"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "-AlI + time + oldu"
+     },
+     "explanation": {
+      "en": "Verb + -alı / -eli (after a vowel -yalı / -yeli) + time + oldu: 'It has been [time] since …'. No person ending on -alı."
+     },
+     "table": [
+      [
+       "verb",
+       "-AlI",
+       "example"
+      ],
+      [
+       "gel-",
+       "geleli",
+       "İstanbul'a geleli üç yıl oldu."
+      ],
+      [
+       "başla-",
+       "başlayalı",
+       "Kursa başlayalı bir ay oldu."
+      ],
+      [
+       "taşın-",
+       "taşınalı",
+       "Buraya taşınalı iki yıl oldu."
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Onu görmeyeli çok oldu.",
+       "en": "It's been a long time since I saw her."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-DI … -AlI"
+     },
+     "explanation": {
+      "en": "A repeated form, -dı + person + -alı, is also common in speech: Geldim geleli … (Ever since I came …)."
+     },
+     "examples": [
+      {
+       "tr": "Geldim geleli yağmur yağıyor.",
+       "en": "It has been raining ever since I came."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-DIğIndAn beri"
+     },
+     "explanation": {
+      "en": "Verb + -dığı / -diği + possessive + -ndan / -nden + beri: 'since I / you / he … did'. The person is shown by the possessive."
+     },
+     "table": [
+      [
+       "person",
+       "gel-"
+      ],
+      [
+       "ben",
+       "geldiğimden beri"
+      ],
+      [
+       "sen",
+       "geldiğinden beri"
+      ],
+      [
+       "o",
+       "geldiğinden beri"
+      ],
+      [
+       "biz",
+       "geldiğimizden beri"
+      ],
+      [
+       "siz",
+       "geldiğinizden beri"
+      ],
+      [
+       "onlar",
+       "geldiklerinden beri"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Türkçeyi geldiğimden beri öğreniyorum.",
+       "en": "I've been learning Turkish since I arrived."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Present tense for 'have been …ing'"
+     },
+     "explanation": {
+      "en": "Turkish uses the present -(I)yor with 'since' where English uses 'have been …ing'."
+     },
+     "examples": [
+      {
+       "tr": "İki yıldır burada yaşıyorum.",
+       "en": "I've been living here for two years."
+      },
+      {
+       "tr": "2020'den beri çalışıyor.",
+       "en": "She's been working since 2020."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: since"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Türkiye'ye gel___ üç yıl oldu.",
+     "options": [
+      "dikten",
+      "eli",
+      "erek"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Bu kursa başla___ iki ay oldu.",
+     "options": [
+      "yınca",
+      "dığı",
+      "yalı"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Tom bahçeye geldiğ___ beri Türkçesi çok ilerledi.",
+     "options": [
+      "ine",
+      "inde",
+      "inden"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Ben buraya taşındığ___ beri hiç tatile gitmedim.",
+     "options": [
+      "imizden",
+      "ımdan",
+      "ından"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "prompt": "Biz evlendiğ___ beri bu evde oturuyoruz.",
+     "options": [
+      "inizden",
+      "imden",
+      "imizden"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Onu görme___ çok oldu.",
+     "options": [
+      "yalı",
+      "dikçe",
+      "yeli"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Dil öğrenmek ___ istiyor, her gün biraz çalışmalısın.",
+     "options": [
+      "rehber",
+      "sabır",
+      "izlenim"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'It's been a year since I started Turkish.'"
+     },
+     "words": [
+      "başlayalı",
+      "Türkçeye",
+      "oldu",
+      "bir",
+      "yıl"
+     ],
+     "answer": "Türkçeye başlayalı bir yıl oldu."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Her kapıyı açan anahtar: Yabancı dil"
+     },
+     "audioFile": "media/b1-u04-l01-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A talk about the benefits of learning a foreign language. Before listening, ask the student for three benefits. After listening, check which ones were mentioned."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a talk about learning foreign languages and answer the questions below."
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Listening questions"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Konuşmacıya göre her kapıyı açan anahtar ne?",
+      "en": "According to the speaker, what is the key that opens every door?"
+     },
+     "options": [
+      "Yabancı dil",
+      "Para",
+      "Diploma"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Yabancı dil bilmek hangi hastalığı geciktirebilir?",
+      "en": "Which illness can knowing a foreign language delay?"
+     },
+     "options": [
+      "Alzheimer",
+      "Grip",
+      "Diyabet"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "İşverenler bazen iki veya üç dil bilen eleman arıyor.",
+      "en": "Employers sometimes look for staff who know two or three languages."
+     },
+     "answer": true
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Dil bilen biri hangi işleri yapabilir?",
+      "en": "What jobs can someone who knows a language do?"
+     },
+     "options": [
+      "Çevirmenlik ve rehberlik",
+      "Sadece doktorluk",
+      "Hiçbiri"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Your language story"
+   },
+   "task": {
+    "en": "Tell your language-learning story: how long, why, what helped. Use -alı, -dığından beri and -dır."
+   },
+   "live": {
+    "en": "Ask about each language the student knows. Then ask for advice for a beginner (practise -malı lightly)."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "mariana",
+     "tr": "Türkçe öğrenmeye başlayalı ne kadar oldu?",
+     "modelAnswer": "Türkçe öğrenmeye başlayalı bir buçuk yıl oldu."
+    },
+    {
+     "speaker": "mariana",
+     "tr": "Ne zamandan beri bu şehirde yaşıyorsun?",
+     "modelAnswer": "Üniversiteyi bitirdiğimden beri bu şehirde yaşıyorum, yani altı yıldır."
+    },
+    {
+     "speaker": "mariana",
+     "tr": "Türkçe sana ne kazandırdı?",
+     "modelAnswer": "Türkçe öğrendiğimden beri yeni arkadaşlarım var. Türk dizilerini de altyazısız izleyebiliyorum."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A message to a new learner"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a message (6–8 sentences) to Mariana. Tell her about your own learning and give her advice."
+   },
+   "modelAnswer": "Merhaba Mariana, ben de Türkçe öğreniyorum. Türkçeye başlayalı iki yıl oldu. İlk aylarda çok zorlanıyordum ama kursa yazıldığımdan beri çok ilerledim. Bence her gün yeni kelimeler öğrenmelisin. Türk müziği dinlemelisin ve hata yapmaktan korkmamalısın. Görüşmek üzere!",
+   "selfCheckList": [
+    {
+     "en": "I used -alı / -eli or -dığından beri at least twice."
+    },
+    {
+     "en": "I gave advice."
+    },
+    {
+     "en": "I wrote a greeting and a closing."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Write down five things you can do in Turkish now that you couldn't do when you started."
+   }
+  }
+ ]
+}

@@ -1,0 +1,491 @@
+{
+ "id": "b2-u05-l02",
+ "level": "B2",
+ "unit": 5,
+ "lesson": 2,
+ "title": {
+  "tr": "Kimin hayatı daha zor?",
+  "en": "Whose life is harder?"
+ },
+ "grammarFocus": [
+  "future reasons: -(y)AcAğI için / -(y)AcAğIndAn",
+  "talking about work and gender roles"
+ ],
+ "estimatedMinutes": 50,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up"
+   },
+   "prompts": [
+    {
+     "en": "Who does most of the housework in your family?"
+    },
+    {
+     "en": "Which job do you think is the hardest in the world?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 4 minutes. Discuss gently and respectfully; accept different views. Introduce the Black Sea region and tea harvesting."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words for this lesson"
+   },
+   "items": [
+    {
+     "tr": "Karadeniz",
+     "en": "the Black Sea (region)"
+    },
+    {
+     "tr": "yayla",
+     "en": "highland pasture"
+    },
+    {
+     "tr": "çay bahçesi / çaylık",
+     "en": "tea plantation"
+    },
+    {
+     "tr": "çay toplamak",
+     "en": "to pick tea"
+    },
+    {
+     "tr": "makas",
+     "en": "shears"
+    },
+    {
+     "tr": "sırtında taşımak",
+     "en": "to carry on one's back"
+    },
+    {
+     "tr": "hasat",
+     "en": "harvest"
+    },
+    {
+     "tr": "dik yamaç",
+     "en": "steep slope"
+    },
+    {
+     "tr": "yağmurlu iklim",
+     "en": "rainy climate"
+    },
+    {
+     "tr": "çalışkan",
+     "en": "hard-working"
+    },
+    {
+     "tr": "fedakâr",
+     "en": "self-sacrificing"
+    },
+    {
+     "tr": "ev işi",
+     "en": "housework"
+    },
+    {
+     "tr": "tarla işi",
+     "en": "field work"
+    },
+    {
+     "tr": "eşitlik",
+     "en": "equality"
+    },
+    {
+     "tr": "kadın emeği",
+     "en": "women's labour"
+    },
+    {
+     "tr": "göç",
+     "en": "migration"
+    },
+    {
+     "tr": "gurbet",
+     "en": "being away from home (to work)"
+    },
+    {
+     "tr": "geçimini sağlamak",
+     "en": "to earn a living"
+    },
+    {
+     "tr": "dayanıklı",
+     "en": "tough, resilient"
+    },
+    {
+     "tr": "şikâyet etmeden",
+     "en": "without complaining"
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "tr": "Rize'de bir hafta",
+    "en": "A week in Rize"
+   },
+   "text": "Deniz Madrid'den döndükten sonra Tom ve Sofia'yı babaannesinin Rize'deki köyüne davet etti. Çay hasadı zamanı olacağı için köyde herkes çok meşguldü.\n\"Babaannem seksen yaşında ama hâlâ her sabah çay toplamaya gidiyor,\" dedi Deniz. \"Erkeklerin çoğu yıllar önce iş bulmak için gurbete gittiğinden çay bahçelerinde hep kadınlar çalışmış.\"\nİlk sabah saat altıda yola çıktılar. Çay bahçeleri o kadar dik yamaçlardaydı ki Tom iki kez düştü. Kadınlar ellerindeki makaslarla çay yapraklarını kesiyor, sırtlarındaki büyük sepetlere dolduruyordu. Bir sepet otuz kiloya kadar çıkıyormuş.\nÖğle yemeğinde babaanne, Safiye Nine, şöyle dedi: \"Yarın yağmur yağacağı için bugün bitirmemiz lazım. Yağmurda yaprak kesilmez.\" Sofia ona hiç yorulup yorulmadığını sordu. Safiye Nine güldü: \"Yorulmak mı? Bu çay sizin bardağınıza gidecek. Siz içeceğiniz için ben topluyorum!\"\nAkşam Tom çok yorgundu. \"Ben bu işi bir gün yapamam,\" dedi. Deniz ona bakıp gülümsedi: \"Şimdi anladın mı, Murat Bey'in çayı neden bu kadar değerli?\"",
+   "translation": {
+    "en": "After coming back from Madrid, Deniz invited Tom and Sofia to her grandmother's village in Rize. Since it would be tea-harvest time, everyone in the village was very busy.\n\"My grandmother is eighty but she still goes to pick tea every morning,\" said Deniz. \"Because most of the men went away to find work years ago, it's always been the women who work in the tea gardens.\"\nThe first morning they set off at six. The tea gardens were on such steep slopes that Tom fell twice. The women cut the tea leaves with the shears in their hands and filled the big baskets on their backs. Apparently one basket can weigh up to thirty kilos.\nAt lunch the grandmother, Safiye Nine, said: \"Because it's going to rain tomorrow, we need to finish today. Leaves aren't cut in the rain.\" Sofia asked her whether she ever got tired. Safiye Nine laughed: \"Tired? This tea will go to your glass. I pick it because you will drink it!\"\nIn the evening Tom was very tired. \"I could never do this job for even a day,\" he said. Deniz looked at him and smiled: \"Now do you understand why Murat Bey's tea is so valuable?\""
+   },
+   "glossary": [
+    {
+     "tr": "meşgul",
+     "en": "busy"
+    },
+    {
+     "tr": "yola çıkmak",
+     "en": "to set off"
+    },
+    {
+     "tr": "yaprak",
+     "en": "leaf"
+    },
+    {
+     "tr": "sepet",
+     "en": "basket"
+    },
+    {
+     "tr": "çıkmak (kiloya)",
+     "en": "to reach (a weight)"
+    },
+    {
+     "tr": "değerli",
+     "en": "valuable"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Köyde herkes neden meşguldü?",
+      "en": "Why was everyone in the village busy?"
+     },
+     "options": [
+      "Çay hasadı zamanı olduğu için",
+      "Düğün olduğu için",
+      "Bayram olduğu için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Çay bahçelerinde neden hep kadınlar çalışmış?",
+      "en": "Why have women always worked in the tea gardens?"
+     },
+     "options": [
+      "Erkeklerin çoğu gurbete gittiği için",
+      "Kadınlar daha hızlı olduğu için",
+      "Erkekler çay sevmediği için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Bir sepet kaç kiloya kadar çıkıyormuş?",
+      "en": "Up to how many kilos can a basket weigh?"
+     },
+     "options": [
+      "Otuz",
+      "On",
+      "Elli"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "tr": "Neden o gün bitirmeleri lazım?",
+      "en": "Why do they need to finish that day?"
+     },
+     "options": [
+      "Ertesi gün yağmur yağacağı için",
+      "Safiye Nine yorulduğu için",
+      "Tom gideceği için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "tr": "Safiye Nine çok yorulduğunu söyledi.",
+      "en": "Safiye Nine said she was very tired."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Future reasons: -(y)AcAğI için / -(y)AcAğIndAn"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Form"
+     },
+     "explanation": {
+      "en": "For a reason in the future: -acağı / -eceği + possessive + için (or -ndan). The k becomes ğ before the vowel."
+     },
+     "table": [
+      [
+       "person",
+       "form"
+      ],
+      [
+       "ben",
+       "gideceğim için",
+       "gideceğimden"
+      ],
+      [
+       "o",
+       "yağacağı için",
+       "yağacağından"
+      ],
+      [
+       "biz",
+       "gideceğimiz için",
+       "gideceğimizden"
+      ],
+      [
+       "siz",
+       "içeceğiniz için",
+       "içeceğinizden"
+      ],
+      [
+       "onlar",
+       "gelecekleri için",
+       "geleceklerinden"
+      ]
+     ],
+     "examples": [
+      {
+       "tr": "Yarın yağmur yağacağı için bugün bitirmemiz lazım.",
+       "en": "Because it's going to rain tomorrow, we need to finish today."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "-mAk için vs -(y)AcAğI için"
+     },
+     "explanation": {
+      "en": "-mak için = in order to (purpose). -acağı için = because … will (reason)."
+     },
+     "examples": [
+      {
+       "tr": "Çay toplamak için erken kalktılar.",
+       "en": "They got up early in order to pick tea."
+      },
+      {
+       "tr": "Siz içeceğiniz için topluyorum.",
+       "en": "I pick it because you will drink it."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Reason words compared"
+     },
+     "explanation": {
+      "en": "çünkü, bu yüzden, -dığı için, -dığından, -acağı için, … yüzünden (because of + noun), … sayesinde (thanks to + noun)."
+     },
+     "examples": [
+      {
+       "tr": "Yağmur yüzünden hasat durdu.",
+       "en": "The harvest stopped because of the rain."
+      },
+      {
+       "tr": "Kadınların emeği sayesinde",
+       "en": "thanks to the women's labour"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "practice",
+   "title": {
+    "en": "Practice: future reasons"
+   },
+   "check": "automatic",
+   "items": [
+    {
+     "kind": "choice",
+     "prompt": "Yarın sınav ol___ bu akşam dışarı çıkmıyorum.",
+     "options": [
+      "acağı için",
+      "mak için",
+      "duğu için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Misafir gel___ evi temizledik.",
+     "options": [
+      "mek için",
+      "diği gibi",
+      "eceği için"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "Çay topla___ sabah altıda kalktılar.",
+     "options": [
+      "mak için",
+      "yacağı için",
+      "dığından"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Yağmur ___ maç ertelendi.",
+     "options": [
+      "yüzünden",
+      "sayesinde",
+      "için"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Annemin yardımı ___ işi bitirdim.",
+     "options": [
+      "yüzünden",
+      "dolayı mı",
+      "sayesinde"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "choice",
+     "prompt": "İş bulmak için memleketten uzakta yaşamak: ___.",
+     "options": [
+      "gurbet",
+      "hasat",
+      "yayla"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "prompt": "Dağlarda yazın gidilen serin yer: ___.",
+     "options": [
+      "yayla",
+      "tarla",
+      "meydan"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put the words in order: 'Because we will travel tomorrow, we packed today.'"
+     },
+     "words": [
+      "yolculuk",
+      "Yarın",
+      "yapacağımız için",
+      "bugün",
+      "bavulları",
+      "hazırladık"
+     ],
+     "answer": "Yarın yolculuk yapacağımız için bavulları bugün hazırladık."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen",
+    "tr": "Dinle"
+   },
+   "visibility": "liveAndSelfStudy",
+   "items": [
+    {
+     "title": {
+      "tr": "Çalışkan Karadeniz kadınları"
+     },
+     "audioFile": "media/b2-u05-l02-t1.mp3"
+    }
+   ],
+   "tutorNote": {
+    "en": "A text about the hard-working women of the Black Sea region. No transcript is available. Use the book-style checklist: personality of Black Sea people, sports, main cities, physical features of the women, mines, crops, fish, reasons for migration. The student ticks the topics mentioned."
+   },
+   "selfStudyNote": {
+    "en": "Listen to a text about women in the Black Sea region. Note which crops are mentioned and why many men left the region."
+   }
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Whose life is harder?"
+   },
+   "task": {
+    "en": "Discuss: In your country, whose life is harder: people in the countryside or in cities? Men or women? Give reasons with the forms from this unit."
+   },
+   "live": {
+    "en": "Moderate a respectful discussion. Ask for examples and reasons. Use 'yüzünden / sayesinde' in your questions."
+   },
+   "selfStudy": {
+    "mode": "readAloud",
+    "en": "Read the prompt, say your answer aloud, then tap to see a model answer."
+   },
+   "turns": [
+    {
+     "speaker": "deniz",
+     "tr": "Sence kimin hayatı daha zor?",
+     "modelAnswer": "Bence kırsalda yaşayan kadınların, çünkü hem tarlada hem evde çalıştıkları için hiç dinlenemiyorlar."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Bu durum değişiyor mu?",
+     "modelAnswer": "Değişiyor. Teknoloji sayesinde bazı işler kolaylaştı ama yeterli değil."
+    },
+    {
+     "speaker": "deniz",
+     "tr": "Senin ülkende gurbete gidenler var mı?",
+     "modelAnswer": "Evet, iş olmadığı için birçok genç büyük şehirlere ya da yurt dışına gidiyor."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "A portrait of hard work"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Write a portrait (10–12 sentences) of someone whose work is hard (a farmer, a nurse, a parent, a cleaner). Explain why their work is hard and why it matters. Use at least four reason forms."
+   },
+   "modelAnswer": "Komşum Fatma Hanım bir hastanede temizlik görevlisi. Gece vardiyasında çalıştığı için gündüz uyumak zorunda. Hastanede her an mikrop olabileceğinden çok dikkatli olması gerekiyor. Maaşı düşük olduğu için hafta sonları da bir eve temizliğe gidiyor. Ama hiç şikâyet etmeden çalışıyor. Onun emeği sayesinde hastalar temiz bir ortamda iyileşiyor. Bence onun gibi insanların işi en az doktorların işi kadar değerli.",
+   "selfCheckList": [
+    {
+     "en": "I used at least four reason forms (-dığı için, -dığından, -acağı için, yüzünden, sayesinde)."
+    },
+    {
+     "en": "I explained why the work matters."
+    },
+    {
+     "en": "I wrote with respect."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "optional": true,
+   "title": {
+    "en": "Homework (if your tutor gives it)"
+   },
+   "task": {
+    "en": "Find out how tea is grown and processed in Türkiye. Write five steps from the leaf to the glass."
+   }
+  }
+ ]
+}
