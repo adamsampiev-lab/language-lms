@@ -1,0 +1,49 @@
+{
+  "_comment": "Per-tutor settings. Copy _template, then edit this file first. See README.md.",
+  "appName": "Language & Me",
+  "tutorName": "Your Tutor",
+  "targetLanguage": { "code": "tr", "name": { "en": "Turkish", "tr": "Türkçe" } },
+  "specialLetters": {
+    "lower": ["ç", "ğ", "ı", "ö", "ş", "ü"],
+    "upper": ["Ç", "Ğ", "İ", "Ö", "Ş", "Ü"],
+    "fold": { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u" }
+  },
+  "interfaceLanguages": [
+    { "code": "en", "label": "EN" },
+    { "code": "tr", "label": "TR" }
+  ],
+  "defaultInterfaceLanguage": "en",
+  "levelSystem": {
+    "name": { "en": "CEFR levels", "tr": "CEFR seviyeleri" },
+    "levels": [
+      { "id": "A1", "name": { "en": "Beginner", "tr": "Başlangıç" } },
+      { "id": "A2", "name": { "en": "Elementary", "tr": "Temel" } },
+      { "id": "B1", "name": { "en": "Intermediate", "tr": "Orta" } },
+      { "id": "B2", "name": { "en": "Upper-intermediate", "tr": "Orta üstü" } },
+      { "id": "C1", "name": { "en": "Advanced", "tr": "İleri" } }
+    ]
+  },
+  "theme": {
+    "displayFont": "Bricolage Grotesque",
+    "bodyFont": "Figtree",
+    "light": {
+      "bg": "#F7F7F8", "surface": "#FFFFFF", "surface2": "#EEEEF1", "ink": "#1B1B1F", "muted": "#66666E",
+      "line": "#E2E2E6", "accent": "#2F5D7C", "onAccent": "#FFFFFF", "accentSoft": "#E3ECF2",
+      "heroBlock": "#1F2A33", "good": "#2C7A4B", "bad": "#B3362C"
+    },
+    "dark": {
+      "bg": "#121315", "surface": "#1B1C1F", "surface2": "#25262A", "ink": "#F0F0F2", "muted": "#A0A0A8",
+      "line": "#303136", "accent": "#7FB3D5", "onAccent": "#0E1418", "accentSoft": "#1E2C36",
+      "heroBlock": "#2A3E4D", "good": "#5DBE85", "bad": "#F07A6E"
+    }
+  },
+  "hero": {
+    "eyebrow": { "en": "Your tutor's course", "tr": "Öğretmeninin kursu" },
+    "headline": { "en": "Learn at your own pace.", "tr": "Kendi hızında öğren." },
+    "body": { "en": "Short lessons with dialogues, reading, listening and games.", "tr": "Diyaloglar, okuma, dinleme ve oyunlarla kısa dersler." }
+  },
+  "features": { "liveClass": true, "selfStudy": true, "freeTrialDays": 7 },
+  "classLinks": { "zoom": "", "meet": "" },
+  "backend": "local",
+  "demoTutorPassword": "tutor123"
+}

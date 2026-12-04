@@ -1,0 +1,27 @@
+{
+  "id": "a1-u01-l01",
+  "level": "A1",
+  "unit": 1,
+  "lesson": 1,
+  "title": { "tr": "Merhaba!", "en": "Hello!" },
+  "grammarFocus": ["greetings"],
+  "estimatedMinutes": 20,
+  "published": true,
+  "sections": [
+    { "type": "warmup", "title": { "en": "Warm-up" }, "prompts": [{ "en": "How do you say hello in your language?" }], "liveNote": { "en": "Tutor: 2 minutes of chat." } },
+    { "type": "vocabulary", "title": { "en": "Words" }, "items": [
+      { "tr": "merhaba", "en": "hello" }, { "tr": "evet", "en": "yes" }, { "tr": "hayır", "en": "no" },
+      { "tr": "teşekkürler", "en": "thanks" }, { "tr": "günaydın", "en": "good morning" } ] },
+    { "type": "roleplayDialogue", "title": { "tr": "Tanışma", "en": "Meeting" }, "setting": { "en": "Two people meet." },
+      "lines": [ { "speaker": "ali", "tr": "Merhaba!", "en": "Hello!" }, { "speaker": "eva", "tr": "Merhaba! Ben Eva.", "en": "Hello! I'm Eva." } ],
+      "use": { "live": { "en": "Read in roles with your tutor." }, "selfStudy": { "en": "Read aloud. Tap a line for the English." } } },
+    { "type": "reading", "title": { "tr": "Kısa metin", "en": "Short text" }, "text": "Bu Eva. Eva öğrenci.", "translation": { "en": "This is Eva. Eva is a student." },
+      "glossary": [{ "tr": "öğrenci", "en": "student" }],
+      "questions": [{ "kind": "trueFalse", "statement": { "tr": "Eva öğrenci.", "en": "Eva is a student." }, "answer": true }] },
+    { "type": "quiz", "title": { "en": "Quick check" }, "items": [
+      { "kind": "mcq", "question": { "tr": "\"Hello\" Türkçe ne?", "en": "What is 'hello' in Turkish?" }, "options": ["evet", "merhaba", "hayır"], "answer": 1 },
+      { "kind": "order", "prompt": { "en": "Put in order: 'I'm Eva.'" }, "words": ["Eva.", "Ben"], "answer": "Ben Eva." } ] },
+    { "type": "writing", "title": { "en": "Write" }, "check": "selfCheck", "prompt": { "en": "Say hello and give your name." },
+      "modelAnswer": "Merhaba! Ben Anna.", "selfCheckList": [{ "en": "I said hello." }] }
+  ]
+}

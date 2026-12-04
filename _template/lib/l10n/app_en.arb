@@ -1,0 +1,326 @@
+{
+  "@@locale": "en",
+  "liveClass": "Live class",
+  "selfStudy": "Self-study",
+  "bannerLive": "Live class: your tutor leads the lesson. Follow along.",
+  "bannerSelf": "Self-study: work at your own pace.",
+  "home": "Home",
+  "continueLesson": "Continue: {title}",
+  "@continueLesson": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "startLearning": "Start learning",
+  "browseLevel": "Browse {level}",
+  "@browseLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseLevel": "Choose your level",
+  "comingSoon": "Coming soon",
+  "unitsReady": "{count, plural, =1{1 unit ready} other{{count} units ready}}",
+  "@unitsReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitN": "Unit {n}",
+  "@unitN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonN": "Lesson {n}",
+  "@lessonN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lessons": "Lessons",
+  "units": "Units",
+  "afterThisUnit": "After this unit",
+  "meetTheCast": "Meet the cast",
+  "minutes": "{n} min",
+  "@minutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "open": "Open",
+  "sections": "Sections",
+  "markDone": "Mark as done",
+  "done": "Done",
+  "next": "Next",
+  "previous": "Previous",
+  "nextLesson": "Next lesson",
+  "noLessonsYet": "No lessons here yet.",
+  "notFound": "This page doesn't exist.",
+  "secWarmup": "Warm-up",
+  "secVocabulary": "Words",
+  "secDialogue": "Role-play",
+  "secQuiz": "Quiz",
+  "secGrammar": "Grammar",
+  "secPractice": "Practice",
+  "secListening": "Listening",
+  "secReading": "Reading",
+  "secSpeaking": "Speaking",
+  "secWriting": "Writing",
+  "secHomework": "Homework",
+  "secNumbers": "Numbers",
+  "secMatching": "Matching",
+  "secVideo": "Video",
+  "secOther": "Section",
+  "youTag": "YOU",
+  "tutorTag": "TUTOR",
+  "readAs": "Read as:",
+  "everyone": "Everyone",
+  "showTranslation": "Show translation",
+  "hideTranslation": "Hide translation",
+  "check": "Check",
+  "tryAgain": "Try again",
+  "correct": "Correct!",
+  "notQuite": "Not quite.",
+  "trueLabel": "True",
+  "falseLabel": "False",
+  "scoreOf": "{score} of {total} correct",
+  "@scoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reset": "Reset",
+  "glossary": "Words in this text",
+  "questions": "Questions",
+  "showModelAnswer": "Show model answer",
+  "hideModelAnswer": "Hide model answer",
+  "modelAnswer": "Model answer",
+  "writeHere": "Write here…",
+  "checkYourText": "Check your text",
+  "sayAloudThenReveal": "Say your answer aloud, then tap to see a model answer.",
+  "audioMissing": "Audio not uploaded yet.",
+  "audioError": "This audio can't be played.",
+  "watchVideo": "Watch video",
+  "handouts": "Handouts",
+  "openHandout": "Open",
+  "putInOrder": "Tap the words in the right order",
+  "matchPairs": "Tap one item on the left, then its partner on the right.",
+  "allMatched": "All matched!",
+  "memorizeWords": "Memorize words",
+  "memorizeSubtitle": "{count} words from {lesson}",
+  "@memorizeSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "lesson": {
+        "type": "String"
+      }
+    }
+  },
+  "backToWords": "Back to the words",
+  "reviewCards": "Review cards",
+  "reviewCardsSub": "Flip to check the meaning",
+  "speedGame": "Speed game",
+  "speedGameSub": "Pick the meaning before time runs out",
+  "writeIt": "Write it",
+  "writeItSub": "Type the meaning yourself",
+  "direction": "Direction:",
+  "tapToFlip": "Tap to flip",
+  "shuffle": "Shuffle",
+  "start": "Start",
+  "playAgain": "Play again",
+  "timeUp": "Time's up!",
+  "almost": "Almost! Check the special letters.",
+  "answerWas": "Answer: {answer}",
+  "@answerWas": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "typeTheMeaning": "Type the meaning",
+  "wellDone": "Well done!",
+  "yourScore": "You got {score} of {total}.",
+  "@yourScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "skip": "Skip",
+  "capitalLetters": "Capital letters",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "Follow device",
+  "settings": "Settings",
+  "language": "Language",
+  "mode": "Mode",
+  "appearance": "Appearance",
+  "joinClass": "Join class",
+  "tutorArea": "Tutor area",
+  "tutorSignIn": "Tutor sign-in",
+  "email": "Email",
+  "password": "Password",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "wrongPassword": "Wrong email or password.",
+  "notATutor": "This account is not a tutor account.",
+  "demoModeNote": "Demo mode: your changes are saved only in this browser. The real app saves them online for all students.",
+  "demoPasswordHint": "Demo password: {password}",
+  "@demoPasswordHint": {
+    "placeholders": {
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "resetDemo": "Reset demo content",
+  "resetDemoConfirm": "Remove all changes made in this browser and go back to the original lessons?",
+  "editLesson": "Edit lesson",
+  "newLesson": "New lesson",
+  "newUnit": "New unit",
+  "editUnit": "Edit unit",
+  "save": "Save",
+  "saved": "Saved. Students see the change now.",
+  "saveFailed": "Couldn't save: {error}",
+  "@saveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "deleteLessonConfirm": "Delete this lesson? This can't be undone.",
+  "discardChanges": "Leave without saving?",
+  "leave": "Leave",
+  "published": "Published",
+  "draft": "Draft",
+  "publishedHelp": "Students can see this lesson",
+  "draftHelp": "Only you can see this lesson",
+  "addSection": "Add section",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "removeSection": "Remove section",
+  "lessonDetails": "Lesson details",
+  "titleTarget": "Title in {language}",
+  "@titleTarget": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "titleUi": "Title in English",
+  "minutesField": "Minutes",
+  "grammarFocusField": "Grammar focus (one per line)",
+  "sectionTitle": "Section title",
+  "instructions": "Instructions for students",
+  "tutorNote": "Note for the tutor (live class)",
+  "addWord": "Add word",
+  "word": "Word",
+  "meaning": "Meaning",
+  "addLine": "Add line",
+  "speaker": "Speaker",
+  "line": "Line",
+  "translation": "Translation",
+  "setting": "Setting (who, where)",
+  "text": "Text",
+  "addQuestion": "Add question",
+  "question": "Question",
+  "questionKind": "Question type",
+  "multipleChoice": "Multiple choice",
+  "trueFalse": "True / false",
+  "option": "Option {n}",
+  "@option": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "addOption": "Add option",
+  "correctAnswer": "Correct answer",
+  "statement": "Statement",
+  "feedback": "Explanation after answering (optional)",
+  "prompt": "Task",
+  "checklistField": "Self-check list (one per line)",
+  "addTrack": "Add audio",
+  "trackTitle": "Track title",
+  "uploadAudio": "Upload audio",
+  "uploadPicture": "Upload picture",
+  "removePicture": "Remove picture",
+  "uploading": "Uploading…",
+  "uploadFailed": "Upload failed: {error}",
+  "@uploadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "videoLink": "Video link (YouTube or Vimeo, can be unlisted)",
+  "addVideo": "Add video",
+  "videoTitle": "Video title",
+  "uploadHandout": "Upload PDF or Word",
+  "handoutTitle": "Handout title",
+  "visibility": "Who sees this section",
+  "visBoth": "Live class and self-study",
+  "visLive": "Live class only",
+  "visSelf": "Self-study only",
+  "advancedJson": "Advanced: edit as JSON",
+  "jsonInvalid": "This isn't valid JSON: {error}",
+  "@jsonInvalid": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "jsonEditorHelp": "This section type has no form yet. You can edit its content directly. Keep the structure the same.",
+  "preview": "Preview",
+  "editor": "Editor",
+  "unitTitleTarget": "Unit title in {language}",
+  "@unitTitleTarget": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "unitSummary": "Short description",
+  "canDoField": "Goals: \"I can …\" (one per line)",
+  "level": "Level",
+  "unitNumber": "Unit number",
+  "required": "Required",
+  "removeItem": "Remove",
+  "homeworkOptional": "Only if the tutor gives it",
+  "explanation": "Explanation",
+  "example": "Example",
+  "showAnswer": "Show answer"
+}
