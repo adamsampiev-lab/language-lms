@@ -26,7 +26,14 @@ are uploaded when the Firebase project is set up (step C below).
    → Windows → Web), and VS Code with the Flutter extension.
 2. Get the code into `D:\AI App Development`:
    `git clone https://github.com/adamsampiev-lab/language-lms`
-   (or copy `language-lms-code` from the project folder).
+   If GitHub doesn't have the code yet, use the git bundle from the project
+   folder instead, then push it from your PC:
+   ```
+   git clone language-lms.gitbundle language-lms
+   cd language-lms
+   git remote set-url origin https://github.com/adamsampiev-lab/language-lms
+   git push -u origin main
+   ```
 3. In a terminal:
    ```
    cd "D:\AI App Development\language-lms\cay-turkce"
