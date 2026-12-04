@@ -17,6 +17,7 @@ import '../utils/localized.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/brand_mark.dart';
 import '../widgets/common.dart';
+import 'contact_enrol.dart';
 import 'join_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -76,6 +77,10 @@ class HomeScreen extends StatelessWidget {
                 ],
               );
             }),
+            const SizedBox(height: 48),
+            const ContactSection(),
+            const SizedBox(height: 40),
+            const SiteFooter(),
           ],
         ),
       ),
@@ -131,7 +136,13 @@ class _Hero extends StatelessWidget {
               );
             },
           ),
-          if (firstLevel != null)
+          if (!context.watch<AuthService>().isSignedIn)
+            OutlinedButton.icon(
+              icon: const Icon(Icons.school_outlined, size: 18),
+              onPressed: () => context.go('/enrol'),
+              label: Text(l.becomeStudent),
+            )
+          else if (firstLevel != null)
             OutlinedButton(
               onPressed: () => context.go('/level/${firstLevel!.id}'),
               child: Text(l.browseLevel(firstLevel!.id)),
@@ -139,6 +150,9 @@ class _Hero extends StatelessWidget {
         ]),
       ],
     );
+
+    final image = _heroImage(cfg);
+    if (image != null) return _PhotoHero(image: image, text: text, wide: wide);
 
     return Panel(
       padding: EdgeInsets.zero,
@@ -156,6 +170,15 @@ class _Hero extends StatelessWidget {
     );
   }
 
+  /// The configured photo. In demo mode "?hero=assets/hero/x.jpg" in the
+  /// address tries another one without rebuilding (used for mock-ups).
+  static (String, String, String)? _heroImage(AppConfig cfg) {
+    final q = cfg.usesFirebase ? null : Uri.base.queryParameters['hero'];
+    if (q != null) return q == 'none' ? null : (q, '', '');
+    if (cfg.heroImage.isEmpty) return null;
+    return (cfg.heroImage, cfg.heroImageCredit, cfg.heroImageCreditUrl);
+  }
+
   /// The last lesson opened, or else the first lesson of the first unit.
   static Future<Lesson?> _continueLesson(ContentRepository repo, AppState state) async {
     final last = state.lastLessonId;
@@ -166,6 +189,100 @@ class _Hero extends StatelessWidget {
     if (repo.units.isEmpty) return null;
     final lessons = await repo.lessonsOfUnit(repo.units.first.id);
     return lessons.firstOrNull;
+  }
+}
+
+/// Home hero with a photo behind it. A soft scrim in the page colour sits
+/// under the text (left on wide screens, bottom on phones), so the Lale
+/// colours stay readable in light and dark mode. The photo credit, which
+/// Creative Commons licences require, sits in the corner.
+class _PhotoHero extends StatelessWidget {
+  final (String, String, String) image; // asset, credit, credit link
+  final Widget text;
+  final bool wide;
+  const _PhotoHero({required this.image, required this.text, required this.wide});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final (asset, credit, creditUrl) = image;
+    final creditTag = credit.isEmpty
+        ? null
+        : PositionedDirectional(
+            end: 10,
+            bottom: 6,
+            child: InkWell(
+              onTap: creditUrl.isEmpty ? null : () => launchUrl(Uri.parse(creditUrl)),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(4)),
+                child: Text(credit, style: const TextStyle(color: Colors.white, fontSize: 10.5)),
+              ),
+            ),
+          );
+    final frame = BoxDecoration(color: c.surface, border: Border.all(color: c.line), borderRadius: BorderRadius.circular(16));
+
+    // Phone: the photo on top, fading into the card, text below.
+    if (!wide) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: DecoratedBox(
+          decoration: frame,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            SizedBox(
+              height: 210,
+              child: Stack(fit: StackFit.expand, children: [
+                Image.asset(asset, fit: BoxFit.cover),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [c.surface.withValues(alpha: 0.0), c.surface],
+                      stops: const [0.6, 1.0],
+                    ),
+                  ),
+                ),
+                ?creditTag,
+              ]),
+            ),
+            Padding(padding: const EdgeInsets.fromLTRB(20, 6, 20, 24), child: text),
+          ]),
+        ),
+      );
+    }
+
+    // Wide: the photo fills the card; a scrim in the card colour sits
+    // under the text on the left.
+    final scrim = LinearGradient(
+      begin: AlignmentDirectional.centerStart,
+      end: AlignmentDirectional.centerEnd,
+      colors: [c.surface, c.surface.withValues(alpha: 0.93), c.surface.withValues(alpha: 0.0)],
+      stops: const [0.0, 0.45, 0.78],
+    );
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: DecoratedBox(
+        decoration: frame.copyWith(
+          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover, alignment: Alignment.centerRight),
+        ),
+        child: Stack(children: [
+          Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: scrim))),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 400),
+            child: Row(children: [
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 600),
+                  child: Padding(padding: const EdgeInsets.fromLTRB(36, 48, 24, 48), child: text),
+                ),
+              ),
+            ]),
+          ),
+          ?creditTag,
+        ]),
+      ),
+    );
   }
 }
 

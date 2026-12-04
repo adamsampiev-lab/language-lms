@@ -11,6 +11,7 @@
 //   /account                   the student's account page
 //   /access                    how to pay (bank transfer) + "I've paid"
 //   /privacy, /terms           legal texts; /consent asks to accept new ones
+//   /enrol, /contact           become a student; contact the tutor
 //   /join/K7M2QX               follow a live class
 //   /tutor                     Tutor area (sign-in required)
 //   /tutor/students            student list, access and payments
@@ -30,6 +31,7 @@ import 'screens/account/access_screen.dart';
 import 'screens/account/account_screen.dart';
 import 'screens/account/auth_screen.dart';
 import 'screens/account/legal_screens.dart';
+import 'screens/contact_enrol.dart';
 import 'screens/join_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/lesson_screen.dart';
@@ -163,6 +165,8 @@ GoRouter _buildRouter(AuthService auth) {
       GoRoute(path: '/privacy', builder: (_, _) => const LegalScreen(which: 'privacy')),
       GoRoute(path: '/terms', builder: (_, _) => const LegalScreen(which: 'terms')),
       GoRoute(path: '/consent', builder: (_, s) => ConsentScreen(from: s.uri.queryParameters['from'])),
+      GoRoute(path: '/enrol', builder: (_, _) => const EnrolScreen()),
+      GoRoute(path: '/contact', builder: (_, _) => const ContactScreen()),
       GoRoute(path: '/join/:code', builder: (_, s) => JoinScreen(code: s.pathParameters['code']!)),
       GoRoute(path: '/tutor/login', builder: (_, _) => const TutorLoginScreen()),
       GoRoute(path: '/tutor/students', builder: (_, _) => const StudentsScreen()),

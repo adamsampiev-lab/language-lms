@@ -104,6 +104,60 @@ class PaymentConfig {
       );
 }
 
+/// How people reach the tutor. Empty fields are not shown. Every field is
+/// turned into a link: email -> mailto:, phone -> tel:, whatsapp -> wa.me,
+/// instagram/telegram/youtube/facebook/linkedin -> profile pages.
+class ContactConfig {
+  final String email, phone, whatsapp, instagram, telegram, youtube, facebook, linkedin, website;
+  final String bookingUrl; // e.g. a Calendly page for live classes
+  final Map<String, dynamic> location; // localized, e.g. {"en": "Istanbul · online"}
+  final Map<String, dynamic> whatsappMessage; // localized first message
+
+  const ContactConfig({
+    this.email = '',
+    this.phone = '',
+    this.whatsapp = '',
+    this.instagram = '',
+    this.telegram = '',
+    this.youtube = '',
+    this.facebook = '',
+    this.linkedin = '',
+    this.website = '',
+    this.bookingUrl = '',
+    this.location = const {},
+    this.whatsappMessage = const {},
+  });
+
+  bool get isEmpty => [email, phone, whatsapp, instagram, telegram, youtube, facebook, linkedin, website].every((v) => v.isEmpty);
+
+  factory ContactConfig.fromJson(Map<String, dynamic> j) {
+    String s(String k) => ((j[k] ?? '') as String).trim();
+    return ContactConfig(
+      email: s('email'),
+      phone: s('phone'),
+      whatsapp: s('whatsapp'),
+      instagram: s('instagram'),
+      telegram: s('telegram'),
+      youtube: s('youtube'),
+      facebook: s('facebook'),
+      linkedin: s('linkedin'),
+      website: s('website'),
+      bookingUrl: s('bookingUrl'),
+      location: asLocalizedMap(j['location']),
+      whatsappMessage: asLocalizedMap(j['whatsappMessage']),
+    );
+  }
+
+  /// Shown in demo mode while no real details are filled in.
+  static const example = ContactConfig(
+    email: 'tutor@example.com',
+    phone: '+90 555 000 00 00',
+    whatsapp: '+90 555 000 00 00',
+    instagram: 'example',
+    website: 'https://example.com',
+  );
+}
+
 class AppConfig {
   final String appName;
   final String tutorName;
@@ -138,6 +192,12 @@ class AppConfig {
   final Map<String, dynamic> heroHeadline;
   final Map<String, dynamic> heroBody;
 
+  /// Optional home-page photo (an asset path, e.g. "assets/hero/tea.jpg"),
+  /// its credit line (required by CC licences) and a link to its source.
+  final String heroImage;
+  final String heroImageCredit;
+  final String heroImageCreditUrl;
+
   /// "local" = content bundled in the app + edits saved in the browser
   /// (demo / testing, no server needed). "firebase" = Firestore + Storage.
   final String backend;
@@ -164,6 +224,12 @@ class AppConfig {
   /// Contact shown on the privacy notice (data controller), e.g. an email.
   final String privacyContact;
 
+  final ContactConfig contact;
+
+  /// Price line for one-to-one live classes on the "Become a student" page
+  /// (localized), e.g. {"en": "20 USD / hour"}. Empty = not shown.
+  final Map<String, dynamic> livePrice;
+
   const AppConfig({
     required this.appName,
     required this.tutorName,
@@ -183,6 +249,9 @@ class AppConfig {
     required this.heroEyebrow,
     required this.heroHeadline,
     required this.heroBody,
+    this.heroImage = '',
+    this.heroImageCredit = '',
+    this.heroImageCreditUrl = '',
     required this.backend,
     required this.demoTutorPassword,
     required this.liveClassMode,
@@ -192,6 +261,8 @@ class AppConfig {
     required this.requireAccount,
     required this.payment,
     required this.privacyContact,
+    required this.contact,
+    required this.livePrice,
   });
 
   bool get usesFirebase => backend == 'firebase';
@@ -237,6 +308,9 @@ class AppConfig {
       heroEyebrow: asLocalizedMap(hero['eyebrow']),
       heroHeadline: asLocalizedMap(hero['headline']),
       heroBody: asLocalizedMap(hero['body']),
+      heroImage: (hero['image'] ?? '') as String,
+      heroImageCredit: (hero['imageCredit'] ?? '') as String,
+      heroImageCreditUrl: (hero['imageCreditUrl'] ?? '') as String,
       // `flutter build web --dart-define=BACKEND=local` builds a demo copy
       // without changing this file.
       backend: _backendOverride.isNotEmpty ? _backendOverride : (j['backend'] ?? 'local') as String,
@@ -249,6 +323,8 @@ class AppConfig {
           ((_backendOverride.isNotEmpty ? _backendOverride : j['backend'] ?? 'local') == 'firebase')) as bool,
       payment: PaymentConfig.fromJson((j['payment'] ?? const {}) as Map<String, dynamic>),
       privacyContact: (j['privacyContact'] ?? '') as String,
+      contact: ContactConfig.fromJson((j['contact'] ?? const {}) as Map<String, dynamic>),
+      livePrice: asLocalizedMap((j['enrol'] as Map?)?['livePrice']),
     );
   }
 

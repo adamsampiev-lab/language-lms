@@ -1843,6 +1843,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Nothing new to import} =1{1 item imported} other{{count} items imported}}'**
   String importDone(int count);
+
+  /// No description provided for @becomeStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a student'**
+  String get becomeStudent;
+
+  /// No description provided for @becomeStudentSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Two ways to learn with {name}. Not sure yet? Start the free trial and decide later.'**
+  String becomeStudentSub(String name);
+
+  /// No description provided for @planSelfStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-study'**
+  String get planSelfStudy;
+
+  /// No description provided for @planSelfStudySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn at your own pace with the app.'**
+  String get planSelfStudySub;
+
+  /// No description provided for @planSelf1.
+  ///
+  /// In en, this message translates to:
+  /// **'All lessons, from A1 to C1'**
+  String get planSelf1;
+
+  /// No description provided for @planSelf2.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio, quizzes, writing and word games'**
+  String get planSelf2;
+
+  /// No description provided for @planSelf3.
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone and computer'**
+  String get planSelf3;
+
+  /// No description provided for @planLive.
+  ///
+  /// In en, this message translates to:
+  /// **'One-to-one live classes'**
+  String get planLive;
+
+  /// No description provided for @planLiveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Private lessons with {name} on Zoom or Google Meet.'**
+  String planLiveSub(String name);
+
+  /// No description provided for @planLive1.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons at your level and pace'**
+  String get planLive1;
+
+  /// No description provided for @planLive2.
+  ///
+  /// In en, this message translates to:
+  /// **'Plenty of speaking practice'**
+  String get planLive2;
+
+  /// No description provided for @planLive3.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is included: lessons and homework'**
+  String get planLive3;
+
+  /// No description provided for @startFreeTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Start free trial'**
+  String get startFreeTrial;
+
+  /// No description provided for @freeTrialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Create an account to start.} =1{1 day free. No card needed.} other{{days} days free. No card needed.}}'**
+  String freeTrialNote(int days);
+
+  /// No description provided for @messageOnWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Message on WhatsApp'**
+  String get messageOnWhatsApp;
+
+  /// No description provided for @sendEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Send an email'**
+  String get sendEmail;
+
+  /// No description provided for @bookATime.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a time'**
+  String get bookATime;
+
+  /// No description provided for @yourLevelOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Your level (optional)'**
+  String get yourLevelOptional;
+
+  /// No description provided for @levelNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get levelNotSure;
+
+  /// No description provided for @levelBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete beginner'**
+  String get levelBeginner;
+
+  /// No description provided for @howLiveWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How live classes work'**
+  String get howLiveWorks;
+
+  /// No description provided for @liveStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {name} a message with your level and the times that suit you.'**
+  String liveStep1(String name);
+
+  /// No description provided for @liveStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree on a time and how many lessons you want.'**
+  String get liveStep2;
+
+  /// No description provided for @liveStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by bank transfer and join the class on Zoom or Google Meet.'**
+  String get liveStep3;
+
+  /// No description provided for @contactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact {name}'**
+  String contactTitle(String name);
+
+  /// No description provided for @contactSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions about lessons, levels or prices? Get in touch.'**
+  String get contactSub;
+
+  /// No description provided for @contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get contact;
+
+  /// No description provided for @exampleContactNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Example details: the real ones go into app_config.json.'**
+  String get exampleContactNote;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
+
+  /// No description provided for @whatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get whatsapp;
+
+  /// No description provided for @instagram.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram'**
+  String get instagram;
+
+  /// No description provided for @telegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram'**
+  String get telegram;
+
+  /// No description provided for @youtube.
+  ///
+  /// In en, this message translates to:
+  /// **'YouTube'**
+  String get youtube;
+
+  /// No description provided for @facebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Facebook'**
+  String get facebook;
+
+  /// No description provided for @linkedin.
+  ///
+  /// In en, this message translates to:
+  /// **'LinkedIn'**
+  String get linkedin;
+
+  /// No description provided for @website.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get website;
+
+  /// No description provided for @enrolEmailSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Turkish classes'**
+  String get enrolEmailSubject;
+
+  /// No description provided for @myLevelIs.
+  ///
+  /// In en, this message translates to:
+  /// **'My level: {level}'**
+  String myLevelIs(String level);
 }
 
 class _AppLocalizationsDelegate

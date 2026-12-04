@@ -516,5 +516,85 @@
         "type": "int"
       }
     }
+  },
+  "becomeStudent": "Become a student",
+  "becomeStudentSub": "Two ways to learn with {name}. Not sure yet? Start the free trial and decide later.",
+  "@becomeStudentSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planSelfStudy": "Self-study",
+  "planSelfStudySub": "Learn at your own pace with the app.",
+  "planSelf1": "All lessons, from A1 to C1",
+  "planSelf2": "Audio, quizzes, writing and word games",
+  "planSelf3": "On your phone and computer",
+  "planLive": "One-to-one live classes",
+  "planLiveSub": "Private lessons with {name} on Zoom or Google Meet.",
+  "@planLiveSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planLive1": "Lessons at your level and pace",
+  "planLive2": "Plenty of speaking practice",
+  "planLive3": "The app is included: lessons and homework",
+  "startFreeTrial": "Start free trial",
+  "freeTrialNote": "{days, plural, =0{Create an account to start.} =1{1 day free. No card needed.} other{{days} days free. No card needed.}}",
+  "@freeTrialNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "messageOnWhatsApp": "Message on WhatsApp",
+  "sendEmail": "Send an email",
+  "bookATime": "Book a time",
+  "yourLevelOptional": "Your level (optional)",
+  "levelNotSure": "Not sure",
+  "levelBeginner": "Complete beginner",
+  "howLiveWorks": "How live classes work",
+  "liveStep1": "Send {name} a message with your level and the times that suit you.",
+  "@liveStep1": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "liveStep2": "Agree on a time and how many lessons you want.",
+  "liveStep3": "Pay by bank transfer and join the class on Zoom or Google Meet.",
+  "contactTitle": "Contact {name}",
+  "@contactTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactSub": "Questions about lessons, levels or prices? Get in touch.",
+  "contact": "Contact",
+  "exampleContactNote": "Example details: the real ones go into app_config.json.",
+  "phone": "Phone",
+  "whatsapp": "WhatsApp",
+  "instagram": "Instagram",
+  "telegram": "Telegram",
+  "youtube": "YouTube",
+  "facebook": "Facebook",
+  "linkedin": "LinkedIn",
+  "website": "Website",
+  "enrolEmailSubject": "Live Turkish classes",
+  "myLevelIs": "My level: {level}",
+  "@myLevelIs": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
   }
 }

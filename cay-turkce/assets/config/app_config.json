@@ -136,7 +136,10 @@
     "body": {
       "en": "Short lessons set in a small tea garden in Kadıköy. Read, speak, listen and write with Elif, Murat Bey, Tom, Sofia and Pamuk the cat.",
       "tr": "Kadıköy'de küçük bir çay bahçesinde geçen kısa dersler. Elif, Murat Bey, Tom, Sofia ve kedi Pamuk ile oku, konuş, dinle ve yaz."
-    }
+    },
+    "image": "assets/hero/turkish-tea.jpg",
+    "imageCredit": "Photo: Bertilvidet, CC BY 2.5",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Turkish_tea.jpg"
   },
   "features": {
     "liveClass": true,
@@ -153,8 +156,8 @@
   "payment": {
     "method": "eft",
     "price": {
-      "en": "Ask Kadir for the monthly price",
-      "tr": "Aylık ücret için Kadir'e sor"
+      "en": "50 USD / month",
+      "tr": "Aylık 50 USD"
     },
     "bankName": "",
     "accountHolder": "",
@@ -169,5 +172,31 @@
       6
     ]
   },
-  "privacyContact": ""
+  "privacyContact": "",
+  "contact": {
+    "email": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "telegram": "",
+    "youtube": "",
+    "facebook": "",
+    "linkedin": "",
+    "website": "",
+    "bookingUrl": "",
+    "location": {
+      "en": "Istanbul · online worldwide",
+      "tr": "İstanbul · dünyanın her yerinden online"
+    },
+    "whatsappMessage": {
+      "en": "Hello Kadir Bey, I'd like to take Turkish lessons.",
+      "tr": "Merhaba Kadir Bey, Türkçe dersi almak istiyorum."
+    }
+  },
+  "enrol": {
+    "livePrice": {
+      "en": "20 USD / hour",
+      "tr": "Saati 20 USD"
+    }
+  }
 }

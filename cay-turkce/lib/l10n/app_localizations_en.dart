@@ -1001,4 +1001,140 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get becomeStudent => 'Become a student';
+
+  @override
+  String becomeStudentSub(String name) {
+    return 'Two ways to learn with $name. Not sure yet? Start the free trial and decide later.';
+  }
+
+  @override
+  String get planSelfStudy => 'Self-study';
+
+  @override
+  String get planSelfStudySub => 'Learn at your own pace with the app.';
+
+  @override
+  String get planSelf1 => 'All lessons, from A1 to C1';
+
+  @override
+  String get planSelf2 => 'Audio, quizzes, writing and word games';
+
+  @override
+  String get planSelf3 => 'On your phone and computer';
+
+  @override
+  String get planLive => 'One-to-one live classes';
+
+  @override
+  String planLiveSub(String name) {
+    return 'Private lessons with $name on Zoom or Google Meet.';
+  }
+
+  @override
+  String get planLive1 => 'Lessons at your level and pace';
+
+  @override
+  String get planLive2 => 'Plenty of speaking practice';
+
+  @override
+  String get planLive3 => 'The app is included: lessons and homework';
+
+  @override
+  String get startFreeTrial => 'Start free trial';
+
+  @override
+  String freeTrialNote(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days free. No card needed.',
+      one: '1 day free. No card needed.',
+      zero: 'Create an account to start.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get messageOnWhatsApp => 'Message on WhatsApp';
+
+  @override
+  String get sendEmail => 'Send an email';
+
+  @override
+  String get bookATime => 'Book a time';
+
+  @override
+  String get yourLevelOptional => 'Your level (optional)';
+
+  @override
+  String get levelNotSure => 'Not sure';
+
+  @override
+  String get levelBeginner => 'Complete beginner';
+
+  @override
+  String get howLiveWorks => 'How live classes work';
+
+  @override
+  String liveStep1(String name) {
+    return 'Send $name a message with your level and the times that suit you.';
+  }
+
+  @override
+  String get liveStep2 => 'Agree on a time and how many lessons you want.';
+
+  @override
+  String get liveStep3 =>
+      'Pay by bank transfer and join the class on Zoom or Google Meet.';
+
+  @override
+  String contactTitle(String name) {
+    return 'Contact $name';
+  }
+
+  @override
+  String get contactSub =>
+      'Questions about lessons, levels or prices? Get in touch.';
+
+  @override
+  String get contact => 'Contact';
+
+  @override
+  String get exampleContactNote =>
+      'Example details: the real ones go into app_config.json.';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get whatsapp => 'WhatsApp';
+
+  @override
+  String get instagram => 'Instagram';
+
+  @override
+  String get telegram => 'Telegram';
+
+  @override
+  String get youtube => 'YouTube';
+
+  @override
+  String get facebook => 'Facebook';
+
+  @override
+  String get linkedin => 'LinkedIn';
+
+  @override
+  String get website => 'Website';
+
+  @override
+  String get enrolEmailSubject => 'Live Turkish classes';
+
+  @override
+  String myLevelIs(String level) {
+    return 'My level: $level';
+  }
 }

@@ -402,6 +402,14 @@ class _WriteGameState extends State<_WriteGame> {
   bool _shown = false;
   final List<int> _missed = [];
 
+  /// After an answer the text box is locked, so the Next button takes the
+  /// keyboard focus: pressing Enter again goes to the next word.
+  final _nextFocus = FocusNode();
+
+  void _focusNext() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _finishedWord) _nextFocus.requestFocus();
+      });
+
   @override
   void initState() {
     super.initState();
@@ -426,6 +434,7 @@ class _WriteGameState extends State<_WriteGame> {
   @override
   void dispose() {
     _ctrl.dispose();
+    _nextFocus.dispose();
     super.dispose();
   }
 
@@ -444,6 +453,7 @@ class _WriteGameState extends State<_WriteGame> {
       }
       _result = r;
     });
+    _focusNext();
   }
 
   bool get _finishedWord => _shown || _result == AnswerResult.correct || _result == AnswerResult.almost;
@@ -500,13 +510,14 @@ class _WriteGameState extends State<_WriteGame> {
             const SizedBox(height: 14),
             Wrap(spacing: 10, runSpacing: 10, children: [
               if (_finishedWord)
-                FilledButton(onPressed: _next, child: Text('${l.next} →'))
+                FilledButton(focusNode: _nextFocus, autofocus: true, onPressed: _next, child: Text('${l.next} →'))
               else ...[
                 FilledButton(onPressed: _check, child: Text(l.check)),
                 OutlinedButton(
                   onPressed: () => setState(() {
                     if (!_triedWrong) _missed.add(_queue[_n]);
                     _shown = true;
+                    _focusNext();
                   }),
                   child: Text(l.showAnswer),
                 ),

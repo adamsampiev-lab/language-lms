@@ -982,4 +982,139 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get becomeStudent => 'Öğrenci ol';
+
+  @override
+  String becomeStudentSub(String name) {
+    return '$name ile öğrenmenin iki yolu var. Emin değil misin? Ücretsiz denemeyle başla, sonra karar ver.';
+  }
+
+  @override
+  String get planSelfStudy => 'Kendi kendine';
+
+  @override
+  String get planSelfStudySub => 'Uygulamayla kendi hızında öğren.';
+
+  @override
+  String get planSelf1 => 'A1’den C1’e tüm dersler';
+
+  @override
+  String get planSelf2 => 'Dinleme, testler, yazma ve kelime oyunları';
+
+  @override
+  String get planSelf3 => 'Telefonunda ve bilgisayarında';
+
+  @override
+  String get planLive => 'Birebir canlı dersler';
+
+  @override
+  String planLiveSub(String name) {
+    return '$name ile Zoom veya Google Meet üzerinden özel dersler.';
+  }
+
+  @override
+  String get planLive1 => 'Seviyene ve hızına göre dersler';
+
+  @override
+  String get planLive2 => 'Bol bol konuşma pratiği';
+
+  @override
+  String get planLive3 => 'Uygulama dahil: dersler ve ödevler';
+
+  @override
+  String get startFreeTrial => 'Ücretsiz denemeye başla';
+
+  @override
+  String freeTrialNote(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days gün ücretsiz. Kart gerekmez.',
+      zero: 'Başlamak için hesap oluştur.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get messageOnWhatsApp => 'WhatsApp’tan yaz';
+
+  @override
+  String get sendEmail => 'E-posta gönder';
+
+  @override
+  String get bookATime => 'Saat seç';
+
+  @override
+  String get yourLevelOptional => 'Seviyen (isteğe bağlı)';
+
+  @override
+  String get levelNotSure => 'Emin değilim';
+
+  @override
+  String get levelBeginner => 'Hiç bilmiyorum';
+
+  @override
+  String get howLiveWorks => 'Canlı dersler nasıl işler';
+
+  @override
+  String liveStep1(String name) {
+    return 'Seviyeni ve sana uygun saatleri yazarak $name ile iletişime geç.';
+  }
+
+  @override
+  String get liveStep2 => 'Ders saatinde ve ders sayısında anlaşın.';
+
+  @override
+  String get liveStep3 =>
+      'Havale/EFT ile öde ve derse Zoom veya Google Meet üzerinden katıl.';
+
+  @override
+  String contactTitle(String name) {
+    return '$name ile iletişim';
+  }
+
+  @override
+  String get contactSub =>
+      'Dersler, seviyeler veya ücretler hakkında sorun mu var? Yaz.';
+
+  @override
+  String get contact => 'İletişim';
+
+  @override
+  String get exampleContactNote =>
+      'Örnek bilgiler: gerçekleri app_config.json dosyasına yazılır.';
+
+  @override
+  String get phone => 'Telefon';
+
+  @override
+  String get whatsapp => 'WhatsApp';
+
+  @override
+  String get instagram => 'Instagram';
+
+  @override
+  String get telegram => 'Telegram';
+
+  @override
+  String get youtube => 'YouTube';
+
+  @override
+  String get facebook => 'Facebook';
+
+  @override
+  String get linkedin => 'LinkedIn';
+
+  @override
+  String get website => 'Web sitesi';
+
+  @override
+  String get enrolEmailSubject => 'Canlı Türkçe dersleri';
+
+  @override
+  String myLevelIs(String level) {
+    return 'Seviyem: $level';
+  }
 }

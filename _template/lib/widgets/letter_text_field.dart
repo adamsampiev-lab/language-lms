@@ -57,6 +57,13 @@ class _LetterTextFieldState extends State<LetterTextField> {
   void initState() {
     super.initState();
     if (widget.lettersOnlyWhenFocused) _focus.addListener(() => setState(() {}));
+    // Flutter's autofocus is skipped when something else still has focus
+    // (e.g. the "Next" button that just disappeared), so ask explicitly.
+    if (widget.autofocus) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _focus.requestFocus();
+      });
+    }
   }
 
   @override

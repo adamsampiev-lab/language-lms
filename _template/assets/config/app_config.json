@@ -169,5 +169,31 @@
       6
     ]
   },
-  "privacyContact": ""
+  "privacyContact": "",
+  "contact": {
+    "email": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "telegram": "",
+    "youtube": "",
+    "facebook": "",
+    "linkedin": "",
+    "website": "",
+    "bookingUrl": "",
+    "location": {
+      "en": "Online, wherever you are",
+      "tr": "Online, neredeysen oradan"
+    },
+    "whatsappMessage": {
+      "en": "Hello, I'd like to take Turkish lessons.",
+      "tr": "Merhaba, Türkçe dersi almak istiyorum."
+    }
+  },
+  "enrol": {
+    "livePrice": {
+      "en": "20 USD / hour",
+      "tr": "Saati 20 USD"
+    }
+  }
 }
