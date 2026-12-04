@@ -148,7 +148,7 @@
     "zoom": "",
     "meet": ""
   },
-  "backend": "local",
+  "backend": "firebase",
   "demoTutorPassword": "tutor123",
   "payment": {
     "method": "eft",

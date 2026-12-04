@@ -237,17 +237,22 @@ class AppConfig {
       heroEyebrow: asLocalizedMap(hero['eyebrow']),
       heroHeadline: asLocalizedMap(hero['headline']),
       heroBody: asLocalizedMap(hero['body']),
-      backend: (j['backend'] ?? 'local') as String,
+      // `flutter build web --dart-define=BACKEND=local` builds a demo copy
+      // without changing this file.
+      backend: _backendOverride.isNotEmpty ? _backendOverride : (j['backend'] ?? 'local') as String,
       demoTutorPassword: (j['demoTutorPassword'] ?? 'tutor') as String,
       liveClassMode: (features['liveClass'] ?? true) as bool,
       selfStudyMode: (features['selfStudy'] ?? true) as bool,
       freeTrialDays: (features['freeTrialDays'] ?? 0) as int,
       classLinks: Map<String, String>.from(j['classLinks'] ?? const {}),
-      requireAccount: (features['requireAccount'] ?? ((j['backend'] ?? 'local') == 'firebase')) as bool,
+      requireAccount: (features['requireAccount'] ??
+          ((_backendOverride.isNotEmpty ? _backendOverride : j['backend'] ?? 'local') == 'firebase')) as bool,
       payment: PaymentConfig.fromJson((j['payment'] ?? const {}) as Map<String, dynamic>),
       privacyContact: (j['privacyContact'] ?? '') as String,
     );
   }
+
+  static const _backendOverride = String.fromEnvironment('BACKEND');
 
   static Future<AppConfig> load() async {
     final raw = await rootBundle.loadString('assets/config/app_config.json');

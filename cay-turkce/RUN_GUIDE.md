@@ -72,6 +72,14 @@ Android test app: `flutter build apk --release`, then copy
 
 ## C. Go live on Firebase (hand-over step)
 
+Since 2026-12-04 the app is connected to the Firebase project `cay-turkce`
+(web only; `"backend": "firebase"`). Browser-only steps for rules, the tutor
+account and hosting: `firebase-setup/FIREBASE_STEPS.md` in the project
+folder. To build the offline demo instead:
+`flutter build web --release --dart-define=BACKEND=local`.
+
+General steps for a new tutor project:
+
 1. Create the tutor's Google account and a Firebase project; turn on
    Authentication (Email/Password), Firestore and Storage.
 2. `dart pub global activate flutterfire_cli`, then in `cay-turkce`:
