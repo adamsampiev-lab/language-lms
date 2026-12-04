@@ -338,5 +338,6 @@
   "startAndOpenCall": "Dersi başlat",
   "openCall": "Görüşmeyi aç",
   "joinVideoCall": "Görüntülü görüşmeye katıl",
-  "meetingInvalid": "Bağlantı https:// ile başlamalı"
+  "meetingInvalid": "Bağlantı https:// ile başlamalı",
+  "roleTutor": "Eğitmen"
 }

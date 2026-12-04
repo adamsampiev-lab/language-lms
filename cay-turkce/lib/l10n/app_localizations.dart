@@ -2131,6 +2131,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The link must start with https://'**
   String get meetingInvalid;
+
+  /// No description provided for @roleTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor'**
+  String get roleTutor;
 }
 
 class _AppLocalizationsDelegate

@@ -606,5 +606,6 @@
   "startAndOpenCall": "Start class",
   "openCall": "Open call",
   "joinVideoCall": "Join video call",
-  "meetingInvalid": "The link must start with https://"
+  "meetingInvalid": "The link must start with https://",
+  "roleTutor": "Tutor"
 }

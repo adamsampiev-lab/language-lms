@@ -1150,4 +1150,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get meetingInvalid => 'Bağlantı https:// ile başlamalı';
+
+  @override
+  String get roleTutor => 'Eğitmen';
 }

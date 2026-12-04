@@ -132,7 +132,7 @@ GoRouter _buildRouter(AuthService auth) {
       if (path == '/tutor/login' && auth.isTutor) return '/tutor';
       // The account page needs a sign-in; sign-in pages don't once signed in.
       if (path == '/account' && !auth.isSignedIn) return '/sign-in?from=/account';
-      if ((path == '/sign-in' || path == '/sign-up') && auth.isSignedIn && !auth.isTutor && auth.profile != null) {
+      if ((path == '/sign-in' || path == '/sign-up') && auth.isSignedIn && (auth.isTutor || auth.profile != null)) {
         final from = st.uri.queryParameters['from'];
         return (from != null && from.startsWith('/') && !from.startsWith('//')) ? from : '/';
       }

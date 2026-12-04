@@ -56,7 +56,10 @@ class AppShell extends StatelessWidget {
   }
 }
 
-/// Account icon: opens the account page, or sign-in when signed out.
+/// Account control: a sign-in icon when signed out; when signed in an avatar
+/// with the person's initial and a menu (who is signed in, access status,
+/// account, Tutor area, sign out). The tutor is signed in too, so the icon
+/// never sends a signed-in person back to the sign-in page.
 class _AccountButton extends StatelessWidget {
   const _AccountButton();
 
@@ -64,12 +67,75 @@ class _AccountButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthService>();
     final l = AppLocalizations.of(context);
-    final signedIn = auth.isSignedIn && !auth.isTutor;
-    return IconButton(
-      tooltip: signedIn ? l.account : l.signIn,
-      icon: Icon(signedIn ? Icons.account_circle : Icons.account_circle_outlined,
-          color: signedIn ? context.c.accent : context.c.muted),
-      onPressed: () => context.go(signedIn ? '/account' : '/sign-in'),
+    final c = context.c;
+    if (!auth.isSignedIn) {
+      return IconButton(
+        tooltip: l.signIn,
+        icon: Icon(Icons.account_circle_outlined, color: c.muted),
+        onPressed: () => context.go('/sign-in'),
+      );
+    }
+    final tutor = auth.isTutor;
+    final p = auth.profile;
+    final name = (p?.name.trim().isNotEmpty ?? false) ? p!.name.trim() : (auth.email ?? '');
+    final initial = name.isEmpty ? '?' : name.characters.first.toUpperCase();
+    final trial = context.read<AppConfig>().freeTrialDays;
+    String? status;
+    if (tutor) {
+      status = l.roleTutor;
+    } else if (p != null) {
+      status = p.paid()
+          ? l.statusPaidShort
+          : p.inTrial(trial)
+              ? '${l.statusTrialShort} · ${l.daysLeftShort(p.daysLeft(trial))}'
+              : l.statusNoneShort;
+    }
+    return PopupMenuButton<String>(
+      tooltip: l.account,
+      offset: const Offset(0, 44),
+      onSelected: (v) async {
+        switch (v) {
+          case 'account':
+            context.go('/account');
+          case 'access':
+            context.go('/access');
+          case 'tutor':
+            context.go('/tutor');
+          case 'out':
+            await context.read<AuthService>().signOut();
+            if (context.mounted) context.go('/');
+        }
+      },
+      itemBuilder: (ctx) => [
+        PopupMenuItem<String>(
+          enabled: false,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(name, style: TextStyle(fontWeight: FontWeight.w700, color: ctx.c.ink)),
+            if ((auth.email ?? '').isNotEmpty && auth.email != name)
+              Text(auth.email!, style: TextStyle(fontSize: 12.5, color: ctx.c.muted)),
+            if (status != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(status, style: TextStyle(fontSize: 12.5, color: ctx.c.accent, fontWeight: FontWeight.w600)),
+              ),
+          ]),
+        ),
+        const PopupMenuDivider(),
+        if (tutor)
+          PopupMenuItem<String>(value: 'tutor', child: Text(l.tutorArea))
+        else ...[
+          PopupMenuItem<String>(value: 'account', child: Text(l.account)),
+        ],
+        PopupMenuItem<String>(value: 'out', child: Text(l.signOut)),
+      ],
+      child: Padding(
+        padding: const EdgeInsets.all(6),
+        child: CircleAvatar(
+          radius: 15,
+          backgroundColor: c.accent,
+          child: Text(initial, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14)),
+        ),
+      ),
     );
   }
 }

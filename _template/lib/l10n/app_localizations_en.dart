@@ -1169,4 +1169,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meetingInvalid => 'The link must start with https://';
+
+  @override
+  String get roleTutor => 'Tutor';
 }
