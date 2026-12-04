@@ -92,7 +92,29 @@ class _StudentCard extends StatefulWidget {
 
 class _StudentCardState extends State<_StudentCard> {
   bool _open = false;
+  bool? _isTutor;
   late final _note = TextEditingController(text: widget.s.tutorNote);
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<AuthService>().isTutorAccount(widget.s.uid).then((v) {
+      if (mounted) setState(() => _isTutor = v);
+    }).catchError((_) {});
+  }
+
+  Future<void> _toggleTutor() async {
+    final l = AppLocalizations.of(context);
+    final auth = context.read<AuthService>();
+    final make = _isTutor != true;
+    try {
+      make ? await auth.makeTutor(widget.s) : await auth.removeTutor(widget.s.uid);
+      if (mounted) setState(() => _isTutor = make);
+      if (mounted) toast(context, make ? l.tutorAdded : l.tutorRemoved);
+    } catch (e) {
+      if (mounted) toast(context, '${l.errUnknown} ($e)');
+    }
+  }
 
   @override
   void dispose() {
@@ -183,6 +205,18 @@ class _StudentCardState extends State<_StudentCard> {
                 child: Text(l.turnOffAccess),
               ),
           ]),
+          const SizedBox(height: 12),
+          if (_isTutor != null)
+            Row(children: [
+              Icon(Icons.verified_user_outlined, size: 18, color: _isTutor! ? context.c.accent : context.c.muted),
+              const SizedBox(width: 8),
+              Expanded(child: Text(_isTutor! ? l.isTutorNow : l.makeTutorHelp, style: TextStyle(color: context.c.muted, fontSize: 13))),
+              TextButton(
+                style: _isTutor! ? TextButton.styleFrom(foregroundColor: context.c.bad) : null,
+                onPressed: _toggleTutor,
+                child: Text(_isTutor! ? l.removeTutor : l.makeTutor),
+              ),
+            ]),
           const SizedBox(height: 12),
           TextField(
             controller: _note,

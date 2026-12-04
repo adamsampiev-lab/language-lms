@@ -607,5 +607,11 @@
   "openCall": "Open call",
   "joinVideoCall": "Join video call",
   "meetingInvalid": "The link must start with https://",
-  "roleTutor": "Tutor"
+  "roleTutor": "Tutor",
+  "makeTutor": "Make tutor",
+  "removeTutor": "Remove tutor",
+  "makeTutorHelp": "Give this person the Tutor area (lessons, students, live class).",
+  "isTutorNow": "This person is a tutor.",
+  "tutorAdded": "Tutor added. They can sign in at /#/tutor",
+  "tutorRemoved": "Tutor removed"
 }

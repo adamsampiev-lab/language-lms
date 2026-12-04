@@ -13,8 +13,8 @@ rules_version = '2';
 //   set "accessUntil" (switch access on) or write a tutor note.
 // * A tutor is a signed-in user with a document tutors/{their uid}. Create
 //   that document by hand in the Firebase console (Firestore > tutors > Add
-//   document, ID = the tutor's UID from Authentication). Nobody can create
-//   it from the app.
+//   document, ID = the tutor's UID from Authentication), or, once you are a
+//   tutor, press "Make tutor" on a student's card in the Tutor area.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() {
@@ -96,9 +96,14 @@ service cloud.firestore {
       allow update, delete: if isTutor() && resource.data.tutorUid == request.auth.uid;
     }
 
+    // A tutor can add another tutor (Students page > Make tutor) and remove
+    // one, but not themselves, so the course is never left without a tutor.
     match /tutors/{uid} {
-      allow read: if isSelf(uid);
-      allow write: if false;
+      allow read: if isSelf(uid) || isTutor();
+      allow create: if isTutor()
+        && request.resource.data.keys().hasOnly(['name', 'email', 'addedAt']);
+      allow delete: if isTutor() && request.auth.uid != uid;
+      allow update: if false;
     }
   }
 }

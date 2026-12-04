@@ -2137,6 +2137,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tutor'**
   String get roleTutor;
+
+  /// No description provided for @makeTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'Make tutor'**
+  String get makeTutor;
+
+  /// No description provided for @removeTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tutor'**
+  String get removeTutor;
+
+  /// No description provided for @makeTutorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this person the Tutor area (lessons, students, live class).'**
+  String get makeTutorHelp;
+
+  /// No description provided for @isTutorNow.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is a tutor.'**
+  String get isTutorNow;
+
+  /// No description provided for @tutorAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor added. They can sign in at /#/tutor'**
+  String get tutorAdded;
+
+  /// No description provided for @tutorRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor removed'**
+  String get tutorRemoved;
 }
 
 class _AppLocalizationsDelegate

@@ -143,6 +143,11 @@ abstract class AuthService extends ChangeNotifier {
   Future<void> setAccessUntil(String uid, DateTime? until);
   Future<void> setTutorNote(String uid, String note);
 
+  /// Is this account a tutor? (for the Students page)
+  Future<bool> isTutorAccount(String uid);
+  Future<void> makeTutor(StudentProfile s);
+  Future<void> removeTutor(String uid);
+
   static AuthService create(AppConfig config) =>
       config.usesFirebase ? FirebaseAuthService(config) : DemoAuthService(config);
 }
@@ -323,6 +328,16 @@ class FirebaseAuthService extends AuthService {
 
   @override
   Future<void> setTutorNote(String uid, String note) => _userDoc(uid).update({'tutorNote': note});
+
+  @override
+  Future<bool> isTutorAccount(String uid) async => (await _db.doc('tutors/$uid').get()).exists;
+
+  @override
+  Future<void> makeTutor(StudentProfile s) =>
+      _db.doc('tutors/${s.uid}').set({'name': s.name, 'email': s.email, 'addedAt': FieldValue.serverTimestamp()});
+
+  @override
+  Future<void> removeTutor(String uid) => _db.doc('tutors/$uid').delete();
 }
 
 // =====================================================================
@@ -477,4 +492,15 @@ class DemoAuthService extends AuthService {
     _users[uid]?['tutorNote'] = note;
     await _save();
   }
+
+  final Set<String> _demoTutors = {};
+
+  @override
+  Future<bool> isTutorAccount(String uid) async => _demoTutors.contains(uid);
+
+  @override
+  Future<void> makeTutor(StudentProfile s) async => _demoTutors.add(s.uid);
+
+  @override
+  Future<void> removeTutor(String uid) async => _demoTutors.remove(uid);
 }

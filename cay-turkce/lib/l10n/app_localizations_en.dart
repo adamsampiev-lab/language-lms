@@ -1172,4 +1172,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleTutor => 'Tutor';
+
+  @override
+  String get makeTutor => 'Make tutor';
+
+  @override
+  String get removeTutor => 'Remove tutor';
+
+  @override
+  String get makeTutorHelp =>
+      'Give this person the Tutor area (lessons, students, live class).';
+
+  @override
+  String get isTutorNow => 'This person is a tutor.';
+
+  @override
+  String get tutorAdded => 'Tutor added. They can sign in at /#/tutor';
+
+  @override
+  String get tutorRemoved => 'Tutor removed';
 }

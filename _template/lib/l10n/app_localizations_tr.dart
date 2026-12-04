@@ -1153,4 +1153,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get roleTutor => 'Eğitmen';
+
+  @override
+  String get makeTutor => 'Eğitmen yap';
+
+  @override
+  String get removeTutor => 'Eğitmenliği kaldır';
+
+  @override
+  String get makeTutorHelp =>
+      'Bu kişiye Eğitmen alanını ver (dersler, öğrenciler, canlı ders).';
+
+  @override
+  String get isTutorNow => 'Bu kişi bir eğitmen.';
+
+  @override
+  String get tutorAdded =>
+      'Eğitmen eklendi. /#/tutor adresinden giriş yapabilir';
+
+  @override
+  String get tutorRemoved => 'Eğitmenlik kaldırıldı';
 }

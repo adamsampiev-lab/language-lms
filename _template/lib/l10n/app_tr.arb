@@ -339,5 +339,11 @@
   "openCall": "Görüşmeyi aç",
   "joinVideoCall": "Görüntülü görüşmeye katıl",
   "meetingInvalid": "Bağlantı https:// ile başlamalı",
-  "roleTutor": "Eğitmen"
+  "roleTutor": "Eğitmen",
+  "makeTutor": "Eğitmen yap",
+  "removeTutor": "Eğitmenliği kaldır",
+  "makeTutorHelp": "Bu kişiye Eğitmen alanını ver (dersler, öğrenciler, canlı ders).",
+  "isTutorNow": "Bu kişi bir eğitmen.",
+  "tutorAdded": "Eğitmen eklendi. /#/tutor adresinden giriş yapabilir",
+  "tutorRemoved": "Eğitmenlik kaldırıldı"
 }
