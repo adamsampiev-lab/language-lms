@@ -1137,4 +1137,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String myLevelIs(String level) {
     return 'My level: $level';
   }
+
+  @override
+  String get meetingLink => 'Video call link (Zoom or Google Meet)';
+
+  @override
+  String get meetingLinkHint => 'Paste your Zoom or Meet link';
+
+  @override
+  String get meetingNewMeet => 'New Google Meet';
+
+  @override
+  String get meetingNewZoom => 'Open Zoom';
+
+  @override
+  String get meetingRemember =>
+      'Saved on this device and shared with students who join.';
+
+  @override
+  String get meetingOptional =>
+      'You can start without a link and teach the screen only.';
+
+  @override
+  String get startAndOpenCall => 'Start class';
+
+  @override
+  String get openCall => 'Open call';
+
+  @override
+  String get joinVideoCall => 'Join video call';
+
+  @override
+  String get meetingInvalid => 'The link must start with https://';
 }

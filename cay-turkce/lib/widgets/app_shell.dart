@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../config/app_config.dart';
 import '../data/auth_service.dart';
@@ -97,6 +98,13 @@ class _LiveBanner extends StatelessWidget {
             child: Text(h != null ? l.hostingLive(h.code) : l.followingLive(f!.code),
                 style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
           ),
+          if ((h ?? f)!.meetingUrl.isNotEmpty)
+            TextButton.icon(
+              style: TextButton.styleFrom(foregroundColor: Colors.white),
+              icon: const Icon(Icons.videocam_outlined, size: 18),
+              onPressed: () => launchUrl(Uri.parse((h ?? f)!.meetingUrl), webOnlyWindowName: '_blank'),
+              label: Text(h != null ? l.openCall : l.joinVideoCall),
+            ),
           TextButton(
             style: TextButton.styleFrom(foregroundColor: Colors.white),
             onPressed: h != null ? live.end : live.leave,

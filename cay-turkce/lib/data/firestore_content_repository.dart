@@ -165,32 +165,18 @@ class FirestoreContentRepository extends ContentRepository {
         jsonDecode(await rootBundle.loadString('assets/content/$path')) as Map<String, dynamic>;
     final index = jsonDecode(await rootBundle.loadString('assets/content/index.json')) as Map<String, dynamic>;
     var n = 0;
-    // Work in small parallel groups: ~130 documents one by one would take minutes.
-    Future<void> inGroups(List<Future<bool> Function()> jobs) async {
-      for (var i = 0; i < jobs.length; i += 8) {
-        final done = await Future.wait(jobs.skip(i).take(8).map((j) => j()));
-        n += done.where((w) => w).length;
-      }
+    for (final path in (index['units'] as List? ?? const [])) {
+      final u = Unit(await read(path as String));
+      if ((await _db.collection('units').doc(u.id).get()).exists) continue;
+      await saveUnit(u);
+      n++;
     }
-
-    await inGroups([
-      for (final path in (index['units'] as List? ?? const []))
-        () async {
-          final u = Unit(await read(path as String));
-          if ((await _db.collection('units').doc(u.id).get()).exists) return false;
-          await saveUnit(u);
-          return true;
-        },
-    ]);
-    await inGroups([
-      for (final path in (index['lessons'] as List? ?? const []))
-        () async {
-          final l = Lesson(await read(path as String));
-          if ((await _db.collection('lessons').doc(l.id).get()).exists) return false;
-          await saveLesson(l);
-          return true;
-        },
-    ]);
+    for (final path in (index['lessons'] as List? ?? const [])) {
+      final l = Lesson(await read(path as String));
+      if ((await _db.collection('lessons').doc(l.id).get()).exists) continue;
+      await saveLesson(l);
+      n++;
+    }
     final castPath = index['cast'] as String?;
     if (castPath != null && !(await _db.doc('settings/cast').get()).exists) {
       final c = await read(castPath);

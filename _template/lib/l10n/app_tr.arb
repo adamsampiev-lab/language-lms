@@ -328,5 +328,15 @@
   "linkedin": "LinkedIn",
   "website": "Web sitesi",
   "enrolEmailSubject": "Canlı Türkçe dersleri",
-  "myLevelIs": "Seviyem: {level}"
+  "myLevelIs": "Seviyem: {level}",
+  "meetingLink": "Görüntülü görüşme bağlantısı (Zoom veya Google Meet)",
+  "meetingLinkHint": "Zoom veya Meet bağlantını yapıştır",
+  "meetingNewMeet": "Yeni Google Meet",
+  "meetingNewZoom": "Zoom'u aç",
+  "meetingRemember": "Bu cihazda saklanır ve katılan öğrencilerle paylaşılır.",
+  "meetingOptional": "Bağlantı olmadan da başlayabilir, yalnızca ekranı gösterebilirsin.",
+  "startAndOpenCall": "Dersi başlat",
+  "openCall": "Görüşmeyi aç",
+  "joinVideoCall": "Görüntülü görüşmeye katıl",
+  "meetingInvalid": "Bağlantı https:// ile başlamalı"
 }

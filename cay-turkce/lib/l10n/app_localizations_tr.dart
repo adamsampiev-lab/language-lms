@@ -1117,4 +1117,37 @@ class AppLocalizationsTr extends AppLocalizations {
   String myLevelIs(String level) {
     return 'Seviyem: $level';
   }
+
+  @override
+  String get meetingLink =>
+      'Görüntülü görüşme bağlantısı (Zoom veya Google Meet)';
+
+  @override
+  String get meetingLinkHint => 'Zoom veya Meet bağlantını yapıştır';
+
+  @override
+  String get meetingNewMeet => 'Yeni Google Meet';
+
+  @override
+  String get meetingNewZoom => 'Zoom\'u aç';
+
+  @override
+  String get meetingRemember =>
+      'Bu cihazda saklanır ve katılan öğrencilerle paylaşılır.';
+
+  @override
+  String get meetingOptional =>
+      'Bağlantı olmadan da başlayabilir, yalnızca ekranı gösterebilirsin.';
+
+  @override
+  String get startAndOpenCall => 'Dersi başlat';
+
+  @override
+  String get openCall => 'Görüşmeyi aç';
+
+  @override
+  String get joinVideoCall => 'Görüntülü görüşmeye katıl';
+
+  @override
+  String get meetingInvalid => 'Bağlantı https:// ile başlamalı';
 }

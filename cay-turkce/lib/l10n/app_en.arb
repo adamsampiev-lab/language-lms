@@ -596,5 +596,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "meetingLink": "Video call link (Zoom or Google Meet)",
+  "meetingLinkHint": "Paste your Zoom or Meet link",
+  "meetingNewMeet": "New Google Meet",
+  "meetingNewZoom": "Open Zoom",
+  "meetingRemember": "Saved on this device and shared with students who join.",
+  "meetingOptional": "You can start without a link and teach the screen only.",
+  "startAndOpenCall": "Start class",
+  "openCall": "Open call",
+  "joinVideoCall": "Join video call",
+  "meetingInvalid": "The link must start with https://"
 }

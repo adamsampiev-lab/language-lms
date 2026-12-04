@@ -7,8 +7,10 @@
 // (the "visibility" field), so the list follows the current mode.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config/app_config.dart';
@@ -193,11 +195,15 @@ class _LessonScreenState extends State<LessonScreen> {
       };
 }
 
-/// Tutor only: starts a live class from this lesson and shows the code.
+/// Tutor only: starts a live class from this lesson. Asks for the Zoom or
+/// Google Meet link (remembered on this device), opens the call, and shares
+/// the link with students through the live session.
 class _StartLiveButton extends StatelessWidget {
   final String lessonId;
   final int section;
   const _StartLiveButton({required this.lessonId, required this.section});
+
+  static const meetingPref = 'tutor_meeting_url';
 
   @override
   Widget build(BuildContext context) {
@@ -207,28 +213,101 @@ class _StartLiveButton extends StatelessWidget {
       child: FilledButton.icon(
         icon: const Icon(Icons.podcasts, size: 18),
         label: Text(l.startLiveClass),
-        onPressed: () async {
-          final state = context.read<AppState>();
-          if (!state.isLive) state.setMode(StudyMode.live);
-          final live = context.read<LiveService>();
-          final code = await live.start(lessonId, section);
-          if (!context.mounted) return;
-          showDialog<void>(
-            context: context,
-            builder: (ctx) => AlertDialog(
-              title: Text(l.classCode),
-              content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                SelectableText(code,
-                    style: Theme.of(ctx).textTheme.displaySmall?.copyWith(letterSpacing: 6, color: ctx.c.accent)),
-                const SizedBox(height: 6),
-                SelectableText(Uri.base.removeFragment().replace(fragment: '/join/$code').toString(), style: TextStyle(color: ctx.c.muted)),
-                const SizedBox(height: 14),
-                Text(l.liveHostHelp),
+        onPressed: () => _begin(context),
+      ),
+    );
+  }
+
+  Future<void> _begin(BuildContext context) async {
+    final prefs = SharedPreferencesAsync();
+    String saved = '';
+    try {
+      saved = await prefs.getString(meetingPref) ?? '';
+    } catch (_) {}
+    if (!context.mounted) return;
+    final state = context.read<AppState>();
+    final live = context.read<LiveService>();
+    final ctl = TextEditingController(text: saved);
+    final l = AppLocalizations.of(context);
+    String? error;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setS) => AlertDialog(
+          title: Text(l.startLiveClass),
+          content: SizedBox(
+            width: 460,
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l.meetingLink, style: const TextStyle(fontWeight: FontWeight.w600)),
+              const SizedBox(height: 8),
+              TextField(
+                controller: ctl,
+                keyboardType: TextInputType.url,
+                decoration: InputDecoration(hintText: l.meetingLinkHint, errorText: error, isDense: true),
+              ),
+              const SizedBox(height: 10),
+              Wrap(spacing: 8, runSpacing: 4, children: [
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.videocam_outlined, size: 18),
+                  label: Text(l.meetingNewMeet),
+                  onPressed: () => launchUrl(Uri.parse('https://meet.google.com/new'), webOnlyWindowName: '_blank'),
+                ),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.videocam_outlined, size: 18),
+                  label: Text(l.meetingNewZoom),
+                  onPressed: () => launchUrl(Uri.parse('https://zoom.us/start/videomeeting'), webOnlyWindowName: '_blank'),
+                ),
               ]),
-              actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(l.close))],
+              const SizedBox(height: 10),
+              Text('${l.meetingRemember} ${l.meetingOptional}', style: TextStyle(color: ctx.c.muted, fontSize: 12.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+            FilledButton(
+              onPressed: () {
+                final v = ctl.text.trim();
+                if (v.isNotEmpty && !v.startsWith('https://')) {
+                  setS(() => error = l.meetingInvalid);
+                  return;
+                }
+                Navigator.pop(ctx, true);
+              },
+              child: Text(l.startAndOpenCall),
             ),
-          );
-        },
+          ],
+        ),
+      ),
+    );
+    final url = ctl.text.trim();
+    ctl.dispose();
+    if (go != true) return;
+    try {
+      await prefs.setString(meetingPref, url);
+    } catch (_) {}
+    if (!state.isLive) state.setMode(StudyMode.live);
+    final code = await live.start(lessonId, section, meetingUrl: url);
+    if (url.isNotEmpty) launchUrl(Uri.parse(url), webOnlyWindowName: '_blank');
+    if (!context.mounted) return;
+    final joinUrl = Uri.base.removeFragment().replace(fragment: '/join/$code').toString();
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.classCode),
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SelectableText(code, style: Theme.of(ctx).textTheme.displaySmall?.copyWith(letterSpacing: 6, color: ctx.c.accent)),
+          const SizedBox(height: 6),
+          SelectableText(joinUrl, style: TextStyle(color: ctx.c.muted)),
+          const SizedBox(height: 14),
+          Text(l.liveHostHelp),
+        ]),
+        actions: [
+          TextButton(
+            onPressed: () => Clipboard.setData(ClipboardData(text: joinUrl)),
+            child: Text(l.copy),
+          ),
+          FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(l.close)),
+        ],
       ),
     );
   }

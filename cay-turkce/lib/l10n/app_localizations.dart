@@ -2071,6 +2071,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My level: {level}'**
   String myLevelIs(String level);
+
+  /// No description provided for @meetingLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Video call link (Zoom or Google Meet)'**
+  String get meetingLink;
+
+  /// No description provided for @meetingLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste your Zoom or Meet link'**
+  String get meetingLinkHint;
+
+  /// No description provided for @meetingNewMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'New Google Meet'**
+  String get meetingNewMeet;
+
+  /// No description provided for @meetingNewZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Zoom'**
+  String get meetingNewZoom;
+
+  /// No description provided for @meetingRemember.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device and shared with students who join.'**
+  String get meetingRemember;
+
+  /// No description provided for @meetingOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'You can start without a link and teach the screen only.'**
+  String get meetingOptional;
+
+  /// No description provided for @startAndOpenCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Start class'**
+  String get startAndOpenCall;
+
+  /// No description provided for @openCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Open call'**
+  String get openCall;
+
+  /// No description provided for @joinVideoCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Join video call'**
+  String get joinVideoCall;
+
+  /// No description provided for @meetingInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The link must start with https://'**
+  String get meetingInvalid;
 }
 
 class _AppLocalizationsDelegate
