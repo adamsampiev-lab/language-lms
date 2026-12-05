@@ -65,12 +65,13 @@ class FirestoreContentRepository extends ContentRepository {
       notifyListeners();
     });
     // Wait for the first result so the home screen isn't empty.
-    final snap = await _db.collection('units').get();
+    final fetched = await Future.wait([_db.collection('units').get(), _db.doc('settings/cast').get()]);
+    final snap = fetched[0] as QuerySnapshot<Map<String, dynamic>>;
     for (final d in snap.docs) {
       final u = Unit(jsonDecode(d['json'] as String) as Map<String, dynamic>);
       _units[u.id] = u;
     }
-    final castDoc = await _db.doc('settings/cast').get();
+    final castDoc = fetched[1] as DocumentSnapshot<Map<String, dynamic>>;
     if (castDoc.exists) {
       final c = jsonDecode(castDoc['json'] as String) as Map<String, dynamic>;
       c.forEach((id, v) => _cast[id] = CastMember(id, v['name'] as String, v['role']));

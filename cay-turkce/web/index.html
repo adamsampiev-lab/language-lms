@@ -36,8 +36,28 @@
 
   <title>Çay &amp; Türkçe – Learn Turkish with Kadir Yilmaz</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    html,body{margin:0;height:100%;background:#F8F6F4;}
+    @media (prefers-color-scheme: dark){html,body{background:#141312;}}
+    #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#24201F;z-index:1;transition:opacity .3s}
+    @media (prefers-color-scheme: dark){#splash{color:#E0D8D4}}
+    #splash b{font-size:28px;letter-spacing:.2px}
+    #splash b i{font-style:normal;color:#A3262A}
+    @media (prefers-color-scheme: dark){#splash b i{color:#E0524A}}
+    #splash small{opacity:.7;font-size:14px}
+    #splash .sp{width:34px;height:34px;border-radius:50%;border:3px solid rgba(163,38,42,.2);border-top-color:#A3262A;animation:spin .9s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
 </head>
 <body>
+  <div id="splash"><b>Çay <i>&amp;</i> Türkçe</b><div class="sp"></div><small>Loading…</small></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var e = document.getElementById('splash');
+      if (e) { e.style.opacity = '0'; setTimeout(function () { e.remove(); }, 350); }
+    });
+  </script>
+
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

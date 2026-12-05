@@ -21,7 +21,10 @@ import 'state/app_state.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Config and saved preferences load together; Firebase starts as soon as
+  // the config says so.
   final config = await AppConfig.load();
+  final stateFuture = AppState.load(config);
   if (config.usesFirebase) {
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   }
@@ -29,8 +32,8 @@ Future<void> main() async {
   final ContentRepository content =
       config.usesFirebase ? FirestoreContentRepository(config) : LocalContentRepository(config);
   final auth = AuthService.create(config);
-  final state = await AppState.load(config);
-  await Future.wait([content.init(), auth.init()]);
+  final results = await Future.wait<Object?>([stateFuture, content.init(), auth.init()]);
+  final state = results[0] as AppState;
 
   runApp(
     MultiProvider(
