@@ -313,8 +313,7 @@ class _StartLiveButton extends StatelessWidget {
   }
 }
 
-class _SectionList extends StatelessWidget {
-  static final _selectedKey = GlobalKey();
+class _SectionList extends StatefulWidget {
   final Lesson lesson;
   final List<(int, Section)> visible;
   final int current;
@@ -327,6 +326,44 @@ class _SectionList extends StatelessWidget {
     required this.onTap,
     required this.horizontal,
   });
+
+  @override
+  State<_SectionList> createState() => _SectionListState();
+}
+
+class _SectionListState extends State<_SectionList> {
+  final _selectedKey = GlobalKey();
+
+  Lesson get lesson => widget.lesson;
+  List<(int, Section)> get visible => widget.visible;
+  int get current => widget.current;
+  ValueChanged<int> get onTap => widget.onTap;
+  bool get horizontal => widget.horizontal;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollToSelected();
+  }
+
+  @override
+  void didUpdateWidget(_SectionList old) {
+    super.didUpdateWidget(old);
+    // Only when the selected section (or lesson) really changed, not on
+    // every rebuild.
+    if (old.current != widget.current || old.lesson.id != widget.lesson.id) _scrollToSelected();
+  }
+
+  /// Phones: keep the current section's chip in view.
+  void _scrollToSelected() {
+    if (!widget.horizontal) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _selectedKey.currentContext;
+      if (mounted && ctx != null) {
+        Scrollable.ensureVisible(ctx, alignment: 0.5, duration: const Duration(milliseconds: 200));
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -379,11 +416,6 @@ class _SectionList extends StatelessWidget {
     }
 
     if (horizontal) {
-      // Phones: keep the current section's chip in view.
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final ctx = _selectedKey.currentContext;
-        if (ctx != null) Scrollable.ensureVisible(ctx, alignment: 0.5, duration: const Duration(milliseconds: 200));
-      });
       return SizedBox(
         height: 46,
         child: SingleChildScrollView(

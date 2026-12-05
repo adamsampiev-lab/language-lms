@@ -336,7 +336,7 @@ class _LevelCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final ready = units.isNotEmpty;
     final c = context.c;
     return Panel(

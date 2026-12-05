@@ -23,7 +23,7 @@ class Glossary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
     final target = cfg.targetLanguageCode;
     final meaningLang = lang == target ? 'en' : lang;
@@ -59,7 +59,7 @@ class _ReadingSectionState extends State<ReadingSection> {
 
   @override
   Widget build(BuildContext context) {
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final cfg = context.read<AppConfig>();
     final l = AppLocalizations.of(context);
     final c = context.c;
@@ -197,7 +197,7 @@ class _WritingSectionState extends State<WritingSection> {
 
   @override
   Widget build(BuildContext context) {
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
     final c = context.c;
     final d = widget.section.data;

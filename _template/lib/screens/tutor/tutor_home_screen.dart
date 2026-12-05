@@ -25,7 +25,7 @@ class TutorHomeScreen extends StatelessWidget {
     final cfg = context.read<AppConfig>();
     final repo = context.watch<ContentRepository>();
     final auth = context.watch<AuthService>();
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
 
     return TutorShell(

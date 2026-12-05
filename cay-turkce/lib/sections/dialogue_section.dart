@@ -30,7 +30,7 @@ class _DialogueSectionState extends State<DialogueSection> {
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
     final cast = context.read<ContentRepository>().cast;
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
     final c = context.c;
     final target = cfg.targetLanguageCode;

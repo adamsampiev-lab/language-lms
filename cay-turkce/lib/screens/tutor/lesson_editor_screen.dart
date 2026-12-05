@@ -148,7 +148,7 @@ class _LessonEditorScreenState extends State<LessonEditorScreen> {
       return TutorShell(title: l.editLesson, onBack: () => context.go('/tutor'), child: const Center(child: CircularProgressIndicator()));
     }
     final cfg = context.read<AppConfig>();
-    final uiLang = context.watch<AppState>().uiLang;
+    final uiLang = context.select<AppState, String>((s) => s.uiLang);
     final target = cfg.targetLanguageCode;
     final targetName = targetLanguageLabel(context, uiLang);
     final phone = Breakpoints.isPhone(context);

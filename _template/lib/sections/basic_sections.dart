@@ -26,7 +26,7 @@ class WarmupSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       for (final p in section.list('prompts'))
         Padding(
@@ -50,7 +50,7 @@ class VocabularySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
     final target = cfg.targetLanguageCode;
     final items = section.list('items');
@@ -102,7 +102,7 @@ class GrammarSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final target = cfg.targetLanguageCode;
     final c = context.c;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -170,7 +170,7 @@ class ListeningSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       for (final item in section.list('items'))
         Padding(
@@ -346,7 +346,7 @@ class VideoSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       for (final v in section.list('items')) ...[
         _VideoCard(url: (v['url'] ?? '') as String, title: tx(v['title'], lang), label: l.watchVideo),
@@ -407,7 +407,7 @@ class HomeworkSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     return Text(tx(section.data['task'], lang), style: const TextStyle(fontSize: 16, height: 1.5));
   }
 }
@@ -419,7 +419,7 @@ class NumbersSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final c = context.c;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Wrap(spacing: 10, runSpacing: 10, children: [

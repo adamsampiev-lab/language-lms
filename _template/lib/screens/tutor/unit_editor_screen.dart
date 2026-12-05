@@ -92,7 +92,7 @@ class _UnitEditorScreenState extends State<UnitEditorScreen> {
     final d = _d;
     if (d == null) return TutorShell(title: l.editUnit, onBack: () => context.go('/tutor'), child: Text(l.notFound));
     final cfg = context.read<AppConfig>();
-    final uiLang = context.watch<AppState>().uiLang;
+    final uiLang = context.select<AppState, String>((s) => s.uiLang);
     final target = cfg.targetLanguageCode;
     final targetName = targetLanguageLabel(context, uiLang);
     final lessons = d['lessons'] as List;

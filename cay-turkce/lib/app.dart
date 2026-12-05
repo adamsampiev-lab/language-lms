@@ -58,6 +58,9 @@ final scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 class _LmsAppState extends State<LmsApp> {
   late final GoRouter _router = _buildRouter(context.read<AuthService>());
   late final LiveService _live = context.read<LiveService>();
+  // Built once: building a theme is not free and it only depends on the config.
+  late final ThemeData _light = AppTheme.build(context.read<AppConfig>(), Brightness.light);
+  late final ThemeData _dark = AppTheme.build(context.read<AppConfig>(), Brightness.dark);
   String? _lastFollowed;
 
   @override
@@ -98,15 +101,18 @@ class _LmsAppState extends State<LmsApp> {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final state = context.watch<AppState>();
+    // Only these two settings rebuild the app shell, not every AppState change
+    // (such as ticking a section as done).
+    final themeMode = context.select<AppState, ThemeMode>((s) => s.themeMode);
+    final uiLang = context.select<AppState, String>((s) => s.uiLang);
     return MaterialApp.router(
       title: cfg.appName,
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: scaffoldMessengerKey,
-      theme: AppTheme.build(cfg, Brightness.light),
-      darkTheme: AppTheme.build(cfg, Brightness.dark),
-      themeMode: state.themeMode,
-      locale: state.locale,
+      theme: _light,
+      darkTheme: _dark,
+      themeMode: themeMode,
+      locale: Locale(uiLang),
       supportedLocales: cfg.locales,
       localizationsDelegates: const [
         AppLocalizations.delegate,

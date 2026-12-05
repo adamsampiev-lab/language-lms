@@ -53,7 +53,7 @@ class _AccessScreenState extends State<AccessScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final cfg = context.read<AppConfig>();
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final auth = context.watch<AuthService>();
     final pay = cfg.payment;
     final p = auth.profile;

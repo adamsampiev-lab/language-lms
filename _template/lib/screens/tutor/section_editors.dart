@@ -52,7 +52,7 @@ class SectionEditor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final uiLang = context.watch<AppState>().uiLang;
+    final uiLang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
     final target = cfg.targetLanguageCode;
     final targetName = targetLanguageLabel(context, uiLang);
@@ -277,7 +277,7 @@ class _QuestionRowState extends State<_QuestionRow> {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final uiLang = context.watch<AppState>().uiLang;
+    final uiLang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
     final target = cfg.targetLanguageCode;
     final targetName = targetLanguageLabel(context, uiLang);

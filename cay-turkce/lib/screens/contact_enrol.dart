@@ -57,7 +57,7 @@ class ContactSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
     final (c, example) = contactToShow(cfg);
     if (c.isEmpty) return const SizedBox.shrink();
@@ -166,7 +166,7 @@ class _EnrolScreenState extends State<EnrolScreen> {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final auth = context.watch<AuthService>();
     final l = AppLocalizations.of(context);
     final (c, _) = contactToShow(cfg);

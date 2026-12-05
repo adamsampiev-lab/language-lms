@@ -95,7 +95,7 @@ class _QuizItemState extends State<_QuizItem> {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
     final c = context.c;
     final target = cfg.targetLanguageCode;

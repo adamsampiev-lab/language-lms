@@ -69,7 +69,7 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
       return const AppShell(child: Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator())));
     }
     final cfg = context.read<AppConfig>();
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final target = cfg.targetLanguageCode;
     final meaningLang = lang == target ? 'en' : lang;
     final targetName = tx(cfg.targetLanguageName, target);

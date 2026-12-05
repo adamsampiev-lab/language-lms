@@ -21,7 +21,7 @@ class LevelScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
     final repo = context.watch<ContentRepository>();
-    final lang = context.watch<AppState>().uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
     final level = cfg.levelById(levelId);
     final units = repo.unitsOfLevel(levelId);
