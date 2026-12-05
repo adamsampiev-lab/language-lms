@@ -16,6 +16,7 @@
 // Keeping the lesson as one JSON text also means the file format, the demo
 // mode and the database are exactly the same thing.
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -54,29 +55,32 @@ class FirestoreContentRepository extends ContentRepository {
   @override
   Future<void> init() async {
     // Units change rarely but should appear at once when the tutor edits
-    // them, so we listen to the collection.
-    final first = _db.collection('units').snapshots().listen((snap) {
+    // them, so we listen to the collection. The first snapshot doubles as
+    // the initial load (one request, not a listener plus a second read), and
+    // the cast is fetched at the same time.
+    final firstSnapshot = Completer<void>();
+    _subscription = _db.collection('units').snapshots().listen((snap) {
       _units
         ..clear()
         ..addEntries(snap.docs.map((d) {
           final u = Unit(jsonDecode(d['json'] as String) as Map<String, dynamic>);
           return MapEntry(u.id, u);
         }));
-      notifyListeners();
+      if (!firstSnapshot.isCompleted) {
+        firstSnapshot.complete();
+      } else {
+        notifyListeners();
+      }
+    }, onError: (Object e) {
+      if (!firstSnapshot.isCompleted) firstSnapshot.completeError(e);
     });
-    // Wait for the first result so the home screen isn't empty.
-    final fetched = await Future.wait([_db.collection('units').get(), _db.doc('settings/cast').get()]);
-    final snap = fetched[0] as QuerySnapshot<Map<String, dynamic>>;
-    for (final d in snap.docs) {
-      final u = Unit(jsonDecode(d['json'] as String) as Map<String, dynamic>);
-      _units[u.id] = u;
-    }
-    final castDoc = fetched[1] as DocumentSnapshot<Map<String, dynamic>>;
-    if (castDoc.exists) {
-      final c = jsonDecode(castDoc['json'] as String) as Map<String, dynamic>;
+    final castDoc = _db.doc('settings/cast').get();
+    await firstSnapshot.future;
+    final cd = await castDoc;
+    if (cd.exists) {
+      final c = jsonDecode(cd['json'] as String) as Map<String, dynamic>;
       c.forEach((id, v) => _cast[id] = CastMember(id, v['name'] as String, v['role']));
     }
-    _subscription = first;
   }
 
   // Kept so the listener lives as long as the repository.
@@ -98,14 +102,29 @@ class FirestoreContentRepository extends ContentRepository {
     ];
   }
 
+  // Lesson cards (titles for lists) are small and rarely change: keep them
+  // for a few minutes so going back to a unit does not read them again.
+  final Map<String, (DateTime, Lesson?)> _cardCache = {};
+
+  @override
+  void notifyListeners() {
+    _cardCache.clear(); // any content change (save, delete, import) drops the cache
+    super.notifyListeners();
+  }
+
   Future<Lesson?> _card(String id) async {
+    final hit = _cardCache[id];
+    if (hit != null && DateTime.now().difference(hit.$1) < const Duration(minutes: 10)) return hit.$2;
+    Lesson? found;
     try {
       final d = await _db.collection('lessonCards').doc(id).get();
-      if (d.exists) return Lesson(jsonDecode(d['json'] as String) as Map<String, dynamic>);
+      if (d.exists) found = Lesson(jsonDecode(d['json'] as String) as Map<String, dynamic>);
     } on FirebaseException {
       // fall through
     }
-    return lesson(id); // older data without cards
+    found ??= await lesson(id); // older data without cards
+    _cardCache[id] = (DateTime.now(), found);
+    return found;
   }
 
   @override

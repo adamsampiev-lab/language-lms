@@ -37,14 +37,11 @@ import 'screens/home_screen.dart';
 import 'screens/lesson_screen.dart';
 import 'screens/level_screen.dart';
 import 'screens/memorize_screen.dart';
-import 'screens/tutor/lesson_editor_screen.dart';
-import 'screens/tutor/students_screen.dart';
-import 'screens/tutor/tutor_home_screen.dart';
-import 'screens/tutor/tutor_login_screen.dart';
-import 'screens/tutor/unit_editor_screen.dart';
+import 'screens/tutor/tutor_area.dart' deferred as tutor;
 import 'screens/unit_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
+import 'widgets/deferred_screen.dart';
 
 class LmsApp extends StatefulWidget {
   const LmsApp({super.key});
@@ -174,19 +171,25 @@ GoRouter _buildRouter(AuthService auth) {
       GoRoute(path: '/enrol', builder: (_, _) => const EnrolScreen()),
       GoRoute(path: '/contact', builder: (_, _) => const ContactScreen()),
       GoRoute(path: '/join/:code', builder: (_, s) => JoinScreen(code: s.pathParameters['code']!)),
-      GoRoute(path: '/tutor/login', builder: (_, _) => const TutorLoginScreen()),
-      GoRoute(path: '/tutor/students', builder: (_, _) => const StudentsScreen()),
-      GoRoute(path: '/tutor', builder: (_, _) => const TutorHomeScreen()),
+      GoRoute(path: '/tutor/login', builder: (_, _) => DeferredScreen(load: tutor.loadLibrary, builder: () => tutor.TutorLoginScreen())),
+      GoRoute(path: '/tutor/students', builder: (_, _) => DeferredScreen(load: tutor.loadLibrary, builder: () => tutor.StudentsScreen())),
+      GoRoute(path: '/tutor', builder: (_, _) => DeferredScreen(load: tutor.loadLibrary, builder: () => tutor.TutorHomeScreen())),
       GoRoute(
         path: '/tutor/lesson/:id',
-        builder: (_, s) => LessonEditorScreen(
-          lessonId: s.pathParameters['id']!,
-          newInUnit: s.uri.queryParameters['unit'],
+        builder: (_, s) => DeferredScreen(
+          load: tutor.loadLibrary,
+          builder: () => tutor.LessonEditorScreen(
+            lessonId: s.pathParameters['id']!,
+            newInUnit: s.uri.queryParameters['unit'],
+          ),
         ),
       ),
       GoRoute(
         path: '/tutor/unit/:id',
-        builder: (_, s) => UnitEditorScreen(unitId: s.pathParameters['id']!, level: s.uri.queryParameters['level']),
+        builder: (_, s) => DeferredScreen(
+          load: tutor.loadLibrary,
+          builder: () => tutor.UnitEditorScreen(unitId: s.pathParameters['id']!, level: s.uri.queryParameters['level']),
+        ),
       ),
     ],
   );

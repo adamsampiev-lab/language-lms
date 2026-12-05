@@ -117,7 +117,8 @@ class _SpeakingSectionState extends State<SpeakingSection> {
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
     final cast = context.read<ContentRepository>().cast;
-    final state = context.watch<AppState>();
+    final isLive = context.select<AppState, bool>((s) => s.isLive);
+    final uiLang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
     final c = context.c;
     final target = cfg.targetLanguageCode;
@@ -125,9 +126,9 @@ class _SpeakingSectionState extends State<SpeakingSection> {
     final turns = widget.section.list('turns');
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(tx(d['task'], state.uiLang), style: const TextStyle(fontSize: 16, height: 1.5)),
+      Text(tx(d['task'], uiLang), style: const TextStyle(fontSize: 16, height: 1.5)),
       const SizedBox(height: 16),
-      if (!state.isLive && turns.isNotEmpty) ...[
+      if (!isLive && turns.isNotEmpty) ...[
         Text(l.sayAloudThenReveal, style: TextStyle(color: c.muted)),
         const SizedBox(height: 12),
       ],

@@ -26,9 +26,9 @@ class SectionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final state = context.watch<AppState>();
+    final isLive = context.select<AppState, bool>((s) => s.isLive);
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
-    final lang = state.uiLang;
     final target = cfg.targetLanguageCode;
     final d = section.data;
 
@@ -44,7 +44,7 @@ class SectionView extends StatelessWidget {
       Text(big, style: Theme.of(context).textTheme.headlineSmall),
       if (small.isNotEmpty) Text(small, style: TextStyle(color: context.c.muted, fontSize: 16)),
       const SizedBox(height: 16),
-      ..._instructions(context, d, state.isLive, lang, l),
+      ..._instructions(context, d, isLive, lang, l),
       _body(),
     ]);
   }

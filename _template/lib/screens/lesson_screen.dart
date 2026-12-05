@@ -81,16 +81,16 @@ class _LessonScreenState extends State<LessonScreen> {
     final lesson = _lesson;
     if (lesson == null || !lesson.published) return AppShell(child: PageBody(child: Text(l.notFound)));
 
-    final state = context.watch<AppState>();
+    final isLive = context.select<AppState, bool>((s) => s.isLive);
     final cfg = context.read<AppConfig>();
-    final lang = state.uiLang;
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     final target = cfg.targetLanguageCode;
 
     // Keep the original index of each visible section for progress tracking.
     final all = lesson.sections;
     final visible = <(int, Section)>[
       for (var i = 0; i < all.length; i++)
-        if (_visibleInMode(all[i], state.isLive)) (i, all[i]),
+        if (_visibleInMode(all[i], isLive)) (i, all[i]),
     ];
     final current = visible.isEmpty ? 0 : widget.sectionIndex.clamp(0, visible.length - 1);
     void goTo(int i) => context.go('/lesson/${lesson.id}?s=$i');
@@ -98,7 +98,7 @@ class _LessonScreenState extends State<LessonScreen> {
     // Teaching live: every move of the tutor is sent to the students.
     final live = context.watch<LiveService>();
     final isTutor = context.watch<AuthService>().isTutor;
-    if (live.hosting != null && state.isLive) {
+    if (live.hosting != null && isLive) {
       WidgetsBinding.instance.addPostFrameCallback((_) => live.moveTo(lesson.id, current));
     }
 

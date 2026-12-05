@@ -119,8 +119,9 @@ class _Hero extends StatelessWidget {
         Text(tx(cfg.heroBody, lang), style: TextStyle(color: context.c.muted, fontSize: 16, height: 1.5)),
         const SizedBox(height: 22),
         Wrap(spacing: 10, runSpacing: 10, children: [
-          FutureBuilder<Lesson?>(
-            future: _continueLesson(repo, state),
+          CachedFuture<Lesson?>(
+            keyValue: '${state.lastLessonId}#${repo.revision}',
+            create: () => _continueLesson(repo, state),
             builder: (context, snap) {
               final lesson = snap.data;
               if (lesson == null) {

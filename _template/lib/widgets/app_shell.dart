@@ -28,7 +28,7 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final state = context.watch<AppState>();
+    final isLive = context.select<AppState, bool>((s) => s.isLive);
     final l = AppLocalizations.of(context);
     final showModes = cfg.liveClassMode && cfg.selfStudyMode;
 
@@ -44,7 +44,7 @@ class AppShell extends StatelessWidget {
                 color: context.c.surface2,
                 child: _Centered(
                   vertical: 10,
-                  child: Text(state.isLive ? l.bannerLive : l.bannerSelf,
+                  child: Text(isLive ? l.bannerLive : l.bannerSelf,
                       style: TextStyle(fontSize: 14, color: context.c.ink)),
                 ),
               ),

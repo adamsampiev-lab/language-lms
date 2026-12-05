@@ -158,3 +158,30 @@ void toast(BuildContext context, String message) {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(message), duration: const Duration(seconds: 3)));
 }
+
+
+/// Runs [create] once for each different [keyValue] and keeps the Future
+/// between rebuilds, so a screen that rebuilds (language switch, progress
+/// tick) does not fetch the same data again.
+class CachedFuture<T> extends StatefulWidget {
+  final Object keyValue;
+  final Future<T> Function() create;
+  final Widget Function(BuildContext context, AsyncSnapshot<T> snap) builder;
+  const CachedFuture({super.key, required this.keyValue, required this.create, required this.builder});
+
+  @override
+  State<CachedFuture<T>> createState() => _CachedFutureState<T>();
+}
+
+class _CachedFutureState<T> extends State<CachedFuture<T>> {
+  late Future<T> _future = widget.create();
+
+  @override
+  void didUpdateWidget(CachedFuture<T> old) {
+    super.didUpdateWidget(old);
+    if (old.keyValue != widget.keyValue) _future = widget.create();
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<T>(future: _future, builder: widget.builder);
+}

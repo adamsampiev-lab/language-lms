@@ -85,8 +85,9 @@ class UnitScreen extends StatelessWidget {
           const SizedBox(height: 36),
           Text(l.lessons, style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 14),
-          FutureBuilder<List<Lesson>>(
-            future: repo.lessonsOfUnit(unit.id),
+          CachedFuture<List<Lesson>>(
+            keyValue: '${unit.id}#${repo.revision}',
+            create: () => repo.lessonsOfUnit(unit.id),
             builder: (context, snap) {
               if (!snap.hasData) return const Center(child: CircularProgressIndicator());
               final lessons = snap.data!;

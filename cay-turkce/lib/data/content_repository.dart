@@ -22,6 +22,18 @@ class UploadedFile {
 }
 
 abstract class ContentRepository extends ChangeNotifier {
+  int _revision = 0;
+
+  /// Goes up with every change notification; screens use it to know when a
+  /// cached load is stale.
+  int get revision => _revision;
+
+  @override
+  void notifyListeners() {
+    _revision++;
+    super.notifyListeners();
+  }
+
   /// Loads everything needed for the first screen.
   Future<void> init();
 
