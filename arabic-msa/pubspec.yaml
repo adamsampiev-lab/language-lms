@@ -76,6 +76,7 @@ flutter:
     - assets/config/
     - assets/content/
     - assets/content/sample/
+    - assets/content/a1/unit-00/
 
   # Fonts are bundled (not loaded from Google at runtime): works offline and
   # avoids sending students' IP addresses to Google (GDPR). Family names

@@ -129,11 +129,15 @@ class _DialogueSectionState extends State<DialogueSection> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(name, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.muted)),
             const SizedBox(height: 2),
-            TargetText(text, style: const TextStyle(fontSize: 17)),
-            TranslitText(line),
+            // The Arabic line and its transliteration are centred on the
+            // same vertical axis, so they line up whatever their lengths.
+            Column(crossAxisAlignment: CrossAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
+              TargetText(text, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17)),
+              TranslitText(line, textAlign: TextAlign.center),
+            ]),
             if (showT && translation.isNotEmpty) ...[
-              const SizedBox(height: 4),
-              Text(translation, style: TextStyle(color: c.muted, fontSize: 14)),
+              const SizedBox(height: 6),
+              Text(translation, style: TextStyle(color: c.ink.withValues(alpha: 0.85), fontSize: 15, fontWeight: FontWeight.w500)),
             ],
           ]),
         ),

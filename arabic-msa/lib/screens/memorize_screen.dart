@@ -129,13 +129,15 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
             ),
           ]),
           const SizedBox(height: 20),
-          Row(children: [
+          // IntrinsicHeight + stretch: the three cards always share one
+          // height, whatever the language or screen width.
+          IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Expanded(child: modeCard(_Game.cards, Icons.style_outlined, l.reviewCards, l.reviewCardsSub)),
             const SizedBox(width: 10),
             Expanded(child: modeCard(_Game.speed, Icons.timer_outlined, l.speedGame, l.speedGameSub)),
             const SizedBox(width: 10),
             Expanded(child: modeCard(_Game.write, Icons.edit_outlined, l.writeIt, l.writeItSub)),
-          ]),
+          ])),
           const SizedBox(height: 14),
           Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 10, children: [
             Text(l.direction, style: TextStyle(color: context.c.muted)),

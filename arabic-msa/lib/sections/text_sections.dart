@@ -40,7 +40,7 @@ class Glossary extends StatelessWidget {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               TargetText(g[target], style: const TextStyle(fontWeight: FontWeight.w700)),
               const SizedBox(width: 8),
-              Text(tx(g[meaningLang] ?? g['en'], meaningLang), style: TextStyle(color: context.c.muted)),
+              Text(tx(g[meaningLang] ?? g['en'], meaningLang), style: TextStyle(color: context.c.ink.withValues(alpha: 0.85))),
             ]),
           ),
       ]),
@@ -91,7 +91,7 @@ class _ReadingSectionState extends State<ReadingSection> {
             onPressed: () => setState(() => _showTranslation = !_showTranslation),
           ),
         ),
-        if (_showTranslation) Text(translation, style: TextStyle(color: c.muted, height: 1.55, fontSize: 15)),
+        if (_showTranslation) Text(translation, style: TextStyle(color: c.ink.withValues(alpha: 0.85), height: 1.55, fontSize: 16)),
       ],
       const SizedBox(height: 16),
       Glossary(items: widget.section.list('glossary')),

@@ -101,8 +101,9 @@ TextStyle targetStyle(AppConfig cfg, TextStyle base) {
 class TranslitText extends StatelessWidget {
   final dynamic item; // the content map that may hold "tl"
   final TextStyle? style;
+  final TextAlign? textAlign;
 
-  const TranslitText(this.item, {super.key, this.style});
+  const TranslitText(this.item, {super.key, this.style, this.textAlign});
 
   static String of(BuildContext context, dynamic item) {
     final cfg = context.read<AppConfig>();
@@ -117,6 +118,7 @@ class TranslitText extends StatelessWidget {
     final t = of(context, item);
     if (t.isEmpty) return const SizedBox.shrink();
     return Text(t,
+        textAlign: textAlign,
         style: style ??
             TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: Theme.of(context).hintColor));
   }

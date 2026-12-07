@@ -81,15 +81,16 @@ class VocabularySection extends StatelessWidget {
                 decoration: BoxDecoration(border: Border(bottom: BorderSide(color: context.c.line))),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      TargetText((w0 as Map)[target], style: _targetStyle(context)),
-                      TranslitText(w0),
+                    // Word and transliteration centred on one axis, as in the dialogue.
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                      TargetText((w0 as Map)[target], textAlign: TextAlign.center, style: _targetStyle(context)),
+                      TranslitText(w0, textAlign: TextAlign.center),
                     ]),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(tx(w0[meaningLang] ?? w0['en'], meaningLang),
-                        style: TextStyle(color: context.c.muted, fontSize: 15)),
+                        style: TextStyle(color: context.c.ink.withValues(alpha: 0.85), fontSize: 16)),
                   ),
                 ]),
               ),
@@ -129,7 +130,8 @@ class GrammarSection extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               TargetText(ex[target], style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
               TranslitText(ex),
-              if (tx(ex['en'], lang).isNotEmpty) Text(tx(ex, lang == target ? 'en' : lang), style: TextStyle(color: c.muted)),
+              if (tx(ex['en'], lang).isNotEmpty)
+                Text(tx(ex, lang == target ? 'en' : lang), style: TextStyle(color: c.ink.withValues(alpha: 0.85), fontSize: 15)),
             ]),
           ),
         if (p['table'] is List) _GrammarTable(rows: p['table'] as List),
@@ -146,6 +148,8 @@ class _GrammarTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
+    // A cell is a plain string, or a localized map ({"en": .., "ru": ..}).
+    final lang = context.select<AppState, String>((s) => s.uiLang);
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Table(
@@ -159,7 +163,12 @@ class _GrammarTable extends StatelessWidget {
                 for (final cell in rows[r] as List)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                    child: Text('$cell', style: TextStyle(fontWeight: r == 0 ? FontWeight.w700 : FontWeight.w400)),
+                    child: AutoText(cell is Map ? tx(cell, lang) : '$cell',
+                        alignToUi: false,
+                        // Arabic cells (letters, marks) a little larger, so the marks are easy to see
+                        style: TextStyle(
+                            fontWeight: r == 0 ? FontWeight.w700 : FontWeight.w400,
+                            fontSize: r > 0 && hasRtl(cell is Map ? tx(cell, lang) : '$cell') ? 19 : 14)),
                   ),
               ],
             ),
