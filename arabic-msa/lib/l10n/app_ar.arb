@@ -347,5 +347,7 @@
   "tutorAdded": "أُضيف المعلّم. يمكنه الدخول من /#/tutor",
   "tutorRemoved": "أُزيل المعلّم",
   "vowelMarks": "الحركات",
-  "transliteration": "الكتابة اللاتينية"
+  "transliteration": "الكتابة اللاتينية",
+  "spaceKey": "مسافة",
+  "deleteKey": "حذف"
 }

@@ -1210,4 +1210,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get transliteration => 'الكتابة اللاتينية';
+
+  @override
+  String get spaceKey => 'مسافة';
+
+  @override
+  String get deleteKey => 'حذف';
 }

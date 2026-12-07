@@ -621,5 +621,7 @@
   },
   "@transliteration": {
     "description": "Switch that shows or hides Latin/Cyrillic transliteration for beginners"
-  }
+  },
+  "spaceKey": "Space",
+  "deleteKey": "Delete"
 }

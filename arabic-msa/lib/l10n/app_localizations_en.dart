@@ -1197,4 +1197,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transliteration => 'Transliteration';
+
+  @override
+  String get spaceKey => 'Space';
+
+  @override
+  String get deleteKey => 'Delete';
 }

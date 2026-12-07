@@ -1213,4 +1213,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get transliteration => 'Транслитерация';
+
+  @override
+  String get spaceKey => 'Пробел';
+
+  @override
+  String get deleteKey => 'Удалить';
 }

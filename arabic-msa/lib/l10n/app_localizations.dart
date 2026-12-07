@@ -2184,6 +2184,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transliteration'**
   String get transliteration;
+
+  /// No description provided for @spaceKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get spaceKey;
+
+  /// No description provided for @deleteKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteKey;
 }
 
 class _AppLocalizationsDelegate

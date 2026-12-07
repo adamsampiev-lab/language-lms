@@ -347,5 +347,7 @@
   "tutorAdded": "Преподаватель добавлен. Вход: /#/tutor",
   "tutorRemoved": "Преподаватель удалён",
   "vowelMarks": "Огласовки",
-  "transliteration": "Транслитерация"
+  "transliteration": "Транслитерация",
+  "spaceKey": "Пробел",
+  "deleteKey": "Удалить"
 }
