@@ -1,0 +1,30 @@
+{
+ "id": "a1-u01",
+ "level": "A1",
+ "unit": 1,
+ "title": {
+  "ar": "أَهْلًا وَسَهْلًا",
+  "en": "Welcome",
+  "ru": "Добро пожаловать"
+ },
+ "summary": {
+  "en": "Demo unit to test the app. The real Unit 1 follows the approved course plan.",
+  "ru": "Демо-раздел для проверки приложения.",
+  "ar": "وحدة تجريبية."
+ },
+ "canDo": [
+  {
+   "en": "I can greet people.",
+   "ru": "Я умею здороваться.",
+   "ar": "أستطيع أن أسلّم."
+  },
+  {
+   "en": "I can say my name.",
+   "ru": "Я умею назвать своё имя.",
+   "ar": "أستطيع أن أقول اسمي."
+  }
+ ],
+ "lessons": [
+  "a1-u01-l01"
+ ]
+}
