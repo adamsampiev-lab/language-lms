@@ -1216,4 +1216,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteKey => 'حذف';
+
+  @override
+  String get hideTranslit => 'إخفاء النقحرة';
+
+  @override
+  String get showTranslitAll => 'إظهار النقحرة';
+
+  @override
+  String get tapToReveal => 'اضغط للعرض';
 }

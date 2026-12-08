@@ -1219,4 +1219,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteKey => 'Удалить';
+
+  @override
+  String get hideTranslit => 'Скрыть транслитерацию';
+
+  @override
+  String get showTranslitAll => 'Показать транслитерацию';
+
+  @override
+  String get tapToReveal => 'Нажмите, чтобы увидеть';
 }

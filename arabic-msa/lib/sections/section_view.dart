@@ -19,10 +19,41 @@ import 'quiz_section.dart';
 import 'section_labels.dart';
 import 'text_sections.dart';
 
-class SectionView extends StatelessWidget {
+class SectionView extends StatefulWidget {
   final Lesson lesson;
   final Section section;
   const SectionView({super.key, required this.lesson, required this.section});
+
+  @override
+  State<SectionView> createState() => _SectionViewState();
+}
+
+class _SectionViewState extends State<SectionView> {
+  // Hides this section's transliteration so the student can try to read
+  // first; each item can still be opened with a tap.
+  bool _hideTranslit = false;
+
+  Lesson get lesson => widget.lesson;
+  Section get section => widget.section;
+
+  @override
+  void didUpdateWidget(SectionView old) {
+    super.didUpdateWidget(old);
+    if (old.section != widget.section) _hideTranslit = false;
+  }
+
+  /// True when the section holds transliteration that is shown right now.
+  bool _hasTranslit(BuildContext context, String lang, String target) {
+    final on = context.select<AppState, bool>((s) => s.showTranslit);
+    if (!on || lang == target) return false;
+    return _containsKey(section.data, 'tl');
+  }
+
+  static bool _containsKey(dynamic v, String key) {
+    if (v is Map) return v.containsKey(key) || v.values.any((e) => _containsKey(e, key));
+    if (v is List) return v.any((e) => _containsKey(e, key));
+    return false;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +77,18 @@ class SectionView extends StatelessWidget {
       if (small.isNotEmpty) Text(small, style: TextStyle(color: context.c.muted, fontSize: 16)),
       const SizedBox(height: 16),
       ..._instructions(context, d, isLive, lang, l),
-      _body(),
+      if (_hasTranslit(context, lang, target)) ...[
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton.icon(
+            icon: Icon(_hideTranslit ? Icons.visibility_outlined : Icons.visibility_off_outlined, size: 18),
+            label: Text(_hideTranslit ? l.showTranslitAll : l.hideTranslit),
+            onPressed: () => setState(() => _hideTranslit = !_hideTranslit),
+          ),
+        ),
+        const SizedBox(height: 12),
+      ],
+      TranslitScope(hidden: _hideTranslit, child: _body()),
     ]);
   }
 

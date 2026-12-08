@@ -623,5 +623,8 @@
     "description": "Switch that shows or hides Latin/Cyrillic transliteration for beginners"
   },
   "spaceKey": "Space",
-  "deleteKey": "Delete"
+  "deleteKey": "Delete",
+  "hideTranslit": "Hide transliteration",
+  "showTranslitAll": "Show transliteration",
+  "tapToReveal": "Tap to see"
 }

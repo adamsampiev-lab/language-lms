@@ -349,5 +349,8 @@
   "vowelMarks": "الحركات",
   "transliteration": "الكتابة اللاتينية",
   "spaceKey": "مسافة",
-  "deleteKey": "حذف"
+  "deleteKey": "حذف",
+  "hideTranslit": "إخفاء النقحرة",
+  "showTranslitAll": "إظهار النقحرة",
+  "tapToReveal": "اضغط للعرض"
 }

@@ -1203,4 +1203,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteKey => 'Delete';
+
+  @override
+  String get hideTranslit => 'Hide transliteration';
+
+  @override
+  String get showTranslitAll => 'Show transliteration';
+
+  @override
+  String get tapToReveal => 'Tap to see';
 }

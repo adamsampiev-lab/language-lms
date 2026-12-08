@@ -349,5 +349,8 @@
   "vowelMarks": "Огласовки",
   "transliteration": "Транслитерация",
   "spaceKey": "Пробел",
-  "deleteKey": "Удалить"
+  "deleteKey": "Удалить",
+  "hideTranslit": "Скрыть транслитерацию",
+  "showTranslitAll": "Показать транслитерацию",
+  "tapToReveal": "Нажмите, чтобы увидеть"
 }

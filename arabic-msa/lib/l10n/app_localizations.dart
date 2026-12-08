@@ -2196,6 +2196,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get deleteKey;
+
+  /// No description provided for @hideTranslit.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide transliteration'**
+  String get hideTranslit;
+
+  /// No description provided for @showTranslitAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show transliteration'**
+  String get showTranslitAll;
+
+  /// No description provided for @tapToReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see'**
+  String get tapToReveal;
 }
 
 class _AppLocalizationsDelegate

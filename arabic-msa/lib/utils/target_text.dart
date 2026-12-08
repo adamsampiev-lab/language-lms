@@ -17,6 +17,7 @@ import 'package:provider/provider.dart';
 
 import '../config/app_config.dart';
 import '../state/app_state.dart';
+import '../l10n/app_localizations.dart';
 import 'localized.dart';
 
 /// Arabic vowel and reading marks: tanween, fatha, damma, kasra, shadda,
@@ -98,7 +99,20 @@ TextStyle targetStyle(AppConfig cfg, TextStyle base) {
 /// shown when the interface is in the language taught, when the student has
 /// switched transliteration off, or when the item has none (higher levels
 /// simply leave it out).
-class TranslitText extends StatelessWidget {
+/// Lets a section hide its transliteration so the student can try to read
+/// the Arabic first; [TranslitText] then shows a "tap to see" stub per item.
+class TranslitScope extends InheritedWidget {
+  final bool hidden;
+  const TranslitScope({super.key, required this.hidden, required super.child});
+
+  static bool hiddenOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<TranslitScope>()?.hidden ?? false;
+
+  @override
+  bool updateShouldNotify(TranslitScope old) => old.hidden != hidden;
+}
+
+class TranslitText extends StatefulWidget {
   final dynamic item; // the content map that may hold "tl"
   final TextStyle? style;
   final TextAlign? textAlign;
@@ -114,13 +128,50 @@ class TranslitText extends StatelessWidget {
   }
 
   @override
+  State<TranslitText> createState() => _TranslitTextState();
+}
+
+class _TranslitTextState extends State<TranslitText> {
+  bool _revealed = false;
+  bool _wasHidden = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final hidden = TranslitScope.hiddenOf(context);
+    if (hidden && !_wasHidden) _revealed = false; // hide all again
+    _wasHidden = hidden;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final t = of(context, item);
+    final t = TranslitText.of(context, widget.item);
     if (t.isEmpty) return const SizedBox.shrink();
-    return Text(t,
-        textAlign: textAlign,
-        style: style ??
-            TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: Theme.of(context).hintColor));
+    final style = widget.style ??
+        TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: Theme.of(context).hintColor);
+    if (TranslitScope.hiddenOf(context) && !_revealed) {
+      final hint = Theme.of(context).hintColor;
+      return Align(
+        alignment: widget.textAlign == TextAlign.center ? Alignment.center : AlignmentDirectional.centerStart,
+        child: Tooltip(
+          message: AppLocalizations.of(context).tapToReveal,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(6),
+            onTap: () => setState(() => _revealed = true),
+            child: Container(
+              margin: const EdgeInsets.only(top: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: hint.withValues(alpha: 0.5)),
+              ),
+              child: Icon(Icons.visibility_outlined, size: 14, color: hint),
+            ),
+          ),
+        ),
+      );
+    }
+    return Text(t, textAlign: widget.textAlign, style: style);
   }
 }
 
