@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useI18n } from '../i18n';
 import type { ClassContent } from '../types';
 import { SubSection, subTitle } from './SubSection';
+import { ClassCtx } from './classContext';
 
 interface Props {
   c: ClassContent;
@@ -28,6 +29,7 @@ export function ClassPlayer({ c, index, onIndex, locked, done, onToggleDone }: P
   const sub = c.sections[i];
   if (!sub) return null;
   return (
+    <ClassCtx.Provider value={{ id: c.id, title: tx(c.title) }}>
     <div className="class-layout">
       {/* All sub-sections are open: students and the tutor can jump to any of them. */}
       <nav className="subnav" aria-label="Sections">
@@ -52,5 +54,6 @@ export function ClassPlayer({ c, index, onIndex, locked, done, onToggleDone }: P
         ) : null}
       </section>
     </div>
+    </ClassCtx.Provider>
   );
 }

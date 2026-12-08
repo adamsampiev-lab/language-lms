@@ -11,6 +11,7 @@ export default function Dashboard() {
   const { t, lang } = useI18n();
   const [students] = useStore(() => backend.listStudents(), []);
   const [live] = useStore(() => backend.listLive(), []);
+  const [subs] = useStore(() => backend.listSubmissions(), []);
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = live.filter((l) => l.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   const next = upcoming[0];
@@ -21,6 +22,7 @@ export default function Dashboard() {
     [t('tutor.stat.active'), students.filter((s) => s.access).length],
     [t('tutor.stat.pending'), pending],
     [t('tutor.stat.upcoming'), upcoming.length],
+    [t('tutor.stat.homework'), subs.filter((x) => x.status === 'sent').length],
   ];
   return (
     <>

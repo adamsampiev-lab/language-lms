@@ -15,6 +15,7 @@ export function Header() {
         <NavLink to="/adults">{t('nav.adults')}</NavLink>
         <NavLink to="/prices" className="nav-prices">{t('nav.prices')}</NavLink>
         <NavLink to="/live">{t('nav.join')}</NavLink>
+        <NavLink to="/homework">{t('nav.homework')}</NavLink>
         {/* DEMO: the tutor area is reachable by everyone for now; the real app puts a login in front of it. */}
         <NavLink to="/tutor" className="nav-tutor">{t('tutor.link')}</NavLink>
         <div className="lang" role="group" aria-label="Language">

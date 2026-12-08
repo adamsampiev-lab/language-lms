@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import type { L10n, Sub } from '../types';
 import { Quiz } from './Quiz';
+import { HomeworkBox } from './Homework';
 import { SpeakButton, speak } from './Speak';
 
 export function subTitle(sub: Sub, t: (k: string) => string, tx: (v: L10n | undefined) => string): string {
@@ -178,7 +179,7 @@ export function SubSection({ sub }: { sub: Sub }) {
       );
 
     case 'homework':
-      return <p className="homework">{tx(sub.task)}</p>;
+      return <HomeworkBox task={tx(sub.task)} />;
   }
 }
 

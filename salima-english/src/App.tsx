@@ -20,6 +20,8 @@ const Students = lazy(() => import('./pages/tutor/Students'));
 const LiveClasses = lazy(() => import('./pages/tutor/LiveClasses'));
 const LiveSession = lazy(() => import('./pages/tutor/LiveSession'));
 const LessonsAdmin = lazy(() => import('./pages/tutor/LessonsAdmin'));
+const HomeworkReview = lazy(() => import('./pages/tutor/HomeworkReview'));
+const HomeworkPage = lazy(() => import('./pages/HomeworkPage'));
 
 export function App() {
   const { t } = useI18n();
@@ -34,6 +36,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/prices" element={<PricesPage />} />
+            <Route path="/homework" element={<HomeworkPage />} />
             <Route path="/live" element={<JoinPage />} />
             <Route path="/live/:code" element={<FollowPage />} />
             <Route path="/tutor" element={<TutorLayout />}>
@@ -41,6 +44,7 @@ export function App() {
               <Route path="students" element={<Students />} />
               <Route path="live" element={<LiveClasses />} />
               <Route path="live/:id" element={<LiveSession />} />
+              <Route path="homework" element={<HomeworkReview />} />
               <Route path="lessons" element={<LessonsAdmin />} />
             </Route>
             <Route path="/:section" element={<SectionPage />} />

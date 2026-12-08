@@ -2,6 +2,8 @@
 // Today everything is stored on the device (localStorage). To use Firebase, Supabase or a Russian-hosted
 // server later, write another class with the same methods and swap it at the bottom of this file.
 
+import type { Submission } from './homework';
+
 export type Kind = 'kids' | 'adults';
 export type Plan = 'one' | 'group' | 'self';
 
@@ -37,6 +39,10 @@ export interface Backend {
   listLive(): Promise<LiveClass[]>;
   saveLive(c: LiveClass): Promise<void>;
   deleteLive(id: string): Promise<void>;
+  // ---- homework ----
+  listSubmissions(): Promise<Submission[]>;
+  saveSubmission(s: Submission): Promise<void>;
+  deleteSubmission(id: string): Promise<void>;
   /** Demo only: put the sample data back. */
   resetDemo(): Promise<void>;
 }
@@ -65,7 +71,21 @@ function seed() {
     { id: 'l1', date: plusDays(1), time: '17:00', kind: 'group', who: 'Kids group (Amina, Ali)', lesson: 'kids/a1/1/1', lessonTitle: 'Kids A1 · Unit 1 · Class 1', link: 'https://meet.google.com/demo-class-link', code: 'KD4M7A' },
     { id: 'l2', date: plusDays(2), time: '10:00', kind: 'one', who: 'Zarina', lesson: 'adults/a1/1/1', lessonTitle: 'Adults A1 · Unit 1 · Class 1', link: 'https://zoom.us/j/0000000000', code: 'ZR8P3K' },
   ];
-  return { students, live };
+  const ago = (h: number) => new Date(Date.now() - h * 3600000).toISOString();
+  const subs: Submission[] = [
+    {
+      id: 'h1', studentId: 's1', studentName: 'Amina', classId: 'kids-a1-u01-c01', classTitle: 'Hello, friends!',
+      task: 'Say hello to three people at home in English. Tell us who they were.',
+      text: 'I said hello to Mum, Dad and my brother. Mum said "Hello, Amina!"', photos: [], sentAt: ago(3), status: 'sent',
+    },
+    {
+      id: 'h2', studentId: 's4', studentName: 'Zarina', classId: 'adults-a1-u01-c04', classTitle: 'Putting it together',
+      task: 'Write 5 sentences about yourself.',
+      text: 'My name is Zarina. I am from Nazran. I am a teacher. I like tea and books. I am happy to meet you.', photos: [], sentAt: ago(30),
+      status: 'reviewed', stars: 5, comment: 'Very good, Zarina! Clear sentences and correct grammar. Next time add one sentence about your family.', reviewedAt: ago(20),
+    },
+  ];
+  return { students, live, subs };
 }
 
 class LocalBackend implements Backend {
@@ -81,6 +101,7 @@ class LocalBackend implements Backend {
     return v;
   }
   private write(key: string, v: unknown) {
+    // Throws if the device storage is full (many photos); callers show a friendly message.
     localStorage.setItem(key, JSON.stringify(v));
   }
 
@@ -122,7 +143,22 @@ class LocalBackend implements Backend {
     this.write('salima.live', (await this.listLive()).filter((x) => x.id !== id));
   }
 
+  async listSubmissions() {
+    return this.read<Submission[]>('salima.homework', () => seed().subs);
+  }
+  async saveSubmission(s: Submission) {
+    const all = await this.listSubmissions();
+    const i = all.findIndex((x) => x.id === s.id);
+    if (i >= 0) all[i] = s;
+    else all.push(s);
+    this.write('salima.homework', all);
+  }
+  async deleteSubmission(id: string) {
+    this.write('salima.homework', (await this.listSubmissions()).filter((x) => x.id !== id));
+  }
+
   async resetDemo() {
+    localStorage.removeItem('salima.homework');
     localStorage.removeItem('salima.students');
     localStorage.removeItem('salima.live');
   }
