@@ -71,7 +71,7 @@ class _SectionViewState extends State<SectionView> {
     final small = tTarget.isNotEmpty && lang != target && tUi != tTarget ? tUi : '';
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Eyebrow(sectionTypeLabel(section.type, l)),
+      Eyebrow(shortSectionLabel(section, l)),
       const SizedBox(height: 6),
       AutoText(big, style: Theme.of(context).textTheme.headlineSmall),
       if (small.isNotEmpty) Text(small, style: TextStyle(color: context.c.muted, fontSize: 16)),

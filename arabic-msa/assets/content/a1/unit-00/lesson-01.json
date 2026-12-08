@@ -36,6 +36,11 @@
   },
   {
    "type": "vocabulary",
+   "label": {
+    "en": "Alphabet",
+    "ru": "Алфавит",
+    "ar": "الأبجدية"
+   },
    "title": {
     "en": "The 28 letters",
     "ru": "28 букв",

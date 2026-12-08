@@ -5,6 +5,7 @@
 
 import '../l10n/app_localizations.dart';
 import '../models/content.dart';
+import '../utils/localized.dart';
 
 /// Every section type the app knows, in the order the editor offers them.
 const knownSectionTypes = [
@@ -42,6 +43,10 @@ String sectionTypeLabel(String type, AppLocalizations l) => switch (type) {
       _ => l.secOther,
     };
 
-/// Label for the section list: the type name, except quizzes, which read
-/// better with their own title ("Did you understand?").
-String shortSectionLabel(Section s, AppLocalizations l) => sectionTypeLabel(s.type, l);
+/// Label for the section list and the section eyebrow: the type name,
+/// unless the lesson gives its own "label" (e.g. "Alphabet" for a letter
+/// list that uses the vocabulary layout).
+String shortSectionLabel(Section s, AppLocalizations l) {
+  final own = tx(s.data['label'], l.localeName);
+  return own.isNotEmpty ? own : sectionTypeLabel(s.type, l);
+}

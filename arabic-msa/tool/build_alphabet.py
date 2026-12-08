@@ -82,7 +82,7 @@ lesson = {
    "liveNote": L("Tutor: 3 minutes. Show the word كِتَاب, point out that it is read from the right, and that the small marks are vowels.",
                  "Преподаватель: 3 минуты. Покажите слово كِتَاب: читаем справа, маленькие значки — гласные.")},
 
-  {"type": "vocabulary", "title": L("The 28 letters", "28 букв", "الحروف"),
+  {"type": "vocabulary", "label": L("Alphabet", "Алфавит", "الأبجدية"), "title": L("The 28 letters", "28 букв", "الحروف"),
    "items": letters,
    "use": {"live": L("Go through the letters with your tutor: say each name and sound aloud.",
                      "Пройдите буквы с преподавателем: произносите название и звук каждой."),
