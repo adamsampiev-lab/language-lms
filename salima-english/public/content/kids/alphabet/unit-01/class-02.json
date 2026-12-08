@@ -1,0 +1,140 @@
+{
+ "title": {
+  "en": "Letter Bb",
+  "ru": "Буква Bb"
+ },
+ "minutes": 20,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "Say \"Hello!\" and wave to your teacher.",
+     "ru": "Скажите «Hello!» и помашите учителю."
+    },
+    {
+     "en": "Say \"Assalamu alaikum!\" and then \"Hello!\" – two greetings, two languages.",
+     "ru": "Скажите «Ассаламу алейкум!», а потом «Hello!» — два приветствия на двух языках."
+    },
+    {
+     "en": "Which letters do you remember from last time?",
+     "ru": "Какие буквы вы помните с прошлого раза?"
+    }
+   ]
+  },
+  {
+   "type": "phonics",
+   "letter": "Bb",
+   "sound": {
+    "en": "/b/ as in ball",
+    "ru": "«б» как в слове ball"
+   },
+   "words": [
+    {
+     "word": "ball",
+     "pic": "⚽"
+    },
+    {
+     "word": "banana",
+     "pic": "🍌"
+    },
+    {
+     "word": "book",
+     "pic": "📖"
+    },
+    {
+     "word": "bus",
+     "pic": "🚌"
+    }
+   ],
+   "tip": {
+    "en": "Listen, then say each word slowly. Make the first sound big.",
+    "ru": "Послушайте и скажите каждое слово медленно. Первый звук произносите чётко."
+   }
+  },
+  {
+   "type": "chant",
+   "lines": [
+    "B, b, ball!",
+    "B, b, book!",
+    "B-b-ball, B-b-bus,",
+    "Books and balls for us!"
+   ],
+   "note": {
+    "en": "Clap the beat. Our own chant."
+   }
+  },
+  {
+   "type": "match",
+   "title": {
+    "en": "Match the word and the picture",
+    "ru": "Найдите пары: слово и картинка"
+   },
+   "pairs": [
+    {
+     "left": "ball",
+     "right": "⚽"
+    },
+    {
+     "left": "banana",
+     "right": "🍌"
+    },
+    {
+     "left": "book",
+     "right": "📖"
+    },
+    {
+     "left": "bus",
+     "right": "🚌"
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "instruction": {
+    "en": "Choose the right answer.",
+    "ru": "Выберите правильный ответ."
+   },
+   "items": [
+    {
+     "kind": "choice",
+     "q": "Which word starts with /b/?",
+     "options": [
+      "bus",
+      "apple",
+      "cat"
+     ],
+     "answer": 0,
+     "ru": "Какое слово начинается со звука /b/?"
+    },
+    {
+     "kind": "choice",
+     "q": "Which letter is this? Bb",
+     "options": [
+      "A",
+      "B",
+      "C"
+     ],
+     "answer": 1,
+     "ru": "Что это за буква? Bb"
+    },
+    {
+     "kind": "gap",
+     "q": "Type the missing letter: _ook",
+     "answer": [
+      "b"
+     ],
+     "ru": "Впишите пропущенную букву: _ook"
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "task": {
+    "en": "Write Bb three times. Show a book to your family and say: \"This is a book.\"",
+    "ru": "Напишите Bb три раза. Покажите семье книгу и скажите: «This is a book.»"
+   }
+  }
+ ],
+ "id": "kids-alphabet-u01-c02"
+}

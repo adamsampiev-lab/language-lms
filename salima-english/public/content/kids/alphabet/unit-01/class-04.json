@@ -1,0 +1,124 @@
+{
+ "title": {
+  "en": "Review: A, B, C",
+  "ru": "Повторение: A, B, C"
+ },
+ "minutes": 20,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "Say the three letters: A, B, C. Then say a word for each.",
+     "ru": "Назовите три буквы: A, B, C. Затем придумайте слово на каждую."
+    }
+   ]
+  },
+  {
+   "type": "chant",
+   "lines": [
+    "A, a, apple! B, b, ball!",
+    "C, c, cat! Hello to all!"
+   ],
+   "note": {
+    "en": "Our own review chant."
+   }
+  },
+  {
+   "type": "match",
+   "title": {
+    "en": "Letters and pictures",
+    "ru": "Буквы и картинки"
+   },
+   "pairs": [
+    {
+     "left": "A a",
+     "right": "🍎"
+    },
+    {
+     "left": "B b",
+     "right": "⚽"
+    },
+    {
+     "left": "C c",
+     "right": "🐱"
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "instruction": {
+    "en": "Choose the right answer.",
+    "ru": "Выберите правильный ответ."
+   },
+   "items": [
+    {
+     "kind": "choice",
+     "q": "Which word starts with A?",
+     "options": [
+      "cup",
+      "ant",
+      "bus"
+     ],
+     "answer": 1,
+     "ru": "Какое слово начинается на A?"
+    },
+    {
+     "kind": "choice",
+     "q": "Which word starts with B?",
+     "options": [
+      "banana",
+      "car",
+      "apple"
+     ],
+     "answer": 0,
+     "ru": "Какое слово начинается на B?"
+    },
+    {
+     "kind": "choice",
+     "q": "Which word starts with C?",
+     "options": [
+      "book",
+      "ball",
+      "carrot"
+     ],
+     "answer": 2,
+     "ru": "Какое слово начинается на C?"
+    },
+    {
+     "kind": "gap",
+     "q": "Type the first letter of \"cat\".",
+     "answer": [
+      "c"
+     ],
+     "ru": "Впишите первую букву слова «cat»."
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "task": {
+    "en": "Play \"I spy\": \"I spy with my little eye something that starts with B.\"",
+    "ru": "Поиграйте в «Я вижу»: «I spy with my little eye something that starts with B.»"
+   },
+   "steps": [
+    {
+     "en": "The teacher spies first.",
+     "ru": "Первым загадывает учитель."
+    },
+    {
+     "en": "Now it is your turn.",
+     "ru": "Теперь ваша очередь."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "task": {
+    "en": "Colour in a star for each letter you can say and write. Show your star card to your family.",
+    "ru": "Раскрасьте звёздочку за каждую букву, которую умеете назвать и написать. Покажите карточку семье."
+   }
+  }
+ ],
+ "id": "kids-alphabet-u01-c04"
+}

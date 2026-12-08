@@ -1,0 +1,231 @@
+{
+ "title": {
+  "en": "Class 2: Things we carry",
+  "ru": "Занятие 2: Что мы носим с собой"
+ },
+ "minutes": 75,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "What is in your bag today? Name three things.",
+     "ru": "Что сегодня в вашей сумке? Назовите три вещи."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Everyday objects",
+    "ru": "Предметы"
+   },
+   "items": [
+    {
+     "word": "phone",
+     "ru": "телефон",
+     "pic": "📱"
+    },
+    {
+     "word": "key",
+     "ru": "ключ",
+     "pic": "🔑"
+    },
+    {
+     "word": "bag",
+     "ru": "сумка",
+     "pic": "👜"
+    },
+    {
+     "word": "book",
+     "ru": "книга",
+     "pic": "📖"
+    },
+    {
+     "word": "notebook",
+     "ru": "тетрадь",
+     "pic": "📓"
+    },
+    {
+     "word": "pen",
+     "ru": "ручка",
+     "pic": "🖊️"
+    },
+    {
+     "word": "laptop",
+     "ru": "ноутбук",
+     "pic": "💻"
+    },
+    {
+     "word": "wallet",
+     "ru": "кошелёк",
+     "pic": "👛"
+    }
+   ]
+  },
+  {
+   "type": "language",
+   "title": {
+    "en": "This, that, my, your",
+    "ru": "This, that, my, your"
+   },
+   "points": [
+    {
+     "rule": {
+      "en": "This = near me. That = far from me.",
+      "ru": "This — близко ко мне. That — далеко от меня."
+     },
+     "examples": [
+      {
+       "en": "This is my phone.",
+       "ru": "Это мой телефон."
+      },
+      {
+       "en": "That is your bag.",
+       "ru": "То — ваша сумка."
+      }
+     ]
+    },
+    {
+     "rule": {
+      "en": "my, your, his, her, our, their go before a noun.",
+      "ru": "my, your, his, her, our, their стоят перед существительным."
+     },
+     "examples": [
+      {
+       "en": "Is this your key?",
+       "ru": "Это ваш ключ?"
+      },
+      {
+       "en": "Her notebook is on the table.",
+       "ru": "Её тетрадь на столе."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading: Zarina's bag",
+    "ru": "Чтение: сумка Зарины"
+   },
+   "paragraphs": [
+    "Zarina is a student. She is at the language centre every morning.",
+    "Her bag is blue. In her bag there is a notebook, a pen and a phone.",
+    "She has a small book too. It is her favourite book.",
+    "Today she can not find her key. \"Is this my key?\" she asks. \"No, that is Ruslan's key,\" says the teacher."
+   ],
+   "ru": [
+    "Зарина — студентка. Каждое утро она в языковом центре.",
+    "Её сумка синяя. В сумке тетрадь, ручка и телефон.",
+    "У неё есть и маленькая книга. Это её любимая книга.",
+    "Сегодня она не может найти ключ. «Это мой ключ?» — спрашивает она. «Нет, то ключ Руслана», — говорит учитель."
+   ],
+   "glossary": [
+    {
+     "word": "favourite",
+     "ru": "любимый"
+    },
+    {
+     "word": "every morning",
+     "ru": "каждое утро"
+    },
+    {
+     "word": "find",
+     "ru": "найти"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "choice",
+     "q": "What colour is Zarina's bag?",
+     "options": [
+      "red",
+      "blue",
+      "green"
+     ],
+     "answer": 1,
+     "ru": "Какого цвета сумка Зарины?"
+    },
+    {
+     "kind": "choice",
+     "q": "Whose key is it?",
+     "options": [
+      "Zarina's",
+      "the teacher's",
+      "Ruslan's"
+     ],
+     "answer": 2,
+     "ru": "Чей это ключ?"
+    },
+    {
+     "kind": "gap",
+     "q": "Zarina has a pen, a notebook and a ___. (phone)",
+     "answer": [
+      "phone"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика"
+   },
+   "instruction": {
+    "en": "Choose the right word.",
+    "ru": "Выберите правильное слово."
+   },
+   "items": [
+    {
+     "kind": "choice",
+     "q": "___ is my pen. (here, near me)",
+     "options": [
+      "This",
+      "That"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "choice",
+     "q": "Is this ___ bag? (it belongs to you)",
+     "options": [
+      "my",
+      "your"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "q": "She has ___ phone. (belongs to her)",
+     "options": [
+      "his",
+      "her"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "prompt": {
+    "en": "Write 3–4 sentences about what is in your bag. Use \"and\".",
+    "ru": "Напишите 3–4 предложения о том, что в вашей сумке. Используйте «and»."
+   },
+   "model": "In my bag there is a phone, a notebook and a pen. My bag is black. I have a small book too.",
+   "checklist": [
+    {
+     "en": "I used \"and\" to join two things.",
+     "ru": "Я соединил(а) вещи с помощью «and»."
+    },
+    {
+     "en": "Every sentence starts with a capital letter.",
+     "ru": "Каждое предложение начинается с большой буквы."
+    }
+   ]
+  }
+ ],
+ "id": "adults-a1-u01-c02"
+}

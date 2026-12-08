@@ -1,0 +1,182 @@
+{
+ "title": {
+  "en": "Class 2: Language – who is this?",
+  "ru": "Занятие 2: Язык — кто это?"
+ },
+ "minutes": 35,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "Chant \"Mum and dad\" from last class.",
+     "ru": "Повторите рифмовку «Mum and dad» с прошлого занятия."
+    }
+   ]
+  },
+  {
+   "type": "language",
+   "title": {
+    "en": "Key language",
+    "ru": "Главные фразы"
+   },
+   "points": [
+    {
+     "rule": {
+      "en": "Introduce yourself: I am ... / My name is ...",
+      "ru": "Представьтесь: I am ... / My name is ..."
+     },
+     "examples": [
+      {
+       "en": "Hello! I am Amina.",
+       "ru": "Привет! Я Амина."
+      },
+      {
+       "en": "My name is Ali.",
+       "ru": "Меня зовут Али."
+      }
+     ]
+    },
+    {
+     "rule": {
+      "en": "Say who someone is: This is my ...",
+      "ru": "Скажите, кто это: This is my ..."
+     },
+     "examples": [
+      {
+       "en": "This is my brother.",
+       "ru": "Это мой брат."
+      },
+      {
+       "en": "This is my grandma.",
+       "ru": "Это моя бабушка."
+      }
+     ]
+    },
+    {
+     "rule": {
+      "en": "Ask: Who is he? Who is she?",
+      "ru": "Спросите: Who is he? Who is she?"
+     },
+     "examples": [
+      {
+       "en": "Who is he? He is my dad.",
+       "ru": "Кто это? Это мой папа."
+      },
+      {
+       "en": "Who is she? She is my sister.",
+       "ru": "Кто это? Это моя сестра."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "instruction": {
+    "en": "Listen to Amina. Then answer.",
+    "ru": "Послушайте Амину. Затем ответьте."
+   },
+   "script": [
+    "Hello! I am Amina. I am eight.",
+    "This is my brother. His name is Ali. He is six.",
+    "This is my mum and this is my dad.",
+    "This is my grandma. I love my family!"
+   ],
+   "questions": [
+    {
+     "kind": "choice",
+     "q": "How old is Amina?",
+     "options": [
+      "six",
+      "eight",
+      "ten"
+     ],
+     "answer": 1,
+     "ru": "Сколько лет Амине?"
+    },
+    {
+     "kind": "choice",
+     "q": "Who is Ali?",
+     "options": [
+      "her brother",
+      "her dad",
+      "her grandma"
+     ],
+     "answer": 0,
+     "ru": "Кто такой Али?"
+    },
+    {
+     "kind": "choice",
+     "q": "How old is Ali?",
+     "options": [
+      "six",
+      "eight",
+      "ten"
+     ],
+     "answer": 0,
+     "ru": "Сколько лет Али?"
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Fill the gap",
+    "ru": "Впишите слово"
+   },
+   "items": [
+    {
+     "kind": "gap",
+     "q": "Hello! I ___ Amina. (am / is)",
+     "answer": [
+      "am"
+     ]
+    },
+    {
+     "kind": "gap",
+     "q": "This ___ my mum. (is / am)",
+     "answer": [
+      "is"
+     ]
+    },
+    {
+     "kind": "gap",
+     "q": "Who is he? He is my ___. (brother / sister)",
+     "answer": [
+      "brother"
+     ]
+    },
+    {
+     "kind": "gap",
+     "q": "Who is she? She is my ___. (grandma / dad)",
+     "answer": [
+      "grandma"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "task": {
+    "en": "Ask and answer with your teacher about a family photo.",
+    "ru": "Задайте вопросы учителю и ответьте на его вопросы о семейном фото."
+   },
+   "steps": [
+    {
+     "en": "Ask: \"Who is he?\"",
+     "ru": "Спросите: «Who is he?»"
+    },
+    {
+     "en": "Answer: \"He is my ...\"",
+     "ru": "Ответьте: «He is my ...»"
+    },
+    {
+     "en": "Now swap roles.",
+     "ru": "Теперь поменяйтесь ролями."
+    }
+   ]
+  }
+ ],
+ "id": "kids-a1-u01-c02"
+}

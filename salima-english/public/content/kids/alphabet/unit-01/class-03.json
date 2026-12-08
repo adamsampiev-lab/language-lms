@@ -1,0 +1,140 @@
+{
+ "title": {
+  "en": "Letter Cc",
+  "ru": "Буква Cc"
+ },
+ "minutes": 20,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "Say \"Hello!\" and wave to your teacher.",
+     "ru": "Скажите «Hello!» и помашите учителю."
+    },
+    {
+     "en": "Say \"Assalamu alaikum!\" and then \"Hello!\" – two greetings, two languages.",
+     "ru": "Скажите «Ассаламу алейкум!», а потом «Hello!» — два приветствия на двух языках."
+    },
+    {
+     "en": "Which letters do you remember from last time?",
+     "ru": "Какие буквы вы помните с прошлого раза?"
+    }
+   ]
+  },
+  {
+   "type": "phonics",
+   "letter": "Cc",
+   "sound": {
+    "en": "/k/ as in cat",
+    "ru": "«к» как в слове cat"
+   },
+   "words": [
+    {
+     "word": "cat",
+     "pic": "🐱"
+    },
+    {
+     "word": "cup",
+     "pic": "🥛"
+    },
+    {
+     "word": "car",
+     "pic": "🚗"
+    },
+    {
+     "word": "carrot",
+     "pic": "🥕"
+    }
+   ],
+   "tip": {
+    "en": "Listen, then say each word slowly. Make the first sound big.",
+    "ru": "Послушайте и скажите каждое слово медленно. Первый звук произносите чётко."
+   }
+  },
+  {
+   "type": "chant",
+   "lines": [
+    "C, c, cat!",
+    "C, c, cup!",
+    "C-c-car, C-c-carrot,",
+    "Cat in the car, hurray!"
+   ],
+   "note": {
+    "en": "Clap the beat. Our own chant."
+   }
+  },
+  {
+   "type": "match",
+   "title": {
+    "en": "Match the word and the picture",
+    "ru": "Найдите пары: слово и картинка"
+   },
+   "pairs": [
+    {
+     "left": "cat",
+     "right": "🐱"
+    },
+    {
+     "left": "cup",
+     "right": "🥛"
+    },
+    {
+     "left": "car",
+     "right": "🚗"
+    },
+    {
+     "left": "carrot",
+     "right": "🥕"
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "instruction": {
+    "en": "Choose the right answer.",
+    "ru": "Выберите правильный ответ."
+   },
+   "items": [
+    {
+     "kind": "choice",
+     "q": "Which word starts with /k/?",
+     "options": [
+      "ball",
+      "cat",
+      "apple"
+     ],
+     "answer": 1,
+     "ru": "Какое слово начинается со звука /k/?"
+    },
+    {
+     "kind": "choice",
+     "q": "Which letter is this? Cc",
+     "options": [
+      "A",
+      "B",
+      "C"
+     ],
+     "answer": 2,
+     "ru": "Что это за буква? Cc"
+    },
+    {
+     "kind": "gap",
+     "q": "Type the missing letter: _ar",
+     "answer": [
+      "c"
+     ],
+     "ru": "Впишите пропущенную букву: _ar"
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "task": {
+    "en": "Write Cc three times. Draw a car and say: \"This is a car.\"",
+    "ru": "Напишите Cc три раза. Нарисуйте машину и скажите: «This is a car.»"
+   }
+  }
+ ],
+ "id": "kids-alphabet-u01-c03"
+}

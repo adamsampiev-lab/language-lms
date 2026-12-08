@@ -1,0 +1,241 @@
+{
+ "title": {
+  "en": "Class 1: Meeting people",
+  "ru": "Занятие 1: Знакомство"
+ },
+ "minutes": 75,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "How do you greet people in your language? How do you greet them in English?",
+     "ru": "Как вы здороваетесь на своём языке? А на английском?"
+    },
+    {
+     "en": "Where is your family from? Where are you from?",
+     "ru": "Откуда ваша семья? Откуда вы?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Countries and nationalities",
+    "ru": "Страны и национальности"
+   },
+   "items": [
+    {
+     "word": "Russia – Russian",
+     "ru": "Россия — русский",
+     "example": "I am from Russia. I am Russian."
+    },
+    {
+     "word": "Turkey – Turkish",
+     "ru": "Турция — турецкий",
+     "example": "He is from Turkey. He is Turkish."
+    },
+    {
+     "word": "Egypt – Egyptian",
+     "ru": "Египет — египетский",
+     "example": "She is from Egypt. She is Egyptian."
+    },
+    {
+     "word": "Kazakhstan – Kazakh",
+     "ru": "Казахстан — казахский",
+     "example": "We are from Kazakhstan."
+    },
+    {
+     "word": "Germany – German",
+     "ru": "Германия — немецкий",
+     "example": "They are from Germany."
+    },
+    {
+     "word": "England – English",
+     "ru": "Англия — английский",
+     "example": "My teacher is English."
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "instruction": {
+    "en": "Listen to two people meeting at a language centre in Nazran.",
+    "ru": "Послушайте, как двое знакомятся в языковом центре в Назрани."
+   },
+   "script": [
+    "Good morning! I am Zarina. What is your name?",
+    "Hello, Zarina. My name is Ruslan. Nice to meet you.",
+    "Nice to meet you, Ruslan. Where are you from?",
+    "I am from Malgobek. And you?",
+    "I am from Magas. It is a small city."
+   ],
+   "questions": [
+    {
+     "kind": "choice",
+     "q": "What is the woman's name?",
+     "options": [
+      "Zarina",
+      "Ruslan",
+      "Madina"
+     ],
+     "answer": 0,
+     "ru": "Как зовут женщину?"
+    },
+    {
+     "kind": "choice",
+     "q": "Where is Ruslan from?",
+     "options": [
+      "Magas",
+      "Malgobek",
+      "Nazran"
+     ],
+     "answer": 1,
+     "ru": "Откуда Руслан?"
+    },
+    {
+     "kind": "choice",
+     "q": "Where is Zarina from?",
+     "options": [
+      "Magas",
+      "Malgobek",
+      "Nazran"
+     ],
+     "answer": 0,
+     "ru": "Откуда Зарина?"
+    }
+   ]
+  },
+  {
+   "type": "language",
+   "title": {
+    "en": "Grammar: the verb \"to be\"",
+    "ru": "Грамматика: глагол to be"
+   },
+   "points": [
+    {
+     "rule": {
+      "en": "I am, you are, he/she is, we/you/they are",
+      "ru": "I am, you are, he/she is, we/you/they are"
+     },
+     "examples": [
+      {
+       "en": "I am a teacher.",
+       "ru": "Я учитель."
+      },
+      {
+       "en": "You are late.",
+       "ru": "Вы опоздали."
+      },
+      {
+       "en": "She is from Egypt.",
+       "ru": "Она из Египта."
+      }
+     ]
+    },
+    {
+     "rule": {
+      "en": "Short forms: I'm, you're, he's, she's, we're, they're",
+      "ru": "Краткие формы: I'm, you're, he's, she's, we're, they're"
+     },
+     "examples": [
+      {
+       "en": "I'm Ruslan.",
+       "ru": "Я Руслан."
+      },
+      {
+       "en": "They're from Germany.",
+       "ru": "Они из Германии."
+      }
+     ]
+    },
+    {
+     "rule": {
+      "en": "Questions: Are you ...? Is he ...? Where are you from?",
+      "ru": "Вопросы: Are you ...? Is he ...? Where are you from?"
+     },
+     "examples": [
+      {
+       "en": "Are you from Russia?",
+       "ru": "Вы из России?"
+      },
+      {
+       "en": "Where is she from?",
+       "ru": "Откуда она?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика"
+   },
+   "instruction": {
+    "en": "Write am, is or are.",
+    "ru": "Впишите am, is или are."
+   },
+   "items": [
+    {
+     "kind": "gap",
+     "q": "I ___ from Magas.",
+     "answer": [
+      "am"
+     ]
+    },
+    {
+     "kind": "gap",
+     "q": "She ___ my teacher.",
+     "answer": [
+      "is"
+     ]
+    },
+    {
+     "kind": "gap",
+     "q": "We ___ students.",
+     "answer": [
+      "are"
+     ]
+    },
+    {
+     "kind": "gap",
+     "q": "___ you from Russia? (Is / Are)",
+     "answer": [
+      "are"
+     ]
+    },
+    {
+     "kind": "gap",
+     "q": "Where ___ he from?",
+     "answer": [
+      "is"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "task": {
+    "en": "Introduce yourself to your teacher and to a classmate.",
+    "ru": "Представьтесь учителю и однокласснику."
+   },
+   "steps": [
+    {
+     "en": "Say your name and where you are from.",
+     "ru": "Назовите своё имя и откуда вы."
+    },
+    {
+     "en": "Ask: \"What is your name? Where are you from?\"",
+     "ru": "Спросите: «What is your name? Where are you from?»"
+    },
+    {
+     "en": "Introduce your partner to the group: \"This is ... He/She is from ...\"",
+     "ru": "Представьте партнёра группе: «This is ... He/She is from ...»"
+    }
+   ]
+  }
+ ],
+ "id": "adults-a1-u01-c01"
+}

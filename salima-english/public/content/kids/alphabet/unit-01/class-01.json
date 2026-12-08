@@ -1,0 +1,140 @@
+{
+ "title": {
+  "en": "Letter Aa",
+  "ru": "Буква Aa"
+ },
+ "minutes": 20,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "Say \"Hello!\" and wave to your teacher.",
+     "ru": "Скажите «Hello!» и помашите учителю."
+    },
+    {
+     "en": "Say \"Assalamu alaikum!\" and then \"Hello!\" – two greetings, two languages.",
+     "ru": "Скажите «Ассаламу алейкум!», а потом «Hello!» — два приветствия на двух языках."
+    },
+    {
+     "en": "Which letters do you remember from last time?",
+     "ru": "Какие буквы вы помните с прошлого раза?"
+    }
+   ]
+  },
+  {
+   "type": "phonics",
+   "letter": "Aa",
+   "sound": {
+    "en": "/æ/ as in apple",
+    "ru": "«э» как в слове apple"
+   },
+   "words": [
+    {
+     "word": "apple",
+     "pic": "🍎"
+    },
+    {
+     "word": "ant",
+     "pic": "🐜"
+    },
+    {
+     "word": "ambulance",
+     "pic": "🚑"
+    },
+    {
+     "word": "anchor",
+     "pic": "⚓"
+    }
+   ],
+   "tip": {
+    "en": "Listen, then say each word slowly. Make the first sound big.",
+    "ru": "Послушайте и скажите каждое слово медленно. Первый звук произносите чётко."
+   }
+  },
+  {
+   "type": "chant",
+   "lines": [
+    "A, a, apple!",
+    "A, a, ant!",
+    "A-a-apple, A-a-ant,",
+    "Ants and apples, hurray!"
+   ],
+   "note": {
+    "en": "Clap the beat. Our own chant."
+   }
+  },
+  {
+   "type": "match",
+   "title": {
+    "en": "Match the word and the picture",
+    "ru": "Найдите пары: слово и картинка"
+   },
+   "pairs": [
+    {
+     "left": "apple",
+     "right": "🍎"
+    },
+    {
+     "left": "ant",
+     "right": "🐜"
+    },
+    {
+     "left": "ambulance",
+     "right": "🚑"
+    },
+    {
+     "left": "anchor",
+     "right": "⚓"
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "instruction": {
+    "en": "Choose the right answer.",
+    "ru": "Выберите правильный ответ."
+   },
+   "items": [
+    {
+     "kind": "choice",
+     "q": "Which word starts with the sound /æ/?",
+     "options": [
+      "ball",
+      "apple",
+      "cat"
+     ],
+     "answer": 1,
+     "ru": "Какое слово начинается со звука /æ/?"
+    },
+    {
+     "kind": "choice",
+     "q": "Which letter is this? Aa",
+     "options": [
+      "A",
+      "B",
+      "C"
+     ],
+     "answer": 0,
+     "ru": "Что это за буква? Aa"
+    },
+    {
+     "kind": "gap",
+     "q": "Type the missing letter: _pple",
+     "answer": [
+      "a"
+     ],
+     "ru": "Впишите пропущенную букву: _pple"
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "task": {
+    "en": "Write the big A and the small a three times in your notebook. Find three things at home that start with A.",
+    "ru": "Напишите большую A и маленькую a по три раза в тетради. Найдите дома три предмета на букву A."
+   }
+  }
+ ],
+ "id": "kids-alphabet-u01-c01"
+}

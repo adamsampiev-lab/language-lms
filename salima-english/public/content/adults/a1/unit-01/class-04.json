@@ -1,0 +1,136 @@
+{
+ "title": {
+  "en": "Class 4: Video and writing – my introduction",
+  "ru": "Занятие 4: Видео и письмо — моё представление"
+ },
+ "minutes": 75,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "What would you tell a new friend about yourself in one minute?",
+     "ru": "Что бы вы рассказали о себе новому другу за одну минуту?"
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "title": {
+    "en": "Video: Hello, I am ...",
+    "ru": "Видео: Hello, I am ..."
+   },
+   "description": {
+    "en": "Our own short video will appear here: three people introduce themselves. Watch and answer the questions.",
+    "ru": "Здесь появится наше короткое видео: трое людей представляются. Посмотрите и ответьте на вопросы."
+   },
+   "questions": [
+    {
+     "kind": "choice",
+     "q": "How many people speak?",
+     "options": [
+      "two",
+      "three",
+      "four"
+     ],
+     "answer": 1,
+     "ru": "Сколько людей говорят?"
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "task": {
+    "en": "Talk about yourself for one minute: name, country, city, family, one favourite thing.",
+    "ru": "Расскажите о себе за одну минуту: имя, страна, город, семья, одна любимая вещь."
+   }
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing: a short email",
+    "ru": "Письмо: короткий e-mail"
+   },
+   "prompt": {
+    "en": "Write an email to a new teacher to introduce yourself (5–6 sentences).",
+    "ru": "Напишите e-mail новому учителю и представьтесь (5–6 предложений)."
+   },
+   "model": "Hello Salima,\n\nMy name is Aisha. I am from Nazran. I am 27 and I am a nurse.\nI have a brother and a sister. My favourite thing is my notebook.\nI want to learn English for my job.\n\nThank you!\nAisha",
+   "checklist": [
+    {
+     "en": "I wrote a greeting and my name.",
+     "ru": "Я написал(а) приветствие и своё имя."
+    },
+    {
+     "en": "I said where I am from.",
+     "ru": "Я написал(а), откуда я."
+    },
+    {
+     "en": "I used am, is or are correctly.",
+     "ru": "Я правильно использовал(а) am, is, are."
+    },
+    {
+     "en": "I said thank you at the end.",
+     "ru": "Я поблагодарил(а) в конце."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Unit review",
+    "ru": "Повторение темы"
+   },
+   "items": [
+    {
+     "kind": "gap",
+     "q": "She ___ from Egypt. (is)",
+     "answer": [
+      "is"
+     ]
+    },
+    {
+     "kind": "gap",
+     "q": "We ___ students. (are)",
+     "answer": [
+      "are"
+     ]
+    },
+    {
+     "kind": "choice",
+     "q": "Which is correct?",
+     "options": [
+      "I is a teacher.",
+      "I am a teacher.",
+      "I are a teacher."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "q": "Which is polite?",
+     "options": [
+      "Can I have a tea, please?",
+      "Tea!"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "gap",
+     "q": "This is ___ bag. (it is mine)",
+     "answer": [
+      "my"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "task": {
+    "en": "Write your own email and send it to a friend or to your teacher. Record yourself saying: \"Hello, my name is ... I am from ...\"",
+    "ru": "Напишите своё письмо и отправьте другу или учителю. Запишите себя на аудио: «Hello, my name is ... I am from ...»"
+   }
+  }
+ ],
+ "id": "adults-a1-u01-c04"
+}

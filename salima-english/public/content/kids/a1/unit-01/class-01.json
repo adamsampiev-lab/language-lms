@@ -1,0 +1,169 @@
+{
+ "title": {
+  "en": "Class 1: Words – my family",
+  "ru": "Занятие 1: Слова — моя семья"
+ },
+ "minutes": 35,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "Say hello: \"Hello! I am ___.\" Wave and smile.",
+     "ru": "Поздоровайтесь: «Hello! I am ___.» Помашите и улыбнитесь."
+    },
+    {
+     "en": "Say \"Assalamu alaikum!\" and then \"Hello!\"",
+     "ru": "Скажите «Ассаламу алейкум!», потом «Hello!»"
+    },
+    {
+     "en": "Who is in your family? Show with your fingers: how many people?",
+     "ru": "Кто в вашей семье? Покажите на пальцах: сколько человек?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Family words",
+    "ru": "Слова о семье"
+   },
+   "items": [
+    {
+     "word": "mum",
+     "ru": "мама",
+     "pic": "👩"
+    },
+    {
+     "word": "dad",
+     "ru": "папа",
+     "pic": "👨"
+    },
+    {
+     "word": "brother",
+     "ru": "брат",
+     "pic": "👦"
+    },
+    {
+     "word": "sister",
+     "ru": "сестра",
+     "pic": "👧"
+    },
+    {
+     "word": "grandma",
+     "ru": "бабушка",
+     "pic": "👵"
+    },
+    {
+     "word": "grandpa",
+     "ru": "дедушка",
+     "pic": "👴"
+    },
+    {
+     "word": "baby",
+     "ru": "малыш",
+     "pic": "👶"
+    }
+   ]
+  },
+  {
+   "type": "chant",
+   "lines": [
+    "Mum and dad, mum and dad,",
+    "Brother, sister, I am glad!",
+    "Grandma, grandpa, baby too,",
+    "This is my family – and you?"
+   ],
+   "note": {
+    "en": "Our own chant. Clap on \"mum\" and \"dad\"."
+   }
+  },
+  {
+   "type": "match",
+   "title": {
+    "en": "Family match",
+    "ru": "Найдите пары"
+   },
+   "pairs": [
+    {
+     "left": "mum",
+     "right": "👩"
+    },
+    {
+     "left": "dad",
+     "right": "👨"
+    },
+    {
+     "left": "brother",
+     "right": "👦"
+    },
+    {
+     "left": "sister",
+     "right": "👧"
+    },
+    {
+     "left": "grandma",
+     "right": "👵"
+    },
+    {
+     "left": "grandpa",
+     "right": "👴"
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "instruction": {
+    "en": "Choose the right word.",
+    "ru": "Выберите правильное слово."
+   },
+   "items": [
+    {
+     "kind": "choice",
+     "q": "👵 This is my ...",
+     "options": [
+      "grandpa",
+      "grandma",
+      "baby"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "q": "👦 This is my ...",
+     "options": [
+      "sister",
+      "brother",
+      "mum"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "choice",
+     "q": "👨 This is my ...",
+     "options": [
+      "dad",
+      "baby",
+      "sister"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "gap",
+     "q": "👶 This is my ... (baby / mum)",
+     "answer": [
+      "baby"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "task": {
+    "en": "Draw your family. Write the English word under each person.",
+    "ru": "Нарисуйте свою семью. Подпишите каждого человека по-английски."
+   }
+  }
+ ],
+ "id": "kids-a1-u01-c01"
+}

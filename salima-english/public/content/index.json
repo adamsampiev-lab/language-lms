@@ -1,0 +1,199 @@
+{
+ "units": [
+  {
+   "section": "adults",
+   "level": "a1",
+   "unit": 1,
+   "title": {
+    "en": "Welcome",
+    "ru": "Добро пожаловать"
+   },
+   "summary": {
+    "en": "Meet people, say where you are from, talk about everyday objects and order politely.",
+    "ru": "Знакомьтесь, рассказывайте, откуда вы, говорите о вещах и вежливо делайте заказ."
+   },
+   "canDo": [
+    {
+     "en": "I can introduce myself and others.",
+     "ru": "Я могу представить себя и других."
+    },
+    {
+     "en": "I can say where I am from.",
+     "ru": "Я могу сказать, откуда я."
+    },
+    {
+     "en": "I can name everyday objects and use this/that, my/your.",
+     "ru": "Я могу назвать предметы и использовать this/that, my/your."
+    },
+    {
+     "en": "I can order a drink politely.",
+     "ru": "Я могу вежливо заказать напиток."
+    },
+    {
+     "en": "I can write a short introduction email.",
+     "ru": "Я могу написать короткое письмо о себе."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "Class 1: Meeting people",
+      "ru": "Занятие 1: Знакомство"
+     },
+     "minutes": 75
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Class 2: Things we carry",
+      "ru": "Занятие 2: Что мы носим с собой"
+     },
+     "minutes": 75
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Class 3: Real life – ordering tea",
+      "ru": "Занятие 3: Жизнь — заказываем чай"
+     },
+     "minutes": 75
+    },
+    {
+     "n": 4,
+     "title": {
+      "en": "Class 4: Video and writing – my introduction",
+      "ru": "Занятие 4: Видео и письмо — моё представление"
+     },
+     "minutes": 75
+    }
+   ]
+  },
+  {
+   "section": "kids",
+   "level": "a1",
+   "unit": 1,
+   "title": {
+    "en": "Hello! My family",
+    "ru": "Привет! Моя семья"
+   },
+   "summary": {
+    "en": "Say hello, name the people in your family and tell your friends who they are.",
+    "ru": "Поздоровайтесь, назовите членов семьи и расскажите друзьям, кто есть кто."
+   },
+   "canDo": [
+    {
+     "en": "I can say hello and my name.",
+     "ru": "Я могу поздороваться и назвать своё имя."
+    },
+    {
+     "en": "I can name seven family members.",
+     "ru": "Я могу назвать семь членов семьи."
+    },
+    {
+     "en": "I can say \"This is my ...\" and ask \"Who is he/she?\"",
+     "ru": "Я могу сказать «This is my ...» и спросить «Who is he/she?»"
+    },
+    {
+     "en": "I can count to six.",
+     "ru": "Я могу считать до шести."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "Class 1: Words – my family",
+      "ru": "Занятие 1: Слова — моя семья"
+     },
+     "minutes": 35
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Class 2: Language – who is this?",
+      "ru": "Занятие 2: Язык — кто это?"
+     },
+     "minutes": 35
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Class 3: Sounds and story",
+      "ru": "Занятие 3: Звуки и история"
+     },
+     "minutes": 35
+    },
+    {
+     "n": 4,
+     "title": {
+      "en": "Class 4: Our world – counting my family",
+      "ru": "Занятие 4: Наш мир — считаем семью"
+     },
+     "minutes": 35
+    }
+   ]
+  },
+  {
+   "section": "kids",
+   "level": "alphabet",
+   "unit": 1,
+   "title": {
+    "en": "Aa Bb Cc",
+    "ru": "Aa Bb Cc"
+   },
+   "summary": {
+    "en": "Meet the first three letters, their sounds and twelve picture words.",
+    "ru": "Знакомимся с первыми тремя буквами, их звуками и двенадцатью словами с картинками."
+   },
+   "canDo": [
+    {
+     "en": "I can say the names of A, B and C.",
+     "ru": "Я могу назвать буквы A, B и C."
+    },
+    {
+     "en": "I can say the first sound of 12 simple words.",
+     "ru": "Я могу назвать первый звук в 12 простых словах."
+    },
+    {
+     "en": "I can write the big and small letters.",
+     "ru": "Я могу написать большие и маленькие буквы."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "Letter Aa",
+      "ru": "Буква Aa"
+     },
+     "minutes": 20
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Letter Bb",
+      "ru": "Буква Bb"
+     },
+     "minutes": 20
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Letter Cc",
+      "ru": "Буква Cc"
+     },
+     "minutes": 20
+    },
+    {
+     "n": 4,
+     "title": {
+      "en": "Review: A, B, C",
+      "ru": "Повторение: A, B, C"
+     },
+     "minutes": 20
+    }
+   ]
+  }
+ ]
+}

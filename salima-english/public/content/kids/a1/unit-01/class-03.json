@@ -1,0 +1,137 @@
+{
+ "title": {
+  "en": "Class 3: Sounds and story",
+  "ru": "Занятие 3: Звуки и история"
+ },
+ "minutes": 35,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "Say \"This is my ...\" for every family word you know.",
+     "ru": "Скажите «This is my ...» для каждого знакомого слова о семье."
+    }
+   ]
+  },
+  {
+   "type": "phonics",
+   "letter": "Mm",
+   "sound": {
+    "en": "/m/ as in mum",
+    "ru": "«м» как в слове mum"
+   },
+   "words": [
+    {
+     "word": "mum",
+     "pic": "👩"
+    },
+    {
+     "word": "milk",
+     "pic": "🥛"
+    },
+    {
+     "word": "moon",
+     "pic": "🌙"
+    },
+    {
+     "word": "mountain",
+     "pic": "⛰️"
+    }
+   ],
+   "tip": {
+    "en": "Close your lips and hum: mmm. Then say the word.",
+    "ru": "Сомкните губы и промычите: ммм. Потом скажите слово."
+   }
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Story: Amina and the cat",
+    "ru": "История: Амина и кошка"
+   },
+   "paragraphs": [
+    "Amina is eight. She lives with her family.",
+    "This is her mum. This is her dad. This is her grandma.",
+    "Ali is her little brother. He is six.",
+    "This is Pushok, the cat. Pushok is part of the family too!"
+   ],
+   "ru": [
+    "Амине восемь лет. Она живёт со своей семьёй.",
+    "Это её мама. Это её папа. Это её бабушка.",
+    "Али — её младший брат. Ему шесть лет.",
+    "Это Пушок, кот. Пушок тоже член семьи!"
+   ],
+   "glossary": [
+    {
+     "word": "family",
+     "ru": "семья"
+    },
+    {
+     "word": "little",
+     "ru": "маленький"
+    },
+    {
+     "word": "cat",
+     "ru": "кот, кошка"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "choice",
+     "q": "How old is Ali?",
+     "options": [
+      "six",
+      "eight"
+     ],
+     "answer": 0,
+     "ru": "Сколько лет Али?"
+    },
+    {
+     "kind": "choice",
+     "q": "Who is Pushok?",
+     "options": [
+      "a brother",
+      "the cat"
+     ],
+     "answer": 1,
+     "ru": "Кто такой Пушок?"
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Разыграйте диалог"
+   },
+   "setting": {
+    "en": "Amina meets a new friend, Madina.",
+    "ru": "Амина знакомится с новой подругой Мадиной."
+   },
+   "lines": [
+    {
+     "who": "Amina",
+     "text": "Hello! I am Amina.",
+     "ru": "Привет! Я Амина."
+    },
+    {
+     "who": "Madina",
+     "text": "Hello, Amina! I am Madina.",
+     "ru": "Привет, Амина! Я Мадина."
+    },
+    {
+     "who": "Amina",
+     "text": "This is my brother, Ali.",
+     "ru": "Это мой брат Али."
+    },
+    {
+     "who": "Madina",
+     "text": "Hello, Ali! Nice to meet you.",
+     "ru": "Привет, Али! Приятно познакомиться."
+    }
+   ]
+  }
+ ],
+ "id": "kids-a1-u01-c03"
+}

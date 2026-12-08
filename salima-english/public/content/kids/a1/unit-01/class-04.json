@@ -1,0 +1,131 @@
+{
+ "title": {
+  "en": "Class 4: Our world – counting my family",
+  "ru": "Занятие 4: Наш мир — считаем семью"
+ },
+ "minutes": 35,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "Count to five with your fingers: one, two, three, four, five.",
+     "ru": "Посчитайте на пальцах до пяти: one, two, three, four, five."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Numbers 1–6",
+    "ru": "Числа 1–6"
+   },
+   "items": [
+    {
+     "word": "one",
+     "ru": "1",
+     "pic": "1️⃣"
+    },
+    {
+     "word": "two",
+     "ru": "2",
+     "pic": "2️⃣"
+    },
+    {
+     "word": "three",
+     "ru": "3",
+     "pic": "3️⃣"
+    },
+    {
+     "word": "four",
+     "ru": "4",
+     "pic": "4️⃣"
+    },
+    {
+     "word": "five",
+     "ru": "5",
+     "pic": "5️⃣"
+    },
+    {
+     "word": "six",
+     "ru": "6",
+     "pic": "6️⃣"
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "How many?",
+    "ru": "Сколько?"
+   },
+   "items": [
+    {
+     "kind": "choice",
+     "q": "👩👨 How many people?",
+     "options": [
+      "one",
+      "two",
+      "three"
+     ],
+     "answer": 1,
+     "ru": "Сколько людей?"
+    },
+    {
+     "kind": "choice",
+     "q": "👵👴👶 How many people?",
+     "options": [
+      "two",
+      "three",
+      "four"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "gap",
+     "q": "Amina is eight. Ali is ___. (six)",
+     "answer": [
+      "six"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "values",
+   "text": {
+    "en": "In our families we say \"thank you\" and we are kind to our mum, dad and grandparents.",
+    "ru": "В наших семьях мы говорим «спасибо» и добры к маме, папе и бабушкам и дедушкам."
+   },
+   "question": {
+    "en": "How can you help your family at home today?",
+    "ru": "Чем вы можете помочь своей семье дома сегодня?"
+   }
+  },
+  {
+   "type": "writing",
+   "prompt": {
+    "en": "Write about your family. Use: This is my ... He/She is ...",
+    "ru": "Напишите о своей семье. Используйте: This is my ... He/She is ..."
+   },
+   "model": "This is my family. This is my mum. This is my dad. This is my brother. He is six. I love my family!",
+   "checklist": [
+    {
+     "en": "I wrote \"This is my ...\"",
+     "ru": "Я написал(а) «This is my ...»"
+    },
+    {
+     "en": "I used a capital letter at the start of each sentence.",
+     "ru": "Я начал(а) каждое предложение с большой буквы."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "task": {
+    "en": "Tell your family: \"This is my family\" in English, pointing at the photo.",
+    "ru": "Скажите семье по-английски «This is my family», показывая на фото."
+   }
+  }
+ ],
+ "id": "kids-a1-u01-c04"
+}

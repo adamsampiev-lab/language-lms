@@ -1,0 +1,28 @@
+{
+ "title": {
+  "en": "Hello! My family",
+  "ru": "Привет! Моя семья"
+ },
+ "summary": {
+  "en": "Say hello, name the people in your family and tell your friends who they are.",
+  "ru": "Поздоровайтесь, назовите членов семьи и расскажите друзьям, кто есть кто."
+ },
+ "canDo": [
+  {
+   "en": "I can say hello and my name.",
+   "ru": "Я могу поздороваться и назвать своё имя."
+  },
+  {
+   "en": "I can name seven family members.",
+   "ru": "Я могу назвать семь членов семьи."
+  },
+  {
+   "en": "I can say \"This is my ...\" and ask \"Who is he/she?\"",
+   "ru": "Я могу сказать «This is my ...» и спросить «Who is he/she?»"
+  },
+  {
+   "en": "I can count to six.",
+   "ru": "Я могу считать до шести."
+  }
+ ]
+}

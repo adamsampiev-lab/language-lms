@@ -1,0 +1,24 @@
+{
+ "title": {
+  "en": "Aa Bb Cc",
+  "ru": "Aa Bb Cc"
+ },
+ "summary": {
+  "en": "Meet the first three letters, their sounds and twelve picture words.",
+  "ru": "Знакомимся с первыми тремя буквами, их звуками и двенадцатью словами с картинками."
+ },
+ "canDo": [
+  {
+   "en": "I can say the names of A, B and C.",
+   "ru": "Я могу назвать буквы A, B и C."
+  },
+  {
+   "en": "I can say the first sound of 12 simple words.",
+   "ru": "Я могу назвать первый звук в 12 простых словах."
+  },
+  {
+   "en": "I can write the big and small letters.",
+   "ru": "Я могу написать большие и маленькие буквы."
+  }
+ ]
+}

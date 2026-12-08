@@ -1,0 +1,32 @@
+{
+ "title": {
+  "en": "Welcome",
+  "ru": "Добро пожаловать"
+ },
+ "summary": {
+  "en": "Meet people, say where you are from, talk about everyday objects and order politely.",
+  "ru": "Знакомьтесь, рассказывайте, откуда вы, говорите о вещах и вежливо делайте заказ."
+ },
+ "canDo": [
+  {
+   "en": "I can introduce myself and others.",
+   "ru": "Я могу представить себя и других."
+  },
+  {
+   "en": "I can say where I am from.",
+   "ru": "Я могу сказать, откуда я."
+  },
+  {
+   "en": "I can name everyday objects and use this/that, my/your.",
+   "ru": "Я могу назвать предметы и использовать this/that, my/your."
+  },
+  {
+   "en": "I can order a drink politely.",
+   "ru": "Я могу вежливо заказать напиток."
+  },
+  {
+   "en": "I can write a short introduction email.",
+   "ru": "Я могу написать короткое письмо о себе."
+  }
+ ]
+}

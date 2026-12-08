@@ -1,0 +1,158 @@
+{
+ "title": {
+  "en": "Class 3: Real life – ordering tea",
+  "ru": "Занятие 3: Жизнь — заказываем чай"
+ },
+ "minutes": 75,
+ "sections": [
+  {
+   "type": "warmup",
+   "prompts": [
+    {
+     "en": "Do you drink tea or coffee? How do you order it in a café?",
+     "ru": "Вы пьёте чай или кофе? Как вы заказываете в кафе?"
+    }
+   ]
+  },
+  {
+   "type": "language",
+   "title": {
+    "en": "Useful phrases: polite requests",
+    "ru": "Полезные фразы: вежливая просьба"
+   },
+   "points": [
+    {
+     "rule": {
+      "en": "Ask politely: Can I have ..., please?",
+      "ru": "Просите вежливо: Can I have ..., please?"
+     },
+     "examples": [
+      {
+       "en": "Can I have a tea, please?",
+       "ru": "Можно мне чай, пожалуйста?"
+      },
+      {
+       "en": "Can I have the menu, please?",
+       "ru": "Можно меню, пожалуйста?"
+      }
+     ]
+    },
+    {
+     "rule": {
+      "en": "Answer: Of course. / Here you are. / Anything else?",
+      "ru": "Ответы: Of course. / Here you are. / Anything else?"
+     },
+     "examples": [
+      {
+       "en": "Here you are.",
+       "ru": "Пожалуйста (когда подают)."
+      },
+      {
+       "en": "Thank you very much.",
+       "ru": "Большое спасибо."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dialogue",
+   "title": {
+    "en": "Model dialogue",
+    "ru": "Образец диалога"
+   },
+   "setting": {
+    "en": "Zarina and Ruslan are in a small café after class.",
+    "ru": "Зарина и Руслан в небольшом кафе после занятия."
+   },
+   "lines": [
+    {
+     "who": "Waiter",
+     "text": "Good afternoon. Can I help you?",
+     "ru": "Добрый день. Чем могу помочь?"
+    },
+    {
+     "who": "Zarina",
+     "text": "Can I have a black tea, please?",
+     "ru": "Можно чёрный чай, пожалуйста?"
+    },
+    {
+     "who": "Waiter",
+     "text": "Of course. And for you, sir?",
+     "ru": "Конечно. А вам, сэр?"
+    },
+    {
+     "who": "Ruslan",
+     "text": "Can I have a green tea and a piece of cake, please?",
+     "ru": "Можно зелёный чай и кусок торта?"
+    },
+    {
+     "who": "Waiter",
+     "text": "Here you are. Anything else?",
+     "ru": "Пожалуйста. Что-нибудь ещё?"
+    },
+    {
+     "who": "Zarina",
+     "text": "No, thank you very much.",
+     "ru": "Нет, большое спасибо."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Quick check",
+    "ru": "Быстрая проверка"
+   },
+   "items": [
+    {
+     "kind": "choice",
+     "q": "Which request is polite?",
+     "options": [
+      "Give me tea.",
+      "Can I have a tea, please?",
+      "I want tea now."
+     ],
+     "answer": 1,
+     "ru": "Какая просьба вежливая?"
+    },
+    {
+     "kind": "gap",
+     "q": "Can I ___ a tea, please? (have)",
+     "answer": [
+      "have"
+     ]
+    },
+    {
+     "kind": "gap",
+     "q": "The waiter says: \"Here you ___.\" (are)",
+     "answer": [
+      "are"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "task": {
+    "en": "Role-play in pairs: one is the waiter, one is the customer. Order a drink and a snack.",
+    "ru": "Разыграйте сценку в парах: один — официант, другой — посетитель. Закажите напиток и закуску."
+   },
+   "steps": [
+    {
+     "en": "Greet each other politely.",
+     "ru": "Вежливо поприветствуйте друг друга."
+    },
+    {
+     "en": "Order using \"Can I have ..., please?\"",
+     "ru": "Закажите с фразой «Can I have ..., please?»"
+    },
+    {
+     "en": "Say thank you. Then swap roles.",
+     "ru": "Поблагодарите. Затем поменяйтесь ролями."
+    }
+   ]
+  }
+ ],
+ "id": "adults-a1-u01-c03"
+}
