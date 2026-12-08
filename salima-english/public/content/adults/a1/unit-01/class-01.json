@@ -235,6 +235,13 @@
      "ru": "Представьте партнёра группе: «This is ... He/She is from ...»"
     }
    ]
+  },
+  {
+   "type": "homework",
+   "task": {
+    "en": "Introduce yourself to three people (in person, or by voice message) in English: \"Hello, I am ... Nice to meet you.\" Record your best try and send it to Salima.",
+    "ru": "Представьтесь трём людям по-английски (лично или голосовым сообщением): «Hello, I am ... Nice to meet you.» Запишите лучшую попытку и отправьте Салиме."
+   }
   }
  ],
  "id": "adults-a1-u01-c01"

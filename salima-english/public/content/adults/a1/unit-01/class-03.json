@@ -152,6 +152,13 @@
      "ru": "Поблагодарите. Затем поменяйтесь ролями."
     }
    ]
+  },
+  {
+   "type": "homework",
+   "task": {
+    "en": "Write a short dialogue: you order a cup of tea and something to eat. Write at least 6 lines and send it to Salima.",
+    "ru": "Напишите короткий диалог: вы заказываете чай и что-нибудь поесть. Минимум 6 реплик. Отправьте Салиме."
+   }
   }
  ],
  "id": "adults-a1-u01-c03"

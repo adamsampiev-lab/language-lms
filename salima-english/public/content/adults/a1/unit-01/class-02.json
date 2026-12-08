@@ -225,6 +225,13 @@
      "ru": "Каждое предложение начинается с большой буквы."
     }
    ]
+  },
+  {
+   "type": "homework",
+   "task": {
+    "en": "Take a photo of five things in your bag or on your desk. Write the English word for each one and send the photo with your list.",
+    "ru": "Сфотографируйте пять предметов из сумки или со стола. Напишите английское слово для каждого и отправьте фото со списком."
+   }
   }
  ],
  "id": "adults-a1-u01-c02"
