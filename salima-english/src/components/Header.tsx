@@ -14,6 +14,9 @@ export function Header() {
         <NavLink to="/kids">{t('nav.kids')}</NavLink>
         <NavLink to="/adults">{t('nav.adults')}</NavLink>
         <NavLink to="/prices" className="nav-prices">{t('nav.prices')}</NavLink>
+        <NavLink to="/live">{t('nav.join')}</NavLink>
+        {/* DEMO: the tutor area is reachable by everyone for now; the real app puts a login in front of it. */}
+        <NavLink to="/tutor" className="nav-tutor">{t('tutor.link')}</NavLink>
         <div className="lang" role="group" aria-label="Language">
           {APP.languages.map((l) => (
             <button key={l} className={l === lang ? 'on' : ''} aria-pressed={l === lang} onClick={() => setLang(l)}>
