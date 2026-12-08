@@ -239,9 +239,9 @@ a.card:hover { border-color: var(--teal-2); box-shadow: 0 8px 22px rgba(15, 76, 
   .brand-name { font-size: 18px; }
   .nav-prices { display: none; }
   .hero { min-height: 0; flex-direction: column; border-radius: 22px; }
-  /* On phones the illustration sits below the text instead of behind it. */
-  .hero-art { position: relative; order: 2; height: 240px; margin-top: 8px; object-position: 78% bottom; }
-  .hero-text { padding: 28px 22px 8px; }
+  /* On phones the illustration sits above the text, so the tower is the first thing you see. */
+  .hero-art { position: relative; height: 210px; object-position: 80% bottom; }
+  .hero-text { padding: 18px 22px 28px; }
   .eyebrow { font-size: 12px; letter-spacing: 0.02em; }
   .hero p { font-size: 17px; }
   .section-card { flex-direction: column; align-items: flex-start; }
