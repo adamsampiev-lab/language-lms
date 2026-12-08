@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { backend } from '../../backend';
-import { Stars, StatusPill, SubmissionBody } from '../../components/Homework';
+import { Stars, StatusPill, SubmissionBody, TaskBlock } from '../../components/Homework';
 import { classPath, type Submission } from '../../homework';
 import { useI18n } from '../../i18n';
 import { useStore } from './useStore';
@@ -67,7 +67,7 @@ function ReviewPanel({ s, onSaved }: { s: Submission; onSaved: () => void }) {
       <p className="note">
         {path ? <Link to={path}>{s.classTitle}</Link> : s.classTitle} · {new Date(s.sentAt).toLocaleString()}
       </p>
-      <p className="hw-task"><strong>{t('hw.task')}:</strong> {s.task}</p>
+      <TaskBlock task={s.task} />
       <SubmissionBody s={s} />
       {!s.text && !s.photos.length && !s.audio ? <p className="note">—</p> : null}
 

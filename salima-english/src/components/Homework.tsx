@@ -16,11 +16,23 @@ export function StatusPill({ s }: { s: Submission }) {
   return <span className={'pill ' + cls}>{t('hw.status.' + s.status)}</span>;
 }
 
+/** The teacher's instruction: gold box with its own label. */
+export function TaskBlock({ task }: { task: string }) {
+  const { t } = useI18n();
+  return (
+    <div className="task-block">
+      <div className="label">{t('hw.task.from')}</div>
+      <p>{task}</p>
+    </div>
+  );
+}
+
 /** Everything a student sent, shown read-only (also used by the tutor). */
 export function SubmissionBody({ s }: { s: Submission }) {
   const { t } = useI18n();
   return (
-    <div className="hw-body">
+    <div className="hw-body answer-block">
+      <div className="label">{t('hw.answer')} · {s.studentName}</div>
       {s.text ? <p className="hw-text">{s.text}</p> : null}
       {s.photos.length ? (
         <div className="hw-photos">
@@ -39,7 +51,8 @@ export function FeedbackView({ s }: { s: Submission }) {
   if (s.status === 'sent') return <p className="note">{t('hw.waiting')}</p>;
   return (
     <div className={'feedback ' + s.status}>
-      <h4>{t('hw.feedback')} {s.stars ? <Stars n={s.stars} /> : null}</h4>
+      <div className="label">{t('hw.feedback')}</div>
+      <h4>{s.stars ? <Stars n={s.stars} /> : null}</h4>
       {s.comment ? <p>{s.comment}</p> : null}
       {s.status === 'redo' ? <p><strong>{t('hw.redo.note')}</strong></p> : null}
     </div>
@@ -115,7 +128,7 @@ export function HomeworkBox({ task }: { task: string }) {
 
   return (
     <div className="homework-box">
-      <p className="homework">{task}</p>
+      <TaskBlock task={task} />
 
       <label className="who-pick">
         {t('hw.who')}

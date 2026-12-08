@@ -324,3 +324,13 @@ textarea { width: 100%; padding: 12px; border: 2px solid var(--line); border-rad
 .star-pick button { font-size: 30px; line-height: 1; background: none; border: 0; color: #d9d3c4; cursor: pointer; padding: 4px; min-width: 44px; min-height: 44px; }
 .star-pick button.on { color: var(--gold); }
 @media (max-width: 900px) { .review-layout { grid-template-columns: 1fr; } }
+
+/* Teacher's task vs student's answer vs teacher's feedback: three clearly different boxes */
+.label { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.task-block { background: var(--gold-soft); border: 1px solid #f0d9a4; border-left: 6px solid var(--gold); border-radius: 14px; padding: 12px 16px; }
+.task-block .label { color: #8a5a00; } .task-block p { margin: 0; font-weight: 700; font-size: 18px; }
+.answer-block { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--teal-2); border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+.answer-block .label { color: var(--teal-2); margin: 0; }
+.answer-block .hw-text { font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', 'Nunito', cursive; font-size: 19px; font-weight: 400; line-height: 1.5; }
+.feedback { border-left: 6px solid #14694a; } .feedback.redo { border-left-color: #c98a00; }
+.feedback .label { color: #14694a; } .feedback.redo .label { color: #8a5a00; }

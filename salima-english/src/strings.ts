@@ -125,6 +125,8 @@ export const STRINGS: Dict = {
   'hw.accept': { en: 'Accept', ru: 'Принять' },
   'hw.askredo': { en: 'Ask to redo', ru: 'Попросить переделать' },
   'hw.saved': { en: 'Feedback sent to the student.', ru: 'Отзыв отправлен ученику.' },
+  'hw.task.from': { en: "Salima's task", ru: 'Задание от Салимы' },
+  'hw.answer': { en: "Student's answer", ru: 'Ответ ученика' },
   'tutor.link': { en: 'Tutor area', ru: 'Кабинет преподавателя' },
   'tutor.demo': { en: 'Demo mode: sample data stored on this device only. Sign-in and a real database come later.', ru: 'Демо-режим: тестовые данные хранятся только на этом устройстве. Вход и настоящая база данных появятся позже.' },
   'tutor.nav.dashboard': { en: 'Dashboard', ru: 'Обзор' },

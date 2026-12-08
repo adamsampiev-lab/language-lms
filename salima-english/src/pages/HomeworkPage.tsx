@@ -1,7 +1,7 @@
 // "My homework": everything the student sent and the tutor's feedback.
 import { Link } from 'react-router-dom';
 import { backend } from '../backend';
-import { FeedbackView, StatusPill, SubmissionBody } from '../components/Homework';
+import { FeedbackView, StatusPill, SubmissionBody, TaskBlock } from '../components/Homework';
 import { classPath } from '../homework';
 import { useI18n } from '../i18n';
 import { useMe } from '../me';
@@ -34,7 +34,7 @@ export default function HomeworkPage() {
                 <StatusPill s={s} />
                 <span className="note">{new Date(s.sentAt).toLocaleString()}</span>
               </div>
-              <p className="hw-task">{s.task}</p>
+              <TaskBlock task={s.task} />
               <SubmissionBody s={s} />
               <FeedbackView s={s} />
             </div>
