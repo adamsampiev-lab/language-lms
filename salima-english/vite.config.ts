@@ -28,6 +28,17 @@ export default defineConfig({
         // Lesson content is plain JSON: show the cached copy instantly, refresh in the background.
         runtimeCaching: [
           {
+            // Voice recordings: cache after first play; range requests are needed by Safari.
+            urlPattern: /\/audio\/.*\.mp3$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'voice-audio', rangeRequests: true },
+          },
+          {
+            urlPattern: /\/audio\/manifest\.json$/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'voice-manifest' },
+          },
+          {
             urlPattern: /\/content\/.*\.json$/,
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'lesson-content' },

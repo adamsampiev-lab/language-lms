@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "index": "node tools/build-index.mjs",
+    "audio": "node tools/make-audio.mjs",
     "dev": "npm run index && vite",
     "build": "npm run index && tsc --noEmit && vite build",
     "preview": "vite preview"

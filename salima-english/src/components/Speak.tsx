@@ -1,13 +1,45 @@
 import { useI18n } from '../i18n';
+import { audioKey } from '../audioKey';
 
-/** Reads English text aloud with the device voice. Placeholder until recorded audio exists. */
-export function speak(text: string) {
+/**
+ * Plays a human-sounding recording (public/audio/<key>.mp3, made by `npm run audio`)
+ * and falls back to the device voice when no recording exists for that text.
+ */
+const base = import.meta.env.BASE_URL;
+let clips: Set<string> | null = null;
+let player: HTMLAudioElement | null = null;
+
+// Load the list of available recordings early, so playing stays instant (needed on iPhones).
+if (typeof window !== 'undefined') {
+  fetch(`${base}audio/manifest.json`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((m) => {
+      clips = new Set(Object.keys(m?.clips ?? {}));
+    })
+    .catch(() => {
+      clips = new Set();
+    });
+}
+
+function robotVoice(text: string) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-GB';
+  u.lang = 'en-US';
   u.rate = 0.85;
   window.speechSynthesis.speak(u);
+}
+
+export function speak(text: string) {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  player?.pause();
+  const key = audioKey(text);
+  if (clips?.has(key)) {
+    player = new Audio(`${base}audio/${key}.mp3`);
+    player.play().catch(() => robotVoice(text));
+    return;
+  }
+  robotVoice(text);
 }
 
 export function SpeakButton({ text, label }: { text: string; label?: string }) {
