@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 470" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2a33"/><stop offset="0.7" stop-color="#2f5d7c"/><stop offset="1" stop-color="#4a83a6"/>
+    </linearGradient>
+    <pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="none" stroke="#ffffff" stroke-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="1216" height="470" fill="url(#sky)"/>
+  <rect width="1216" height="470" fill="url(#tile)"/>
+  <!-- moon and stars -->
+  <circle cx="930" cy="92" r="48" fill="#f6e7b8"/>
+  <circle cx="952" cy="82" r="44" fill="#243642"/>
+  <g fill="#f6e7b8">
+    <circle cx="760" cy="60" r="2.5"/><circle cx="1090" cy="44" r="2"/><circle cx="1150" cy="130" r="2.5"/><circle cx="700" cy="140" r="2"/><circle cx="1040" cy="170" r="1.8"/>
+  </g>
+  <!-- far skyline: domes and a minaret -->
+  <g fill="#27465e">
+    <rect x="560" y="300" width="90" height="170"/><path d="M560 300a45 45 0 0 1 90 0z"/>
+    <rect x="700" y="250" width="22" height="220"/><path d="M700 250l11-34 11 34z"/><rect x="696" y="244" width="30" height="8"/>
+    <rect x="1070" y="290" width="120" height="180"/><path d="M1070 290a60 60 0 0 1 120 0z"/>
+  </g>
+  <!-- near buildings -->
+  <rect x="760" y="270" width="120" height="200" fill="#e8dcc3"/>
+  <rect x="1000" y="290" width="130" height="180" fill="#e0d3b8"/>
+  <g fill="#2f5d7c"><path d="M790 350v-36a14 14 0 0 1 28 0v36z"/><path d="M1035 370v-34a14 14 0 0 1 28 0v34z"/></g>
+  <!-- the bookshop: arched door, shelves, sign -->
+  <rect x="860" y="240" width="160" height="230" fill="#f3ead6"/>
+  <rect x="852" y="228" width="176" height="20" rx="4" fill="#8a5a2b"/>
+  <rect x="876" y="262" width="128" height="40" rx="8" fill="#1f2a33"/>
+  <text x="940" y="291" text-anchor="middle" font-size="26" fill="#f6e7b8" font-family="'Noto Naskh Arabic', serif" direction="rtl">مكتبة القمر</text>
+  <path d="M884 470V372a28 28 0 0 1 56 0v98z" fill="#2f5d7c"/>
+  <circle cx="926" cy="420" r="3" fill="#f6e7b8"/>
+  <rect x="954" y="330" width="52" height="60" rx="6" fill="#243642"/>
+  <g>
+    <rect x="958" y="338" width="8" height="22" fill="#d9a441"/><rect x="968" y="340" width="7" height="20" fill="#b3362c"/><rect x="977" y="336" width="9" height="24" fill="#4a83a6"/><rect x="988" y="341" width="7" height="19" fill="#5a7d4a"/>
+    <rect x="958" y="366" width="9" height="20" fill="#7a4a7d"/><rect x="969" y="368" width="8" height="18" fill="#d9a441"/><rect x="979" y="364" width="9" height="22" fill="#f3ead6"/>
+  </g>
+  <!-- lantern -->
+  <line x1="850" y1="248" x2="850" y2="280" stroke="#8a5a2b" stroke-width="3"/>
+  <path d="M840 280h20l-4 28h-12z" fill="#d9a441"/><circle cx="850" cy="294" r="26" fill="#f6e7b8" opacity="0.18"/>
+  <!-- parrot Zaytun on the sign -->
+  <ellipse cx="1000" cy="214" rx="11" ry="15" fill="#5a9a4a"/><circle cx="1000" cy="196" r="8" fill="#5a9a4a"/><path d="M1006 196l9 3-9 4z" fill="#d9a441"/><circle cx="1002" cy="195" r="1.6" fill="#1f2a33"/>
+  <!-- street -->
+  <rect y="458" width="1216" height="12" fill="#1f2a33" opacity="0.5"/>
+</svg>

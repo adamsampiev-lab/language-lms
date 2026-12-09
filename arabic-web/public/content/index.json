@@ -1,0 +1,98 @@
+{
+ "units": [
+  {
+   "level": "a1",
+   "unit": 0,
+   "title": {
+    "en": "The alphabet",
+    "ru": "Алфавит",
+    "ar": "الحُرُوف"
+   },
+   "summary": {
+    "en": "Start here: the 28 letters, how they join, and the vowel marks. Then go on to Unit 1.",
+    "ru": "Начните здесь: 28 букв, как они соединяются, и огласовки. Затем переходите к разделу 1."
+   },
+   "canDo": [
+    {
+     "en": "I can name and recognise the 28 letters.",
+     "ru": "Я знаю и узнаю 28 букв."
+    },
+    {
+     "en": "I can read short words with vowel marks.",
+     "ru": "Я читаю короткие слова с огласовками."
+    },
+    {
+     "en": "I know which letters do not join forward.",
+     "ru": "Я знаю, какие буквы не соединяются вперёд."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "The Arabic alphabet",
+      "ru": "Арабский алфавит",
+      "ar": "الحُرُوفُ العَرَبِيَّةُ"
+     },
+     "minutes": 60
+    }
+   ]
+  },
+  {
+   "level": "a1",
+   "unit": 1,
+   "title": {
+    "en": "Ahlan wa-sahlan",
+    "ru": "Добро пожаловать",
+    "ar": "أَهْلًا وَسَهْلًا"
+   },
+   "summary": {
+    "en": "Greetings, names, countries and nationalities at Moon Bookshop.",
+    "ru": "Приветствия, имена, страны и национальности в книжном «Луна»."
+   },
+   "canDo": [
+    {
+     "en": "I can greet people and reply.",
+     "ru": "Я умею здороваться и отвечать на приветствие."
+    },
+    {
+     "en": "I can say and ask a name.",
+     "ru": "Я умею назвать имя и спросить имя."
+    },
+    {
+     "en": "I can say where I am from.",
+     "ru": "Я умею сказать, откуда я."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "Greetings and names",
+      "ru": "Приветствия и имена",
+      "ar": "التَّحِيَّةُ وَالْأَسْمَاءُ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Where are you from?",
+      "ru": "Откуда вы?",
+      "ar": "مِنْ أَيْنَ أَنْتَ؟"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Who is this? Yes/no questions",
+      "ru": "Кто это? Вопросы «да/нет»",
+      "ar": "مَنْ هٰذَا؟ هَلْ…؟"
+     },
+     "minutes": 45
+    }
+   ]
+  }
+ ]
+}

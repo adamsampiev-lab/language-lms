@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "Ahlan wa-sahlan",
+  "ru": "Добро пожаловать",
+  "ar": "أَهْلًا وَسَهْلًا"
+ },
+ "summary": {
+  "en": "Greetings, names, countries and nationalities at Moon Bookshop.",
+  "ru": "Приветствия, имена, страны и национальности в книжном «Луна»."
+ },
+ "canDo": [
+  {
+   "en": "I can greet people and reply.",
+   "ru": "Я умею здороваться и отвечать на приветствие."
+  },
+  {
+   "en": "I can say and ask a name.",
+   "ru": "Я умею назвать имя и спросить имя."
+  },
+  {
+   "en": "I can say where I am from.",
+   "ru": "Я умею сказать, откуда я."
+  }
+ ]
+}

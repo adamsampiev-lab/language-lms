@@ -1,0 +1,698 @@
+{
+ "id": "a1-u01-c03",
+ "title": {
+  "en": "Who is this? Yes/no questions",
+  "ru": "Кто это? Вопросы «да/нет»",
+  "ar": "مَنْ هٰذَا؟ هَلْ…؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "هَلْ questions; pronouns",
+   "ru": "Вопросы с هَلْ; местоимения"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Point at a person or a picture and say who it is, in your language. How do you ask a question that has the answer yes or no?",
+     "ru": "Покажите на человека или картинку и скажите, кто это. Как в вашем языке задают вопрос с ответом «да» или «нет»?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "هٰذَا",
+     "tl": {
+      "en": "hādhā",
+      "ru": "хаза"
+     },
+     "en": "this (m); this is",
+     "ru": "это (м.р.)"
+    },
+    {
+     "ar": "هٰذِهِ",
+     "tl": {
+      "en": "hādhihi",
+      "ru": "хазихи"
+     },
+     "en": "this (f); this is",
+     "ru": "это (ж.р.)"
+    },
+    {
+     "ar": "مَنْ؟",
+     "tl": {
+      "en": "man?",
+      "ru": "ман?"
+     },
+     "en": "who?",
+     "ru": "кто?"
+    },
+    {
+     "ar": "هَلْ",
+     "tl": {
+      "en": "hal",
+      "ru": "хал"
+     },
+     "en": "question word for yes/no questions",
+     "ru": "вопросительная частица (да/нет)"
+    },
+    {
+     "ar": "أَنْتَ",
+     "tl": {
+      "en": "anta",
+      "ru": "анта"
+     },
+     "en": "you (m)",
+     "ru": "ты (м.р.)"
+    },
+    {
+     "ar": "أَنْتِ",
+     "tl": {
+      "en": "anti",
+      "ru": "анти"
+     },
+     "en": "you (f)",
+     "ru": "ты (ж.р.)"
+    },
+    {
+     "ar": "هُوَ",
+     "tl": {
+      "en": "huwa",
+      "ru": "хува"
+     },
+     "en": "he",
+     "ru": "он"
+    },
+    {
+     "ar": "هِيَ",
+     "tl": {
+      "en": "hiya",
+      "ru": "хия"
+     },
+     "en": "she",
+     "ru": "она"
+    },
+    {
+     "ar": "طَالِبٌ",
+     "tl": {
+      "en": "ṭālibun",
+      "ru": "талибун"
+     },
+     "en": "student (man)",
+     "ru": "студент"
+    },
+    {
+     "ar": "طَالِبَةٌ",
+     "tl": {
+      "en": "ṭālibatun",
+      "ru": "талибатун"
+     },
+     "en": "student (woman)",
+     "ru": "студентка"
+    },
+    {
+     "ar": "مُعَلِّمٌ",
+     "tl": {
+      "en": "muʿallimun",
+      "ru": "муʿаллимун"
+     },
+     "en": "teacher (man)",
+     "ru": "учитель"
+    },
+    {
+     "ar": "مُعَلِّمَةٌ",
+     "tl": {
+      "en": "muʿallimatun",
+      "ru": "муʿаллиматун"
+     },
+     "en": "teacher (woman)",
+     "ru": "учительница"
+    },
+    {
+     "ar": "صَدِيقٌ",
+     "tl": {
+      "en": "ṣadīqun",
+      "ru": "садикун"
+     },
+     "en": "friend (man)",
+     "ru": "друг"
+    },
+    {
+     "ar": "صَدِيقَةٌ",
+     "tl": {
+      "en": "ṣadīqatun",
+      "ru": "садикатун"
+     },
+     "en": "friend (woman)",
+     "ru": "подруга"
+    },
+    {
+     "ar": "أَخِي",
+     "tl": {
+      "en": "akhī",
+      "ru": "ахи"
+     },
+     "en": "my brother",
+     "ru": "мой брат"
+    },
+    {
+     "ar": "لَيْسَ",
+     "tl": {
+      "en": "laysa",
+      "ru": "лейса"
+     },
+     "en": "is not",
+     "ru": "не является"
+    },
+    {
+     "ar": "أَيْضًا",
+     "tl": {
+      "en": "ayḍan",
+      "ru": "ейдан"
+     },
+     "en": "also, too",
+     "ru": "тоже, также"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "A photo wall in the bookshop. Daniel asks Layla who is in the pictures.",
+    "ru": "Стена с фотографиями в книжном. Дэниел спрашивает Лейлу, кто на снимках."
+   },
+   "lines": [
+    {
+     "ar": "مَنْ هٰذَا يَا لَيْلَى؟",
+     "tl": {
+      "en": "man hādhā yā laylā?",
+      "ru": "ман хаза я лейла?"
+     },
+     "en": "Who is this, Layla?",
+     "ru": "Кто это, Лейла?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "هٰذَا كَرِيم. هُوَ أَخِي.",
+     "tl": {
+      "en": "hādhā karīm. huwa akhī.",
+      "ru": "хаза карим. хува ахи."
+     },
+     "en": "This is Karim. He is my brother.",
+     "ru": "Это Карим. Он мой брат.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "هَلْ هُوَ طَالِبٌ؟",
+     "tl": {
+      "en": "hal huwa ṭālibun?",
+      "ru": "хал хува талибун?"
+     },
+     "en": "Is he a student?",
+     "ru": "Он студент?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "نَعَمْ، هُوَ طَالِبٌ. وَمَنْ هٰذِهِ؟ هٰذِهِ أُمُّ يُوسُف.",
+     "tl": {
+      "en": "naʿam, huwa ṭālibun. wa-man hādhihi? hādhihi ummu yūsuf.",
+      "ru": "наʿам, хува талибун. ва-ман хазихи? хазихи умму юсуф."
+     },
+     "en": "Yes, he is a student. And who is this? This is Umm Yusuf.",
+     "ru": "Да, он студент. А кто это? Это Умм Юсеф.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "هَلْ هِيَ مُعَلِّمَةٌ؟",
+     "tl": {
+      "en": "hal hiya muʿallimatun?",
+      "ru": "хал хия муʿаллиматун?"
+     },
+     "en": "Is she a teacher?",
+     "ru": "Она учительница?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "لَا، لَيْسَتْ مُعَلِّمَةً. هِيَ صَدِيقَتِي.",
+     "tl": {
+      "en": "lā, laysat muʿallimatan. hiya ṣadīqatī.",
+      "ru": "ла, лейсат муʿаллиматан. хия садикати."
+     },
+     "en": "No, she is not a teacher. She is my friend.",
+     "ru": "Нет, она не учительница. Она моя подруга.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أَهْلًا! أَهْلًا!",
+     "tl": {
+      "en": "ahlan! ahlan!",
+      "ru": "ахлан! ахлан!"
+     },
+     "en": "Hi! Hi!",
+     "ru": "Привет! Привет!",
+     "speaker": "zaytun"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Yes/no questions with هَلْ",
+      "ru": "Вопросы «да/нет» с هَلْ"
+     },
+     "explanation": {
+      "en": "Put «hal» at the start of a statement and it becomes a question; nothing else changes. Answer «naʿam» (yes) or «lā» (no).",
+      "ru": "Поставьте «халь» в начало утверждения — получится вопрос; больше ничего не меняется. Ответ: «наʿам» (да) или «ля» (нет)."
+     },
+     "examples": [
+      {
+       "ar": "هَلْ أَنْتَ طَالِبٌ؟",
+       "tl": {
+        "en": "hal anta ṭālibun?",
+        "ru": "хал анта талибун?"
+       },
+       "en": "Are you a student? (to a man)",
+       "ru": "Ты студент?"
+      },
+      {
+       "ar": "نَعَمْ، أَنَا طَالِبٌ.",
+       "tl": {
+        "en": "naʿam, anā ṭālibun.",
+        "ru": "наʿам, ана талибун."
+       },
+       "en": "Yes, I am a student.",
+       "ru": "Да, я студент."
+      },
+      {
+       "ar": "لَا، أَنَا مُعَلِّمٌ.",
+       "tl": {
+        "en": "lā, anā muʿallimun.",
+        "ru": "ла, ана муʿаллимун."
+       },
+       "en": "No, I am a teacher.",
+       "ru": "Нет, я учитель."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Pronouns: I, you, he, she",
+      "ru": "Местоимения: я, ты, он, она"
+     },
+     "explanation": {
+      "en": "Arabic has separate words for “you” to a man and to a woman, like the endings you met in «mā smuka / mā smuki».",
+      "ru": "Для «ты» к мужчине и к женщине — разные слова, как и окончания, которые вы видели в «ма смука / ма смуки»."
+     },
+     "table": [
+      [
+       {
+        "en": "English",
+        "ru": "По-русски",
+        "ar": "الْإِنْجِلِيزِيَّة"
+       },
+       {
+        "en": "Arabic",
+        "ru": "По-арабски",
+        "ar": "الْعَرَبِيَّة"
+       }
+      ],
+      [
+       {
+        "en": "I",
+        "ru": "я"
+       },
+       "أَنَا"
+      ],
+      [
+       {
+        "en": "you (m)",
+        "ru": "ты (м.р.)"
+       },
+       "أَنْتَ"
+      ],
+      [
+       {
+        "en": "you (f)",
+        "ru": "ты (ж.р.)"
+       },
+       "أَنْتِ"
+      ],
+      [
+       {
+        "en": "he",
+        "ru": "он"
+       },
+       "هُوَ"
+      ],
+      [
+       {
+        "en": "she",
+        "ru": "она"
+       },
+       "هِيَ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "هُوَ مُعَلِّمٌ.",
+       "tl": {
+        "en": "huwa muʿallimun.",
+        "ru": "хува муʿаллимун."
+       },
+       "en": "He is a teacher.",
+       "ru": "Он учитель."
+      },
+      {
+       "ar": "هِيَ طَالِبَةٌ.",
+       "tl": {
+        "en": "hiya ṭālibatun.",
+        "ru": "хия талибатун."
+       },
+       "en": "She is a student.",
+       "ru": "Она студентка."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose a correct answer for a student (man).",
+      "ru": "Выберите ответ для студента.",
+      "ar": "هَلْ أَنْتَ طَالِبٌ؟"
+     },
+     "options": [
+      "نَعَمْ، أَنَا طَالِبٌ.",
+      "نَعَمْ، أَنَا طَالِبَةٌ.",
+      "مَعَ السَّلَامَةِ."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which word means “she”?",
+      "ru": "Какое слово значит «она»?"
+     },
+     "options": [
+      "هُوَ",
+      "هِيَ",
+      "أَنَا"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which word do you use for a woman who teaches?",
+      "ru": "Какое слово — женщина-учитель?"
+     },
+     "options": [
+      "مُعَلِّمٌ",
+      "مُعَلِّمَةٌ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “Is she a student?”",
+      "ru": "Составьте: «Она студентка?»"
+     },
+     "words": [
+      "طَالِبَةٌ",
+      "هِيَ",
+      "هَلْ"
+     ],
+     "answer": "هَلْ هِيَ طَالِبَةٌ"
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “He is my friend.”",
+      "ru": "Составьте: «Он мой друг»."
+     },
+     "words": [
+      "صَدِيقِي",
+      "هُوَ"
+     ],
+     "answer": "هُوَ صَدِيقِي"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the missing word: “___ he a teacher?”",
+      "ru": "Впишите слово: «___ он учитель?»"
+     },
+     "answer": [
+      "هَلْ"
+     ],
+     "after": "هُوَ مُعَلِّمٌ؟"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "أُمُّ يُوسُف مُعَلِّمَةٌ.",
+      "en": "Umm Yusuf is a teacher.",
+      "ru": "Умм Юсеф учительница."
+     },
+     "answer": false
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "كَرِيم أَخُو لَيْلَى.",
+      "en": "Karim is Layla’s brother.",
+      "ru": "Карим — брат Лейлы."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "هٰذِهِ لَيْلَى. هِيَ مُعَلِّمَةٌ. هٰذَا كَرِيم. هُوَ طَالِبٌ. هَلْ أَنْتَ طَالِبٌ؟ نَعَمْ، أَنَا طَالِبٌ أَيْضًا."
+   },
+   "tl": {
+    "en": "hādhihi laylā. hiya muʿallimatun. hādhā karīm. huwa ṭālibun. hal anta ṭālibun? naʿam, anā ṭālibun ayḍan.",
+    "ru": "хазихи лейла. хия муʿаллиматун. хаза карим. хува талибун. хал анта талибун? наʿам, ана талибун ейдан."
+   },
+   "translation": {
+    "en": "This is Layla. She is a teacher. This is Karim. He is a student. Are you a student? Yes, I am a student too.",
+    "ru": "Это Лейла. Она учительница. Это Карим. Он студент. Ты студент? Да, я тоже студент."
+   },
+   "glossary": [
+    {
+     "ar": "أَيْضًا",
+     "tl": {
+      "en": "ayḍan",
+      "ru": "ейдан"
+     },
+     "en": "also, too",
+     "ru": "тоже"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "لَيْلَى طَالِبَةٌ.",
+      "en": "Layla is a student.",
+      "ru": "Лейла студентка."
+     },
+     "answer": false
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "كَرِيم طَالِبٌ.",
+      "en": "Karim is a student.",
+      "ru": "Карим студент."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Questions",
+      "ru": "Вопросы",
+      "ar": "أَسْئِلَة"
+     },
+     "transcript": {
+      "ar": "هَلْ أَنْتِ مُعَلِّمَةٌ؟ لَا، أَنَا طَالِبَةٌ. وَهَلْ هُوَ مُعَلِّمٌ؟ نَعَمْ، هُوَ مُعَلِّمٌ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Is the woman a teacher?",
+        "ru": "Женщина — учительница?"
+       },
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Is he a teacher?",
+        "ru": "Он учитель?"
+       },
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Speaking",
+    "ru": "Говорение",
+    "ar": "مُحَادَثَة"
+   },
+   "task": {
+    "en": "Answer each question aloud, then tap to compare with a model answer.",
+    "ru": "Ответьте на каждый вопрос вслух, затем нажмите, чтобы сравнить с образцом."
+   },
+   "turns": [
+    {
+     "ar": "مَا اسْمُكَ؟",
+     "tl": {
+      "en": "mā smuka?",
+      "ru": "ма смука?"
+     },
+     "en": "What is your name?",
+     "ru": "Как тебя зовут?",
+     "speaker": "layla",
+     "modelAnswer": "اِسْمِي آنَّا."
+    },
+    {
+     "ar": "مِنْ أَيْنَ أَنْتَ؟",
+     "tl": {
+      "en": "min ayna anta?",
+      "ru": "мин ейна анта?"
+     },
+     "en": "Where are you from?",
+     "ru": "Откуда ты?",
+     "speaker": "layla",
+     "modelAnswer": "أَنَا مِنْ رُوسِيَا."
+    },
+    {
+     "ar": "هَلْ أَنْتَ طَالِبٌ؟",
+     "tl": {
+      "en": "hal anta ṭālibun?",
+      "ru": "хал анта талибун?"
+     },
+     "en": "Are you a student?",
+     "ru": "Ты студент?",
+     "speaker": "layla",
+     "modelAnswer": "نَعَمْ، أَنَا طَالِبٌ."
+    }
+   ]
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Game",
+    "ru": "Игра",
+    "ar": "لُعْبَة"
+   },
+   "pairs": [
+    [
+     "هُوَ",
+     "he"
+    ],
+    [
+     "هِيَ",
+     "she"
+    ],
+    [
+     "أَنَا",
+     "I"
+    ],
+    [
+     "مَنْ",
+     "who"
+    ],
+    [
+     "هَلْ",
+     "yes/no question word"
+    ],
+    [
+     "أَيْضًا",
+     "also"
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write four sentences about yourself and a friend: names, countries and who is a student or a teacher. Send a photo of your notebook or record yourself reading them.",
+    "ru": "Напишите четыре предложения о себе и друге: имена, страны, кто студент или учитель. Отправьте фото тетради или запись, как вы их читаете."
+   }
+  }
+ ]
+}
