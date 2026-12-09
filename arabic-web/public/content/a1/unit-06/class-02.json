@@ -1,0 +1,374 @@
+{
+ "id": "a1-u06-c02",
+ "title": {
+  "en": "What time is it?",
+  "ru": "Который час?",
+  "ar": "مَا السَّاعَةُ؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Telling the time",
+   "ru": "Время"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What time do you usually have lunch? Say the hour in your language.",
+     "ru": "Во сколько вы обычно обедаете? Назовите час."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "السَّاعَةُ",
+     "tl": {
+      "en": "as-sāʿatu",
+      "ru": "ас-саʿату"
+     },
+     "en": "hour; clock",
+     "ru": "час; часы"
+    },
+    {
+     "ar": "مَا السَّاعَةُ؟",
+     "tl": {
+      "en": "mā s-sāʿatu?",
+      "ru": "ма с-саʿату?"
+     },
+     "en": "what time is it?",
+     "ru": "который час?"
+    },
+    {
+     "ar": "الْوَاحِدَةُ",
+     "tl": {
+      "en": "al-wāḥidatu",
+      "ru": "ал-вахидату"
+     },
+     "en": "one o’clock",
+     "ru": "час"
+    },
+    {
+     "ar": "الثَّانِيَةُ",
+     "tl": {
+      "en": "ath-thāniyatu",
+      "ru": "ас-санияту"
+     },
+     "en": "two o’clock",
+     "ru": "два часа"
+    },
+    {
+     "ar": "الثَّالِثَةُ",
+     "tl": {
+      "en": "ath-thālithatu",
+      "ru": "ас-салисату"
+     },
+     "en": "three o’clock",
+     "ru": "три часа"
+    },
+    {
+     "ar": "الرَّابِعَةُ",
+     "tl": {
+      "en": "ar-rābiʿatu",
+      "ru": "ар-рабиʿату"
+     },
+     "en": "four o’clock",
+     "ru": "четыре часа"
+    },
+    {
+     "ar": "الْخَامِسَةُ",
+     "tl": {
+      "en": "al-khāmisatu",
+      "ru": "ал-хамисату"
+     },
+     "en": "five o’clock",
+     "ru": "пять часов"
+    },
+    {
+     "ar": "السَّادِسَةُ",
+     "tl": {
+      "en": "as-sādisatu",
+      "ru": "ас-садисату"
+     },
+     "en": "six o’clock",
+     "ru": "шесть часов"
+    },
+    {
+     "ar": "السَّابِعَةُ",
+     "tl": {
+      "en": "as-sābiʿatu",
+      "ru": "ас-сабиʿату"
+     },
+     "en": "seven o’clock",
+     "ru": "семь часов"
+    },
+    {
+     "ar": "الثَّامِنَةُ",
+     "tl": {
+      "en": "ath-thāminatu",
+      "ru": "ас-саминату"
+     },
+     "en": "eight o’clock",
+     "ru": "восемь часов"
+    },
+    {
+     "ar": "وَالنِّصْفُ",
+     "tl": {
+      "en": "wa-n-niṣfu",
+      "ru": "ва-н-нисфу"
+     },
+     "en": "and a half",
+     "ru": "с половиной"
+    },
+    {
+     "ar": "وَالرُّبْعُ",
+     "tl": {
+      "en": "wa-r-rubʿu",
+      "ru": "ва-р-рубʿу"
+     },
+     "en": "and a quarter",
+     "ru": "и четверть"
+    },
+    {
+     "ar": "صَبَاحًا",
+     "tl": {
+      "en": "ṣabāḥan",
+      "ru": "сабахан"
+     },
+     "en": "in the morning",
+     "ru": "утра"
+    },
+    {
+     "ar": "مَسَاءً",
+     "tl": {
+      "en": "masāʾan",
+      "ru": "масаʼан"
+     },
+     "en": "in the evening",
+     "ru": "вечера"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Karim and Daniel arrange to meet.",
+    "ru": "Карим и Дэниел договариваются о встрече."
+   },
+   "lines": [
+    {
+     "ar": "مَا السَّاعَةُ الْآنَ يَا كَرِيم؟",
+     "tl": {
+      "en": "mā s-sāʿatu l-āna yā karīm?",
+      "ru": "ма с-саʿату л-ана я карим?"
+     },
+     "en": "What time is it now, Karim?",
+     "ru": "Который сейчас час, Карим?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "السَّاعَةُ الثَّامِنَةُ وَالنِّصْفُ.",
+     "tl": {
+      "en": "as-sāʿatu th-thāminatu wa-n-niṣfu.",
+      "ru": "ас-саʿату с-саминату ва-н-нисфу."
+     },
+     "en": "It is half past eight.",
+     "ru": "Половина девятого.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "مَتَى نَلْتَقِي؟",
+     "tl": {
+      "en": "matā naltaqī?",
+      "ru": "мата налтаки?"
+     },
+     "en": "When shall we meet?",
+     "ru": "Когда встретимся?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "السَّاعَةَ الرَّابِعَةَ مَسَاءً فِي الْمَقْهَى.",
+     "tl": {
+      "en": "as-sāʿata r-rābiʿata masāʾan fī l-maqhā.",
+      "ru": "ас-саʿата р-рабиʿата масаʼан фи л-макха."
+     },
+     "en": "At four in the afternoon at the café.",
+     "ru": "В четыре часа дня в кафе.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "مُمْتَاز! إِلَى اللِّقَاءِ.",
+     "tl": {
+      "en": "mumtāz! ilā l-liqāʾi.",
+      "ru": "мумтаз! ила л-ликаʼи."
+     },
+     "en": "Excellent! See you.",
+     "ru": "Отлично! До встречи.",
+     "speaker": "daniel"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Telling the time",
+      "ru": "Как назвать время"
+     },
+     "explanation": {
+      "en": "Use «as-sāʿatu» + the ordinal as a woman’s adjective: «as-sāʿatu th-thāminatu» (eight o’clock). Add «wa-n-niṣfu» (half) or «wa-r-rubʿu» (quarter). For “at” a time, the hour takes «-an»: «as-sāʿata r-rābiʿata».",
+      "ru": "Используйте «ас-саату» + порядковое число в женском роде: «ас-саату с-саминату» (восемь часов). Добавьте «ва-н-нисфу» (половина) или «ва-р-рубъу» (четверть). «В» определённое время: час получает «-а» («ас-саата р-рабиъата»)."
+     },
+     "examples": [
+      {
+       "ar": "السَّاعَةُ الْوَاحِدَةُ.",
+       "tl": {
+        "en": "as-sāʿatu l-wāḥidatu.",
+        "ru": "ас-саʿату л-вахидату."
+       },
+       "en": "It is one o’clock.",
+       "ru": "Час дня."
+      },
+      {
+       "ar": "السَّاعَةُ السَّادِسَةُ وَالرُّبْعُ.",
+       "tl": {
+        "en": "as-sāʿatu s-sādisatu wa-r-rubʿu.",
+        "ru": "ас-саʿату с-садисату ва-р-рубʿу."
+       },
+       "en": "It is a quarter past six.",
+       "ru": "Четверть седьмого."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «as-sāʿatu l-khāmisatu»?",
+      "ru": "Что такое «ас-саату ль-хамисату»?"
+     },
+     "options": [
+      "five o’clock",
+      "six o’clock",
+      "three o’clock"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “half past seven”?",
+      "ru": "Как сказать «половина восьмого»?"
+     },
+     "options": [
+      "السَّاعَةُ السَّابِعَةُ وَالنِّصْفُ",
+      "السَّاعَةُ الثَّامِنَةُ وَالرُّبْعُ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “What time is it?”",
+      "ru": "Составьте: «Который час?»"
+     },
+     "words": [
+      "السَّاعَةُ؟",
+      "مَا"
+     ],
+     "answer": "مَا السَّاعَةُ؟"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "السَّاعَةُ الثَّانِيَةُ يَعْنِي: two o’clock.",
+      "en": "«as-sāʿatu th-thāniyatu» is two o’clock.",
+      "ru": "«ас-саату с-санийату» — два часа."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "What time is it?",
+      "ru": "Который час?",
+      "ar": "مَا السَّاعَةُ؟"
+     },
+     "transcript": {
+      "ar": "السَّاعَةُ الْآنَ السَّابِعَةُ وَالنِّصْفُ. أَسْتَيْقِظُ فِي السَّاعَةِ السَّادِسَةِ، وَأَذْهَبُ إِلَى الْعَمَلِ فِي السَّاعَةِ الثَّامِنَةِ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "When does he go to work?",
+        "ru": "Когда он идёт на работу?"
+       },
+       "options": [
+        "at eight",
+        "at seven",
+        "at six"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write your daily schedule with five times: «as-sāʿatu …» and an activity.",
+    "ru": "Напишите ваш распорядок дня с пятью временами: «ас-саату …» и дело."
+   }
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+{
+ "id": "a2-u08-c01",
+ "title": {
+  "en": "An invitation",
+  "ru": "Приглашение",
+  "ar": "دَعْوَةٌ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Invitations",
+   "ru": "Приглашения"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "How do you invite a friend to dinner in your language? And how do you refuse politely?",
+     "ru": "Как вы приглашаете друга на ужин? И как вежливо отказываетесь?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "دَعْوَةٌ",
+     "tl": {
+      "en": "daʿwatun",
+      "ru": "даʿватун"
+     },
+     "en": "invitation",
+     "ru": "приглашение"
+    },
+    {
+     "ar": "أَدْعُوكَ",
+     "tl": {
+      "en": "adʿūka",
+      "ru": "адʿука"
+     },
+     "en": "I invite you (m)",
+     "ru": "я приглашаю тебя"
+    },
+    {
+     "ar": "حَفْلَةٌ",
+     "tl": {
+      "en": "ḥaflatun",
+      "ru": "хафлатун"
+     },
+     "en": "party",
+     "ru": "вечеринка"
+    },
+    {
+     "ar": "عَشَاءٌ",
+     "tl": {
+      "en": "ʿashāʾun",
+      "ru": "ʿашаʼун"
+     },
+     "en": "dinner",
+     "ru": "ужин"
+    },
+    {
+     "ar": "تَعَالَ",
+     "tl": {
+      "en": "taʿāla",
+      "ru": "таʿала"
+     },
+     "en": "come! (to a man)",
+     "ru": "приходи!"
+    },
+    {
+     "ar": "بِكُلِّ سُرُورٍ",
+     "tl": {
+      "en": "bi-kulli surūrin",
+      "ru": "би-кулли сурурин"
+     },
+     "en": "with pleasure",
+     "ru": "с удовольствием"
+    },
+    {
+     "ar": "لِلْأَسَفِ",
+     "tl": {
+      "en": "lil-asafi",
+      "ru": "лил-асафи"
+     },
+     "en": "unfortunately",
+     "ru": "к сожалению"
+    },
+    {
+     "ar": "مَشْغُولٌ",
+     "tl": {
+      "en": "mashghūlun",
+      "ru": "машгулун"
+     },
+     "en": "busy",
+     "ru": "занят"
+    },
+    {
+     "ar": "مَعْذِرَةً",
+     "tl": {
+      "en": "maʿdhiratan",
+      "ru": "маʿзиратан"
+     },
+     "en": "sorry, excuse me",
+     "ru": "извините"
+    },
+    {
+     "ar": "يَوْمُ مِيلَادٍ",
+     "tl": {
+      "en": "yawmu mīlādin",
+      "ru": "яуму миладин"
+     },
+     "en": "birthday",
+     "ru": "день рождения"
+    },
+    {
+     "ar": "مُنَاسَبَةٌ",
+     "tl": {
+      "en": "munāsabatun",
+      "ru": "мунасабатун"
+     },
+     "en": "occasion",
+     "ru": "случай, повод"
+    },
+    {
+     "ar": "أَرَاكَ",
+     "tl": {
+      "en": "arāka",
+      "ru": "арака"
+     },
+     "en": "I will see you",
+     "ru": "увижу тебя"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Layla invites Anna to dinner.",
+    "ru": "Лейла приглашает Анну на ужин."
+   },
+   "lines": [
+    {
+     "ar": "أَدْعُوكِ إِلَى عَشَاءٍ يَوْمَ الْجُمُعَةِ.",
+     "tl": {
+      "en": "adʿūki ilā ʿashāʾin yawma l-jumuʿati.",
+      "ru": "адʿуки ила ʿашаʼин яума л-джумуʿати."
+     },
+     "en": "I invite you to dinner on Friday.",
+     "ru": "Приглашаю тебя на ужин в пятницу.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "بِكُلِّ سُرُورٍ! فِي أَيِّ سَاعَةٍ؟",
+     "tl": {
+      "en": "bi-kulli surūrin! fī ayyi sāʿatin?",
+      "ru": "би-кулли сурурин! фи еййи саʿатин?"
+     },
+     "en": "With pleasure! At what time?",
+     "ru": "С удовольствием! В котором часу?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "فِي السَّاعَةِ السَّابِعَةِ مَسَاءً.",
+     "tl": {
+      "en": "fī s-sāʿati s-sābiʿati masāʾan.",
+      "ru": "фи с-саʿати с-сабиʿати масаʼан."
+     },
+     "en": "At seven in the evening.",
+     "ru": "В семь вечера.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "رَائِعٌ. هَلْ آخُذُ شَيْئًا مَعِي؟",
+     "tl": {
+      "en": "rāʾiʿun. hal ākhudhu shayʾan maʿī?",
+      "ru": "раʼиʿун. хал ахузу шейʼан маʿи?"
+     },
+     "en": "Great. Shall I bring something?",
+     "ru": "Здорово. Мне что-нибудь принести?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "لَا، فَقَطْ تَعَالَيْ!",
+     "tl": {
+      "en": "lā, faqaṭ taʿālay!",
+      "ru": "ла, факат таʿалей!"
+     },
+     "en": "No, just come!",
+     "ru": "Нет, просто приходи!",
+     "speaker": "layla"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Accepting and refusing politely",
+      "ru": "Принять и отказаться вежливо"
+     },
+     "explanation": {
+      "en": "Accept: «bi-kulli surūrin», «shukran, sa-aḥḍuru» (I will come). Refuse politely: «lil-asafi, anā mashghūlun» (unfortunately I am busy), «maʿdhiratan, lā astaṭīʿu» (sorry, I cannot).",
+      "ru": "Принять: «би-кулли сурурин», «шукран, са-ахдуру» («я приду»). Вежливо отказать: «лиль-асафи, ана машгулун» («к сожалению, я занят»), «маʿзиратан, ля астатиʿу» («извините, не могу»)."
+     },
+     "examples": [
+      {
+       "ar": "شُكْرًا، سَأَحْضُرُ.",
+       "tl": {
+        "en": "shukran, sa-aḥḍuru.",
+        "ru": "шукран, са-ахдуру."
+       },
+       "en": "Thank you, I will come.",
+       "ru": "Спасибо, я приду."
+      },
+      {
+       "ar": "لِلْأَسَفِ، لَا أَسْتَطِيعُ.",
+       "tl": {
+        "en": "lil-asafi, lā astaṭīʿu.",
+        "ru": "лил-асафи, ла астатиʿу."
+       },
+       "en": "Unfortunately I cannot.",
+       "ru": "К сожалению, не могу."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which is polite refusal?",
+      "ru": "Что — вежливый отказ?"
+     },
+     "options": [
+      "لِلْأَسَفِ، لَا أَسْتَطِيعُ",
+      "بِكُلِّ سُرُورٍ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «daʿwatun»?",
+      "ru": "Что такое «даʿватун»?"
+     },
+     "options": [
+      "invitation",
+      "party",
+      "dinner"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I invite you to dinner.”",
+      "ru": "Составьте: «Приглашаю тебя на ужин»."
+     },
+     "words": [
+      "إِلَى عَشَاءٍ",
+      "أَدْعُوكَ"
+     ],
+     "answer": "أَدْعُوكَ إِلَى عَشَاءٍ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«bi-kulli surūrin» means “with pleasure”.",
+      "en": "«bi-kulli surūrin» means “with pleasure”.",
+      "ru": "«би-кулли сурурин» — «с удовольствием»."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Speaking",
+    "ru": "Говорение",
+    "ar": "مُحَادَثَة"
+   },
+   "task": {
+    "en": "Accept an invitation, then refuse another one. Answer aloud.",
+    "ru": "Примите приглашение, затем откажитесь от другого. Ответьте вслух."
+   },
+   "turns": [
+    {
+     "ar": "أَدْعُوكَ إِلَى الْعَشَاءِ.",
+     "tl": {
+      "en": "adʿūka ilā l-ʿashāʾi.",
+      "ru": "адʿука ила л-ʿашаʼи."
+     },
+     "en": "I invite you to dinner.",
+     "ru": "Приглашаю тебя на ужин.",
+     "speaker": "layla",
+     "modelAnswer": "بِكُلِّ سُرُورٍ، شُكْرًا."
+    },
+    {
+     "ar": "هَلْ تَأْتِي غَدًا؟",
+     "tl": {
+      "en": "hal taʾtī ghadan?",
+      "ru": "хал таʼти гадан?"
+     },
+     "en": "Will you come tomorrow?",
+     "ru": "Придёшь завтра?",
+     "speaker": "layla",
+     "modelAnswer": "لِلْأَسَفِ، أَنَا مَشْغُولٌ غَدًا."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write an invitation to a birthday party and two answers (accept / refuse).",
+    "ru": "Напишите приглашение на день рождения и два ответа (принять / отказать)."
+   }
+  }
+ ]
+}

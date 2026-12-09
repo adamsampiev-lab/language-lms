@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "Work and jobs",
+  "ru": "Работа и профессии",
+  "ar": "الْعَمَلُ وَالْمِهَنُ"
+ },
+ "summary": {
+  "en": "Jobs, workplaces, the masculine sound plural, asking about work and writing a short CV.",
+  "ru": "Профессии, места работы, мужской правильный множественный, вопросы о работе и короткое резюме."
+ },
+ "canDo": [
+  {
+   "en": "I can say what I and others do for a living.",
+   "ru": "Я умею сказать, кем я и другие работаем."
+  },
+  {
+   "en": "I can use the sound plural for people.",
+   "ru": "Я умею употреблять правильное множественное число для людей."
+  },
+  {
+   "en": "I can write a short CV.",
+   "ru": "Я умею написать короткое резюме."
+  }
+ ]
+}

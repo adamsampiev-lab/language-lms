@@ -1,0 +1,325 @@
+{
+ "id": "a2-u05-c01",
+ "title": {
+  "en": "The body",
+  "ru": "Тело человека",
+  "ar": "جِسْمُ الْإِنْسَانِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Pain: عِنْدِي أَلَمٌ فِي",
+   "ru": "Боль: عِنْدِي أَلَمٌ فِي"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Touch your head, hand, foot: do you know the words in Arabic?",
+     "ru": "Коснитесь головы, руки, ноги: знаете ли вы эти слова по-арабски?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "رَأْسٌ",
+     "tl": {
+      "en": "raʾsun",
+      "ru": "раʼсун"
+     },
+     "en": "head",
+     "ru": "голова"
+    },
+    {
+     "ar": "وَجْهٌ",
+     "tl": {
+      "en": "wajhun",
+      "ru": "ваджхун"
+     },
+     "en": "face",
+     "ru": "лицо"
+    },
+    {
+     "ar": "عَيْنٌ",
+     "tl": {
+      "en": "ʿaynun",
+      "ru": "ʿейнун"
+     },
+     "en": "eye",
+     "ru": "глаз"
+    },
+    {
+     "ar": "أُذُنٌ",
+     "tl": {
+      "en": "udhunun",
+      "ru": "узунун"
+     },
+     "en": "ear",
+     "ru": "ухо"
+    },
+    {
+     "ar": "أَنْفٌ",
+     "tl": {
+      "en": "anfun",
+      "ru": "анфун"
+     },
+     "en": "nose",
+     "ru": "нос"
+    },
+    {
+     "ar": "فَمٌ",
+     "tl": {
+      "en": "famun",
+      "ru": "фамун"
+     },
+     "en": "mouth",
+     "ru": "рот"
+    },
+    {
+     "ar": "يَدٌ",
+     "tl": {
+      "en": "yadun",
+      "ru": "ядун"
+     },
+     "en": "hand",
+     "ru": "рука"
+    },
+    {
+     "ar": "رِجْلٌ",
+     "tl": {
+      "en": "rijlun",
+      "ru": "риджлун"
+     },
+     "en": "leg, foot",
+     "ru": "нога"
+    },
+    {
+     "ar": "ظَهْرٌ",
+     "tl": {
+      "en": "ẓahrun",
+      "ru": "захрун"
+     },
+     "en": "back",
+     "ru": "спина"
+    },
+    {
+     "ar": "بَطْنٌ",
+     "tl": {
+      "en": "baṭnun",
+      "ru": "батнун"
+     },
+     "en": "stomach",
+     "ru": "живот"
+    },
+    {
+     "ar": "قَلْبٌ",
+     "tl": {
+      "en": "qalbun",
+      "ru": "калбун"
+     },
+     "en": "heart",
+     "ru": "сердце"
+    },
+    {
+     "ar": "سِنٌّ",
+     "tl": {
+      "en": "sinnun",
+      "ru": "синнун"
+     },
+     "en": "tooth",
+     "ru": "зуб"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Karim is not feeling well.",
+    "ru": "Кариму нехорошо."
+   },
+   "lines": [
+    {
+     "ar": "مَا بِكَ يَا كَرِيم؟",
+     "tl": {
+      "en": "mā bika yā karīm?",
+      "ru": "ма бика я карим?"
+     },
+     "en": "What is wrong with you, Karim?",
+     "ru": "Что с тобой, Карим?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "عِنْدِي أَلَمٌ فِي رَأْسِي وَفِي ظَهْرِي.",
+     "tl": {
+      "en": "ʿindī alamun fī raʾsī wa-fī ẓahrī.",
+      "ru": "ʿинди аламун фи раʼси ва-фи захри."
+     },
+     "en": "I have a pain in my head and in my back.",
+     "ru": "У меня болит голова и спина.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "هَلْ عِنْدَكَ حُمَّى؟",
+     "tl": {
+      "en": "hal ʿindaka ḥummā?",
+      "ru": "хал ʿиндака хумма?"
+     },
+     "en": "Do you have a fever?",
+     "ru": "У тебя температура?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "لَا، لَيْسَ عِنْدِي حُمَّى. أَنَا مُتْعَبٌ فَقَطْ.",
+     "tl": {
+      "en": "lā, laysa ʿindī ḥummā. anā mutʿabun faqaṭ.",
+      "ru": "ла, лейса ʿинди хумма. ана мутʿабун факат."
+     },
+     "en": "No, I do not have a fever. I am just tired.",
+     "ru": "Нет, температуры нет. Я просто устал.",
+     "speaker": "karim"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "«ʿindī alamun fī …» — “I have pain in …”",
+      "ru": "«инди аламун фи …» — «у меня болит …»"
+     },
+     "explanation": {
+      "en": "To say something hurts: «ʿindī alamun fī raʾsī» (I have pain in my head). Or «raʾsī yuʾlimunī» (my head hurts me). Body parts with «my»: «raʾsī, yadī, ẓahrī, baṭnī».",
+      "ru": "Чтобы сказать «болит»: «инди аламун фи расы» («у меня боль в голове»). Или «раʾси юʾлимуни» («голова болит»). Части тела с «мой»: «раʾси, яди, захри, батни»."
+     },
+     "examples": [
+      {
+       "ar": "عِنْدِي أَلَمٌ فِي بَطْنِي.",
+       "tl": {
+        "en": "ʿindī alamun fī baṭnī.",
+        "ru": "ʿинди аламун фи батни."
+       },
+       "en": "I have a stomach ache.",
+       "ru": "У меня болит живот."
+      },
+      {
+       "ar": "يَدِي تُؤْلِمُنِي.",
+       "tl": {
+        "en": "yadī tuʾlimunī.",
+        "ru": "яди туʼлимуни."
+       },
+       "en": "My hand hurts.",
+       "ru": "Рука болит."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «ẓahrun»?",
+      "ru": "Что такое «захрун»?"
+     },
+     "options": [
+      "back",
+      "stomach",
+      "ear"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I have a headache”?",
+      "ru": "Как сказать «у меня болит голова»?"
+     },
+     "options": [
+      "عِنْدِي أَلَمٌ فِي رَأْسِي",
+      "عِنْدِي رَأْسٌ أَلَمٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "أَنْفٌ يَعْنِي: ear.",
+      "en": "«anfun» means ear.",
+      "ru": "«анфун» — «ухо»."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Game",
+    "ru": "Игра",
+    "ar": "لُعْبَة"
+   },
+   "pairs": [
+    [
+     "head",
+     "رَأْسٌ"
+    ],
+    [
+     "hand",
+     "يَدٌ"
+    ],
+    [
+     "heart",
+     "قَلْبٌ"
+    ],
+    [
+     "tooth",
+     "سِنٌّ"
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Draw a body and label ten parts in Arabic.",
+    "ru": "Нарисуйте тело и подпишите десять частей по-арабски."
+   }
+  }
+ ]
+}

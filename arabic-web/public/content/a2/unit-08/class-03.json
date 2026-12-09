@@ -1,0 +1,367 @@
+{
+ "id": "a2-u08-c03",
+ "title": {
+  "en": "My dreams",
+  "ru": "Мои мечты",
+  "ar": "أَحْلَامِي"
+ },
+ "estimatedMinutes": 50,
+ "grammarFocus": [
+  {
+   "en": "Hopes: أَتَمَنَّى أَنْ",
+   "ru": "Надежды: أَتَمَنَّى أَنْ"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What is one goal you have for next year? Say it in your language.",
+     "ru": "Какая у вас цель на следующий год?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "حُلْمٌ",
+     "tl": {
+      "en": "ḥulmun",
+      "ru": "хулмун"
+     },
+     "en": "dream",
+     "ru": "мечта, сон"
+    },
+    {
+     "ar": "هَدَفٌ",
+     "tl": {
+      "en": "hadafun",
+      "ru": "хадафун"
+     },
+     "en": "goal",
+     "ru": "цель"
+    },
+    {
+     "ar": "أَتَمَنَّى",
+     "tl": {
+      "en": "atamannā",
+      "ru": "атаманна"
+     },
+     "en": "I hope, I wish",
+     "ru": "я желаю, надеюсь"
+    },
+    {
+     "ar": "أَرْجُو",
+     "tl": {
+      "en": "arjū",
+      "ru": "арджу"
+     },
+     "en": "I hope",
+     "ru": "я надеюсь"
+    },
+    {
+     "ar": "أَنْ أَصِيرَ",
+     "tl": {
+      "en": "an aṣīra",
+      "ru": "ан асира"
+     },
+     "en": "to become",
+     "ru": "стать"
+    },
+    {
+     "ar": "أَتَعَلَّمُ",
+     "tl": {
+      "en": "ataʿallamu",
+      "ru": "атаʿалламу"
+     },
+     "en": "I learn",
+     "ru": "я учу"
+    },
+    {
+     "ar": "أَفْتَحُ",
+     "tl": {
+      "en": "aftaḥu",
+      "ru": "афтаху"
+     },
+     "en": "I open",
+     "ru": "я открою"
+    },
+    {
+     "ar": "مَشْرُوعٌ",
+     "tl": {
+      "en": "mashrūʿun",
+      "ru": "машруʿун"
+     },
+     "en": "project, business",
+     "ru": "проект, дело"
+    },
+    {
+     "ar": "الْمُسْتَقْبَلُ",
+     "tl": {
+      "en": "al-mustaqbalu",
+      "ru": "ал-мустакбалу"
+     },
+     "en": "the future",
+     "ru": "будущее"
+    },
+    {
+     "ar": "نَجَاحٌ",
+     "tl": {
+      "en": "najāḥun",
+      "ru": "наджахун"
+     },
+     "en": "success",
+     "ru": "успех"
+    },
+    {
+     "ar": "صَبْرٌ",
+     "tl": {
+      "en": "ṣabrun",
+      "ru": "сабрун"
+     },
+     "en": "patience",
+     "ru": "терпение"
+    },
+    {
+     "ar": "بِإِذْنِ اللّٰهِ",
+     "tl": {
+      "en": "bi-idhni llāhi",
+      "ru": "би-изни ллахи"
+     },
+     "en": "by God’s permission",
+     "ru": "с позволения Аллаха"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna and Layla talk about the future.",
+    "ru": "Анна и Лейла говорят о будущем."
+   },
+   "lines": [
+    {
+     "ar": "مَا هُوَ حُلْمُكِ يَا أَنَّا؟",
+     "tl": {
+      "en": "mā huwa ḥulmuki yā annā?",
+      "ru": "ма хува хулмуки я анна?"
+     },
+     "en": "What is your dream, Anna?",
+     "ru": "О чём ты мечтаешь, Анна?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أَتَمَنَّى أَنْ أَتَكَلَّمَ الْعَرَبِيَّةَ جَيِّدًا، وَأَنْ أَفْتَحَ مَكْتَبَةً صَغِيرَةً.",
+     "tl": {
+      "en": "atamannā an atakallama l-ʿarabiyyata jayyidan, wa-an aftaḥa maktabatan ṣaghīratan.",
+      "ru": "атаманна ан атакаллама л-ʿарабийята джеййидан, ва-ан афтаха мактабатан сагиратан."
+     },
+     "en": "I hope to speak Arabic well, and to open a small bookshop.",
+     "ru": "Я надеюсь хорошо говорить по-арабски и открыть маленький книжный.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "بِإِذْنِ اللّٰهِ سَتَنْجَحِينَ. الصَّبْرُ مِفْتَاحُ النَّجَاحِ.",
+     "tl": {
+      "en": "bi-idhni llāhi sa-tanjaḥīna. aṣ-ṣabru miftāḥu n-najāḥi.",
+      "ru": "би-изни ллахи са-танджахина. ас-сабру мифтаху н-наджахи."
+     },
+     "en": "God willing you will succeed. Patience is the key to success.",
+     "ru": "С Божьей помощью у тебя получится. Терпение — ключ к успеху.",
+     "speaker": "layla"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "أَتَمَنَّى أَنْ + verb",
+      "ru": "أَتَمَنَّى أَنْ + глагол"
+     },
+     "explanation": {
+      "en": "To express hopes use «atamannā an» + a present verb ending in «-a»: «atamannā an asāfira» (I hope to travel). It works with «urīdu an» (I want to) and «arjū an» (I hope that).",
+      "ru": "Для надежд используйте «атаманна ан» + глагол в настоящем на «-а»: «атаманна ан усафира» («надеюсь поехать»). То же с «уриду ан» и «арджу ан»."
+     },
+     "examples": [
+      {
+       "ar": "أَتَمَنَّى أَنْ أُسَافِرَ إِلَى مَكَّةَ.",
+       "tl": {
+        "en": "atamannā an usāfira ilā makkata.",
+        "ru": "атаманна ан усафира ила макката."
+       },
+       "en": "I hope to travel to Mecca.",
+       "ru": "Надеюсь поехать в Мекку."
+      },
+      {
+       "ar": "أَرْجُو أَنْ تَنْجَحَ.",
+       "tl": {
+        "en": "arjū an tanjaḥa.",
+        "ru": "арджу ан танджаха."
+       },
+       "en": "I hope you succeed.",
+       "ru": "Надеюсь, у вас получится."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I hope to travel”?",
+      "ru": "Как сказать «надеюсь поехать»?"
+     },
+     "options": [
+      "أَتَمَنَّى أَنْ أُسَافِرَ",
+      "أَتَمَنَّى سَأُسَافِرُ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «hadafun»?",
+      "ru": "Что такое «хадафун»?"
+     },
+     "options": [
+      "goal",
+      "dream",
+      "project"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I want to learn Arabic.”",
+      "ru": "Составьте: «Я хочу выучить арабский»."
+     },
+     "words": [
+      "الْعَرَبِيَّةَ",
+      "أَتَعَلَّمَ",
+      "أَنْ",
+      "أُرِيدُ"
+     ],
+     "answer": "أُرِيدُ أَنْ أَتَعَلَّمَ الْعَرَبِيَّةَ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«aṣ-ṣabru» means “patience”.",
+      "en": "«aṣ-ṣabru» means “patience”.",
+      "ru": "«ас-сабру» — «терпение»."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "حُلْمِي أَنْ أَفْتَحَ مَطْعَمًا صَغِيرًا. سَأَدْرُسُ الطَّبْخَ وَأَعْمَلُ بِجِدٍّ. إِذَا نَجَحْتُ، سَأُسَافِرُ إِلَى الْعَالَمِ الْعَرَبِيِّ وَأَتَعَلَّمُ وَصَفَاتٍ جَدِيدَةً."
+   },
+   "tl": {
+    "en": "ḥulmī an aftaḥa maṭʿaman ṣaghīran. sa-adrusu ṭ-ṭabkha wa-aʿmalu bi-jiddin. idhā najaḥtu, sa-usāfiru ilā l-ʿālami l-ʿarabiyyi wa-ataʿallamu waṣafātin jadīdatan.",
+    "ru": "хулми ан афтаха матʿаман сагиран. са-адрусу т-табха ва-аʿмалу би-джиддин. иза наджахту, са-усафиру ила л-ʿалами л-ʿарабиййи ва-атаʿалламу васафатин джадидатан."
+   },
+   "translation": {
+    "en": "My dream is to open a small restaurant. I will study cooking and work hard. If I succeed, I will travel to the Arab world and learn new recipes.",
+    "ru": "Моя мечта — открыть маленький ресторан. Я буду учиться готовить и усердно работать. Если у меня получится, я поеду в арабский мир и выучу новые рецепты."
+   },
+   "glossary": [
+    {
+     "ar": "وَصْفَةٌ — وَصَفَاتٌ",
+     "tl": {
+      "en": "waṣfatun — waṣafātun",
+      "ru": "васфатун — васафатун"
+     },
+     "en": "recipe — recipes",
+     "ru": "рецепт — рецепты"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "يُرِيدُ أَنْ يَفْتَحَ مَكْتَبَةً.",
+      "en": "He wants to open a bookshop.",
+      "ru": "Он хочет открыть книжный."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write about your dreams for the next five years (8 sentences). Use all A2 tools: past, future, «idhā», «atamannā an».",
+    "ru": "Напишите о мечтах на ближайшие пять лет (8 предложений). Используйте всё из A2: прошедшее, будущее, «идза», «атаманна ан»."
+   },
+   "modelAnswer": "أَتَمَنَّى أَنْ أَتَكَلَّمَ الْعَرَبِيَّةَ جَيِّدًا. دَرَسْتُ سَنَتَيْنِ. إِذَا دَرَسْتُ كَثِيرًا، سَأَنْجَحُ. سَأُسَافِرُ إِلَى الْأُرْدُنِّ.",
+   "selfCheckList": [
+    {
+     "en": "I used أَتَمَنَّى أَنْ.",
+     "ru": "Я использовал(а) أَتَمَنَّى أَنْ."
+    },
+    {
+     "en": "I used إِذَا and سَـ.",
+     "ru": "Я использовал(а) إِذَا и سَـ."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Final A2 task: record a 2-minute talk “Me, my life, my dreams” and send it to the tutor.",
+    "ru": "Итоговое задание A2: запишите двухминутный рассказ «Я, моя жизнь, мои мечты» и отправьте репетитору."
+   }
+  }
+ ]
+}

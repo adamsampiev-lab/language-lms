@@ -1,0 +1,389 @@
+{
+ "id": "a2-u04-c03",
+ "title": {
+  "en": "It was…",
+  "ru": "Это было…",
+  "ar": "كَانَ وَكَانَتْ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "كَانَ and its forms",
+   "ru": "كَانَ и его формы"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Tell about the last time you ate out. How was it?",
+     "ru": "Расскажите, когда вы последний раз ели вне дома. Как это было?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "كَانَ",
+     "tl": {
+      "en": "kāna",
+      "ru": "кана"
+     },
+     "en": "he/it was",
+     "ru": "он/оно был(о)"
+    },
+    {
+     "ar": "كَانَتْ",
+     "tl": {
+      "en": "kānat",
+      "ru": "канат"
+     },
+     "en": "she/it was",
+     "ru": "она была"
+    },
+    {
+     "ar": "كُنْتُ",
+     "tl": {
+      "en": "kuntu",
+      "ru": "кунту"
+     },
+     "en": "I was",
+     "ru": "я был(а)"
+    },
+    {
+     "ar": "كُنْتَ",
+     "tl": {
+      "en": "kunta",
+      "ru": "кунта"
+     },
+     "en": "you were (m)",
+     "ru": "ты был"
+    },
+    {
+     "ar": "كُنَّا",
+     "tl": {
+      "en": "kunnā",
+      "ru": "кунна"
+     },
+     "en": "we were",
+     "ru": "мы были"
+    },
+    {
+     "ar": "كَانُوا",
+     "tl": {
+      "en": "kānū",
+      "ru": "кану"
+     },
+     "en": "they were",
+     "ru": "они были"
+    },
+    {
+     "ar": "لَيْلَةٌ",
+     "tl": {
+      "en": "laylatun",
+      "ru": "лейлатун"
+     },
+     "en": "night, evening",
+     "ru": "ночь, вечер"
+    },
+    {
+     "ar": "مُمْتِعٌ",
+     "tl": {
+      "en": "mumtiʿun",
+      "ru": "мумтиʿун"
+     },
+     "en": "enjoyable",
+     "ru": "приятный"
+    },
+    {
+     "ar": "مُزْدَحِمٌ",
+     "tl": {
+      "en": "muzdaḥimun",
+      "ru": "муздахимун"
+     },
+     "en": "crowded",
+     "ru": "многолюдный"
+    },
+    {
+     "ar": "هَادِئٌ",
+     "tl": {
+      "en": "hādiʾun",
+      "ru": "хадиʼун"
+     },
+     "en": "quiet",
+     "ru": "тихий"
+    },
+    {
+     "ar": "سَيِّئٌ",
+     "tl": {
+      "en": "sayyiʾun",
+      "ru": "сеййиʼун"
+     },
+     "en": "bad",
+     "ru": "плохой"
+    },
+    {
+     "ar": "مُنْذُ",
+     "tl": {
+      "en": "mundhu",
+      "ru": "мунзу"
+     },
+     "en": "since, ago",
+     "ru": "с, назад"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna tells Layla about last night.",
+    "ru": "Анна рассказывает Лейле о вчерашнем вечере."
+   },
+   "lines": [
+    {
+     "ar": "كَيْفَ كَانَتِ اللَّيْلَةُ أَمْسِ؟",
+     "tl": {
+      "en": "kayfa kānati l-laylatu amsi?",
+      "ru": "кейфа канати л-лейлату амси?"
+     },
+     "en": "How was the evening yesterday?",
+     "ru": "Как прошёл вчерашний вечер?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "كَانَتْ مُمْتِعَةً. كُنَّا فِي مَطْعَمٍ هَادِئٍ.",
+     "tl": {
+      "en": "kānat mumtiʿatan. kunnā fī maṭʿamin hādiʾin.",
+      "ru": "канат мумтиʿатан. кунна фи матʿамин хадиʼин."
+     },
+     "en": "It was enjoyable. We were in a quiet restaurant.",
+     "ru": "Было приятно. Мы были в тихом ресторане.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "وَالطَّعَامُ؟",
+     "tl": {
+      "en": "wa-ṭ-ṭaʿāmu?",
+      "ru": "ва-т-таʿаму?"
+     },
+     "en": "And the food?",
+     "ru": "А еда?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "كَانَ لَذِيذًا، لٰكِنَّ الْحِسَابَ كَانَ غَالِيًا.",
+     "tl": {
+      "en": "kāna ladhīdhan, lākinna l-ḥisāba kāna ghāliyan.",
+      "ru": "кана лазизан, лакинна л-хисаба кана галиян."
+     },
+     "en": "It was delicious, but the bill was expensive.",
+     "ru": "Было вкусно, но счёт был дорогим.",
+     "speaker": "anna"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "كَانَ: “was / were”",
+      "ru": "كَانَ: «был / были»"
+     },
+     "explanation": {
+      "en": "«Kāna» is the past of “to be”. What follows ends in «-an»: «kāna ṭ-ṭaʿāmu ladhīdhan» (the food was tasty). Feminine: «kānat». Endings: «kuntu» (I was), «kunta» (you, m), «kunti» (you, f), «kunnā» (we), «kānū» (they).",
+      "ru": "«Кана» — прошедшее от «быть». Следующее слово получает «-ан»: «кана т-таъаму ладизан» («еда была вкусной»). Женский род — «канат». Формы: «кунту» (я был), «кунта» (ты, м), «кунти» (ты, ж), «кунна» (мы), «кану» (они)."
+     },
+     "table": [
+      [
+       {
+        "en": "Who",
+        "ru": "Кто",
+        "ar": "مَنْ"
+       },
+       {
+        "en": "Was",
+        "ru": "Был",
+        "ar": "كَانَ"
+       }
+      ],
+      [
+       {
+        "en": "I",
+        "ru": "я"
+       },
+       "كُنْتُ"
+      ],
+      [
+       {
+        "en": "you (m)",
+        "ru": "ты (м)"
+       },
+       "كُنْتَ"
+      ],
+      [
+       {
+        "en": "he",
+        "ru": "он"
+       },
+       "كَانَ"
+      ],
+      [
+       {
+        "en": "she",
+        "ru": "она"
+       },
+       "كَانَتْ"
+      ],
+      [
+       {
+        "en": "we",
+        "ru": "мы"
+       },
+       "كُنَّا"
+      ],
+      [
+       {
+        "en": "they",
+        "ru": "они"
+       },
+       "كَانُوا"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "كَانَ الْجَوُّ جَمِيلًا.",
+       "tl": {
+        "en": "kāna l-jawwu jamīlan.",
+        "ru": "кана л-джауву джамилан."
+       },
+       "en": "The weather was nice.",
+       "ru": "Погода была хорошей."
+      },
+      {
+       "ar": "كُنَّا فِي الْمَطْعَمِ.",
+       "tl": {
+        "en": "kunnā fī l-maṭʿami.",
+        "ru": "кунна фи л-матʿами."
+       },
+       "en": "We were in the restaurant.",
+       "ru": "Мы были в ресторане."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I was in the city”?",
+      "ru": "Как сказать «я был в городе»?"
+     },
+     "options": [
+      "كُنْتُ فِي الْمَدِينَةِ",
+      "كَانَ فِي الْمَدِينَةِ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose: “delicious”.",
+      "ru": "Выберите: «вкусной».",
+      "ar": "الطَّعَامُ كَانَ ___."
+     },
+     "options": [
+      "لَذِيذًا",
+      "لَذِيذٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “The evening was enjoyable.”",
+      "ru": "Составьте: «Вечер был приятным»."
+     },
+     "words": [
+      "مُمْتِعَةً",
+      "كَانَتِ",
+      "اللَّيْلَةُ"
+     ],
+     "answer": "كَانَتِ اللَّيْلَةُ مُمْتِعَةً"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type: “We ___ at the restaurant” (we were).",
+      "ru": "Впишите: «Мы ___ в ресторане» (были)."
+     },
+     "answer": [
+      "كُنَّا"
+     ],
+     "after": "فِي الْمَطْعَمِ."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write about a day last week: where you were, how it was (five sentences with «kāna / kuntu»).",
+    "ru": "Напишите о дне на прошлой неделе: где вы были, как было (пять предложений с «кана / кунту»)."
+   },
+   "modelAnswer": "كُنْتُ فِي الْمَدِينَةِ أَمْسِ. كَانَ الطَّقْسُ جَمِيلًا. كَانَ الْمَطْعَمُ هَادِئًا. كَانَ الطَّعَامُ لَذِيذًا.",
+   "selfCheckList": [
+    {
+     "en": "I used كَانَ with the right ending.",
+     "ru": "Я использовал(а) كَانَ с правильным окончанием."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Describe the last holiday you had in six sentences using the past of «to be».",
+    "ru": "Опишите свой последний отпуск шестью предложениями, используя «быть» в прошедшем."
+   }
+  }
+ ]
+}

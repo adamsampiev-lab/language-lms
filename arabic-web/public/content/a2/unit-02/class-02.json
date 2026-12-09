@@ -1,0 +1,310 @@
+{
+ "id": "a2-u02-c02",
+ "title": {
+  "en": "Two of everything",
+  "ru": "Всего по два",
+  "ar": "اِثْنَانِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "The dual",
+   "ru": "Двойственное число"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "In your language, how do you say “two”? In Arabic there is a special form for exactly two.",
+     "ru": "В арабском есть особая форма для ровно двух предметов."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "كِتَابَانِ",
+     "tl": {
+      "en": "kitābāni",
+      "ru": "китабани"
+     },
+     "en": "two books",
+     "ru": "две книги"
+    },
+    {
+     "ar": "بَيْتَانِ",
+     "tl": {
+      "en": "baytāni",
+      "ru": "бейтани"
+     },
+     "en": "two houses",
+     "ru": "два дома"
+    },
+    {
+     "ar": "غُرْفَتَانِ",
+     "tl": {
+      "en": "ghurfatāni",
+      "ru": "гурфатани"
+     },
+     "en": "two rooms",
+     "ru": "две комнаты"
+    },
+    {
+     "ar": "يَدَانِ",
+     "tl": {
+      "en": "yadāni",
+      "ru": "ядани"
+     },
+     "en": "two hands",
+     "ru": "две руки"
+    },
+    {
+     "ar": "عَيْنَانِ",
+     "tl": {
+      "en": "ʿaynāni",
+      "ru": "ʿейнани"
+     },
+     "en": "two eyes",
+     "ru": "два глаза"
+    },
+    {
+     "ar": "أَخَوَانِ",
+     "tl": {
+      "en": "akhawāni",
+      "ru": "ахауани"
+     },
+     "en": "two brothers",
+     "ru": "два брата"
+    },
+    {
+     "ar": "وَلَدَانِ",
+     "tl": {
+      "en": "waladāni",
+      "ru": "валадани"
+     },
+     "en": "two boys",
+     "ru": "два мальчика"
+    },
+    {
+     "ar": "بِنْتَانِ",
+     "tl": {
+      "en": "bintāni",
+      "ru": "бинтани"
+     },
+     "en": "two girls",
+     "ru": "две девочки"
+    },
+    {
+     "ar": "هٰذَانِ",
+     "tl": {
+      "en": "hādhāni",
+      "ru": "хазани"
+     },
+     "en": "these two (m)",
+     "ru": "эти двое (м)"
+    },
+    {
+     "ar": "هَاتَانِ",
+     "tl": {
+      "en": "hātāni",
+      "ru": "хатани"
+     },
+     "en": "these two (f)",
+     "ru": "эти две (ж)"
+    },
+    {
+     "ar": "كِلَاهُمَا",
+     "tl": {
+      "en": "kilāhumā",
+      "ru": "килахума"
+     },
+     "en": "both of them",
+     "ru": "оба"
+    },
+    {
+     "ar": "تَوْأَمَانِ",
+     "tl": {
+      "en": "tawʾamāni",
+      "ru": "тауʼамани"
+     },
+     "en": "twins",
+     "ru": "близнецы"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna talks about her neighbours.",
+    "ru": "Анна рассказывает о соседях."
+   },
+   "lines": [
+    {
+     "ar": "عِنْدِي جَارَانِ لَطِيفَانِ.",
+     "tl": {
+      "en": "ʿindī jārāni laṭīfāni.",
+      "ru": "ʿинди джарани латифани."
+     },
+     "en": "I have two nice neighbours.",
+     "ru": "У меня два приятных соседа.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "مَنْ هُمَا؟",
+     "tl": {
+      "en": "man humā?",
+      "ru": "ман хума?"
+     },
+     "en": "Who are they?",
+     "ru": "Кто они?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "هُمَا أَخَوَانِ. كِلَاهُمَا طَبِيبَانِ.",
+     "tl": {
+      "en": "humā akhawāni. kilāhumā ṭabībāni.",
+      "ru": "хума ахауани. килахума табибани."
+     },
+     "en": "They are two brothers. Both are doctors.",
+     "ru": "Это два брата. Оба врачи.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "وَعِنْدَهُمَا بِنْتَانِ جَمِيلَتَانِ؟",
+     "tl": {
+      "en": "wa-ʿindahumā bintāni jamīlatāni?",
+      "ru": "ва-ʿиндахума бинтани джамилатани?"
+     },
+     "en": "And do they have two beautiful daughters?",
+     "ru": "А у них две красивые дочки?",
+     "speaker": "layla"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "The dual: add ـَانِ",
+      "ru": "Двойственное число: ـَانِ"
+     },
+     "explanation": {
+      "en": "For exactly two, add «-āni» to the noun: «kitāb → kitābāni», «bint → bintāni» (feminine «-atun» becomes «-atāni»). The adjective also takes the dual: «kitābāni jadīdāni». After a preposition, «-āni» becomes «-ayni»: «bi-kitābayni».",
+      "ru": "Для ровно двух добавьте «-ани»: «китаб → китабани», «бинт → бинтани» («-атун» превращается в «-атани»). Прилагательное тоже в двойственном: «китабани джадидани». После предлога «-ани» становится «-айни»: «би-китабайни»."
+     },
+     "examples": [
+      {
+       "ar": "عِنْدِي قَلَمَانِ جَدِيدَانِ.",
+       "tl": {
+        "en": "ʿindī qalamāni jadīdāni.",
+        "ru": "ʿинди каламани джадидани."
+       },
+       "en": "I have two new pens.",
+       "ru": "У меня две новые ручки."
+      },
+      {
+       "ar": "أُرِيدُ بِنْتَيْنِ لَا بِنْتًا.",
+       "tl": {
+        "en": "urīdu bintayni lā bintan.",
+        "ru": "уриду бинтейни ла бинтан."
+       },
+       "en": "I want two girls, not one.",
+       "ru": "Я хочу двух девочек, а не одну."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Dual of «kitāb»?",
+      "ru": "Двойственное от «китаб»?"
+     },
+     "options": [
+      "كِتَابَانِ",
+      "كُتُبٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Dual of «ghurfatun»?",
+      "ru": "Двойственное от «гурфатун»?"
+     },
+     "options": [
+      "غُرْفَتَانِ",
+      "غُرْفَانِ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I have two pens.”",
+      "ru": "Составьте: «У меня две ручки»."
+     },
+     "words": [
+      "قَلَمَانِ",
+      "عِنْدِي"
+     ],
+     "answer": "عِنْدِي قَلَمَانِ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«yadāni» means two hands.",
+      "en": "«yadāni» means “two hands”.",
+      "ru": "«ядани» — «две руки»."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write six sentences about things you have two of (hands, eyes, books ...).",
+    "ru": "Напишите шесть предложений о вещах, которых у вас две (руки, глаза, книги ...)."
+   }
+  }
+ ]
+}

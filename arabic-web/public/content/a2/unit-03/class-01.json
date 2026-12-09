@@ -1,0 +1,368 @@
+{
+ "id": "a2-u03-c01",
+ "title": {
+  "en": "In the clothes shop",
+  "ru": "В магазине одежды",
+  "ar": "فِي مَحَلِّ الْمَلَابِسِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Colours: masculine and feminine",
+   "ru": "Цвета: мужской и женский род"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What clothes are you wearing now? Name three items.",
+     "ru": "Какую одежду вы сейчас носите? Назовите три вещи."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "قَمِيصٌ",
+     "tl": {
+      "en": "qamīṣun",
+      "ru": "камисун"
+     },
+     "en": "shirt",
+     "ru": "рубашка"
+    },
+    {
+     "ar": "بَنْطَلُونٌ",
+     "tl": {
+      "en": "banṭalūnun",
+      "ru": "банталунун"
+     },
+     "en": "trousers",
+     "ru": "брюки"
+    },
+    {
+     "ar": "فُسْتَانٌ",
+     "tl": {
+      "en": "fustānun",
+      "ru": "фустанун"
+     },
+     "en": "dress",
+     "ru": "платье"
+    },
+    {
+     "ar": "جَاكِيتٌ",
+     "tl": {
+      "en": "jākītun",
+      "ru": "джакитун"
+     },
+     "en": "jacket",
+     "ru": "куртка"
+    },
+    {
+     "ar": "حِذَاءٌ",
+     "tl": {
+      "en": "ḥidhāʾun",
+      "ru": "хизаʼун"
+     },
+     "en": "shoe",
+     "ru": "обувь"
+    },
+    {
+     "ar": "قُبَّعَةٌ",
+     "tl": {
+      "en": "qubbaʿatun",
+      "ru": "куббаʿатун"
+     },
+     "en": "hat",
+     "ru": "шапка, шляпа"
+    },
+    {
+     "ar": "مَقَاسٌ",
+     "tl": {
+      "en": "maqāsun",
+      "ru": "макасун"
+     },
+     "en": "size",
+     "ru": "размер"
+    },
+    {
+     "ar": "يُنَاسِبُنِي",
+     "tl": {
+      "en": "yunāsibunī",
+      "ru": "юнасибуни"
+     },
+     "en": "it suits me / fits me",
+     "ru": "мне подходит"
+    },
+    {
+     "ar": "جَرِّبْ",
+     "tl": {
+      "en": "jarrib",
+      "ru": "джарриб"
+     },
+     "en": "try! (to a man)",
+     "ru": "примерь!"
+    },
+    {
+     "ar": "أَحْمَرُ",
+     "tl": {
+      "en": "aḥmaru",
+      "ru": "ахмару"
+     },
+     "en": "red",
+     "ru": "красный"
+    },
+    {
+     "ar": "أَزْرَقُ",
+     "tl": {
+      "en": "azraqu",
+      "ru": "азраку"
+     },
+     "en": "blue",
+     "ru": "синий"
+    },
+    {
+     "ar": "أَخْضَرُ",
+     "tl": {
+      "en": "akhḍaru",
+      "ru": "ахдару"
+     },
+     "en": "green",
+     "ru": "зелёный"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna buys a dress.",
+    "ru": "Анна покупает платье."
+   },
+   "lines": [
+    {
+     "ar": "أُرِيدُ فُسْتَانًا أَزْرَقَ، مِنْ فَضْلِكَ.",
+     "tl": {
+      "en": "urīdu fustānan azraqa, min faḍlika.",
+      "ru": "уриду фустанан азрака, мин фадлика."
+     },
+     "en": "I want a blue dress, please.",
+     "ru": "Я хочу синее платье, пожалуйста.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "أَيُّ مَقَاسٍ تُرِيدِينَ؟",
+     "tl": {
+      "en": "ayyu maqāsin turīdīna?",
+      "ru": "ейю макасин туридина?"
+     },
+     "en": "Which size do you want?",
+     "ru": "Какой размер вам нужен?",
+     "speaker": "karim"
+    },
+    {
+     "ar": "الْمَقَاسُ الْمُتَوَسِّطُ.",
+     "tl": {
+      "en": "al-maqāsu l-mutawassiṭu.",
+      "ru": "ал-макасу л-мутауасситу."
+     },
+     "en": "Medium.",
+     "ru": "Средний.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "تَفَضَّلِي. جَرِّبِي هٰذَا الْفُسْتَانَ.",
+     "tl": {
+      "en": "tafaḍḍalī. jarribī hādhā l-fustāna.",
+      "ru": "тафаддали. джарриби хаза л-фустана."
+     },
+     "en": "Here you are. Try this dress.",
+     "ru": "Пожалуйста. Примерьте это платье.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "يُنَاسِبُنِي كَثِيرًا. بِكَمْ هُوَ؟",
+     "tl": {
+      "en": "yunāsibunī kathīran. bikam huwa?",
+      "ru": "юнасибуни касиран. бикам хува?"
+     },
+     "en": "It suits me a lot. How much is it?",
+     "ru": "Мне очень идёт. Сколько стоит?",
+     "speaker": "anna"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Colours after the noun",
+      "ru": "Цвета после существительного"
+     },
+     "explanation": {
+      "en": "The colour comes after the noun and agrees with it. «Fustān azraq» (a blue dress). The masculine colour has the pattern «af-ʿal», the feminine «faʿlāʾ»: «azraq → zarqāʾ», «aḥmar → ḥamrāʾ», «akhḍar → khaḍrāʾ».",
+      "ru": "Цвет стоит после существительного и согласуется с ним. «Фустан азрак» (синее платье). Мужской род — «аф-аль», женский — «фала»: «азрак → зарка», «ахмар → хамра», «ахдар → хадра»."
+     },
+     "table": [
+      [
+       {
+        "en": "Masculine",
+        "ru": "Мужской",
+        "ar": "مُذَكَّر"
+       },
+       {
+        "en": "Feminine",
+        "ru": "Женский",
+        "ar": "مُؤَنَّث"
+       }
+      ],
+      [
+       "أَحْمَرُ",
+       "حَمْرَاءُ"
+      ],
+      [
+       "أَزْرَقُ",
+       "زَرْقَاءُ"
+      ],
+      [
+       "أَخْضَرُ",
+       "خَضْرَاءُ"
+      ],
+      [
+       "أَبْيَضُ",
+       "بَيْضَاءُ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "قَمِيصٌ أَبْيَضُ",
+       "tl": {
+        "en": "qamīṣun abyaḍu",
+        "ru": "камисун абяду"
+       },
+       "en": "a white shirt",
+       "ru": "белая рубашка"
+      },
+      {
+       "ar": "قُبَّعَةٌ حَمْرَاءُ",
+       "tl": {
+        "en": "qubbaʿatun ḥamrāʾu",
+        "ru": "куббаʿатун хамраʼу"
+       },
+       "en": "a red hat",
+       "ru": "красная шапка"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Feminine of «azraq»?",
+      "ru": "Женская форма от «азрак»?"
+     },
+     "options": [
+      "زَرْقَاءُ",
+      "أَزْرَقَةٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “a red hat”?",
+      "ru": "Как сказать «красная шапка»?"
+     },
+     "options": [
+      "قُبَّعَةٌ حَمْرَاءُ",
+      "قُبَّعَةٌ أَحْمَرُ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I want a white shirt.”",
+      "ru": "Составьте: «Хочу белую рубашку»."
+     },
+     "words": [
+      "أَبْيَضَ",
+      "قَمِيصًا",
+      "أُرِيدُ"
+     ],
+     "answer": "أُرِيدُ قَمِيصًا أَبْيَضَ"
+    }
+   ]
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Game",
+    "ru": "Игра",
+    "ar": "لُعْبَة"
+   },
+   "pairs": [
+    [
+     "red",
+     "أَحْمَرُ"
+    ],
+    [
+     "blue",
+     "أَزْرَقُ"
+    ],
+    [
+     "green",
+     "أَخْضَرُ"
+    ],
+    [
+     "white",
+     "أَبْيَضُ"
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Describe your wardrobe: write six items with their colours.",
+    "ru": "Опишите свой гардероб: напишите шесть вещей с их цветами."
+   }
+  }
+ ]
+}

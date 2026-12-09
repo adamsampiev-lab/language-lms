@@ -1,0 +1,355 @@
+{
+ "id": "a1-u07-c02",
+ "title": {
+  "en": "What is the weather like?",
+  "ru": "Какая погода?",
+  "ar": "كَيْفَ الطَّقْسُ؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Noun + adjective",
+   "ru": "Существительное + прилагательное"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What is the weather like today where you are?",
+     "ru": "Какая сегодня погода у вас?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "الطَّقْسُ",
+     "tl": {
+      "en": "aṭ-ṭaqsu",
+      "ru": "ат-таксу"
+     },
+     "en": "the weather",
+     "ru": "погода"
+    },
+    {
+     "ar": "حَارٌّ",
+     "tl": {
+      "en": "ḥārrun",
+      "ru": "харрун"
+     },
+     "en": "hot",
+     "ru": "жаркий"
+    },
+    {
+     "ar": "بَارِدٌ",
+     "tl": {
+      "en": "bāridun",
+      "ru": "баридун"
+     },
+     "en": "cold",
+     "ru": "холодный"
+    },
+    {
+     "ar": "جَمِيلٌ",
+     "tl": {
+      "en": "jamīlun",
+      "ru": "джамилун"
+     },
+     "en": "beautiful, nice",
+     "ru": "красивый, приятный"
+    },
+    {
+     "ar": "مُشْمِسٌ",
+     "tl": {
+      "en": "mushmisun",
+      "ru": "мушмисун"
+     },
+     "en": "sunny",
+     "ru": "солнечный"
+    },
+    {
+     "ar": "مُمْطِرٌ",
+     "tl": {
+      "en": "mumṭirun",
+      "ru": "мумтирун"
+     },
+     "en": "rainy",
+     "ru": "дождливый"
+    },
+    {
+     "ar": "الشَّمْسُ",
+     "tl": {
+      "en": "ash-shamsu",
+      "ru": "аш-шамсу"
+     },
+     "en": "the sun",
+     "ru": "солнце"
+    },
+    {
+     "ar": "الْمَطَرُ",
+     "tl": {
+      "en": "al-maṭaru",
+      "ru": "ал-матару"
+     },
+     "en": "the rain",
+     "ru": "дождь"
+    },
+    {
+     "ar": "الثَّلْجُ",
+     "tl": {
+      "en": "ath-thalju",
+      "ru": "ас-салджу"
+     },
+     "en": "the snow",
+     "ru": "снег"
+    },
+    {
+     "ar": "الصَّيْفُ",
+     "tl": {
+      "en": "aṣ-ṣayfu",
+      "ru": "ас-сейфу"
+     },
+     "en": "summer",
+     "ru": "лето"
+    },
+    {
+     "ar": "الشِّتَاءُ",
+     "tl": {
+      "en": "ash-shitāʾu",
+      "ru": "аш-шитаʼу"
+     },
+     "en": "winter",
+     "ru": "зима"
+    },
+    {
+     "ar": "الرَّبِيعُ",
+     "tl": {
+      "en": "ar-rabīʿu",
+      "ru": "ар-рабиʿу"
+     },
+     "en": "spring",
+     "ru": "весна"
+    },
+    {
+     "ar": "الْخَرِيفُ",
+     "tl": {
+      "en": "al-kharīfu",
+      "ru": "ал-харифу"
+     },
+     "en": "autumn",
+     "ru": "осень"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel and Layla at the café window.",
+    "ru": "Дэниел и Лейла у окна кафе."
+   },
+   "lines": [
+    {
+     "ar": "كَيْفَ الطَّقْسُ الْيَوْمَ؟",
+     "tl": {
+      "en": "kayfa ṭ-ṭaqsu l-yawma?",
+      "ru": "кейфа т-таксу л-яума?"
+     },
+     "en": "How is the weather today?",
+     "ru": "Какая сегодня погода?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "الطَّقْسُ جَمِيلٌ وَمُشْمِسٌ.",
+     "tl": {
+      "en": "aṭ-ṭaqsu jamīlun wa-mushmisun.",
+      "ru": "ат-таксу джамилун ва-мушмисун."
+     },
+     "en": "The weather is nice and sunny.",
+     "ru": "Погода хорошая и солнечная.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "فِي لَنْدَن الطَّقْسُ بَارِدٌ وَمُمْطِرٌ.",
+     "tl": {
+      "en": "fī landan aṭ-ṭaqsu bāridun wa-mumṭirun.",
+      "ru": "фи ландан ат-таксу баридун ва-мумтирун."
+     },
+     "en": "In London the weather is cold and rainy.",
+     "ru": "В Лондоне погода холодная и дождливая.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "أُحِبُّ الصَّيْفَ، لٰكِنْ لَا أُحِبُّ الطَّقْسَ الْحَارَّ.",
+     "tl": {
+      "en": "uḥibbu ṣ-ṣayfa, lākin lā uḥibbu ṭ-ṭaqsa l-ḥārra.",
+      "ru": "ухиббу с-сейфа, лакин ла ухиббу т-такса л-харра."
+     },
+     "en": "I like summer, but I do not like hot weather.",
+     "ru": "Я люблю лето, но не люблю жару.",
+     "speaker": "layla"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Adjectives after the noun",
+      "ru": "Прилагательные после существительного"
+     },
+     "explanation": {
+      "en": "The adjective comes after the noun and copies «al-»: «aṭ-ṭaqsu l-ḥārru» (the hot weather) but «aṭ-ṭaqsu ḥārrun» (the weather is hot). With «al-» on both words it is a phrase; with «al-» only on the noun it is a sentence.",
+      "ru": "Прилагательное стоит после существительного и повторяет «аль-»: «ат-таксу ль-харру» (жаркая погода), но «ат-таксу харрун» (погода жаркая). «Аль-» на обоих словах — словосочетание, только на существительном — предложение."
+     },
+     "examples": [
+      {
+       "ar": "الصَّيْفُ حَارٌّ.",
+       "tl": {
+        "en": "aṣ-ṣayfu ḥārrun.",
+        "ru": "ас-сейфу харрун."
+       },
+       "en": "Summer is hot.",
+       "ru": "Лето жаркое."
+      },
+      {
+       "ar": "الشِّتَاءُ الْبَارِدُ طَوِيلٌ.",
+       "tl": {
+        "en": "ash-shitāʾu l-bāridu ṭawīlun.",
+        "ru": "аш-шитаʼу л-бариду тауилун."
+       },
+       "en": "The cold winter is long.",
+       "ru": "Холодная зима длинная."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which means “The weather is cold”?",
+      "ru": "Какое значит «Погода холодная»?"
+     },
+     "options": [
+      "الطَّقْسُ بَارِدٌ",
+      "الطَّقْسُ الْبَارِدُ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «ash-shitāʾu»?",
+      "ru": "Что такое «аш-ситау»?"
+     },
+     "options": [
+      "winter",
+      "summer",
+      "spring"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “Summer is hot.”",
+      "ru": "Составьте: «Лето жаркое»."
+     },
+     "words": [
+      "حَارٌّ",
+      "الصَّيْفُ"
+     ],
+     "answer": "الصَّيْفُ حَارٌّ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الشَّمْسُ فِي الشِّتَاءِ حَارَّةٌ جِدًّا.",
+      "en": "The sun is very hot in winter.",
+      "ru": "Зимой солнце очень жаркое."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "The weather",
+      "ru": "Погода",
+      "ar": "الطَّقْسُ"
+     },
+     "transcript": {
+      "ar": "الْيَوْمَ الطَّقْسُ مُمْطِرٌ وَبَارِدٌ. لَا أَذْهَبُ إِلَى الْحَدِيقَةِ. أَقْرَأُ كِتَابًا فِي الْبَيْتِ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "What does he do today?",
+        "ru": "Что он делает сегодня?"
+       },
+       "options": [
+        "reads at home",
+        "goes to the park",
+        "swims"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Describe the weather in the four seasons of your country (four sentences).",
+    "ru": "Опишите погоду в четыре сезона вашей страны (четыре предложения)."
+   }
+  }
+ ]
+}

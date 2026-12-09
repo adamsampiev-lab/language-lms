@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "In the bookshop",
+  "ru": "В книжном магазине",
+  "ar": "فِي الْمَكْتَبَةِ"
+ },
+ "summary": {
+  "en": "Objects, colours and drinks in the bookshop-café; this/that, adjectives and “is not”.",
+  "ru": "Предметы, цвета и напитки в книжном кафе; «это», прилагательные и «не является»."
+ },
+ "canDo": [
+  {
+   "en": "I can name things around me.",
+   "ru": "Я умею называть предметы вокруг."
+  },
+  {
+   "en": "I can describe things with size and colour.",
+   "ru": "Я умею описывать предметы по размеру и цвету."
+  },
+  {
+   "en": "I can say what something is not.",
+   "ru": "Я умею сказать, чем предмет не является."
+  }
+ ]
+}

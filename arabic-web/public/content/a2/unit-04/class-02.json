@@ -1,0 +1,341 @@
+{
+ "id": "a2-u04-c02",
+ "title": {
+  "en": "A delicious taste",
+  "ru": "Вкусный вкус",
+  "ar": "طَعْمٌ لَذِيذٌ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "يُعْجِبُنِي",
+   "ru": "يُعْجِبُنِي"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Do you prefer sweet or salty food? Why?",
+     "ru": "Что вы предпочитаете, сладкое или солёное? Почему?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "لَذِيذٌ",
+     "tl": {
+      "en": "ladhīdhun",
+      "ru": "лазизун"
+     },
+     "en": "delicious",
+     "ru": "вкусный"
+    },
+    {
+     "ar": "حُلْوٌ",
+     "tl": {
+      "en": "ḥulwun",
+      "ru": "хулвун"
+     },
+     "en": "sweet",
+     "ru": "сладкий"
+    },
+    {
+     "ar": "مَالِحٌ",
+     "tl": {
+      "en": "māliḥun",
+      "ru": "малихун"
+     },
+     "en": "salty",
+     "ru": "солёный"
+    },
+    {
+     "ar": "حَارٌّ",
+     "tl": {
+      "en": "ḥārrun",
+      "ru": "харрун"
+     },
+     "en": "spicy, hot",
+     "ru": "острый, горячий"
+    },
+    {
+     "ar": "حَامِضٌ",
+     "tl": {
+      "en": "ḥāmiḍun",
+      "ru": "хамидун"
+     },
+     "en": "sour",
+     "ru": "кислый"
+    },
+    {
+     "ar": "طَازَجٌ",
+     "tl": {
+      "en": "ṭāzajun",
+      "ru": "тазаджун"
+     },
+     "en": "fresh",
+     "ru": "свежий"
+    },
+    {
+     "ar": "ثَقِيلٌ",
+     "tl": {
+      "en": "thaqīlun",
+      "ru": "сакилун"
+     },
+     "en": "heavy",
+     "ru": "тяжёлый"
+    },
+    {
+     "ar": "خَفِيفٌ",
+     "tl": {
+      "en": "khafīfun",
+      "ru": "хафифун"
+     },
+     "en": "light",
+     "ru": "лёгкий"
+    },
+    {
+     "ar": "أَفْضَلُ",
+     "tl": {
+      "en": "afḍalu",
+      "ru": "афдалу"
+     },
+     "en": "best, preferable",
+     "ru": "лучший"
+    },
+    {
+     "ar": "أُفَضِّلُ",
+     "tl": {
+      "en": "ufaḍḍilu",
+      "ru": "уфаддилу"
+     },
+     "en": "I prefer",
+     "ru": "я предпочитаю"
+    },
+    {
+     "ar": "لَا يُعْجِبُنِي",
+     "tl": {
+      "en": "lā yuʿjibunī",
+      "ru": "ла юʿджибуни"
+     },
+     "en": "I do not like it",
+     "ru": "мне не нравится"
+    },
+    {
+     "ar": "يُعْجِبُنِي",
+     "tl": {
+      "en": "yuʿjibunī",
+      "ru": "юʿджибуни"
+     },
+     "en": "I like it",
+     "ru": "мне нравится"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Layla and Karim at the café.",
+    "ru": "Лейла и Карим в кафе."
+   },
+   "lines": [
+    {
+     "ar": "كَيْفَ الطَّعَامُ يَا كَرِيم؟",
+     "tl": {
+      "en": "kayfa ṭ-ṭaʿāmu yā karīm?",
+      "ru": "кейфа т-таʿаму я карим?"
+     },
+     "en": "How is the food, Karim?",
+     "ru": "Как еда, Карим?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "لَذِيذٌ جِدًّا، لٰكِنَّهُ حَارٌّ قَلِيلًا.",
+     "tl": {
+      "en": "ladhīdhun jiddan, lākinnahu ḥārrun qalīlan.",
+      "ru": "лазизун джиддан, лакиннаху харрун калилан."
+     },
+     "en": "Very tasty, but a little spicy.",
+     "ru": "Очень вкусно, но немного остро.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "يُعْجِبُنِي الْأَرُزُّ هُنَا. هُوَ طَازَجٌ وَخَفِيفٌ.",
+     "tl": {
+      "en": "yuʿjibunī l-aruzzu hunā. huwa ṭāzajun wa-khafīfun.",
+      "ru": "юʿджибуни л-аруззу хуна. хува тазаджун ва-хафифун."
+     },
+     "en": "I like the rice here. It is fresh and light.",
+     "ru": "Мне нравится рис здесь. Он свежий и лёгкий.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أَنَا أُفَضِّلُ الْحَلَوِيَّاتِ.",
+     "tl": {
+      "en": "anā ufaḍḍilu l-ḥalawiyyāti.",
+      "ru": "ана уфаддилу л-халауийяти."
+     },
+     "en": "I prefer the sweets.",
+     "ru": "Я предпочитаю сладкое.",
+     "speaker": "karim"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "يُعْجِبُنِي — “it pleases me”",
+      "ru": "يُعْجِبُنِي — «мне нравится»"
+     },
+     "explanation": {
+      "en": "Arabic often says “the thing pleases me”: «yuʿjibunī l-kitābu» (I like the book). The thing is the subject; «-nī» means “me”. Use «-ka» (you, m), «-ki» (you, f), «-hu» (him), «-hā» (her).",
+      "ru": "По-арабски часто говорят «вещь нравится мне»: «юъджибуни ль-китабу» («мне нравится книга»). Вещь — подлежащее, «-ни» — «мне». «-ка» (тебе, м), «-ки» (тебе, ж), «-ху» (ему), «-ха» (ей)."
+     },
+     "examples": [
+      {
+       "ar": "يُعْجِبُنِي هٰذَا الطَّبَقُ.",
+       "tl": {
+        "en": "yuʿjibunī hādhā ṭ-ṭabaqu.",
+        "ru": "юʿджибуни хаза т-табаку."
+       },
+       "en": "I like this dish.",
+       "ru": "Мне нравится это блюдо."
+      },
+      {
+       "ar": "لَا يُعْجِبُهَا الطَّعَامُ الْحَارُّ.",
+       "tl": {
+        "en": "lā yuʿjibuhā ṭ-ṭaʿāmu l-ḥārru.",
+        "ru": "ла юʿджибуха т-таʿаму л-харру."
+       },
+       "en": "She does not like spicy food.",
+       "ru": "Ей не нравится острая еда."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I like this dish”?",
+      "ru": "Как сказать «мне нравится это блюдо»?"
+     },
+     "options": [
+      "يُعْجِبُنِي هٰذَا الطَّبَقُ",
+      "أُعْجِبُ هٰذَا الطَّبَقَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «māliḥun»?",
+      "ru": "Что такое «малихун»?"
+     },
+     "options": [
+      "salty",
+      "sweet",
+      "sour"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “The food is delicious.”",
+      "ru": "Составьте: «Еда вкусная»."
+     },
+     "words": [
+      "لَذِيذٌ",
+      "الطَّعَامُ"
+     ],
+     "answer": "الطَّعَامُ لَذِيذٌ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "حُلْوٌ يَعْنِي: sweet.",
+      "en": "«ḥulwun» means sweet.",
+      "ru": "«хульвун» — «сладкий»."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "ذَهَبْتُ إِلَى مَطْعَمٍ صَغِيرٍ. الْخُضَارُ كَانَ طَازَجًا وَالسَّمَكُ لَذِيذًا. لَكِنَّ الْحَلَوِيَّاتِ كَانَتْ حُلْوَةً جِدًّا."
+   },
+   "tl": {
+    "en": "dhahabtu ilā maṭʿamin ṣaghīrin. al-khuḍāru kāna ṭāzajan wa-s-samaku ladhīdhan. lākinna l-ḥalawiyyāti kānat ḥulwatan jiddan.",
+    "ru": "захабту ила матʿамин сагирин. ал-худару кана тазаджан ва-с-самаку лазизан. лакинна л-халауийяти канат хулватан джиддан."
+   },
+   "translation": {
+    "en": "I went to a small restaurant. The vegetables were fresh and the fish delicious. But the sweets were very sweet.",
+    "ru": "Я пошёл в маленький ресторан. Овощи были свежими, а рыба вкусной. Но сладости были очень сладкими."
+   },
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْخُضَارُ كَانَ طَازَجًا.",
+      "en": "The vegetables were fresh.",
+      "ru": "Овощи были свежими."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write about a meal you had last week: where, what, how it tasted (six sentences).",
+    "ru": "Напишите об обеде на прошлой неделе: где, что, какой вкус (шесть предложений)."
+   }
+  }
+ ]
+}

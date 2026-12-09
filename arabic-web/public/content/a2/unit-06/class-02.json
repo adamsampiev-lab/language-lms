@@ -1,0 +1,340 @@
+{
+ "id": "a2-u06-c02",
+ "title": {
+  "en": "Colleagues",
+  "ru": "Коллеги",
+  "ar": "زُمَلَاءُ الْعَمَلِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Sound masculine plural",
+   "ru": "Правильное мужское множественное"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Who do you work or study with? Describe them in your language.",
+     "ru": "С кем вы работаете или учитесь? Опишите."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "مُعَلِّمُونَ",
+     "tl": {
+      "en": "muʿallimūna",
+      "ru": "муʿаллимуна"
+     },
+     "en": "teachers (m pl)",
+     "ru": "учителя"
+    },
+    {
+     "ar": "مُهَنْدِسُونَ",
+     "tl": {
+      "en": "muhandisūna",
+      "ru": "мухандисуна"
+     },
+     "en": "engineers",
+     "ru": "инженеры"
+    },
+    {
+     "ar": "مُوَظَّفُونَ",
+     "tl": {
+      "en": "muwaẓẓafūna",
+      "ru": "муваззафуна"
+     },
+     "en": "employees",
+     "ru": "сотрудники"
+    },
+    {
+     "ar": "مُدِيرٌ",
+     "tl": {
+      "en": "mudīrun",
+      "ru": "мудирун"
+     },
+     "en": "manager",
+     "ru": "директор"
+    },
+    {
+     "ar": "زَمِيلٌ",
+     "tl": {
+      "en": "zamīlun",
+      "ru": "замилун"
+     },
+     "en": "colleague",
+     "ru": "коллега"
+    },
+    {
+     "ar": "اِجْتِمَاعٌ",
+     "tl": {
+      "en": "ijtimāʿun",
+      "ru": "иджтимаʿун"
+     },
+     "en": "meeting",
+     "ru": "встреча"
+    },
+    {
+     "ar": "يَعْمَلُونَ",
+     "tl": {
+      "en": "yaʿmalūna",
+      "ru": "яʿмалуна"
+     },
+     "en": "they work",
+     "ru": "они работают"
+    },
+    {
+     "ar": "يَتَكَلَّمُونَ",
+     "tl": {
+      "en": "yatakallamūna",
+      "ru": "ятакалламуна"
+     },
+     "en": "they speak",
+     "ru": "они говорят"
+    },
+    {
+     "ar": "يَسْكُنُونَ",
+     "tl": {
+      "en": "yaskunūna",
+      "ru": "яскунуна"
+     },
+     "en": "they live",
+     "ru": "они живут"
+    },
+    {
+     "ar": "جَمِيعًا",
+     "tl": {
+      "en": "jamīʿan",
+      "ru": "джамиʿан"
+     },
+     "en": "all together",
+     "ru": "все вместе"
+    },
+    {
+     "ar": "بَعْضُهُمْ",
+     "tl": {
+      "en": "baʿḍuhum",
+      "ru": "баʿдухум"
+     },
+     "en": "some of them",
+     "ru": "некоторые из них"
+    },
+    {
+     "ar": "كُلُّهُمْ",
+     "tl": {
+      "en": "kulluhum",
+      "ru": "куллухум"
+     },
+     "en": "all of them",
+     "ru": "все они"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Karim tells Anna about the team.",
+    "ru": "Карим рассказывает Анне о команде."
+   },
+   "lines": [
+    {
+     "ar": "كَمْ مُوَظَّفًا فِي شَرِكَتِكُمْ؟",
+     "tl": {
+      "en": "kam muwaẓẓafan fī sharikatikum?",
+      "ru": "кам муваззафан фи шарикатикум?"
+     },
+     "en": "How many employees are there in your company?",
+     "ru": "Сколько сотрудников в вашей компании?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "عِشْرُونَ مُوَظَّفًا. بَعْضُهُمْ مُهَنْدِسُونَ وَبَعْضُهُمْ مُحَاسِبُونَ.",
+     "tl": {
+      "en": "ʿishrūna muwaẓẓafan. baʿḍuhum muhandisūna wa-baʿḍuhum muḥāsibūna.",
+      "ru": "ʿишруна муваззафан. баʿдухум мухандисуна ва-баʿдухум мухасибуна."
+     },
+     "en": "Twenty employees. Some are engineers and some are accountants.",
+     "ru": "Двадцать сотрудников. Некоторые — инженеры, некоторые — бухгалтеры.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "هَلْ يَتَكَلَّمُونَ الْإِنْجِلِيزِيَّةَ؟",
+     "tl": {
+      "en": "hal yatakallamūna l-injilīziyyata?",
+      "ru": "хал ятакалламуна л-инджилизийята?"
+     },
+     "en": "Do they speak English?",
+     "ru": "Они говорят по-английски?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "نَعَمْ، كُلُّهُمْ يَتَكَلَّمُونَهَا جَيِّدًا.",
+     "tl": {
+      "en": "naʿam, kulluhum yatakallamūnahā jayyidan.",
+      "ru": "наʿам, куллухум ятакалламунаха джеййидан."
+     },
+     "en": "Yes, all of them speak it well.",
+     "ru": "Да, все они говорят на нём хорошо.",
+     "speaker": "karim"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Sound plural for men: ـُونَ / ـِينَ",
+      "ru": "Правильное множественное (м): ـُونَ / ـِينَ"
+     },
+     "explanation": {
+      "en": "Add «-ūna» to jobs for groups of men: «muhandis → muhandisūna». After a preposition or a verb’s object it becomes «-īna»: «fī sharikati l-muhandisīna». The verb for “they” is «ya-…-ūna»: «yaʿmalūna».",
+      "ru": "К профессиям добавьте «-уна» для групп мужчин: «мухандис → мухандисуна». После предлога или как дополнение — «-ина»: «фи шаркати ль-мухандисина». Глагол для «они»: «я-…-уна»: «яʿмалуна»."
+     },
+     "examples": [
+      {
+       "ar": "الْمُعَلِّمُونَ يَعْمَلُونَ فِي الْمَدْرَسَةِ.",
+       "tl": {
+        "en": "al-muʿallimūna yaʿmalūna fī l-madrasati.",
+        "ru": "ал-муʿаллимуна яʿмалуна фи л-мадрасати."
+       },
+       "en": "The teachers work at school.",
+       "ru": "Учителя работают в школе."
+      },
+      {
+       "ar": "أَعْرِفُ الْمُهَنْدِسِينَ.",
+       "tl": {
+        "en": "aʿrifu l-muhandisīna.",
+        "ru": "аʿрифу л-мухандисина."
+       },
+       "en": "I know the engineers.",
+       "ru": "Я знаю инженеров."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Plural of «muhandis» (nominative)?",
+      "ru": "Множественное от «мухандис» (именительный)?"
+     },
+     "options": [
+      "مُهَنْدِسُونَ",
+      "مُهَنْدِسِينَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “they work”?",
+      "ru": "Как сказать «они работают»?"
+     },
+     "options": [
+      "يَعْمَلُونَ",
+      "يَعْمَلُ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “Some of them are engineers.”",
+      "ru": "Составьте: «Некоторые из них — инженеры»."
+     },
+     "words": [
+      "مُهَنْدِسُونَ",
+      "بَعْضُهُمْ"
+     ],
+     "answer": "بَعْضُهُمْ مُهَنْدِسُونَ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«muwaẓẓafūna» means “employees”.",
+      "en": "«muwaẓẓafūna» means “employees”.",
+      "ru": "«муаззафуна» — «сотрудники»."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "فِي شَرِكَتِنَا مُوَظَّفُونَ كَثِيرُونَ. الْمُهَنْدِسُونَ يَعْمَلُونَ فِي الْمَكْتَبِ، وَالسَّائِقُونَ يَعْمَلُونَ فِي الشَّارِعِ. كُلُّهُمْ يَعْمَلُونَ بِجِدٍّ."
+   },
+   "tl": {
+    "en": "fī sharikatinā muwaẓẓafūna kathīrūna. al-muhandisūna yaʿmalūna fī l-maktabi, wa-s-sāʾiqūna yaʿmalūna fī sh-shāriʿi. kulluhum yaʿmalūna bi-jiddin.",
+    "ru": "фи шарикатина муваззафуна касируна. ал-мухандисуна яʿмалуна фи л-мактаби, ва-с-саʼикуна яʿмалуна фи ш-шариʿи. куллухум яʿмалуна би-джиддин."
+   },
+   "translation": {
+    "en": "In our company there are many employees. The engineers work in the office and the drivers work on the road. All of them work hard.",
+    "ru": "В нашей компании много сотрудников. Инженеры работают в офисе, а водители — на дороге. Все они работают усердно."
+   },
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "السَّائِقُونَ يَعْمَلُونَ فِي الْمَكْتَبِ.",
+      "en": "The drivers work in the office.",
+      "ru": "Водители работают в офисе."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Describe a team of five people: their jobs and where they work.",
+    "ru": "Опишите команду из пяти человек: профессии и где они работают."
+   }
+  }
+ ]
+}

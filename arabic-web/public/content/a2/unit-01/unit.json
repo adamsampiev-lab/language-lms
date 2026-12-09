@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "People around me",
+  "ru": "Люди вокруг меня",
+  "ar": "النَّاسُ مِنْ حَوْلِي"
+ },
+ "summary": {
+  "en": "Describing people: appearance, character, feminine adjectives and broken plurals.",
+  "ru": "Описание людей: внешность, характер, прилагательные женского рода и «ломаные» множественные."
+ },
+ "canDo": [
+  {
+   "en": "I can describe a person’s appearance and character.",
+   "ru": "Я умею описать внешность и характер человека."
+  },
+  {
+   "en": "I can make adjectives agree with the noun.",
+   "ru": "Я умею согласовывать прилагательные с существительным."
+  },
+  {
+   "en": "I can use common broken plurals.",
+   "ru": "Я умею употреблять частые «ломаные» множественные."
+  }
+ ]
+}

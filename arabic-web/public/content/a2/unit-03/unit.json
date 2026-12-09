@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "Shopping and clothes",
+  "ru": "Покупки и одежда",
+  "ar": "التَّسَوُّقُ وَالْمَلَابِسُ"
+ },
+ "summary": {
+  "en": "Clothes, colours, sizes, bargaining and “this / that”.",
+  "ru": "Одежда, цвета, размеры, торг и «этот / тот»."
+ },
+ "canDo": [
+  {
+   "en": "I can buy clothes and ask for a size.",
+   "ru": "Я умею купить одежду и попросить размер."
+  },
+  {
+   "en": "I can name colours and make them agree.",
+   "ru": "Я умею называть цвета и согласовывать их."
+  },
+  {
+   "en": "I can bargain politely.",
+   "ru": "Я умею вежливо торговаться."
+  }
+ ]
+}

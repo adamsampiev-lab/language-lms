@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "At the bakery and café",
+  "ru": "В пекарне и кафе",
+  "ar": "فِي الْمَخْبَزِ وَالْمَقْهَى"
+ },
+ "summary": {
+  "en": "Food, ordering with “I want”, “I have”, numbers up to 100 and prices.",
+  "ru": "Еда, заказ с «я хочу», «у меня есть», числа до 100 и цены."
+ },
+ "canDo": [
+  {
+   "en": "I can order food and drinks politely.",
+   "ru": "Я умею вежливо заказать еду и напитки."
+  },
+  {
+   "en": "I can say what I have and do not have.",
+   "ru": "Я умею сказать, что у меня есть и чего нет."
+  },
+  {
+   "en": "I can ask the price and understand it.",
+   "ru": "Я умею спросить цену и понять ответ."
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "id": "a1-u08-c02",
+ "title": {
+  "en": "I will travel tomorrow",
+  "ru": "Завтра я поеду",
+  "ar": "سَأُسَافِرُ غَدًا"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Future with سَـ",
+   "ru": "Будущее с سَـ"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Where would you like to travel next? Say it in your language.",
+     "ru": "Куда вы хотели бы поехать в следующий раз?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "سَـ",
+     "tl": {
+      "en": "sa-",
+      "ru": "са-"
+     },
+     "en": "will (future marker)",
+     "ru": "будущее время"
+    },
+    {
+     "ar": "سَأُسَافِرُ",
+     "tl": {
+      "en": "sa-usāfiru",
+      "ru": "са-усафиру"
+     },
+     "en": "I will travel",
+     "ru": "я поеду"
+    },
+    {
+     "ar": "سَأَذْهَبُ",
+     "tl": {
+      "en": "sa-adhhabu",
+      "ru": "са-азхабу"
+     },
+     "en": "I will go",
+     "ru": "я пойду"
+    },
+    {
+     "ar": "سَأَزُورُ",
+     "tl": {
+      "en": "sa-azūru",
+      "ru": "са-азуру"
+     },
+     "en": "I will visit",
+     "ru": "я навещу"
+    },
+    {
+     "ar": "سَأَشْتَرِي",
+     "tl": {
+      "en": "sa-ashtarī",
+      "ru": "са-аштари"
+     },
+     "en": "I will buy",
+     "ru": "я куплю"
+    },
+    {
+     "ar": "رِحْلَةٌ",
+     "tl": {
+      "en": "riḥlatun",
+      "ru": "рихлатун"
+     },
+     "en": "trip",
+     "ru": "поездка"
+    },
+    {
+     "ar": "حَقِيبَةٌ",
+     "tl": {
+      "en": "ḥaqībatun",
+      "ru": "хакибатун"
+     },
+     "en": "bag, suitcase",
+     "ru": "сумка, чемодан"
+    },
+    {
+     "ar": "فُنْدُقٌ",
+     "tl": {
+      "en": "funduqun",
+      "ru": "фундукун"
+     },
+     "en": "hotel",
+     "ru": "отель"
+    },
+    {
+     "ar": "جَوَازُ سَفَرٍ",
+     "tl": {
+      "en": "jawāzu safarin",
+      "ru": "джауазу сафарин"
+     },
+     "en": "passport",
+     "ru": "паспорт"
+    },
+    {
+     "ar": "الْأُسْبُوعَ الْقَادِمَ",
+     "tl": {
+      "en": "al-usbūʿa l-qādima",
+      "ru": "ал-усбуʿа л-кадима"
+     },
+     "en": "next week",
+     "ru": "на следующей неделе"
+    },
+    {
+     "ar": "بَعْدَ غَدٍ",
+     "tl": {
+      "en": "baʿda ghadin",
+      "ru": "баʿда гадин"
+     },
+     "en": "the day after tomorrow",
+     "ru": "послезавтра"
+    },
+    {
+     "ar": "مَعَ",
+     "tl": {
+      "en": "maʿa",
+      "ru": "маʿа"
+     },
+     "en": "with",
+     "ru": "с"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna tells Layla about her trip.",
+    "ru": "Анна рассказывает Лейле о поездке."
+   },
+   "lines": [
+    {
+     "ar": "سَأُسَافِرُ غَدًا إِلَى مَدِينَةِ الْعَقَبَةِ.",
+     "tl": {
+      "en": "sa-usāfiru ghadan ilā madīnati l-ʿaqabati.",
+      "ru": "са-усафиру гадан ила мадинати л-ʿакабати."
+     },
+     "en": "I will travel tomorrow to Aqaba.",
+     "ru": "Завтра я поеду в Акабу.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "رَائِعٌ! مَعَ مَنْ سَتُسَافِرِينَ؟",
+     "tl": {
+      "en": "rāʾiʿun! maʿa man satusāfirīna?",
+      "ru": "раʼиʿун! маʿа ман сатусафирина?"
+     },
+     "en": "Great! With whom will you travel?",
+     "ru": "Здорово! С кем ты поедешь?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "سَأُسَافِرُ مَعَ صَدِيقَتِي. سَنَسْبَحُ فِي الْبَحْرِ.",
+     "tl": {
+      "en": "sa-usāfiru maʿa ṣadīqatī. sa-nasbaḥu fī l-baḥri.",
+      "ru": "са-усафиру маʿа садикати. са-насбаху фи л-бахри."
+     },
+     "en": "I will travel with my friend. We will swim in the sea.",
+     "ru": "Я поеду с подругой. Мы будем плавать в море.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "سَأَشْتَاقُ إِلَيْكِ. رِحْلَةً سَعِيدَةً!",
+     "tl": {
+      "en": "sa-ashtāqu ilayki. riḥlatan saʿīdatan!",
+      "ru": "са-аштаку илейки. рихлатан саʿидатан!"
+     },
+     "en": "I will miss you. Have a happy trip!",
+     "ru": "Я буду скучать. Счастливого пути!",
+     "speaker": "layla"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Future = سَـ + present verb",
+      "ru": "Будущее = سَـ + настоящее"
+     },
+     "explanation": {
+      "en": "Put the little word «sa-» in front of the present verb: «aktubu» → «sa-aktubu» (I will write). «sa-yaktubu» (he will write). For a farther future use «sawfa»: «sawfa aktubu».",
+      "ru": "Поставьте частицу «са-» перед глаголом настоящего времени: «актубу» → «са-актубу» (я напишу). «Са-яктубу» (он напишет). Для более далёкого будущего — «савфа»: «савфа актубу»."
+     },
+     "examples": [
+      {
+       "ar": "سَأَذْهَبُ غَدًا.",
+       "tl": {
+        "en": "sa-adhhabu ghadan.",
+        "ru": "са-азхабу гадан."
+       },
+       "en": "I will go tomorrow.",
+       "ru": "Завтра я пойду."
+      },
+      {
+       "ar": "سَوْفَ أَزُورُ أُسْرَتِي.",
+       "tl": {
+        "en": "sawfa azūru usratī.",
+        "ru": "сауфа азуру усрати."
+       },
+       "en": "I will visit my family.",
+       "ru": "Я навещу семью."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I will go”?",
+      "ru": "Как сказать «я пойду»?"
+     },
+     "options": [
+      "سَأَذْهَبُ",
+      "ذَهَبْتُ",
+      "أَذْهَبُ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “he will write”?",
+      "ru": "Как сказать «он напишет»?"
+     },
+     "options": [
+      "سَيَكْتُبُ",
+      "كَتَبَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I will travel tomorrow.”",
+      "ru": "Составьте: «Завтра я поеду»."
+     },
+     "words": [
+      "غَدًا",
+      "سَأُسَافِرُ"
+     ],
+     "answer": "سَأُسَافِرُ غَدًا"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "سَوْفَ يَعْنِي: past tense.",
+      "en": "«sawfa» marks the past.",
+      "ru": "«савфа» — прошедшее время."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "The trip",
+      "ru": "Поездка",
+      "ar": "الرِّحْلَةُ"
+     },
+     "transcript": {
+      "ar": "غَدًا سَأَذْهَبُ إِلَى الْمَطَارِ. سَأُسَافِرُ بِالطَّائِرَةِ إِلَى عَمَّانَ. سَأَزُورُ أُخْتِي هُنَاكَ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "How will he travel?",
+        "ru": "Как он поедет?"
+       },
+       "options": [
+        "by plane",
+        "by bus",
+        "by car"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write five sentences about your plans for next week with «sa-».",
+    "ru": "Напишите пять предложений о ваших планах на следующую неделю с «са-»."
+   }
+  }
+ ]
+}

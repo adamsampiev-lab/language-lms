@@ -1,0 +1,343 @@
+{
+ "id": "a2-u02-c01",
+ "title": {
+  "en": "My new flat",
+  "ru": "Моя новая квартира",
+  "ar": "بَيْتِي الْجَدِيدُ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "فِي + pronoun endings",
+   "ru": "فِي + местоименные окончания"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "How many rooms does your home have? Name them in your language.",
+     "ru": "Сколько комнат в вашем доме? Назовите их."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "شَقَّةٌ",
+     "tl": {
+      "en": "shaqqatun",
+      "ru": "шаккатун"
+     },
+     "en": "flat",
+     "ru": "квартира"
+    },
+    {
+     "ar": "غُرْفَةُ النَّوْمِ",
+     "tl": {
+      "en": "ghurfatu n-nawmi",
+      "ru": "гурфату н-науми"
+     },
+     "en": "bedroom",
+     "ru": "спальня"
+    },
+    {
+     "ar": "غُرْفَةُ الْجُلُوسِ",
+     "tl": {
+      "en": "ghurfatu l-julūsi",
+      "ru": "гурфату л-джулуси"
+     },
+     "en": "living room",
+     "ru": "гостиная"
+    },
+    {
+     "ar": "مَطْبَخٌ",
+     "tl": {
+      "en": "maṭbakhun",
+      "ru": "матбахун"
+     },
+     "en": "kitchen",
+     "ru": "кухня"
+    },
+    {
+     "ar": "حَمَّامٌ",
+     "tl": {
+      "en": "ḥammāmun",
+      "ru": "хаммамун"
+     },
+     "en": "bathroom",
+     "ru": "ванная"
+    },
+    {
+     "ar": "شُرْفَةٌ",
+     "tl": {
+      "en": "shurfatun",
+      "ru": "шурфатун"
+     },
+     "en": "balcony",
+     "ru": "балкон"
+    },
+    {
+     "ar": "سَرِيرٌ",
+     "tl": {
+      "en": "sarīrun",
+      "ru": "сарирун"
+     },
+     "en": "bed",
+     "ru": "кровать"
+    },
+    {
+     "ar": "طَاوِلَةٌ",
+     "tl": {
+      "en": "ṭāwilatun",
+      "ru": "тавилатун"
+     },
+     "en": "table",
+     "ru": "стол"
+    },
+    {
+     "ar": "كُرْسِيٌّ",
+     "tl": {
+      "en": "kursiyyun",
+      "ru": "курсийюн"
+     },
+     "en": "chair",
+     "ru": "стул"
+    },
+    {
+     "ar": "نَافِذَةٌ",
+     "tl": {
+      "en": "nāfidhatun",
+      "ru": "нафизатун"
+     },
+     "en": "window",
+     "ru": "окно"
+    },
+    {
+     "ar": "بَابٌ",
+     "tl": {
+      "en": "bābun",
+      "ru": "бабун"
+     },
+     "en": "door",
+     "ru": "дверь"
+    },
+    {
+     "ar": "طَابِقٌ",
+     "tl": {
+      "en": "ṭābiqun",
+      "ru": "табикун"
+     },
+     "en": "floor",
+     "ru": "этаж"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel shows Layla photos of his new flat.",
+    "ru": "Дэниел показывает Лейле фото новой квартиры."
+   },
+   "lines": [
+    {
+     "ar": "كَمْ غُرْفَةً فِي شَقَّتِكَ الْجَدِيدَةِ؟",
+     "tl": {
+      "en": "kam ghurfatan fī shaqqatika l-jadīdati?",
+      "ru": "кам гурфатан фи шаккатика л-джадидати?"
+     },
+     "en": "How many rooms are there in your new flat?",
+     "ru": "Сколько комнат в твоей новой квартире?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "فِيهَا ثَلَاثُ غُرَفٍ وَمَطْبَخٌ وَشُرْفَةٌ.",
+     "tl": {
+      "en": "fīhā thalāthu ghurafin wa-maṭbakhun wa-shurfatun.",
+      "ru": "фиха саласу гурафин ва-матбахун ва-шурфатун."
+     },
+     "en": "It has three rooms, a kitchen and a balcony.",
+     "ru": "В ней три комнаты, кухня и балкон.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "فِي أَيِّ طَابِقٍ هِيَ؟",
+     "tl": {
+      "en": "fī ayyi ṭābiqin hiya?",
+      "ru": "фи еййи табикин хия?"
+     },
+     "en": "On which floor is it?",
+     "ru": "На каком она этаже?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "فِي الطَّابِقِ الثَّالِثِ، وَالنَّوَافِذُ كَبِيرَةٌ.",
+     "tl": {
+      "en": "fī ṭ-ṭābiqi th-thālithi, wa-n-nawāfidhu kabīratun.",
+      "ru": "фи т-табики с-салиси, ва-н-науафизу кабиратун."
+     },
+     "en": "On the third floor, and the windows are big.",
+     "ru": "На третьем этаже, окна большие.",
+     "speaker": "daniel"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "فِيهَا / فِيهِ = “in it”",
+      "ru": "فِيهَا / فِيهِ = «в нём/ней»"
+     },
+     "explanation": {
+      "en": "«Fī» takes the same endings as «ʿinda»: «fīhi» (in it, m), «fīhā» (in it, f). So: «fī shaqqatī ghurfatun» → «fīhā ghurfatun».",
+      "ru": "«Фи» принимает те же окончания, что и «инда»: «фихи» (в нём, м), «фиха» (в ней, ж)."
+     },
+     "examples": [
+      {
+       "ar": "فِي الْبَيْتِ حَدِيقَةٌ. فِيهِ حَدِيقَةٌ.",
+       "tl": {
+        "en": "fī l-bayti ḥadīqatun. fīhi ḥadīqatun.",
+        "ru": "фи л-бейти хадикатун. фихи хадикатун."
+       },
+       "en": "The house has a garden. It has a garden.",
+       "ru": "В доме есть сад. В нём есть сад."
+      },
+      {
+       "ar": "فِي غُرْفَتِي سَرِيرٌ.",
+       "tl": {
+        "en": "fī ghurfatī sarīrun.",
+        "ru": "фи гурфати сарирун."
+       },
+       "en": "In my room there is a bed.",
+       "ru": "В моей комнате есть кровать."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “in it (the flat)”?",
+      "ru": "Как сказать «в ней (квартире)»?"
+     },
+     "options": [
+      "فِيهَا",
+      "فِيهِ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «ṭābiqun»?",
+      "ru": "Что такое «табикун»?"
+     },
+     "options": [
+      "floor",
+      "window",
+      "door"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “The windows are big.”",
+      "ru": "Составьте: «Окна большие»."
+     },
+     "words": [
+      "كَبِيرَةٌ",
+      "النَّوَافِذُ"
+     ],
+     "answer": "النَّوَافِذُ كَبِيرَةٌ"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type: “___ ghurfatun” (in it, f).",
+      "ru": "Впишите: «___ гурфатун» (в ней)."
+     },
+     "answer": [
+      "فِيهَا"
+     ],
+     "after": "غُرْفَةٌ."
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "شَقَّتِي فِي الطَّابِقِ الثَّانِي. فِيهَا غُرْفَتَانِ وَمَطْبَخٌ صَغِيرٌ وَشُرْفَةٌ جَمِيلَةٌ. أُحِبُّ الْجُلُوسَ فِي الشُّرْفَةِ مَسَاءً."
+   },
+   "tl": {
+    "en": "shaqqatī fī ṭ-ṭābiqi th-thānī. fīhā ghurfatāni wa-maṭbakhun ṣaghīrun wa-shurfatun jamīlatun. uḥibbu l-julūsa fī sh-shurfati masāʾan.",
+    "ru": "шаккати фи т-табики с-сани. фиха гурфатани ва-матбахун сагирун ва-шурфатун джамилатун. ухиббу л-джулуса фи ш-шурфати масаʼан."
+   },
+   "translation": {
+    "en": "My flat is on the second floor. It has two rooms, a small kitchen and a beautiful balcony. I like sitting on the balcony in the evening.",
+    "ru": "Моя квартира на втором этаже. В ней две комнаты, маленькая кухня и красивый балкон. Я люблю сидеть на балконе вечером."
+   },
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الشَّقَّةُ فِي الطَّابِقِ الثَّالِثِ.",
+      "en": "The flat is on the third floor.",
+      "ru": "Квартира на третьем этаже."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Describe your home in six sentences. Name each room and one thing in it.",
+    "ru": "Опишите свой дом шестью предложениями: назовите каждую комнату и одну вещь в ней."
+   }
+  }
+ ]
+}

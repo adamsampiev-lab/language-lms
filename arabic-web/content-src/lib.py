@@ -202,6 +202,16 @@ def video(desc, title=None):
 def lesson(level, unit, n, title, minutes, sections, grammar_focus=()):
     """title = (arabic, english, russian)"""
     ar, en, ru = title
+    fixed = []
+    for sec in sections:  # a matching game written inside quiz(...) becomes its own section after the quiz
+        if sec['type'] == 'quiz' and any(i.get('type') == 'matching' for i in sec['items']):
+            games = [i for i in sec['items'] if i.get('type') == 'matching']
+            sec = dict(sec, items=[i for i in sec['items'] if i.get('type') != 'matching'])
+            fixed.append(sec)
+            fixed.extend(games)
+        else:
+            fixed.append(sec)
+    sections = fixed
     return {
         'id': f'{level}-u{unit:02d}-c{n:02d}', 'title': L(en, ru, ar), 'estimatedMinutes': minutes,
         'grammarFocus': [L(*g) for g in grammar_focus], 'sections': sections,

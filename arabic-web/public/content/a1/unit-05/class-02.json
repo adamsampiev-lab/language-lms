@@ -1,0 +1,380 @@
+{
+ "id": "a1-u05-c02",
+ "title": {
+  "en": "On the right",
+  "ru": "Справа",
+  "ar": "عَلَى الْيَمِينِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Prepositions of place",
+   "ru": "Предлоги места"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Which way would you point if someone asked for the nearest shop? Say “right”, “left” or “straight” in your language.",
+     "ru": "Куда вы покажете, если спросят про ближайший магазин? Скажите «направо», «налево» или «прямо»."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "يَمِينٌ",
+     "tl": {
+      "en": "yamīnun",
+      "ru": "яминун"
+     },
+     "en": "right",
+     "ru": "право"
+    },
+    {
+     "ar": "يَسَارٌ",
+     "tl": {
+      "en": "yasārun",
+      "ru": "ясарун"
+     },
+     "en": "left",
+     "ru": "лево"
+    },
+    {
+     "ar": "عَلَى الْيَمِينِ",
+     "tl": {
+      "en": "ʿalā l-yamīni",
+      "ru": "ʿала л-ямини"
+     },
+     "en": "on the right",
+     "ru": "справа"
+    },
+    {
+     "ar": "عَلَى الْيَسَارِ",
+     "tl": {
+      "en": "ʿalā l-yasāri",
+      "ru": "ʿала л-ясари"
+     },
+     "en": "on the left",
+     "ru": "слева"
+    },
+    {
+     "ar": "مُبَاشَرَةً",
+     "tl": {
+      "en": "mubāsharatan",
+      "ru": "мубашаратан"
+     },
+     "en": "straight on",
+     "ru": "прямо"
+    },
+    {
+     "ar": "أَمَامَ",
+     "tl": {
+      "en": "amāma",
+      "ru": "амама"
+     },
+     "en": "in front of",
+     "ru": "перед"
+    },
+    {
+     "ar": "خَلْفَ",
+     "tl": {
+      "en": "khalfa",
+      "ru": "халфа"
+     },
+     "en": "behind",
+     "ru": "за, позади"
+    },
+    {
+     "ar": "بِجَانِبِ",
+     "tl": {
+      "en": "bijānibi",
+      "ru": "биджаниби"
+     },
+     "en": "next to",
+     "ru": "рядом с"
+    },
+    {
+     "ar": "بَيْنَ",
+     "tl": {
+      "en": "bayna",
+      "ru": "бейна"
+     },
+     "en": "between",
+     "ru": "между"
+    },
+    {
+     "ar": "اِذْهَبْ",
+     "tl": {
+      "en": "idhhab",
+      "ru": "изхаб"
+     },
+     "en": "go! (to a man)",
+     "ru": "иди! (мужчине)"
+    },
+    {
+     "ar": "اِنْعَطِفْ",
+     "tl": {
+      "en": "inʿaṭif",
+      "ru": "инʿатиф"
+     },
+     "en": "turn! (to a man)",
+     "ru": "поверни! (мужчине)"
+    },
+    {
+     "ar": "الزَّاوِيَةُ",
+     "tl": {
+      "en": "az-zāwiyatu",
+      "ru": "аз-завияту"
+     },
+     "en": "the corner",
+     "ru": "угол"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna asks Layla how to get to the pharmacy.",
+    "ru": "Анна спрашивает Лейлу, как пройти в аптеку."
+   },
+   "lines": [
+    {
+     "ar": "لَوْ سَمَحْتِ، أَيْنَ الصَّيْدَلِيَّةُ؟",
+     "tl": {
+      "en": "law samaḥti, ayna ṣ-ṣaydaliyyatu?",
+      "ru": "лау самахти, ейна с-сейдалийяту?"
+     },
+     "en": "Excuse me, where is the pharmacy?",
+     "ru": "Простите, где аптека?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "اِذْهَبِي مُبَاشَرَةً ثُمَّ اِنْعَطِفِي عَلَى الْيَمِينِ.",
+     "tl": {
+      "en": "idhhabī mubāsharatan thumma inʿaṭifī ʿalā l-yamīni.",
+      "ru": "изхаби мубашаратан сумма инʿатифи ʿала л-ямини."
+     },
+     "en": "Go straight, then turn right.",
+     "ru": "Идите прямо, потом поверните направо.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "وَبَعْدَ ذٰلِكَ؟",
+     "tl": {
+      "en": "wa-baʿda dhālika?",
+      "ru": "ва-баʿда залика?"
+     },
+     "en": "And after that?",
+     "ru": "А после этого?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "الصَّيْدَلِيَّةُ بِجَانِبِ الْمَسْجِدِ، أَمَامَ الْمَدْرَسَةِ.",
+     "tl": {
+      "en": "aṣ-ṣaydaliyyatu bijānibi l-masjidi, amāma l-madrasati.",
+      "ru": "ас-сейдалийяту биджаниби л-масджиди, амама л-мадрасати."
+     },
+     "en": "The pharmacy is next to the mosque, in front of the school.",
+     "ru": "Аптека рядом с мечетью, напротив школы.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "شُكْرًا يَا لَيْلَى!",
+     "tl": {
+      "en": "shukran yā laylā!",
+      "ru": "шукран я лейла!"
+     },
+     "en": "Thank you, Layla!",
+     "ru": "Спасибо, Лейла!",
+     "speaker": "anna"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Place words + «-i» ending",
+      "ru": "Слова места + окончание «-и»"
+     },
+     "explanation": {
+      "en": "Place words such as «amāma, khalfa, bijānibi, bayna» are followed by a word ending in «-i»: «amāma l-madrasati» (in front of the school).",
+      "ru": "После слов места «амама, хальфа, биджаниби, байна» слово получает окончание «-и»: «амама ль-мадрасати» (перед школой)."
+     },
+     "examples": [
+      {
+       "ar": "الْبَنْكُ خَلْفَ الْمَسْجِدِ.",
+       "tl": {
+        "en": "al-banku khalfa l-masjidi.",
+        "ru": "ал-банку халфа л-масджиди."
+       },
+       "en": "The bank is behind the mosque.",
+       "ru": "Банк за мечетью."
+      },
+      {
+       "ar": "الْمَطْعَمُ بَيْنَ الْبَنْكِ وَالسُّوقِ.",
+       "tl": {
+        "en": "al-maṭʿamu bayna l-banki wa-s-sūqi.",
+        "ru": "ал-матʿаму бейна л-банки ва-с-суки."
+       },
+       "en": "The restaurant is between the bank and the market.",
+       "ru": "Ресторан между банком и рынком."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Telling someone to go",
+      "ru": "Как сказать «иди»"
+     },
+     "explanation": {
+      "en": "The command is short: «idhhab» (to a man), «idhhabī» (to a woman). Same for «inʿaṭif / inʿaṭifī». Use «thumma» (then).",
+      "ru": "Команда короткая: «изхаб» (мужчине), «изхаби» (женщине). Так же «инъатиф / инъатифи». Слово «сумма» — «потом»."
+     },
+     "examples": [
+      {
+       "ar": "اِذْهَبْ مُبَاشَرَةً.",
+       "tl": {
+        "en": "idhhab mubāsharatan.",
+        "ru": "изхаб мубашаратан."
+       },
+       "en": "Go straight. (to a man)",
+       "ru": "Иди прямо. (мужчине)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What does «ʿalā l-yasāri» mean?",
+      "ru": "Что значит «аля ль-ясари»?"
+     },
+     "options": [
+      "on the left",
+      "on the right",
+      "straight on"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose: “next to”.",
+      "ru": "Выберите: «рядом с».",
+      "ar": "الْبَنْكُ ___ الْمَسْجِدِ."
+     },
+     "options": [
+      "بِجَانِبِ",
+      "أَيْنَ",
+      "ثُمَّ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “Go straight then turn left.”",
+      "ru": "Составьте: «Иди прямо, потом поверни налево»."
+     },
+     "words": [
+      "عَلَى الْيَسَارِ",
+      "ثُمَّ اِنْعَطِفْ",
+      "اِذْهَبْ مُبَاشَرَةً"
+     ],
+     "answer": "اِذْهَبْ مُبَاشَرَةً ثُمَّ اِنْعَطِفْ عَلَى الْيَسَارِ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الصَّيْدَلِيَّةُ أَمَامَ الْمَدْرَسَةِ.",
+      "en": "The pharmacy is in front of the school.",
+      "ru": "Аптека напротив школы."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "The way",
+      "ru": "Дорога",
+      "ar": "الطَّرِيقُ"
+     },
+     "transcript": {
+      "ar": "اِذْهَبْ مُبَاشَرَةً. ثُمَّ اِنْعَطِفْ عَلَى الْيَسَارِ. الْمَكْتَبَةُ بِجَانِبِ الْبَنْكِ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Where is the library?",
+        "ru": "Где библиотека?"
+       },
+       "options": [
+        "next to the bank",
+        "behind the market",
+        "on the right"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Describe the way from your home to the nearest shop in five Arabic sentences.",
+    "ru": "Опишите путь от вашего дома до ближайшего магазина пятью арабскими предложениями."
+   }
+  }
+ ]
+}

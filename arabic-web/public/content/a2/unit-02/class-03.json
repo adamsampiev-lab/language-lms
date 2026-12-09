@@ -1,0 +1,385 @@
+{
+ "id": "a2-u02-c03",
+ "title": {
+  "en": "Bigger and smaller",
+  "ru": "Больше и меньше",
+  "ar": "أَكْبَرُ وَأَصْغَرُ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Comparative أَفْعَلُ",
+   "ru": "Сравнительная أَفْعَلُ"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Compare two houses in your town: which is bigger, older, cheaper?",
+     "ru": "Сравните два дома в вашем городе: какой больше, старше, дешевле?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "أَكْبَرُ",
+     "tl": {
+      "en": "akbaru",
+      "ru": "акбару"
+     },
+     "en": "bigger",
+     "ru": "больше"
+    },
+    {
+     "ar": "أَصْغَرُ",
+     "tl": {
+      "en": "aṣgharu",
+      "ru": "асгару"
+     },
+     "en": "smaller",
+     "ru": "меньше"
+    },
+    {
+     "ar": "أَجْمَلُ",
+     "tl": {
+      "en": "ajmalu",
+      "ru": "аджмалу"
+     },
+     "en": "more beautiful",
+     "ru": "красивее"
+    },
+    {
+     "ar": "أَرْخَصُ",
+     "tl": {
+      "en": "arkhaṣu",
+      "ru": "архасу"
+     },
+     "en": "cheaper",
+     "ru": "дешевле"
+    },
+    {
+     "ar": "أَغْلَى",
+     "tl": {
+      "en": "aghlā",
+      "ru": "агла"
+     },
+     "en": "more expensive",
+     "ru": "дороже"
+    },
+    {
+     "ar": "أَقْرَبُ",
+     "tl": {
+      "en": "aqrabu",
+      "ru": "акрабу"
+     },
+     "en": "nearer",
+     "ru": "ближе"
+    },
+    {
+     "ar": "أَبْعَدُ",
+     "tl": {
+      "en": "abʿadu",
+      "ru": "абʿаду"
+     },
+     "en": "farther",
+     "ru": "дальше"
+    },
+    {
+     "ar": "أَحْسَنُ",
+     "tl": {
+      "en": "aḥsanu",
+      "ru": "ахсану"
+     },
+     "en": "better",
+     "ru": "лучше"
+    },
+    {
+     "ar": "أَسْوَأُ",
+     "tl": {
+      "en": "aswaʾu",
+      "ru": "асваʼу"
+     },
+     "en": "worse",
+     "ru": "хуже"
+    },
+    {
+     "ar": "مِنْ",
+     "tl": {
+      "en": "min",
+      "ru": "мин"
+     },
+     "en": "than; from",
+     "ru": "чем; из"
+    },
+    {
+     "ar": "الْأَكْبَرُ",
+     "tl": {
+      "en": "al-akbaru",
+      "ru": "ал-акбару"
+     },
+     "en": "the biggest",
+     "ru": "самый большой"
+    },
+    {
+     "ar": "أَحْلَى",
+     "tl": {
+      "en": "aḥlā",
+      "ru": "ахла"
+     },
+     "en": "sweeter, nicer",
+     "ru": "слаще, приятнее"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Layla and Karim compare two flats.",
+    "ru": "Лейла и Карим сравнивают две квартиры."
+   },
+   "lines": [
+    {
+     "ar": "هٰذِهِ الشَّقَّةُ أَكْبَرُ مِنْ تِلْكَ.",
+     "tl": {
+      "en": "hādhihi sh-shaqqatu akbaru min tilka.",
+      "ru": "хазихи ш-шаккату акбару мин тилка."
+     },
+     "en": "This flat is bigger than that one.",
+     "ru": "Эта квартира больше той.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "لٰكِنَّهَا أَغْلَى وَأَبْعَدُ مِنَ السُّوقِ.",
+     "tl": {
+      "en": "lākinnahā aghlā wa-abʿadu mina s-sūqi.",
+      "ru": "лакиннаха агла ва-абʿаду мина с-суки."
+     },
+     "en": "But it is more expensive and farther from the market.",
+     "ru": "Но она дороже и дальше от рынка.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "تِلْكَ أَرْخَصُ وَأَقْرَبُ، لٰكِنَّ غُرَفَهَا أَصْغَرُ.",
+     "tl": {
+      "en": "tilka arkhaṣu wa-aqrabu, lākinna ghurafahā aṣgharu.",
+      "ru": "тилка архасу ва-акрабу, лакинна гурафаха асгару."
+     },
+     "en": "That one is cheaper and nearer, but its rooms are smaller.",
+     "ru": "Та дешевле и ближе, но её комнаты меньше.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أَنَا أُفَضِّلُ الْأَرْخَصَ.",
+     "tl": {
+      "en": "anā ufaḍḍilu l-arkhaṣa.",
+      "ru": "ана уфаддилу л-архаса."
+     },
+     "en": "I prefer the cheaper one.",
+     "ru": "Я предпочитаю ту, что дешевле.",
+     "speaker": "karim"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Comparative: أَفْعَلُ + مِنْ",
+      "ru": "Сравнительная степень: أَفْعَلُ + مِنْ"
+     },
+     "explanation": {
+      "en": "The comparative uses the pattern «af-ʿal»: «kabīr → akbar», «ṣaghīr → aṣghar», «jamīl → ajmal». The word «than» is «min»: «akbaru min …». The comparative does not change for gender or number.",
+      "ru": "Сравнительная степень строится по образцу «аф-аль»: «кабир → акбар», «сагир → асгар», «джамиль → аджмаль». «Чем» — «мин»: «акбару мин …». Форма не меняется по роду и числу."
+     },
+     "table": [
+      [
+       {
+        "en": "Basic",
+        "ru": "Обычная",
+        "ar": "الْأَصْل"
+       },
+       {
+        "en": "Comparative",
+        "ru": "Сравнительная",
+        "ar": "أَفْعَل"
+       }
+      ],
+      [
+       "كَبِيرٌ",
+       "أَكْبَرُ"
+      ],
+      [
+       "صَغِيرٌ",
+       "أَصْغَرُ"
+      ],
+      [
+       "جَمِيلٌ",
+       "أَجْمَلُ"
+      ],
+      [
+       "قَرِيبٌ",
+       "أَقْرَبُ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "الْبَيْتُ أَكْبَرُ مِنَ الشَّقَّةِ.",
+       "tl": {
+        "en": "al-baytu akbaru mina sh-shaqqati.",
+        "ru": "ал-бейту акбару мина ш-шаккати."
+       },
+       "en": "The house is bigger than the flat.",
+       "ru": "Дом больше квартиры."
+      },
+      {
+       "ar": "هِيَ أَذْكَى مِنِّي.",
+       "tl": {
+        "en": "hiya adhkā minnī.",
+        "ru": "хия азка минни."
+       },
+       "en": "She is cleverer than me.",
+       "ru": "Она умнее меня."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Comparative of «qarīb» (near)?",
+      "ru": "Сравнительная от «кариб» (близко)?"
+     },
+     "options": [
+      "أَقْرَبُ",
+      "قَرِيبٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “bigger than the house”?",
+      "ru": "Как сказать «больше, чем дом»?"
+     },
+     "options": [
+      "أَكْبَرُ مِنَ الْبَيْتِ",
+      "أَكْبَرُ الْبَيْتِ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “This flat is cheaper.”",
+      "ru": "Составьте: «Эта квартира дешевле»."
+     },
+     "words": [
+      "أَرْخَصُ",
+      "الشَّقَّةُ",
+      "هٰذِهِ"
+     ],
+     "answer": "هٰذِهِ الشَّقَّةُ أَرْخَصُ"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the word for “than”: the flat is smaller ___ the house.",
+      "ru": "Впишите слово «чем»: квартира меньше ___ дома."
+     },
+     "answer": [
+      "مِنَ"
+     ],
+     "before": "الشَّقَّةُ أَصْغَرُ",
+     "after": "الْبَيْتِ."
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "بَيْتُ جَدِّي أَكْبَرُ مِنْ شَقَّتِنَا، لٰكِنَّ شَقَّتَنَا أَقْرَبُ إِلَى الْمَدْرَسَةِ. حَدِيقَةُ الْبَيْتِ أَجْمَلُ مِنَ الشَّارِعِ."
+   },
+   "tl": {
+    "en": "baytu jaddī akbaru min shaqqatinā, lākinna shaqqatanā aqrabu ilā l-madrasati. ḥadīqatu l-bayti ajmalu mina sh-shāriʿi.",
+    "ru": "бейту джадди акбару мин шаккатина, лакинна шаккатана акрабу ила л-мадрасати. хадикату л-бейти аджмалу мина ш-шариʿи."
+   },
+   "translation": {
+    "en": "My grandfather’s house is bigger than our flat, but our flat is nearer the school. The garden of the house is more beautiful than the street.",
+    "ru": "Дом моего дедушки больше нашей квартиры, но наша квартира ближе к школе. Сад дома красивее улицы."
+   },
+   "glossary": [
+    {
+     "ar": "جَدٌّ",
+     "tl": {
+      "en": "jaddun",
+      "ru": "джаддун"
+     },
+     "en": "grandfather",
+     "ru": "дедушка"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الشَّقَّةُ أَقْرَبُ إِلَى الْمَدْرَسَةِ.",
+      "en": "The flat is nearer the school.",
+      "ru": "Квартира ближе к школе."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Compare two homes or two cities you know: write six sentences with comparatives.",
+    "ru": "Сравните два дома или два города, которые вы знаете: шесть предложений со сравнительной степенью."
+   }
+  }
+ ]
+}

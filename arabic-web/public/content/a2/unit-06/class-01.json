@@ -1,0 +1,358 @@
+{
+ "id": "a2-u06-c01",
+ "title": {
+  "en": "What do you do?",
+  "ru": "Кем вы работаете?",
+  "ar": "مَاذَا تَعْمَلُ؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Jobs: m / f",
+   "ru": "Профессии: м / ж"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What is your job (or your dream job)? Say it in your language.",
+     "ru": "Кем вы работаете (или хотели бы)?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "مُعَلِّمٌ",
+     "tl": {
+      "en": "muʿallimun",
+      "ru": "муʿаллимун"
+     },
+     "en": "teacher (m)",
+     "ru": "учитель"
+    },
+    {
+     "ar": "مُهَنْدِسٌ",
+     "tl": {
+      "en": "muhandisun",
+      "ru": "мухандисун"
+     },
+     "en": "engineer",
+     "ru": "инженер"
+    },
+    {
+     "ar": "طَبِيبٌ",
+     "tl": {
+      "en": "ṭabībun",
+      "ru": "табибун"
+     },
+     "en": "doctor",
+     "ru": "врач"
+    },
+    {
+     "ar": "مُمَرِّضٌ",
+     "tl": {
+      "en": "mumarriḍun",
+      "ru": "мумарридун"
+     },
+     "en": "nurse (m)",
+     "ru": "медбрат"
+    },
+    {
+     "ar": "مُحَاسِبٌ",
+     "tl": {
+      "en": "muḥāsibun",
+      "ru": "мухасибун"
+     },
+     "en": "accountant",
+     "ru": "бухгалтер"
+    },
+    {
+     "ar": "سَائِقٌ",
+     "tl": {
+      "en": "sāʾiqun",
+      "ru": "саʼикун"
+     },
+     "en": "driver",
+     "ru": "водитель"
+    },
+    {
+     "ar": "بَائِعٌ",
+     "tl": {
+      "en": "bāʾiʿun",
+      "ru": "баʼиʿун"
+     },
+     "en": "seller",
+     "ru": "продавец"
+    },
+    {
+     "ar": "طَبَّاخٌ",
+     "tl": {
+      "en": "ṭabbākhun",
+      "ru": "таббахун"
+     },
+     "en": "cook",
+     "ru": "повар"
+    },
+    {
+     "ar": "مُبَرْمِجٌ",
+     "tl": {
+      "en": "mubarmijun",
+      "ru": "мубармиджун"
+     },
+     "en": "programmer",
+     "ru": "программист"
+    },
+    {
+     "ar": "شَرِكَةٌ",
+     "tl": {
+      "en": "sharikatun",
+      "ru": "шарикатун"
+     },
+     "en": "company",
+     "ru": "компания"
+    },
+    {
+     "ar": "مَكْتَبٌ",
+     "tl": {
+      "en": "maktabun",
+      "ru": "мактабун"
+     },
+     "en": "office",
+     "ru": "офис"
+    },
+    {
+     "ar": "رَاتِبٌ",
+     "tl": {
+      "en": "rātibun",
+      "ru": "ратибун"
+     },
+     "en": "salary",
+     "ru": "зарплата"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel meets a new colleague.",
+    "ru": "Дэниел знакомится с новым коллегой."
+   },
+   "lines": [
+    {
+     "ar": "مَاذَا تَعْمَلُ يَا كَرِيم؟",
+     "tl": {
+      "en": "mādhā taʿmalu yā karīm?",
+      "ru": "маза таʿмалу я карим?"
+     },
+     "en": "What do you do, Karim?",
+     "ru": "Кем ты работаешь, Карим?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "أَنَا مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ.",
+     "tl": {
+      "en": "anā muhandisun fī sharikatin kabīratin.",
+      "ru": "ана мухандисун фи шарикатин кабиратин."
+     },
+     "en": "I am an engineer in a big company.",
+     "ru": "Я инженер в большой компании.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "وَأُخْتُكَ؟ هَلْ هِيَ مُعَلِّمَةٌ؟",
+     "tl": {
+      "en": "wa-ukhtuka? hal hiya muʿallimatun?",
+      "ru": "ва-ухтука? хал хия муʿаллиматун?"
+     },
+     "en": "And your sister? Is she a teacher?",
+     "ru": "А твоя сестра? Она учитель?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "لَا، هِيَ طَبِيبَةٌ فِي مُسْتَشْفًى قَرِيبٍ.",
+     "tl": {
+      "en": "lā, hiya ṭabībatun fī mustashfan qarībin.",
+      "ru": "ла, хия табибатун фи мусташфан карибин."
+     },
+     "en": "No, she is a doctor in a nearby hospital.",
+     "ru": "Нет, она врач в ближайшей больнице.",
+     "speaker": "karim"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Jobs: masculine and feminine",
+      "ru": "Профессии: мужской и женский род"
+     },
+     "explanation": {
+      "en": "Most jobs add «-a(tun)» for a woman: «muʿallim → muʿallima», «mumarriḍ → mumarriḍa». No verb «to be» is needed: «anā muhandisun» (I am an engineer).",
+      "ru": "Большинство профессий добавляют «-а(тун)» для женщины: «муаллим → муаллима». Глагол «быть» не нужен: «ана мухандисун» («я инженер»)."
+     },
+     "table": [
+      [
+       {
+        "en": "Masculine",
+        "ru": "Мужской",
+        "ar": "مُذَكَّر"
+       },
+       {
+        "en": "Feminine",
+        "ru": "Женский",
+        "ar": "مُؤَنَّث"
+       }
+      ],
+      [
+       "مُعَلِّمٌ",
+       "مُعَلِّمَةٌ"
+      ],
+      [
+       "مُمَرِّضٌ",
+       "مُمَرِّضَةٌ"
+      ],
+      [
+       "طَبِيبٌ",
+       "طَبِيبَةٌ"
+      ],
+      [
+       "مُهَنْدِسٌ",
+       "مُهَنْدِسَةٌ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "هِيَ مُهَنْدِسَةٌ.",
+       "tl": {
+        "en": "hiya muhandisatun.",
+        "ru": "хия мухандисатун."
+       },
+       "en": "She is an engineer.",
+       "ru": "Она инженер."
+      },
+      {
+       "ar": "أَنَا مُحَاسِبٌ.",
+       "tl": {
+        "en": "anā muḥāsibun.",
+        "ru": "ана мухасибун."
+       },
+       "en": "I am an accountant.",
+       "ru": "Я бухгалтер."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Feminine of «muʿallim»?",
+      "ru": "Женская форма от «муаллим»?"
+     },
+     "options": [
+      "مُعَلِّمَةٌ",
+      "مُعَلِّمَاتٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «sāʾiqun»?",
+      "ru": "Что такое «сайикун»?"
+     },
+     "options": [
+      "driver",
+      "cook",
+      "seller"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “She is a doctor.”",
+      "ru": "Составьте: «Она врач»."
+     },
+     "words": [
+      "طَبِيبَةٌ",
+      "هِيَ"
+     ],
+     "answer": "هِيَ طَبِيبَةٌ"
+    }
+   ]
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Game",
+    "ru": "Игра",
+    "ar": "لُعْبَة"
+   },
+   "pairs": [
+    [
+     "teacher",
+     "مُعَلِّمٌ"
+    ],
+    [
+     "nurse",
+     "مُمَرِّضٌ"
+    ],
+    [
+     "engineer",
+     "مُهَنْدِسٌ"
+    ],
+    [
+     "cook",
+     "طَبَّاخٌ"
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write what five people you know do for a living.",
+    "ru": "Напишите, кем работают пять ваших знакомых."
+   }
+  }
+ ]
+}

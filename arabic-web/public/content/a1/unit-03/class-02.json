@@ -1,0 +1,576 @@
+{
+ "id": "a1-u03-c02",
+ "title": {
+  "en": "Layla's house",
+  "ru": "Дом Лейлы",
+  "ar": "بَيْتُ لَيْلَى"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Idafa",
+   "ru": "Идафа"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "How do you say “Layla’s house” or “my friend’s car” in your language? Does the word order change?",
+     "ru": "Как вы говорите «дом Лейлы» или «машина моего друга»? Меняется ли порядок слов?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "بَيْتٌ",
+     "tl": {
+      "en": "baytun",
+      "ru": "бейтун"
+     },
+     "en": "house, home",
+     "ru": "дом"
+    },
+    {
+     "ar": "غُرْفَةٌ",
+     "tl": {
+      "en": "ghurfatun",
+      "ru": "гурфатун"
+     },
+     "en": "room",
+     "ru": "комната"
+    },
+    {
+     "ar": "مَطْبَخٌ",
+     "tl": {
+      "en": "maṭbakhun",
+      "ru": "матбахун"
+     },
+     "en": "kitchen",
+     "ru": "кухня"
+    },
+    {
+     "ar": "حَدِيقَةٌ",
+     "tl": {
+      "en": "ḥadīqatun",
+      "ru": "хадикатун"
+     },
+     "en": "garden",
+     "ru": "сад"
+    },
+    {
+     "ar": "سَيَّارَةٌ",
+     "tl": {
+      "en": "sayyāratun",
+      "ru": "сейяратун"
+     },
+     "en": "car",
+     "ru": "машина"
+    },
+    {
+     "ar": "اِسْمٌ",
+     "tl": {
+      "en": "ismun",
+      "ru": "исмун"
+     },
+     "en": "name",
+     "ru": "имя"
+    },
+    {
+     "ar": "شَارِعٌ",
+     "tl": {
+      "en": "shāriʿun",
+      "ru": "шариʿун"
+     },
+     "en": "street",
+     "ru": "улица"
+    },
+    {
+     "ar": "مَدْرَسَةٌ",
+     "tl": {
+      "en": "madrasatun",
+      "ru": "мадрасатун"
+     },
+     "en": "school",
+     "ru": "школа"
+    },
+    {
+     "ar": "جَامِعَةٌ",
+     "tl": {
+      "en": "jāmiʿatun",
+      "ru": "джамиʿатун"
+     },
+     "en": "university",
+     "ru": "университет"
+    },
+    {
+     "ar": "الْقَمَرُ",
+     "tl": {
+      "en": "al-qamaru",
+      "ru": "ал-камару"
+     },
+     "en": "the moon",
+     "ru": "луна"
+    },
+    {
+     "ar": "الشَّمْسُ",
+     "tl": {
+      "en": "ash-shamsu",
+      "ru": "аш-шамсу"
+     },
+     "en": "the sun",
+     "ru": "солнце"
+    },
+    {
+     "ar": "هٰذَا بَيْتُ لَيْلَى",
+     "tl": {
+      "en": "hādhā baytu laylā",
+      "ru": "хаза бейту лейла"
+     },
+     "en": "this is Layla’s house",
+     "ru": "это дом Лейлы"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna visits Layla’s home above the bookshop. Karim shows her around.",
+    "ru": "Анна пришла к Лейле домой над книжным. Карим показывает ей дом."
+   },
+   "lines": [
+    {
+     "ar": "مَا أَجْمَلَ هٰذَا الْبَيْتَ! هَلْ هُوَ بَيْتُ لَيْلَى؟",
+     "tl": {
+      "en": "mā ajmala hādhā l-bayta! hal huwa baytu laylā?",
+      "ru": "ма аджмала хаза л-бейта! хал хува бейту лейла?"
+     },
+     "en": "What a beautiful house! Is it Layla’s house?",
+     "ru": "Какой красивый дом! Это дом Лейлы?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "نَعَمْ، هٰذَا بَيْتُ لَيْلَى وَبَيْتِي أَيْضًا.",
+     "tl": {
+      "en": "naʿam, hādhā baytu laylā wa-baytī ayḍan.",
+      "ru": "наʿам, хаза бейту лейла ва-бейти ейдан."
+     },
+     "en": "Yes, this is Layla’s house and mine too.",
+     "ru": "Да, это дом Лейлы и мой тоже.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "وَهٰذِهِ؟ هَلْ هِيَ غُرْفَةُ كَرِيم؟",
+     "tl": {
+      "en": "wa-hādhihi? hal hiya ghurfatu karīmin?",
+      "ru": "ва-хазихи? хал хия гурфату каримин?"
+     },
+     "en": "And this one? Is it Karim’s room?",
+     "ru": "А это? Это комната Карима?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "لَا، هٰذِهِ غُرْفَةُ لَيْلَى. غُرْفَتِي هُنَاكَ.",
+     "tl": {
+      "en": "lā, hādhihi ghurfatu laylā. ghurfatī hunāka.",
+      "ru": "ла, хазихи гурфату лейла. гурфати хунака."
+     },
+     "en": "No, this is Layla’s room. My room is over there.",
+     "ru": "Нет, это комната Лейлы. Моя комната там.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "وَمَطْبَخُ الْبَيْتِ؟",
+     "tl": {
+      "en": "wa-maṭbakhu l-bayti?",
+      "ru": "ва-матбаху л-бейти?"
+     },
+     "en": "And the kitchen of the house?",
+     "ru": "А кухня дома?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "هٰذَا مَطْبَخُ أُمِّي. هُوَ كَبِيرٌ.",
+     "tl": {
+      "en": "hādhā maṭbakhu ummī. huwa kabīrun.",
+      "ru": "хаза матбаху умми. хува кабирун."
+     },
+     "en": "This is my mother’s kitchen. It is big.",
+     "ru": "Это кухня моей мамы. Она большая.",
+     "speaker": "karim"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Two nouns side by side: “Layla’s house”",
+      "ru": "Два существительных подряд: «дом Лейлы»"
+     },
+     "explanation": {
+      "en": "To say “X of Y” put the two nouns next to each other: «baytu laylā» = “house (of) Layla”. This is called idafa. Rules: the first noun has no «al-» and no tanwin; the second noun ends in «-i» (or «-in» if it has no «al-»): «ghurfatu karīmin», «maṭbakhu l-bayti».",
+      "ru": "Чтобы сказать «X Y-а», поставьте два слова рядом: «байту Лейла» = «дом Лейлы». Это называется идафа. Правила: у первого слова нет «аль-» и танвина; второе слово оканчивается на «-и» (или «-ин», если без «аль-»): «гурфату Каримин», «матбаху ль-бейти»."
+     },
+     "table": [
+      [
+       {
+        "en": "English",
+        "ru": "По-русски",
+        "ar": "الْإِنْجِلِيزِيَّة"
+       },
+       {
+        "en": "Arabic",
+        "ru": "По-арабски",
+        "ar": "الْعَرَبِيَّة"
+       }
+      ],
+      [
+       {
+        "en": "the student’s book",
+        "ru": "книга студента"
+       },
+       "كِتَابُ الطَّالِبِ"
+      ],
+      [
+       {
+        "en": "Layla’s car",
+        "ru": "машина Лейлы"
+       },
+       "سَيَّارَةُ لَيْلَى"
+      ],
+      [
+       {
+        "en": "Moon Bookshop",
+        "ru": "книжный «Луна»"
+       },
+       "مَكْتَبَةُ الْقَمَرِ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "بَابُ الْمَدْرَسَةِ",
+       "tl": {
+        "en": "bābu l-madrasati",
+        "ru": "бабу л-мадрасати"
+       },
+       "en": "the door of the school",
+       "ru": "дверь школы"
+      },
+      {
+       "ar": "حَدِيقَةُ الْبَيْتِ",
+       "tl": {
+        "en": "ḥadīqatu l-bayti",
+        "ru": "хадикату л-бейти"
+       },
+       "en": "the garden of the house",
+       "ru": "сад дома"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Idafa with an ending",
+      "ru": "Идафа с окончанием"
+     },
+     "explanation": {
+      "en": "You can also join a noun with an ending: «baytī» (my house), «ghurfatuhā» (her room). The «al-» rule is the same: no «al-» on the first noun. The first noun of an idafa is always “the”-ish by meaning.",
+      "ru": "К слову можно присоединить и окончание: «байти» (мой дом), «гурфатуха» (её комната). У первого слова идафы нет «аль-»."
+     },
+     "examples": [
+      {
+       "ar": "بَيْتُ صَدِيقِي",
+       "tl": {
+        "en": "baytu ṣadīqī",
+        "ru": "бейту садики"
+       },
+       "en": "my friend’s house",
+       "ru": "дом моего друга"
+      },
+      {
+       "ar": "سَيَّارَةُ أَبِي",
+       "tl": {
+        "en": "sayyāratu abī",
+        "ru": "сейярату аби"
+       },
+       "en": "my father’s car",
+       "ru": "машина моего отца"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “the door of the house”?",
+      "ru": "Как сказать «дверь дома»?"
+     },
+     "options": [
+      "الْبَابُ الْبَيْتِ",
+      "بَابُ الْبَيْتِ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “Karim’s car”?",
+      "ru": "Как сказать «машина Карима»?"
+     },
+     "options": [
+      "سَيَّارَةُ كَرِيمٍ",
+      "السَّيَّارَةُ كَرِيمٍ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which one is “my mother’s kitchen”?",
+      "ru": "Какое — «кухня моей мамы»?"
+     },
+     "options": [
+      "مَطْبَخُ أُمِّي",
+      "مَطْبَخِي أُمٌّ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “Layla’s room.”",
+      "ru": "Составьте: «комната Лейлы»."
+     },
+     "words": [
+      "لَيْلَى",
+      "غُرْفَةُ"
+     ],
+     "answer": "غُرْفَةُ لَيْلَى"
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “the garden of the house is big”.",
+      "ru": "Составьте: «сад дома большой»."
+     },
+     "words": [
+      "كَبِيرَةٌ",
+      "الْبَيْتِ",
+      "حَدِيقَةُ"
+     ],
+     "answer": "حَدِيقَةُ الْبَيْتِ كَبِيرَةٌ"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the missing word: “the name of the school”.",
+      "ru": "Впишите слово: «название школы»."
+     },
+     "answer": [
+      "اِسْمُ"
+     ],
+     "after": "الْمَدْرَسَةِ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "فِي بَيْتِ لَيْلَى مَطْبَخٌ.",
+      "en": "Layla’s house has a kitchen.",
+      "ru": "В доме Лейлы есть кухня."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "مَكْتَبَةُ الْقَمَرِ فِي شَارِعٍ صَغِيرٍ. بَابُ الْمَكْتَبَةِ أَبْيَضُ. بَيْتُ لَيْلَى فَوْقَ الْمَكْتَبَةِ. غُرْفَةُ كَرِيم صَغِيرَةٌ."
+   },
+   "tl": {
+    "en": "maktabatu l-qamari fī shāriʿin ṣaghīrin. bābu l-maktabati abyaḍu. baytu laylā fawqa l-maktabati. ghurfatu karīmin ṣaghīratun.",
+    "ru": "мактабату л-камари фи шариʿин сагирин. бабу л-мактабати абяду. бейту лейла фаука л-мактабати. гурфату каримин сагиратун."
+   },
+   "translation": {
+    "en": "Moon Bookshop is on a small street. The door of the bookshop is white. Layla’s home is above the bookshop. Karim’s room is small.",
+    "ru": "Книжный «Луна» на маленькой улице. Дверь магазина белая. Дом Лейлы над магазином. Комната Карима маленькая."
+   },
+   "glossary": [
+    {
+     "ar": "فَوْقَ",
+     "tl": {
+      "en": "fawqa",
+      "ru": "фаука"
+     },
+     "en": "above",
+     "ru": "над"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "بَابُ الْمَكْتَبَةِ أَبْيَضُ.",
+      "en": "The door of the bookshop is white.",
+      "ru": "Дверь магазина белая."
+     },
+     "answer": true
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "غُرْفَةُ كَرِيم كَبِيرَةٌ.",
+      "en": "Karim’s room is big.",
+      "ru": "Комната Карима большая."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "My friend's house",
+      "ru": "Дом моего друга",
+      "ar": "بَيْتُ صَدِيقِي"
+     },
+     "transcript": {
+      "ar": "هٰذَا بَيْتُ صَدِيقِي. بَابُ الْبَيْتِ أَزْرَقُ. حَدِيقَةُ الْبَيْتِ كَبِيرَةٌ وَجَمِيلَةٌ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "What colour is the door?",
+        "ru": "Какого цвета дверь?"
+       },
+       "options": [
+        "blue",
+        "white"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "What is the garden like?",
+        "ru": "Каким бывает сад?"
+       },
+       "options": [
+        "big and beautiful",
+        "small"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Game",
+    "ru": "Игра",
+    "ar": "لُعْبَة"
+   },
+   "pairs": [
+    [
+     "بَابُ الْبَيْتِ",
+     "the door of the house"
+    ],
+    [
+     "سَيَّارَةُ أَبِي",
+     "my father’s car"
+    ],
+    [
+     "مَكْتَبَةُ الْقَمَرِ",
+     "Moon Bookshop"
+    ],
+    [
+     "غُرْفَةُ لَيْلَى",
+     "Layla’s room"
+    ]
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write three idafa phrases about your own home or street.",
+    "ru": "Напишите три словосочетания с идафой о вашем доме или улице."
+   },
+   "modelAnswer": "بَابُ الْبَيْتِ أَبْيَضُ. غُرْفَةُ أَخِي كَبِيرَةٌ. حَدِيقَةُ الْمَدْرَسَةِ جَمِيلَةٌ.",
+   "selfCheckList": [
+    {
+     "en": "The first noun has no «al-».",
+     "ru": "У первого слова нет «аль-»."
+    },
+    {
+     "en": "The second noun ends in -i.",
+     "ru": "Второе слово оканчивается на «-и»."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Describe your home in five sentences with idafa («baytu …», «ghurfatu …»). Read them aloud and record yourself.",
+    "ru": "Опишите свой дом пятью предложениями с идафой («байту …», «гурфату …») и запишите, как вы их читаете."
+   }
+  }
+ ]
+}

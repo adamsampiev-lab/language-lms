@@ -1,0 +1,334 @@
+{
+ "id": "a2-u06-c03",
+ "title": {
+  "en": "My CV",
+  "ru": "Моё резюме",
+  "ar": "سِيرَتِي الذَّاتِيَّةُ"
+ },
+ "estimatedMinutes": 50,
+ "grammarFocus": [
+  {
+   "en": "Talking about experience",
+   "ru": "Рассказ об опыте"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What are three things you would put on a CV?",
+     "ru": "Что вы напишете в резюме? Назовите три пункта."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "سِيرَةٌ ذَاتِيَّةٌ",
+     "tl": {
+      "en": "sīratun dhātiyyatun",
+      "ru": "сиратун затийятун"
+     },
+     "en": "CV",
+     "ru": "резюме"
+    },
+    {
+     "ar": "خِبْرَةٌ",
+     "tl": {
+      "en": "khibratun",
+      "ru": "хибратун"
+     },
+     "en": "experience",
+     "ru": "опыт"
+    },
+    {
+     "ar": "شَهَادَةٌ",
+     "tl": {
+      "en": "shahādatun",
+      "ru": "шахадатун"
+     },
+     "en": "certificate, degree",
+     "ru": "диплом"
+    },
+    {
+     "ar": "جَامِعَةٌ",
+     "tl": {
+      "en": "jāmiʿatun",
+      "ru": "джамиʿатун"
+     },
+     "en": "university",
+     "ru": "университет"
+    },
+    {
+     "ar": "لُغَةٌ",
+     "tl": {
+      "en": "lughatun",
+      "ru": "лугатун"
+     },
+     "en": "language",
+     "ru": "язык"
+    },
+    {
+     "ar": "مَهَارَةٌ",
+     "tl": {
+      "en": "mahāratun",
+      "ru": "махаратун"
+     },
+     "en": "skill",
+     "ru": "навык"
+    },
+    {
+     "ar": "دَرَسْتُ",
+     "tl": {
+      "en": "darastu",
+      "ru": "дарасту"
+     },
+     "en": "I studied",
+     "ru": "я учился"
+    },
+    {
+     "ar": "عَمِلْتُ",
+     "tl": {
+      "en": "ʿamiltu",
+      "ru": "ʿамилту"
+     },
+     "en": "I worked",
+     "ru": "я работал"
+    },
+    {
+     "ar": "سَنَةٌ — سَنَوَاتٌ",
+     "tl": {
+      "en": "sanatun — sanawātun",
+      "ru": "санатун — санауатун"
+     },
+     "en": "year — years",
+     "ru": "год — годы"
+    },
+    {
+     "ar": "أَتَكَلَّمُ",
+     "tl": {
+      "en": "atakallamu",
+      "ru": "атакалламу"
+     },
+     "en": "I speak",
+     "ru": "я говорю"
+    },
+    {
+     "ar": "أُجِيدُ",
+     "tl": {
+      "en": "ujīdu",
+      "ru": "уджиду"
+     },
+     "en": "I am good at",
+     "ru": "я хорошо владею"
+    },
+    {
+     "ar": "وَظِيفَةٌ",
+     "tl": {
+      "en": "waẓīfatun",
+      "ru": "вазифатун"
+     },
+     "en": "job",
+     "ru": "должность"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna applies for a job at the bookshop.",
+    "ru": "Анна подаёт заявку на работу в книжный."
+   },
+   "lines": [
+    {
+     "ar": "أَخْبِرِينِي عَنْ نَفْسِكِ يَا أَنَّا.",
+     "tl": {
+      "en": "akhbirīnī ʿan nafsiki yā annā.",
+      "ru": "ахбирини ʿан нафсики я анна."
+     },
+     "en": "Tell me about yourself, Anna.",
+     "ru": "Расскажи о себе, Анна.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "دَرَسْتُ اللُّغَاتِ فِي الْجَامِعَةِ. وَعَمِلْتُ سَنَتَيْنِ فِي مَكْتَبَةٍ.",
+     "tl": {
+      "en": "darastu l-lughāti fī l-jāmiʿati. wa-ʿamiltu sanatayni fī maktabatin.",
+      "ru": "дарасту л-лугати фи л-джамиʿати. ва-ʿамилту санатейни фи мактабатин."
+     },
+     "en": "I studied languages at university. And I worked two years in a bookshop.",
+     "ru": "Я изучала языки в университете. И два года работала в книжном.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "أَيَّ لُغَاتٍ تَتَكَلَّمِينَ؟",
+     "tl": {
+      "en": "ayya lughātin tatakallamīna?",
+      "ru": "ейя лугатин татакалламина?"
+     },
+     "en": "Which languages do you speak?",
+     "ru": "На каких языках ты говоришь?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أَتَكَلَّمُ الرُّوسِيَّةَ وَالْإِنْجِلِيزِيَّةَ، وَأَتَعَلَّمُ الْعَرَبِيَّةَ.",
+     "tl": {
+      "en": "atakallamu r-rūsiyyata wa-l-injilīziyyata, wa-ataʿallamu l-ʿarabiyyata.",
+      "ru": "атакалламу р-русийята ва-л-инджилизийята, ва-атаʿалламу л-ʿарабийята."
+     },
+     "en": "I speak Russian and English, and I am learning Arabic.",
+     "ru": "Я говорю по-русски и по-английски, и учу арабский.",
+     "speaker": "anna"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Talking about yourself: past and present",
+      "ru": "Рассказ о себе: прошедшее и настоящее"
+     },
+     "explanation": {
+      "en": "Use the past for education and experience («darastu», «ʿamiltu») and the present for skills («atakallamu», «ujīdu»). Years: «sanatun» (1), «sanatāni» (2), «thalāthu sanawātin» (3 years).",
+      "ru": "Прошедшее — для образования и опыта («дарасту», «амильту»), настоящее — для навыков («атакалламу», «уджиду»). Годы: «санатун» (1), «санатани» (2), «саласу санаватин» (3 года)."
+     },
+     "examples": [
+      {
+       "ar": "دَرَسْتُ الْهَنْدَسَةَ.",
+       "tl": {
+        "en": "darastu l-handasata.",
+        "ru": "дарасту л-хандасата."
+       },
+       "en": "I studied engineering.",
+       "ru": "Я изучал инженерное дело."
+      },
+      {
+       "ar": "أُجِيدُ الْحَاسُوبَ.",
+       "tl": {
+        "en": "ujīdu l-ḥāsūba.",
+        "ru": "уджиду л-хасуба."
+       },
+       "en": "I am good with computers.",
+       "ru": "Я хорошо владею компьютером."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I studied at university”?",
+      "ru": "Как сказать «я учился в университете»?"
+     },
+     "options": [
+      "دَرَسْتُ فِي الْجَامِعَةِ",
+      "أَدْرُسُ الْجَامِعَةَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «khibratun»?",
+      "ru": "Что такое «хибратун»?"
+     },
+     "options": [
+      "experience",
+      "skill",
+      "degree"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I worked two years.”",
+      "ru": "Составьте: «Я работал два года»."
+     },
+     "words": [
+      "سَنَتَيْنِ",
+      "عَمِلْتُ"
+     ],
+     "answer": "عَمِلْتُ سَنَتَيْنِ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«atakallamu» is a present verb.",
+      "en": "«atakallamu» is a present verb.",
+      "ru": "«атакалламу» — глагол настоящего времени."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write a short CV (6 sentences): studies, work, languages, skills.",
+    "ru": "Напишите краткое резюме (6 предложений): учёба, работа, языки, навыки."
+   },
+   "modelAnswer": "دَرَسْتُ فِي الْجَامِعَةِ. عَمِلْتُ سَنَتَيْنِ فِي شَرِكَةٍ. أَتَكَلَّمُ ثَلَاثَ لُغَاتٍ. أُجِيدُ الْحَاسُوبَ.",
+   "selfCheckList": [
+    {
+     "en": "I used the past for study and work.",
+     "ru": "Я использовал(а) прошедшее для учёбы и работы."
+    },
+    {
+     "en": "I used the present for skills.",
+     "ru": "Я использовал(а) настоящее для навыков."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Record a one-minute self-introduction for a job interview and send it to the tutor.",
+    "ru": "Запишите минутный рассказ о себе для собеседования и отправьте репетитору."
+   }
+  }
+ ]
+}

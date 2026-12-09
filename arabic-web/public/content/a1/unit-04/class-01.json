@@ -1,0 +1,545 @@
+{
+ "id": "a1-u04-c01",
+ "title": {
+  "en": "What do you want?",
+  "ru": "Что вы хотите?",
+  "ar": "مَاذَا تُرِيدُ؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "أُرِيدُ + accusative",
+   "ru": "أُرِيدُ + винительный падеж"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What did you have for breakfast today? Name it in your language, then guess the Arabic word.",
+     "ru": "Что вы ели на завтрак? Назовите по-русски, потом попробуйте угадать арабское слово."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "أُرِيدُ",
+     "tl": {
+      "en": "urīdu",
+      "ru": "уриду"
+     },
+     "en": "I want",
+     "ru": "я хочу"
+    },
+    {
+     "ar": "مَاذَا تُرِيدُ؟",
+     "tl": {
+      "en": "mādhā turīdu?",
+      "ru": "маза туриду?"
+     },
+     "en": "what do you want? (to a man)",
+     "ru": "что ты хочешь? (мужчине)"
+    },
+    {
+     "ar": "مَاذَا تُرِيدِينَ؟",
+     "tl": {
+      "en": "mādhā turīdīna?",
+      "ru": "маза туридина?"
+     },
+     "en": "what do you want? (to a woman)",
+     "ru": "что ты хочешь? (женщине)"
+    },
+    {
+     "ar": "فُطُورٌ",
+     "tl": {
+      "en": "futūrun",
+      "ru": "футурун"
+     },
+     "en": "breakfast",
+     "ru": "завтрак"
+    },
+    {
+     "ar": "غَدَاءٌ",
+     "tl": {
+      "en": "ghadāʾun",
+      "ru": "гадаʼун"
+     },
+     "en": "lunch",
+     "ru": "обед"
+    },
+    {
+     "ar": "عَشَاءٌ",
+     "tl": {
+      "en": "ʿashāʾun",
+      "ru": "ʿашаʼун"
+     },
+     "en": "dinner",
+     "ru": "ужин"
+    },
+    {
+     "ar": "خُبْزٌ",
+     "tl": {
+      "en": "khubzun",
+      "ru": "хубзун"
+     },
+     "en": "bread",
+     "ru": "хлеб"
+    },
+    {
+     "ar": "بَيْضٌ",
+     "tl": {
+      "en": "bayḍun",
+      "ru": "бейдун"
+     },
+     "en": "eggs",
+     "ru": "яйца"
+    },
+    {
+     "ar": "جُبْنٌ",
+     "tl": {
+      "en": "jubnun",
+      "ru": "джубнун"
+     },
+     "en": "cheese",
+     "ru": "сыр"
+    },
+    {
+     "ar": "زَيْتُونٌ",
+     "tl": {
+      "en": "zaytūnun",
+      "ru": "зейтунун"
+     },
+     "en": "olives",
+     "ru": "оливки"
+    },
+    {
+     "ar": "تُفَّاحٌ",
+     "tl": {
+      "en": "tuffāḥun",
+      "ru": "туффахун"
+     },
+     "en": "apples",
+     "ru": "яблоки"
+    },
+    {
+     "ar": "مَوْزٌ",
+     "tl": {
+      "en": "mawzun",
+      "ru": "маузун"
+     },
+     "en": "bananas",
+     "ru": "бананы"
+    },
+    {
+     "ar": "بُرْتُقَالٌ",
+     "tl": {
+      "en": "burtuqālun",
+      "ru": "буртукалун"
+     },
+     "en": "oranges",
+     "ru": "апельсины"
+    },
+    {
+     "ar": "مَخْبَزٌ",
+     "tl": {
+      "en": "makhbazun",
+      "ru": "махбазун"
+     },
+     "en": "bakery",
+     "ru": "пекарня"
+    },
+    {
+     "ar": "جَائِعٌ",
+     "tl": {
+      "en": "jāʾiʿun",
+      "ru": "джаʼиʿун"
+     },
+     "en": "hungry (m)",
+     "ru": "голодный"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel visits Umm Yusuf’s bakery next door to the bookshop.",
+    "ru": "Дэниел заходит в пекарню Умм Юсеф рядом с книжным."
+   },
+   "lines": [
+    {
+     "ar": "صَبَاحُ الْخَيْرِ! مَاذَا تُرِيدُ؟",
+     "tl": {
+      "en": "ṣabāḥu l-khayr! mādhā turīdu?",
+      "ru": "сабаху л-хейр! маза туриду?"
+     },
+     "en": "Good morning! What do you want?",
+     "ru": "Доброе утро! Что вы хотите?",
+     "speaker": "ummyusuf"
+    },
+    {
+     "ar": "صَبَاحُ النُّورِ. أُرِيدُ خُبْزًا وَجُبْنًا، مِنْ فَضْلِكِ.",
+     "tl": {
+      "en": "ṣabāḥu n-nūr. urīdu khubzan wa-jubnan, min faḍliki.",
+      "ru": "сабаху н-нур. уриду хубзан ва-джубнан, мин фадлики."
+     },
+     "en": "Good morning. I want bread and cheese, please.",
+     "ru": "Доброе утро. Я хочу хлеб и сыр, пожалуйста.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "تَفَضَّلْ. هَلْ تُرِيدُ شَيْئًا آخَرَ؟",
+     "tl": {
+      "en": "tafaḍḍal. hal turīdu shayʾan ākhara?",
+      "ru": "тафаддал. хал туриду шейʼан ахара?"
+     },
+     "en": "Here you are. Do you want anything else?",
+     "ru": "Пожалуйста. Хотите что-нибудь ещё?",
+     "speaker": "ummyusuf"
+    },
+    {
+     "ar": "نَعَمْ، أُرِيدُ زَيْتُونًا وَبَيْضًا.",
+     "tl": {
+      "en": "naʿam, urīdu zaytūnan wa-bayḍan.",
+      "ru": "наʿам, уриду зейтунан ва-бейдан."
+     },
+     "en": "Yes, I want olives and eggs.",
+     "ru": "Да, я хочу оливки и яйца.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "زَيْتُون! زَيْتُون!",
+     "tl": {
+      "en": "zaytūn! zaytūn!",
+      "ru": "зейтун! зейтун!"
+     },
+     "en": "Olives! Olives!",
+     "ru": "Оливки! Оливки!",
+     "speaker": "zaytun"
+    },
+    {
+     "ar": "هٰذَا اسْمُكَ يَا زَيْتُون، لَيْسَ طَعَامًا!",
+     "tl": {
+      "en": "hādhā smuka yā zaytūn, laysa ṭaʿāman!",
+      "ru": "хаза смука я зейтун, лейса таʿаман!"
+     },
+     "en": "That is your name, Zaytun, not food!",
+     "ru": "Это твоё имя, Зайтун, а не еда!",
+     "speaker": "ummyusuf"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "“I want” with أُرِيدُ + noun with -an",
+      "ru": "«Я хочу»: أُرِيدُ + слово с «-ан»"
+     },
+     "explanation": {
+      "en": "«urīdu» means “I want”. The thing wanted takes the ending «-an» (tanwin with fatha): «urīdu khubzan». With «al-» there is no tanwin: «urīdu l-khubza» (I want the bread). To a man «turīdu», to a woman «turīdīna».",
+      "ru": "«уриду» — «я хочу». Желаемое получает окончание «-ан» (танвин с фатхой): «уриду хубзан». С «аль-» танвина нет: «уриду ль-хубза» (хочу этот хлеб). К мужчине — «туриду», к женщине — «туридина»."
+     },
+     "table": [
+      [
+       {
+        "en": "Without “the”",
+        "ru": "Без артикля",
+        "ar": "نَكِرَة"
+       },
+       {
+        "en": "With “the”",
+        "ru": "С артиклем",
+        "ar": "مَعْرِفَة"
+       }
+      ],
+      [
+       "أُرِيدُ خُبْزًا.",
+       "أُرِيدُ الْخُبْزَ."
+      ],
+      [
+       "أُرِيدُ قَهْوَةً.",
+       "أُرِيدُ الْقَهْوَةَ."
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "أُرِيدُ شَايًا.",
+       "tl": {
+        "en": "urīdu shāyan.",
+        "ru": "уриду шаян."
+       },
+       "en": "I want tea.",
+       "ru": "Я хочу чай."
+      },
+      {
+       "ar": "أُرِيدُ جُبْنًا وَبَيْضًا.",
+       "tl": {
+        "en": "urīdu jubnan wa-bayḍan.",
+        "ru": "уриду джубнан ва-бейдан."
+       },
+       "en": "I want cheese and eggs.",
+       "ru": "Я хочу сыр и яйца."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Being polite",
+      "ru": "Вежливость"
+     },
+     "explanation": {
+      "en": "Add «min faḍlika / faḍliki» (please) and «shukran» (thank you). A seller says «tafaḍḍal / tafaḍḍalī» (here you are; to a man / woman).",
+      "ru": "Добавляйте «мин фадлика / фадлики» (пожалуйста) и «шукран». Продавец говорит «тафаддаль / тафаддали» (вот, возьмите; мужчине / женщине)."
+     },
+     "examples": [
+      {
+       "ar": "تَفَضَّلْ.",
+       "tl": {
+        "en": "tafaḍḍal.",
+        "ru": "тафаддал."
+       },
+       "en": "Here you are. (to a man)",
+       "ru": "Пожалуйста, возьмите. (мужчине)"
+      },
+      {
+       "ar": "تَفَضَّلِي.",
+       "tl": {
+        "en": "tafaḍḍalī.",
+        "ru": "тафаддали."
+       },
+       "en": "Here you are. (to a woman)",
+       "ru": "Пожалуйста, возьмите. (женщине)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which is correct: “I want tea.”",
+      "ru": "Что верно: «Я хочу чай»."
+     },
+     "options": [
+      "أُرِيدُ شَايٌ.",
+      "أُرِيدُ شَايًا."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which is correct: “I want coffee.”",
+      "ru": "Что верно: «Я хочу кофе»."
+     },
+     "options": [
+      "أُرِيدُ قَهْوَةً.",
+      "أُرِيدُ قَهْوَةٌ."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How does a seller say “here you are” to a man?",
+      "ru": "Как продавец скажет «возьмите» мужчине?"
+     },
+     "options": [
+      "تَفَضَّلْ",
+      "تَفَضَّلِي",
+      "شُكْرًا"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I want bread and cheese.”",
+      "ru": "Составьте: «Я хочу хлеб и сыр»."
+     },
+     "words": [
+      "وَجُبْنًا",
+      "خُبْزًا",
+      "أُرِيدُ"
+     ],
+     "answer": "أُرِيدُ خُبْزًا وَجُبْنًا"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the missing word: “I ___ olives.” (I want)",
+      "ru": "Впишите слово: «Я ___ оливки». (хочу)"
+     },
+     "answer": [
+      "أُرِيدُ"
+     ],
+     "after": "زَيْتُونًا."
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "أُرِيدُ الْخُبْزَ يَعْنِي: I want bread.",
+      "en": "«urīdu l-khubza» means “I want the bread”.",
+      "ru": "«уриду ль-хубза» — «хочу этот хлеб»."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "أَنَا جَائِعٌ. أُرِيدُ فُطُورًا: خُبْزًا وَجُبْنًا وَبَيْضًا. وَأُرِيدُ شَايًا سَاخِنًا مِنْ فَضْلِكِ."
+   },
+   "tl": {
+    "en": "anā jāʾiʿun. urīdu futūran: khubzan wa-jubnan wa-bayḍan. wa-urīdu shāyan sākhinan min faḍliki.",
+    "ru": "ана джаʼиʿун. уриду футуран: хубзан ва-джубнан ва-бейдан. ва-уриду шаян сахинан мин фадлики."
+   },
+   "translation": {
+    "en": "I am hungry. I want breakfast: bread, cheese and eggs. And I want hot tea, please.",
+    "ru": "Я голоден. Я хочу завтрак: хлеб, сыр и яйца. И горячий чай, пожалуйста."
+   },
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "هُوَ يُرِيدُ قَهْوَةً.",
+      "en": "He wants coffee.",
+      "ru": "Он хочет кофе."
+     },
+     "answer": false
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "هُوَ جَائِعٌ.",
+      "en": "He is hungry.",
+      "ru": "Он голоден."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "At the bakery",
+      "ru": "В пекарне",
+      "ar": "فِي الْمَخْبَزِ"
+     },
+     "transcript": {
+      "ar": "صَبَاحُ الْخَيْرِ. أُرِيدُ تُفَّاحًا وَمَوْزًا وَبُرْتُقَالًا، مِنْ فَضْلِكِ. شُكْرًا!"
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Which fruit is NOT mentioned?",
+        "ru": "О каком фрукте НЕ говорится?"
+       },
+       "options": [
+        "apples",
+        "bananas",
+        "oranges",
+        "grapes"
+       ],
+       "answer": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Speaking",
+    "ru": "Говорение",
+    "ar": "مُحَادَثَة"
+   },
+   "task": {
+    "en": "Role-play the shopper. Answer aloud, then compare.",
+    "ru": "Сыграйте покупателя. Отвечайте вслух, потом сравните."
+   },
+   "turns": [
+    {
+     "ar": "صَبَاحُ الْخَيْرِ! مَاذَا تُرِيدُ؟",
+     "tl": {
+      "en": "ṣabāḥu l-khayr! mādhā turīdu?",
+      "ru": "сабаху л-хейр! маза туриду?"
+     },
+     "en": "Good morning! What do you want?",
+     "ru": "Доброе утро! Что вы хотите?",
+     "speaker": "ummyusuf",
+     "modelAnswer": "صَبَاحُ النُّورِ. أُرِيدُ خُبْزًا، مِنْ فَضْلِكِ."
+    },
+    {
+     "ar": "هَلْ تُرِيدُ شَيْئًا آخَرَ؟",
+     "tl": {
+      "en": "hal turīdu shayʾan ākhara?",
+      "ru": "хал туриду шейʼан ахара?"
+     },
+     "en": "Do you want anything else?",
+     "ru": "Хотите что-нибудь ещё?",
+     "speaker": "ummyusuf",
+     "modelAnswer": "نَعَمْ، أُرِيدُ جُبْنًا. شُكْرًا."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write your own breakfast, lunch and dinner order in Arabic with «urīdu». Role-play it with someone.",
+    "ru": "Напишите по-арабски свой заказ на завтрак, обед и ужин с «уриду». Разыграйте сценку с кем-нибудь."
+   }
+  }
+ ]
+}

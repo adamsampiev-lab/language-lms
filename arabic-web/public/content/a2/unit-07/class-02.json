@@ -1,0 +1,348 @@
+{
+ "id": "a2-u07-c02",
+ "title": {
+  "en": "Because and when",
+  "ru": "Потому что и когда",
+  "ar": "لِأَنَّ وَعِنْدَمَا"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "لِأَنَّ؛ عِنْدَمَا",
+   "ru": "لِأَنَّ؛ عِنْدَمَا"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Finish in your language: “I stayed at home because …”.",
+     "ru": "Закончите: «Я остался дома, потому что …»."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "لِأَنَّ",
+     "tl": {
+      "en": "li-anna",
+      "ru": "ли-анна"
+     },
+     "en": "because",
+     "ru": "потому что"
+    },
+    {
+     "ar": "عِنْدَمَا",
+     "tl": {
+      "en": "ʿindamā",
+      "ru": "ʿиндама"
+     },
+     "en": "when",
+     "ru": "когда"
+    },
+    {
+     "ar": "لِذٰلِكَ",
+     "tl": {
+      "en": "li-dhālika",
+      "ru": "ли-залика"
+     },
+     "en": "therefore",
+     "ru": "поэтому"
+    },
+    {
+     "ar": "حَزِينٌ",
+     "tl": {
+      "en": "ḥazīnun",
+      "ru": "хазинун"
+     },
+     "en": "sad",
+     "ru": "грустный"
+    },
+    {
+     "ar": "سَعِيدٌ",
+     "tl": {
+      "en": "saʿīdun",
+      "ru": "саʿидун"
+     },
+     "en": "happy",
+     "ru": "счастливый"
+    },
+    {
+     "ar": "غَاضِبٌ",
+     "tl": {
+      "en": "ghāḍibun",
+      "ru": "гадибун"
+     },
+     "en": "angry",
+     "ru": "сердитый"
+    },
+    {
+     "ar": "خَائِفٌ",
+     "tl": {
+      "en": "khāʾifun",
+      "ru": "хаʼифун"
+     },
+     "en": "afraid",
+     "ru": "испуганный"
+    },
+    {
+     "ar": "مُتْعَبٌ",
+     "tl": {
+      "en": "mutʿabun",
+      "ru": "мутʿабун"
+     },
+     "en": "tired",
+     "ru": "уставший"
+    },
+    {
+     "ar": "نَسِيتُ",
+     "tl": {
+      "en": "nasītu",
+      "ru": "наситу"
+     },
+     "en": "I forgot",
+     "ru": "я забыл"
+    },
+    {
+     "ar": "وَجَدْتُ",
+     "tl": {
+      "en": "wajadtu",
+      "ru": "ваджадту"
+     },
+     "en": "I found",
+     "ru": "я нашёл"
+    },
+    {
+     "ar": "ضَاعَ",
+     "tl": {
+      "en": "ḍāʿa",
+      "ru": "даʿа"
+     },
+     "en": "it got lost",
+     "ru": "пропало"
+    },
+    {
+     "ar": "حَقِيبَتِي",
+     "tl": {
+      "en": "ḥaqībatī",
+      "ru": "хакибати"
+     },
+     "en": "my bag",
+     "ru": "моя сумка"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel explains why he was late.",
+    "ru": "Дэниел объясняет, почему опоздал."
+   },
+   "lines": [
+    {
+     "ar": "لِمَاذَا تَأَخَّرْتَ يَا دَانِيَال؟",
+     "tl": {
+      "en": "li-mādhā taʾakhkharta yā dāniyāl?",
+      "ru": "ли-маза таʼаххарта я даниял?"
+     },
+     "en": "Why were you late, Daniel?",
+     "ru": "Почему ты опоздал, Дэниел?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "تَأَخَّرْتُ لِأَنَّ حَقِيبَتِي ضَاعَتْ.",
+     "tl": {
+      "en": "taʾakhkhartu li-anna ḥaqībatī ḍāʿat.",
+      "ru": "таʼаххарту ли-анна хакибати даʿат."
+     },
+     "en": "I was late because my bag got lost.",
+     "ru": "Я опоздал, потому что пропала моя сумка.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "وَهَلْ وَجَدْتَهَا؟",
+     "tl": {
+      "en": "wa-hal wajadtahā?",
+      "ru": "ва-хал ваджадтаха?"
+     },
+     "en": "And did you find it?",
+     "ru": "И ты нашёл её?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "نَعَمْ، عِنْدَمَا رَجَعْتُ إِلَى الْمَقْهَى وَجَدْتُهَا. كُنْتُ سَعِيدًا جِدًّا!",
+     "tl": {
+      "en": "naʿam, ʿindamā rajaʿtu ilā l-maqhā wajadtuhā. kuntu saʿīdan jiddan!",
+      "ru": "наʿам, ʿиндама раджаʿту ила л-макха ваджадтуха. кунту саʿидан джиддан!"
+     },
+     "en": "Yes, when I went back to the café I found it. I was very happy!",
+     "ru": "Да, когда я вернулся в кафе, я нашёл её. Я был очень счастлив!",
+     "speaker": "daniel"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "لِأَنَّ and عِنْدَمَا",
+      "ru": "لِأَنَّ и عِنْدَمَا"
+     },
+     "explanation": {
+      "en": "«Li-anna» (because) is followed by a noun with «-a» or a pronoun ending: «li-annahu mutʿabun» (because he is tired). «ʿIndamā» (when) is followed by a past verb: «ʿindamā wajadtuhā» (when I found it).",
+      "ru": "«Ли-анна» («потому что») + слово с «-а» или местоименное окончание: «ли-аннаху мутъабун» («потому что он устал»). «Индама» («когда») + глагол в прошедшем: «индама ваджадтуха» («когда я нашёл её»)."
+     },
+     "examples": [
+      {
+       "ar": "بَقِيتُ فِي الْبَيْتِ لِأَنَّ الْجَوَّ بَارِدٌ.",
+       "tl": {
+        "en": "baqītu fī l-bayti li-anna l-jawwa bāridun.",
+        "ru": "бакиту фи л-бейти ли-анна л-джаува баридун."
+       },
+       "en": "I stayed home because the weather is cold.",
+       "ru": "Я остался дома, потому что холодно."
+      },
+      {
+       "ar": "عِنْدَمَا وَصَلْتُ، كَانَ الْجَمِيعُ هُنَاكَ.",
+       "tl": {
+        "en": "ʿindamā waṣaltu, kāna l-jamīʿu hunāka.",
+        "ru": "ʿиндама васалту, кана л-джамиʿу хунака."
+       },
+       "en": "When I arrived, everyone was there.",
+       "ru": "Когда я пришёл, все были там."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which means “because”?",
+      "ru": "Что значит «потому что»?"
+     },
+     "options": [
+      "لِأَنَّ",
+      "عِنْدَمَا"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which means “when” (+ past)?",
+      "ru": "Что значит «когда» (+ прошедшее)?"
+     },
+     "options": [
+      "عِنْدَمَا",
+      "لِذٰلِكَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I was late because I was tired.”",
+      "ru": "Составьте: «Я опоздал, потому что устал»."
+     },
+     "words": [
+      "مُتْعَبًا",
+      "لِأَنِّي",
+      "كُنْتُ",
+      "تَأَخَّرْتُ"
+     ],
+     "answer": "تَأَخَّرْتُ لِأَنِّي كُنْتُ مُتْعَبًا"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«saʿīdun» means sad.",
+      "en": "«saʿīdun» means “sad”.",
+      "ru": "«саидун» — «грустный»."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Speaking",
+    "ru": "Говорение",
+    "ar": "مُحَادَثَة"
+   },
+   "task": {
+    "en": "Explain why you were late. Answer aloud.",
+    "ru": "Объясните, почему вы опоздали. Ответьте вслух."
+   },
+   "turns": [
+    {
+     "ar": "لِمَاذَا تَأَخَّرْتَ؟",
+     "tl": {
+      "en": "li-mādhā taʾakhkharta?",
+      "ru": "ли-маза таʼаххарта?"
+     },
+     "en": "Why were you late?",
+     "ru": "Почему ты опоздал?",
+     "speaker": "layla",
+     "modelAnswer": "تَأَخَّرْتُ لِأَنَّ الْحَافِلَةَ تَأَخَّرَتْ."
+    },
+    {
+     "ar": "كَيْفَ كُنْتَ؟",
+     "tl": {
+      "en": "kayfa kunta?",
+      "ru": "кейфа кунта?"
+     },
+     "en": "How were you?",
+     "ru": "Как ты себя чувствовал?",
+     "speaker": "layla",
+     "modelAnswer": "كُنْتُ مُتْعَبًا جِدًّا."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write six sentences with «li-anna» and «ʿindamā» about a day when something went wrong.",
+    "ru": "Напишите шесть предложений с «ли-анна» и «индама» о дне, когда что-то пошло не так."
+   }
+  }
+ ]
+}

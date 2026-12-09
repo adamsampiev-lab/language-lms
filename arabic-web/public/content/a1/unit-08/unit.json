@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "Yesterday and tomorrow",
+  "ru": "Вчера и завтра",
+  "ar": "أَمْسِ وَغَدًا"
+ },
+ "summary": {
+  "en": "The past tense (I, you, he, she), the future with «sa-» and planning a trip.",
+  "ru": "Прошедшее время (я, ты, он, она), будущее с «са-» и планирование поездки."
+ },
+ "canDo": [
+  {
+   "en": "I can say what I did yesterday.",
+   "ru": "Я умею сказать, что делал(а) вчера."
+  },
+  {
+   "en": "I can say what I will do tomorrow.",
+   "ru": "Я умею сказать, что буду делать завтра."
+  },
+  {
+   "en": "I can plan a short trip.",
+   "ru": "Я умею спланировать короткую поездку."
+  }
+ ]
+}

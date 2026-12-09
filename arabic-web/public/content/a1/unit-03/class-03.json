@@ -1,0 +1,559 @@
+{
+ "id": "a1-u03-c03",
+ "title": {
+  "en": "Numbers 1–10",
+  "ru": "Числа от 1 до 10",
+  "ar": "الْأَرْقَامُ مِنْ ١ إِلَى ١٠"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Numbers 1–10",
+   "ru": "Числа 1–10"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Count from one to ten in your language and clap on every even number.",
+     "ru": "Посчитайте от одного до десяти и хлопайте на каждом чётном числе."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "وَاحِدٌ",
+     "tl": {
+      "en": "wāḥidun",
+      "ru": "вахидун"
+     },
+     "en": "one",
+     "ru": "один"
+    },
+    {
+     "ar": "اِثْنَانِ",
+     "tl": {
+      "en": "ithnāni",
+      "ru": "иснани"
+     },
+     "en": "two",
+     "ru": "два"
+    },
+    {
+     "ar": "ثَلَاثَةٌ",
+     "tl": {
+      "en": "thalāthatun",
+      "ru": "саласатун"
+     },
+     "en": "three",
+     "ru": "три"
+    },
+    {
+     "ar": "أَرْبَعَةٌ",
+     "tl": {
+      "en": "arbaʿatun",
+      "ru": "арбаʿатун"
+     },
+     "en": "four",
+     "ru": "четыре"
+    },
+    {
+     "ar": "خَمْسَةٌ",
+     "tl": {
+      "en": "khamsatun",
+      "ru": "хамсатун"
+     },
+     "en": "five",
+     "ru": "пять"
+    },
+    {
+     "ar": "سِتَّةٌ",
+     "tl": {
+      "en": "sittatun",
+      "ru": "ситтатун"
+     },
+     "en": "six",
+     "ru": "шесть"
+    },
+    {
+     "ar": "سَبْعَةٌ",
+     "tl": {
+      "en": "sabʿatun",
+      "ru": "сабʿатун"
+     },
+     "en": "seven",
+     "ru": "семь"
+    },
+    {
+     "ar": "ثَمَانِيَةٌ",
+     "tl": {
+      "en": "thamāniyatun",
+      "ru": "саманиятун"
+     },
+     "en": "eight",
+     "ru": "восемь"
+    },
+    {
+     "ar": "تِسْعَةٌ",
+     "tl": {
+      "en": "tisʿatun",
+      "ru": "тисʿатун"
+     },
+     "en": "nine",
+     "ru": "девять"
+    },
+    {
+     "ar": "عَشَرَةٌ",
+     "tl": {
+      "en": "ʿasharatun",
+      "ru": "ʿашаратун"
+     },
+     "en": "ten",
+     "ru": "десять"
+    },
+    {
+     "ar": "صِفْرٌ",
+     "tl": {
+      "en": "ṣifrun",
+      "ru": "сифрун"
+     },
+     "en": "zero",
+     "ru": "ноль"
+    },
+    {
+     "ar": "رَقْمٌ",
+     "tl": {
+      "en": "raqmun",
+      "ru": "ракмун"
+     },
+     "en": "number",
+     "ru": "номер, цифра"
+    },
+    {
+     "ar": "رَقْمُ الْهَاتِفِ",
+     "tl": {
+      "en": "raqmu l-hātifi",
+      "ru": "ракму л-хатифи"
+     },
+     "en": "phone number",
+     "ru": "номер телефона"
+    },
+    {
+     "ar": "رَقْمُ الْغُرْفَةِ",
+     "tl": {
+      "en": "raqmu l-ghurfati",
+      "ru": "ракму л-гурфати"
+     },
+     "en": "room number",
+     "ru": "номер комнаты"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Layla gives Daniel her phone number so he can order books.",
+    "ru": "Лейла даёт Дэниелу свой номер телефона, чтобы он мог заказать книги."
+   },
+   "lines": [
+    {
+     "ar": "مَا رَقْمُ هَاتِفِكِ يَا لَيْلَى؟",
+     "tl": {
+      "en": "mā raqmu hātifiki yā laylā?",
+      "ru": "ма ракму хатифики я лейла?"
+     },
+     "en": "What is your phone number, Layla?",
+     "ru": "Какой у вас номер телефона, Лейла?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "رَقْمُ هَاتِفِي: وَاحِدٌ، اِثْنَانِ، ثَلَاثَةٌ، أَرْبَعَةٌ، خَمْسَةٌ.",
+     "tl": {
+      "en": "raqmu hātifī: wāḥidun, ithnāni, thalāthatun, arbaʿatun, khamsatun.",
+      "ru": "ракму хатифи: вахидун, иснани, саласатун, арбаʿатун, хамсатун."
+     },
+     "en": "My phone number: one, two, three, four, five.",
+     "ru": "Мой номер: один, два, три, четыре, пять.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "وَاحِدٌ، اِثْنَانِ، ثَلَاثَةٌ، أَرْبَعَةٌ، خَمْسَةٌ. شُكْرًا!",
+     "tl": {
+      "en": "wāḥidun, ithnāni, thalāthatun, arbaʿatun, khamsatun. shukran!",
+      "ru": "вахидун, иснани, саласатун, арбаʿатун, хамсатун. шукран!"
+     },
+     "en": "One, two, three, four, five. Thank you!",
+     "ru": "Один, два, три, четыре, пять. Спасибо!",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "وَمَا رَقْمُ غُرْفَتِكَ فِي الْفُنْدُقِ؟",
+     "tl": {
+      "en": "wa-mā raqmu ghurfatika fī l-funduqi?",
+      "ru": "ва-ма ракму гурфатика фи л-фундуки?"
+     },
+     "en": "And what is your room number at the hotel?",
+     "ru": "А какой номер вашей комнаты в отеле?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "رَقْمُ غُرْفَتِي سَبْعَةٌ.",
+     "tl": {
+      "en": "raqmu ghurfatī sabʿatun.",
+      "ru": "ракму гурфати сабʿатун."
+     },
+     "en": "My room number is seven.",
+     "ru": "Номер моей комнаты — семь.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "وَاحِد، اِثْنَان، ثَلَاثَة!",
+     "tl": {
+      "en": "wāḥid, ithnān, thalātha!",
+      "ru": "вахид, иснан, саласа!"
+     },
+     "en": "One, two, three!",
+     "ru": "Раз, два, три!",
+     "speaker": "zaytun"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Numbers 1–10 as words",
+      "ru": "Числа 1–10 как слова"
+     },
+     "explanation": {
+      "en": "Say numbers one by one when you give a phone number. «ʿashara» is ten. Zero is «ṣifr». Numbers are learned with a short vowel at the end; you will add counted things («three books») later.",
+      "ru": "Телефонные номера называют по цифрам. «ашара» — десять, ноль — «сифр». Здесь числа даны отдельными словами; считать предметы («три книги») мы будем позже."
+     },
+     "table": [
+      [
+       {
+        "en": "1–5",
+        "ru": "1–5"
+       },
+       {
+        "en": "6–10",
+        "ru": "6–10"
+       }
+      ],
+      [
+       "١ وَاحِدٌ",
+       "٦ سِتَّةٌ"
+      ],
+      [
+       "٢ اِثْنَانِ",
+       "٧ سَبْعَةٌ"
+      ],
+      [
+       "٣ ثَلَاثَةٌ",
+       "٨ ثَمَانِيَةٌ"
+      ],
+      [
+       "٤ أَرْبَعَةٌ",
+       "٩ تِسْعَةٌ"
+      ],
+      [
+       "٥ خَمْسَةٌ",
+       "١٠ عَشَرَةٌ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "رَقْمُ الْغُرْفَةِ ثَلَاثَةٌ.",
+       "tl": {
+        "en": "raqmu l-ghurfati thalāthatun.",
+        "ru": "ракму л-гурфати саласатун."
+       },
+       "en": "The room number is three.",
+       "ru": "Номер комнаты — три."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Arabic digits",
+      "ru": "Арабские цифры"
+     },
+     "explanation": {
+      "en": "Arabic numerals (٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩) are written left to right even though the text is right to left. In many countries you will also see the Western digits (0–9).",
+      "ru": "Арабские цифры (٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩) пишутся слева направо, хотя текст идёт справа налево. Во многих странах вы увидите и привычные цифры (0–9)."
+     },
+     "examples": [
+      {
+       "ar": "٣٥٧",
+       "tl": {
+        "en": "thalāthatun, khamsatun, sabʿatun",
+        "ru": "саласатун, хамсатун, сабʿатун"
+       },
+       "en": "3 5 7",
+       "ru": "3 5 7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which number is ٤?",
+      "ru": "Какое число — ٤?"
+     },
+     "options": [
+      "ثَلَاثَةٌ",
+      "أَرْبَعَةٌ",
+      "خَمْسَةٌ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which number is ٨?",
+      "ru": "Какое число — ٨?"
+     },
+     "options": [
+      "ثَمَانِيَةٌ",
+      "تِسْعَةٌ",
+      "سَبْعَةٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the digit.",
+      "ru": "Выберите цифру.",
+      "ar": "ثَلَاثَةٌ"
+     },
+     "options": [
+      "٣",
+      "٥",
+      "٩"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the digit.",
+      "ru": "Выберите цифру.",
+      "ar": "سِتَّةٌ"
+     },
+     "options": [
+      "٦",
+      "٧",
+      "٨"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “My room number is nine.”",
+      "ru": "Составьте: «Номер моей комнаты — девять»."
+     },
+     "words": [
+      "تِسْعَةٌ",
+      "غُرْفَتِي",
+      "رَقْمُ"
+     ],
+     "answer": "رَقْمُ غُرْفَتِي تِسْعَةٌ"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the number: ٢",
+      "ru": "Впишите число: ٢"
+     },
+     "answer": [
+      "اِثْنَانِ"
+     ]
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the number: ١٠",
+      "ru": "Впишите число: ١٠"
+     },
+     "answer": [
+      "عَشَرَةٌ"
+     ]
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "رَقْمُ غُرْفَةِ دَانْيَال سَبْعَةٌ.",
+      "en": "Daniel’s room number is seven.",
+      "ru": "Номер комнаты Дэниела — семь."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "رَقْمُ هَاتِفِي: ثَلَاثَةٌ، سَبْعَةٌ، تِسْعَةٌ، وَاحِدٌ. رَقْمُ بَيْتِي خَمْسَةٌ. غُرْفَتِي رَقْمُ سِتَّةٍ."
+   },
+   "tl": {
+    "en": "raqmu hātifī: thalāthatun, sabʿatun, tisʿatun, wāḥidun. raqmu baytī khamsatun. ghurfatī raqmu sittatin.",
+    "ru": "ракму хатифи: саласатун, сабʿатун, тисʿатун, вахидун. ракму бейти хамсатун. гурфати ракму ситтатин."
+   },
+   "translation": {
+    "en": "My phone number: three, seven, nine, one. My house number is five. My room is number six.",
+    "ru": "Мой номер телефона: три, семь, девять, один. Номер моего дома — пять. Моя комната — номер шесть."
+   },
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "رَقْمُ الْبَيْتِ خَمْسَةٌ.",
+      "en": "The house number is five.",
+      "ru": "Номер дома — пять."
+     },
+     "answer": true
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "رَقْمُ الْغُرْفَةِ ثَمَانِيَةٌ.",
+      "en": "The room number is eight.",
+      "ru": "Номер комнаты — восемь."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Numbers",
+      "ru": "Числа",
+      "ar": "أَرْقَام"
+     },
+     "transcript": {
+      "ar": "رَقْمُ هَاتِفِي: اِثْنَانِ، أَرْبَعَةٌ، سِتَّةٌ، ثَمَانِيَةٌ. رَقْمُ غُرْفَتِي: تِسْعَةٌ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Which number comes third in the phone number?",
+        "ru": "Какое число третье в номере?"
+       },
+       "options": [
+        "4",
+        "6",
+        "8"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "What is the room number?",
+        "ru": "Какой номер комнаты?"
+       },
+       "options": [
+        "7",
+        "9"
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Game",
+    "ru": "Игра",
+    "ar": "لُعْبَة"
+   },
+   "pairs": [
+    [
+     "٣",
+     "ثَلَاثَةٌ"
+    ],
+    [
+     "٥",
+     "خَمْسَةٌ"
+    ],
+    [
+     "٧",
+     "سَبْعَةٌ"
+    ],
+    [
+     "٩",
+     "تِسْعَةٌ"
+    ],
+    [
+     "١٠",
+     "عَشَرَةٌ"
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Say your phone number in Arabic, digit by digit, and write it with Arabic numerals. Ask a friend to listen and check.",
+    "ru": "Назовите по-арабски свой номер телефона по цифрам и запишите его арабскими цифрами. Попросите друга проверить."
+   }
+  }
+ ]
+}

@@ -1,0 +1,440 @@
+{
+ "id": "a1-u06-c01",
+ "title": {
+  "en": "I wake up early",
+  "ru": "Я встаю рано",
+  "ar": "أَسْتَيْقِظُ مُبَكِّرًا"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Present tense: أَ تَ يَ",
+   "ru": "Настоящее время: أَ تَ يَ"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What is the first thing you do after you wake up? Say it in your language.",
+     "ru": "Что вы делаете первым делом после пробуждения?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "أَسْتَيْقِظُ",
+     "tl": {
+      "en": "astayqiẓu",
+      "ru": "астейкизу"
+     },
+     "en": "I wake up",
+     "ru": "я просыпаюсь"
+    },
+    {
+     "ar": "أَشْرَبُ",
+     "tl": {
+      "en": "ashrabu",
+      "ru": "ашрабу"
+     },
+     "en": "I drink",
+     "ru": "я пью"
+    },
+    {
+     "ar": "آكُلُ",
+     "tl": {
+      "en": "ākulu",
+      "ru": "акулу"
+     },
+     "en": "I eat",
+     "ru": "я ем"
+    },
+    {
+     "ar": "أَذْهَبُ",
+     "tl": {
+      "en": "adhhabu",
+      "ru": "азхабу"
+     },
+     "en": "I go",
+     "ru": "я иду"
+    },
+    {
+     "ar": "أَعْمَلُ",
+     "tl": {
+      "en": "aʿmalu",
+      "ru": "аʿмалу"
+     },
+     "en": "I work",
+     "ru": "я работаю"
+    },
+    {
+     "ar": "أَدْرُسُ",
+     "tl": {
+      "en": "adrusu",
+      "ru": "адрусу"
+     },
+     "en": "I study",
+     "ru": "я учусь"
+    },
+    {
+     "ar": "أَقْرَأُ",
+     "tl": {
+      "en": "aqraʾu",
+      "ru": "акраʼу"
+     },
+     "en": "I read",
+     "ru": "я читаю"
+    },
+    {
+     "ar": "أَكْتُبُ",
+     "tl": {
+      "en": "aktubu",
+      "ru": "актубу"
+     },
+     "en": "I write",
+     "ru": "я пишу"
+    },
+    {
+     "ar": "أَنَامُ",
+     "tl": {
+      "en": "anāmu",
+      "ru": "анаму"
+     },
+     "en": "I sleep",
+     "ru": "я сплю"
+    },
+    {
+     "ar": "كُلَّ يَوْمٍ",
+     "tl": {
+      "en": "kulla yawmin",
+      "ru": "кулла яумин"
+     },
+     "en": "every day",
+     "ru": "каждый день"
+    },
+    {
+     "ar": "مُبَكِّرًا",
+     "tl": {
+      "en": "mubakkiran",
+      "ru": "мубаккиран"
+     },
+     "en": "early",
+     "ru": "рано"
+    },
+    {
+     "ar": "مُتَأَخِّرًا",
+     "tl": {
+      "en": "mutaʾakhkhiran",
+      "ru": "мутаʼаххиран"
+     },
+     "en": "late",
+     "ru": "поздно"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Layla and Anna talk about their mornings.",
+    "ru": "Лейла и Анна говорят о своём утре."
+   },
+   "lines": [
+    {
+     "ar": "مَتَى تَسْتَيْقِظِينَ يَا أَنَّا؟",
+     "tl": {
+      "en": "matā tastayqiẓīna yā annā?",
+      "ru": "мата тастейкизина я анна?"
+     },
+     "en": "When do you wake up, Anna?",
+     "ru": "Когда ты просыпаешься, Анна?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أَسْتَيْقِظُ مُبَكِّرًا، ثُمَّ أَشْرَبُ الْقَهْوَةَ.",
+     "tl": {
+      "en": "astayqiẓu mubakkiran, thumma ashrabu l-qahwata.",
+      "ru": "астейкизу мубаккиран, сумма ашрабу л-кахвата."
+     },
+     "en": "I wake up early, then I drink coffee.",
+     "ru": "Я просыпаюсь рано, потом пью кофе.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "وَمَاذَا تَفْعَلِينَ بَعْدَ ذٰلِكَ؟",
+     "tl": {
+      "en": "wa-mādhā tafʿalīna baʿda dhālika?",
+      "ru": "ва-маза тафʿалина баʿда залика?"
+     },
+     "en": "And what do you do after that?",
+     "ru": "А что ты делаешь потом?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أَذْهَبُ إِلَى الْجَامِعَةِ وَأَدْرُسُ الْعَرَبِيَّةَ.",
+     "tl": {
+      "en": "adhhabu ilā l-jāmiʿati wa-adrusu l-ʿarabiyyata.",
+      "ru": "азхабу ила л-джамиʿати ва-адрусу л-ʿарабийята."
+     },
+     "en": "I go to the university and study Arabic.",
+     "ru": "Я иду в университет и изучаю арабский.",
+     "speaker": "anna"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Present tense: «a-» for “I”",
+      "ru": "Настоящее время: «а-» для «я»"
+     },
+     "explanation": {
+      "en": "A present verb starts with a prefix that shows who does it: «a-» = I, «ta-» = you, «ya-» = he, «ta-» = she. Example from «kataba» (write): «aktubu» (I write), «taktubu» (you write / she writes), «yaktubu» (he writes).",
+      "ru": "Глагол в настоящем времени начинается с приставки: «а-» — я, «та-» — ты, «я-» — он, «та-» — она. Например, от «катаба» (писать): «актубу» (я пишу), «тактубу» (ты пишешь / она пишет), «яктубу» (он пишет)."
+     },
+     "table": [
+      [
+       {
+        "en": "Who",
+        "ru": "Кто",
+        "ar": "مَنْ"
+       },
+       {
+        "en": "Verb",
+        "ru": "Глагол",
+        "ar": "فِعْل"
+       }
+      ],
+      [
+       {
+        "en": "I",
+        "ru": "я"
+       },
+       "أَكْتُبُ"
+      ],
+      [
+       {
+        "en": "you (m)",
+        "ru": "ты (м)"
+       },
+       "تَكْتُبُ"
+      ],
+      [
+       {
+        "en": "you (f)",
+        "ru": "ты (ж)"
+       },
+       "تَكْتُبِينَ"
+      ],
+      [
+       {
+        "en": "he",
+        "ru": "он"
+       },
+       "يَكْتُبُ"
+      ],
+      [
+       {
+        "en": "she",
+        "ru": "она"
+       },
+       "تَكْتُبُ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "أَقْرَأُ كُلَّ يَوْمٍ.",
+       "tl": {
+        "en": "aqraʾu kulla yawmin.",
+        "ru": "акраʼу кулла яумин."
+       },
+       "en": "I read every day.",
+       "ru": "Я читаю каждый день."
+      },
+      {
+       "ar": "هُوَ يَعْمَلُ فِي الْمَكْتَبَةِ.",
+       "tl": {
+        "en": "huwa yaʿmalu fī l-maktabati.",
+        "ru": "хува яʿмалу фи л-мактабати."
+       },
+       "en": "He works in the bookshop.",
+       "ru": "Он работает в книжном."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I drink tea”?",
+      "ru": "Как сказать «я пью чай»?"
+     },
+     "options": [
+      "أَشْرَبُ الشَّايَ",
+      "يَشْرَبُ الشَّايَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose: “he studies”.",
+      "ru": "Выберите: «он изучает».",
+      "ar": "هُوَ ___ الْعَرَبِيَّةَ."
+     },
+     "options": [
+      "يَدْرُسُ",
+      "أَدْرُسُ",
+      "تَدْرُسِينَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I wake up early.”",
+      "ru": "Составьте: «Я просыпаюсь рано»."
+     },
+     "words": [
+      "مُبَكِّرًا",
+      "أَسْتَيْقِظُ"
+     ],
+     "answer": "أَسْتَيْقِظُ مُبَكِّرًا"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the verb: “I ___ a book” (I read).",
+      "ru": "Впишите глагол: «Я ___ книгу» (читаю)."
+     },
+     "answer": [
+      "أَقْرَأُ"
+     ],
+     "after": "كِتَابًا."
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "أَسْتَيْقِظُ كُلَّ يَوْمٍ مُبَكِّرًا. أَشْرَبُ الشَّايَ وَآكُلُ خُبْزًا. ثُمَّ أَذْهَبُ إِلَى الْعَمَلِ. أَعْمَلُ فِي الْمَكْتَبَةِ. أَنَامُ مُتَأَخِّرًا."
+   },
+   "tl": {
+    "en": "astayqiẓu kulla yawmin mubakkiran. ashrabu sh-shāya wa-ākulu khubzan. thumma adhhabu ilā l-ʿamali. aʿmalu fī l-maktabati. anāmu mutaʾakhkhiran.",
+    "ru": "астейкизу кулла яумин мубаккиран. ашрабу ш-шая ва-акулу хубзан. сумма азхабу ила л-ʿамали. аʿмалу фи л-мактабати. анаму мутаʼаххиран."
+   },
+   "translation": {
+    "en": "I wake up early every day. I drink tea and eat bread. Then I go to work. I work in the bookshop. I sleep late.",
+    "ru": "Я просыпаюсь рано каждый день. Пью чай и ем хлеб. Потом иду на работу. Я работаю в книжном. Я сплю поздно."
+   },
+   "glossary": [
+    {
+     "ar": "عَمَلٌ",
+     "tl": {
+      "en": "ʿamalun",
+      "ru": "ʿамалун"
+     },
+     "en": "work",
+     "ru": "работа"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "هُوَ يَنَامُ مُبَكِّرًا.",
+      "en": "He sleeps early.",
+      "ru": "Он спит рано."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Speaking",
+    "ru": "Говорение",
+    "ar": "مُحَادَثَة"
+   },
+   "task": {
+    "en": "Describe your morning aloud.",
+    "ru": "Расскажите вслух о своём утре."
+   },
+   "turns": [
+    {
+     "ar": "مَتَى تَسْتَيْقِظُ؟",
+     "tl": {
+      "en": "matā tastayqiẓu?",
+      "ru": "мата тастейкизу?"
+     },
+     "en": "When do you wake up?",
+     "ru": "Когда ты просыпаешься?",
+     "speaker": "layla",
+     "modelAnswer": "أَسْتَيْقِظُ مُبَكِّرًا."
+    },
+    {
+     "ar": "مَاذَا تَشْرَبُ؟",
+     "tl": {
+      "en": "mādhā tashrabu?",
+      "ru": "маза ташрабу?"
+     },
+     "en": "What do you drink?",
+     "ru": "Что ты пьёшь?",
+     "speaker": "layla",
+     "modelAnswer": "أَشْرَبُ الْقَهْوَةَ."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write six sentences about your morning with «a-» verbs.",
+    "ru": "Напишите шесть предложений о своём утре с глаголами на «а-»."
+   }
+  }
+ ]
+}
