@@ -1,0 +1,357 @@
+{
+ "id": "a2-u03-c02",
+ "title": {
+  "en": "Is it possible?",
+  "ru": "Можно ли?",
+  "ar": "هَلْ يُمْكِنُ؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "هَلْ يُمْكِنُ أَنْ + verb",
+   "ru": "هَلْ يُمْكِنُ أَنْ + глагол"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "How do you ask politely for something in a shop in your language?",
+     "ru": "Как вы вежливо просите что-то в магазине?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "هَلْ يُمْكِنُ؟",
+     "tl": {
+      "en": "hal yumkinu?",
+      "ru": "хал юмкину?"
+     },
+     "en": "is it possible?",
+     "ru": "можно ли?"
+    },
+    {
+     "ar": "أَسْتَطِيعُ",
+     "tl": {
+      "en": "astaṭīʿu",
+      "ru": "астатиʿу"
+     },
+     "en": "I can",
+     "ru": "я могу"
+    },
+    {
+     "ar": "أُرِيدُ أَنْ أَرَى",
+     "tl": {
+      "en": "urīdu an arā",
+      "ru": "уриду ан ара"
+     },
+     "en": "I want to see",
+     "ru": "я хочу посмотреть"
+    },
+    {
+     "ar": "أَكْبَرُ مِنْ ذٰلِكَ",
+     "tl": {
+      "en": "akbaru min dhālika",
+      "ru": "акбару мин залика"
+     },
+     "en": "bigger than that",
+     "ru": "больше этого"
+    },
+    {
+     "ar": "تَخْفِيضٌ",
+     "tl": {
+      "en": "takhfīḍun",
+      "ru": "тахфидун"
+     },
+     "en": "discount",
+     "ru": "скидка"
+    },
+    {
+     "ar": "آخِرُ سِعْرٍ",
+     "tl": {
+      "en": "ākhiru siʿrin",
+      "ru": "ахиру сиʿрин"
+     },
+     "en": "final price",
+     "ru": "последняя цена"
+    },
+    {
+     "ar": "مَقْبُولٌ",
+     "tl": {
+      "en": "maqbūlun",
+      "ru": "макбулун"
+     },
+     "en": "acceptable",
+     "ru": "приемлемо"
+    },
+    {
+     "ar": "غَالٍ جِدًّا",
+     "tl": {
+      "en": "ghālin jiddan",
+      "ru": "галин джиддан"
+     },
+     "en": "very expensive",
+     "ru": "очень дорого"
+    },
+    {
+     "ar": "مُمْتَازٌ",
+     "tl": {
+      "en": "mumtāzun",
+      "ru": "мумтазун"
+     },
+     "en": "excellent",
+     "ru": "отлично"
+    },
+    {
+     "ar": "أُفَكِّرُ",
+     "tl": {
+      "en": "ufakkiru",
+      "ru": "уфаккиру"
+     },
+     "en": "I will think",
+     "ru": "я подумаю"
+    },
+    {
+     "ar": "أَدْفَعُ",
+     "tl": {
+      "en": "adfaʿu",
+      "ru": "адфаʿу"
+     },
+     "en": "I pay",
+     "ru": "я плачу"
+    },
+    {
+     "ar": "نَقْدًا",
+     "tl": {
+      "en": "naqdan",
+      "ru": "накдан"
+     },
+     "en": "in cash",
+     "ru": "наличными"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel bargains at the market.",
+    "ru": "Дэниел торгуется на рынке."
+   },
+   "lines": [
+    {
+     "ar": "هَلْ يُمْكِنُ أَنْ أَرَى هٰذَا الْجَاكِيتَ؟",
+     "tl": {
+      "en": "hal yumkinu an arā hādhā l-jākīta?",
+      "ru": "хал юмкину ан ара хаза л-джакита?"
+     },
+     "en": "Can I see this jacket?",
+     "ru": "Можно посмотреть эту куртку?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "تَفَضَّلْ. سِعْرُهُ خَمْسُونَ دِينَارًا.",
+     "tl": {
+      "en": "tafaḍḍal. siʿruhu khamsūna dīnāran.",
+      "ru": "тафаддал. сиʿруху хамсуна динаран."
+     },
+     "en": "Here you are. Its price is fifty dinars.",
+     "ru": "Пожалуйста. Цена — пятьдесят динаров.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "هٰذَا غَالٍ جِدًّا. هَلْ فِيهِ تَخْفِيضٌ؟",
+     "tl": {
+      "en": "hādhā ghālin jiddan. hal fīhi takhfīḍun?",
+      "ru": "хаза галин джиддан. хал фихи тахфидун?"
+     },
+     "en": "That is very expensive. Is there a discount?",
+     "ru": "Это очень дорого. Есть скидка?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "آخِرُ سِعْرٍ أَرْبَعُونَ دِينَارًا.",
+     "tl": {
+      "en": "ākhiru siʿrin arbaʿūna dīnāran.",
+      "ru": "ахиру сиʿрин арбаʿуна динаран."
+     },
+     "en": "Final price: forty dinars.",
+     "ru": "Последняя цена — сорок динаров.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "مَقْبُولٌ. سَأَدْفَعُ نَقْدًا.",
+     "tl": {
+      "en": "maqbūlun. sa-adfaʿu naqdan.",
+      "ru": "макбулун. са-адфаʿу накдан."
+     },
+     "en": "Acceptable. I will pay in cash.",
+     "ru": "Приемлемо. Заплачу наличными.",
+     "speaker": "daniel"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Polite requests with هَلْ يُمْكِنُ أَنْ",
+      "ru": "Вежливые просьбы: هَلْ يُمْكِنُ أَنْ"
+     },
+     "explanation": {
+      "en": "«hal yumkinu an …» (is it possible to …) is followed by a present verb ending in «-a»: «hal yumkinu an arā» (can I see). Another polite way: «hal tastaṭīʿu an …?» (can you …?).",
+      "ru": "«Халь юмкину ан …» («можно ли …») + глагол в настоящем времени на «-а»: «халь юмкину ан ара» («можно ли посмотреть»). Ещё: «халь тастатиъу ан …?» («вы можете …?»)."
+     },
+     "examples": [
+      {
+       "ar": "هَلْ يُمْكِنُ أَنْ أَدْفَعَ نَقْدًا؟",
+       "tl": {
+        "en": "hal yumkinu an adfaʿa naqdan?",
+        "ru": "хал юмкину ан адфаʿа накдан?"
+       },
+       "en": "Can I pay in cash?",
+       "ru": "Можно заплатить наличными?"
+      },
+      {
+       "ar": "هَلْ تَسْتَطِيعُ أَنْ تُسَاعِدَنِي؟",
+       "tl": {
+        "en": "hal tastaṭīʿu an tusāʿidanī?",
+        "ru": "хал тастатиʿу ан тусаʿидани?"
+       },
+       "en": "Can you help me?",
+       "ru": "Вы можете мне помочь?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you ask “Can I see this jacket?”",
+      "ru": "Как спросить «Можно посмотреть эту куртку?»"
+     },
+     "options": [
+      "هَلْ يُمْكِنُ أَنْ أَرَى هٰذَا الْجَاكِيتَ؟",
+      "هَلْ أَرَى يُمْكِنُ؟"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «takhfīḍun»?",
+      "ru": "Что такое «тахфидун»?"
+     },
+     "options": [
+      "discount",
+      "size",
+      "colour"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I will pay in cash.”",
+      "ru": "Составьте: «Заплачу наличными»."
+     },
+     "words": [
+      "نَقْدًا",
+      "سَأَدْفَعُ"
+     ],
+     "answer": "سَأَدْفَعُ نَقْدًا"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "آخِرُ سِعْرٍ يَعْنِي: final price.",
+      "en": "«ākhiru siʿrin» means “final price”.",
+      "ru": "«ахиру сирин» — «последняя цена»."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Speaking",
+    "ru": "Говорение",
+    "ar": "مُحَادَثَة"
+   },
+   "task": {
+    "en": "Bargain aloud for a jacket.",
+    "ru": "Поторгуйтесь вслух за куртку."
+   },
+   "turns": [
+    {
+     "ar": "سِعْرُهُ خَمْسُونَ دِينَارًا.",
+     "tl": {
+      "en": "siʿruhu khamsūna dīnāran.",
+      "ru": "сиʿруху хамсуна динаран."
+     },
+     "en": "Its price is fifty dinars.",
+     "ru": "Цена — пятьдесят динаров.",
+     "speaker": "karim",
+     "modelAnswer": "هٰذَا غَالٍ جِدًّا. هَلْ فِيهِ تَخْفِيضٌ؟"
+    },
+    {
+     "ar": "آخِرُ سِعْرٍ أَرْبَعُونَ دِينَارًا.",
+     "tl": {
+      "en": "ākhiru siʿrin arbaʿūna dīnāran.",
+      "ru": "ахиру сиʿрин арбаʿуна динаран."
+     },
+     "en": "Final price: forty dinars.",
+     "ru": "Последняя цена — сорок динаров.",
+     "speaker": "karim",
+     "modelAnswer": "مَقْبُولٌ. شُكْرًا."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write a short market dialogue (six lines) in which you bargain.",
+    "ru": "Напишите короткий диалог на рынке (шесть реплик), где вы торгуетесь."
+   }
+  }
+ ]
+}

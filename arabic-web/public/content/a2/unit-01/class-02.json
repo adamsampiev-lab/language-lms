@@ -1,0 +1,345 @@
+{
+ "id": "a2-u01-c02",
+ "title": {
+  "en": "Character",
+  "ru": "Характер",
+  "ar": "أَخْلَاقُ النَّاسِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Character; plurals of people",
+   "ru": "Характер; множественное число людей"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Which three words describe your best friend’s character?",
+     "ru": "Какие три слова описывают характер вашего лучшего друга?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "لَطِيفٌ",
+     "tl": {
+      "en": "laṭīfun",
+      "ru": "латифун"
+     },
+     "en": "kind, nice",
+     "ru": "добрый, приятный"
+    },
+    {
+     "ar": "كَرِيمٌ",
+     "tl": {
+      "en": "karīmun",
+      "ru": "каримун"
+     },
+     "en": "generous",
+     "ru": "щедрый"
+    },
+    {
+     "ar": "صَبُورٌ",
+     "tl": {
+      "en": "ṣabūrun",
+      "ru": "сабурун"
+     },
+     "en": "patient",
+     "ru": "терпеливый"
+    },
+    {
+     "ar": "ذَكِيٌّ",
+     "tl": {
+      "en": "dhakiyyun",
+      "ru": "закийюн"
+     },
+     "en": "clever",
+     "ru": "умный"
+    },
+    {
+     "ar": "كَسْلَانُ",
+     "tl": {
+      "en": "kaslānu",
+      "ru": "каслану"
+     },
+     "en": "lazy",
+     "ru": "ленивый"
+    },
+    {
+     "ar": "نَشِيطٌ",
+     "tl": {
+      "en": "nashīṭun",
+      "ru": "нашитун"
+     },
+     "en": "active",
+     "ru": "активный"
+    },
+    {
+     "ar": "خَجُولٌ",
+     "tl": {
+      "en": "khajūlun",
+      "ru": "хаджулун"
+     },
+     "en": "shy",
+     "ru": "застенчивый"
+    },
+    {
+     "ar": "صَادِقٌ",
+     "tl": {
+      "en": "ṣādiqun",
+      "ru": "садикун"
+     },
+     "en": "honest",
+     "ru": "честный"
+    },
+    {
+     "ar": "مُهَذَّبٌ",
+     "tl": {
+      "en": "muhadhdhabun",
+      "ru": "мухаззабун"
+     },
+     "en": "polite",
+     "ru": "вежливый"
+    },
+    {
+     "ar": "جِدًّا",
+     "tl": {
+      "en": "jiddan",
+      "ru": "джиддан"
+     },
+     "en": "very",
+     "ru": "очень"
+    },
+    {
+     "ar": "قَلِيلًا",
+     "tl": {
+      "en": "qalīlan",
+      "ru": "калилан"
+     },
+     "en": "a little",
+     "ru": "немного"
+    },
+    {
+     "ar": "لٰكِنَّ",
+     "tl": {
+      "en": "lākinna",
+      "ru": "лакинна"
+     },
+     "en": "but (before a noun)",
+     "ru": "но (перед существительным)"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel asks Karim about his colleagues.",
+    "ru": "Дэниел спрашивает Карима о коллегах."
+   },
+   "lines": [
+    {
+     "ar": "كَيْفَ زُمَلَاؤُكَ فِي الْعَمَلِ؟",
+     "tl": {
+      "en": "kayfa zumalāʾuka fī l-ʿamali?",
+      "ru": "кейфа зумалаʼука фи л-ʿамали?"
+     },
+     "en": "How are your colleagues at work?",
+     "ru": "Какие у тебя коллеги на работе?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "لَيْلَى لَطِيفَةٌ وَذَكِيَّةٌ جِدًّا.",
+     "tl": {
+      "en": "laylā laṭīfatun wa-dhakiyyatun jiddan.",
+      "ru": "лейла латифатун ва-закийятун джиддан."
+     },
+     "en": "Layla is kind and very clever.",
+     "ru": "Лейла добрая и очень умная.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "وَالْبَائِعُ الْجَدِيدُ؟",
+     "tl": {
+      "en": "wa-l-bāʾiʿu l-jadīdu?",
+      "ru": "ва-л-баʼиʿу л-джадиду?"
+     },
+     "en": "And the new seller?",
+     "ru": "А новый продавец?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "هُوَ نَشِيطٌ، لٰكِنَّهُ خَجُولٌ قَلِيلًا.",
+     "tl": {
+      "en": "huwa nashīṭun, lākinnahu khajūlun qalīlan.",
+      "ru": "хува нашитун, лакиннаху хаджулун калилан."
+     },
+     "en": "He is active, but a little shy.",
+     "ru": "Он активный, но немного застенчивый.",
+     "speaker": "karim"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Adjectives with «jiddan» and plural of people",
+      "ru": "جِدًّا и множественное число для людей"
+     },
+     "explanation": {
+      "en": "Put «jiddan» (very) after the adjective: «laṭīfun jiddan». Plural of people adjectives: add «-ūna» for men (muhadhdhabūna), «-āt» for women (muhadhdhabātun).",
+      "ru": "«Джиддан» (очень) ставится после прилагательного: «латифун джиддан». Множественное для людей: «-уна» для мужчин (мухаззабуна), «-ат» для женщин (мухаззабатун)."
+     },
+     "examples": [
+      {
+       "ar": "الطُّلَّابُ مُهَذَّبُونَ.",
+       "tl": {
+        "en": "aṭ-ṭullābu muhadhdhabūna.",
+        "ru": "ат-туллабу мухаззабуна."
+       },
+       "en": "The students are polite.",
+       "ru": "Ученики вежливы."
+      },
+      {
+       "ar": "الْمُعَلِّمَاتُ صَبُورَاتٌ.",
+       "tl": {
+        "en": "al-muʿallimātu ṣabūrātun.",
+        "ru": "ал-муʿаллимату сабуратун."
+       },
+       "en": "The (female) teachers are patient.",
+       "ru": "Учительницы терпеливы."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “very polite”?",
+      "ru": "Как сказать «очень вежливый»?"
+     },
+     "options": [
+      "مُهَذَّبٌ جِدًّا",
+      "جِدًّا مُهَذَّبٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Feminine of «dhakiyyun»?",
+      "ru": "Женская форма от «заки»?"
+     },
+     "options": [
+      "ذَكِيَّةٌ",
+      "ذَكِيٌّ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “She is kind and clever.”",
+      "ru": "Составьте: «Она добрая и умная»."
+     },
+     "words": [
+      "وَذَكِيَّةٌ",
+      "لَطِيفَةٌ",
+      "هِيَ"
+     ],
+     "answer": "هِيَ لَطِيفَةٌ وَذَكِيَّةٌ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«ṣādiqun» means lazy.",
+      "en": "«ṣādiqun» means “lazy”.",
+      "ru": "«садикун» — «ленивый»."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "My brother and sister",
+      "ru": "Мой брат и сестра",
+      "ar": "أَخِي وَأُخْتِي"
+     },
+     "transcript": {
+      "ar": "أَخِي كَرِيمٌ وَصَبُورٌ. لٰكِنَّهُ كَسْلَانُ قَلِيلًا. أُخْتِي نَشِيطَةٌ وَذَكِيَّةٌ جِدًّا."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Who is clever?",
+        "ru": "Кто умный?"
+       },
+       "options": [
+        "the sister",
+        "the brother"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write five sentences about the character of people you know. Use «jiddan» and «lākinna».",
+    "ru": "Напишите пять предложений о характере знакомых. Используйте «джиддан» и «лякинна»."
+   }
+  }
+ ]
+}

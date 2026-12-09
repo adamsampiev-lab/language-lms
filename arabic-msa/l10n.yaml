@@ -1,0 +1,10 @@
+# Interface translations: one .arb file per language in lib/l10n.
+# To add a language (e.g. Arabic): copy app_en.arb to app_ar.arb, translate the
+# values, add {"code": "ar", "label": "AR"} to interfaceLanguages in
+# assets/config/app_config.json and run `flutter gen-l10n` (or just run the app).
+# Right-to-left layout is automatic for ar, fa, he and ur.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false

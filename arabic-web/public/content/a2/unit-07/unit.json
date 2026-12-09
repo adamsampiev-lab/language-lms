@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "Stories and memories",
+  "ru": "Истории и воспоминания",
+  "ar": "قِصَصٌ وَذِكْرَيَاتٌ"
+ },
+ "summary": {
+  "en": "Telling a story in the past with he / she / they, “when”, “because” and memories.",
+  "ru": "Рассказ в прошедшем времени (он / она / они), «когда», «потому что» и воспоминания."
+ },
+ "canDo": [
+  {
+   "en": "I can tell a short story in the past.",
+   "ru": "Я умею рассказать короткую историю в прошедшем."
+  },
+  {
+   "en": "I can use “when”, “because” and “then”.",
+   "ru": "Я умею использовать «когда», «потому что» и «потом»."
+  },
+  {
+   "en": "I can talk about my childhood.",
+   "ru": "Я умею рассказывать о детстве."
+  }
+ ]
+}

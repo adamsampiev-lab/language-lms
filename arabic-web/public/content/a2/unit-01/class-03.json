@@ -1,0 +1,341 @@
+{
+ "id": "a2-u01-c03",
+ "title": {
+  "en": "Pictures and books",
+  "ru": "Картинки и книги",
+  "ar": "صُوَرٌ وَكُتُبٌ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Broken plurals",
+   "ru": "Ломаные множественные"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Count the books on your table. Do you know that Arabic often changes the whole word for “many”?",
+     "ru": "Посчитайте книги на столе. Знаете ли вы, что в арабском для «много» слово часто меняется целиком?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "كِتَابٌ — كُتُبٌ",
+     "tl": {
+      "en": "kitābun — kutubun",
+      "ru": "китабун — кутубун"
+     },
+     "en": "book — books",
+     "ru": "книга — книги"
+    },
+    {
+     "ar": "بَيْتٌ — بُيُوتٌ",
+     "tl": {
+      "en": "baytun — buyūtun",
+      "ru": "бейтун — буютун"
+     },
+     "en": "house — houses",
+     "ru": "дом — дома"
+    },
+    {
+     "ar": "وَلَدٌ — أَوْلَادٌ",
+     "tl": {
+      "en": "waladun — awlādun",
+      "ru": "валадун — ауладун"
+     },
+     "en": "boy — boys",
+     "ru": "мальчик — мальчики"
+    },
+    {
+     "ar": "رَجُلٌ — رِجَالٌ",
+     "tl": {
+      "en": "rajulun — rijālun",
+      "ru": "раджулун — риджалун"
+     },
+     "en": "man — men",
+     "ru": "мужчина — мужчины"
+    },
+    {
+     "ar": "مَدِينَةٌ — مُدُنٌ",
+     "tl": {
+      "en": "madīnatun — mudunun",
+      "ru": "мадинатун — мудунун"
+     },
+     "en": "city — cities",
+     "ru": "город — города"
+    },
+    {
+     "ar": "صُورَةٌ — صُوَرٌ",
+     "tl": {
+      "en": "ṣūratun — ṣuwarun",
+      "ru": "суратун — суварун"
+     },
+     "en": "picture — pictures",
+     "ru": "картинка — картинки"
+    },
+    {
+     "ar": "يَوْمٌ — أَيَّامٌ",
+     "tl": {
+      "en": "yawmun — ayyāmun",
+      "ru": "яумун — ейямун"
+     },
+     "en": "day — days",
+     "ru": "день — дни"
+    },
+    {
+     "ar": "شَارِعٌ — شَوَارِعُ",
+     "tl": {
+      "en": "shāriʿun — shawāriʿu",
+      "ru": "шариʿун — шауариʿу"
+     },
+     "en": "street — streets",
+     "ru": "улица — улицы"
+    },
+    {
+     "ar": "طَالِبٌ — طُلَّابٌ",
+     "tl": {
+      "en": "ṭālibun — ṭullābun",
+      "ru": "талибун — туллабун"
+     },
+     "en": "student — students",
+     "ru": "студент — студенты"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "At the bookshop, Anna looks at pictures.",
+    "ru": "В книжном Анна смотрит на картинки."
+   },
+   "lines": [
+    {
+     "ar": "عِنْدَكِ كُتُبٌ كَثِيرَةٌ فِي الْمَكْتَبَةِ!",
+     "tl": {
+      "en": "ʿindaki kutubun kathīratun fī l-maktabati!",
+      "ru": "ʿиндаки кутубун касиратун фи л-мактабати!"
+     },
+     "en": "You have many books in the shop!",
+     "ru": "У вас в магазине много книг!",
+     "speaker": "anna"
+    },
+    {
+     "ar": "نَعَمْ، وَهُنَاكَ صُوَرٌ جَمِيلَةٌ لِلْمُدُنِ الْعَرَبِيَّةِ.",
+     "tl": {
+      "en": "naʿam, wa-hunāka ṣuwarun jamīlatun lil-mudun al-ʿarabiyyati.",
+      "ru": "наʿам, ва-хунака суварун джамилатун лил-мудун ал-ʿарабийяти."
+     },
+     "en": "Yes, and there are beautiful pictures of Arab cities.",
+     "ru": "Да, и есть красивые картинки арабских городов.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أُرِيدُ كِتَابًا عَنِ الْبُيُوتِ الْقَدِيمَةِ.",
+     "tl": {
+      "en": "urīdu kitāban ʿani l-buyūti l-qadīmati.",
+      "ru": "уриду китабан ʿани л-буюти л-кадимати."
+     },
+     "en": "I want a book about old houses.",
+     "ru": "Я хочу книгу о старых домах.",
+     "speaker": "anna"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Broken plurals",
+      "ru": "Ломаные множественные"
+     },
+     "explanation": {
+      "en": "Many Arabic nouns do not just add an ending; the whole word changes inside: «kitāb → kutub». You learn each plural with its singular. Plurals of things (not people) take a feminine singular adjective: «kutubun jamīlatun» (beautiful books).",
+      "ru": "Многие арабские слова не просто получают окончание, а меняются внутри: «китаб → кутуб». Множественное запоминается вместе с единственным. Прилагательное к неодушевлённому множественному — женского рода единственного числа: «кутубун джамиля» (красивые книги)."
+     },
+     "examples": [
+      {
+       "ar": "عِنْدِي كُتُبٌ جَدِيدَةٌ.",
+       "tl": {
+        "en": "ʿindī kutubun jadīdatun.",
+        "ru": "ʿинди кутубун джадидатун."
+       },
+       "en": "I have new books.",
+       "ru": "У меня новые книги."
+      },
+      {
+       "ar": "الشَّوَارِعُ قَدِيمَةٌ.",
+       "tl": {
+        "en": "ash-shawāriʿu qadīmatun.",
+        "ru": "аш-шауариʿу кадиматун."
+       },
+       "en": "The streets are old.",
+       "ru": "Улицы старые."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Plural of «kitāb»?",
+      "ru": "Множественное от «китаб»?"
+     },
+     "options": [
+      "كُتُبٌ",
+      "كِتَابَاتٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Plural of «bayt»?",
+      "ru": "Множественное от «байт»?"
+     },
+     "options": [
+      "بُيُوتٌ",
+      "أَبْيَاتٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose: “old”.",
+      "ru": "Выберите: «старые».",
+      "ar": "الْبُيُوتُ ___."
+     },
+     "options": [
+      "قَدِيمَةٌ",
+      "قَدِيمُونَ"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Game",
+    "ru": "Игра",
+    "ar": "لُعْبَة"
+   },
+   "pairs": [
+    [
+     "كِتَابٌ",
+     "كُتُبٌ"
+    ],
+    [
+     "بَيْتٌ",
+     "بُيُوتٌ"
+    ],
+    [
+     "وَلَدٌ",
+     "أَوْلَادٌ"
+    ],
+    [
+     "رَجُلٌ",
+     "رِجَالٌ"
+    ]
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "فِي مَدِينَتِي بُيُوتٌ قَدِيمَةٌ وَشَوَارِعُ ضَيِّقَةٌ. فِي الْأَيَّامِ الْحَارَّةِ يَلْعَبُ الْأَوْلَادُ فِي الْحَدِيقَةِ، وَيَجْلِسُ الرِّجَالُ فِي الْمَقْهَى."
+   },
+   "tl": {
+    "en": "fī madīnatī buyūtun qadīmatun wa-shawāriʿu ḍayyiqatun. fī l-ayyāmi l-ḥārrati yalʿabu l-awlādu fī l-ḥadīqati, wa-yajlisu r-rijālu fī l-maqhā.",
+    "ru": "фи мадинати буютун кадиматун ва-шауариʿу деййикатун. фи л-ейями л-харрати ялʿабу л-ауладу фи л-хадикати, ва-яджлису р-риджалу фи л-макха."
+   },
+   "translation": {
+    "en": "In my city there are old houses and narrow streets. On hot days the boys play in the park and the men sit in the café.",
+    "ru": "В моём городе старые дома и узкие улицы. В жаркие дни мальчики играют в парке, а мужчины сидят в кафе."
+   },
+   "glossary": [
+    {
+     "ar": "ضَيِّقٌ",
+     "tl": {
+      "en": "ḍayyiqun",
+      "ru": "деййикун"
+     },
+     "en": "narrow",
+     "ru": "узкий"
+    },
+    {
+     "ar": "يَجْلِسُ",
+     "tl": {
+      "en": "yajlisu",
+      "ru": "яджлису"
+     },
+     "en": "he sits",
+     "ru": "он сидит"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْبُيُوتُ جَدِيدَةٌ.",
+      "en": "The houses are new.",
+      "ru": "Дома новые."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Learn these plurals and write five sentences about your city using them.",
+    "ru": "Выучите эти множественные и напишите пять предложений о вашем городе."
+   }
+  }
+ ]
+}

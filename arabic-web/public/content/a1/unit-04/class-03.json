@@ -1,0 +1,617 @@
+{
+ "id": "a1-u04-c03",
+ "title": {
+  "en": "How much is this?",
+  "ru": "Сколько это стоит?",
+  "ar": "بِكَمْ هٰذَا؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Numbers 11–100; كَمْ",
+   "ru": "Числа 11–100; كَمْ"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "How much is a coffee where you live? Say the number in your language.",
+     "ru": "Сколько стоит чашка кофе у вас? Назовите число."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "كَمْ؟",
+     "tl": {
+      "en": "kam?",
+      "ru": "кам?"
+     },
+     "en": "how much? how many?",
+     "ru": "сколько?"
+    },
+    {
+     "ar": "بِكَمْ هٰذَا؟",
+     "tl": {
+      "en": "bikam hādhā?",
+      "ru": "бикам хаза?"
+     },
+     "en": "how much is this?",
+     "ru": "сколько это стоит?"
+    },
+    {
+     "ar": "السِّعْرُ",
+     "tl": {
+      "en": "as-siʿru",
+      "ru": "ас-сиʿру"
+     },
+     "en": "the price",
+     "ru": "цена"
+    },
+    {
+     "ar": "دِينَارٌ",
+     "tl": {
+      "en": "dīnārun",
+      "ru": "динарун"
+     },
+     "en": "dinar",
+     "ru": "динар"
+    },
+    {
+     "ar": "أَحَدَ عَشَرَ",
+     "tl": {
+      "en": "aḥada ʿashara",
+      "ru": "ахада ʿашара"
+     },
+     "en": "eleven",
+     "ru": "одиннадцать"
+    },
+    {
+     "ar": "اِثْنَا عَشَرَ",
+     "tl": {
+      "en": "ithnā ʿashara",
+      "ru": "исна ʿашара"
+     },
+     "en": "twelve",
+     "ru": "двенадцать"
+    },
+    {
+     "ar": "خَمْسَةَ عَشَرَ",
+     "tl": {
+      "en": "khamsata ʿashara",
+      "ru": "хамсата ʿашара"
+     },
+     "en": "fifteen",
+     "ru": "пятнадцать"
+    },
+    {
+     "ar": "عِشْرُونَ",
+     "tl": {
+      "en": "ʿishrūna",
+      "ru": "ʿишруна"
+     },
+     "en": "twenty",
+     "ru": "двадцать"
+    },
+    {
+     "ar": "ثَلَاثُونَ",
+     "tl": {
+      "en": "thalāthūna",
+      "ru": "саласуна"
+     },
+     "en": "thirty",
+     "ru": "тридцать"
+    },
+    {
+     "ar": "أَرْبَعُونَ",
+     "tl": {
+      "en": "arbaʿūna",
+      "ru": "арбаʿуна"
+     },
+     "en": "forty",
+     "ru": "сорок"
+    },
+    {
+     "ar": "خَمْسُونَ",
+     "tl": {
+      "en": "khamsūna",
+      "ru": "хамсуна"
+     },
+     "en": "fifty",
+     "ru": "пятьдесят"
+    },
+    {
+     "ar": "سِتُّونَ",
+     "tl": {
+      "en": "sittūna",
+      "ru": "ситтуна"
+     },
+     "en": "sixty",
+     "ru": "шестьдесят"
+    },
+    {
+     "ar": "سَبْعُونَ",
+     "tl": {
+      "en": "sabʿūna",
+      "ru": "сабʿуна"
+     },
+     "en": "seventy",
+     "ru": "семьдесят"
+    },
+    {
+     "ar": "ثَمَانُونَ",
+     "tl": {
+      "en": "thamānūna",
+      "ru": "самануна"
+     },
+     "en": "eighty",
+     "ru": "восемьдесят"
+    },
+    {
+     "ar": "تِسْعُونَ",
+     "tl": {
+      "en": "tisʿūna",
+      "ru": "тисʿуна"
+     },
+     "en": "ninety",
+     "ru": "девяносто"
+    },
+    {
+     "ar": "مِائَةٌ",
+     "tl": {
+      "en": "miʾatun",
+      "ru": "миʼатун"
+     },
+     "en": "one hundred",
+     "ru": "сто"
+    },
+    {
+     "ar": "غَالٍ",
+     "tl": {
+      "en": "ghālin",
+      "ru": "галин"
+     },
+     "en": "expensive",
+     "ru": "дорогой"
+    },
+    {
+     "ar": "رَخِيصٌ",
+     "tl": {
+      "en": "rakhīṣun",
+      "ru": "рахисун"
+     },
+     "en": "cheap",
+     "ru": "дешёвый"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna buys a book and a coffee. She asks the price.",
+    "ru": "Анна покупает книгу и кофе. Она спрашивает цену."
+   },
+   "lines": [
+    {
+     "ar": "بِكَمْ هٰذَا الْكِتَابُ يَا لَيْلَى؟",
+     "tl": {
+      "en": "bikam hādhā l-kitābu yā laylā?",
+      "ru": "бикам хаза л-китабу я лейла?"
+     },
+     "en": "How much is this book, Layla?",
+     "ru": "Сколько стоит эта книга, Лейла?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "السِّعْرُ عِشْرُونَ دِينَارًا.",
+     "tl": {
+      "en": "as-siʿru ʿishrūna dīnāran.",
+      "ru": "ас-сиʿру ʿишруна динаран."
+     },
+     "en": "The price is twenty dinars.",
+     "ru": "Цена — двадцать динаров.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "هٰذَا غَالٍ! هَلْ عِنْدَكِ كِتَابٌ أَرْخَصُ؟",
+     "tl": {
+      "en": "hādhā ghālin! hal ʿindaki kitābun arkhaṣu?",
+      "ru": "хаза галин! хал ʿиндаки китабун архасу?"
+     },
+     "en": "That is expensive! Do you have a cheaper book?",
+     "ru": "Это дорого! У вас есть книга подешевле?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "نَعَمْ، هٰذَا بِخَمْسَةَ عَشَرَ دِينَارًا.",
+     "tl": {
+      "en": "naʿam, hādhā bi-khamsata ʿashara dīnāran.",
+      "ru": "наʿам, хаза би-хамсата ʿашара динаран."
+     },
+     "en": "Yes, this one is fifteen dinars.",
+     "ru": "Да, эта — пятнадцать динаров.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "جَيِّد. وَالْقَهْوَةُ؟ بِكَمْ؟",
+     "tl": {
+      "en": "jayyid. wa-l-qahwatu? bikam?",
+      "ru": "джеййид. ва-л-кахвату? бикам?"
+     },
+     "en": "Good. And the coffee? How much?",
+     "ru": "Хорошо. А кофе? Сколько?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "ثَلَاثَةُ دَنَانِيرَ. الْمَجْمُوعُ ثَمَانِيَةَ عَشَرَ دِينَارًا.",
+     "tl": {
+      "en": "thalāthatu danānīra. al-majmūʿu thamāniyata ʿashara dīnāran.",
+      "ru": "саласату дананира. ал-маджмуʿу саманията ʿашара динаран."
+     },
+     "en": "Three dinars. The total is eighteen dinars.",
+     "ru": "Три динара. Всего — восемнадцать динаров.",
+     "speaker": "layla"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Numbers 11–100 and the noun after them",
+      "ru": "Числа 11–100 и слово после них"
+     },
+     "explanation": {
+      "en": "After a number from 11 to 99 the counted noun is singular with «-an»: «ʿishrūna dīnāran» (20 dinars), «khamsūna dīnāran». After 3–10 the noun is plural: «thalāthatu danānīra» (3 dinars), «khamsatu danānīra». One and two use the noun with the number inside it: «dīnārun wāḥidun», «dīnārāni». For 21–99 say the units first: «wāḥidun wa-ʿishrūna» (21).",
+      "ru": "После чисел от 11 до 99 стоит единственное число с «-ан»: «ишруна динаран» (20 динаров). После 3–10 — множественное: «саласату данаира» (3 динара). Один и два выражаются самим словом: «динарун вахидун», «динарани». Для 21–99 сначала называют единицы: «вахидун ва-ишруна» (21)."
+     },
+     "table": [
+      [
+       {
+        "en": "Number",
+        "ru": "Число",
+        "ar": "الْعَدَد"
+       },
+       {
+        "en": "Price phrase",
+        "ru": "Фраза о цене",
+        "ar": "السِّعْر"
+       }
+      ],
+      [
+       "١",
+       "دِينَارٌ وَاحِدٌ"
+      ],
+      [
+       "٢",
+       "دِينَارَانِ"
+      ],
+      [
+       "٣",
+       "ثَلَاثَةُ دَنَانِيرَ"
+      ],
+      [
+       "١٠",
+       "عَشَرَةُ دَنَانِيرَ"
+      ],
+      [
+       "٢٠",
+       "عِشْرُونَ دِينَارًا"
+      ],
+      [
+       "٥٠",
+       "خَمْسُونَ دِينَارًا"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "الْقَهْوَةُ بِخَمْسَةِ دَنَانِيرَ.",
+       "tl": {
+        "en": "al-qahwatu bi-khamsati danānīra.",
+        "ru": "ал-кахвату би-хамсати дананира."
+       },
+       "en": "The coffee is five dinars.",
+       "ru": "Кофе стоит пять динаров."
+      },
+      {
+       "ar": "الْكِتَابُ بِثَلَاثِينَ دِينَارًا.",
+       "tl": {
+        "en": "al-kitābu bi-thalāthīna dīnāran.",
+        "ru": "ал-китабу би-саласина динаран."
+       },
+       "en": "The book is thirty dinars.",
+       "ru": "Книга стоит тридцать динаров."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Asking the price",
+      "ru": "Спрашиваем цену"
+     },
+     "explanation": {
+      "en": "«bikam hādhā?» means “for how much is this?”. «kam» alone asks “how many / how much?”: «kam dīnāran?».",
+      "ru": "«бикам хаза?» — «за сколько это?». «кам» отдельно — «сколько?»: «кам динаран?»."
+     },
+     "examples": [
+      {
+       "ar": "بِكَمْ هٰذَا؟",
+       "tl": {
+        "en": "bikam hādhā?",
+        "ru": "бикам хаза?"
+       },
+       "en": "How much is this?",
+       "ru": "Сколько это стоит?"
+      },
+      {
+       "ar": "كَمْ دِينَارًا؟",
+       "tl": {
+        "en": "kam dīnāran?",
+        "ru": "кам динаран?"
+       },
+       "en": "How many dinars?",
+       "ru": "Сколько динаров?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which number is ٣٠ ?",
+      "ru": "Какое число — ٣٠?"
+     },
+     "options": [
+      "ثَلَاثُونَ",
+      "ثَمَانُونَ",
+      "سِتُّونَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which number is ٥٠ ?",
+      "ru": "Какое число — ٥٠?"
+     },
+     "options": [
+      "خَمْسُونَ",
+      "خَمْسَةٌ",
+      "أَرْبَعُونَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the right price phrase for 20.",
+      "ru": "Выберите верную фразу для 20."
+     },
+     "options": [
+      "عِشْرُونَ دِينَارًا",
+      "عِشْرُونَ دَنَانِيرَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the right price phrase for 3.",
+      "ru": "Выберите верную фразу для 3."
+     },
+     "options": [
+      "ثَلَاثَةُ دَنَانِيرَ",
+      "ثَلَاثَةُ دِينَارًا"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “How much is this book?”",
+      "ru": "Составьте: «Сколько стоит эта книга?»"
+     },
+     "words": [
+      "الْكِتَابُ",
+      "هٰذَا",
+      "بِكَمْ"
+     ],
+     "answer": "بِكَمْ هٰذَا الْكِتَابُ"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the number: ٤٠",
+      "ru": "Впишите число: ٤٠"
+     },
+     "answer": [
+      "أَرْبَعُونَ"
+     ],
+     "after": "دِينَارًا."
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "عِشْرُونَ أَكْثَرُ مِنْ خَمْسِينَ.",
+      "en": "20 is more than 50.",
+      "ru": "20 больше, чем 50."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "الْقَهْوَةُ بِثَلَاثَةِ دَنَانِيرَ. الْكِتَابُ بِخَمْسَةَ عَشَرَ دِينَارًا. الْمَجْمُوعُ ثَمَانِيَةَ عَشَرَ دِينَارًا. الْكِتَابُ لَيْسَ غَالِيًا."
+   },
+   "tl": {
+    "en": "al-qahwatu bi-thalāthati danānīra. al-kitābu bi-khamsata ʿashara dīnāran. al-majmūʿu thamāniyata ʿashara dīnāran. al-kitābu laysa ghāliyan.",
+    "ru": "ал-кахвату би-саласати дананира. ал-китабу би-хамсата ʿашара динаран. ал-маджмуʿу саманията ʿашара динаран. ал-китабу лейса галиян."
+   },
+   "translation": {
+    "en": "The coffee is three dinars. The book is fifteen dinars. The total is eighteen dinars. The book is not expensive.",
+    "ru": "Кофе стоит три динара. Книга — пятнадцать динаров. Всего — восемнадцать динаров. Книга не дорогая."
+   },
+   "glossary": [
+    {
+     "ar": "الْمَجْمُوعُ",
+     "tl": {
+      "en": "al-majmūʿu",
+      "ru": "ал-маджмуʿу"
+     },
+     "en": "the total",
+     "ru": "всего, итого"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْمَجْمُوعُ عِشْرُونَ دِينَارًا.",
+      "en": "The total is twenty dinars.",
+      "ru": "Всего — двадцать динаров."
+     },
+     "answer": false
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْقَهْوَةُ بِثَلَاثَةِ دَنَانِيرَ.",
+      "en": "The coffee is three dinars.",
+      "ru": "Кофе стоит три динара."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Prices",
+      "ru": "Цены",
+      "ar": "الْأَسْعَار"
+     },
+     "transcript": {
+      "ar": "بِكَمْ هٰذَا الشَّايُ؟ بِدِينَارَيْنِ. وَبِكَمْ هٰذِهِ الْكَعْكَةُ؟ بِخَمْسَةِ دَنَانِيرَ. شُكْرًا."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "How much is the tea?",
+        "ru": "Сколько стоит чай?"
+       },
+       "options": [
+        "1 dinar",
+        "2 dinars",
+        "5 dinars"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "How much is the cake?",
+        "ru": "Сколько стоит торт?"
+       },
+       "options": [
+        "2 dinars",
+        "5 dinars"
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Game",
+    "ru": "Игра",
+    "ar": "لُعْبَة"
+   },
+   "pairs": [
+    [
+     "١٥",
+     "خَمْسَةَ عَشَرَ"
+    ],
+    [
+     "٢٠",
+     "عِشْرُونَ"
+    ],
+    [
+     "٣٠",
+     "ثَلَاثُونَ"
+    ],
+    [
+     "٦٠",
+     "سِتُّونَ"
+    ],
+    [
+     "١٠٠",
+     "مِائَةٌ"
+    ]
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write a price list for five items in Arabic: item and price («bi-… dīnāran»). Say your prices aloud.",
+    "ru": "Составьте по-арабски прайс-лист из пяти позиций: товар и цена («би-… динаран»). Произнесите цены вслух."
+   }
+  }
+ ]
+}

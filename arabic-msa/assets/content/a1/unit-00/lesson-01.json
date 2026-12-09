@@ -1,0 +1,964 @@
+{
+ "id": "a1-u00-l01",
+ "level": "A1",
+ "unit": 0,
+ "lesson": 1,
+ "title": {
+  "en": "The Arabic alphabet",
+  "ru": "Арабский алфавит",
+  "ar": "الحُرُوفُ العَرَبِيَّةُ"
+ },
+ "grammarFocus": [],
+ "estimatedMinutes": 60,
+ "published": true,
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تمهيد"
+   },
+   "prompts": [
+    {
+     "en": "Arabic is written from right to left. Which other languages do you know that are written this way?",
+     "ru": "Арабский пишут справа налево. Какие ещё языки так пишут?"
+    },
+    {
+     "en": "Look at the word كِتَاب (book). How many letters can you count?",
+     "ru": "Посмотрите на слово كِتَاب (книга). Сколько букв вы видите?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 3 minutes. Show the word كِتَاب, point out that it is read from the right, and that the small marks are vowels.",
+    "ru": "Преподаватель: 3 минуты. Покажите слово كِتَاب: читаем справа, маленькие значки — гласные."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "label": {
+    "en": "Alphabet",
+    "ru": "Алфавит",
+    "ar": "الأبجدية"
+   },
+   "title": {
+    "en": "The 28 letters",
+    "ru": "28 букв",
+    "ar": "الحروف"
+   },
+   "items": [
+    {
+     "ar": "ا   أَلِف",
+     "tl": {
+      "en": "alif",
+      "ru": "алиф"
+     },
+     "en": "ā (long a); also a seat for hamza",
+     "ru": "долгое а; также опора для хамзы",
+     "audioId": "a1-u00-l01-letter-01"
+    },
+    {
+     "ar": "ب   بَاء",
+     "tl": {
+      "en": "bāʾ",
+      "ru": "ба"
+     },
+     "en": "b, as in “book”",
+     "ru": "б",
+     "audioId": "a1-u00-l01-letter-02"
+    },
+    {
+     "ar": "ت   تَاء",
+     "tl": {
+      "en": "tāʾ",
+      "ru": "та"
+     },
+     "en": "t",
+     "ru": "т",
+     "audioId": "a1-u00-l01-letter-03"
+    },
+    {
+     "ar": "ث   ثَاء",
+     "tl": {
+      "en": "thāʾ",
+      "ru": "са"
+     },
+     "en": "th, as in “think”",
+     "ru": "межзубный с, как англ. th в think",
+     "audioId": "a1-u00-l01-letter-04"
+    },
+    {
+     "ar": "ج   جِيم",
+     "tl": {
+      "en": "jīm",
+      "ru": "джим"
+     },
+     "en": "j, as in “jam”",
+     "ru": "дж",
+     "audioId": "a1-u00-l01-letter-05"
+    },
+    {
+     "ar": "ح   حَاء",
+     "tl": {
+      "en": "ḥāʾ",
+      "ru": "ха"
+     },
+     "en": "ḥ: a strong breathy h from the throat",
+     "ru": "гортанное х: сильный выдох без хрипа",
+     "audioId": "a1-u00-l01-letter-06"
+    },
+    {
+     "ar": "خ   خَاء",
+     "tl": {
+      "en": "khāʾ",
+      "ru": "ха"
+     },
+     "en": "kh, like “ch” in Scottish “loch”",
+     "ru": "х, как в слове «хлеб»",
+     "audioId": "a1-u00-l01-letter-07"
+    },
+    {
+     "ar": "د   دَال",
+     "tl": {
+      "en": "dāl",
+      "ru": "даль"
+     },
+     "en": "d",
+     "ru": "д",
+     "audioId": "a1-u00-l01-letter-08"
+    },
+    {
+     "ar": "ذ   ذَال",
+     "tl": {
+      "en": "dhāl",
+      "ru": "заль"
+     },
+     "en": "th, as in “this”",
+     "ru": "межзубный з, как англ. th в this",
+     "audioId": "a1-u00-l01-letter-09"
+    },
+    {
+     "ar": "ر   رَاء",
+     "tl": {
+      "en": "rāʾ",
+      "ru": "ра"
+     },
+     "en": "r, rolled",
+     "ru": "р",
+     "audioId": "a1-u00-l01-letter-10"
+    },
+    {
+     "ar": "ز   زَاي",
+     "tl": {
+      "en": "zāy",
+      "ru": "зай"
+     },
+     "en": "z",
+     "ru": "з",
+     "audioId": "a1-u00-l01-letter-11"
+    },
+    {
+     "ar": "س   سِين",
+     "tl": {
+      "en": "sīn",
+      "ru": "син"
+     },
+     "en": "s",
+     "ru": "с",
+     "audioId": "a1-u00-l01-letter-12"
+    },
+    {
+     "ar": "ش   شِين",
+     "tl": {
+      "en": "shīn",
+      "ru": "шин"
+     },
+     "en": "sh",
+     "ru": "ш",
+     "audioId": "a1-u00-l01-letter-13"
+    },
+    {
+     "ar": "ص   صَاد",
+     "tl": {
+      "en": "ṣād",
+      "ru": "сад"
+     },
+     "en": "ṣ: a heavy (emphatic) s",
+     "ru": "твёрдое («тяжёлое») с",
+     "audioId": "a1-u00-l01-letter-14"
+    },
+    {
+     "ar": "ض   ضَاد",
+     "tl": {
+      "en": "ḍād",
+      "ru": "дад"
+     },
+     "en": "ḍ: a heavy (emphatic) d",
+     "ru": "твёрдое д",
+     "audioId": "a1-u00-l01-letter-15"
+    },
+    {
+     "ar": "ط   طَاء",
+     "tl": {
+      "en": "ṭāʾ",
+      "ru": "та"
+     },
+     "en": "ṭ: a heavy (emphatic) t",
+     "ru": "твёрдое т",
+     "audioId": "a1-u00-l01-letter-16"
+    },
+    {
+     "ar": "ظ   ظَاء",
+     "tl": {
+      "en": "ẓāʾ",
+      "ru": "за"
+     },
+     "en": "ẓ: a heavy “th” as in “this”",
+     "ru": "твёрдый межзубный з",
+     "audioId": "a1-u00-l01-letter-17"
+    },
+    {
+     "ar": "ع   عَيْن",
+     "tl": {
+      "en": "ʿayn",
+      "ru": "ʿайн"
+     },
+     "en": "ʿ: a voiced sound squeezed in the throat (no English match)",
+     "ru": "ʿ: звонкий звук из гортани (в русском нет)",
+     "audioId": "a1-u00-l01-letter-18"
+    },
+    {
+     "ar": "غ   غَيْن",
+     "tl": {
+      "en": "ghayn",
+      "ru": "гайн"
+     },
+     "en": "gh, like a French r",
+     "ru": "гортанное г, как французское r",
+     "audioId": "a1-u00-l01-letter-19"
+    },
+    {
+     "ar": "ف   فَاء",
+     "tl": {
+      "en": "fāʾ",
+      "ru": "фа"
+     },
+     "en": "f",
+     "ru": "ф",
+     "audioId": "a1-u00-l01-letter-20"
+    },
+    {
+     "ar": "ق   قَاف",
+     "tl": {
+      "en": "qāf",
+      "ru": "каф"
+     },
+     "en": "q: a deep k from the back of the throat",
+     "ru": "глубокое к из глубины горла",
+     "audioId": "a1-u00-l01-letter-21"
+    },
+    {
+     "ar": "ك   كَاف",
+     "tl": {
+      "en": "kāf",
+      "ru": "каф"
+     },
+     "en": "k",
+     "ru": "к",
+     "audioId": "a1-u00-l01-letter-22"
+    },
+    {
+     "ar": "ل   لَام",
+     "tl": {
+      "en": "lām",
+      "ru": "лям"
+     },
+     "en": "l",
+     "ru": "ль",
+     "audioId": "a1-u00-l01-letter-23"
+    },
+    {
+     "ar": "م   مِيم",
+     "tl": {
+      "en": "mīm",
+      "ru": "мим"
+     },
+     "en": "m",
+     "ru": "м",
+     "audioId": "a1-u00-l01-letter-24"
+    },
+    {
+     "ar": "ن   نُون",
+     "tl": {
+      "en": "nūn",
+      "ru": "нун"
+     },
+     "en": "n",
+     "ru": "н",
+     "audioId": "a1-u00-l01-letter-25"
+    },
+    {
+     "ar": "ه   هَاء",
+     "tl": {
+      "en": "hāʾ",
+      "ru": "ха"
+     },
+     "en": "h, as in “house”",
+     "ru": "лёгкое х, как англ. h в house",
+     "audioId": "a1-u00-l01-letter-26"
+    },
+    {
+     "ar": "و   وَاو",
+     "tl": {
+      "en": "wāw",
+      "ru": "вав"
+     },
+     "en": "w; also long ū",
+     "ru": "в (как англ. w); также долгое у",
+     "audioId": "a1-u00-l01-letter-27"
+    },
+    {
+     "ar": "ي   يَاء",
+     "tl": {
+      "en": "yāʾ",
+      "ru": "йа"
+     },
+     "en": "y; also long ī",
+     "ru": "й; также долгое и",
+     "audioId": "a1-u00-l01-letter-28"
+    },
+    {
+     "ar": "ء   هَمْزَة",
+     "tl": {
+      "en": "hamza",
+      "ru": "хамза"
+     },
+     "en": "ʾ: a short catch in the throat (glottal stop); sits on ا و ي or alone",
+     "ru": "ʾ: короткая смычка в горле; пишется над ا و ي или отдельно",
+     "audioId": "a1-u00-l01-letter-29"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Go through the letters with your tutor: say each name and sound aloud.",
+     "ru": "Пройдите буквы с преподавателем: произносите название и звук каждой."
+    },
+    "selfStudy": {
+     "en": "Read each letter's name and sound aloud. Then practise with “Memorize words”.",
+     "ru": "Произнесите название и звук каждой буквы. Затем потренируйтесь в «Учить слова»."
+    }
+   }
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "How Arabic writing works",
+    "ru": "Как устроено арабское письмо",
+    "ar": "الكتابة"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Right to left, consonants first",
+      "ru": "Справа налево, сначала согласные"
+     },
+     "explanation": {
+      "en": "Arabic has 28 letters and is written from right to left. The letters are consonants and long vowels (ا و ي). Short vowels are small marks above or below a letter, called harakat. Books for adults usually leave them out; this course shows them, and you can switch them off with “Vowel marks”.",
+      "ru": "В арабском 28 букв, пишут справа налево. Буквы обозначают согласные и долгие гласные (ا و ي). Краткие гласные — это маленькие значки над или под буквой (огласовки, харакат). Во взрослых книгах их обычно не пишут; в этом курсе они есть, и их можно выключить кнопкой «Огласовки»."
+     },
+     "examples": [
+      {
+       "ar": "كِتَاب",
+       "tl": {
+        "en": "kitāb",
+        "ru": "китаб"
+       },
+       "en": "book: read from the right, k-i-t-ā-b",
+       "ru": "книга: читаем справа, к-и-т-а-б"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Letters join, and change shape",
+      "ru": "Буквы соединяются и меняют форму"
+     },
+     "explanation": {
+      "en": "Inside a word most letters join to the letter after them, so each letter has up to four shapes: on its own, at the end, in the middle and at the start of a word. The core of the letter stays the same; the joining strokes change.",
+      "ru": "Внутри слова большинство букв соединяются со следующей, поэтому у буквы до четырёх форм: отдельная, в конце, в середине и в начале слова. Основа буквы остаётся, меняются соединительные штрихи."
+     },
+     "table": [
+      [
+       {
+        "en": "Isolated",
+        "ru": "Отдельно",
+        "ar": "منفصلة"
+       },
+       {
+        "en": "Start",
+        "ru": "В начале",
+        "ar": "في الأول"
+       },
+       {
+        "en": "Middle",
+        "ru": "В середине",
+        "ar": "في الوسط"
+       },
+       {
+        "en": "End",
+        "ru": "В конце",
+        "ar": "في الآخر"
+       }
+      ],
+      [
+       "ب",
+       "بـ",
+       "ـبـ",
+       "ـب"
+      ],
+      [
+       "ج",
+       "جـ",
+       "ـجـ",
+       "ـج"
+      ],
+      [
+       "ع",
+       "عـ",
+       "ـعـ",
+       "ـع"
+      ],
+      [
+       "ه",
+       "هـ",
+       "ـهـ",
+       "ـه"
+      ],
+      [
+       "ي",
+       "يـ",
+       "ـيـ",
+       "ـي"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "بَيْت",
+       "tl": {
+        "en": "bayt",
+        "ru": "бейт"
+       },
+       "en": "house: ب at the start, ي in the middle, ت at the end",
+       "ru": "дом: ب в начале, ي в середине, ت в конце"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Six letters never join forward",
+      "ru": "Шесть букв не соединяются вперёд"
+     },
+     "explanation": {
+      "en": "ا د ذ ر ز و join to the letter before them, but never to the letter after them. After one of these six, the next letter starts fresh, as if at the beginning of a word.",
+      "ru": "ا د ذ ر ز و соединяются с предыдущей буквой, но никогда со следующей. После них следующая буква пишется как в начале слова."
+     },
+     "examples": [
+      {
+       "ar": "وَرْد",
+       "tl": {
+        "en": "ward",
+        "ru": "вард"
+       },
+       "en": "roses: none of the three letters join",
+       "ru": "розы: ни одна из трёх букв не соединяется"
+      },
+      {
+       "ar": "دَار",
+       "tl": {
+        "en": "dār",
+        "ru": "дар"
+       },
+       "en": "home: د and ا do not join forward",
+       "ru": "дом: د и ا не соединяются вперёд"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Short vowels and other marks",
+      "ru": "Краткие гласные и другие значки"
+     },
+     "explanation": {
+      "en": "Three short vowels, plus marks for “no vowel”, a doubled letter and the -n endings.",
+      "ru": "Три краткие гласные и значки для «нет гласной», удвоения и окончаний на -н."
+     },
+     "table": [
+      [
+       {
+        "en": "Mark",
+        "ru": "Значок",
+        "ar": "العلامة"
+       },
+       {
+        "en": "Name",
+        "ru": "Название",
+        "ar": "الاسم"
+       },
+       {
+        "en": "Sound",
+        "ru": "Звук",
+        "ar": "الصوت"
+       },
+       {
+        "en": "Example",
+        "ru": "Пример",
+        "ar": "مثال"
+       },
+       {
+        "en": "Read as",
+        "ru": "Читается",
+        "ar": "النطق"
+       }
+      ],
+      [
+       "بَ",
+       {
+        "en": "fatḥa",
+        "ru": "фатха",
+        "ar": "فَتْحَة"
+       },
+       {
+        "en": "a",
+        "ru": "а",
+        "ar": "a"
+       },
+       "بَ",
+       {
+        "en": "ba",
+        "ru": "ба",
+        "ar": "ba"
+       }
+      ],
+      [
+       "بِ",
+       {
+        "en": "kasra",
+        "ru": "касра",
+        "ar": "كَسْرَة"
+       },
+       {
+        "en": "i",
+        "ru": "и",
+        "ar": "i"
+       },
+       "بِ",
+       {
+        "en": "bi",
+        "ru": "би",
+        "ar": "bi"
+       }
+      ],
+      [
+       "بُ",
+       {
+        "en": "ḍamma",
+        "ru": "дамма",
+        "ar": "ضَمَّة"
+       },
+       {
+        "en": "u",
+        "ru": "у",
+        "ar": "u"
+       },
+       "بُ",
+       {
+        "en": "bu",
+        "ru": "бу",
+        "ar": "bu"
+       }
+      ],
+      [
+       "بْ",
+       {
+        "en": "sukūn",
+        "ru": "сукун",
+        "ar": "سُكُون"
+       },
+       {
+        "en": "no vowel",
+        "ru": "нет гласной",
+        "ar": "—"
+       },
+       "قَلْب",
+       {
+        "en": "qalb",
+        "ru": "кальб",
+        "ar": "qalb"
+       }
+      ],
+      [
+       "بّ",
+       {
+        "en": "shadda",
+        "ru": "шадда",
+        "ar": "شَدَّة"
+       },
+       {
+        "en": "doubled",
+        "ru": "удвоение",
+        "ar": "—"
+       },
+       "سُكَّر",
+       {
+        "en": "sukkar",
+        "ru": "суккар",
+        "ar": "sukkar"
+       }
+      ],
+      [
+       "بٌ  بً  بٍ",
+       {
+        "en": "tanwīn",
+        "ru": "танвин",
+        "ar": "تَنْوِين"
+       },
+       {
+        "en": "-un · -an · -in",
+        "ru": "-ун · -ан · -ин",
+        "ar": "un · an · in"
+       },
+       "كِتَابٌ",
+       {
+        "en": "kitābun",
+        "ru": "китабун",
+        "ar": "kitābun"
+       }
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "بَا",
+       "tl": {
+        "en": "bā",
+        "ru": "ба̄"
+       },
+       "en": "long a: fatḥa + ا",
+       "ru": "долгое а: фатха + ا"
+      },
+      {
+       "ar": "بُو",
+       "tl": {
+        "en": "bū",
+        "ru": "бӯ"
+       },
+       "en": "long u: ḍamma + و",
+       "ru": "долгое у: дамма + و"
+      },
+      {
+       "ar": "بِي",
+       "tl": {
+        "en": "bī",
+        "ru": "бӣ"
+       },
+       "en": "long i: kasra + ي",
+       "ru": "долгое и: касра + ي"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listen to the sounds",
+    "ru": "Послушайте звуки",
+    "ar": "استماع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "All 28 letters, one by one",
+      "ru": "Все 28 букв по порядку",
+      "ar": "الحروف كلها"
+     },
+     "audioId": "a1-u00-l01-l1",
+     "audioUrl": ""
+    },
+    {
+     "title": {
+      "en": "Similar sounds: ح / ه · س / ص · ك / ق · ت / ط · د / ض",
+      "ru": "Похожие звуки: ح / ه · س / ص · ك / ق · ت / ط · د / ض",
+      "ar": "أصوات متشابهة"
+     },
+     "audioId": "a1-u00-l01-l2",
+     "audioUrl": ""
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Tutor: say each pair and let the student point to the letter they hear.",
+     "ru": "Преподаватель: произносите пары, ученик показывает букву, которую слышит."
+    },
+    "selfStudy": {
+     "en": "Recordings are coming soon. Until then, practise the pairs with the letter list above.",
+     "ru": "Записи скоро появятся. Пока потренируйте пары по списку букв выше."
+    }
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "First words to read",
+    "ru": "Первые слова для чтения",
+    "ar": "كلمات للقراءة"
+   },
+   "items": [
+    {
+     "ar": "بَاب",
+     "tl": {
+      "en": "bāb",
+      "ru": "баб"
+     },
+     "en": "door",
+     "ru": "дверь"
+    },
+    {
+     "ar": "بَيْت",
+     "tl": {
+      "en": "bayt",
+      "ru": "бейт"
+     },
+     "en": "house",
+     "ru": "дом"
+    },
+    {
+     "ar": "كِتَاب",
+     "tl": {
+      "en": "kitāb",
+      "ru": "китаб"
+     },
+     "en": "book",
+     "ru": "книга"
+    },
+    {
+     "ar": "قَلَم",
+     "tl": {
+      "en": "qalam",
+      "ru": "калам"
+     },
+     "en": "pen",
+     "ru": "ручка"
+    },
+    {
+     "ar": "وَلَد",
+     "tl": {
+      "en": "walad",
+      "ru": "валяд"
+     },
+     "en": "boy",
+     "ru": "мальчик"
+    },
+    {
+     "ar": "بِنْت",
+     "tl": {
+      "en": "bint",
+      "ru": "бинт"
+     },
+     "en": "girl",
+     "ru": "девочка"
+    },
+    {
+     "ar": "شَمْس",
+     "tl": {
+      "en": "shams",
+      "ru": "шамс"
+     },
+     "en": "sun",
+     "ru": "солнце"
+    },
+    {
+     "ar": "قَمَر",
+     "tl": {
+      "en": "qamar",
+      "ru": "камар"
+     },
+     "en": "moon",
+     "ru": "луна"
+    },
+    {
+     "ar": "وَرْد",
+     "tl": {
+      "en": "ward",
+      "ru": "вард"
+     },
+     "en": "roses",
+     "ru": "розы"
+    },
+    {
+     "ar": "سُكَّر",
+     "tl": {
+      "en": "sukkar",
+      "ru": "суккар"
+     },
+     "en": "sugar",
+     "ru": "сахар"
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read each word letter by letter with your tutor, then as a whole.",
+     "ru": "Прочитайте каждое слово по буквам с преподавателем, затем целиком."
+    },
+    "selfStudy": {
+     "en": "Cover the transliteration and try to read each word yourself first.",
+     "ru": "Закройте транслитерацию и попробуйте прочитать каждое слово сами."
+    }
+   }
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Check yourself",
+    "ru": "Проверьте себя",
+    "ar": "اختبار"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which letter is shīn (sh)?",
+      "ru": "Какая буква — шин (ш)?"
+     },
+     "options": [
+      "س",
+      "ش",
+      "ص"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which letter is the heavy (emphatic) s?",
+      "ru": "Какая буква — твёрдое с?"
+     },
+     "options": [
+      "س",
+      "ث",
+      "ص"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which letter never joins to the letter after it?",
+      "ru": "Какая буква не соединяется со следующей?"
+     },
+     "options": [
+      "ب",
+      "د",
+      "م"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which one is read “bu”?",
+      "ru": "Что читается «бу»?"
+     },
+     "options": [
+      "بَ",
+      "بِ",
+      "بُ"
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which mark doubles a letter?",
+      "ru": "Какой значок удваивает букву?"
+     },
+     "options": [
+      "بْ",
+      "بّ",
+      "بٌ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which word means “moon”?",
+      "ru": "Какое слово значит «луна»?"
+     },
+     "options": [
+      "شَمْس",
+      "قَمَر",
+      "قَلَم"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "en": "Arabic is written from left to right.",
+      "ru": "Арабский пишут слева направо."
+     },
+     "answer": false
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "en": "Short vowels are small marks above or below a letter.",
+      "ru": "Краткие гласные — маленькие значки над или под буквой."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Write",
+    "ru": "Письмо",
+    "ar": "كتابة"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Copy these words by hand on paper, from right to left: بَاب · بَيْت · وَرْد · قَمَر. Then write them here with the letter buttons.",
+    "ru": "Перепишите эти слова от руки на бумаге, справа налево: بَاب · بَيْت · وَرْد · قَمَر. Затем наберите их здесь кнопками с буквами."
+   },
+   "modelAnswer": "بَاب  بَيْت  وَرْد  قَمَر",
+   "selfCheckList": [
+    {
+     "en": "I wrote from right to left.",
+     "ru": "Я писал(а) справа налево."
+    },
+    {
+     "en": "ب and ي joined to the next letter.",
+     "ru": "ب и ي соединились со следующей буквой."
+    },
+    {
+     "en": "و ر د did not join to the next letter.",
+     "ru": "و ر د не соединились со следующей буквой."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "واجب"
+   },
+   "task": {
+    "en": "Write the 28 letters in order, three times, saying each name aloud. Then find the letters that differ only in their dots (for example ب ت ث ن ي).",
+    "ru": "Напишите 28 букв по порядку три раза, называя каждую вслух. Затем найдите буквы, которые отличаются только точками (например ب ت ث ن ي).",
+    "ar": "اكتب الحروف الثمانية والعشرين بالترتيب ثلاث مرات."
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "lms-seed-tool",
+  "private": true,
+  "type": "module",
+  "description": "Uploads the bundled lesson JSON (and local media files) to a tutor's Firebase project.",
+  "scripts": { "seed": "node seed_firestore.mjs" },
+  "dependencies": { "firebase-admin": "^13.0.0" }
+}

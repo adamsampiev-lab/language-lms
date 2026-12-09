@@ -1,0 +1,413 @@
+{
+ "id": "a1-u07-c03",
+ "title": {
+  "en": "How often?",
+  "ru": "Как часто?",
+  "ar": "كَمْ مَرَّةً؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "نَ and يَ…ونَ; frequency",
+   "ru": "نَ и يَ…ونَ; частота"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "How often do you read? Every day, sometimes, never?",
+     "ru": "Как часто вы читаете? Каждый день, иногда, никогда?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "دَائِمًا",
+     "tl": {
+      "en": "dāʾiman",
+      "ru": "даʼиман"
+     },
+     "en": "always",
+     "ru": "всегда"
+    },
+    {
+     "ar": "غَالِبًا",
+     "tl": {
+      "en": "ghāliban",
+      "ru": "галибан"
+     },
+     "en": "often",
+     "ru": "часто"
+    },
+    {
+     "ar": "أَحْيَانًا",
+     "tl": {
+      "en": "aḥyānan",
+      "ru": "ахянан"
+     },
+     "en": "sometimes",
+     "ru": "иногда"
+    },
+    {
+     "ar": "نَادِرًا",
+     "tl": {
+      "en": "nādiran",
+      "ru": "надиран"
+     },
+     "en": "rarely",
+     "ru": "редко"
+    },
+    {
+     "ar": "أَبَدًا",
+     "tl": {
+      "en": "abadan",
+      "ru": "абадан"
+     },
+     "en": "never (with lā)",
+     "ru": "никогда (с «ля»)"
+    },
+    {
+     "ar": "مَرَّةً",
+     "tl": {
+      "en": "marratan",
+      "ru": "марратан"
+     },
+     "en": "once, one time",
+     "ru": "раз"
+    },
+    {
+     "ar": "كُلَّ أُسْبُوعٍ",
+     "tl": {
+      "en": "kulla usbūʿin",
+      "ru": "кулла усбуʿин"
+     },
+     "en": "every week",
+     "ru": "каждую неделю"
+    },
+    {
+     "ar": "نَحْنُ",
+     "tl": {
+      "en": "naḥnu",
+      "ru": "нахну"
+     },
+     "en": "we",
+     "ru": "мы"
+    },
+    {
+     "ar": "نَلْعَبُ",
+     "tl": {
+      "en": "nalʿabu",
+      "ru": "налʿабу"
+     },
+     "en": "we play",
+     "ru": "мы играем"
+    },
+    {
+     "ar": "هُمْ",
+     "tl": {
+      "en": "hum",
+      "ru": "хум"
+     },
+     "en": "they (m)",
+     "ru": "они"
+    },
+    {
+     "ar": "يَلْعَبُونَ",
+     "tl": {
+      "en": "yalʿabūna",
+      "ru": "ялʿабуна"
+     },
+     "en": "they play",
+     "ru": "они играют"
+    },
+    {
+     "ar": "نَذْهَبُ",
+     "tl": {
+      "en": "nadhhabu",
+      "ru": "назхабу"
+     },
+     "en": "we go",
+     "ru": "мы идём"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Karim and Daniel talk about football.",
+    "ru": "Карим и Дэниел говорят о футболе."
+   },
+   "lines": [
+    {
+     "ar": "كَمْ مَرَّةً تَلْعَبُ كُرَةَ الْقَدَمِ؟",
+     "tl": {
+      "en": "kam marratan talʿabu kurata l-qadami?",
+      "ru": "кам марратан талʿабу курата л-кадами?"
+     },
+     "en": "How often do you play football?",
+     "ru": "Как часто ты играешь в футбол?",
+     "speaker": "karim"
+    },
+    {
+     "ar": "أَلْعَبُ مَرَّتَيْنِ كُلَّ أُسْبُوعٍ.",
+     "tl": {
+      "en": "alʿabu marratayni kulla usbūʿin.",
+      "ru": "алʿабу марратейни кулла усбуʿин."
+     },
+     "en": "I play twice a week.",
+     "ru": "Я играю два раза в неделю.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "نَحْنُ نَلْعَبُ غَالِبًا يَوْمَ الْجُمُعَةِ.",
+     "tl": {
+      "en": "naḥnu nalʿabu ghāliban yawma l-jumuʿati.",
+      "ru": "нахну налʿабу галибан яума л-джумуʿати."
+     },
+     "en": "We often play on Fridays.",
+     "ru": "Мы часто играем в пятницу.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "مُمْتَاز! أَنَا أَيْضًا أَذْهَبُ مَعَكُمْ.",
+     "tl": {
+      "en": "mumtāz! anā ayḍan adhhabu maʿakum.",
+      "ru": "мумтаз! ана ейдан азхабу маʿакум."
+     },
+     "en": "Great! I will also go with you.",
+     "ru": "Отлично! Я тоже пойду с вами.",
+     "speaker": "daniel"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Plural: «we» and «they»",
+      "ru": "Множественное число: «мы» и «они»"
+     },
+     "explanation": {
+      "en": "«Naḥnu» (we) uses the prefix «na-»: «naktubu». «Hum» (they, men) uses «ya-…-ūna»: «yaktubūna». Frequency words come after the verb: «aqraʾu dāʾiman». For “never”: «lā aqraʾu abadan».",
+      "ru": "«Нахну» (мы) — приставка «на-»: «нактубу». «Хум» (они, мужчины) — «я-…-уна»: «яктубуна». Слова частоты стоят после глагола: «акрау даиман». «Никогда»: «ля акрау абадан»."
+     },
+     "table": [
+      [
+       {
+        "en": "Who",
+        "ru": "Кто",
+        "ar": "مَنْ"
+       },
+       {
+        "en": "Verb",
+        "ru": "Глагол",
+        "ar": "فِعْل"
+       }
+      ],
+      [
+       {
+        "en": "we",
+        "ru": "мы"
+       },
+       "نَكْتُبُ"
+      ],
+      [
+       {
+        "en": "they (m)",
+        "ru": "они (м)"
+       },
+       "يَكْتُبُونَ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "نَذْهَبُ إِلَى الْمَسْجِدِ.",
+       "tl": {
+        "en": "nadhhabu ilā l-masjidi.",
+        "ru": "назхабу ила л-масджиди."
+       },
+       "en": "We go to the mosque.",
+       "ru": "Мы идём в мечеть."
+      },
+      {
+       "ar": "لَا أَشْرَبُ الْقَهْوَةَ أَبَدًا.",
+       "tl": {
+        "en": "lā ashrabu l-qahwata abadan.",
+        "ru": "ла ашрабу л-кахвата абадан."
+       },
+       "en": "I never drink coffee.",
+       "ru": "Я никогда не пью кофе."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “we play”?",
+      "ru": "Как сказать «мы играем»?"
+     },
+     "options": [
+      "نَلْعَبُ",
+      "يَلْعَبُونَ",
+      "أَلْعَبُ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «dāʾiman»?",
+      "ru": "Что такое «даиман»?"
+     },
+     "options": [
+      "always",
+      "never",
+      "rarely"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I never drink coffee.”",
+      "ru": "Составьте: «Я никогда не пью кофе»."
+     },
+     "words": [
+      "أَبَدًا",
+      "الْقَهْوَةَ",
+      "أَشْرَبُ",
+      "لَا"
+     ],
+     "answer": "لَا أَشْرَبُ الْقَهْوَةَ أَبَدًا"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the word: “we go” = ___ ",
+      "ru": "Впишите слово: «мы идём» = ___"
+     },
+     "answer": [
+      "نَذْهَبُ"
+     ],
+     "after": "إِلَى الْمَدْرَسَةِ."
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "نَحْنُ نَلْعَبُ كُرَةَ الْقَدَمِ كُلَّ أُسْبُوعٍ. أَحْيَانًا نَذْهَبُ إِلَى الْمَطْعَمِ بَعْدَ اللُّعْبَةِ. أَصْدِقَائِي يَشْرَبُونَ الْعَصِيرَ دَائِمًا."
+   },
+   "tl": {
+    "en": "naḥnu nalʿabu kurata l-qadami kulla usbūʿin. aḥyānan nadhhabu ilā l-maṭʿami baʿda l-luʿbati. aṣdiqāʾī yashrabūna l-ʿaṣīra dāʾiman.",
+    "ru": "нахну налʿабу курата л-кадами кулла усбуʿин. ахянан назхабу ила л-матʿами баʿда л-луʿбати. асдикаʼи яшрабуна л-ʿасира даʼиман."
+   },
+   "translation": {
+    "en": "We play football every week. Sometimes we go to the restaurant after the game. My friends always drink juice.",
+    "ru": "Мы играем в футбол каждую неделю. Иногда мы идём в ресторан после игры. Мои друзья всегда пьют сок."
+   },
+   "glossary": [
+    {
+     "ar": "عَصِيرٌ",
+     "tl": {
+      "en": "ʿaṣīrun",
+      "ru": "ʿасирун"
+     },
+     "en": "juice",
+     "ru": "сок"
+    },
+    {
+     "ar": "لُعْبَةٌ",
+     "tl": {
+      "en": "luʿbatun",
+      "ru": "луʿбатун"
+     },
+     "en": "game",
+     "ru": "игра"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "هُمْ يَذْهَبُونَ إِلَى الْمَطْعَمِ دَائِمًا.",
+      "en": "They always go to the restaurant.",
+      "ru": "Они всегда ходят в ресторан."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write four sentences about how often you do things (always, often, sometimes, never).",
+    "ru": "Напишите четыре предложения о том, как часто вы что-то делаете (всегда, часто, иногда, никогда)."
+   },
+   "modelAnswer": "أَقْرَأُ دَائِمًا. أَمْشِي غَالِبًا. أَطْبُخُ أَحْيَانًا. لَا أَسْبَحُ أَبَدًا.",
+   "selfCheckList": [
+    {
+     "en": "I used a frequency word after each verb.",
+     "ru": "Я использовал(а) слово частоты после каждого глагола."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Ask three people how often they exercise. Write their answers in Arabic with «yaktubūna / yalʿabūna».",
+    "ru": "Спросите трёх людей, как часто они занимаются спортом. Запишите ответы по-арабски."
+   }
+  }
+ ]
+}

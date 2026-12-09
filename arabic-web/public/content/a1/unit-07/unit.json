@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "Free time",
+  "ru": "Свободное время",
+  "ar": "وَقْتُ الْفَرَاغِ"
+ },
+ "summary": {
+  "en": "Hobbies, likes and dislikes, weather, negation with «lā» and frequency.",
+  "ru": "Увлечения, нравится и не нравится, погода, отрицание «ля» и частота."
+ },
+ "canDo": [
+  {
+   "en": "I can say what I like and do not like.",
+   "ru": "Я умею сказать, что мне нравится и не нравится."
+  },
+  {
+   "en": "I can talk about the weather.",
+   "ru": "Я умею говорить о погоде."
+  },
+  {
+   "en": "I can say how often I do things.",
+   "ru": "Я умею сказать, как часто я что-то делаю."
+  }
+ ]
+}

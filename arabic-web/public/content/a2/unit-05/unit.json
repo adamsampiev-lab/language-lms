@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "Health",
+  "ru": "Здоровье",
+  "ar": "الصِّحَّةُ"
+ },
+ "summary": {
+  "en": "The body, feeling ill, at the doctor’s and giving advice with commands.",
+  "ru": "Тело, недомогание, у врача и советы с повелительным наклонением."
+ },
+ "canDo": [
+  {
+   "en": "I can name parts of the body.",
+   "ru": "Я умею назвать части тела."
+  },
+  {
+   "en": "I can explain a problem to a doctor.",
+   "ru": "Я умею объяснить проблему врачу."
+  },
+  {
+   "en": "I can give simple advice.",
+   "ru": "Я умею дать простой совет."
+  }
+ ]
+}

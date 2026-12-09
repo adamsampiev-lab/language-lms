@@ -1,0 +1,373 @@
+{
+ "id": "a1-u08-c03",
+ "title": {
+  "en": "Planning a trip",
+  "ru": "План поездки",
+  "ar": "خُطَّةُ الرِّحْلَةِ"
+ },
+ "estimatedMinutes": 50,
+ "grammarFocus": [
+  {
+   "en": "أُرِيدُ أَنْ + verb",
+   "ru": "أُرِيدُ أَنْ + глагол"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Plan a three-day trip. Where? With whom? What to take?",
+     "ru": "Спланируйте трёхдневную поездку. Куда? С кем? Что взять?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "مَاذَا سَتَأْخُذُ؟",
+     "tl": {
+      "en": "mādhā sa-taʾkhudhu?",
+      "ru": "маза са-таʼхузу?"
+     },
+     "en": "what will you take?",
+     "ru": "что ты возьмёшь?"
+    },
+    {
+     "ar": "سَآخُذُ",
+     "tl": {
+      "en": "sa-ākhudhu",
+      "ru": "са-ахузу"
+     },
+     "en": "I will take",
+     "ru": "я возьму"
+    },
+    {
+     "ar": "خَرِيطَةٌ",
+     "tl": {
+      "en": "kharīṭatun",
+      "ru": "харитатун"
+     },
+     "en": "map",
+     "ru": "карта"
+    },
+    {
+     "ar": "كَامِيرَا",
+     "tl": {
+      "en": "kāmīrā",
+      "ru": "камира"
+     },
+     "en": "camera",
+     "ru": "камера"
+    },
+    {
+     "ar": "مَلَابِسُ",
+     "tl": {
+      "en": "malābisu",
+      "ru": "малабису"
+     },
+     "en": "clothes",
+     "ru": "одежда"
+    },
+    {
+     "ar": "حَجْزٌ",
+     "tl": {
+      "en": "ḥajzun",
+      "ru": "хаджзун"
+     },
+     "en": "reservation",
+     "ru": "бронь"
+    },
+    {
+     "ar": "غُرْفَةٌ",
+     "tl": {
+      "en": "ghurfatun",
+      "ru": "гурфатун"
+     },
+     "en": "room",
+     "ru": "комната"
+    },
+    {
+     "ar": "لَيْلَةٌ",
+     "tl": {
+      "en": "laylatun",
+      "ru": "лейлатун"
+     },
+     "en": "night",
+     "ru": "ночь"
+    },
+    {
+     "ar": "شَاطِئٌ",
+     "tl": {
+      "en": "shāṭiʾun",
+      "ru": "шатиʼун"
+     },
+     "en": "beach",
+     "ru": "пляж"
+    },
+    {
+     "ar": "أُرِيدُ أَنْ",
+     "tl": {
+      "en": "urīdu an",
+      "ru": "уриду ан"
+     },
+     "en": "I want to…",
+     "ru": "я хочу …"
+    },
+    {
+     "ar": "أَسْتَطِيعُ",
+     "tl": {
+      "en": "astaṭīʿu",
+      "ru": "астатиʿу"
+     },
+     "en": "I can",
+     "ru": "я могу"
+    },
+    {
+     "ar": "رِحْلَةٌ مُمْتِعَةٌ",
+     "tl": {
+      "en": "riḥlatun mumtiʿatun",
+      "ru": "рихлатун мумтиʿатун"
+     },
+     "en": "an enjoyable trip",
+     "ru": "приятная поездка"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Karim and Daniel plan a trip to Petra.",
+    "ru": "Карим и Дэниел планируют поездку в Петру."
+   },
+   "lines": [
+    {
+     "ar": "أُرِيدُ أَنْ أَزُورَ الْبَتْرَاءَ. هَلْ تُرِيدُ أَنْ تَأْتِيَ مَعِي؟",
+     "tl": {
+      "en": "urīdu an azūra l-batrāʾa. hal turīdu an taʾtiya maʿī?",
+      "ru": "уриду ан азура л-батраʼа. хал туриду ан таʼтия маʿи?"
+     },
+     "en": "I want to visit Petra. Do you want to come with me?",
+     "ru": "Я хочу посетить Петру. Хочешь поехать со мной?",
+     "speaker": "karim"
+    },
+    {
+     "ar": "نَعَمْ، سَأَحْجِزُ غُرْفَةً لِلَيْلَتَيْنِ.",
+     "tl": {
+      "en": "naʿam, sa-aḥjizu ghurfatan li-laylatayni.",
+      "ru": "наʿам, са-ахджизу гурфатан ли-лейлатейни."
+     },
+     "en": "Yes, I will book a room for two nights.",
+     "ru": "Да, я забронирую комнату на две ночи.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "وَأَنَا سَآخُذُ الْخَرِيطَةَ وَالْكَامِيرَا.",
+     "tl": {
+      "en": "wa-anā sa-ākhudhu l-kharīṭata wa-l-kāmīrā.",
+      "ru": "ва-ана са-ахузу л-харитата ва-л-камира."
+     },
+     "en": "And I will take the map and the camera.",
+     "ru": "А я возьму карту и камеру.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "مُمْتَاز! سَتَكُونُ رِحْلَةً مُمْتِعَةً.",
+     "tl": {
+      "en": "mumtāz! satakūnu riḥlatan mumtiʿatan.",
+      "ru": "мумтаз! сатакуну рихлатан мумтиʿатан."
+     },
+     "en": "Excellent! It will be an enjoyable trip.",
+     "ru": "Отлично! Это будет приятная поездка.",
+     "speaker": "daniel"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "أُرِيدُ أَنْ + present verb",
+      "ru": "أُرِيدُ أَنْ + настоящее"
+     },
+     "explanation": {
+      "en": "After «urīdu an» (I want to) the next verb is in the present and ends in «-a»: «urīdu an azūra» (I want to visit). It works for «astaṭīʿu an» (I can) too.",
+      "ru": "После «уриду ан» («я хочу») следующий глагол стоит в настоящем времени и заканчивается на «-а»: «уриду ан азура» («хочу посетить»). То же и с «астатиъу ан» («я могу»)."
+     },
+     "examples": [
+      {
+       "ar": "أُرِيدُ أَنْ أَتَعَلَّمَ الْعَرَبِيَّةَ.",
+       "tl": {
+        "en": "urīdu an ataʿallama l-ʿarabiyyata.",
+        "ru": "уриду ан атаʿаллама л-ʿарабийята."
+       },
+       "en": "I want to learn Arabic.",
+       "ru": "Я хочу выучить арабский."
+      },
+      {
+       "ar": "أَسْتَطِيعُ أَنْ أَكْتُبَ.",
+       "tl": {
+        "en": "astaṭīʿu an aktuba.",
+        "ru": "астатиʿу ан актуба."
+       },
+       "en": "I can write.",
+       "ru": "Я умею писать."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I want to visit Petra”?",
+      "ru": "Как сказать «я хочу посетить Петру»?"
+     },
+     "options": [
+      "أُرِيدُ أَنْ أَزُورَ الْبَتْرَاءَ",
+      "أَزُورُ أُرِيدُ الْبَتْرَاءَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «ghurfatun»?",
+      "ru": "Что такое «гурфатун»?"
+     },
+     "options": [
+      "room",
+      "map",
+      "hotel"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I will take the camera.”",
+      "ru": "Составьте: «Я возьму камеру»."
+     },
+     "words": [
+      "الْكَامِيرَا",
+      "سَآخُذُ"
+     ],
+     "answer": "سَآخُذُ الْكَامِيرَا"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the word: “I want ___ visit” (to).",
+      "ru": "Впишите слово: «Я хочу ___ посетить» («чтобы»)."
+     },
+     "answer": [
+      "أَنْ"
+     ],
+     "after": "أَزُورَ."
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "سَأُسَافِرُ الْأُسْبُوعَ الْقَادِمَ مَعَ أُسْرَتِي إِلَى الْعَقَبَةِ. سَنَحْجِزُ غُرْفَةً فِي فُنْدُقٍ قَرِيبٍ مِنَ الشَّاطِئِ. سَنَسْبَحُ وَنَأْكُلُ السَّمَكَ."
+   },
+   "tl": {
+    "en": "sa-usāfiru l-usbūʿa l-qādima maʿa usratī ilā l-ʿaqabati. sa-naḥjizu ghurfatan fī funduqin qarībin mina sh-shāṭiʾi. sa-nasbaḥu wa-naʾkulu s-samaka.",
+    "ru": "са-усафиру л-усбуʿа л-кадима маʿа усрати ила л-ʿакабати. са-нахджизу гурфатан фи фундукин карибин мина ш-шатиʼи. са-насбаху ва-наʼкулу с-самака."
+   },
+   "translation": {
+    "en": "I will travel next week with my family to Aqaba. We will book a room in a hotel near the beach. We will swim and eat fish.",
+    "ru": "На следующей неделе я поеду с семьёй в Акабу. Мы забронируем комнату в отеле рядом с пляжем. Мы будем плавать и есть рыбу."
+   },
+   "glossary": [
+    {
+     "ar": "سَمَكٌ",
+     "tl": {
+      "en": "samakun",
+      "ru": "самакун"
+     },
+     "en": "fish",
+     "ru": "рыба"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْفُنْدُقُ بَعِيدٌ مِنَ الشَّاطِئِ.",
+      "en": "The hotel is far from the beach.",
+      "ru": "Отель далеко от пляжа."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write a short plan for a trip (4–5 sentences): where, when, with whom, what you will do.",
+    "ru": "Напишите краткий план поездки (4–5 предложений): куда, когда, с кем, что будете делать."
+   },
+   "modelAnswer": "سَأُسَافِرُ إِلَى عَمَّانَ الْأُسْبُوعَ الْقَادِمَ. سَأُسَافِرُ مَعَ صَدِيقِي. سَنَزُورُ الْمَتْحَفَ. سَنَأْكُلُ فِي مَطْعَمٍ جَمِيلٍ.",
+   "selfCheckList": [
+    {
+     "en": "I used سَـ for future actions.",
+     "ru": "Я использовал(а) سَـ для будущих действий."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Prepare a 1-minute talk: “My dream trip”. Record yourself and send it to the tutor.",
+    "ru": "Подготовьте минутный рассказ «Поездка моей мечты». Запишите голос и отправьте репетитору."
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "_comment": "Seed content bundled with the app (demo mode) and uploaded to Firestore by tool/seed_firestore.mjs. List every file here.",
+  "units": [
+    "a1/unit-00/unit.json",
+    "sample/unit.json"
+  ],
+  "lessons": [
+    "a1/unit-00/lesson-01.json",
+    "sample/lesson-01.json"
+  ],
+  "cast": "cast.json"
+}

@@ -1,0 +1,383 @@
+{
+ "id": "a2-u01-c01",
+ "title": {
+  "en": "What does he look like?",
+  "ru": "Как он выглядит?",
+  "ar": "كَيْفَ يَبْدُو؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Feminine adjectives; colours",
+   "ru": "Женский род; цвета"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Think of a friend. Describe their hair and height in your language.",
+     "ru": "Подумайте о друге. Опишите его волосы и рост."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "طَوِيلٌ",
+     "tl": {
+      "en": "ṭawīlun",
+      "ru": "тауилун"
+     },
+     "en": "tall, long",
+     "ru": "высокий, длинный"
+    },
+    {
+     "ar": "قَصِيرٌ",
+     "tl": {
+      "en": "qaṣīrun",
+      "ru": "касирун"
+     },
+     "en": "short",
+     "ru": "низкий, короткий"
+    },
+    {
+     "ar": "شَعْرٌ",
+     "tl": {
+      "en": "shaʿrun",
+      "ru": "шаʿрун"
+     },
+     "en": "hair",
+     "ru": "волосы"
+    },
+    {
+     "ar": "أَسْوَدُ",
+     "tl": {
+      "en": "aswadu",
+      "ru": "асваду"
+     },
+     "en": "black",
+     "ru": "чёрный"
+    },
+    {
+     "ar": "أَشْقَرُ",
+     "tl": {
+      "en": "ashqaru",
+      "ru": "ашкару"
+     },
+     "en": "blond",
+     "ru": "светлый"
+    },
+    {
+     "ar": "عَيْنٌ",
+     "tl": {
+      "en": "ʿaynun",
+      "ru": "ʿейнун"
+     },
+     "en": "eye",
+     "ru": "глаз"
+    },
+    {
+     "ar": "جَمِيلٌ",
+     "tl": {
+      "en": "jamīlun",
+      "ru": "джамилун"
+     },
+     "en": "beautiful",
+     "ru": "красивый"
+    },
+    {
+     "ar": "شَابٌّ",
+     "tl": {
+      "en": "shābbun",
+      "ru": "шаббун"
+     },
+     "en": "young man",
+     "ru": "молодой человек"
+    },
+    {
+     "ar": "كَبِيرٌ فِي السِّنِّ",
+     "tl": {
+      "en": "kabīrun fī s-sinni",
+      "ru": "кабирун фи с-синни"
+     },
+     "en": "elderly",
+     "ru": "пожилой"
+    },
+    {
+     "ar": "نَحِيفٌ",
+     "tl": {
+      "en": "naḥīfun",
+      "ru": "нахифун"
+     },
+     "en": "slim",
+     "ru": "худой"
+    },
+    {
+     "ar": "وَجْهٌ",
+     "tl": {
+      "en": "wajhun",
+      "ru": "ваджхун"
+     },
+     "en": "face",
+     "ru": "лицо"
+    },
+    {
+     "ar": "لِحْيَةٌ",
+     "tl": {
+      "en": "liḥyatun",
+      "ru": "лихятун"
+     },
+     "en": "beard",
+     "ru": "борода"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna asks Layla about the new bookseller.",
+    "ru": "Анна спрашивает Лейлу о новом продавце."
+   },
+   "lines": [
+    {
+     "ar": "كَيْفَ يَبْدُو الْبَائِعُ الْجَدِيدُ؟",
+     "tl": {
+      "en": "kayfa yabdū l-bāʾiʿu l-jadīdu?",
+      "ru": "кейфа ябду л-баʼиʿу л-джадиду?"
+     },
+     "en": "What does the new seller look like?",
+     "ru": "Как выглядит новый продавец?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "هُوَ طَوِيلٌ وَنَحِيفٌ، وَشَعْرُهُ أَسْوَدُ.",
+     "tl": {
+      "en": "huwa ṭawīlun wa-naḥīfun, wa-shaʿruhu aswadu.",
+      "ru": "хува тауилун ва-нахифун, ва-шаʿруху асваду."
+     },
+     "en": "He is tall and slim, and his hair is black.",
+     "ru": "Он высокий и худой, волосы чёрные.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "وَهَلْ عِنْدَهُ لِحْيَةٌ؟",
+     "tl": {
+      "en": "wa-hal ʿindahu liḥyatun?",
+      "ru": "ва-хал ʿиндаху лихятун?"
+     },
+     "en": "And does he have a beard?",
+     "ru": "А борода у него есть?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "نَعَمْ، لِحْيَةٌ قَصِيرَةٌ.",
+     "tl": {
+      "en": "naʿam, liḥyatun qaṣīratun.",
+      "ru": "наʿам, лихятун касиратун."
+     },
+     "en": "Yes, a short beard.",
+     "ru": "Да, короткая борода.",
+     "speaker": "layla"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Feminine adjectives: add ـَة",
+      "ru": "Женский род: добавьте ـَة"
+     },
+     "explanation": {
+      "en": "A feminine noun needs a feminine adjective: add «-a(tun)». «walad ṭawīl» (a tall boy), «bint ṭawīla» (a tall girl). Colours change shape: «aswad» (m) → «sawdāʾ» (f), «ashqar» → «shaqrāʾ».",
+      "ru": "Женское слово требует женского прилагательного: добавьте «-а(тун)». «Валад тавиль» (высокий мальчик), «бинт тавиля» (высокая девочка). Цвета меняют форму: «асвад» (м) → «саудаʾ» (ж), «ашкар» → «шакраʾ»."
+     },
+     "table": [
+      [
+       {
+        "en": "Masculine",
+        "ru": "Мужской",
+        "ar": "مُذَكَّر"
+       },
+       {
+        "en": "Feminine",
+        "ru": "Женский",
+        "ar": "مُؤَنَّث"
+       }
+      ],
+      [
+       "طَوِيلٌ",
+       "طَوِيلَةٌ"
+      ],
+      [
+       "جَمِيلٌ",
+       "جَمِيلَةٌ"
+      ],
+      [
+       "أَسْوَدُ",
+       "سَوْدَاءُ"
+      ],
+      [
+       "أَشْقَرُ",
+       "شَقْرَاءُ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "الْبِنْتُ طَوِيلَةٌ.",
+       "tl": {
+        "en": "al-bintu ṭawīlatun.",
+        "ru": "ал-бинту тауилатун."
+       },
+       "en": "The girl is tall.",
+       "ru": "Девочка высокая."
+      },
+      {
+       "ar": "شَعْرُهَا أَشْقَرُ.",
+       "tl": {
+        "en": "shaʿruhā ashqaru.",
+        "ru": "шаʿруха ашкару."
+       },
+       "en": "Her hair is blond.",
+       "ru": "Её волосы светлые."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Feminine of «ṭawīlun»?",
+      "ru": "Женская форма от «тавилун»?"
+     },
+     "options": [
+      "طَوِيلَةٌ",
+      "طُولٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the right adjective (beautiful).",
+      "ru": "Выберите (красивая).",
+      "ar": "الْبِنْتُ ___."
+     },
+     "options": [
+      "جَمِيلَةٌ",
+      "جَمِيلٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “He is tall and slim.”",
+      "ru": "Составьте: «Он высокий и худой»."
+     },
+     "words": [
+      "وَنَحِيفٌ",
+      "طَوِيلٌ",
+      "هُوَ"
+     ],
+     "answer": "هُوَ طَوِيلٌ وَنَحِيفٌ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«aswad» (black) is the masculine form.",
+      "en": "«aswad» is the masculine form.",
+      "ru": "«асвад» — мужская форма."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "أُخْتِي طَوِيلَةٌ وَجَمِيلَةٌ. شَعْرُهَا طَوِيلٌ وَأَسْوَدُ، وَعَيْنَاهَا كَبِيرَتَانِ. أَخِي قَصِيرٌ وَعِنْدَهُ لِحْيَةٌ."
+   },
+   "tl": {
+    "en": "ukhtī ṭawīlatun wa-jamīlatun. shaʿruhā ṭawīlun wa-aswadu, wa-ʿaynāhā kabīratāni. akhī qaṣīrun wa-ʿindahu liḥyatun.",
+    "ru": "ухти тауилатун ва-джамилатун. шаʿруха тауилун ва-асваду, ва-ʿейнаха кабиратани. ахи касирун ва-ʿиндаху лихятун."
+   },
+   "translation": {
+    "en": "My sister is tall and beautiful. Her hair is long and black, and her eyes are big. My brother is short and has a beard.",
+    "ru": "Моя сестра высокая и красивая. Её волосы длинные и чёрные, глаза большие. Мой брат невысокий, у него борода."
+   },
+   "glossary": [
+    {
+     "ar": "عَيْنَاهَا",
+     "tl": {
+      "en": "ʿaynāhā",
+      "ru": "ʿейнаха"
+     },
+     "en": "her (two) eyes",
+     "ru": "её глаза"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "أَخُوهَا طَوِيلٌ.",
+      "en": "Her brother is tall.",
+      "ru": "Её брат высокий."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Describe three people you know (family, friend, teacher): four adjectives each.",
+    "ru": "Опишите трёх знакомых людей (семья, друг, учитель): по четыре прилагательных."
+   }
+  }
+ ]
+}

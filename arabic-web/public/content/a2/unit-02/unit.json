@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "At home",
+  "ru": "Дома",
+  "ar": "فِي الْبَيْتِ"
+ },
+ "summary": {
+  "en": "Rooms and furniture, the dual, comparing things and house rules.",
+  "ru": "Комнаты и мебель, двойственное число, сравнение и правила дома."
+ },
+ "canDo": [
+  {
+   "en": "I can describe my home and its rooms.",
+   "ru": "Я умею описать свой дом и комнаты."
+  },
+  {
+   "en": "I can use the dual for two things.",
+   "ru": "Я умею использовать двойственное число для двух предметов."
+  },
+  {
+   "en": "I can compare two things.",
+   "ru": "Я умею сравнивать два предмета."
+  }
+ ]
+}

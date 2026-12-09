@@ -1,0 +1,569 @@
+{
+ "id": "a1-u04-c02",
+ "title": {
+  "en": "I have…",
+  "ru": "У меня есть…",
+  "ar": "عِنْدِي…"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "عِنْدَ for “have”",
+   "ru": "عِنْدَ — «иметь»"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What do you have in your bag right now? Say it in your language: “I have a …”.",
+     "ru": "Что у вас сейчас в сумке? Скажите: «У меня есть …»."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "عِنْدِي",
+     "tl": {
+      "en": "ʿindī",
+      "ru": "ʿинди"
+     },
+     "en": "I have",
+     "ru": "у меня есть"
+    },
+    {
+     "ar": "عِنْدَكَ",
+     "tl": {
+      "en": "ʿindaka",
+      "ru": "ʿиндака"
+     },
+     "en": "you have (m)",
+     "ru": "у тебя есть (м)"
+    },
+    {
+     "ar": "عِنْدَكِ",
+     "tl": {
+      "en": "ʿindaki",
+      "ru": "ʿиндаки"
+     },
+     "en": "you have (f)",
+     "ru": "у тебя есть (ж)"
+    },
+    {
+     "ar": "عِنْدَهُ",
+     "tl": {
+      "en": "ʿindahu",
+      "ru": "ʿиндаху"
+     },
+     "en": "he has",
+     "ru": "у него есть"
+    },
+    {
+     "ar": "عِنْدَهَا",
+     "tl": {
+      "en": "ʿindahā",
+      "ru": "ʿиндаха"
+     },
+     "en": "she has",
+     "ru": "у неё есть"
+    },
+    {
+     "ar": "لَيْسَ عِنْدِي",
+     "tl": {
+      "en": "laysa ʿindī",
+      "ru": "лейса ʿинди"
+     },
+     "en": "I do not have",
+     "ru": "у меня нет"
+    },
+    {
+     "ar": "كَثِيرٌ",
+     "tl": {
+      "en": "kathīrun",
+      "ru": "касирун"
+     },
+     "en": "many, a lot",
+     "ru": "много"
+    },
+    {
+     "ar": "قَلِيلٌ",
+     "tl": {
+      "en": "qalīlun",
+      "ru": "калилун"
+     },
+     "en": "a little, few",
+     "ru": "мало"
+    },
+    {
+     "ar": "فَقَطْ",
+     "tl": {
+      "en": "faqaṭ",
+      "ru": "факат"
+     },
+     "en": "only",
+     "ru": "только"
+    },
+    {
+     "ar": "أَيْضًا",
+     "tl": {
+      "en": "ayḍan",
+      "ru": "ейдан"
+     },
+     "en": "also",
+     "ru": "тоже"
+    },
+    {
+     "ar": "كُتُبٌ",
+     "tl": {
+      "en": "kutubun",
+      "ru": "кутубун"
+     },
+     "en": "books",
+     "ru": "книги"
+    },
+    {
+     "ar": "أَقْلَامٌ",
+     "tl": {
+      "en": "aqlāmun",
+      "ru": "акламун"
+     },
+     "en": "pens",
+     "ru": "ручки"
+    },
+    {
+     "ar": "عَرَبِيٌّ",
+     "tl": {
+      "en": "ʿarabiyyun",
+      "ru": "ʿарабийюн"
+     },
+     "en": "Arabic (m)",
+     "ru": "арабский"
+    },
+    {
+     "ar": "عَرَبِيَّةٌ",
+     "tl": {
+      "en": "ʿarabiyyatun",
+      "ru": "ʿарабийятун"
+     },
+     "en": "Arabic (f)",
+     "ru": "арабская"
+    },
+    {
+     "ar": "وَقْتٌ",
+     "tl": {
+      "en": "waqtun",
+      "ru": "вактун"
+     },
+     "en": "time",
+     "ru": "время"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna asks Layla about Arabic books for learners.",
+    "ru": "Анна спрашивает Лейлу об арабских книгах для учеников."
+   },
+   "lines": [
+    {
+     "ar": "هَلْ عِنْدَكِ كُتُبٌ عَرَبِيَّةٌ يَا لَيْلَى؟",
+     "tl": {
+      "en": "hal ʿindaki kutubun ʿarabiyyatun yā laylā?",
+      "ru": "хал ʿиндаки кутубун ʿарабийятун я лейла?"
+     },
+     "en": "Do you have Arabic books, Layla?",
+     "ru": "У вас есть арабские книги, Лейла?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "نَعَمْ، عِنْدِي كُتُبٌ كَثِيرَةٌ.",
+     "tl": {
+      "en": "naʿam, ʿindī kutubun kathīratun.",
+      "ru": "наʿам, ʿинди кутубун касиратун."
+     },
+     "en": "Yes, I have many books.",
+     "ru": "Да, у меня много книг.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "وَهَلْ عِنْدَكِ قَامُوسٌ؟",
+     "tl": {
+      "en": "wa-hal ʿindaki qāmūsun?",
+      "ru": "ва-хал ʿиндаки камусун?"
+     },
+     "en": "And do you have a dictionary?",
+     "ru": "А словарь у вас есть?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "لَا، لَيْسَ عِنْدِي قَامُوسٌ الْآنَ. عِنْدَ كَرِيم قَامُوسٌ.",
+     "tl": {
+      "en": "lā, laysa ʿindī qāmūsun al-āna. ʿinda karīmin qāmūsun.",
+      "ru": "ла, лейса ʿинди камусун ал-ана. ʿинда каримин камусун."
+     },
+     "en": "No, I do not have a dictionary now. Karim has a dictionary.",
+     "ru": "Нет, сейчас у меня нет словаря. Словарь есть у Карима.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "هَلْ عِنْدَهُ وَقْتٌ؟",
+     "tl": {
+      "en": "hal ʿindahu waqtun?",
+      "ru": "хал ʿиндаху вактун?"
+     },
+     "en": "Does he have time?",
+     "ru": "У него есть время?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "نَعَمْ، عِنْدَهُ وَقْتٌ قَلِيلٌ فَقَطْ.",
+     "tl": {
+      "en": "naʿam, ʿindahu waqtun qalīlun faqaṭ.",
+      "ru": "наʿам, ʿиндаху вактун калилун факат."
+     },
+     "en": "Yes, he has only a little time.",
+     "ru": "Да, у него совсем мало времени.",
+     "speaker": "layla"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "“Have” = عِنْدَ + ending",
+      "ru": "«Иметь» = عِنْدَ + окончание"
+     },
+     "explanation": {
+      "en": "Arabic has no verb “to have” in the present. It says “at me there is …”: «ʿindī kitābun» (I have a book). The endings are the same as for “my / your / his / her”: «ʿindī, ʿindaka, ʿindaki, ʿindahu, ʿindahā». The thing you have comes after, with its normal ending (not -an).",
+      "ru": "В настоящем времени нет глагола «иметь». Говорят «у меня есть …»: «инди китабун» (у меня есть книга). Окончания те же, что и в «мой / твой / его / её»: «инди, индака, индаки, индаху, индаха». Предмет стоит после, в обычной форме (не «-ан»)."
+     },
+     "table": [
+      [
+       {
+        "en": "Who",
+        "ru": "Кто",
+        "ar": "مَنْ"
+       },
+       {
+        "en": "Has",
+        "ru": "Имеет",
+        "ar": "عِنْدَ"
+       }
+      ],
+      [
+       {
+        "en": "I",
+        "ru": "я"
+       },
+       "عِنْدِي"
+      ],
+      [
+       {
+        "en": "you (m)",
+        "ru": "ты (м)"
+       },
+       "عِنْدَكَ"
+      ],
+      [
+       {
+        "en": "you (f)",
+        "ru": "ты (ж)"
+       },
+       "عِنْدَكِ"
+      ],
+      [
+       {
+        "en": "he",
+        "ru": "он"
+       },
+       "عِنْدَهُ"
+      ],
+      [
+       {
+        "en": "she",
+        "ru": "она"
+       },
+       "عِنْدَهَا"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "عِنْدِي قَلَمٌ.",
+       "tl": {
+        "en": "ʿindī qalamun.",
+        "ru": "ʿинди каламун."
+       },
+       "en": "I have a pen.",
+       "ru": "У меня есть ручка."
+      },
+      {
+       "ar": "لَيْسَ عِنْدَهَا سَيَّارَةٌ.",
+       "tl": {
+        "en": "laysa ʿindahā sayyāratun.",
+        "ru": "лейса ʿиндаха сейяратун."
+       },
+       "en": "She does not have a car.",
+       "ru": "У неё нет машины."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Questions and “do not have”",
+      "ru": "Вопросы и «нет»"
+     },
+     "explanation": {
+      "en": "Questions start with «hal»: «hal ʿindaka waqtun?». To say “I do not have”, put «laysa» in front: «laysa ʿindī waqtun». The name of a person works too: «ʿinda karīmin qāmūsun».",
+      "ru": "Вопрос начинается с «халь»: «халь индака вактун?». Чтобы сказать «у меня нет», поставьте «лейса» перед: «лейса инди вактун». Можно назвать человека: «инда Каримин камусун»."
+     },
+     "examples": [
+      {
+       "ar": "هَلْ عِنْدَكَ وَقْتٌ؟",
+       "tl": {
+        "en": "hal ʿindaka waqtun?",
+        "ru": "хал ʿиндака вактун?"
+       },
+       "en": "Do you have time? (to a man)",
+       "ru": "У тебя есть время?"
+      },
+      {
+       "ar": "لَيْسَ عِنْدِي وَقْتٌ.",
+       "tl": {
+        "en": "laysa ʿindī waqtun.",
+        "ru": "лейса ʿинди вактун."
+       },
+       "en": "I do not have time.",
+       "ru": "У меня нет времени."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I have a book”?",
+      "ru": "Как сказать «у меня есть книга»?"
+     },
+     "options": [
+      "عِنْدِي كِتَابٌ",
+      "عِنْدَكَ كِتَابٌ",
+      "عِنْدَهَا كِتَابٌ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “she has a car”?",
+      "ru": "Как сказать «у неё есть машина»?"
+     },
+     "options": [
+      "عِنْدَهُ سَيَّارَةٌ",
+      "عِنْدَهَا سَيَّارَةٌ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the answer (no, you do not).",
+      "ru": "Выберите ответ (нет).",
+      "ar": "هَلْ عِنْدَكِ قَلَمٌ؟"
+     },
+     "options": [
+      "نَعَمْ، عِنْدِي قَلَمٌ.",
+      "لَا، لَيْسَ عِنْدِي قَلَمٌ."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “Karim has a dictionary.”",
+      "ru": "Составьте: «У Карима есть словарь»."
+     },
+     "words": [
+      "قَامُوسٌ",
+      "كَرِيمٍ",
+      "عِنْدَ"
+     ],
+     "answer": "عِنْدَ كَرِيمٍ قَامُوسٌ"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the missing word: “___ ʿindī waqtun” (I do not have time).",
+      "ru": "Впишите слово: «___ инди вактун» (у меня нет времени)."
+     },
+     "answer": [
+      "لَيْسَ"
+     ],
+     "after": "عِنْدِي وَقْتٌ."
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "عِنْدَ لَيْلَى كُتُبٌ كَثِيرَةٌ.",
+      "en": "Layla has many books.",
+      "ru": "У Лейлы много книг."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "عِنْدِي أُخْتٌ وَأَخٌ. عِنْدَ أُخْتِي سَيَّارَةٌ صَغِيرَةٌ. وَلَيْسَ عِنْدَ أَخِي سَيَّارَةٌ. عِنْدَنَا بَيْتٌ كَبِيرٌ."
+   },
+   "tl": {
+    "en": "ʿindī ukhtun wa-akhun. ʿinda ukhtī sayyāratun ṣaghīratun. wa-laysa ʿinda akhī sayyāratun. ʿindanā baytun kabīrun.",
+    "ru": "ʿинди ухтун ва-ахун. ʿинда ухти сейяратун сагиратун. ва-лейса ʿинда ахи сейяратун. ʿиндана бейтун кабирун."
+   },
+   "translation": {
+    "en": "I have a sister and a brother. My sister has a small car. And my brother does not have a car. We have a big house.",
+    "ru": "У меня есть сестра и брат. У моей сестры маленькая машина. А у моего брата машины нет. У нас большой дом."
+   },
+   "glossary": [
+    {
+     "ar": "عِنْدَنَا",
+     "tl": {
+      "en": "ʿindanā",
+      "ru": "ʿиндана"
+     },
+     "en": "we have",
+     "ru": "у нас есть"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "عِنْدَ الْأَخِ سَيَّارَةٌ.",
+      "en": "The brother has a car.",
+      "ru": "У брата есть машина."
+     },
+     "answer": false
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "عِنْدَهُمْ بَيْتٌ كَبِيرٌ.",
+      "en": "They have a big house.",
+      "ru": "У них большой дом."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Do you have…?",
+      "ru": "У тебя есть…?",
+      "ar": "هَلْ عِنْدَكَ؟"
+     },
+     "transcript": {
+      "ar": "هَلْ عِنْدَكَ قَلَمٌ؟ نَعَمْ، عِنْدِي قَلَمَانِ. وَهَلْ عِنْدَكَ دَفْتَرٌ؟ لَا، لَيْسَ عِنْدِي دَفْتَرٌ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "What does he not have?",
+        "ru": "Чего у него нет?"
+       },
+       "options": [
+        "a pen",
+        "a notebook"
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write four sentences: two things you have and two things you do not have.",
+    "ru": "Напишите четыре предложения: две вещи, которые у вас есть, и две, которых нет."
+   },
+   "modelAnswer": "عِنْدِي كِتَابٌ. عِنْدِي هَاتِفٌ. لَيْسَ عِنْدِي سَيَّارَةٌ. لَيْسَ عِنْدِي قَامُوسٌ.",
+   "selfCheckList": [
+    {
+     "en": "I used عِنْدِي for “I have”.",
+     "ru": "Я использовал(а) عِنْدِي."
+    },
+    {
+     "en": "I used لَيْسَ for “do not have”.",
+     "ru": "Я использовал(а) لَيْسَ для «нет»."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Interview a friend: ask five «hal ʿindaka / ʿindaki …?» questions and write the answers in Arabic.",
+    "ru": "Возьмите интервью у друга: пять вопросов «халь индака / индаки …?» и запишите ответы по-арабски."
+   }
+  }
+ ]
+}

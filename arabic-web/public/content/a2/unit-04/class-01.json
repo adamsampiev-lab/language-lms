@@ -1,0 +1,374 @@
+{
+ "id": "a2-u04-c01",
+ "title": {
+  "en": "The menu",
+  "ru": "Меню",
+  "ar": "قَائِمَةُ الطَّعَامِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "مِنْ",
+   "ru": "مِنْ"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What is your favourite dish? Describe it in your language.",
+     "ru": "Какое ваше любимое блюдо? Опишите его."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "قَائِمَةُ الطَّعَامِ",
+     "tl": {
+      "en": "qāʾimatu ṭ-ṭaʿāmi",
+      "ru": "каʼимату т-таʿами"
+     },
+     "en": "menu",
+     "ru": "меню"
+    },
+    {
+     "ar": "طَبَقٌ",
+     "tl": {
+      "en": "ṭabaqun",
+      "ru": "табакун"
+     },
+     "en": "dish, plate",
+     "ru": "блюдо, тарелка"
+    },
+    {
+     "ar": "شُورْبَةٌ",
+     "tl": {
+      "en": "shūrbatun",
+      "ru": "шурбатун"
+     },
+     "en": "soup",
+     "ru": "суп"
+    },
+    {
+     "ar": "سَلَطَةٌ",
+     "tl": {
+      "en": "salaṭatun",
+      "ru": "салататун"
+     },
+     "en": "salad",
+     "ru": "салат"
+    },
+    {
+     "ar": "أَرُزٌّ",
+     "tl": {
+      "en": "aruzzun",
+      "ru": "аруззун"
+     },
+     "en": "rice",
+     "ru": "рис"
+    },
+    {
+     "ar": "لَحْمٌ",
+     "tl": {
+      "en": "laḥmun",
+      "ru": "лахмун"
+     },
+     "en": "meat",
+     "ru": "мясо"
+    },
+    {
+     "ar": "دَجَاجٌ",
+     "tl": {
+      "en": "dajājun",
+      "ru": "даджаджун"
+     },
+     "en": "chicken",
+     "ru": "курица"
+    },
+    {
+     "ar": "سَمَكٌ",
+     "tl": {
+      "en": "samakun",
+      "ru": "самакун"
+     },
+     "en": "fish",
+     "ru": "рыба"
+    },
+    {
+     "ar": "خُضَارٌ",
+     "tl": {
+      "en": "khuḍārun",
+      "ru": "хударун"
+     },
+     "en": "vegetables",
+     "ru": "овощи"
+    },
+    {
+     "ar": "حَلَوِيَّاتٌ",
+     "tl": {
+      "en": "ḥalawiyyātun",
+      "ru": "халауийятун"
+     },
+     "en": "sweets, desserts",
+     "ru": "сладости"
+    },
+    {
+     "ar": "مَاءٌ",
+     "tl": {
+      "en": "māʾun",
+      "ru": "маʼун"
+     },
+     "en": "water",
+     "ru": "вода"
+    },
+    {
+     "ar": "اَلْحِسَابُ",
+     "tl": {
+      "en": "al-ḥisābu",
+      "ru": "ал-хисабу"
+     },
+     "en": "the bill",
+     "ru": "счёт"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna and Daniel order lunch.",
+    "ru": "Анна и Дэниел заказывают обед."
+   },
+   "lines": [
+    {
+     "ar": "تَفَضَّلُوا. هٰذِهِ قَائِمَةُ الطَّعَامِ.",
+     "tl": {
+      "en": "tafaḍḍalū. hādhihi qāʾimatu ṭ-ṭaʿāmi.",
+      "ru": "тафаддалу. хазихи каʼимату т-таʿами."
+     },
+     "en": "Please. This is the menu.",
+     "ru": "Прошу вас. Вот меню.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "أُرِيدُ شُورْبَةً وَسَلَطَةً. وَمَاذَا عِنْدَكُمْ مِنَ الدَّجَاجِ؟",
+     "tl": {
+      "en": "urīdu shūrbatan wa-salaṭatan. wa-mādhā ʿindakum mina d-dajāji?",
+      "ru": "уриду шурбатан ва-салататан. ва-маза ʿиндакум мина д-даджаджи?"
+     },
+     "en": "I want soup and salad. And what do you have with chicken?",
+     "ru": "Я хочу суп и салат. А что у вас есть из курицы?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "أَنَا آكُلُ أَرُزًّا وَسَمَكًا.",
+     "tl": {
+      "en": "anā ākulu aruzzan wa-samakan.",
+      "ru": "ана акулу аруззан ва-самакан."
+     },
+     "en": "I will eat rice and fish.",
+     "ru": "Я буду есть рис и рыбу.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "وَمَاذَا تَشْرَبَانِ؟",
+     "tl": {
+      "en": "wa-mādhā tashrabāni?",
+      "ru": "ва-маза ташрабани?"
+     },
+     "en": "And what will you (two) drink?",
+     "ru": "А что вы (двое) будете пить?",
+     "speaker": "karim"
+    },
+    {
+     "ar": "مَاءً مِنْ فَضْلِكَ. وَبَعْدَ ذٰلِكَ الْحِسَابَ.",
+     "tl": {
+      "en": "māʾan min faḍlika. wa-baʿda dhālika l-ḥisāba.",
+      "ru": "маʼан мин фадлика. ва-баʿда залика л-хисаба."
+     },
+     "en": "Water please. And afterwards the bill.",
+     "ru": "Воду, пожалуйста. А потом счёт.",
+     "speaker": "anna"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "مِنْ = from, of, some of",
+      "ru": "مِنْ = из, от, часть"
+     },
+     "explanation": {
+      "en": "«Min» introduces the group you choose from: «ʿindanā min al-ḥalawiyyāti …» (we have, from the sweets …). It takes «-i» after it. Also it is used to say where you are from: «anā min rūsiyā».",
+      "ru": "«Мин» вводит группу, из которой выбирают: «индана мин аль-халавийяти …» (у нас из сладостей …). После него — «-и». Также «я из …»: «ана мин русия»."
+     },
+     "examples": [
+      {
+       "ar": "خُذْ مِنَ الْأَرُزِّ.",
+       "tl": {
+        "en": "khudh mina l-aruzzi.",
+        "ru": "хуз мина л-аруззи."
+       },
+       "en": "Take some rice.",
+       "ru": "Возьми немного риса."
+      },
+      {
+       "ar": "هُوَ مِنَ الْأُرْدُنِّ.",
+       "tl": {
+        "en": "huwa mina l-urdunni.",
+        "ru": "хува мина л-урдунни."
+       },
+       "en": "He is from Jordan.",
+       "ru": "Он из Иордании."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «dajājun»?",
+      "ru": "Что такое «даджаджун»?"
+     },
+     "options": [
+      "chicken",
+      "fish",
+      "rice"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you ask for the bill?",
+      "ru": "Как попросить счёт?"
+     },
+     "options": [
+      "اَلْحِسَابَ مِنْ فَضْلِكَ",
+      "قَائِمَةَ الْحِسَابِ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I want soup and salad.”",
+      "ru": "Составьте: «Хочу суп и салат»."
+     },
+     "words": [
+      "وَسَلَطَةً",
+      "شُورْبَةً",
+      "أُرِيدُ"
+     ],
+     "answer": "أُرِيدُ شُورْبَةً وَسَلَطَةً"
+    }
+   ]
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Game",
+    "ru": "Игра",
+    "ar": "لُعْبَة"
+   },
+   "pairs": [
+    [
+     "soup",
+     "شُورْبَةٌ"
+    ],
+    [
+     "rice",
+     "أَرُزٌّ"
+    ],
+    [
+     "meat",
+     "لَحْمٌ"
+    ],
+    [
+     "fish",
+     "سَمَكٌ"
+    ]
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "The order",
+      "ru": "Заказ",
+      "ar": "الطَّلَبُ"
+     },
+     "transcript": {
+      "ar": "أُرِيدُ دَجَاجًا وَأَرُزًّا وَسَلَطَةً. وَمَاءً بَارِدًا مِنْ فَضْلِكَ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "What does he drink?",
+        "ru": "Что он пьёт?"
+       },
+       "options": [
+        "cold water",
+        "tea",
+        "juice"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write your restaurant order and what you pay: starter, main course, drink, dessert.",
+    "ru": "Напишите свой заказ в ресторане: закуска, горячее, напиток, десерт."
+   }
+  }
+ ]
+}

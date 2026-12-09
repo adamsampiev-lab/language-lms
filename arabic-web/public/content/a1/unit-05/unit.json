@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "Around the city",
+  "ru": "По городу",
+  "ar": "فِي الْمَدِينَةِ"
+ },
+ "summary": {
+  "en": "Places, asking where something is, prepositions, directions and transport.",
+  "ru": "Места, вопрос «где», предлоги, направления и транспорт."
+ },
+ "canDo": [
+  {
+   "en": "I can name places in a city.",
+   "ru": "Я умею назвать места в городе."
+  },
+  {
+   "en": "I can ask where something is and understand the answer.",
+   "ru": "Я умею спросить, где что находится, и понять ответ."
+  },
+  {
+   "en": "I can ask for and follow simple directions.",
+   "ru": "Я умею спросить дорогу и понять простые указания."
+  }
+ ]
+}

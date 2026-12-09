@@ -1,0 +1,348 @@
+{
+ "id": "a2-u05-c02",
+ "title": {
+  "en": "At the doctor’s",
+  "ru": "У врача",
+  "ar": "عِنْدَ الطَّبِيبِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Commands",
+   "ru": "Повелительное наклонение"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "When did you last visit a doctor? What was the reason?",
+     "ru": "Когда вы в последний раз были у врача? По какой причине?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "طَبِيبٌ",
+     "tl": {
+      "en": "ṭabībun",
+      "ru": "табибун"
+     },
+     "en": "karim",
+     "ru": "врач"
+    },
+    {
+     "ar": "مَرِيضٌ",
+     "tl": {
+      "en": "marīḍun",
+      "ru": "маридун"
+     },
+     "en": "ill",
+     "ru": "больной"
+    },
+    {
+     "ar": "زُكَامٌ",
+     "tl": {
+      "en": "zukāmun",
+      "ru": "зукамун"
+     },
+     "en": "cold",
+     "ru": "простуда"
+    },
+    {
+     "ar": "سُعَالٌ",
+     "tl": {
+      "en": "suʿālun",
+      "ru": "суʿалун"
+     },
+     "en": "cough",
+     "ru": "кашель"
+    },
+    {
+     "ar": "حُمَّى",
+     "tl": {
+      "en": "ḥummā",
+      "ru": "хумма"
+     },
+     "en": "fever",
+     "ru": "температура"
+    },
+    {
+     "ar": "دَوَاءٌ",
+     "tl": {
+      "en": "dawāʾun",
+      "ru": "дауаʼун"
+     },
+     "en": "medicine",
+     "ru": "лекарство"
+    },
+    {
+     "ar": "وَصْفَةٌ",
+     "tl": {
+      "en": "waṣfatun",
+      "ru": "васфатун"
+     },
+     "en": "prescription",
+     "ru": "рецепт"
+    },
+    {
+     "ar": "مَوْعِدٌ",
+     "tl": {
+      "en": "mawʿidun",
+      "ru": "мауʿидун"
+     },
+     "en": "appointment",
+     "ru": "приём, встреча"
+    },
+    {
+     "ar": "مُنْذُ",
+     "tl": {
+      "en": "mundhu",
+      "ru": "мунзу"
+     },
+     "en": "for, since",
+     "ru": "уже, с"
+    },
+    {
+     "ar": "يَوْمَيْنِ",
+     "tl": {
+      "en": "yawmayni",
+      "ru": "яумейни"
+     },
+     "en": "two days",
+     "ru": "два дня"
+    },
+    {
+     "ar": "أَشْعُرُ بِ",
+     "tl": {
+      "en": "ashʿuru bi",
+      "ru": "ашʿуру би"
+     },
+     "en": "I feel",
+     "ru": "я чувствую"
+    },
+    {
+     "ar": "تَعْبَانُ",
+     "tl": {
+      "en": "taʿbānu",
+      "ru": "таʿбану"
+     },
+     "en": "tired, unwell",
+     "ru": "уставший"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel visits a doctor.",
+    "ru": "Дэниел у врача."
+   },
+   "lines": [
+    {
+     "ar": "مَا الْمُشْكِلَةُ؟",
+     "tl": {
+      "en": "mā l-mushkilatu?",
+      "ru": "ма л-мушкилату?"
+     },
+     "en": "What is the problem?",
+     "ru": "В чём проблема?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "عِنْدِي سُعَالٌ وَحُمَّى مُنْذُ يَوْمَيْنِ.",
+     "tl": {
+      "en": "ʿindī suʿālun wa-ḥummā mundhu yawmayni.",
+      "ru": "ʿинди суʿалун ва-хумма мунзу яумейни."
+     },
+     "en": "I have had a cough and fever for two days.",
+     "ru": "У меня кашель и температура уже два дня.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "سَأَكْتُبُ لَكَ وَصْفَةً. اِشْرَبْ مَاءً كَثِيرًا.",
+     "tl": {
+      "en": "sa-aktubu laka waṣfatan. ishrab māʾan kathīran.",
+      "ru": "са-актубу лака васфатан. ишраб маʼан касиран."
+     },
+     "en": "I will write you a prescription. Drink a lot of water.",
+     "ru": "Я выпишу вам рецепт. Пейте много воды.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "شُكْرًا يَا دُكْتُور. مَتَى أَعُودُ؟",
+     "tl": {
+      "en": "shukran yā duktūr. matā aʿūdu?",
+      "ru": "шукран я дуктур. мата аʿуду?"
+     },
+     "en": "Thank you, doctor. When shall I come back?",
+     "ru": "Спасибо, доктор. Когда прийти снова?",
+     "speaker": "daniel"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Commands: advice to a man and to a woman",
+      "ru": "Повелительное наклонение: совет мужчине и женщине"
+     },
+     "explanation": {
+      "en": "The command comes from the present «tashrabu» (you drink): drop «ta-» → «ishrab» (drink!). Feminine adds «-ī»: «ishrabī». Negative: «lā tashrab» (do not drink). Example: «ishrab māʾan» (drink water), «lā taʾkul kathīran» (do not eat a lot).",
+      "ru": "Команда образуется от «ташрабу» («ты пьёшь»): без «та-» получаем «ишраб» («пей!»). Женский род — «ишраби». Запрет: «ля ташраб». Пример: «ишраб маʾан» («пей воду»), «ля таʾкуль касиран» («не ешь много»)."
+     },
+     "examples": [
+      {
+       "ar": "اِشْرَبْ مَاءً.",
+       "tl": {
+        "en": "ishrab māʾan.",
+        "ru": "ишраб маʼан."
+       },
+       "en": "Drink water. (to a man)",
+       "ru": "Пей воду. (мужчине)"
+      },
+      {
+       "ar": "لَا تَأْكُلِي كَثِيرًا.",
+       "tl": {
+        "en": "lā taʾkulī kathīran.",
+        "ru": "ла таʼкули касиран."
+       },
+       "en": "Do not eat a lot. (to a woman)",
+       "ru": "Не ешь много. (женщине)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “Drink water!” to a woman?",
+      "ru": "Как сказать «Пей воду!» женщине?"
+     },
+     "options": [
+      "اِشْرَبِي مَاءً",
+      "اِشْرَبْ مَاءً"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «dawāʾun»?",
+      "ru": "Что такое «даваʾун»?"
+     },
+     "options": [
+      "medicine",
+      "karim",
+      "fever"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I have a cough and a fever.”",
+      "ru": "Составьте: «У меня кашель и температура»."
+     },
+     "words": [
+      "وَحُمَّى",
+      "سُعَالٌ",
+      "عِنْدِي"
+     ],
+     "answer": "عِنْدِي سُعَالٌ وَحُمَّى"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«lā tashrab» means “do not drink”.",
+      "en": "«lā tashrab» means “do not drink”.",
+      "ru": "«ля ташраб» — «не пей»."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Speaking",
+    "ru": "Говорение",
+    "ar": "مُحَادَثَة"
+   },
+   "task": {
+    "en": "Play the patient. Describe your problem aloud.",
+    "ru": "Сыграйте пациента. Опишите проблему вслух."
+   },
+   "turns": [
+    {
+     "ar": "مَا الْمُشْكِلَةُ؟",
+     "tl": {
+      "en": "mā l-mushkilatu?",
+      "ru": "ма л-мушкилату?"
+     },
+     "en": "What is the problem?",
+     "ru": "В чём проблема?",
+     "speaker": "layla",
+     "modelAnswer": "عِنْدِي سُعَالٌ مُنْذُ يَوْمَيْنِ."
+    },
+    {
+     "ar": "هَلْ عِنْدَكَ حُمَّى؟",
+     "tl": {
+      "en": "hal ʿindaka ḥummā?",
+      "ru": "хал ʿиндака хумма?"
+     },
+     "en": "Do you have a fever?",
+     "ru": "У вас температура?",
+     "speaker": "layla",
+     "modelAnswer": "نَعَمْ، عِنْدِي حُمَّى."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write a short dialogue with a doctor (six lines).",
+    "ru": "Напишите короткий диалог с врачом (шесть реплик)."
+   }
+  }
+ ]
+}

@@ -1,0 +1,674 @@
+{
+ "id": "a1-u01-c01",
+ "title": {
+  "en": "Greetings and names",
+  "ru": "Приветствия и имена",
+  "ar": "التَّحِيَّةُ وَالْأَسْمَاءُ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Nominal sentence without “to be”",
+   "ru": "Именное предложение без «быть»"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Do you already know any Arabic words? Which ones?",
+     "ru": "Вы уже знаете какие-нибудь арабские слова? Какие?"
+    },
+    {
+     "en": "How do people greet each other in your language? Is it the same morning and evening?",
+     "ru": "Как здороваются в вашем языке? Утром и вечером одинаково?"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: two minutes of chat. Say «as-salāmu ʿalaykum» and wait for the reply.",
+    "ru": "Преподаватель: две минуты беседы. Скажите «ас-саляму алейкум» и дождитесь ответа."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "مَرْحَبًا",
+     "tl": {
+      "en": "marḥaban",
+      "ru": "мархабан"
+     },
+     "en": "hello",
+     "ru": "привет"
+    },
+    {
+     "ar": "أَهْلًا وَسَهْلًا",
+     "tl": {
+      "en": "ahlan wa-sahlan",
+      "ru": "ахлан ва-сахлан"
+     },
+     "en": "welcome",
+     "ru": "добро пожаловать"
+    },
+    {
+     "ar": "السَّلَامُ عَلَيْكُمْ",
+     "tl": {
+      "en": "as-salāmu ʿalaykum",
+      "ru": "ас-саламу ʿалейкум"
+     },
+     "en": "hello (lit. peace be upon you)",
+     "ru": "здравствуйте (букв. мир вам)"
+    },
+    {
+     "ar": "وَعَلَيْكُمُ السَّلَامُ",
+     "tl": {
+      "en": "wa-ʿalaykumu s-salām",
+      "ru": "ва-ʿалейкуму с-салам"
+     },
+     "en": "hello (the reply)",
+     "ru": "здравствуйте (ответ)"
+    },
+    {
+     "ar": "صَبَاحُ الْخَيْرِ",
+     "tl": {
+      "en": "ṣabāḥu l-khayr",
+      "ru": "сабаху л-хейр"
+     },
+     "en": "good morning",
+     "ru": "доброе утро"
+    },
+    {
+     "ar": "صَبَاحُ النُّورِ",
+     "tl": {
+      "en": "ṣabāḥu n-nūr",
+      "ru": "сабаху н-нур"
+     },
+     "en": "good morning (the reply)",
+     "ru": "доброе утро (ответ)"
+    },
+    {
+     "ar": "مَسَاءُ الْخَيْرِ",
+     "tl": {
+      "en": "masāʾu l-khayr",
+      "ru": "масаʼу л-хейр"
+     },
+     "en": "good evening",
+     "ru": "добрый вечер"
+    },
+    {
+     "ar": "مَسَاءُ النُّورِ",
+     "tl": {
+      "en": "masāʾu n-nūr",
+      "ru": "масаʼу н-нур"
+     },
+     "en": "good evening (the reply)",
+     "ru": "добрый вечер (ответ)"
+    },
+    {
+     "ar": "مَعَ السَّلَامَةِ",
+     "tl": {
+      "en": "maʿa s-salāma",
+      "ru": "маʿа с-салама"
+     },
+     "en": "goodbye",
+     "ru": "до свидания"
+    },
+    {
+     "ar": "أَنَا",
+     "tl": {
+      "en": "anā",
+      "ru": "ана"
+     },
+     "en": "I",
+     "ru": "я"
+    },
+    {
+     "ar": "اِسْمِي",
+     "tl": {
+      "en": "ismī",
+      "ru": "исми"
+     },
+     "en": "my name is …",
+     "ru": "меня зовут …"
+    },
+    {
+     "ar": "مَا اسْمُكَ؟",
+     "tl": {
+      "en": "mā smuka?",
+      "ru": "ма смука?"
+     },
+     "en": "what is your name? (to a man)",
+     "ru": "как тебя зовут? (мужчине)"
+    },
+    {
+     "ar": "مَا اسْمُكِ؟",
+     "tl": {
+      "en": "mā smuki?",
+      "ru": "ма смуки?"
+     },
+     "en": "what is your name? (to a woman)",
+     "ru": "как тебя зовут? (женщине)"
+    },
+    {
+     "ar": "تَشَرَّفْنَا",
+     "tl": {
+      "en": "tasharrafnā",
+      "ru": "ташаррафна"
+     },
+     "en": "nice to meet you",
+     "ru": "приятно познакомиться"
+    },
+    {
+     "ar": "شُكْرًا",
+     "tl": {
+      "en": "shukran",
+      "ru": "шукран"
+     },
+     "en": "thank you",
+     "ru": "спасибо"
+    },
+    {
+     "ar": "نَعَمْ",
+     "tl": {
+      "en": "naʿam",
+      "ru": "наʿам"
+     },
+     "en": "yes",
+     "ru": "да"
+    },
+    {
+     "ar": "لَا",
+     "tl": {
+      "en": "lā",
+      "ru": "ла"
+     },
+     "en": "no",
+     "ru": "нет"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel walks into Moon Bookshop for the first time. Layla is behind the counter. Zaytun the parrot sits on his perch.",
+    "ru": "Дэниел впервые заходит в книжный «Луна». Лейла за стойкой. Попугай Зайтун сидит на жёрдочке."
+   },
+   "lines": [
+    {
+     "ar": "السَّلَامُ عَلَيْكُمْ! أَهْلًا وَسَهْلًا.",
+     "tl": {
+      "en": "as-salāmu ʿalaykum! ahlan wa-sahlan.",
+      "ru": "ас-саламу ʿалейкум! ахлан ва-сахлан."
+     },
+     "en": "Hello! Welcome.",
+     "ru": "Здравствуйте! Добро пожаловать.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "وَعَلَيْكُمُ السَّلَامُ.",
+     "tl": {
+      "en": "wa-ʿalaykumu s-salām.",
+      "ru": "ва-ʿалейкуму с-салам."
+     },
+     "en": "Hello.",
+     "ru": "Здравствуйте.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "أَنَا لَيْلَى. مَا اسْمُكَ؟",
+     "tl": {
+      "en": "anā laylā. mā smuka?",
+      "ru": "ана лейла. ма смука?"
+     },
+     "en": "I am Layla. What is your name?",
+     "ru": "Я Лейла. Как вас зовут?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "اِسْمِي دَانْيَال.",
+     "tl": {
+      "en": "ismī dānyāl.",
+      "ru": "исми данял."
+     },
+     "en": "My name is Daniel.",
+     "ru": "Меня зовут Дэниел.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "تَشَرَّفْنَا يَا دَانْيَال.",
+     "tl": {
+      "en": "tasharrafnā yā dānyāl.",
+      "ru": "ташаррафна я данял."
+     },
+     "en": "Nice to meet you, Daniel.",
+     "ru": "Приятно познакомиться, Дэниел.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "تَشَرَّفْنَا.",
+     "tl": {
+      "en": "tasharrafnā.",
+      "ru": "ташаррафна."
+     },
+     "en": "Nice to meet you too.",
+     "ru": "Мне тоже приятно.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "أَهْلًا! أَهْلًا!",
+     "tl": {
+      "en": "ahlan! ahlan!",
+      "ru": "ахлан! ахлан!"
+     },
+     "en": "Hi! Hi!",
+     "ru": "Привет! Привет!",
+     "speaker": "zaytun"
+    },
+    {
+     "ar": "شُكْرًا! مَعَ السَّلَامَةِ.",
+     "tl": {
+      "en": "shukran! maʿa s-salāma.",
+      "ru": "шукран! маʿа с-салама."
+     },
+     "en": "Thank you! Goodbye.",
+     "ru": "Спасибо! До свидания.",
+     "speaker": "daniel"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "No “to be” in the present",
+      "ru": "В настоящем времени нет глагола «быть»"
+     },
+     "explanation": {
+      "en": "Arabic needs no verb “am / is / are” in the present: «anā laylā» is literally “I Layla”, and means “I am Layla”. Russian works the same way: «я Лейла».",
+      "ru": "В настоящем времени связка не нужна: «ана Лейла» — буквально «я Лейла», то есть «я — Лейла». В русском так же."
+     },
+     "examples": [
+      {
+       "ar": "أَنَا لَيْلَى.",
+       "tl": {
+        "en": "anā laylā.",
+        "ru": "ана лейла."
+       },
+       "en": "I am Layla.",
+       "ru": "Я Лейла."
+      },
+      {
+       "ar": "أَنَا دَانْيَال.",
+       "tl": {
+        "en": "anā dānyāl.",
+        "ru": "ана данял."
+       },
+       "en": "I am Daniel.",
+       "ru": "Я Дэниел."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "My name is … / What is your name?",
+      "ru": "Меня зовут … / Как тебя зовут?"
+     },
+     "explanation": {
+      "en": "«ismī» means “my name”; the sentence needs no more. To ask, Arabic changes the ending: «-ka» speaks to a man, «-ki» to a woman. Say «yā» before a name when you call someone.",
+      "ru": "«исми» — «моё имя», больше ничего не нужно. В вопросе меняется окончание: «-ка» — к мужчине, «-ки» — к женщине. Перед именем при обращении говорят «я»."
+     },
+     "table": [
+      [
+       {
+        "en": "To",
+        "ru": "К кому",
+        "ar": "إِلَى"
+       },
+       {
+        "en": "Ask",
+        "ru": "Вопрос",
+        "ar": "السُّؤَال"
+       }
+      ],
+      [
+       {
+        "en": "a man",
+        "ru": "мужчине",
+        "ar": "رَجُل"
+       },
+       "مَا اسْمُكَ؟"
+      ],
+      [
+       {
+        "en": "a woman",
+        "ru": "женщине",
+        "ar": "امْرَأَة"
+       },
+       "مَا اسْمُكِ؟"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "اِسْمِي آنَّا.",
+       "tl": {
+        "en": "ismī ānnā.",
+        "ru": "исми анна."
+       },
+       "en": "My name is Anna.",
+       "ru": "Меня зовут Анна."
+      },
+      {
+       "ar": "تَشَرَّفْنَا يَا كَرِيم.",
+       "tl": {
+        "en": "tasharrafnā yā karīm.",
+        "ru": "ташаррафна я карим."
+       },
+       "en": "Nice to meet you, Karim.",
+       "ru": "Приятно познакомиться, Карим."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Greetings come in pairs",
+      "ru": "Приветствия — парами"
+     },
+     "explanation": {
+      "en": "Many greetings have a fixed reply. Learn them together; the reply often repeats the greeting with a blessing.",
+      "ru": "У многих приветствий есть устойчивый ответ. Учите их вместе: ответ обычно повторяет приветствие с пожеланием."
+     },
+     "table": [
+      [
+       {
+        "en": "Greeting",
+        "ru": "Приветствие",
+        "ar": "التَّحِيَّة"
+       },
+       {
+        "en": "Reply",
+        "ru": "Ответ",
+        "ar": "الرَّدّ"
+       }
+      ],
+      [
+       "السَّلَامُ عَلَيْكُمْ",
+       "وَعَلَيْكُمُ السَّلَامُ"
+      ],
+      [
+       "صَبَاحُ الْخَيْرِ",
+       "صَبَاحُ النُّورِ"
+      ],
+      [
+       "مَسَاءُ الْخَيْرِ",
+       "مَسَاءُ النُّورِ"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the reply.",
+      "ru": "Выберите ответ.",
+      "ar": "السَّلَامُ عَلَيْكُمْ!"
+     },
+     "options": [
+      "شُكْرًا",
+      "وَعَلَيْكُمُ السَّلَامُ",
+      "لَا"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the reply.",
+      "ru": "Выберите ответ.",
+      "ar": "صَبَاحُ الْخَيْرِ!"
+     },
+     "options": [
+      "مَسَاءُ النُّورِ",
+      "صَبَاحُ النُّورِ",
+      "مَعَ السَّلَامَةِ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which question do you ask a woman?",
+      "ru": "Какой вопрос вы задаёте женщине?"
+     },
+     "options": [
+      "مَا اسْمُكَ؟",
+      "مَا اسْمُكِ؟"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “my name is Karim”?",
+      "ru": "Как сказать «меня зовут Карим»?"
+     },
+     "options": [
+      "أَنَا كَرِيم يَا",
+      "اِسْمِي كَرِيم",
+      "مَا اسْمُكَ كَرِيم"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “My name is Anna.”",
+      "ru": "Составьте: «Меня зовут Анна»."
+     },
+     "words": [
+      "آنَّا",
+      "اِسْمِي"
+     ],
+     "answer": "اِسْمِي آنَّا"
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I am Layla.”",
+      "ru": "Составьте: «Я Лейла»."
+     },
+     "words": [
+      "لَيْلَى",
+      "أَنَا"
+     ],
+     "answer": "أَنَا لَيْلَى"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the missing word: “Good morning” – “Good morning” (reply).",
+      "ru": "Впишите слово: «Доброе утро» — «Доброе утро» (ответ)."
+     },
+     "answer": [
+      "النُّورِ"
+     ],
+     "before": "صَبَاحُ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "تَشَرَّفْنَا يَعْنِي: شُكْرًا.",
+      "en": "tasharrafnā means “thank you”.",
+      "ru": "«ташаррафна» значит «спасибо»."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "السَّلَامُ عَلَيْكُمْ! أَنَا آنَّا. اِسْمِي آنَّا. أَنَا طَالِبَةٌ. تَشَرَّفْنَا!"
+   },
+   "tl": {
+    "en": "as-salāmu ʿalaykum! anā ānnā. ismī ānnā. anā ṭālibatun. tasharrafnā!",
+    "ru": "ас-саламу ʿалейкум! ана анна. исми анна. ана талибатун. ташаррафна!"
+   },
+   "translation": {
+    "en": "Hello! I am Anna. My name is Anna. I am a student. Nice to meet you!",
+    "ru": "Здравствуйте! Я Анна. Меня зовут Анна. Я студентка. Приятно познакомиться!"
+   },
+   "glossary": [
+    {
+     "ar": "طَالِبَةٌ",
+     "tl": {
+      "en": "ṭālibatun",
+      "ru": "талибатун"
+     },
+     "en": "student (woman)",
+     "ru": "студентка"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "اِسْمُهَا لَيْلَى.",
+      "en": "Her name is Layla.",
+      "ru": "Её зовут Лейла."
+     },
+     "answer": false
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "آنَّا طَالِبَةٌ.",
+      "en": "Anna is a student.",
+      "ru": "Анна студентка."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Meeting someone",
+      "ru": "Знакомство",
+      "ar": "تَعَارُف"
+     },
+     "transcript": {
+      "ar": "مَسَاءُ الْخَيْرِ! أَنَا كَرِيم. مَا اسْمُكِ؟ اِسْمِي آنَّا. تَشَرَّفْنَا يَا آنَّا. مَعَ السَّلَامَةِ!"
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "When does this meeting happen?",
+        "ru": "Когда происходит эта встреча?"
+       },
+       "options": [
+        "In the morning",
+        "In the evening"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Who is Karim talking to?",
+        "ru": "С кем говорит Карим?"
+       },
+       "options": [
+        "a man",
+        "a woman"
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Say hello and give your name in Arabic. Then ask your tutor’s name.",
+    "ru": "Поздоровайтесь и назовите своё имя по-арабски. Затем спросите имя преподавателя."
+   },
+   "modelAnswer": "مَرْحَبًا! اِسْمِي آنَّا. مَا اسْمُكَ؟",
+   "selfCheckList": [
+    {
+     "en": "I greeted first.",
+     "ru": "Я поздоровался(-ась)."
+    },
+    {
+     "en": "I used اِسْمِي for my name.",
+     "ru": "Я использовал(а) اِسْمِي."
+    },
+    {
+     "en": "I chose -كَ or -كِ correctly.",
+     "ru": "Я правильно выбрал(а) -كَ или -كِ."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Greet three people (or three family members) in Arabic and tell them your name. Record yourself saying the whole mini-dialogue.",
+    "ru": "Поздоровайтесь по-арабски с тремя людьми и назовите своё имя. Запишите на аудио весь мини-диалог."
+   }
+  }
+ ]
+}

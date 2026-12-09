@@ -1,0 +1,383 @@
+{
+ "id": "a2-u07-c01",
+ "title": {
+  "en": "A story from yesterday",
+  "ru": "История вчерашнего дня",
+  "ar": "قِصَّةُ الْأَمْسِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Past: he, she, they, we",
+   "ru": "Прошедшее: он, она, они, мы"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Tell in your language what happened yesterday evening.",
+     "ru": "Расскажите по-русски, что произошло вчера вечером."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "ثُمَّ",
+     "tl": {
+      "en": "thumma",
+      "ru": "сумма"
+     },
+     "en": "then",
+     "ru": "потом"
+    },
+    {
+     "ar": "بَعْدَ ذٰلِكَ",
+     "tl": {
+      "en": "baʿda dhālika",
+      "ru": "баʿда залика"
+     },
+     "en": "after that",
+     "ru": "после этого"
+    },
+    {
+     "ar": "فِي الْبِدَايَةِ",
+     "tl": {
+      "en": "fī l-bidāyati",
+      "ru": "фи л-бидаяти"
+     },
+     "en": "at first",
+     "ru": "сначала"
+    },
+    {
+     "ar": "أَخِيرًا",
+     "tl": {
+      "en": "akhīran",
+      "ru": "ахиран"
+     },
+     "en": "finally",
+     "ru": "наконец"
+    },
+    {
+     "ar": "خَرَجَ",
+     "tl": {
+      "en": "kharaja",
+      "ru": "хараджа"
+     },
+     "en": "he went out",
+     "ru": "он вышел"
+    },
+    {
+     "ar": "رَجَعَ",
+     "tl": {
+      "en": "rajaʿa",
+      "ru": "раджаʿа"
+     },
+     "en": "he returned",
+     "ru": "он вернулся"
+    },
+    {
+     "ar": "وَصَلَ",
+     "tl": {
+      "en": "waṣala",
+      "ru": "васала"
+     },
+     "en": "he arrived",
+     "ru": "он прибыл"
+    },
+    {
+     "ar": "رَأَى",
+     "tl": {
+      "en": "raʾā",
+      "ru": "раʼа"
+     },
+     "en": "he saw",
+     "ru": "он увидел"
+    },
+    {
+     "ar": "سَمِعَ",
+     "tl": {
+      "en": "samiʿa",
+      "ru": "самиʿа"
+     },
+     "en": "he heard",
+     "ru": "он услышал"
+    },
+    {
+     "ar": "قَالَ",
+     "tl": {
+      "en": "qāla",
+      "ru": "кала"
+     },
+     "en": "he said",
+     "ru": "он сказал"
+    },
+    {
+     "ar": "جَلَسَ",
+     "tl": {
+      "en": "jalasa",
+      "ru": "джаласа"
+     },
+     "en": "he sat",
+     "ru": "он сел"
+    },
+    {
+     "ar": "فَجْأَةً",
+     "tl": {
+      "en": "fajʾatan",
+      "ru": "фаджʼатан"
+     },
+     "en": "suddenly",
+     "ru": "вдруг"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna tells Layla what happened on the way to work.",
+    "ru": "Анна рассказывает Лейле, что случилось по дороге на работу."
+   },
+   "lines": [
+    {
+     "ar": "خَرَجْتُ مِنَ الْبَيْتِ مُبَكِّرًا، ثُمَّ وَصَلْتُ إِلَى الْمَحَطَّةِ.",
+     "tl": {
+      "en": "kharajtu mina l-bayti mubakkiran, thumma waṣaltu ilā l-maḥaṭṭati.",
+      "ru": "хараджту мина л-бейти мубаккиран, сумма васалту ила л-махаттати."
+     },
+     "en": "I left the house early, then I arrived at the stop.",
+     "ru": "Я вышла из дома рано, потом дошла до остановки.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "وَمَاذَا حَدَثَ؟",
+     "tl": {
+      "en": "wa-mādhā ḥadatha?",
+      "ru": "ва-маза хадаса?"
+     },
+     "en": "And what happened?",
+     "ru": "И что случилось?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "فَجْأَةً سَمِعْتُ صَوْتًا. كَانَ الْقِطُّ يَجْلِسُ عَلَى الْحَقِيبَةِ!",
+     "tl": {
+      "en": "fajʾatan samiʿtu ṣawtan. kāna l-qiṭṭu yajlisu ʿalā l-ḥaqībati!",
+      "ru": "фаджʼатан самиʿту саутан. кана л-китту яджлису ʿала л-хакибати!"
+     },
+     "en": "Suddenly I heard a sound. The cat was sitting on my bag!",
+     "ru": "Вдруг я услышала звук. Кот сидел на моей сумке!",
+     "speaker": "anna"
+    },
+    {
+     "ar": "ذٰلِكَ زَيْتُون! كَانَ يَتْبَعُكِ!",
+     "tl": {
+      "en": "dhālika zaytūn! kāna yatbaʿuki!",
+      "ru": "залика зейтун! кана ятбаʿуки!"
+     },
+     "en": "That is Zaytun! He was following you!",
+     "ru": "Это Зайтун! Он шёл за тобой!",
+     "speaker": "layla"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Past tense: he / she / they",
+      "ru": "Прошедшее: он / она / они"
+     },
+     "explanation": {
+      "en": "He: «kataba», she: «katabat», they (m): «katabū», they (f): «katabna», we: «katabnā». The verb comes first and does not change for the number of the noun that follows: «kharaja r-rijālu» (the men went out).",
+      "ru": "Он: «катаба», она: «катабат», они (м): «катабу», они (ж): «катабна», мы: «катабна». Глагол стоит первым и не меняется по числу следующего существительного: «хараджа р-риджалю» («мужчины вышли»)."
+     },
+     "table": [
+      [
+       {
+        "en": "Who",
+        "ru": "Кто",
+        "ar": "مَنْ"
+       },
+       {
+        "en": "Verb",
+        "ru": "Глагол",
+        "ar": "فِعْل"
+       }
+      ],
+      [
+       {
+        "en": "he",
+        "ru": "он"
+       },
+       "خَرَجَ"
+      ],
+      [
+       {
+        "en": "she",
+        "ru": "она"
+       },
+       "خَرَجَتْ"
+      ],
+      [
+       {
+        "en": "they (m)",
+        "ru": "они (м)"
+       },
+       "خَرَجُوا"
+      ],
+      [
+       {
+        "en": "we",
+        "ru": "мы"
+       },
+       "خَرَجْنَا"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "وَصَلَ كَرِيم أَمْسِ.",
+       "tl": {
+        "en": "waṣala karīm amsi.",
+        "ru": "васала карим амси."
+       },
+       "en": "Karim arrived yesterday.",
+       "ru": "Карим приехал вчера."
+      },
+      {
+       "ar": "خَرَجُوا مِنَ الْمَطْعَمِ.",
+       "tl": {
+        "en": "kharajū mina l-maṭʿami.",
+        "ru": "хараджу мина л-матʿами."
+       },
+       "en": "They left the restaurant.",
+       "ru": "Они вышли из ресторана."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Past of “they (m) went out”?",
+      "ru": "Прошедшее «они (м) вышли»?"
+     },
+     "options": [
+      "خَرَجُوا",
+      "خَرَجَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «fajʾatan»?",
+      "ru": "Что такое «фаджатан»?"
+     },
+     "options": [
+      "suddenly",
+      "finally",
+      "then"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “She arrived at the stop.”",
+      "ru": "Составьте: «Она пришла на остановку»."
+     },
+     "words": [
+      "إِلَى الْمَحَطَّةِ",
+      "وَصَلَتْ"
+     ],
+     "answer": "وَصَلَتْ إِلَى الْمَحَطَّةِ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«thumma» means “then”.",
+      "en": "«thumma» means “then”.",
+      "ru": "«сумма» — «потом»."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "فِي الْبِدَايَةِ خَرَجَ الْوَلَدُ مِنَ الْبَيْتِ. ثُمَّ رَأَى قِطًّا صَغِيرًا. جَلَسَ مَعَهُ فِي الْحَدِيقَةِ. أَخِيرًا رَجَعَ إِلَى الْبَيْتِ."
+   },
+   "tl": {
+    "en": "fī l-bidāyati kharaja l-waladu mina l-bayti. thumma raʾā qiṭṭan ṣaghīran. jalasa maʿahu fī l-ḥadīqati. akhīran rajaʿa ilā l-bayti.",
+    "ru": "фи л-бидаяти хараджа л-валаду мина л-бейти. сумма раʼа киттан сагиран. джаласа маʿаху фи л-хадикати. ахиран раджаʿа ила л-бейти."
+   },
+   "translation": {
+    "en": "At first the boy left the house. Then he saw a little cat. He sat with it in the park. Finally he returned home.",
+    "ru": "Сначала мальчик вышел из дома. Потом увидел маленького кота. Сел с ним в парке. В конце вернулся домой."
+   },
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْوَلَدُ رَأَى كَلْبًا.",
+      "en": "The boy saw a dog.",
+      "ru": "Мальчик увидел собаку."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write a six-sentence story about yesterday with «fī l-bidāya, thumma, akhīran».",
+    "ru": "Напишите историю из шести предложений о вчерашнем дне с «фи ль-бидая, сумма, ахиран»."
+   }
+  }
+ ]
+}

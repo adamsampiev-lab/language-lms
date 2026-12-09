@@ -1,0 +1,600 @@
+{
+ "id": "a1-u03-c01",
+ "title": {
+  "en": "My family",
+  "ru": "Моя семья",
+  "ar": "عَائِلَتِي"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Possessive endings",
+   "ru": "Притяжательные окончания"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Who is in your family? Count the people who live in your home.",
+     "ru": "Кто есть в вашей семье? Посчитайте, сколько человек живёт у вас дома."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "أُسْرَةٌ",
+     "tl": {
+      "en": "usratun",
+      "ru": "усратун"
+     },
+     "en": "family",
+     "ru": "семья"
+    },
+    {
+     "ar": "أَبٌ",
+     "tl": {
+      "en": "abun",
+      "ru": "абун"
+     },
+     "en": "father",
+     "ru": "отец"
+    },
+    {
+     "ar": "أُمٌّ",
+     "tl": {
+      "en": "ummun",
+      "ru": "уммун"
+     },
+     "en": "mother",
+     "ru": "мать"
+    },
+    {
+     "ar": "أَخٌ",
+     "tl": {
+      "en": "akhun",
+      "ru": "ахун"
+     },
+     "en": "brother",
+     "ru": "брат"
+    },
+    {
+     "ar": "أُخْتٌ",
+     "tl": {
+      "en": "ukhtun",
+      "ru": "ухтун"
+     },
+     "en": "sister",
+     "ru": "сестра"
+    },
+    {
+     "ar": "اِبْنٌ",
+     "tl": {
+      "en": "ibnun",
+      "ru": "ибнун"
+     },
+     "en": "son",
+     "ru": "сын"
+    },
+    {
+     "ar": "اِبْنَةٌ",
+     "tl": {
+      "en": "ibnatun",
+      "ru": "ибнатун"
+     },
+     "en": "daughter",
+     "ru": "дочь"
+    },
+    {
+     "ar": "جَدٌّ",
+     "tl": {
+      "en": "jaddun",
+      "ru": "джаддун"
+     },
+     "en": "grandfather",
+     "ru": "дедушка"
+    },
+    {
+     "ar": "جَدَّةٌ",
+     "tl": {
+      "en": "jaddatun",
+      "ru": "джаддатун"
+     },
+     "en": "grandmother",
+     "ru": "бабушка"
+    },
+    {
+     "ar": "زَوْجٌ",
+     "tl": {
+      "en": "zawjun",
+      "ru": "зауджун"
+     },
+     "en": "husband",
+     "ru": "муж"
+    },
+    {
+     "ar": "زَوْجَةٌ",
+     "tl": {
+      "en": "zawjatun",
+      "ru": "зауджатун"
+     },
+     "en": "wife",
+     "ru": "жена"
+    },
+    {
+     "ar": "وَلَدٌ",
+     "tl": {
+      "en": "waladun",
+      "ru": "валадун"
+     },
+     "en": "boy",
+     "ru": "мальчик"
+    },
+    {
+     "ar": "بِنْتٌ",
+     "tl": {
+      "en": "bintun",
+      "ru": "бинтун"
+     },
+     "en": "girl",
+     "ru": "девочка"
+    },
+    {
+     "ar": "صَدِيقِي",
+     "tl": {
+      "en": "ṣadīqī",
+      "ru": "садики"
+     },
+     "en": "my friend (m)",
+     "ru": "мой друг"
+    },
+    {
+     "ar": "صَدِيقَتِي",
+     "tl": {
+      "en": "ṣadīqatī",
+      "ru": "садикати"
+     },
+     "en": "my friend (f)",
+     "ru": "моя подруга"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Karim shows Anna a family photo on his phone.",
+    "ru": "Карим показывает Анне семейное фото в телефоне."
+   },
+   "lines": [
+    {
+     "ar": "هٰذِهِ صُورَةُ أُسْرَتِي.",
+     "tl": {
+      "en": "hādhihi ṣūratu usratī.",
+      "ru": "хазихи сурату усрати."
+     },
+     "en": "This is a photo of my family.",
+     "ru": "Это фото моей семьи.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "مَنْ هٰذِهِ؟",
+     "tl": {
+      "en": "man hādhihi?",
+      "ru": "ман хазихи?"
+     },
+     "en": "Who is this?",
+     "ru": "Кто это?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "هٰذِهِ أُمِّي. وَهٰذَا أَبِي. وَهٰذِهِ أُخْتِي لَيْلَى.",
+     "tl": {
+      "en": "hādhihi ummī. wa-hādhā abī. wa-hādhihi ukhtī laylā.",
+      "ru": "хазихи умми. ва-хаза аби. ва-хазихи ухти лейла."
+     },
+     "en": "This is my mother. And this is my father. And this is my sister Layla.",
+     "ru": "Это моя мама. А это мой папа. А это моя сестра Лейла.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "وَمَنْ هٰذَا؟ هَلْ هُوَ أَخُوكَ؟",
+     "tl": {
+      "en": "wa-man hādhā? hal huwa akhūka?",
+      "ru": "ва-ман хаза? хал хува ахука?"
+     },
+     "en": "And who is this? Is he your brother?",
+     "ru": "А кто это? Он твой брат?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "لَا، هٰذَا جَدِّي. وَهٰذِهِ جَدَّتِي.",
+     "tl": {
+      "en": "lā, hādhā jaddī. wa-hādhihi jaddatī.",
+      "ru": "ла, хаза джадди. ва-хазихи джаддати."
+     },
+     "en": "No, this is my grandfather. And this is my grandmother.",
+     "ru": "Нет, это мой дедушка. А это моя бабушка.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "أُسْرَتُكَ جَمِيلَةٌ!",
+     "tl": {
+      "en": "usratuka jamīlatun!",
+      "ru": "усратука джамилатун!"
+     },
+     "en": "Your family is beautiful!",
+     "ru": "Твоя семья прекрасна!",
+     "speaker": "anna"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "“My, your, his, her”: endings on the noun",
+      "ru": "«Мой, твой, его, её»: окончания на существительном"
+     },
+     "explanation": {
+      "en": "Arabic has no separate word for “my”: a small ending joins the noun. «-ī» = my, «-ka» = your (to a man), «-ki» = your (to a woman), «-hu» = his, «-hā» = her. The noun’s own ending disappears and the short vowel before the ending can change. A word with «ـة» changes it to «ـت»: «ṣadīqa» → «ṣadīqatī».",
+      "ru": "Отдельного слова «мой» нет: к слову присоединяется окончание. «-и» — мой, «-ка» — твой (к мужчине), «-ки» — твой (к женщине), «-ху» — его, «-ха» — её. Падежное окончание слова исчезает. У слов на «ـة» она становится «ـت»: «садика» → «садикати»."
+     },
+     "table": [
+      [
+       {
+        "en": "Meaning",
+        "ru": "Значение",
+        "ar": "الْمَعْنَى"
+       },
+       {
+        "en": "Mother",
+        "ru": "Мать",
+        "ar": "أُمّ"
+       },
+       {
+        "en": "Sister",
+        "ru": "Сестра",
+        "ar": "أُخْت"
+       }
+      ],
+      [
+       {
+        "en": "my",
+        "ru": "мой"
+       },
+       "أُمِّي",
+       "أُخْتِي"
+      ],
+      [
+       {
+        "en": "your (m)",
+        "ru": "твой (м)"
+       },
+       "أُمُّكَ",
+       "أُخْتُكَ"
+      ],
+      [
+       {
+        "en": "your (f)",
+        "ru": "твой (ж)"
+       },
+       "أُمُّكِ",
+       "أُخْتُكِ"
+      ],
+      [
+       {
+        "en": "his",
+        "ru": "его"
+       },
+       "أُمُّهُ",
+       "أُخْتُهُ"
+      ],
+      [
+       {
+        "en": "her",
+        "ru": "её"
+       },
+       "أُمُّهَا",
+       "أُخْتُهَا"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "أُمِّي مُعَلِّمَةٌ.",
+       "tl": {
+        "en": "ummī muʿallimatun.",
+        "ru": "умми муʿаллиматун."
+       },
+       "en": "My mother is a teacher.",
+       "ru": "Моя мама — учительница."
+      },
+      {
+       "ar": "أُخْتُهَا طَالِبَةٌ.",
+       "tl": {
+        "en": "ukhtuhā ṭālibatun.",
+        "ru": "ухтуха талибатун."
+       },
+       "en": "Her sister is a student.",
+       "ru": "Её сестра — студентка."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Father and brother are irregular",
+      "ru": "«Отец» и «брат» — особые слова"
+     },
+     "explanation": {
+      "en": "Two words stretch before an ending: «abī» (my father) but «abūka» (your father), «abūhu» (his father); «akhī» but «akhūka», «akhūhu».",
+      "ru": "Два слова удлиняются перед окончанием: «аби» (мой отец), но «абука» (твой отец), «абуху»; «ахи», но «ахука», «ахуху»."
+     },
+     "examples": [
+      {
+       "ar": "أَبِي وَأَخِي",
+       "tl": {
+        "en": "abī wa-akhī",
+        "ru": "аби ва-ахи"
+       },
+       "en": "my father and my brother",
+       "ru": "мой отец и мой брат"
+      },
+      {
+       "ar": "أَبُوكَ وَأَخُوكَ",
+       "tl": {
+        "en": "abūka wa-akhūka",
+        "ru": "абука ва-ахука"
+       },
+       "en": "your father and your brother",
+       "ru": "твой отец и твой брат"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “my mother”?",
+      "ru": "Как сказать «моя мама»?"
+     },
+     "options": [
+      "أُمُّكَ",
+      "أُمِّي",
+      "أُمُّهَا"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “her sister”?",
+      "ru": "Как сказать «её сестра»?"
+     },
+     "options": [
+      "أُخْتُهُ",
+      "أُخْتُهَا",
+      "أُخْتِي"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which word is “your father” (to a man)?",
+      "ru": "Какое слово — «твой отец» (мужчине)?"
+     },
+     "options": [
+      "أَبِي",
+      "أَبُوكَ",
+      "أَبُوهُ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which is “my friend” (a woman)?",
+      "ru": "Как сказать «моя подруга»?"
+     },
+     "options": [
+      "صَدِيقِي",
+      "صَدِيقَتِي"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “My grandmother is old.”",
+      "ru": "Составьте: «Моя бабушка старая»."
+     },
+     "words": [
+      "قَدِيمَةٌ",
+      "جَدَّتِي"
+     ],
+     "answer": "جَدَّتِي قَدِيمَةٌ"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type “my sister”.",
+      "ru": "Впишите «моя сестра»."
+     },
+     "answer": [
+      "أُخْتِي"
+     ]
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "أُخْتُ كَرِيم اِسْمُهَا لَيْلَى.",
+      "en": "Karim’s sister is called Layla.",
+      "ru": "Сестру Карима зовут Лейла."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "اِسْمِي كَرِيم. أَبِي مُعَلِّمٌ. أُمِّي طَبِيبَةٌ. أُخْتِي لَيْلَى. هِيَ صَدِيقَةُ آنَّا. جَدِّي وَجَدَّتِي فِي الْأُرْدُنِّ."
+   },
+   "tl": {
+    "en": "ismī karīm. abī muʿallimun. ummī ṭabībatun. ukhtī laylā. hiya ṣadīqatu ānnā. jaddī wa-jaddatī fī l-urdunni.",
+    "ru": "исми карим. аби муʿаллимун. умми табибатун. ухти лейла. хия садикату анна. джадди ва-джаддати фи л-урдунни."
+   },
+   "translation": {
+    "en": "My name is Karim. My father is a teacher. My mother is a doctor. My sister is Layla. She is Anna’s friend. My grandfather and grandmother are in Jordan.",
+    "ru": "Меня зовут Карим. Мой отец — учитель. Моя мама — врач. Моя сестра Лейла. Она подруга Анны. Мои дедушка и бабушка в Иордании."
+   },
+   "glossary": [
+    {
+     "ar": "طَبِيبَةٌ",
+     "tl": {
+      "en": "ṭabībatun",
+      "ru": "табибатун"
+     },
+     "en": "doctor (woman)",
+     "ru": "врач (женщина)"
+    },
+    {
+     "ar": "فِي",
+     "tl": {
+      "en": "fī",
+      "ru": "фи"
+     },
+     "en": "in",
+     "ru": "в"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "أَبُو كَرِيم مُعَلِّمٌ.",
+      "en": "Karim’s father is a teacher.",
+      "ru": "Отец Карима — учитель."
+     },
+     "answer": true
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "أُمُّ كَرِيم مُعَلِّمَةٌ.",
+      "en": "Karim’s mother is a teacher.",
+      "ru": "Мама Карима — учительница."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "My family",
+      "ru": "Моя семья",
+      "ar": "أُسْرَتِي"
+     },
+     "transcript": {
+      "ar": "هٰذِهِ أُسْرَتِي. هٰذَا أَبِي وَهٰذِهِ أُمِّي. هٰذَا أَخِي وَهٰذِهِ أُخْتِي. أَخِي طَالِبٌ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Who is a student?",
+        "ru": "Кто студент?"
+       },
+       "options": [
+        "the father",
+        "the brother",
+        "the sister"
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write four sentences about your family: «ummī …», «abī …», «akhī / ukhtī …».",
+    "ru": "Напишите четыре предложения о своей семье: «умми …», «аби …», «ахи / ухти …»."
+   },
+   "modelAnswer": "أُمِّي مُعَلِّمَةٌ. أَبِي طَبِيبٌ. أُخْتِي طَالِبَةٌ.",
+   "selfCheckList": [
+    {
+     "en": "I used the ending -ī for “my”.",
+     "ru": "Я использовал(а) окончание -ي («мой»)."
+    },
+    {
+     "en": "I used the right form for “father/brother”.",
+     "ru": "Я правильно написал(а) «отец/брат»."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Draw or find a family photo and label each person in Arabic. Say aloud who is who.",
+    "ru": "Нарисуйте семью или найдите фото и подпишите каждого по-арабски. Вслух скажите, кто есть кто."
+   }
+  }
+ ]
+}

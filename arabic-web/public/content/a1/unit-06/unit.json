@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "My day",
+  "ru": "Мой день",
+  "ar": "يَوْمِي"
+ },
+ "summary": {
+  "en": "Daily routine, telling the time, days of the week and the present tense of regular verbs.",
+  "ru": "Распорядок дня, время, дни недели и настоящее время правильных глаголов."
+ },
+ "canDo": [
+  {
+   "en": "I can describe my daily routine.",
+   "ru": "Я умею описать свой распорядок дня."
+  },
+  {
+   "en": "I can tell the time and name the days.",
+   "ru": "Я умею назвать время и дни недели."
+  },
+  {
+   "en": "I can use present-tense verbs for I, you, he and she.",
+   "ru": "Я умею употреблять глаголы настоящего времени для я, ты, он, она."
+  }
+ ]
+}

@@ -1,0 +1,347 @@
+{
+ "id": "a2-u08-c02",
+ "title": {
+  "en": "If…",
+  "ru": "Если…",
+  "ar": "إِذَا…"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "إِذَا + past",
+   "ru": "إِذَا + прошедшее"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Finish in your language: “If it rains tomorrow, I will …”.",
+     "ru": "Закончите: «Если завтра будет дождь, я …»."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "إِذَا",
+     "tl": {
+      "en": "idhā",
+      "ru": "иза"
+     },
+     "en": "if (real)",
+     "ru": "если (реальное)"
+    },
+    {
+     "ar": "لَوْ",
+     "tl": {
+      "en": "law",
+      "ru": "лау"
+     },
+     "en": "if (unreal)",
+     "ru": "если бы"
+    },
+    {
+     "ar": "إِنْ شَاءَ اللّٰهُ",
+     "tl": {
+      "en": "in shāʾa llāhu",
+      "ru": "ин шаʼа ллаху"
+     },
+     "en": "God willing",
+     "ru": "если пожелает Аллах"
+    },
+    {
+     "ar": "مَطَرٌ",
+     "tl": {
+      "en": "maṭarun",
+      "ru": "матарун"
+     },
+     "en": "rain",
+     "ru": "дождь"
+    },
+    {
+     "ar": "فَـ",
+     "tl": {
+      "en": "fa-",
+      "ru": "фа-"
+     },
+     "en": "then (in the answer)",
+     "ru": "то, тогда"
+    },
+    {
+     "ar": "أَبْقَى",
+     "tl": {
+      "en": "abqā",
+      "ru": "абка"
+     },
+     "en": "I stay",
+     "ru": "я останусь"
+    },
+    {
+     "ar": "أَنْجَحُ",
+     "tl": {
+      "en": "anjaḥu",
+      "ru": "анджаху"
+     },
+     "en": "I succeed",
+     "ru": "я справлюсь, добьюсь"
+    },
+    {
+     "ar": "أَنْجَحْ",
+     "tl": {
+      "en": "anjaḥ",
+      "ru": "анджах"
+     },
+     "en": "I succeed (jussive)",
+     "ru": "я справлюсь (усечённое)"
+    },
+    {
+     "ar": "أُسَافِرُ",
+     "tl": {
+      "en": "usāfiru",
+      "ru": "усафиру"
+     },
+     "en": "I travel",
+     "ru": "я путешествую"
+    },
+    {
+     "ar": "مُذَاكَرَةٌ",
+     "tl": {
+      "en": "mudhākaratun",
+      "ru": "музакаратун"
+     },
+     "en": "revision",
+     "ru": "повторение, подготовка"
+    },
+    {
+     "ar": "اِمْتِحَانٌ",
+     "tl": {
+      "en": "imtiḥānun",
+      "ru": "имтиханун"
+     },
+     "en": "exam",
+     "ru": "экзамен"
+    },
+    {
+     "ar": "وَقْتٌ فَارِغٌ",
+     "tl": {
+      "en": "waqtun fārighun",
+      "ru": "вактун фаригун"
+     },
+     "en": "free time",
+     "ru": "свободное время"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Karim and Daniel make plans for the weekend.",
+    "ru": "Карим и Дэниел строят планы на выходные."
+   },
+   "lines": [
+    {
+     "ar": "مَاذَا سَتَفْعَلُ غَدًا؟",
+     "tl": {
+      "en": "mādhā sa-tafʿalu ghadan?",
+      "ru": "маза са-тафʿалу гадан?"
+     },
+     "en": "What will you do tomorrow?",
+     "ru": "Что ты будешь делать завтра?",
+     "speaker": "karim"
+    },
+    {
+     "ar": "إِذَا كَانَ الطَّقْسُ جَمِيلًا، سَأَذْهَبُ إِلَى الْحَدِيقَةِ.",
+     "tl": {
+      "en": "idhā kāna ṭ-ṭaqsu jamīlan, sa-adhhabu ilā l-ḥadīqati.",
+      "ru": "иза кана т-таксу джамилан, са-азхабу ила л-хадикати."
+     },
+     "en": "If the weather is nice, I will go to the park.",
+     "ru": "Если погода будет хорошей, я пойду в парк.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "وَإِذَا كَانَ مُمْطِرًا؟",
+     "tl": {
+      "en": "wa-idhā kāna mumṭiran?",
+      "ru": "ва-иза кана мумтиран?"
+     },
+     "en": "And if it is rainy?",
+     "ru": "А если будет дождь?",
+     "speaker": "karim"
+    },
+    {
+     "ar": "سَأَبْقَى فِي الْبَيْتِ وَأَقْرَأُ، إِنْ شَاءَ اللّٰهُ.",
+     "tl": {
+      "en": "sa-abqā fī l-bayti wa-aqraʾu, in shāʾa llāhu.",
+      "ru": "са-абка фи л-бейти ва-акраʼу, ин шаʼа ллаху."
+     },
+     "en": "I will stay at home and read, God willing.",
+     "ru": "Я останусь дома и буду читать, если будет на то воля Аллаха.",
+     "speaker": "daniel"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "«idhā» + past verb, answer with future",
+      "ru": "«идза» + прошедшее, ответ — будущее"
+     },
+     "explanation": {
+      "en": "For real situations use «idhā» + a past verb (even though it talks about the future): «idhā darastu, sa-anjaḥu» (if I study, I will succeed). The answer can begin with «fa-» when it is long.",
+      "ru": "Для реальных ситуаций: «идза» + глагол в прошедшем (хотя речь о будущем): «идза дарасту, са-анджаху» («если я позанимаюсь, у меня получится»). Длинный ответ можно начать с «фа-»."
+     },
+     "examples": [
+      {
+       "ar": "إِذَا دَرَسْتُ، سَأَنْجَحُ.",
+       "tl": {
+        "en": "idhā darastu, sa-anjaḥu.",
+        "ru": "иза дарасту, са-анджаху."
+       },
+       "en": "If I study, I will succeed.",
+       "ru": "Если буду заниматься, справлюсь."
+      },
+      {
+       "ar": "إِذَا جَاءَ كَرِيم، سَنَذْهَبُ مَعًا.",
+       "tl": {
+        "en": "idhā jāʾa karīm, sa-nadhhabu maʿan.",
+        "ru": "иза джаʼа карим, са-назхабу маʿан."
+       },
+       "en": "If Karim comes, we will go together.",
+       "ru": "Если придёт Карим, мы пойдём вместе."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which means “If it rains, I will stay home”?",
+      "ru": "Что значит «Если пойдёт дождь, я останусь дома»?"
+     },
+     "options": [
+      "إِذَا أَمْطَرَتْ، سَأَبْقَى فِي الْبَيْتِ",
+      "إِذَا سَأَبْقَى، أَمْطَرَتْ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «in shāʾa llāhu»?",
+      "ru": "Что такое «ин ша Аллах»?"
+     },
+     "options": [
+      "God willing",
+      "thank you",
+      "sorry"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “If I study, I will succeed.”",
+      "ru": "Составьте: «Если я позанимаюсь, у меня получится»."
+     },
+     "words": [
+      "سَأَنْجَحُ",
+      "دَرَسْتُ",
+      "إِذَا"
+     ],
+     "answer": "إِذَا دَرَسْتُ سَأَنْجَحُ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«law» is used for real situations.",
+      "en": "«law» is used for real situations.",
+      "ru": "«лау» используется для реальных ситуаций."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Tomorrow’s plan",
+      "ru": "План на завтра",
+      "ar": "خُطَّةُ الْغَدِ"
+     },
+     "transcript": {
+      "ar": "إِذَا كَانَ الطَّقْسُ جَمِيلًا غَدًا، سَنَذْهَبُ إِلَى الْبَحْرِ. وَإِذَا كَانَ بَارِدًا، سَنَبْقَى فِي الْمَقْهَى."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Where do they go if the weather is nice?",
+        "ru": "Куда они пойдут, если погода хорошая?"
+       },
+       "options": [
+        "to the sea",
+        "to the café",
+        "home"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write six “if” sentences about your plans (weather, money, time).",
+    "ru": "Напишите шесть предложений с «если» о ваших планах (погода, деньги, время)."
+   }
+  }
+ ]
+}

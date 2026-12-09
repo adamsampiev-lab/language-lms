@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "Family",
+  "ru": "Семья",
+  "ar": "الْأُسْرَةُ"
+ },
+ "summary": {
+  "en": "Family members, “my / your / his / her”, “Layla’s house”, and numbers 1–10.",
+  "ru": "Члены семьи, «мой / твой / его / её», «дом Лейлы» и числа 1–10."
+ },
+ "canDo": [
+  {
+   "en": "I can name my family members.",
+   "ru": "Я умею назвать членов семьи."
+  },
+  {
+   "en": "I can say whose something is.",
+   "ru": "Я умею сказать, чьё что-то."
+  },
+  {
+   "en": "I can count to ten and say a number.",
+   "ru": "Я умею считать до десяти и называть номер."
+  }
+ ]
+}

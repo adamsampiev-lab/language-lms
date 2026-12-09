@@ -1,0 +1,630 @@
+{
+  "@@locale": "en",
+  "liveClass": "Live class",
+  "selfStudy": "Self-study",
+  "bannerLive": "Live class: your tutor leads the lesson. Follow along.",
+  "bannerSelf": "Self-study: work at your own pace.",
+  "home": "Home",
+  "continueLesson": "Continue: {title}",
+  "@continueLesson": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "startLearning": "Start learning",
+  "browseLevel": "Browse {level}",
+  "@browseLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseLevel": "Choose your level",
+  "comingSoon": "Coming soon",
+  "unitsReady": "{count, plural, =1{1 unit ready} other{{count} units ready}}",
+  "@unitsReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitN": "Unit {n}",
+  "@unitN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonN": "Lesson {n}",
+  "@lessonN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lessons": "Lessons",
+  "units": "Units",
+  "afterThisUnit": "After this unit",
+  "meetTheCast": "Meet the cast",
+  "minutes": "{n} min",
+  "@minutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "open": "Open",
+  "sections": "Sections",
+  "markDone": "Mark as done",
+  "done": "Done",
+  "next": "Next",
+  "previous": "Previous",
+  "nextLesson": "Next lesson",
+  "noLessonsYet": "No lessons here yet.",
+  "notFound": "This page doesn't exist.",
+  "secWarmup": "Warm-up",
+  "secVocabulary": "Words",
+  "secDialogue": "Role-play",
+  "secQuiz": "Quiz",
+  "secGrammar": "Grammar",
+  "secPractice": "Practice",
+  "secListening": "Listening",
+  "secReading": "Reading",
+  "secSpeaking": "Speaking",
+  "secWriting": "Writing",
+  "secHomework": "Homework",
+  "secNumbers": "Numbers",
+  "secMatching": "Matching",
+  "secVideo": "Video",
+  "secOther": "Section",
+  "youTag": "YOU",
+  "tutorTag": "TUTOR",
+  "readAs": "Read as:",
+  "everyone": "Everyone",
+  "showTranslation": "Show translation",
+  "hideTranslation": "Hide translation",
+  "check": "Check",
+  "tryAgain": "Try again",
+  "correct": "Correct!",
+  "notQuite": "Not quite.",
+  "trueLabel": "True",
+  "falseLabel": "False",
+  "scoreOf": "{score} of {total} correct",
+  "@scoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reset": "Reset",
+  "glossary": "Words in this text",
+  "questions": "Questions",
+  "showModelAnswer": "Show model answer",
+  "hideModelAnswer": "Hide model answer",
+  "modelAnswer": "Model answer",
+  "writeHere": "Write here…",
+  "checkYourText": "Check your text",
+  "sayAloudThenReveal": "Say your answer aloud, then tap to see a model answer.",
+  "audioMissing": "Audio not uploaded yet.",
+  "audioError": "This audio can't be played.",
+  "watchVideo": "Watch video",
+  "handouts": "Handouts",
+  "openHandout": "Open",
+  "putInOrder": "Tap the words in the right order",
+  "matchPairs": "Tap one item on the left, then its partner on the right.",
+  "allMatched": "All matched!",
+  "memorizeWords": "Memorize words",
+  "memorizeSubtitle": "{count} words from {lesson}",
+  "@memorizeSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "lesson": {
+        "type": "String"
+      }
+    }
+  },
+  "backToWords": "Back to the words",
+  "reviewCards": "Review cards",
+  "reviewCardsSub": "Flip to check the meaning",
+  "speedGame": "Speed game",
+  "speedGameSub": "Pick the meaning before time runs out",
+  "writeIt": "Write it",
+  "writeItSub": "Type the meaning yourself",
+  "direction": "Direction:",
+  "tapToFlip": "Tap to flip",
+  "shuffle": "Shuffle",
+  "start": "Start",
+  "playAgain": "Play again",
+  "timeUp": "Time's up!",
+  "almost": "Almost! Check the special letters.",
+  "answerWas": "Answer: {answer}",
+  "@answerWas": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "typeTheMeaning": "Type the meaning",
+  "wellDone": "Well done!",
+  "yourScore": "You got {score} of {total}.",
+  "@yourScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "skip": "Skip",
+  "capitalLetters": "Capital letters",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "Follow device",
+  "settings": "Settings",
+  "language": "Language",
+  "mode": "Mode",
+  "appearance": "Appearance",
+  "joinClass": "Join class",
+  "tutorArea": "Tutor area",
+  "tutorSignIn": "Tutor sign-in",
+  "email": "Email",
+  "password": "Password",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "wrongPassword": "Wrong email or password.",
+  "notATutor": "This account is not a tutor account.",
+  "demoModeNote": "Demo mode: your changes are saved only in this browser. The real app saves them online for all students.",
+  "demoPasswordHint": "Demo password: {password}",
+  "@demoPasswordHint": {
+    "placeholders": {
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "resetDemo": "Reset demo content",
+  "resetDemoConfirm": "Remove all changes made in this browser and go back to the original lessons?",
+  "editLesson": "Edit lesson",
+  "newLesson": "New lesson",
+  "newUnit": "New unit",
+  "editUnit": "Edit unit",
+  "save": "Save",
+  "saved": "Saved. Students see the change now.",
+  "saveFailed": "Couldn't save: {error}",
+  "@saveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "deleteLessonConfirm": "Delete this lesson? This can't be undone.",
+  "discardChanges": "Leave without saving?",
+  "leave": "Leave",
+  "published": "Published",
+  "draft": "Draft",
+  "publishedHelp": "Students can see this lesson",
+  "draftHelp": "Only you can see this lesson",
+  "addSection": "Add section",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "removeSection": "Remove section",
+  "lessonDetails": "Lesson details",
+  "titleTarget": "Title in {language}",
+  "@titleTarget": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "titleUi": "Title in English",
+  "minutesField": "Minutes",
+  "grammarFocusField": "Grammar focus (one per line)",
+  "sectionTitle": "Section title",
+  "instructions": "Instructions for students",
+  "tutorNote": "Note for the tutor (live class)",
+  "addWord": "Add word",
+  "word": "Word",
+  "meaning": "Meaning",
+  "addLine": "Add line",
+  "speaker": "Speaker",
+  "line": "Line",
+  "translation": "Translation",
+  "setting": "Setting (who, where)",
+  "text": "Text",
+  "addQuestion": "Add question",
+  "question": "Question",
+  "questionKind": "Question type",
+  "multipleChoice": "Multiple choice",
+  "trueFalse": "True / false",
+  "option": "Option {n}",
+  "@option": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "addOption": "Add option",
+  "correctAnswer": "Correct answer",
+  "statement": "Statement",
+  "feedback": "Explanation after answering (optional)",
+  "prompt": "Task",
+  "checklistField": "Self-check list (one per line)",
+  "addTrack": "Add audio",
+  "trackTitle": "Track title",
+  "uploadAudio": "Upload audio",
+  "uploadPicture": "Upload picture",
+  "removePicture": "Remove picture",
+  "uploading": "Uploading…",
+  "uploadFailed": "Upload failed: {error}",
+  "@uploadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "videoLink": "Video link (YouTube or Vimeo, can be unlisted)",
+  "addVideo": "Add video",
+  "videoTitle": "Video title",
+  "uploadHandout": "Upload PDF or Word",
+  "handoutTitle": "Handout title",
+  "visibility": "Who sees this section",
+  "visBoth": "Live class and self-study",
+  "visLive": "Live class only",
+  "visSelf": "Self-study only",
+  "advancedJson": "Advanced: edit as JSON",
+  "jsonInvalid": "This isn't valid JSON: {error}",
+  "@jsonInvalid": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "jsonEditorHelp": "This section type has no form yet. You can edit its content directly. Keep the structure the same.",
+  "preview": "Preview",
+  "editor": "Editor",
+  "unitTitleTarget": "Unit title in {language}",
+  "@unitTitleTarget": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "unitSummary": "Short description",
+  "canDoField": "Goals: \"I can …\" (one per line)",
+  "level": "Level",
+  "unitNumber": "Unit number",
+  "required": "Required",
+  "removeItem": "Remove",
+  "homeworkOptional": "Only if the tutor gives it",
+  "explanation": "Explanation",
+  "example": "Example",
+  "showAnswer": "Show answer",
+  "account": "Account",
+  "signUp": "Create account",
+  "signInSubtitle": "Welcome back.",
+  "signUpSubtitle": "Start with a free {days}-day trial.",
+  "@signUpSubtitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "signUpSubtitleNoTrial": "Create an account to start learning.",
+  "yourName": "Your name",
+  "passwordHint": "At least 6 characters",
+  "haveAccount": "Already have an account? Sign in",
+  "noAccount": "New here? Create an account",
+  "forgotPassword": "Forgot password?",
+  "resetSent": "If an account exists for that email, we sent a link to reset the password.",
+  "enterEmailFirst": "Type your email first.",
+  "consentAdult": "I am 18 or older.",
+  "consentTerms": "I accept the terms of use.",
+  "consentPrivacy": "I have read the privacy notice.",
+  "read": "Read",
+  "consentRequired": "Please tick all three boxes.",
+  "errEmailInUse": "An account with this email already exists.",
+  "errWeakPassword": "The password must be at least 6 characters.",
+  "errInvalidEmail": "That email address doesn't look right.",
+  "errNetwork": "No connection. Please try again.",
+  "errUnknown": "Something went wrong. Please try again.",
+  "errRecentLogin": "Please enter your password again.",
+  "demoAccountsNote": "Demo mode: accounts are saved only in this browser.",
+  "privacyNotice": "Privacy notice",
+  "termsOfUse": "Terms of use",
+  "legalDraftNote": "Draft: to be checked by a lawyer before launch.",
+  "yourAccess": "Your access",
+  "statusTrial": "{days, plural, =1{Free trial: 1 day left} other{Free trial: {days} days left}}",
+  "@statusTrial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "statusPaid": "Access until {date}",
+  "@statusPaid": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statusNone": "No active access",
+  "howToPay": "How to pay",
+  "changeName": "Change name",
+  "yourData": "Your data",
+  "downloadData": "Get a copy of my data",
+  "downloadDataHelp": "Everything we store about you, as text you can copy and keep.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "close": "Close",
+  "deleteAccount": "Delete my account",
+  "deleteAccountHelp": "Deletes your account and your data. This cannot be undone.",
+  "deleteAccountConfirm": "Type your password to delete your account for good.",
+  "deleteAccountConfirmDemo": "Delete this demo account?",
+  "accountDeleted": "Your account was deleted.",
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "getAccess": "Get access",
+  "accessLocked": "Lessons need an account",
+  "accessLockedBody": "{days, plural, =0{Sign in or create an account to open the lessons.} =1{Sign in or create an account. New accounts get 1 free day.} other{Sign in or create an account. New accounts get {days} free days.}}",
+  "@accessLockedBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "accessEnded": "Your access has ended",
+  "accessEndedBody": "Pay by bank transfer and your tutor will switch your access back on.",
+  "price": "Price",
+  "bankName": "Bank",
+  "accountHolder": "Account holder",
+  "iban": "IBAN",
+  "paymentReference": "Write your email in the payment description: {email}",
+  "@paymentReference": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "bankDetailsMissing": "Bank details will be added soon. Please contact your tutor.",
+  "iHavePaid": "I've paid",
+  "paymentNoteHint": "Date, amount or anything your tutor should know (optional)",
+  "paymentNoticeSent": "Thanks! Your tutor will check the payment and switch your access on.",
+  "paymentNoticeSentAt": "Payment notice sent on {date}.",
+  "@paymentNoticeSentAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "signInToPay": "Sign in first, so your tutor knows who paid.",
+  "consentUpdatedTitle": "We updated our terms",
+  "consentUpdatedBody": "Please read and accept the updated terms of use and privacy notice to continue.",
+  "acceptAndContinue": "Accept and continue",
+  "students": "Students",
+  "studentsEmpty": "No students yet.",
+  "searchStudents": "Search by name or email",
+  "filterAll": "All",
+  "filterPaymentNotices": "Says paid",
+  "filterNoAccess": "No access",
+  "filterActive": "Active",
+  "giveMonths": "{months, plural, =1{+1 month} other{+{months} months}}",
+  "@giveMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "turnOffAccess": "Turn off access",
+  "pickEndDate": "Pick end date",
+  "joinedOn": "Joined {date}",
+  "@joinedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saysPaidOn": "Says paid on {date}",
+  "@saysPaidOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "privateNoteHint": "Private note (only you see it)",
+  "accessUpdated": "Access updated",
+  "statusTrialShort": "Trial",
+  "statusPaidShort": "Paid",
+  "statusNoneShort": "No access",
+  "daysLeftShort": "{days, plural, =1{1 day left} other{{days} days left}}",
+  "@daysLeftShort": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "startLiveClass": "Start live class",
+  "liveHostHelp": "Students enter this code to follow your screen. When you move to another section or lesson, they move too.",
+  "endLiveClass": "End class",
+  "joinWithCode": "Join with a class code",
+  "classCode": "Class code",
+  "join": "Join",
+  "followingLive": "Following your tutor live · code {code}",
+  "@followingLive": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "hostingLive": "You are teaching live · code {code}",
+  "@hostingLive": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "liveNotFound": "There is no live class with that code right now.",
+  "liveEnded": "The live class has ended.",
+  "liveDemoNote": "Demo: this works between tabs of the same browser.",
+  "importStarter": "Import starter lessons",
+  "importStarterHelp": "Copies the lessons that come with the app into the database. Lessons already there are kept.",
+  "importDone": "{count, plural, =0{Nothing new to import} =1{1 item imported} other{{count} items imported}}",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "becomeStudent": "Become a student",
+  "becomeStudentSub": "Two ways to learn with {name}. Not sure yet? Start the free trial and decide later.",
+  "@becomeStudentSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planSelfStudy": "Self-study",
+  "planSelfStudySub": "Learn at your own pace with the app.",
+  "planSelf1": "All lessons, from complete beginner up",
+  "planSelf2": "Audio, quizzes, writing and word games",
+  "planSelf3": "On your phone and computer",
+  "planLive": "One-to-one live classes",
+  "planLiveSub": "Private lessons with {name} on Zoom or Google Meet.",
+  "@planLiveSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planLive1": "Lessons at your level and pace",
+  "planLive2": "Plenty of speaking practice",
+  "planLive3": "The app is included: lessons and homework",
+  "startFreeTrial": "Start free trial",
+  "freeTrialNote": "{days, plural, =0{Create an account to start.} =1{1 day free. No card needed.} other{{days} days free. No card needed.}}",
+  "@freeTrialNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "messageOnWhatsApp": "Message on WhatsApp",
+  "sendEmail": "Send an email",
+  "bookATime": "Book a time",
+  "yourLevelOptional": "Your level (optional)",
+  "levelNotSure": "Not sure",
+  "levelBeginner": "Complete beginner",
+  "howLiveWorks": "How live classes work",
+  "liveStep1": "Send {name} a message with your level and the times that suit you.",
+  "@liveStep1": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "liveStep2": "Agree on a time and how many lessons you want.",
+  "liveStep3": "Pay by bank transfer and join the class on Zoom or Google Meet.",
+  "contactTitle": "Contact {name}",
+  "@contactTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactSub": "Questions about lessons, levels or prices? Get in touch.",
+  "contact": "Contact",
+  "exampleContactNote": "Example details: the real ones go into app_config.json.",
+  "phone": "Phone",
+  "whatsapp": "WhatsApp",
+  "instagram": "Instagram",
+  "telegram": "Telegram",
+  "youtube": "YouTube",
+  "facebook": "Facebook",
+  "linkedin": "LinkedIn",
+  "website": "Website",
+  "enrolEmailSubject": "Live Arabic classes",
+  "myLevelIs": "My level: {level}",
+  "@myLevelIs": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingLink": "Video call link (Zoom or Google Meet)",
+  "meetingLinkHint": "Paste your Zoom or Meet link",
+  "meetingNewMeet": "New Google Meet",
+  "meetingNewZoom": "Open Zoom",
+  "meetingRemember": "Saved on this device and shared with students who join.",
+  "meetingOptional": "You can start without a link and teach the screen only.",
+  "startAndOpenCall": "Start class",
+  "openCall": "Open call",
+  "joinVideoCall": "Join video call",
+  "meetingInvalid": "The link must start with https://",
+  "roleTutor": "Tutor",
+  "makeTutor": "Make tutor",
+  "removeTutor": "Remove tutor",
+  "makeTutorHelp": "Give this person the Tutor area (lessons, students, live class).",
+  "isTutorNow": "This person is a tutor.",
+  "tutorAdded": "Tutor added. They can sign in at /#/tutor",
+  "tutorRemoved": "Tutor removed",
+  "vowelMarks": "Vowel marks",
+  "transliteration": "Transliteration",
+  "@vowelMarks": {
+    "description": "Switch that shows or hides Arabic harakat in lesson text"
+  },
+  "@transliteration": {
+    "description": "Switch that shows or hides Latin/Cyrillic transliteration for beginners"
+  },
+  "spaceKey": "Space",
+  "deleteKey": "Delete",
+  "hideTranslit": "Hide transliteration",
+  "showTranslitAll": "Show transliteration",
+  "tapToReveal": "Tap to see"
+}

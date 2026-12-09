@@ -1,0 +1,399 @@
+{
+ "id": "a1-u06-c03",
+ "title": {
+  "en": "Days of the week",
+  "ru": "Дни недели",
+  "ar": "أَيَّامُ الْأُسْبُوعِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Days; يَوْمَ",
+   "ru": "Дни; يَوْمَ"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What is your favourite day of the week? Why?",
+     "ru": "Какой ваш любимый день недели? Почему?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "يَوْمٌ",
+     "tl": {
+      "en": "yawmun",
+      "ru": "яумун"
+     },
+     "en": "day",
+     "ru": "день"
+    },
+    {
+     "ar": "أُسْبُوعٌ",
+     "tl": {
+      "en": "usbūʿun",
+      "ru": "усбуʿун"
+     },
+     "en": "week",
+     "ru": "неделя"
+    },
+    {
+     "ar": "الْأَحَدُ",
+     "tl": {
+      "en": "al-aḥadu",
+      "ru": "ал-ахаду"
+     },
+     "en": "Sunday",
+     "ru": "воскресенье"
+    },
+    {
+     "ar": "الِاثْنَيْنِ",
+     "tl": {
+      "en": "al-ithnayni",
+      "ru": "ал-иснейни"
+     },
+     "en": "Monday",
+     "ru": "понедельник"
+    },
+    {
+     "ar": "الثُّلَاثَاءُ",
+     "tl": {
+      "en": "ath-thulāthāʾu",
+      "ru": "ас-суласаʼу"
+     },
+     "en": "Tuesday",
+     "ru": "вторник"
+    },
+    {
+     "ar": "الْأَرْبِعَاءُ",
+     "tl": {
+      "en": "al-arbiʿāʾu",
+      "ru": "ал-арбиʿаʼу"
+     },
+     "en": "Wednesday",
+     "ru": "среда"
+    },
+    {
+     "ar": "الْخَمِيسُ",
+     "tl": {
+      "en": "al-khamīsu",
+      "ru": "ал-хамису"
+     },
+     "en": "Thursday",
+     "ru": "четверг"
+    },
+    {
+     "ar": "الْجُمُعَةُ",
+     "tl": {
+      "en": "al-jumuʿatu",
+      "ru": "ал-джумуʿату"
+     },
+     "en": "Friday",
+     "ru": "пятница"
+    },
+    {
+     "ar": "السَّبْتُ",
+     "tl": {
+      "en": "as-sabtu",
+      "ru": "ас-сабту"
+     },
+     "en": "Saturday",
+     "ru": "суббота"
+    },
+    {
+     "ar": "الْيَوْمَ",
+     "tl": {
+      "en": "al-yawma",
+      "ru": "ал-яума"
+     },
+     "en": "today",
+     "ru": "сегодня"
+    },
+    {
+     "ar": "غَدًا",
+     "tl": {
+      "en": "ghadan",
+      "ru": "гадан"
+     },
+     "en": "tomorrow",
+     "ru": "завтра"
+    },
+    {
+     "ar": "أَمْسِ",
+     "tl": {
+      "en": "amsi",
+      "ru": "амси"
+     },
+     "en": "yesterday",
+     "ru": "вчера"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Layla and Anna plan their week.",
+    "ru": "Лейла и Анна планируют неделю."
+   },
+   "lines": [
+    {
+     "ar": "مَا الْيَوْمُ يَا أَنَّا؟",
+     "tl": {
+      "en": "mā l-yawmu yā annā?",
+      "ru": "ма л-яуму я анна?"
+     },
+     "en": "What day is it today, Anna?",
+     "ru": "Какой сегодня день, Анна?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "الْيَوْمَ يَوْمُ الْأَرْبِعَاءِ.",
+     "tl": {
+      "en": "al-yawma yawmu l-arbiʿāʾi.",
+      "ru": "ал-яума яуму л-арбиʿаʼи."
+     },
+     "en": "Today is Wednesday.",
+     "ru": "Сегодня среда.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "وَمَاذَا تَفْعَلِينَ غَدًا؟",
+     "tl": {
+      "en": "wa-mādhā tafʿalīna ghadan?",
+      "ru": "ва-маза тафʿалина гадан?"
+     },
+     "en": "And what are you doing tomorrow?",
+     "ru": "А что ты делаешь завтра?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "غَدًا أَدْرُسُ الْعَرَبِيَّةَ. وَيَوْمَ الْجُمُعَةِ أَزُورُ صَدِيقَتِي.",
+     "tl": {
+      "en": "ghadan adrusu l-ʿarabiyyata. wa-yawma l-jumuʿati azūru ṣadīqatī.",
+      "ru": "гадан адрусу л-ʿарабийята. ва-яума л-джумуʿати азуру садикати."
+     },
+     "en": "Tomorrow I study Arabic. On Friday I visit my friend.",
+     "ru": "Завтра я изучаю арабский. В пятницу навещаю подругу.",
+     "speaker": "anna"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "“On” a day: يَوْمَ",
+      "ru": "«В» день: يَوْمَ"
+     },
+     "explanation": {
+      "en": "To say “on Friday”, use «yawma l-jumuʿati». «Kulla yawmin» = every day. The Muslim week begins on Sunday («al-aḥad» means “the first”).",
+      "ru": "Чтобы сказать «в пятницу», используйте «йавма ль-джумуъати». «Кулла яумин» — каждый день. Мусульманская неделя начинается с воскресенья («аль-ахад» — «первый»)."
+     },
+     "examples": [
+      {
+       "ar": "يَوْمَ السَّبْتِ أَنَامُ كَثِيرًا.",
+       "tl": {
+        "en": "yawma s-sabti anāmu kathīran.",
+        "ru": "яума с-сабти анаму касиран."
+       },
+       "en": "On Saturday I sleep a lot.",
+       "ru": "В субботу я много сплю."
+      },
+      {
+       "ar": "أَدْرُسُ يَوْمَ الِاثْنَيْنِ.",
+       "tl": {
+        "en": "adrusu yawma l-ithnayni.",
+        "ru": "адрусу яума л-иснейни."
+       },
+       "en": "I study on Monday.",
+       "ru": "Я учусь в понедельник."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «al-jumuʿatu»?",
+      "ru": "Что такое «аль-джумуъату»?"
+     },
+     "options": [
+      "Friday",
+      "Thursday",
+      "Saturday"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «ghadan»?",
+      "ru": "Что такое «гадан»?"
+     },
+     "options": [
+      "tomorrow",
+      "yesterday",
+      "today"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “Today is Wednesday.”",
+      "ru": "Составьте: «Сегодня среда»."
+     },
+     "words": [
+      "الْأَرْبِعَاءِ",
+      "يَوْمُ",
+      "الْيَوْمَ"
+     ],
+     "answer": "الْيَوْمَ يَوْمُ الْأَرْبِعَاءِ"
+    }
+   ]
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Game",
+    "ru": "Игра",
+    "ar": "لُعْبَة"
+   },
+   "pairs": [
+    [
+     "Monday",
+     "الِاثْنَيْنِ"
+    ],
+    [
+     "Tuesday",
+     "الثُّلَاثَاءُ"
+    ],
+    [
+     "Thursday",
+     "الْخَمِيسُ"
+    ],
+    [
+     "Friday",
+     "الْجُمُعَةُ"
+    ]
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "يَوْمُ الْجُمُعَةِ يَوْمٌ خَاصٌّ. أَذْهَبُ إِلَى الْمَسْجِدِ، ثُمَّ أَزُورُ أُسْرَتِي. وَيَوْمَ السَّبْتِ أَقْرَأُ كِتَابًا فِي الْحَدِيقَةِ."
+   },
+   "tl": {
+    "en": "yawmu l-jumuʿati yawmun khāṣṣun. adhhabu ilā l-masjidi, thumma azūru usratī. wa-yawma s-sabti aqraʾu kitāban fī l-ḥadīqati.",
+    "ru": "яуму л-джумуʿати яумун хассун. азхабу ила л-масджиди, сумма азуру усрати. ва-яума с-сабти акраʼу китабан фи л-хадикати."
+   },
+   "translation": {
+    "en": "Friday is a special day. I go to the mosque, then I visit my family. And on Saturday I read a book in the park.",
+    "ru": "Пятница — особенный день. Я иду в мечеть, потом навещаю семью. А в субботу читаю книгу в парке."
+   },
+   "glossary": [
+    {
+     "ar": "خَاصٌّ",
+     "tl": {
+      "en": "khāṣṣun",
+      "ru": "хассун"
+     },
+     "en": "special",
+     "ru": "особенный"
+    },
+    {
+     "ar": "أُسْرَةٌ",
+     "tl": {
+      "en": "usratun",
+      "ru": "усратун"
+     },
+     "en": "family",
+     "ru": "семья"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "يَقْرَأُ يَوْمَ الْجُمُعَةِ.",
+      "en": "He reads on Friday.",
+      "ru": "Он читает в пятницу."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write what you do on three different days.",
+    "ru": "Напишите, что вы делаете в три разных дня."
+   },
+   "modelAnswer": "يَوْمَ الِاثْنَيْنِ أَعْمَلُ. يَوْمَ الْخَمِيسِ أَدْرُسُ. يَوْمَ الْجُمُعَةِ أَزُورُ أُسْرَتِي.",
+   "selfCheckList": [
+    {
+     "en": "I used يَوْمَ before each day.",
+     "ru": "Я использовал(а) يَوْمَ перед каждым днём."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write your week plan in Arabic: seven days, one activity each.",
+    "ru": "Составьте план недели по-арабски: семь дней, по одному делу."
+   }
+  }
+ ]
+}

@@ -1,0 +1,341 @@
+{
+ "id": "a2-u03-c03",
+ "title": {
+  "en": "This one or that one?",
+  "ru": "Этот или тот?",
+  "ar": "هٰذَا أَمْ ذٰلِكَ؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Demonstratives",
+   "ru": "Указательные местоимения"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Point at two objects near you: “this” and “that”. How do you say them in your language?",
+     "ru": "Покажите на два предмета рядом: «этот» и «тот»."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "هٰذَا",
+     "tl": {
+      "en": "hādhā",
+      "ru": "хаза"
+     },
+     "en": "this (m)",
+     "ru": "этот (м)"
+    },
+    {
+     "ar": "هٰذِهِ",
+     "tl": {
+      "en": "hādhihi",
+      "ru": "хазихи"
+     },
+     "en": "this (f)",
+     "ru": "эта (ж)"
+    },
+    {
+     "ar": "ذٰلِكَ",
+     "tl": {
+      "en": "dhālika",
+      "ru": "залика"
+     },
+     "en": "that (m)",
+     "ru": "тот (м)"
+    },
+    {
+     "ar": "تِلْكَ",
+     "tl": {
+      "en": "tilka",
+      "ru": "тилка"
+     },
+     "en": "that (f)",
+     "ru": "та (ж)"
+    },
+    {
+     "ar": "هٰؤُلَاءِ",
+     "tl": {
+      "en": "hāʾulāʾi",
+      "ru": "хаʼулаʼи"
+     },
+     "en": "these (people)",
+     "ru": "эти (люди)"
+    },
+    {
+     "ar": "أُولٰئِكَ",
+     "tl": {
+      "en": "ulāʾika",
+      "ru": "улаʼика"
+     },
+     "en": "those (people)",
+     "ru": "те (люди)"
+    },
+    {
+     "ar": "أَمْ",
+     "tl": {
+      "en": "am",
+      "ru": "ам"
+     },
+     "en": "or (in a choice)",
+     "ru": "или (при выборе)"
+    },
+    {
+     "ar": "أَوْ",
+     "tl": {
+      "en": "aw",
+      "ru": "ау"
+     },
+     "en": "or",
+     "ru": "или"
+    },
+    {
+     "ar": "أَيُّهُمَا؟",
+     "tl": {
+      "en": "ayyuhumā?",
+      "ru": "ейюхума?"
+     },
+     "en": "which of the two?",
+     "ru": "который из двух?"
+    },
+    {
+     "ar": "أُفَضِّلُ",
+     "tl": {
+      "en": "ufaḍḍilu",
+      "ru": "уфаддилу"
+     },
+     "en": "I prefer",
+     "ru": "я предпочитаю"
+    },
+    {
+     "ar": "الْأَرْخَصُ",
+     "tl": {
+      "en": "al-arkhaṣu",
+      "ru": "ал-архасу"
+     },
+     "en": "the cheaper",
+     "ru": "более дешёвый"
+    },
+    {
+     "ar": "هَدِيَّةٌ",
+     "tl": {
+      "en": "hadiyyatun",
+      "ru": "хадийятун"
+     },
+     "en": "gift",
+     "ru": "подарок"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Karim chooses a gift with Layla.",
+    "ru": "Карим выбирает подарок вместе с Лейлой."
+   },
+   "lines": [
+    {
+     "ar": "أَيُّهُمَا أَجْمَلُ: هٰذَا الْكِتَابُ أَمْ ذٰلِكَ؟",
+     "tl": {
+      "en": "ayyuhumā ajmalu: hādhā l-kitābu am dhālika?",
+      "ru": "ейюхума аджмалу: хаза л-китабу ам залика?"
+     },
+     "en": "Which is nicer: this book or that one?",
+     "ru": "Какая красивее: эта книга или та?",
+     "speaker": "karim"
+    },
+    {
+     "ar": "ذٰلِكَ أَجْمَلُ، لٰكِنَّ هٰذَا أَرْخَصُ.",
+     "tl": {
+      "en": "dhālika ajmalu, lākinna hādhā arkhaṣu.",
+      "ru": "залика аджмалу, лакинна хаза архасу."
+     },
+     "en": "That one is nicer, but this one is cheaper.",
+     "ru": "Та красивее, но эта дешевле.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أُفَضِّلُ الْأَجْمَلَ. هَدِيَّةٌ لِأُمِّي.",
+     "tl": {
+      "en": "ufaḍḍilu l-ajmala. hadiyyatun li-ummī.",
+      "ru": "уфаддилу л-аджмала. хадийятун ли-умми."
+     },
+     "en": "I prefer the nicer one. A gift for my mother.",
+     "ru": "Я предпочту красивую. Подарок маме.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "اِخْتِيَارٌ مُمْتَازٌ!",
+     "tl": {
+      "en": "ikhtiyārun mumtāzun!",
+      "ru": "ихтиярун мумтазун!"
+     },
+     "en": "Excellent choice!",
+     "ru": "Отличный выбор!",
+     "speaker": "layla"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "This and that",
+      "ru": "Этот и тот"
+     },
+     "explanation": {
+      "en": "«Hādhā» (this, m) and «hādhihi» (this, f) are for near things; «dhālika» (that, m) and «tilka» (that, f) are for far ones. Before a noun with «al-»: «hādhā l-kitābu» (this book). Without «al-» it is a sentence: «hādhā kitābun» (this is a book). Plurals: «hāʾulāʾi» (these) and «ulāʾika» (those) for people; for things use «hādhihi» and «tilka».",
+      "ru": "«Хаза» (этот, м) и «хазихи» (эта, ж) — для близких предметов; «залика» (тот, м) и «тилька» (та, ж) — для далёких. Перед словом с «аль-»: «хаза ль-китабу» (эта книга). Без «аль-» — предложение: «хаза китабун» (это книга). Для людей во множественном: «хаулаи» (эти) и «уляика» (те); для вещей используют «хазихи» и «тилька»."
+     },
+     "examples": [
+      {
+       "ar": "هٰذِهِ الْمَدِينَةُ جَمِيلَةٌ.",
+       "tl": {
+        "en": "hādhihi l-madīnatu jamīlatun.",
+        "ru": "хазихи л-мадинату джамилатун."
+       },
+       "en": "This city is beautiful.",
+       "ru": "Этот город красив."
+      },
+      {
+       "ar": "هٰؤُلَاءِ الطُّلَّابُ مُهَذَّبُونَ.",
+       "tl": {
+        "en": "hāʾulāʾi ṭ-ṭullābu muhadhdhabūna.",
+        "ru": "хаʼулаʼи т-туллабу мухаззабуна."
+       },
+       "en": "These students are polite.",
+       "ru": "Эти ученики вежливы."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which means “this city” (f)?",
+      "ru": "Что значит «этот город» (ж)?"
+     },
+     "options": [
+      "هٰذِهِ الْمَدِينَةُ",
+      "هٰذَا الْمَدِينَةُ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which is for “that” (f)?",
+      "ru": "Что для «та» (ж)?"
+     },
+     "options": [
+      "تِلْكَ",
+      "ذٰلِكَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I prefer this book.”",
+      "ru": "Составьте: «Я предпочитаю эту книгу»."
+     },
+     "words": [
+      "الْكِتَابَ",
+      "هٰذَا",
+      "أُفَضِّلُ"
+     ],
+     "answer": "أُفَضِّلُ هٰذَا الْكِتَابَ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«hādhā kitābun» means “this book” (a phrase).",
+      "en": "«hādhā kitābun» means “this book” (a phrase).",
+      "ru": "«хаза китабун» — «эта книга» (словосочетание)."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "ذَهَبْتُ إِلَى السُّوقِ وَرَأَيْتُ قَمِيصَيْنِ. هٰذَا الْقَمِيصُ أَبْيَضُ وَذٰلِكَ أَزْرَقُ. أَيُّهُمَا أَرْخَصُ؟ اِشْتَرَيْتُ الْأَبْيَضَ."
+   },
+   "tl": {
+    "en": "dhahabtu ilā s-sūqi wa-raʾaytu qamīṣayni. hādhā l-qamīṣu abyaḍu wa-dhālika azraqu. ayyuhumā arkhaṣu? ishtaraytu l-abyaḍa.",
+    "ru": "захабту ила с-суки ва-раʼейту камисейни. хаза л-камису абяду ва-залика азраку. ейюхума архасу? иштарейту л-абяда."
+   },
+   "translation": {
+    "en": "I went to the market and saw two shirts. This shirt is white and that one is blue. Which is cheaper? I bought the white one.",
+    "ru": "Я пошёл на рынок и увидел две рубашки. Эта рубашка белая, а та синяя. Какая дешевле? Я купил белую."
+   },
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "اِشْتَرَى الْقَمِيصَ الْأَزْرَقَ.",
+      "en": "He bought the blue shirt.",
+      "ru": "Он купил синюю рубашку."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Choose between two things (two books, shirts ...) and explain your choice in six sentences.",
+    "ru": "Выберите между двумя вещами и объясните выбор шестью предложениями."
+   }
+  }
+ ]
+}

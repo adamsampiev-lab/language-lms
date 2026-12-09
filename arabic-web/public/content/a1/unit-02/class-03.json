@@ -1,0 +1,562 @@
+{
+ "id": "a1-u02-c03",
+ "title": {
+  "en": "In the café",
+  "ru": "В кафе",
+  "ar": "فِي الْمَقْهَى"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "لَيْسَ with the accusative",
+   "ru": "لَيْسَ и винительный падеж"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What do you usually drink in the morning? And what do you eat with it?",
+     "ru": "Что вы обычно пьёте утром? И что едите?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "قَهْوَةٌ",
+     "tl": {
+      "en": "qahwatun",
+      "ru": "кахватун"
+     },
+     "en": "coffee",
+     "ru": "кофе"
+    },
+    {
+     "ar": "شَايٌ",
+     "tl": {
+      "en": "shāyun",
+      "ru": "шаюн"
+     },
+     "en": "tea",
+     "ru": "чай"
+    },
+    {
+     "ar": "مَاءٌ",
+     "tl": {
+      "en": "māʾun",
+      "ru": "маʼун"
+     },
+     "en": "water",
+     "ru": "вода"
+    },
+    {
+     "ar": "عَصِيرٌ",
+     "tl": {
+      "en": "ʿaṣīrun",
+      "ru": "ʿасирун"
+     },
+     "en": "juice",
+     "ru": "сок"
+    },
+    {
+     "ar": "حَلِيبٌ",
+     "tl": {
+      "en": "ḥalībun",
+      "ru": "халибун"
+     },
+     "en": "milk",
+     "ru": "молоко"
+    },
+    {
+     "ar": "سُكَّرٌ",
+     "tl": {
+      "en": "sukkarun",
+      "ru": "суккарун"
+     },
+     "en": "sugar",
+     "ru": "сахар"
+    },
+    {
+     "ar": "خُبْزٌ",
+     "tl": {
+      "en": "khubzun",
+      "ru": "хубзун"
+     },
+     "en": "bread",
+     "ru": "хлеб"
+    },
+    {
+     "ar": "كَعْكَةٌ",
+     "tl": {
+      "en": "kaʿkatun",
+      "ru": "каʿкатун"
+     },
+     "en": "cake",
+     "ru": "торт, пирожное"
+    },
+    {
+     "ar": "سَاخِنٌ",
+     "tl": {
+      "en": "sākhinun",
+      "ru": "сахинун"
+     },
+     "en": "hot",
+     "ru": "горячий"
+    },
+    {
+     "ar": "بَارِدٌ",
+     "tl": {
+      "en": "bāridun",
+      "ru": "баридун"
+     },
+     "en": "cold",
+     "ru": "холодный"
+    },
+    {
+     "ar": "لَذِيذٌ",
+     "tl": {
+      "en": "ladhīdhun",
+      "ru": "лазизун"
+     },
+     "en": "tasty",
+     "ru": "вкусный"
+    },
+    {
+     "ar": "لَيْسَ",
+     "tl": {
+      "en": "laysa",
+      "ru": "лейса"
+     },
+     "en": "is not",
+     "ru": "не является"
+    },
+    {
+     "ar": "مِنْ فَضْلِكَ",
+     "tl": {
+      "en": "min faḍlika",
+      "ru": "мин фадлика"
+     },
+     "en": "please (to a man)",
+     "ru": "пожалуйста (мужчине)"
+    },
+    {
+     "ar": "مِنْ فَضْلِكِ",
+     "tl": {
+      "en": "min faḍliki",
+      "ru": "мин фадлики"
+     },
+     "en": "please (to a woman)",
+     "ru": "пожалуйста (женщине)"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel and Anna sit in the café corner. Layla brings a tray.",
+    "ru": "Дэниел и Анна сидят в углу кафе. Лейла приносит поднос."
+   },
+   "lines": [
+    {
+     "ar": "هٰذِهِ قَهْوَةٌ سَاخِنَةٌ. وَهٰذَا شَايٌ.",
+     "tl": {
+      "en": "hādhihi qahwatun sākhinatun. wa-hādhā shāyun.",
+      "ru": "хазихи кахватун сахинатун. ва-хаза шаюн."
+     },
+     "en": "This is hot coffee. And this is tea.",
+     "ru": "Это горячий кофе. А это чай.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "شُكْرًا. هَلْ هٰذَا عَصِيرٌ؟",
+     "tl": {
+      "en": "shukran. hal hādhā ʿaṣīrun?",
+      "ru": "шукран. хал хаза ʿасирун?"
+     },
+     "en": "Thank you. Is this juice?",
+     "ru": "Спасибо. Это сок?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "لَا، هٰذَا لَيْسَ عَصِيرًا. هٰذَا حَلِيبٌ.",
+     "tl": {
+      "en": "lā, hādhā laysa ʿaṣīran. hādhā ḥalībun.",
+      "ru": "ла, хаза лейса ʿасиран. хаза халибун."
+     },
+     "en": "No, this is not juice. This is milk.",
+     "ru": "Нет, это не сок. Это молоко.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "الْقَهْوَةُ لَذِيذَةٌ، وَلٰكِنَّهَا سَاخِنَةٌ!",
+     "tl": {
+      "en": "al-qahwatu ladhīdhatun, wa-lākinnahā sākhinatun!",
+      "ru": "ал-кахвату лазизатун, ва-лакиннаха сахинатун!"
+     },
+     "en": "The coffee is tasty, but it is hot!",
+     "ru": "Кофе вкусный, но горячий!",
+     "speaker": "anna"
+    },
+    {
+     "ar": "هٰذَا مَاءٌ بَارِدٌ. مِنْ فَضْلِكِ.",
+     "tl": {
+      "en": "hādhā māʾun bāridun. min faḍliki.",
+      "ru": "хаза маʼун баридун. мин фадлики."
+     },
+     "en": "This is cold water. Here you are.",
+     "ru": "Вот холодная вода. Пожалуйста.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "شُكْرًا يَا لَيْلَى!",
+     "tl": {
+      "en": "shukran yā laylā!",
+      "ru": "шукран я лейла!"
+     },
+     "en": "Thank you, Layla!",
+     "ru": "Спасибо, Лейла!",
+     "speaker": "anna"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Saying “is not” with لَيْسَ",
+      "ru": "Отрицание «не является» с لَيْسَ"
+     },
+     "explanation": {
+      "en": "«laysa» means “is not”. The thing it denies takes the ending «-an» (tanwin with fatha): «hādhā laysa shāyan». For a feminine thing, use «laysat»: «hādhihi laysat qahwatan». The sound «-an» is written ـًا on most nouns, but ـةً on nouns ending in ta marbuta.",
+      "ru": "«лейса» — «не является». Слово после неё получает окончание «-ан» (танвин с фатхой): «хаза лейса шайан». Для женского рода — «лейсат»: «хазихи лейсат кахватан». Окончание «-ан» пишется ـًا у большинства слов, а ـةً — у слов на та марбуту."
+     },
+     "table": [
+      [
+       {
+        "en": "Is",
+        "ru": "Есть",
+        "ar": "إِثْبَات"
+       },
+       {
+        "en": "Is not",
+        "ru": "Нет",
+        "ar": "نَفْي"
+       }
+      ],
+      [
+       "هٰذَا شَايٌ.",
+       "هٰذَا لَيْسَ شَايًا."
+      ],
+      [
+       "هٰذِهِ قَهْوَةٌ.",
+       "هٰذِهِ لَيْسَتْ قَهْوَةً."
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "هٰذَا لَيْسَ عَصِيرًا.",
+       "tl": {
+        "en": "hādhā laysa ʿaṣīran.",
+        "ru": "хаза лейса ʿасиран."
+       },
+       "en": "This is not juice.",
+       "ru": "Это не сок."
+      },
+      {
+       "ar": "الشَّايُ لَيْسَ بَارِدًا.",
+       "tl": {
+        "en": "ash-shāyu laysa bāridan.",
+        "ru": "аш-шаю лейса баридан."
+       },
+       "en": "The tea is not cold.",
+       "ru": "Чай не холодный."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which is correct: “This is not coffee.”",
+      "ru": "Что верно: «Это не кофе»."
+     },
+     "options": [
+      "هٰذِهِ لَيْسَتْ قَهْوَةً.",
+      "هٰذِهِ لَيْسَ قَهْوَةٌ."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which is correct: “This is not tea.”",
+      "ru": "Что верно: «Это не чай»."
+     },
+     "options": [
+      "هٰذَا لَيْسَ شَايٌ.",
+      "هٰذَا لَيْسَ شَايًا."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the answer (it is milk).",
+      "ru": "Выберите ответ (это молоко).",
+      "ar": "هَلْ هٰذَا عَصِيرٌ؟"
+     },
+     "options": [
+      "نَعَمْ، هٰذَا عَصِيرٌ.",
+      "لَا، هٰذَا لَيْسَ عَصِيرًا."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which means “cold”?",
+      "ru": "Что значит «холодный»?"
+     },
+     "options": [
+      "سَاخِنٌ",
+      "بَارِدٌ",
+      "لَذِيذٌ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “The water is cold.”",
+      "ru": "Составьте: «Вода холодная»."
+     },
+     "words": [
+      "بَارِدٌ",
+      "الْمَاءُ"
+     ],
+     "answer": "الْمَاءُ بَارِدٌ"
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “This is not milk.”",
+      "ru": "Составьте: «Это не молоко»."
+     },
+     "words": [
+      "حَلِيبًا",
+      "لَيْسَ",
+      "هٰذَا"
+     ],
+     "answer": "هٰذَا لَيْسَ حَلِيبًا"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type “is not” for a feminine thing: “This is ___ cake.”",
+      "ru": "Впишите «не является» для женского рода."
+     },
+     "answer": [
+      "لَيْسَتْ"
+     ],
+     "before": "هٰذِهِ",
+     "after": "كَعْكَةً."
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْقَهْوَةُ بَارِدَةٌ.",
+      "en": "The coffee is cold.",
+      "ru": "Кофе холодный."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "أَنَا فِي الْمَقْهَى. الْقَهْوَةُ سَاخِنَةٌ وَالْمَاءُ بَارِدٌ. هٰذَا لَيْسَ شَايًا. هٰذَا عَصِيرٌ لَذِيذٌ."
+   },
+   "tl": {
+    "en": "anā fī l-maqhā. al-qahwatu sākhinatun wa-l-māʾu bāridun. hādhā laysa shāyan. hādhā ʿaṣīrun ladhīdhun.",
+    "ru": "ана фи л-макха. ал-кахвату сахинатун ва-л-маʼу баридун. хаза лейса шаян. хаза ʿасирун лазизун."
+   },
+   "translation": {
+    "en": "I am in the café. The coffee is hot and the water is cold. This is not tea. This is tasty juice.",
+    "ru": "Я в кафе. Кофе горячий, а вода холодная. Это не чай. Это вкусный сок."
+   },
+   "glossary": [
+    {
+     "ar": "فِي",
+     "tl": {
+      "en": "fī",
+      "ru": "фи"
+     },
+     "en": "in",
+     "ru": "в"
+    },
+    {
+     "ar": "الْمَقْهَى",
+     "tl": {
+      "en": "al-maqhā",
+      "ru": "ал-макха"
+     },
+     "en": "the café",
+     "ru": "кафе"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْمَاءُ بَارِدٌ.",
+      "en": "The water is cold.",
+      "ru": "Вода холодная."
+     },
+     "answer": true
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "هٰذَا شَايٌ.",
+      "en": "This is tea.",
+      "ru": "Это чай."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "At the café",
+      "ru": "В кафе",
+      "ar": "فِي الْمَقْهَى"
+     },
+     "transcript": {
+      "ar": "مِنْ فَضْلِكَ، هَلْ هٰذَا شَايٌ؟ لَا، هٰذَا لَيْسَ شَايًا. هٰذِهِ قَهْوَةٌ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Is it tea?",
+        "ru": "Это чай?"
+       },
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "What is it?",
+        "ru": "Что это?"
+       },
+       "options": [
+        "coffee",
+        "juice"
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Speaking",
+    "ru": "Говорение",
+    "ar": "مُحَادَثَة"
+   },
+   "task": {
+    "en": "Order and answer aloud, then compare with the model.",
+    "ru": "Закажите и ответьте вслух, затем сравните с образцом."
+   },
+   "turns": [
+    {
+     "ar": "مَاذَا تُرِيدُ؟",
+     "tl": {
+      "en": "mādhā turīdu?",
+      "ru": "маза туриду?"
+     },
+     "en": "What do you want?",
+     "ru": "Что вы хотите?",
+     "speaker": "layla",
+     "modelAnswer": "قَهْوَةً، مِنْ فَضْلِكَ."
+    },
+    {
+     "ar": "هَلْ هٰذَا شَايٌ؟",
+     "tl": {
+      "en": "hal hādhā shāyun?",
+      "ru": "хал хаза шаюн?"
+     },
+     "en": "Is this tea? (it is coffee)",
+     "ru": "Это чай? (на самом деле кофе)",
+     "speaker": "layla",
+     "modelAnswer": "لَا، هٰذَا لَيْسَ شَايًا."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write a four-line menu for your own café in Arabic: two drinks, one food, and one thing you do not have («laysa …»).",
+    "ru": "Напишите по-арабски меню своего кафе из четырёх строк: два напитка, одно блюдо и одно, чего у вас нет («лейса …»)."
+   }
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "id": "a1-u07-c01",
+ "title": {
+  "en": "I like reading",
+  "ru": "Я люблю читать",
+  "ar": "أُحِبُّ الْقِرَاءَةَ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "أُحِبُّ؛ لَا",
+   "ru": "أُحِبُّ؛ لَا"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What do you like to do in your free time? Say three things.",
+     "ru": "Что вы любите делать в свободное время? Назовите три вещи."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "أُحِبُّ",
+     "tl": {
+      "en": "uḥibbu",
+      "ru": "ухиббу"
+     },
+     "en": "I like, I love",
+     "ru": "я люблю"
+    },
+    {
+     "ar": "هِوَايَةٌ",
+     "tl": {
+      "en": "hiwāyatun",
+      "ru": "хиваятун"
+     },
+     "en": "hobby",
+     "ru": "увлечение"
+    },
+    {
+     "ar": "الْقِرَاءَةُ",
+     "tl": {
+      "en": "al-qirāʾatu",
+      "ru": "ал-кираʼату"
+     },
+     "en": "reading",
+     "ru": "чтение"
+    },
+    {
+     "ar": "السِّبَاحَةُ",
+     "tl": {
+      "en": "as-sibāḥatu",
+      "ru": "ас-сибахату"
+     },
+     "en": "swimming",
+     "ru": "плавание"
+    },
+    {
+     "ar": "الطَّبْخُ",
+     "tl": {
+      "en": "aṭ-ṭabkhu",
+      "ru": "ат-табху"
+     },
+     "en": "cooking",
+     "ru": "готовка"
+    },
+    {
+     "ar": "الرَّسْمُ",
+     "tl": {
+      "en": "ar-rasmu",
+      "ru": "ар-расму"
+     },
+     "en": "drawing",
+     "ru": "рисование"
+    },
+    {
+     "ar": "الْمَشْيُ",
+     "tl": {
+      "en": "al-mashyu",
+      "ru": "ал-машю"
+     },
+     "en": "walking",
+     "ru": "прогулки"
+    },
+    {
+     "ar": "كُرَةُ الْقَدَمِ",
+     "tl": {
+      "en": "kuratu l-qadami",
+      "ru": "курату л-кадами"
+     },
+     "en": "football",
+     "ru": "футбол"
+    },
+    {
+     "ar": "الْمُوسِيقَى",
+     "tl": {
+      "en": "al-mūsīqā",
+      "ru": "ал-мусика"
+     },
+     "en": "music",
+     "ru": "музыка"
+    },
+    {
+     "ar": "السَّفَرُ",
+     "tl": {
+      "en": "as-safaru",
+      "ru": "ас-сафару"
+     },
+     "en": "travelling",
+     "ru": "путешествия"
+    },
+    {
+     "ar": "كَثِيرًا",
+     "tl": {
+      "en": "kathīran",
+      "ru": "касиран"
+     },
+     "en": "a lot",
+     "ru": "много"
+    },
+    {
+     "ar": "لَا أُحِبُّ",
+     "tl": {
+      "en": "lā uḥibbu",
+      "ru": "ла ухиббу"
+     },
+     "en": "I do not like",
+     "ru": "я не люблю"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Karim and Anna talk about hobbies.",
+    "ru": "Карим и Анна говорят об увлечениях."
+   },
+   "lines": [
+    {
+     "ar": "مَا هِوَايَتُكِ يَا أَنَّا؟",
+     "tl": {
+      "en": "mā hiwāyatuki yā annā?",
+      "ru": "ма хиваятуки я анна?"
+     },
+     "en": "What is your hobby, Anna?",
+     "ru": "Какое у тебя увлечение, Анна?",
+     "speaker": "karim"
+    },
+    {
+     "ar": "أُحِبُّ الْقِرَاءَةَ وَالسِّبَاحَةَ. وَأَنْتَ؟",
+     "tl": {
+      "en": "uḥibbu l-qirāʾata wa-s-sibāḥata. wa-anta?",
+      "ru": "ухиббу л-кираʼата ва-с-сибахата. ва-анта?"
+     },
+     "en": "I like reading and swimming. And you?",
+     "ru": "Я люблю чтение и плавание. А ты?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "أُحِبُّ كُرَةَ الْقَدَمِ كَثِيرًا، لٰكِنْ لَا أُحِبُّ الطَّبْخَ.",
+     "tl": {
+      "en": "uḥibbu kurata l-qadami kathīran, lākin lā uḥibbu ṭ-ṭabkha.",
+      "ru": "ухиббу курата л-кадами касиран, лакин ла ухиббу т-табха."
+     },
+     "en": "I like football a lot, but I do not like cooking.",
+     "ru": "Я очень люблю футбол, но не люблю готовить.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "أَنَا أَيْضًا لَا أُحِبُّ الطَّبْخَ!",
+     "tl": {
+      "en": "anā ayḍan lā uḥibbu ṭ-ṭabkha!",
+      "ru": "ана ейдан ла ухиббу т-табха!"
+     },
+     "en": "I do not like cooking either!",
+     "ru": "Я тоже не люблю готовить!",
+     "speaker": "anna"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "أُحِبُّ + noun; negation with لَا",
+      "ru": "أُحِبُّ + слово; отрицание с لَا"
+     },
+     "explanation": {
+      "en": "After «uḥibbu» put the thing with «al-» and the ending «-a»: «uḥibbu l-qirāʾata». To say “not”, put «lā» before a present verb: «lā uḥibbu», «lā aktubu», «lā yaʿmalu».",
+      "ru": "После «ухиббу» — слово с «аль-» и окончанием «-а»: «ухиббу ль-кираата». Чтобы сказать «не», поставьте «ля» перед глаголом: «ля ухиббу», «ля актубу», «ля яъмалу»."
+     },
+     "examples": [
+      {
+       "ar": "أُحِبُّ الْمُوسِيقَى.",
+       "tl": {
+        "en": "uḥibbu l-mūsīqā.",
+        "ru": "ухиббу л-мусика."
+       },
+       "en": "I like music.",
+       "ru": "Я люблю музыку."
+      },
+      {
+       "ar": "لَا أُحِبُّ السَّفَرَ.",
+       "tl": {
+        "en": "lā uḥibbu s-safara.",
+        "ru": "ла ухиббу с-сафара."
+       },
+       "en": "I do not like travelling.",
+       "ru": "Я не люблю путешествовать."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I do not like drawing”?",
+      "ru": "Как сказать «я не люблю рисовать»?"
+     },
+     "options": [
+      "لَا أُحِبُّ الرَّسْمَ",
+      "أُحِبُّ لَا الرَّسْمَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «as-sibāḥatu»?",
+      "ru": "Что такое «ас-сибаху»?"
+     },
+     "options": [
+      "swimming",
+      "cooking",
+      "reading"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I like reading a lot.”",
+      "ru": "Составьте: «Я очень люблю чтение»."
+     },
+     "words": [
+      "كَثِيرًا",
+      "الْقِرَاءَةَ",
+      "أُحِبُّ"
+     ],
+     "answer": "أُحِبُّ الْقِرَاءَةَ كَثِيرًا"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the word: “___ uḥibbu” (I do not like).",
+      "ru": "Впишите слово: «___ ухиббу» (я не люблю)."
+     },
+     "answer": [
+      "لَا"
+     ],
+     "after": "أُحِبُّ الطَّبْخَ."
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "هِوَايَتِي الْقِرَاءَةُ. أَقْرَأُ كُلَّ مَسَاءٍ. أُحِبُّ الْكُتُبَ الْعَرَبِيَّةَ. لَا أُحِبُّ كُرَةَ الْقَدَمِ، لٰكِنْ أُحِبُّ الْمَشْيَ فِي الْحَدِيقَةِ."
+   },
+   "tl": {
+    "en": "hiwāyatī l-qirāʾatu. aqraʾu kulla masāʾin. uḥibbu l-kutuba l-ʿarabiyyata. lā uḥibbu kurata l-qadami, lākin uḥibbu l-mashya fī l-ḥadīqati.",
+    "ru": "хиваяти л-кираʼату. акраʼу кулла масаʼин. ухиббу л-кутуба л-ʿарабийята. ла ухиббу курата л-кадами, лакин ухиббу л-машя фи л-хадикати."
+   },
+   "translation": {
+    "en": "My hobby is reading. I read every evening. I like Arabic books. I do not like football, but I like walking in the park.",
+    "ru": "Моё увлечение — чтение. Я читаю каждый вечер. Я люблю арабские книги. Не люблю футбол, но люблю гулять в парке."
+   },
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "هُوَ يُحِبُّ كُرَةَ الْقَدَمِ.",
+      "en": "He likes football.",
+      "ru": "Он любит футбол."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Speaking",
+    "ru": "Говорение",
+    "ar": "مُحَادَثَة"
+   },
+   "task": {
+    "en": "Talk about your hobbies aloud.",
+    "ru": "Расскажите вслух о своих увлечениях."
+   },
+   "turns": [
+    {
+     "ar": "مَا هِوَايَتُكَ؟",
+     "tl": {
+      "en": "mā hiwāyatuka?",
+      "ru": "ма хиваятука?"
+     },
+     "en": "What is your hobby?",
+     "ru": "Какое у тебя увлечение?",
+     "speaker": "karim",
+     "modelAnswer": "أُحِبُّ الْقِرَاءَةَ."
+    },
+    {
+     "ar": "هَلْ تُحِبُّ الطَّبْخَ؟",
+     "tl": {
+      "en": "hal tuḥibbu ṭ-ṭabkha?",
+      "ru": "хал тухиббу т-табха?"
+     },
+     "en": "Do you like cooking?",
+     "ru": "Ты любишь готовить?",
+     "speaker": "karim",
+     "modelAnswer": "لَا، لَا أُحِبُّ الطَّبْخَ."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write about your hobbies: three things you like and two you do not like.",
+    "ru": "Напишите о своих увлечениях: три вещи, которые нравятся, и две, которые нет."
+   }
+  }
+ ]
+}

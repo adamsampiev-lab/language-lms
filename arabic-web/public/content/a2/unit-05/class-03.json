@@ -1,0 +1,341 @@
+{
+ "id": "a2-u05-c03",
+ "title": {
+  "en": "Health advice",
+  "ru": "Советы для здоровья",
+  "ar": "نَصَائِحُ لِلصِّحَّةِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "يَجِبُ أَنْ + verb",
+   "ru": "يَجِبُ أَنْ + глагол"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Give two pieces of advice for a healthy life in your language.",
+     "ru": "Дайте два совета для здорового образа жизни."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "يَجِبُ أَنْ",
+     "tl": {
+      "en": "yajibu an",
+      "ru": "яджибу ан"
+     },
+     "en": "one must",
+     "ru": "нужно"
+    },
+    {
+     "ar": "يَنْبَغِي أَنْ",
+     "tl": {
+      "en": "yanbaghī an",
+      "ru": "янбаги ан"
+     },
+     "en": "one should",
+     "ru": "следует"
+    },
+    {
+     "ar": "نَامَ",
+     "tl": {
+      "en": "nāma",
+      "ru": "нама"
+     },
+     "en": "he slept",
+     "ru": "он спал"
+    },
+    {
+     "ar": "رِيَاضَةٌ",
+     "tl": {
+      "en": "riyāḍatun",
+      "ru": "риядатун"
+     },
+     "en": "sport, exercise",
+     "ru": "спорт"
+    },
+    {
+     "ar": "نَوْمٌ",
+     "tl": {
+      "en": "nawmun",
+      "ru": "наумун"
+     },
+     "en": "sleep",
+     "ru": "сон"
+    },
+    {
+     "ar": "فَاكِهَةٌ",
+     "tl": {
+      "en": "fākihatun",
+      "ru": "факихатун"
+     },
+     "en": "fruit",
+     "ru": "фрукты"
+    },
+    {
+     "ar": "مَاءٌ كَثِيرٌ",
+     "tl": {
+      "en": "māʾun kathīrun",
+      "ru": "маʼун касирун"
+     },
+     "en": "a lot of water",
+     "ru": "много воды"
+    },
+    {
+     "ar": "تَمْشِي",
+     "tl": {
+      "en": "tamshī",
+      "ru": "тамши"
+     },
+     "en": "you walk",
+     "ru": "ты ходишь"
+    },
+    {
+     "ar": "تَنَامُ",
+     "tl": {
+      "en": "tanāmu",
+      "ru": "танаму"
+     },
+     "en": "you sleep",
+     "ru": "ты спишь"
+    },
+    {
+     "ar": "سِيجَارَةٌ",
+     "tl": {
+      "en": "sījāratun",
+      "ru": "сиджаратун"
+     },
+     "en": "cigarette",
+     "ru": "сигарета"
+    },
+    {
+     "ar": "صِحِّيٌّ",
+     "tl": {
+      "en": "ṣiḥḥiyyun",
+      "ru": "сиххийюн"
+     },
+     "en": "healthy",
+     "ru": "здоровый"
+    },
+    {
+     "ar": "مُفِيدٌ",
+     "tl": {
+      "en": "mufīdun",
+      "ru": "муфидун"
+     },
+     "en": "useful",
+     "ru": "полезный"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "The doctor advises Karim.",
+    "ru": "Врач даёт советы Кариму."
+   },
+   "lines": [
+    {
+     "ar": "يَجِبُ أَنْ تَنَامَ ثَمَانِيَ سَاعَاتٍ.",
+     "tl": {
+      "en": "yajibu an tanāma thamāniya sāʿātin.",
+      "ru": "яджибу ан танама самания саʿатин."
+     },
+     "en": "You must sleep eight hours.",
+     "ru": "Нужно спать восемь часов.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "وَمَاذَا آكُلُ؟",
+     "tl": {
+      "en": "wa-mādhā ākulu?",
+      "ru": "ва-маза акулу?"
+     },
+     "en": "And what should I eat?",
+     "ru": "А что мне есть?",
+     "speaker": "karim"
+    },
+    {
+     "ar": "يَنْبَغِي أَنْ تَأْكُلَ فَاكِهَةً وَخُضَارًا.",
+     "tl": {
+      "en": "yanbaghī an taʾkula fākihatan wa-khuḍāran.",
+      "ru": "янбаги ан таʼкула факихатан ва-хударан."
+     },
+     "en": "You should eat fruit and vegetables.",
+     "ru": "Следует есть фрукты и овощи.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "وَالرِّيَاضَةُ؟",
+     "tl": {
+      "en": "wa-r-riyāḍatu?",
+      "ru": "ва-р-риядату?"
+     },
+     "en": "And sport?",
+     "ru": "А спорт?",
+     "speaker": "karim"
+    },
+    {
+     "ar": "اِمْشِ نِصْفَ سَاعَةٍ كُلَّ يَوْمٍ.",
+     "tl": {
+      "en": "imshi niṣfa sāʿatin kulla yawmin.",
+      "ru": "имши нисфа саʿатин кулла яумин."
+     },
+     "en": "Walk half an hour every day.",
+     "ru": "Ходите полчаса каждый день.",
+     "speaker": "layla"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "يَجِبُ أَنْ / يَنْبَغِي أَنْ",
+      "ru": "يَجِبُ أَنْ / يَنْبَغِي أَنْ"
+     },
+     "explanation": {
+      "en": "«Yajibu an» (must) and «yanbaghī an» (should) are followed by a present verb ending in «-a»: «yajibu an tanāma» (you must sleep). They do not change for person: only the verb after them changes.",
+      "ru": "«Яджибу ан» («нужно») и «янбаги ан» («следует») + глагол в настоящем на «-а»: «яджибу ан танама» («нужно спать»). Они не меняются по лицам, меняется только глагол."
+     },
+     "examples": [
+      {
+       "ar": "يَجِبُ أَنْ أَشْرَبَ مَاءً.",
+       "tl": {
+        "en": "yajibu an ashraba māʾan.",
+        "ru": "яджибу ан ашраба маʼан."
+       },
+       "en": "I must drink water.",
+       "ru": "Мне нужно пить воду."
+      },
+      {
+       "ar": "يَنْبَغِي أَنْ نَمْشِيَ كُلَّ يَوْمٍ.",
+       "tl": {
+        "en": "yanbaghī an namshiya kulla yawmin.",
+        "ru": "янбаги ан намшия кулла яумин."
+       },
+       "en": "We should walk every day.",
+       "ru": "Нам следует ходить каждый день."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which means “you should eat fruit”?",
+      "ru": "Что значит «следует есть фрукты»?"
+     },
+     "options": [
+      "يَنْبَغِي أَنْ تَأْكُلَ فَاكِهَةً",
+      "يَنْبَغِي تَأْكُلُ فَاكِهَةً"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "What is «riyāḍatun»?",
+      "ru": "Что такое «рияда»?"
+     },
+     "options": [
+      "sport",
+      "sleep",
+      "water"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I must sleep.”",
+      "ru": "Составьте: «Мне нужно спать»."
+     },
+     "words": [
+      "أَنَامَ",
+      "أَنْ",
+      "يَجِبُ"
+     ],
+     "answer": "يَجِبُ أَنْ أَنَامَ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الرِّيَاضَةُ مُفِيدَةٌ.",
+      "en": "Sport is useful.",
+      "ru": "Спорт полезен."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write five pieces of advice for a healthy life with «yajibu an» and «yanbaghī an».",
+    "ru": "Напишите пять советов для здорового образа жизни с «яджибу ан» и «янбаги ан»."
+   },
+   "modelAnswer": "يَجِبُ أَنْ تَنَامَ مُبَكِّرًا. يَنْبَغِي أَنْ تَشْرَبَ مَاءً كَثِيرًا. يَجِبُ أَنْ تَمْشِيَ كُلَّ يَوْمٍ.",
+   "selfCheckList": [
+    {
+     "en": "I used a verb ending in -a after أَنْ.",
+     "ru": "Я использовал(а) глагол на -а после أَنْ."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Make a health poster in Arabic with seven pieces of advice.",
+    "ru": "Сделайте плакат о здоровье по-арабски с семью советами."
+   }
+  }
+ ]
+}

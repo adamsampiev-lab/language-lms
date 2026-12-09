@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "The alphabet",
+  "ru": "Алфавит",
+  "ar": "الحُرُوف"
+ },
+ "summary": {
+  "en": "Start here: the 28 letters, how they join, and the vowel marks. Then go on to Unit 1.",
+  "ru": "Начните здесь: 28 букв, как они соединяются, и огласовки. Затем переходите к разделу 1."
+ },
+ "canDo": [
+  {
+   "en": "I can name and recognise the 28 letters.",
+   "ru": "Я знаю и узнаю 28 букв."
+  },
+  {
+   "en": "I can read short words with vowel marks.",
+   "ru": "Я читаю короткие слова с огласовками."
+  },
+  {
+   "en": "I know which letters do not join forward.",
+   "ru": "Я знаю, какие буквы не соединяются вперёд."
+  }
+ ]
+}

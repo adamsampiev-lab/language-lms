@@ -1,0 +1,587 @@
+{
+ "id": "a1-u02-c01",
+ "title": {
+  "en": "What is this?",
+  "ru": "Что это?",
+  "ar": "مَا هٰذَا؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "هٰذَا / هٰذِهِ; masculine and feminine",
+   "ru": "هٰذَا / هٰذِهِ; мужской и женский род"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Look around you. Name five things in your own language and say whether each is “he” or “she” in Russian (m/f/n).",
+     "ru": "Оглянитесь. Назовите пять предметов и определите их род: мужской, женский или средний."
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: point at objects and ask «mā hādhā?»; pause before giving the word.",
+    "ru": "Преподаватель: показывайте на предметы и спрашивайте «ма хаза?»; не торопитесь с ответом."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "مَا هٰذَا؟",
+     "tl": {
+      "en": "mā hādhā?",
+      "ru": "ма хаза?"
+     },
+     "en": "what is this?",
+     "ru": "что это?"
+    },
+    {
+     "ar": "كِتَابٌ",
+     "tl": {
+      "en": "kitābun",
+      "ru": "китабун"
+     },
+     "en": "book",
+     "ru": "книга"
+    },
+    {
+     "ar": "قَلَمٌ",
+     "tl": {
+      "en": "qalamun",
+      "ru": "каламун"
+     },
+     "en": "pen",
+     "ru": "ручка"
+    },
+    {
+     "ar": "دَفْتَرٌ",
+     "tl": {
+      "en": "daftarun",
+      "ru": "дафтарун"
+     },
+     "en": "notebook",
+     "ru": "тетрадь"
+    },
+    {
+     "ar": "حَقِيبَةٌ",
+     "tl": {
+      "en": "ḥaqībatun",
+      "ru": "хакибатун"
+     },
+     "en": "bag",
+     "ru": "сумка"
+    },
+    {
+     "ar": "مَكْتَبٌ",
+     "tl": {
+      "en": "maktabun",
+      "ru": "мактабун"
+     },
+     "en": "desk, office",
+     "ru": "письменный стол, офис"
+    },
+    {
+     "ar": "كُرْسِيٌّ",
+     "tl": {
+      "en": "kursiyyun",
+      "ru": "курсийюн"
+     },
+     "en": "chair",
+     "ru": "стул"
+    },
+    {
+     "ar": "طَاوِلَةٌ",
+     "tl": {
+      "en": "ṭāwilatun",
+      "ru": "тавилатун"
+     },
+     "en": "table",
+     "ru": "стол"
+    },
+    {
+     "ar": "بَابٌ",
+     "tl": {
+      "en": "bābun",
+      "ru": "бабун"
+     },
+     "en": "door",
+     "ru": "дверь"
+    },
+    {
+     "ar": "نَافِذَةٌ",
+     "tl": {
+      "en": "nāfidhatun",
+      "ru": "нафизатун"
+     },
+     "en": "window",
+     "ru": "окно"
+    },
+    {
+     "ar": "مِفْتَاحٌ",
+     "tl": {
+      "en": "miftāḥun",
+      "ru": "мифтахун"
+     },
+     "en": "key",
+     "ru": "ключ"
+    },
+    {
+     "ar": "هَاتِفٌ",
+     "tl": {
+      "en": "hātifun",
+      "ru": "хатифун"
+     },
+     "en": "phone",
+     "ru": "телефон"
+    },
+    {
+     "ar": "سَاعَةٌ",
+     "tl": {
+      "en": "sāʿatun",
+      "ru": "саʿатун"
+     },
+     "en": "clock, watch",
+     "ru": "часы"
+    },
+    {
+     "ar": "مَكْتَبَةٌ",
+     "tl": {
+      "en": "maktabatun",
+      "ru": "мактабатун"
+     },
+     "en": "bookshop, library",
+     "ru": "книжный магазин, библиотека"
+    },
+    {
+     "ar": "صُورَةٌ",
+     "tl": {
+      "en": "ṣūratun",
+      "ru": "суратун"
+     },
+     "en": "picture, photo",
+     "ru": "картинка, фото"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel is helping Layla tidy up the shop and learns the names of things.",
+    "ru": "Дэниел помогает Лейле убраться в магазине и учит названия вещей."
+   },
+   "lines": [
+    {
+     "ar": "مَا هٰذَا يَا لَيْلَى؟",
+     "tl": {
+      "en": "mā hādhā yā laylā?",
+      "ru": "ма хаза я лейла?"
+     },
+     "en": "What is this, Layla?",
+     "ru": "Что это, Лейла?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "هٰذَا كِتَابٌ. وَهٰذَا قَلَمٌ.",
+     "tl": {
+      "en": "hādhā kitābun. wa-hādhā qalamun.",
+      "ru": "хаза китабун. ва-хаза каламун."
+     },
+     "en": "This is a book. And this is a pen.",
+     "ru": "Это книга. А это ручка.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "وَمَا هٰذِهِ؟",
+     "tl": {
+      "en": "wa-mā hādhihi?",
+      "ru": "ва-ма хазихи?"
+     },
+     "en": "And what is this? (f)",
+     "ru": "А что это? (ж.р.)",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "هٰذِهِ حَقِيبَةٌ. وَهٰذِهِ نَافِذَةٌ.",
+     "tl": {
+      "en": "hādhihi ḥaqībatun. wa-hādhihi nāfidhatun.",
+      "ru": "хазихи хакибатун. ва-хазихи нафизатун."
+     },
+     "en": "This is a bag. And this is a window.",
+     "ru": "Это сумка. А это окно.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "وَهٰذَا؟ هَلْ هٰذَا مِفْتَاحٌ؟",
+     "tl": {
+      "en": "wa-hādhā? hal hādhā miftāḥun?",
+      "ru": "ва-хаза? хал хаза мифтахун?"
+     },
+     "en": "And this? Is this a key?",
+     "ru": "А это? Это ключ?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "نَعَمْ، هٰذَا مِفْتَاحُ الْبَابِ.",
+     "tl": {
+      "en": "naʿam, hādhā miftāḥu l-bābi.",
+      "ru": "наʿам, хаза мифтаху л-баби."
+     },
+     "en": "Yes, this is the key to the door.",
+     "ru": "Да, это ключ от двери.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "مِفْتَاح! مِفْتَاح!",
+     "tl": {
+      "en": "miftāḥ! miftāḥ!",
+      "ru": "мифтах! мифтах!"
+     },
+     "en": "Key! Key!",
+     "ru": "Ключ! Ключ!",
+     "speaker": "zaytun"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "This: هٰذَا for “he”, هٰذِهِ for “she”",
+      "ru": "Это: هٰذَا (он), هٰذِهِ (она)"
+     },
+     "explanation": {
+      "en": "Every Arabic noun is masculine or feminine. Most feminine nouns end in «ـة» (ta marbuta): «ḥaqība», «nāfidha», «ṭāwila». Use «hādhā» before a masculine noun and «hādhihi» before a feminine one. Learn each noun with its marker.",
+      "ru": "Каждое существительное — мужского или женского рода. Большинство женских слов оканчивается на «ـة» (та марбута): «хакиба», «нафиза», «таваля». Перед мужским словом — «хаза», перед женским — «хазихи». Учите слово сразу с признаком."
+     },
+     "table": [
+      [
+       {
+        "en": "Masculine",
+        "ru": "Мужской",
+        "ar": "مُذَكَّر"
+       },
+       {
+        "en": "Feminine",
+        "ru": "Женский",
+        "ar": "مُؤَنَّث"
+       }
+      ],
+      [
+       "هٰذَا كِتَابٌ",
+       "هٰذِهِ حَقِيبَةٌ"
+      ],
+      [
+       "هٰذَا قَلَمٌ",
+       "هٰذِهِ نَافِذَةٌ"
+      ],
+      [
+       "هٰذَا بَابٌ",
+       "هٰذِهِ طَاوِلَةٌ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "هٰذَا مَكْتَبٌ.",
+       "tl": {
+        "en": "hādhā maktabun.",
+        "ru": "хаза мактабун."
+       },
+       "en": "This is a desk.",
+       "ru": "Это письменный стол."
+      },
+      {
+       "ar": "هٰذِهِ سَاعَةٌ.",
+       "tl": {
+        "en": "hādhihi sāʿatun.",
+        "ru": "хазихи саʿатун."
+       },
+       "en": "This is a clock.",
+       "ru": "Это часы."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "Asking “What is this?”",
+      "ru": "Вопрос «Что это?»"
+     },
+     "explanation": {
+      "en": "«mā hādhā?» asks about a masculine thing, «mā hādhihi?» about a feminine one. The answer repeats «hādhā / hādhihi» and adds the noun.",
+      "ru": "«ма хаза?» — о предмете мужского рода, «ма хазихи?» — женского. В ответе повторяют «хаза / хазихи» и добавляют слово."
+     },
+     "examples": [
+      {
+       "ar": "مَا هٰذَا؟ هٰذَا هَاتِفٌ.",
+       "tl": {
+        "en": "mā hādhā? hādhā hātifun.",
+        "ru": "ма хаза? хаза хатифун."
+       },
+       "en": "What is this? This is a phone.",
+       "ru": "Что это? Это телефон."
+      },
+      {
+       "ar": "مَا هٰذِهِ؟ هٰذِهِ صُورَةٌ.",
+       "tl": {
+        "en": "mā hādhihi? hādhihi ṣūratun.",
+        "ru": "ма хазихи? хазихи суратун."
+       },
+       "en": "What is this? This is a picture.",
+       "ru": "Что это? Это фото."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which word goes before «ḥaqība» (bag)?",
+      "ru": "Какое слово стоит перед «хакиба» (сумка)?"
+     },
+     "options": [
+      "هٰذَا",
+      "هٰذِهِ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which word goes before «kitāb» (book)?",
+      "ru": "Какое слово стоит перед «китаб» (книга)?"
+     },
+     "options": [
+      "هٰذَا",
+      "هٰذِهِ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the answer (the picture shows a window).",
+      "ru": "Выберите ответ (на картинке окно).",
+      "ar": "مَا هٰذِهِ؟"
+     },
+     "options": [
+      "هٰذَا بَابٌ.",
+      "هٰذِهِ نَافِذَةٌ.",
+      "هٰذَا قَلَمٌ."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which noun is feminine?",
+      "ru": "Какое слово женского рода?"
+     },
+     "options": [
+      "قَلَمٌ",
+      "طَاوِلَةٌ",
+      "مِفْتَاحٌ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “This is a key.”",
+      "ru": "Составьте: «Это ключ»."
+     },
+     "words": [
+      "مِفْتَاحٌ",
+      "هٰذَا"
+     ],
+     "answer": "هٰذَا مِفْتَاحٌ"
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “What is this?”",
+      "ru": "Составьте: «Что это?»"
+     },
+     "words": [
+      "هٰذَا",
+      "مَا"
+     ],
+     "answer": "مَا هٰذَا"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the missing word: “___ is a window” (feminine).",
+      "ru": "Впишите слово: «___ окно» (ж.р.)."
+     },
+     "answer": [
+      "هٰذِهِ"
+     ],
+     "after": "نَافِذَةٌ."
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "هٰذِهِ كُرْسِيٌّ.",
+      "en": "This (f) is a chair.",
+      "ru": "«хазихи курсиййун» — правильно."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "هٰذِهِ مَكْتَبَةٌ. هٰذَا بَابٌ. هٰذِهِ نَافِذَةٌ. هٰذَا كُرْسِيٌّ. هٰذِهِ طَاوِلَةٌ. هٰذَا هَاتِفٌ."
+   },
+   "tl": {
+    "en": "hādhihi maktabatun. hādhā bābun. hādhihi nāfidhatun. hādhā kursiyyun. hādhihi ṭāwilatun. hādhā hātifun.",
+    "ru": "хазихи мактабатун. хаза бабун. хазихи нафизатун. хаза курсийюн. хазихи тавилатун. хаза хатифун."
+   },
+   "translation": {
+    "en": "This is a bookshop. This is a door. This is a window. This is a chair. This is a table. This is a phone.",
+    "ru": "Это книжный магазин. Это дверь. Это окно. Это стул. Это стол. Это телефон."
+   },
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "هٰذَا كِتَابٌ.",
+      "en": "This is a book.",
+      "ru": "Это книга."
+     },
+     "answer": false
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "هٰذِهِ نَافِذَةٌ.",
+      "en": "This is a window.",
+      "ru": "Это окно."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "What is this?",
+      "ru": "Что это?",
+      "ar": "مَا هٰذَا؟"
+     },
+     "transcript": {
+      "ar": "مَا هٰذَا؟ هٰذَا قَلَمٌ. وَمَا هٰذَا؟ هٰذَا دَفْتَرٌ. وَمَا هٰذِهِ؟ هٰذِهِ حَقِيبَةٌ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Which thing comes second?",
+        "ru": "Какой предмет назван вторым?"
+       },
+       "options": [
+        "pen",
+        "notebook",
+        "bag"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Which thing is feminine?",
+        "ru": "Какой предмет женского рода?"
+       },
+       "options": [
+        "pen",
+        "notebook",
+        "bag"
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write three sentences about things near you: «hādhā …» or «hādhihi …».",
+    "ru": "Напишите три предложения о предметах рядом: «хаза …» или «хазихи …»."
+   },
+   "modelAnswer": "هٰذَا كِتَابٌ. هٰذِهِ حَقِيبَةٌ. هٰذَا هَاتِفٌ.",
+   "selfCheckList": [
+    {
+     "en": "I used هٰذَا with masculine nouns.",
+     "ru": "Я использовал(а) هٰذَا с мужским родом."
+    },
+    {
+     "en": "I used هٰذِهِ with feminine nouns.",
+     "ru": "Я использовал(а) هٰذِهِ с женским родом."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Take photos of five objects at home and label each in Arabic with «hādhā / hādhihi + noun». Send the photos or read the labels aloud.",
+    "ru": "Сфотографируйте пять предметов дома и подпишите по-арабски «хаза / хазихи + слово». Отправьте фото или прочитайте подписи вслух."
+   }
+  }
+ ]
+}

@@ -1,0 +1,670 @@
+{
+ "id": "a1-u02-c02",
+ "title": {
+  "en": "Colours and adjectives",
+  "ru": "Цвета и прилагательные",
+  "ar": "الْأَلْوَانُ وَالصِّفَاتُ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Adjective agreement; الـ and sun letters",
+   "ru": "Согласование прилагательных; الـ и солнечные буквы"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Which colours are in the room? Name them in your language. Then describe one object: big or small, old or new?",
+     "ru": "Какие цвета в комнате? Назовите их. Опишите один предмет: большой или маленький, старый или новый?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "كَبِيرٌ",
+     "tl": {
+      "en": "kabīrun",
+      "ru": "кабирун"
+     },
+     "en": "big",
+     "ru": "большой"
+    },
+    {
+     "ar": "صَغِيرٌ",
+     "tl": {
+      "en": "ṣaghīrun",
+      "ru": "сагирун"
+     },
+     "en": "small",
+     "ru": "маленький"
+    },
+    {
+     "ar": "جَدِيدٌ",
+     "tl": {
+      "en": "jadīdun",
+      "ru": "джадидун"
+     },
+     "en": "new",
+     "ru": "новый"
+    },
+    {
+     "ar": "قَدِيمٌ",
+     "tl": {
+      "en": "qadīmun",
+      "ru": "кадимун"
+     },
+     "en": "old",
+     "ru": "старый"
+    },
+    {
+     "ar": "جَمِيلٌ",
+     "tl": {
+      "en": "jamīlun",
+      "ru": "джамилун"
+     },
+     "en": "beautiful",
+     "ru": "красивый"
+    },
+    {
+     "ar": "أَحْمَرُ",
+     "tl": {
+      "en": "aḥmaru",
+      "ru": "ахмару"
+     },
+     "en": "red (m)",
+     "ru": "красный"
+    },
+    {
+     "ar": "حَمْرَاءُ",
+     "tl": {
+      "en": "ḥamrāʾu",
+      "ru": "хамраʼу"
+     },
+     "en": "red (f)",
+     "ru": "красная"
+    },
+    {
+     "ar": "أَزْرَقُ",
+     "tl": {
+      "en": "azraqu",
+      "ru": "азраку"
+     },
+     "en": "blue (m)",
+     "ru": "синий"
+    },
+    {
+     "ar": "زَرْقَاءُ",
+     "tl": {
+      "en": "zarqāʾu",
+      "ru": "заркаʼу"
+     },
+     "en": "blue (f)",
+     "ru": "синяя"
+    },
+    {
+     "ar": "أَخْضَرُ",
+     "tl": {
+      "en": "akhḍaru",
+      "ru": "ахдару"
+     },
+     "en": "green (m)",
+     "ru": "зелёный"
+    },
+    {
+     "ar": "خَضْرَاءُ",
+     "tl": {
+      "en": "khaḍrāʾu",
+      "ru": "хадраʼу"
+     },
+     "en": "green (f)",
+     "ru": "зелёная"
+    },
+    {
+     "ar": "أَبْيَضُ",
+     "tl": {
+      "en": "abyaḍu",
+      "ru": "абяду"
+     },
+     "en": "white (m)",
+     "ru": "белый"
+    },
+    {
+     "ar": "بَيْضَاءُ",
+     "tl": {
+      "en": "bayḍāʾu",
+      "ru": "бейдаʼу"
+     },
+     "en": "white (f)",
+     "ru": "белая"
+    },
+    {
+     "ar": "أَسْوَدُ",
+     "tl": {
+      "en": "aswadu",
+      "ru": "асваду"
+     },
+     "en": "black (m)",
+     "ru": "чёрный"
+    },
+    {
+     "ar": "سَوْدَاءُ",
+     "tl": {
+      "en": "sawdāʾu",
+      "ru": "саудаʼу"
+     },
+     "en": "black (f)",
+     "ru": "чёрная"
+    },
+    {
+     "ar": "أَصْفَرُ",
+     "tl": {
+      "en": "aṣfaru",
+      "ru": "асфару"
+     },
+     "en": "yellow (m)",
+     "ru": "жёлтый"
+    },
+    {
+     "ar": "صَفْرَاءُ",
+     "tl": {
+      "en": "ṣafrāʾu",
+      "ru": "сафраʼу"
+     },
+     "en": "yellow (f)",
+     "ru": "жёлтая"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna wants a notebook and a bag. Layla shows her what the bookshop has.",
+    "ru": "Анна ищет тетрадь и сумку. Лейла показывает, что есть в магазине."
+   },
+   "lines": [
+    {
+     "ar": "هَلْ هٰذَا دَفْتَرٌ جَدِيدٌ؟",
+     "tl": {
+      "en": "hal hādhā daftarun jadīdun?",
+      "ru": "хал хаза дафтарун джадидун?"
+     },
+     "en": "Is this a new notebook?",
+     "ru": "Это новая тетрадь?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "نَعَمْ، هٰذَا دَفْتَرٌ جَدِيدٌ. هُوَ أَزْرَقُ.",
+     "tl": {
+      "en": "naʿam, hādhā daftarun jadīdun. huwa azraqu.",
+      "ru": "наʿам, хаза дафтарун джадидун. хува азраку."
+     },
+     "en": "Yes, this is a new notebook. It is blue.",
+     "ru": "Да, это новая тетрадь. Она синяя.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "وَهٰذِهِ الْحَقِيبَةُ؟ هِيَ كَبِيرَةٌ وَجَمِيلَةٌ.",
+     "tl": {
+      "en": "wa-hādhihi l-ḥaqībatu? hiya kabīratun wa-jamīlatun.",
+      "ru": "ва-хазихи л-хакибату? хия кабиратун ва-джамилатун."
+     },
+     "en": "And this bag? It is big and beautiful.",
+     "ru": "А эта сумка? Она большая и красивая.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "نَعَمْ، الْحَقِيبَةُ الْخَضْرَاءُ كَبِيرَةٌ. وَالْحَقِيبَةُ الصَّفْرَاءُ صَغِيرَةٌ.",
+     "tl": {
+      "en": "naʿam, al-ḥaqībatu l-khaḍrāʾu kabīratun. wa-l-ḥaqībatu ṣ-ṣafrāʾu ṣaghīratun.",
+      "ru": "наʿам, ал-хакибату л-хадраʼу кабиратун. ва-л-хакибату с-сафраʼу сагиратун."
+     },
+     "en": "Yes, the green bag is big. And the yellow bag is small.",
+     "ru": "Да, зелёная сумка большая. А жёлтая сумка маленькая.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أُرِيدُ الْحَقِيبَةَ الْخَضْرَاءَ. شُكْرًا!",
+     "tl": {
+      "en": "urīdu l-ḥaqībata l-khaḍrāʾa. shukran!",
+      "ru": "уриду л-хакибата л-хадраʼа. шукран!"
+     },
+     "en": "I want the green bag. Thank you!",
+     "ru": "Я хочу зелёную сумку. Спасибо!",
+     "speaker": "anna"
+    },
+    {
+     "ar": "أَخْضَر! أَخْضَر!",
+     "tl": {
+      "en": "akhḍar! akhḍar!",
+      "ru": "ахдар! ахдар!"
+     },
+     "en": "Green! Green!",
+     "ru": "Зелёный! Зелёный!",
+     "speaker": "zaytun"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "The adjective follows the noun and agrees",
+      "ru": "Прилагательное стоит после существительного и согласуется"
+     },
+     "explanation": {
+      "en": "An Arabic adjective comes after its noun and copies its gender: masculine with masculine, feminine with feminine. Colours have two different forms: «aḥmar» (m) and «ḥamrāʾ» (f). Most other adjectives just add «ـة» for the feminine.",
+      "ru": "Прилагательное стоит после существительного и повторяет его род. У цветов две разные формы: «ахмар» (м.р.) и «хамра» (ж.р.). У остальных прилагательных женская форма — добавьте «ـة»."
+     },
+     "table": [
+      [
+       {
+        "en": "Masculine",
+        "ru": "Мужской",
+        "ar": "مُذَكَّر"
+       },
+       {
+        "en": "Feminine",
+        "ru": "Женский",
+        "ar": "مُؤَنَّث"
+       }
+      ],
+      [
+       "كِتَابٌ كَبِيرٌ",
+       "حَقِيبَةٌ كَبِيرَةٌ"
+      ],
+      [
+       "قَلَمٌ أَحْمَرُ",
+       "سَاعَةٌ حَمْرَاءُ"
+      ],
+      [
+       "دَفْتَرٌ جَدِيدٌ",
+       "نَافِذَةٌ جَدِيدَةٌ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "بَابٌ أَبْيَضُ",
+       "tl": {
+        "en": "bābun abyaḍu",
+        "ru": "бабун абяду"
+       },
+       "en": "a white door",
+       "ru": "белая дверь (дверь — м.р.)"
+      },
+      {
+       "ar": "طَاوِلَةٌ سَوْدَاءُ",
+       "tl": {
+        "en": "ṭāwilatun sawdāʾu",
+        "ru": "тавилатун саудаʼу"
+       },
+       "en": "a black table",
+       "ru": "чёрный стол"
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "“The”: الـ, and a phrase versus a sentence",
+      "ru": "«The»: الـ; словосочетание и предложение"
+     },
+     "explanation": {
+      "en": "«al-» is the only article: it means “the”, and a noun with it loses its «-n» ending. Before sun letters (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) the «l» is not said: it copies the next sound, shown by a shadda: «ash-shams». Before moon letters it is said: «al-qamar». If both noun and adjective have «al-», it is a phrase (“the big book”); if only the noun has «al-», it is a sentence (“the book is big”).",
+      "ru": "«аль-» — единственный артикль: «этот, тот» (определённость). С ним слово теряет окончание «-н». Перед «солнечными» буквами (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) «ль» не произносится: звук удваивает следующий согласный (шадда): «аш-шамс». Перед «лунными» — произносится: «аль-камар». Если «аль-» у обоих слов — это словосочетание («большая книга»); если только у существительного — предложение («книга большая»)."
+     },
+     "table": [
+      [
+       {
+        "en": "Sun letter",
+        "ru": "Солнечная",
+        "ar": "حَرْفٌ شَمْسِيّ"
+       },
+       {
+        "en": "Moon letter",
+        "ru": "Лунная",
+        "ar": "حَرْفٌ قَمَرِيّ"
+       }
+      ],
+      [
+       "النَّافِذَةُ",
+       "الْبَابُ"
+      ],
+      [
+       "الطَّاوِلَةُ",
+       "الْكِتَابُ"
+      ],
+      [
+       "السَّاعَةُ",
+       "الْمِفْتَاحُ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "الْكِتَابُ الْكَبِيرُ",
+       "tl": {
+        "en": "al-kitābu l-kabīru",
+        "ru": "ал-китабу л-кабиру"
+       },
+       "en": "the big book (phrase)",
+       "ru": "большая книга (словосочетание)"
+      },
+      {
+       "ar": "الْكِتَابُ كَبِيرٌ.",
+       "tl": {
+        "en": "al-kitābu kabīrun.",
+        "ru": "ал-китабу кабирун."
+       },
+       "en": "The book is big. (sentence)",
+       "ru": "Книга большая. (предложение)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the correct phrase: “a new bag”.",
+      "ru": "Выберите верное: «новая сумка»."
+     },
+     "options": [
+      "حَقِيبَةٌ جَدِيدٌ",
+      "حَقِيبَةٌ جَدِيدَةٌ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose the correct phrase: “a red pen”.",
+      "ru": "Выберите верное: «красная ручка»."
+     },
+     "options": [
+      "قَلَمٌ أَحْمَرُ",
+      "قَلَمٌ حَمْرَاءُ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which is a sentence: “The window is big”?",
+      "ru": "Какое — предложение «Окно большое»?"
+     },
+     "options": [
+      "النَّافِذَةُ الْكَبِيرَةُ",
+      "النَّافِذَةُ كَبِيرَةٌ"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which letter follows «al-» without the «l» being said?",
+      "ru": "После какой буквы «ль» не произносится?"
+     },
+     "options": [
+      "ب",
+      "ش",
+      "ق"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “a big white door”.",
+      "ru": "Составьте: «большая белая дверь»."
+     },
+     "words": [
+      "أَبْيَضُ",
+      "كَبِيرٌ",
+      "بَابٌ"
+     ],
+     "answer": "بَابٌ كَبِيرٌ أَبْيَضُ"
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “The bag is small.”",
+      "ru": "Составьте: «Сумка маленькая»."
+     },
+     "words": [
+      "صَغِيرَةٌ",
+      "الْحَقِيبَةُ"
+     ],
+     "answer": "الْحَقِيبَةُ صَغِيرَةٌ"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the feminine form of أَخْضَرُ (green).",
+      "ru": "Впишите женскую форму слова أَخْضَرُ (зелёный)."
+     },
+     "answer": [
+      "خَضْرَاءُ"
+     ],
+     "before": "حَقِيبَةٌ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْكِتَابُ الْجَدِيدُ جُمْلَةٌ.",
+      "en": "“al-kitābu l-jadīdu” is a sentence.",
+      "ru": "«аль-китабу ль-джадид» — предложение."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "عِنْدَ لَيْلَى مَكْتَبَةٌ كَبِيرَةٌ. الْبَابُ أَبْيَضُ وَالنَّافِذَةُ زَرْقَاءُ. الْكُرْسِيُّ الصَّغِيرُ قَدِيمٌ."
+   },
+   "tl": {
+    "en": "ʿinda laylā maktabatun kabīratun. al-bābu abyaḍu wa-n-nāfidhatu zarqāʾu. al-kursiyyu ṣ-ṣaghīru qadīmun.",
+    "ru": "ʿинда лейла мактабатун кабиратун. ал-бабу абяду ва-н-нафизату заркаʼу. ал-курсийю с-сагиру кадимун."
+   },
+   "translation": {
+    "en": "Layla has a big bookshop. The door is white and the window is blue. The small chair is old.",
+    "ru": "У Лейлы большой книжный магазин. Дверь белая, а окно синее. Маленький стул старый."
+   },
+   "glossary": [
+    {
+     "ar": "عِنْدَ",
+     "tl": {
+      "en": "ʿinda",
+      "ru": "ʿинда"
+     },
+     "en": "at; (she) has",
+     "ru": "у; (у неё) есть"
+    },
+    {
+     "ar": "وَ",
+     "tl": {
+      "en": "wa",
+      "ru": "ва"
+     },
+     "en": "and",
+     "ru": "и"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْبَابُ أَبْيَضُ.",
+      "en": "The door is white.",
+      "ru": "Дверь белая."
+     },
+     "answer": true
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْكُرْسِيُّ جَدِيدٌ.",
+      "en": "The chair is new.",
+      "ru": "Стул новый."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Colours",
+      "ru": "Цвета",
+      "ar": "الْأَلْوَان"
+     },
+     "transcript": {
+      "ar": "هٰذِهِ حَقِيبَةٌ كَبِيرَةٌ. هِيَ حَمْرَاءُ. وَهٰذَا قَلَمٌ صَغِيرٌ. هُوَ أَزْرَقُ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "What colour is the bag?",
+        "ru": "Какого цвета сумка?"
+       },
+       "options": [
+        "red",
+        "blue",
+        "green"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "What colour is the pen?",
+        "ru": "Какого цвета ручка?"
+       },
+       "options": [
+        "red",
+        "blue",
+        "green"
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "matching",
+   "title": {
+    "en": "Game",
+    "ru": "Игра",
+    "ar": "لُعْبَة"
+   },
+   "pairs": [
+    [
+     "أَحْمَرُ",
+     "red"
+    ],
+    [
+     "أَزْرَقُ",
+     "blue"
+    ],
+    [
+     "أَخْضَرُ",
+     "green"
+    ],
+    [
+     "أَبْيَضُ",
+     "white"
+    ],
+    [
+     "أَسْوَدُ",
+     "black"
+    ],
+    [
+     "أَصْفَرُ",
+     "yellow"
+    ]
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Describe two things you can see: write the noun, the colour and the size.",
+    "ru": "Опишите два предмета, которые вы видите: слово, цвет и размер."
+   },
+   "modelAnswer": "حَقِيبَةٌ كَبِيرَةٌ خَضْرَاءُ. كِتَابٌ صَغِيرٌ أَحْمَرُ.",
+   "selfCheckList": [
+    {
+     "en": "The adjective comes after the noun.",
+     "ru": "Прилагательное стоит после существительного."
+    },
+    {
+     "en": "The adjective matches the noun (m/f).",
+     "ru": "Прилагательное согласуется по роду."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Look at five things in your wardrobe or kitchen and write «noun + colour» in Arabic with the right m/f form.",
+    "ru": "Посмотрите на пять вещей в шкафу или на кухне и напишите «слово + цвет» по-арабски, не ошибившись в роде."
+   }
+  }
+ ]
+}

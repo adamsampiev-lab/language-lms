@@ -1,0 +1,74 @@
+{
+ "layla": {
+  "name": {
+   "en": "Layla",
+   "ru": "Лейла",
+   "ar": "ليلى"
+  },
+  "role": {
+   "en": "Owns Moon Bookshop café",
+   "ru": "Хозяйка книжного кафе «Луна»",
+   "ar": "صاحبة مكتبة القمر"
+  }
+ },
+ "karim": {
+  "name": {
+   "en": "Karim",
+   "ru": "Карим",
+   "ar": "كريم"
+  },
+  "role": {
+   "en": "Layla's brother, university student",
+   "ru": "Брат Лейлы, студент",
+   "ar": "أخو ليلى، طالب جامعي"
+  }
+ },
+ "anna": {
+  "name": {
+   "en": "Anna",
+   "ru": "Анна",
+   "ar": "آنّا"
+  },
+  "role": {
+   "en": "Learner from Russia",
+   "ru": "Изучает арабский, из России",
+   "ar": "متعلّمة من روسيا"
+  }
+ },
+ "daniel": {
+  "name": {
+   "en": "Daniel",
+   "ru": "Дэниел",
+   "ar": "دانيال"
+  },
+  "role": {
+   "en": "Learner from Britain",
+   "ru": "Изучает арабский, из Британии",
+   "ar": "متعلّم من بريطانيا"
+  }
+ },
+ "ummyusuf": {
+  "name": {
+   "en": "Umm Yusuf",
+   "ru": "Умм Юсуф",
+   "ar": "أم يوسف"
+  },
+  "role": {
+   "en": "Runs the bakery next door",
+   "ru": "Пекарня по соседству",
+   "ar": "صاحبة المخبز المجاور"
+  }
+ },
+ "zaytun": {
+  "name": {
+   "en": "Zaytun",
+   "ru": "Зайтун",
+   "ar": "زيتون"
+  },
+  "role": {
+   "en": "The café's parrot",
+   "ru": "Попугай кафе",
+   "ar": "ببغاء المكتبة"
+  }
+ }
+}

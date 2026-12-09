@@ -1,0 +1,938 @@
+{
+ "units": [
+  {
+   "level": "a1",
+   "unit": 0,
+   "title": {
+    "en": "The alphabet",
+    "ru": "Алфавит",
+    "ar": "الحُرُوف"
+   },
+   "summary": {
+    "en": "Start here: the 28 letters, how they join, and the vowel marks. Then go on to Unit 1.",
+    "ru": "Начните здесь: 28 букв, как они соединяются, и огласовки. Затем переходите к разделу 1."
+   },
+   "canDo": [
+    {
+     "en": "I can name and recognise the 28 letters.",
+     "ru": "Я знаю и узнаю 28 букв."
+    },
+    {
+     "en": "I can read short words with vowel marks.",
+     "ru": "Я читаю короткие слова с огласовками."
+    },
+    {
+     "en": "I know which letters do not join forward.",
+     "ru": "Я знаю, какие буквы не соединяются вперёд."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "The Arabic alphabet",
+      "ru": "Арабский алфавит",
+      "ar": "الحُرُوفُ العَرَبِيَّةُ"
+     },
+     "minutes": 60
+    }
+   ]
+  },
+  {
+   "level": "a1",
+   "unit": 1,
+   "title": {
+    "en": "Ahlan wa-sahlan",
+    "ru": "Добро пожаловать",
+    "ar": "أَهْلًا وَسَهْلًا"
+   },
+   "summary": {
+    "en": "Greetings, names, countries and nationalities at Moon Bookshop.",
+    "ru": "Приветствия, имена, страны и национальности в книжном «Луна»."
+   },
+   "canDo": [
+    {
+     "en": "I can greet people and reply.",
+     "ru": "Я умею здороваться и отвечать на приветствие."
+    },
+    {
+     "en": "I can say and ask a name.",
+     "ru": "Я умею назвать имя и спросить имя."
+    },
+    {
+     "en": "I can say where I am from.",
+     "ru": "Я умею сказать, откуда я."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "Greetings and names",
+      "ru": "Приветствия и имена",
+      "ar": "التَّحِيَّةُ وَالْأَسْمَاءُ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Where are you from?",
+      "ru": "Откуда вы?",
+      "ar": "مِنْ أَيْنَ أَنْتَ؟"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Who is this? Yes/no questions",
+      "ru": "Кто это? Вопросы «да/нет»",
+      "ar": "مَنْ هٰذَا؟ هَلْ…؟"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a1",
+   "unit": 2,
+   "title": {
+    "en": "In the bookshop",
+    "ru": "В книжном магазине",
+    "ar": "فِي الْمَكْتَبَةِ"
+   },
+   "summary": {
+    "en": "Objects, colours and drinks in the bookshop-café; this/that, adjectives and “is not”.",
+    "ru": "Предметы, цвета и напитки в книжном кафе; «это», прилагательные и «не является»."
+   },
+   "canDo": [
+    {
+     "en": "I can name things around me.",
+     "ru": "Я умею называть предметы вокруг."
+    },
+    {
+     "en": "I can describe things with size and colour.",
+     "ru": "Я умею описывать предметы по размеру и цвету."
+    },
+    {
+     "en": "I can say what something is not.",
+     "ru": "Я умею сказать, чем предмет не является."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "What is this?",
+      "ru": "Что это?",
+      "ar": "مَا هٰذَا؟"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Colours and adjectives",
+      "ru": "Цвета и прилагательные",
+      "ar": "الْأَلْوَانُ وَالصِّفَاتُ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "In the café",
+      "ru": "В кафе",
+      "ar": "فِي الْمَقْهَى"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a1",
+   "unit": 3,
+   "title": {
+    "en": "Family",
+    "ru": "Семья",
+    "ar": "الْأُسْرَةُ"
+   },
+   "summary": {
+    "en": "Family members, “my / your / his / her”, “Layla’s house”, and numbers 1–10.",
+    "ru": "Члены семьи, «мой / твой / его / её», «дом Лейлы» и числа 1–10."
+   },
+   "canDo": [
+    {
+     "en": "I can name my family members.",
+     "ru": "Я умею назвать членов семьи."
+    },
+    {
+     "en": "I can say whose something is.",
+     "ru": "Я умею сказать, чьё что-то."
+    },
+    {
+     "en": "I can count to ten and say a number.",
+     "ru": "Я умею считать до десяти и называть номер."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "My family",
+      "ru": "Моя семья",
+      "ar": "عَائِلَتِي"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Layla's house",
+      "ru": "Дом Лейлы",
+      "ar": "بَيْتُ لَيْلَى"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Numbers 1–10",
+      "ru": "Числа от 1 до 10",
+      "ar": "الْأَرْقَامُ مِنْ ١ إِلَى ١٠"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a1",
+   "unit": 4,
+   "title": {
+    "en": "At the bakery and café",
+    "ru": "В пекарне и кафе",
+    "ar": "فِي الْمَخْبَزِ وَالْمَقْهَى"
+   },
+   "summary": {
+    "en": "Food, ordering with “I want”, “I have”, numbers up to 100 and prices.",
+    "ru": "Еда, заказ с «я хочу», «у меня есть», числа до 100 и цены."
+   },
+   "canDo": [
+    {
+     "en": "I can order food and drinks politely.",
+     "ru": "Я умею вежливо заказать еду и напитки."
+    },
+    {
+     "en": "I can say what I have and do not have.",
+     "ru": "Я умею сказать, что у меня есть и чего нет."
+    },
+    {
+     "en": "I can ask the price and understand it.",
+     "ru": "Я умею спросить цену и понять ответ."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "What do you want?",
+      "ru": "Что вы хотите?",
+      "ar": "مَاذَا تُرِيدُ؟"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "I have…",
+      "ru": "У меня есть…",
+      "ar": "عِنْدِي…"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "How much is this?",
+      "ru": "Сколько это стоит?",
+      "ar": "بِكَمْ هٰذَا؟"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a1",
+   "unit": 5,
+   "title": {
+    "en": "Around the city",
+    "ru": "По городу",
+    "ar": "فِي الْمَدِينَةِ"
+   },
+   "summary": {
+    "en": "Places, asking where something is, prepositions, directions and transport.",
+    "ru": "Места, вопрос «где», предлоги, направления и транспорт."
+   },
+   "canDo": [
+    {
+     "en": "I can name places in a city.",
+     "ru": "Я умею назвать места в городе."
+    },
+    {
+     "en": "I can ask where something is and understand the answer.",
+     "ru": "Я умею спросить, где что находится, и понять ответ."
+    },
+    {
+     "en": "I can ask for and follow simple directions.",
+     "ru": "Я умею спросить дорогу и понять простые указания."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "Where is the bank?",
+      "ru": "Где банк?",
+      "ar": "أَيْنَ الْبَنْكُ؟"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "On the right",
+      "ru": "Справа",
+      "ar": "عَلَى الْيَمِينِ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "By bus",
+      "ru": "На автобусе",
+      "ar": "بِالْحَافِلَةِ"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a1",
+   "unit": 6,
+   "title": {
+    "en": "My day",
+    "ru": "Мой день",
+    "ar": "يَوْمِي"
+   },
+   "summary": {
+    "en": "Daily routine, telling the time, days of the week and the present tense of regular verbs.",
+    "ru": "Распорядок дня, время, дни недели и настоящее время правильных глаголов."
+   },
+   "canDo": [
+    {
+     "en": "I can describe my daily routine.",
+     "ru": "Я умею описать свой распорядок дня."
+    },
+    {
+     "en": "I can tell the time and name the days.",
+     "ru": "Я умею назвать время и дни недели."
+    },
+    {
+     "en": "I can use present-tense verbs for I, you, he and she.",
+     "ru": "Я умею употреблять глаголы настоящего времени для я, ты, он, она."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "I wake up early",
+      "ru": "Я встаю рано",
+      "ar": "أَسْتَيْقِظُ مُبَكِّرًا"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "What time is it?",
+      "ru": "Который час?",
+      "ar": "مَا السَّاعَةُ؟"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Days of the week",
+      "ru": "Дни недели",
+      "ar": "أَيَّامُ الْأُسْبُوعِ"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a1",
+   "unit": 7,
+   "title": {
+    "en": "Free time",
+    "ru": "Свободное время",
+    "ar": "وَقْتُ الْفَرَاغِ"
+   },
+   "summary": {
+    "en": "Hobbies, likes and dislikes, weather, negation with «lā» and frequency.",
+    "ru": "Увлечения, нравится и не нравится, погода, отрицание «ля» и частота."
+   },
+   "canDo": [
+    {
+     "en": "I can say what I like and do not like.",
+     "ru": "Я умею сказать, что мне нравится и не нравится."
+    },
+    {
+     "en": "I can talk about the weather.",
+     "ru": "Я умею говорить о погоде."
+    },
+    {
+     "en": "I can say how often I do things.",
+     "ru": "Я умею сказать, как часто я что-то делаю."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "I like reading",
+      "ru": "Я люблю читать",
+      "ar": "أُحِبُّ الْقِرَاءَةَ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "What is the weather like?",
+      "ru": "Какая погода?",
+      "ar": "كَيْفَ الطَّقْسُ؟"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "How often?",
+      "ru": "Как часто?",
+      "ar": "كَمْ مَرَّةً؟"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a1",
+   "unit": 8,
+   "title": {
+    "en": "Yesterday and tomorrow",
+    "ru": "Вчера и завтра",
+    "ar": "أَمْسِ وَغَدًا"
+   },
+   "summary": {
+    "en": "The past tense (I, you, he, she), the future with «sa-» and planning a trip.",
+    "ru": "Прошедшее время (я, ты, он, она), будущее с «са-» и планирование поездки."
+   },
+   "canDo": [
+    {
+     "en": "I can say what I did yesterday.",
+     "ru": "Я умею сказать, что делал(а) вчера."
+    },
+    {
+     "en": "I can say what I will do tomorrow.",
+     "ru": "Я умею сказать, что буду делать завтра."
+    },
+    {
+     "en": "I can plan a short trip.",
+     "ru": "Я умею спланировать короткую поездку."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "What did you do yesterday?",
+      "ru": "Что ты делал вчера?",
+      "ar": "مَاذَا فَعَلْتَ أَمْسِ؟"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "I will travel tomorrow",
+      "ru": "Завтра я поеду",
+      "ar": "سَأُسَافِرُ غَدًا"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Planning a trip",
+      "ru": "План поездки",
+      "ar": "خُطَّةُ الرِّحْلَةِ"
+     },
+     "minutes": 50
+    }
+   ]
+  },
+  {
+   "level": "a2",
+   "unit": 1,
+   "title": {
+    "en": "People around me",
+    "ru": "Люди вокруг меня",
+    "ar": "النَّاسُ مِنْ حَوْلِي"
+   },
+   "summary": {
+    "en": "Describing people: appearance, character, feminine adjectives and broken plurals.",
+    "ru": "Описание людей: внешность, характер, прилагательные женского рода и «ломаные» множественные."
+   },
+   "canDo": [
+    {
+     "en": "I can describe a person’s appearance and character.",
+     "ru": "Я умею описать внешность и характер человека."
+    },
+    {
+     "en": "I can make adjectives agree with the noun.",
+     "ru": "Я умею согласовывать прилагательные с существительным."
+    },
+    {
+     "en": "I can use common broken plurals.",
+     "ru": "Я умею употреблять частые «ломаные» множественные."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "What does he look like?",
+      "ru": "Как он выглядит?",
+      "ar": "كَيْفَ يَبْدُو؟"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Character",
+      "ru": "Характер",
+      "ar": "أَخْلَاقُ النَّاسِ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Pictures and books",
+      "ru": "Картинки и книги",
+      "ar": "صُوَرٌ وَكُتُبٌ"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a2",
+   "unit": 2,
+   "title": {
+    "en": "At home",
+    "ru": "Дома",
+    "ar": "فِي الْبَيْتِ"
+   },
+   "summary": {
+    "en": "Rooms and furniture, the dual, comparing things and house rules.",
+    "ru": "Комнаты и мебель, двойственное число, сравнение и правила дома."
+   },
+   "canDo": [
+    {
+     "en": "I can describe my home and its rooms.",
+     "ru": "Я умею описать свой дом и комнаты."
+    },
+    {
+     "en": "I can use the dual for two things.",
+     "ru": "Я умею использовать двойственное число для двух предметов."
+    },
+    {
+     "en": "I can compare two things.",
+     "ru": "Я умею сравнивать два предмета."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "My new flat",
+      "ru": "Моя новая квартира",
+      "ar": "بَيْتِي الْجَدِيدُ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Two of everything",
+      "ru": "Всего по два",
+      "ar": "اِثْنَانِ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Bigger and smaller",
+      "ru": "Больше и меньше",
+      "ar": "أَكْبَرُ وَأَصْغَرُ"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a2",
+   "unit": 3,
+   "title": {
+    "en": "Shopping and clothes",
+    "ru": "Покупки и одежда",
+    "ar": "التَّسَوُّقُ وَالْمَلَابِسُ"
+   },
+   "summary": {
+    "en": "Clothes, colours, sizes, bargaining and “this / that”.",
+    "ru": "Одежда, цвета, размеры, торг и «этот / тот»."
+   },
+   "canDo": [
+    {
+     "en": "I can buy clothes and ask for a size.",
+     "ru": "Я умею купить одежду и попросить размер."
+    },
+    {
+     "en": "I can name colours and make them agree.",
+     "ru": "Я умею называть цвета и согласовывать их."
+    },
+    {
+     "en": "I can bargain politely.",
+     "ru": "Я умею вежливо торговаться."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "In the clothes shop",
+      "ru": "В магазине одежды",
+      "ar": "فِي مَحَلِّ الْمَلَابِسِ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Is it possible?",
+      "ru": "Можно ли?",
+      "ar": "هَلْ يُمْكِنُ؟"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "This one or that one?",
+      "ru": "Этот или тот?",
+      "ar": "هٰذَا أَمْ ذٰلِكَ؟"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a2",
+   "unit": 4,
+   "title": {
+    "en": "At the restaurant",
+    "ru": "В ресторане",
+    "ar": "فِي الْمَطْعَمِ"
+   },
+   "summary": {
+    "en": "Ordering a meal, tastes and preferences, the verb “to be” in the past and describing a dish.",
+    "ru": "Заказ блюд, вкусы и предпочтения, глагол «быть» в прошедшем и описание блюда."
+   },
+   "canDo": [
+    {
+     "en": "I can order a full meal and pay.",
+     "ru": "Я умею заказать полный обед и расплатиться."
+    },
+    {
+     "en": "I can say what I like and what tastes good.",
+     "ru": "Я умею сказать, что мне нравится и что вкусно."
+    },
+    {
+     "en": "I can say how something was.",
+     "ru": "Я умею сказать, каким что-то было."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "The menu",
+      "ru": "Меню",
+      "ar": "قَائِمَةُ الطَّعَامِ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "A delicious taste",
+      "ru": "Вкусный вкус",
+      "ar": "طَعْمٌ لَذِيذٌ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "It was…",
+      "ru": "Это было…",
+      "ar": "كَانَ وَكَانَتْ"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a2",
+   "unit": 5,
+   "title": {
+    "en": "Health",
+    "ru": "Здоровье",
+    "ar": "الصِّحَّةُ"
+   },
+   "summary": {
+    "en": "The body, feeling ill, at the doctor’s and giving advice with commands.",
+    "ru": "Тело, недомогание, у врача и советы с повелительным наклонением."
+   },
+   "canDo": [
+    {
+     "en": "I can name parts of the body.",
+     "ru": "Я умею назвать части тела."
+    },
+    {
+     "en": "I can explain a problem to a doctor.",
+     "ru": "Я умею объяснить проблему врачу."
+    },
+    {
+     "en": "I can give simple advice.",
+     "ru": "Я умею дать простой совет."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "The body",
+      "ru": "Тело человека",
+      "ar": "جِسْمُ الْإِنْسَانِ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "At the doctor’s",
+      "ru": "У врача",
+      "ar": "عِنْدَ الطَّبِيبِ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Health advice",
+      "ru": "Советы для здоровья",
+      "ar": "نَصَائِحُ لِلصِّحَّةِ"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a2",
+   "unit": 6,
+   "title": {
+    "en": "Work and jobs",
+    "ru": "Работа и профессии",
+    "ar": "الْعَمَلُ وَالْمِهَنُ"
+   },
+   "summary": {
+    "en": "Jobs, workplaces, the masculine sound plural, asking about work and writing a short CV.",
+    "ru": "Профессии, места работы, мужской правильный множественный, вопросы о работе и короткое резюме."
+   },
+   "canDo": [
+    {
+     "en": "I can say what I and others do for a living.",
+     "ru": "Я умею сказать, кем я и другие работаем."
+    },
+    {
+     "en": "I can use the sound plural for people.",
+     "ru": "Я умею употреблять правильное множественное число для людей."
+    },
+    {
+     "en": "I can write a short CV.",
+     "ru": "Я умею написать короткое резюме."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "What do you do?",
+      "ru": "Кем вы работаете?",
+      "ar": "مَاذَا تَعْمَلُ؟"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Colleagues",
+      "ru": "Коллеги",
+      "ar": "زُمَلَاءُ الْعَمَلِ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "My CV",
+      "ru": "Моё резюме",
+      "ar": "سِيرَتِي الذَّاتِيَّةُ"
+     },
+     "minutes": 50
+    }
+   ]
+  },
+  {
+   "level": "a2",
+   "unit": 7,
+   "title": {
+    "en": "Stories and memories",
+    "ru": "Истории и воспоминания",
+    "ar": "قِصَصٌ وَذِكْرَيَاتٌ"
+   },
+   "summary": {
+    "en": "Telling a story in the past with he / she / they, “when”, “because” and memories.",
+    "ru": "Рассказ в прошедшем времени (он / она / они), «когда», «потому что» и воспоминания."
+   },
+   "canDo": [
+    {
+     "en": "I can tell a short story in the past.",
+     "ru": "Я умею рассказать короткую историю в прошедшем."
+    },
+    {
+     "en": "I can use “when”, “because” and “then”.",
+     "ru": "Я умею использовать «когда», «потому что» и «потом»."
+    },
+    {
+     "en": "I can talk about my childhood.",
+     "ru": "Я умею рассказывать о детстве."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "A story from yesterday",
+      "ru": "История вчерашнего дня",
+      "ar": "قِصَّةُ الْأَمْسِ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "Because and when",
+      "ru": "Потому что и когда",
+      "ar": "لِأَنَّ وَعِنْدَمَا"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "Childhood",
+      "ru": "Детство",
+      "ar": "أَيَّامُ الطُّفُولَةِ"
+     },
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "level": "a2",
+   "unit": 8,
+   "title": {
+    "en": "Plans and dreams",
+    "ru": "Планы и мечты",
+    "ar": "خُطَطٌ وَأَحْلَامٌ"
+   },
+   "summary": {
+    "en": "Making plans and invitations, “if”, hopes and a review of A2.",
+    "ru": "Планы и приглашения, «если», надежды и повторение A2."
+   },
+   "canDo": [
+    {
+     "en": "I can invite someone and accept or refuse.",
+     "ru": "Я умею пригласить и принять приглашение или отказаться."
+    },
+    {
+     "en": "I can use “if” for real situations.",
+     "ru": "Я умею использовать «если» для реальных ситуаций."
+    },
+    {
+     "en": "I can talk about my dreams and goals.",
+     "ru": "Я умею говорить о мечтах и целях."
+    }
+   ],
+   "classes": [
+    {
+     "n": 1,
+     "title": {
+      "en": "An invitation",
+      "ru": "Приглашение",
+      "ar": "دَعْوَةٌ"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 2,
+     "title": {
+      "en": "If…",
+      "ru": "Если…",
+      "ar": "إِذَا…"
+     },
+     "minutes": 45
+    },
+    {
+     "n": 3,
+     "title": {
+      "en": "My dreams",
+      "ru": "Мои мечты",
+      "ar": "أَحْلَامِي"
+     },
+     "minutes": 50
+    }
+   ]
+  }
+ ]
+}

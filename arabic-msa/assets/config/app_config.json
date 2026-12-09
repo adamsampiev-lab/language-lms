@@ -1,0 +1,257 @@
+{
+  "_comment": "Arabic (MSA) app. Per-tutor settings; see README.md. App name and colours are placeholders until the design step.",
+  "appName": "Arabic MSA",
+  "tutorName": "Adam",
+  "targetLanguage": {
+    "code": "ar",
+    "name": {
+      "en": "Arabic",
+      "ru": "Арабский",
+      "ar": "العربية"
+    },
+    "marksToggle": true,
+    "transliteration": true
+  },
+  "specialLetters": {
+    "lower": [
+      "ا",
+      "ب",
+      "ت",
+      "ث",
+      "ج",
+      "ح",
+      "خ",
+      "د",
+      "ذ",
+      "ر",
+      "ز",
+      "س",
+      "ش",
+      "ص",
+      "ض",
+      "ط",
+      "ظ",
+      "ع",
+      "غ",
+      "ف",
+      "ق",
+      "ك",
+      "ل",
+      "م",
+      "ن",
+      "ه",
+      "و",
+      "ي",
+      "ء",
+      "أ",
+      "إ",
+      "آ",
+      "ؤ",
+      "ئ",
+      "ة",
+      "ى"
+    ],
+    "upper": [],
+    "marks": [
+      "َ",
+      "ُ",
+      "ِ",
+      "ْ",
+      "ّ",
+      "ً",
+      "ٌ",
+      "ٍ"
+    ],
+    "fold": {
+      "أ": "ا",
+      "إ": "ا",
+      "آ": "ا",
+      "ٱ": "ا",
+      "ى": "ي",
+      "ة": "ه",
+      "ؤ": "و",
+      "ئ": "ي"
+    }
+  },
+  "interfaceLanguages": [
+    {
+      "code": "en",
+      "label": "EN"
+    },
+    {
+      "code": "ru",
+      "label": "RU"
+    },
+    {
+      "code": "ar",
+      "label": "ع"
+    }
+  ],
+  "defaultInterfaceLanguage": "en",
+  "levelSystem": {
+    "name": {
+      "en": "CEFR levels",
+      "ru": "Уровни CEFR",
+      "ar": "مستويات الإطار الأوروبي"
+    },
+    "levels": [
+      {
+        "id": "A1",
+        "name": {
+          "en": "Beginner",
+          "ru": "Начальный",
+          "ar": "مبتدئ"
+        }
+      },
+      {
+        "id": "A2",
+        "name": {
+          "en": "Elementary",
+          "ru": "Элементарный",
+          "ar": "أساسي"
+        }
+      },
+      {
+        "id": "B1",
+        "name": {
+          "en": "Intermediate",
+          "ru": "Средний",
+          "ar": "متوسط"
+        }
+      },
+      {
+        "id": "B2",
+        "name": {
+          "en": "Upper-intermediate",
+          "ru": "Выше среднего",
+          "ar": "فوق المتوسط"
+        }
+      },
+      {
+        "id": "C1",
+        "name": {
+          "en": "Advanced",
+          "ru": "Продвинутый",
+          "ar": "متقدم"
+        }
+      }
+    ]
+  },
+  "theme": {
+    "displayFont": "Noto Sans",
+    "bodyFont": "Noto Sans",
+    "light": {
+      "bg": "#F7F7F8",
+      "surface": "#FFFFFF",
+      "surface2": "#EEEEF1",
+      "ink": "#1B1B1F",
+      "muted": "#66666E",
+      "line": "#E2E2E6",
+      "accent": "#2F5D7C",
+      "onAccent": "#FFFFFF",
+      "accentSoft": "#E3ECF2",
+      "heroBlock": "#1F2A33",
+      "good": "#2C7A4B",
+      "bad": "#B3362C"
+    },
+    "dark": {
+      "bg": "#121315",
+      "surface": "#1B1C1F",
+      "surface2": "#25262A",
+      "ink": "#F0F0F2",
+      "muted": "#A0A0A8",
+      "line": "#303136",
+      "accent": "#7FB3D5",
+      "onAccent": "#0E1418",
+      "accentSoft": "#1E2C36",
+      "heroBlock": "#2A3E4D",
+      "good": "#5DBE85",
+      "bad": "#F07A6E"
+    },
+    "fontFallback": [
+      "Noto Sans Arabic"
+    ],
+    "targetFont": "Noto Naskh Arabic",
+    "targetFontScale": 1.3
+  },
+  "hero": {
+    "eyebrow": {
+      "en": "Modern Standard Arabic",
+      "ru": "Современный литературный арабский",
+      "ar": "العربية الفصحى المعاصرة"
+    },
+    "headline": {
+      "en": "Learn Arabic, step by step.",
+      "ru": "Арабский шаг за шагом.",
+      "ar": "تعلّم العربية خطوة بخطوة."
+    },
+    "body": {
+      "en": "From the alphabet to real conversations: short lessons with dialogues, reading, listening and games.",
+      "ru": "От алфавита до живого разговора: короткие уроки с диалогами, чтением, аудированием и играми.",
+      "ar": "من الحروف إلى المحادثة: دروس قصيرة فيها حوارات وقراءة واستماع وألعاب."
+    }
+  },
+  "features": {
+    "liveClass": true,
+    "selfStudy": true,
+    "freeTrialDays": 7,
+    "requireAccount": false
+  },
+  "classLinks": {
+    "zoom": "",
+    "meet": ""
+  },
+  "backend": "local",
+  "demoTutorPassword": "tutor123",
+  "payment": {
+    "method": "eft",
+    "price": {
+      "en": "",
+      "ru": "",
+      "ar": ""
+    },
+    "bankName": "",
+    "accountHolder": "",
+    "iban": "",
+    "note": {
+      "en": "Write your email address in the transfer description. Your tutor turns your access on when the payment arrives.",
+      "ru": "Укажите свою почту в назначении перевода. Преподаватель включит доступ, когда придёт оплата.",
+      "ar": "اكتب بريدك الإلكتروني في وصف التحويل. يفعّل المعلّم اشتراكك عند وصول الدفعة."
+    },
+    "accessMonthsOptions": [
+      1,
+      3,
+      6
+    ]
+  },
+  "privacyContact": "",
+  "contact": {
+    "email": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "telegram": "",
+    "youtube": "",
+    "facebook": "",
+    "linkedin": "",
+    "website": "",
+    "bookingUrl": "",
+    "location": {
+      "en": "Online, wherever you are",
+      "ru": "Онлайн, где бы вы ни были",
+      "ar": "عبر الإنترنت، أينما كنت"
+    },
+    "whatsappMessage": {
+      "en": "Hello, I'd like to take Arabic lessons.",
+      "ru": "Здравствуйте, я хочу заниматься арабским.",
+      "ar": "مرحبًا، أودّ أخذ دروس في العربية."
+    }
+  },
+  "enrol": {
+    "livePrice": {
+      "en": "",
+      "ru": "",
+      "ar": ""
+    }
+  }
+}

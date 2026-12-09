@@ -1,0 +1,330 @@
+{
+ "id": "a2-u07-c03",
+ "title": {
+  "en": "Childhood",
+  "ru": "Детство",
+  "ar": "أَيَّامُ الطُّفُولَةِ"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "كَانَ + present",
+   "ru": "كَانَ + настоящее"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What do you remember about your childhood home? Say it in your language.",
+     "ru": "Что вы помните о доме вашего детства?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "طُفُولَةٌ",
+     "tl": {
+      "en": "ṭufūlatun",
+      "ru": "туфулатун"
+     },
+     "en": "childhood",
+     "ru": "детство"
+    },
+    {
+     "ar": "كُنْتُ أَلْعَبُ",
+     "tl": {
+      "en": "kuntu alʿabu",
+      "ru": "кунту алʿабу"
+     },
+     "en": "I used to play",
+     "ru": "я обычно играл"
+    },
+    {
+     "ar": "كَانَ يَذْهَبُ",
+     "tl": {
+      "en": "kāna yadhhabu",
+      "ru": "кана язхабу"
+     },
+     "en": "he used to go",
+     "ru": "он обычно ходил"
+    },
+    {
+     "ar": "جَدَّةٌ",
+     "tl": {
+      "en": "jaddatun",
+      "ru": "джаддатун"
+     },
+     "en": "grandmother",
+     "ru": "бабушка"
+    },
+    {
+     "ar": "جَدٌّ",
+     "tl": {
+      "en": "jaddun",
+      "ru": "джаддун"
+     },
+     "en": "grandfather",
+     "ru": "дедушка"
+    },
+    {
+     "ar": "قَرْيَةٌ",
+     "tl": {
+      "en": "qaryatun",
+      "ru": "карятун"
+     },
+     "en": "village",
+     "ru": "деревня"
+    },
+    {
+     "ar": "لُعْبَةٌ",
+     "tl": {
+      "en": "luʿbatun",
+      "ru": "луʿбатун"
+     },
+     "en": "toy, game",
+     "ru": "игрушка, игра"
+    },
+    {
+     "ar": "صَغِيرًا",
+     "tl": {
+      "en": "ṣaghīran",
+      "ru": "сагиран"
+     },
+     "en": "as a child (small)",
+     "ru": "маленьким"
+    },
+    {
+     "ar": "كُلَّ صَيْفٍ",
+     "tl": {
+      "en": "kulla ṣayfin",
+      "ru": "кулла сейфин"
+     },
+     "en": "every summer",
+     "ru": "каждое лето"
+    },
+    {
+     "ar": "أَتَذَكَّرُ",
+     "tl": {
+      "en": "atadhakkaru",
+      "ru": "атазаккару"
+     },
+     "en": "I remember",
+     "ru": "я помню"
+    },
+    {
+     "ar": "اِشْتَقْتُ",
+     "tl": {
+      "en": "ishtaqtu",
+      "ru": "иштакту"
+     },
+     "en": "I missed",
+     "ru": "я скучал"
+    },
+    {
+     "ar": "زَمَنٌ",
+     "tl": {
+      "en": "zamanun",
+      "ru": "заманун"
+     },
+     "en": "time, era",
+     "ru": "время, эпоха"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Karim recalls his grandparents’ village.",
+    "ru": "Карим вспоминает деревню бабушки и дедушки."
+   },
+   "lines": [
+    {
+     "ar": "أَيْنَ كُنْتَ تَعِيشُ وَأَنْتَ صَغِيرٌ؟",
+     "tl": {
+      "en": "ayna kunta taʿīshu wa-anta ṣaghīrun?",
+      "ru": "ейна кунта таʿишу ва-анта сагирун?"
+     },
+     "en": "Where did you live when you were small?",
+     "ru": "Где ты жил, когда был маленьким?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "كُنْتُ أَعِيشُ فِي قَرْيَةٍ صَغِيرَةٍ مَعَ جَدِّي وَجَدَّتِي.",
+     "tl": {
+      "en": "kuntu aʿīshu fī qaryatin ṣaghīratin maʿa jaddī wa-jaddatī.",
+      "ru": "кунту аʿишу фи карятин сагиратин маʿа джадди ва-джаддати."
+     },
+     "en": "I used to live in a small village with my grandparents.",
+     "ru": "Я жил в маленькой деревне с дедушкой и бабушкой.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "مَاذَا كُنْتَ تَفْعَلُ هُنَاكَ؟",
+     "tl": {
+      "en": "mādhā kunta tafʿalu hunāka?",
+      "ru": "маза кунта тафʿалу хунака?"
+     },
+     "en": "What did you used to do there?",
+     "ru": "Что ты там делал?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "كُنْتُ أَلْعَبُ فِي الْحَقْلِ، وَكَانَتْ جَدَّتِي تَطْبُخُ لَنَا كُلَّ يَوْمٍ.",
+     "tl": {
+      "en": "kuntu alʿabu fī l-ḥaqli, wa-kānat jaddatī taṭbukhu lanā kulla yawmin.",
+      "ru": "кунту алʿабу фи л-хакли, ва-канат джаддати татбуху лана кулла яумин."
+     },
+     "en": "I used to play in the field, and my grandmother used to cook for us every day.",
+     "ru": "Я играл в поле, а бабушка готовила нам каждый день.",
+     "speaker": "karim"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Habit in the past: كَانَ + present verb",
+      "ru": "Привычка в прошлом: كَانَ + настоящее"
+     },
+     "explanation": {
+      "en": "To say “used to”, put «kāna» in the right person form before a present verb: «kuntu alʿabu» (I used to play), «kāna yadhhabu» (he used to go), «kānat taṭbukhu» (she used to cook).",
+      "ru": "Чтобы сказать «раньше делал», поставьте «кана» в нужной форме перед глаголом настоящего времени: «кунту альабу» («я обычно играл»), «кана ядхабу» («он ходил»), «канат татбуху» («она готовила»)."
+     },
+     "examples": [
+      {
+       "ar": "كُنَّا نَسْبَحُ كُلَّ صَيْفٍ.",
+       "tl": {
+        "en": "kunnā nasbaḥu kulla ṣayfin.",
+        "ru": "кунна насбаху кулла сейфин."
+       },
+       "en": "We used to swim every summer.",
+       "ru": "Мы плавали каждое лето."
+      },
+      {
+       "ar": "كَانَ جَدِّي يَقْرَأُ كَثِيرًا.",
+       "tl": {
+        "en": "kāna jaddī yaqraʾu kathīran.",
+        "ru": "кана джадди якраʼу касиран."
+       },
+       "en": "My grandfather used to read a lot.",
+       "ru": "Мой дедушка много читал."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I used to play”?",
+      "ru": "Как сказать «я раньше играл»?"
+     },
+     "options": [
+      "كُنْتُ أَلْعَبُ",
+      "أَلْعَبُ كُنْتُ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “she used to cook”?",
+      "ru": "Как сказать «она раньше готовила»?"
+     },
+     "options": [
+      "كَانَتْ تَطْبُخُ",
+      "كَانَ تَطْبُخُ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “We used to swim every summer.”",
+      "ru": "Составьте: «Мы плавали каждое лето»."
+     },
+     "words": [
+      "كُلَّ صَيْفٍ",
+      "نَسْبَحُ",
+      "كُنَّا"
+     ],
+     "answer": "كُنَّا نَسْبَحُ كُلَّ صَيْفٍ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "«ṭufūlatun» means childhood.",
+      "en": "«ṭufūlatun» means “childhood”.",
+      "ru": "«туфулатун» — «детство»."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write six sentences about your childhood with «kuntu …» and «kāna …».",
+    "ru": "Напишите шесть предложений о своём детстве с «кунту …» и «кана …»."
+   },
+   "modelAnswer": "كُنْتُ أَعِيشُ فِي قَرْيَةٍ. كُنْتُ أَلْعَبُ فِي الْحَدِيقَةِ. كَانَتْ جَدَّتِي تَطْبُخُ لَنَا. كُنَّا نَسْبَحُ كُلَّ صَيْفٍ.",
+   "selfCheckList": [
+    {
+     "en": "I used كَانَ + present for habits.",
+     "ru": "Я использовал(а) كَانَ + настоящее для привычек."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Interview an older relative about their childhood and write four sentences.",
+    "ru": "Расспросите старшего родственника о его детстве и напишите четыре предложения."
+   }
+  }
+ ]
+}

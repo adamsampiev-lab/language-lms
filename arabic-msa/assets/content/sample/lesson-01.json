@@ -1,0 +1,472 @@
+{
+ "id": "a1-u01-l01",
+ "level": "A1",
+ "unit": 1,
+ "lesson": 1,
+ "title": {
+  "ar": "أَهْلًا وَسَهْلًا!",
+  "en": "Welcome!",
+  "ru": "Добро пожаловать!"
+ },
+ "grammarFocus": [
+  "أنا / هذا / هذه",
+  "no “to be” in the present"
+ ],
+ "estimatedMinutes": 20,
+ "published": true,
+ "_note": "DEMO lesson to test the app (harakat switch, transliteration, RTL). Not the approved pilot content.",
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تمهيد"
+   },
+   "prompts": [
+    {
+     "en": "Do you know any Arabic words already?",
+     "ru": "Вы уже знаете какие-нибудь арабские слова?",
+     "ar": "هل تعرف كلمات عربية؟"
+    }
+   ],
+   "liveNote": {
+    "en": "Tutor: 2 minutes of chat.",
+    "ru": "Преподаватель: 2 минуты разговора.",
+    "ar": "المعلّم: دقيقتان من الحديث."
+   }
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كلمات"
+   },
+   "items": [
+    {
+     "ar": "مَرْحَبًا",
+     "tl": {
+      "en": "marḥaban",
+      "ru": "мархабан"
+     },
+     "en": "hello",
+     "ru": "привет"
+    },
+    {
+     "ar": "أَهْلًا وَسَهْلًا",
+     "tl": {
+      "en": "ahlan wa-sahlan",
+      "ru": "ахлян ва-сахлян"
+     },
+     "en": "welcome",
+     "ru": "добро пожаловать"
+    },
+    {
+     "ar": "السَّلَامُ عَلَيْكُمْ",
+     "tl": {
+      "en": "as-salāmu ʿalaykum",
+      "ru": "ас-саляму ʿалейкум"
+     },
+     "en": "hello (lit. peace be upon you)",
+     "ru": "здравствуйте (букв. мир вам)"
+    },
+    {
+     "ar": "وَعَلَيْكُمُ السَّلَامُ",
+     "tl": {
+      "en": "wa-ʿalaykumu s-salām",
+      "ru": "ва-ʿалейкуму с-салям"
+     },
+     "en": "hello (reply)",
+     "ru": "здравствуйте (ответ)"
+    },
+    {
+     "ar": "أَنَا",
+     "tl": {
+      "en": "anā",
+      "ru": "ана"
+     },
+     "en": "I",
+     "ru": "я"
+    },
+    {
+     "ar": "اِسْمِي …",
+     "tl": {
+      "en": "ismī …",
+      "ru": "исми …"
+     },
+     "en": "my name is …",
+     "ru": "меня зовут …"
+    },
+    {
+     "ar": "مَا اسْمُكَ؟",
+     "tl": {
+      "en": "mā smuka?",
+      "ru": "ма смука?"
+     },
+     "en": "what is your name? (to a man)",
+     "ru": "как тебя зовут? (мужчине)"
+    },
+    {
+     "ar": "مَا اسْمُكِ؟",
+     "tl": {
+      "en": "mā smuki?",
+      "ru": "ма смуки?"
+     },
+     "en": "what is your name? (to a woman)",
+     "ru": "как тебя зовут? (женщине)"
+    },
+    {
+     "ar": "تَشَرَّفْنَا",
+     "tl": {
+      "en": "tasharrafnā",
+      "ru": "ташаррафна"
+     },
+     "en": "nice to meet you",
+     "ru": "очень приятно"
+    },
+    {
+     "ar": "شُكْرًا",
+     "tl": {
+      "en": "shukran",
+      "ru": "шукран"
+     },
+     "en": "thank you",
+     "ru": "спасибо"
+    },
+    {
+     "ar": "نَعَمْ",
+     "tl": {
+      "en": "naʿam",
+      "ru": "наʿам"
+     },
+     "en": "yes",
+     "ru": "да"
+    },
+    {
+     "ar": "لَا",
+     "tl": {
+      "en": "lā",
+      "ru": "ля"
+     },
+     "en": "no",
+     "ru": "нет"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "ar": "فِي الْمَكْتَبَةِ",
+    "en": "At the bookshop",
+    "ru": "В книжном магазине"
+   },
+   "setting": {
+    "en": "Daniel walks into Moon Bookshop for the first time. Layla is behind the counter. Zaytun the parrot is on his perch.",
+    "ru": "Дэниел впервые заходит в книжный «Луна». Лейла за стойкой. Попугай Зайтун сидит на жёрдочке.",
+    "ar": "يدخل دانيال مكتبة القمر لأول مرة."
+   },
+   "audioId": "a1-u01-l01-d1",
+   "lines": [
+    {
+     "speaker": "layla",
+     "ar": "السَّلَامُ عَلَيْكُمْ! أَهْلًا وَسَهْلًا.",
+     "tl": {
+      "en": "as-salāmu ʿalaykum! ahlan wa-sahlan.",
+      "ru": "ас-саляму ʿалейкум! ахлян ва-сахлян."
+     },
+     "en": "Hello! Welcome.",
+     "ru": "Здравствуйте! Добро пожаловать."
+    },
+    {
+     "speaker": "daniel",
+     "ar": "وَعَلَيْكُمُ السَّلَامُ.",
+     "tl": {
+      "en": "wa-ʿalaykumu s-salām.",
+      "ru": "ва-ʿалейкуму с-салям."
+     },
+     "en": "Hello.",
+     "ru": "Здравствуйте."
+    },
+    {
+     "speaker": "layla",
+     "ar": "أَنَا لَيْلَى. مَا اسْمُكَ؟",
+     "tl": {
+      "en": "anā laylā. mā smuka?",
+      "ru": "ана Лейля. ма смука?"
+     },
+     "en": "I'm Layla. What's your name?",
+     "ru": "Я Лейла. Как тебя зовут?"
+    },
+    {
+     "speaker": "daniel",
+     "ar": "اِسْمِي دَانْيَال.",
+     "tl": {
+      "en": "ismī dānyāl.",
+      "ru": "исми Даньяль."
+     },
+     "en": "My name is Daniel.",
+     "ru": "Меня зовут Дэниел."
+    },
+    {
+     "speaker": "layla",
+     "ar": "تَشَرَّفْنَا يَا دَانْيَال.",
+     "tl": {
+      "en": "tasharrafnā yā dānyāl.",
+      "ru": "ташаррафна йа Даньяль."
+     },
+     "en": "Nice to meet you, Daniel.",
+     "ru": "Очень приятно, Дэниел."
+    },
+    {
+     "speaker": "daniel",
+     "ar": "تَشَرَّفْنَا.",
+     "tl": {
+      "en": "tasharrafnā.",
+      "ru": "ташаррафна."
+     },
+     "en": "Nice to meet you too.",
+     "ru": "Мне тоже."
+    },
+    {
+     "speaker": "zaytun",
+     "ar": "أَهْلًا! أَهْلًا!",
+     "tl": {
+      "en": "ahlan! ahlan!",
+      "ru": "ахлян! ахлян!"
+     },
+     "en": "Hi! Hi!",
+     "ru": "Привет! Привет!"
+    },
+    {
+     "speaker": "daniel",
+     "ar": "مَنْ هٰذَا؟",
+     "tl": {
+      "en": "man hādhā?",
+      "ru": "ман хаза?"
+     },
+     "en": "Who is this?",
+     "ru": "Кто это?"
+    },
+    {
+     "speaker": "layla",
+     "ar": "هٰذَا زَيْتُون. هُوَ بَبَّغَاءُ الْمَكْتَبَةِ.",
+     "tl": {
+      "en": "hādhā zaytūn. huwa babbaghāʾu l-maktabati.",
+      "ru": "хаза Зайтун. хуа баббагаʾу ль-мактабати."
+     },
+     "en": "This is Zaytun. He's the bookshop's parrot.",
+     "ru": "Это Зайтун. Он попугай книжного магазина."
+    }
+   ],
+   "use": {
+    "live": {
+     "en": "Read in roles with your tutor.",
+     "ru": "Читайте по ролям с преподавателем.",
+     "ar": "اقرأ الأدوار مع المعلّم."
+    },
+    "selfStudy": {
+     "en": "Read aloud. Tap a line for the translation.",
+     "ru": "Читайте вслух. Нажмите на реплику, чтобы увидеть перевод.",
+     "ar": "اقرأ بصوت عالٍ."
+    }
+   }
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قواعد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "No “to be” in the present",
+      "ru": "Без глагола «быть» в настоящем времени",
+      "ar": "الجملة الاسمية"
+     },
+     "explanation": {
+      "en": "Arabic needs no verb “am / is / are” in the present: “I Layla” means “I am Layla”.",
+      "ru": "Как и в русском, в настоящем времени связка не нужна: «я Лейла».",
+      "ar": "لا نحتاج إلى فعل في الجملة الاسمية."
+     },
+     "examples": [
+      {
+       "ar": "أَنَا لَيْلَى.",
+       "tl": {
+        "en": "anā laylā.",
+        "ru": "ана Лейля."
+       },
+       "en": "I am Layla.",
+       "ru": "Я Лейла."
+      },
+      {
+       "ar": "هٰذَا دَانْيَال.",
+       "tl": {
+        "en": "hādhā dānyāl.",
+        "ru": "хаза Даньяль."
+       },
+       "en": "This is Daniel.",
+       "ru": "Это Дэниел."
+      },
+      {
+       "ar": "هٰذِهِ مَكْتَبَةٌ.",
+       "tl": {
+        "en": "hādhihi maktabatun.",
+        "ru": "хазихи мактабатун."
+       },
+       "en": "This is a bookshop.",
+       "ru": "Это книжный магазин."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "ar": "نَصٌّ قَصِيرٌ",
+    "en": "Short text",
+    "ru": "Короткий текст"
+   },
+   "text": {
+    "ar": "هٰذِهِ لَيْلَى. لَيْلَى فِي الْمَكْتَبَةِ. هٰذَا دَانْيَال. دَانْيَال طَالِبٌ."
+   },
+   "tl": {
+    "en": "hādhihi laylā. laylā fī l-maktabati. hādhā dānyāl. dānyāl ṭālibun.",
+    "ru": "хазихи Лейля. Лейля фи ль-мактабати. хаза Даньяль. Даньяль талибун."
+   },
+   "translation": {
+    "en": "This is Layla. Layla is in the bookshop. This is Daniel. Daniel is a student.",
+    "ru": "Это Лейла. Лейла в книжном магазине. Это Дэниел. Дэниел студент."
+   },
+   "glossary": [
+    {
+     "ar": "طَالِبٌ",
+     "tl": {
+      "en": "ṭālibun",
+      "ru": "талибун"
+     },
+     "en": "student",
+     "ru": "студент"
+    },
+    {
+     "ar": "فِي",
+     "tl": {
+      "en": "fī",
+      "ru": "фи"
+     },
+     "en": "in",
+     "ru": "в"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "دَانْيَال طَالِبٌ.",
+      "en": "Daniel is a student.",
+      "ru": "Дэниел студент."
+     },
+     "answer": true
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "لَيْلَى فِي الْبَيْتِ.",
+      "en": "Layla is at home.",
+      "ru": "Лейла дома."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "استماع"
+   },
+   "items": [
+    {
+     "title": {
+      "ar": "تَعَارُف",
+      "en": "Introductions",
+      "ru": "Знакомство"
+     },
+     "audioId": "a1-u01-l01-l1",
+     "audioUrl": "",
+     "transcript": {
+      "ar": "مَرْحَبًا! أَنَا آنَّا. مَا اسْمُكَ؟ — اِسْمِي كَرِيم. تَشَرَّفْنَا!"
+     }
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Quick check",
+    "ru": "Проверка",
+    "ar": "اختبار سريع"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "ar": "السَّلَامُ عَلَيْكُمْ!",
+      "en": "Choose the reply.",
+      "ru": "Выберите ответ."
+     },
+     "options": [
+      "شُكْرًا",
+      "وَعَلَيْكُمُ السَّلَامُ",
+      "لَا"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “My name is Anna.”",
+      "ru": "Составьте: «Меня зовут Анна».",
+      "ar": "رتّب الكلمات."
+     },
+     "words": [
+      "آنَّا.",
+      "اِسْمِي"
+     ],
+     "answer": "اِسْمِي آنَّا."
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Write",
+    "ru": "Письмо",
+    "ar": "كتابة"
+   },
+   "check": "selfCheck",
+   "prompt": {
+    "en": "Say hello and give your name in Arabic.",
+    "ru": "Поздоровайтесь и назовите своё имя по-арабски.",
+    "ar": "سلّم وقل اسمك."
+   },
+   "modelAnswer": "مَرْحَبًا! اِسْمِي آنَّا.",
+   "selfCheckList": [
+    {
+     "en": "I said hello.",
+     "ru": "Я поздоровался(-ась).",
+     "ar": "سلّمتُ."
+    },
+    {
+     "en": "I gave my name with اِسْمِي.",
+     "ru": "Я назвал(а) имя со словом اِسْمِي.",
+     "ar": "قلتُ اسمي."
+    }
+   ]
+  }
+ ]
+}

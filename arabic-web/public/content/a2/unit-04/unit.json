@@ -1,0 +1,25 @@
+{
+ "title": {
+  "en": "At the restaurant",
+  "ru": "В ресторане",
+  "ar": "فِي الْمَطْعَمِ"
+ },
+ "summary": {
+  "en": "Ordering a meal, tastes and preferences, the verb “to be” in the past and describing a dish.",
+  "ru": "Заказ блюд, вкусы и предпочтения, глагол «быть» в прошедшем и описание блюда."
+ },
+ "canDo": [
+  {
+   "en": "I can order a full meal and pay.",
+   "ru": "Я умею заказать полный обед и расплатиться."
+  },
+  {
+   "en": "I can say what I like and what tastes good.",
+   "ru": "Я умею сказать, что мне нравится и что вкусно."
+  },
+  {
+   "en": "I can say how something was.",
+   "ru": "Я умею сказать, каким что-то было."
+  }
+ ]
+}

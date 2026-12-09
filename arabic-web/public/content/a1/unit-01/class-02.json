@@ -1,0 +1,642 @@
+{
+ "id": "a1-u01-c02",
+ "title": {
+  "en": "Where are you from?",
+  "ru": "Откуда вы?",
+  "ar": "مِنْ أَيْنَ أَنْتَ؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Nisba adjectives; مِنْ",
+   "ru": "Нисба; مِنْ"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Name three countries in Arabic if you can, or in your own language.",
+     "ru": "Назовите три страны по-арабски, а если не получается — на родном языке."
+    },
+    {
+     "en": "What do people call you and your family: your nationality?",
+     "ru": "Как называют вас и ваших земляков: ваша национальность?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "مِنْ أَيْنَ أَنْتَ؟",
+     "tl": {
+      "en": "min ayna anta?",
+      "ru": "мин ейна анта?"
+     },
+     "en": "where are you from? (to a man)",
+     "ru": "откуда ты? (мужчине)"
+    },
+    {
+     "ar": "مِنْ أَيْنَ أَنْتِ؟",
+     "tl": {
+      "en": "min ayna anti?",
+      "ru": "мин ейна анти?"
+     },
+     "en": "where are you from? (to a woman)",
+     "ru": "откуда ты? (женщине)"
+    },
+    {
+     "ar": "أَنَا مِنْ …",
+     "tl": {
+      "en": "anā min …",
+      "ru": "ана мин …"
+     },
+     "en": "I am from …",
+     "ru": "я из …"
+    },
+    {
+     "ar": "رُوسِيَا",
+     "tl": {
+      "en": "rūsiyā",
+      "ru": "русия"
+     },
+     "en": "Russia",
+     "ru": "Россия"
+    },
+    {
+     "ar": "بِرِيطَانِيَا",
+     "tl": {
+      "en": "brīṭāniyā",
+      "ru": "британия"
+     },
+     "en": "Britain",
+     "ru": "Великобритания"
+    },
+    {
+     "ar": "الْأُرْدُنّ",
+     "tl": {
+      "en": "al-urdunn",
+      "ru": "ал-урдунн"
+     },
+     "en": "Jordan",
+     "ru": "Иордания"
+    },
+    {
+     "ar": "مِصْر",
+     "tl": {
+      "en": "miṣr",
+      "ru": "миср"
+     },
+     "en": "Egypt",
+     "ru": "Египет"
+    },
+    {
+     "ar": "تُرْكِيَا",
+     "tl": {
+      "en": "turkiyā",
+      "ru": "туркия"
+     },
+     "en": "Turkey",
+     "ru": "Турция"
+    },
+    {
+     "ar": "أُوكْرَانِيَا",
+     "tl": {
+      "en": "ūkrāniyā",
+      "ru": "украния"
+     },
+     "en": "Ukraine",
+     "ru": "Украина"
+    },
+    {
+     "ar": "رُوسِيٌّ",
+     "tl": {
+      "en": "rūsiyyun",
+      "ru": "русийюн"
+     },
+     "en": "Russian (man)",
+     "ru": "русский"
+    },
+    {
+     "ar": "رُوسِيَّةٌ",
+     "tl": {
+      "en": "rūsiyyatun",
+      "ru": "русийятун"
+     },
+     "en": "Russian (woman)",
+     "ru": "русская"
+    },
+    {
+     "ar": "بِرِيطَانِيٌّ",
+     "tl": {
+      "en": "brīṭāniyyun",
+      "ru": "британийюн"
+     },
+     "en": "British (man)",
+     "ru": "британец"
+    },
+    {
+     "ar": "بِرِيطَانِيَّةٌ",
+     "tl": {
+      "en": "brīṭāniyyatun",
+      "ru": "британийятун"
+     },
+     "en": "British (woman)",
+     "ru": "британка"
+    },
+    {
+     "ar": "أُرْدُنِّيٌّ",
+     "tl": {
+      "en": "urduniyyun",
+      "ru": "урдунийюн"
+     },
+     "en": "Jordanian (man)",
+     "ru": "иорданец"
+    },
+    {
+     "ar": "أُرْدُنِّيَّةٌ",
+     "tl": {
+      "en": "urduniyyatun",
+      "ru": "урдунийятун"
+     },
+     "en": "Jordanian (woman)",
+     "ru": "иорданка"
+    },
+    {
+     "ar": "وَأَنْتَ؟",
+     "tl": {
+      "en": "wa-anta?",
+      "ru": "ва-анта?"
+     },
+     "en": "and you? (to a man)",
+     "ru": "а ты? (мужчине)"
+    },
+    {
+     "ar": "وَأَنْتِ؟",
+     "tl": {
+      "en": "wa-anti?",
+      "ru": "ва-анти?"
+     },
+     "en": "and you? (to a woman)",
+     "ru": "а ты? (женщине)"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Anna and Daniel have coffee at the bookshop. Layla asks where they are from.",
+    "ru": "Анна и Дэниел пьют кофе в книжном. Лейла спрашивает, откуда они."
+   },
+   "lines": [
+    {
+     "ar": "مِنْ أَيْنَ أَنْتِ يَا آنَّا؟",
+     "tl": {
+      "en": "min ayna anti yā ānnā?",
+      "ru": "мин ейна анти я анна?"
+     },
+     "en": "Where are you from, Anna?",
+     "ru": "Откуда вы, Анна?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أَنَا مِنْ رُوسِيَا. أَنَا رُوسِيَّةٌ.",
+     "tl": {
+      "en": "anā min rūsiyā. anā rūsiyyatun.",
+      "ru": "ана мин русия. ана русийятун."
+     },
+     "en": "I am from Russia. I am Russian.",
+     "ru": "Я из России. Я русская.",
+     "speaker": "anna"
+    },
+    {
+     "ar": "وَأَنْتَ يَا دَانْيَال؟",
+     "tl": {
+      "en": "wa-anta yā dānyāl?",
+      "ru": "ва-анта я данял?"
+     },
+     "en": "And you, Daniel?",
+     "ru": "А вы, Дэниел?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أَنَا مِنْ بِرِيطَانِيَا. أَنَا بِرِيطَانِيٌّ.",
+     "tl": {
+      "en": "anā min brīṭāniyā. anā brīṭāniyyun.",
+      "ru": "ана мин британия. ана британийюн."
+     },
+     "en": "I am from Britain. I am British.",
+     "ru": "Я из Великобритании. Я британец.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "وَأَنْتِ يَا لَيْلَى؟ مِنْ أَيْنَ أَنْتِ؟",
+     "tl": {
+      "en": "wa-anti yā laylā? min ayna anti?",
+      "ru": "ва-анти я лейла? мин ейна анти?"
+     },
+     "en": "And you, Layla? Where are you from?",
+     "ru": "А вы, Лейла? Откуда вы?",
+     "speaker": "anna"
+    },
+    {
+     "ar": "أَنَا مِنَ الْأُرْدُنِّ. أَنَا أُرْدُنِّيَّةٌ.",
+     "tl": {
+      "en": "anā mina l-urdunni. anā urduniyyatun.",
+      "ru": "ана мина л-урдунни. ана урдунийятун."
+     },
+     "en": "I am from Jordan. I am Jordanian.",
+     "ru": "Я из Иордании. Я иорданка.",
+     "speaker": "layla"
+    },
+    {
+     "ar": "أَهْلًا وَسَهْلًا!",
+     "tl": {
+      "en": "ahlan wa-sahlan!",
+      "ru": "ахлан ва-сахлан!"
+     },
+     "en": "Welcome!",
+     "ru": "Добро пожаловать!",
+     "speaker": "zaytun"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Nationality words: add ـِيّ or ـِيَّة",
+      "ru": "Слова-национальности: ـِيّ и ـِيَّة"
+     },
+     "explanation": {
+      "en": "To say “Russian”, add «-iyy» for a man and «-iyya» for a woman to the country name. Words that end like this are called nisba adjectives. The ending «-un» / «-atun» is a case ending; you will meet it often.",
+      "ru": "Чтобы сказать «русский», к названию страны добавляют «-ийй» для мужчины и «-ийя» для женщины. Такие слова называются относительными прилагательными (нисба). Окончания «-ун» / «-атун» — падежные, вы их ещё встретите."
+     },
+     "table": [
+      [
+       {
+        "en": "Country",
+        "ru": "Страна",
+        "ar": "الْبَلَد"
+       },
+       {
+        "en": "Man",
+        "ru": "Мужчина",
+        "ar": "مُذَكَّر"
+       },
+       {
+        "en": "Woman",
+        "ru": "Женщина",
+        "ar": "مُؤَنَّث"
+       }
+      ],
+      [
+       "رُوسِيَا",
+       "رُوسِيٌّ",
+       "رُوسِيَّةٌ"
+      ],
+      [
+       "بِرِيطَانِيَا",
+       "بِرِيطَانِيٌّ",
+       "بِرِيطَانِيَّةٌ"
+      ],
+      [
+       "الْأُرْدُنّ",
+       "أُرْدُنِّيٌّ",
+       "أُرْدُنِّيَّةٌ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "أَنَا رُوسِيٌّ.",
+       "tl": {
+        "en": "anā rūsiyyun.",
+        "ru": "ана русийюн."
+       },
+       "en": "I am Russian (a man says).",
+       "ru": "Я русский (говорит мужчина)."
+      },
+      {
+       "ar": "أَنَا رُوسِيَّةٌ.",
+       "tl": {
+        "en": "anā rūsiyyatun.",
+        "ru": "ана русийятун."
+       },
+       "en": "I am Russian (a woman says).",
+       "ru": "Я русская (говорит женщина)."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "«min» = from",
+      "ru": "«мин» = из"
+     },
+     "explanation": {
+      "en": "«min» (from) comes before the country. Before the word with the article «al-», it joins: «mina l-urdunn». Countries like Russia, Britain, Turkey take no article.",
+      "ru": "«мин» (из) стоит перед страной. Перед словом с артиклем «аль-» оно соединяется: «мина ль-урдунн». Россия, Великобритания, Турция — без артикля."
+     },
+     "examples": [
+      {
+       "ar": "أَنَا مِنْ تُرْكِيَا.",
+       "tl": {
+        "en": "anā min turkiyā.",
+        "ru": "ана мин туркия."
+       },
+       "en": "I am from Turkey.",
+       "ru": "Я из Турции."
+      },
+      {
+       "ar": "أَنَا مِنْ مِصْرَ.",
+       "tl": {
+        "en": "anā min miṣra.",
+        "ru": "ана мин мисра."
+       },
+       "en": "I am from Egypt.",
+       "ru": "Я из Египта."
+      },
+      {
+       "ar": "مِنْ أَيْنَ أَنْتَ؟",
+       "tl": {
+        "en": "min ayna anta?",
+        "ru": "мин ейна анта?"
+       },
+       "en": "Where are you from? (to a man)",
+       "ru": "Откуда ты? (мужчине)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Choose a good answer for a woman from Russia.",
+      "ru": "Выберите ответ для женщины из России.",
+      "ar": "مِنْ أَيْنَ أَنْتِ؟"
+     },
+     "options": [
+      "أَنَا رُوسِيٌّ.",
+      "أَنَا مِنْ رُوسِيَا.",
+      "اِسْمِي رُوسِيَا."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which word means “British” said by a woman?",
+      "ru": "Какое слово значит «британка»?"
+     },
+     "options": [
+      "بِرِيطَانِيٌّ",
+      "بِرِيطَانِيَّةٌ",
+      "بِرِيطَانِيَا"
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which question do you ask a man?",
+      "ru": "Какой вопрос вы задаёте мужчине?"
+     },
+     "options": [
+      "مِنْ أَيْنَ أَنْتَ؟",
+      "مِنْ أَيْنَ أَنْتِ؟"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I am from Egypt.”",
+      "ru": "Составьте: «Я из Египта»."
+     },
+     "words": [
+      "مِصْرَ",
+      "مِنْ",
+      "أَنَا"
+     ],
+     "answer": "أَنَا مِنْ مِصْرَ"
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I am Jordanian (a man says).”",
+      "ru": "Составьте: «Я иорданец»."
+     },
+     "words": [
+      "أُرْدُنِّيٌّ",
+      "أَنَا"
+     ],
+     "answer": "أَنَا أُرْدُنِّيٌّ"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the missing word: “I am from Turkey.”",
+      "ru": "Впишите слово: «Я из Турции»."
+     },
+     "answer": [
+      "تُرْكِيَا"
+     ],
+     "before": "أَنَا مِنْ"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "دَانْيَال بِرِيطَانِيٌّ.",
+      "en": "Daniel is British.",
+      "ru": "Дэниел британец."
+     },
+     "answer": true
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "لَيْلَى رُوسِيَّةٌ.",
+      "en": "Layla is Russian.",
+      "ru": "Лейла русская."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "اِسْمِي كَرِيم. أَنَا مِنَ الْأُرْدُنِّ. أَنَا أُرْدُنِّيٌّ. هٰذِهِ آنَّا. هِيَ مِنْ رُوسِيَا. هِيَ رُوسِيَّةٌ."
+   },
+   "tl": {
+    "en": "ismī karīm. anā mina l-urdunni. anā urduniyyun. hādhihi ānnā. hiya min rūsiyā. hiya rūsiyyatun.",
+    "ru": "исми карим. ана мина л-урдунни. ана урдунийюн. хазихи анна. хия мин русия. хия русийятун."
+   },
+   "translation": {
+    "en": "My name is Karim. I am from Jordan. I am Jordanian. This is Anna. She is from Russia. She is Russian.",
+    "ru": "Меня зовут Карим. Я из Иордании. Я иорданец. Это Анна. Она из России. Она русская."
+   },
+   "glossary": [
+    {
+     "ar": "هٰذِهِ",
+     "tl": {
+      "en": "hādhihi",
+      "ru": "хазихи"
+     },
+     "en": "this (f)",
+     "ru": "это (ж.р.)"
+    },
+    {
+     "ar": "هِيَ",
+     "tl": {
+      "en": "hiya",
+      "ru": "хия"
+     },
+     "en": "she",
+     "ru": "она"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "كَرِيم مِنْ مِصْرَ.",
+      "en": "Karim is from Egypt.",
+      "ru": "Карим из Египта."
+     },
+     "answer": false
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "آنَّا رُوسِيَّةٌ.",
+      "en": "Anna is Russian.",
+      "ru": "Анна русская."
+     },
+     "answer": true
+    }
+   ]
+  },
+  {
+   "type": "listening",
+   "title": {
+    "en": "Listening",
+    "ru": "Аудирование",
+    "ar": "اِسْتِمَاع"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Where from?",
+      "ru": "Откуда?",
+      "ar": "مِنْ أَيْنَ؟"
+     },
+     "transcript": {
+      "ar": "مَرْحَبًا! أَنَا دَانْيَال. أَنَا مِنْ بِرِيطَانِيَا. مِنْ أَيْنَ أَنْتِ؟ أَنَا مِنْ تُرْكِيَا. أَنَا تُرْكِيَّةٌ."
+     },
+     "questions": [
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Where is Daniel from?",
+        "ru": "Откуда Дэниел?"
+       },
+       "options": [
+        "Britain",
+        "Turkey"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "question": {
+        "en": "Where is the woman from?",
+        "ru": "Откуда женщина?"
+       },
+       "options": [
+        "Britain",
+        "Turkey"
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "writing",
+   "title": {
+    "en": "Writing",
+    "ru": "Письмо",
+    "ar": "كِتَابَة"
+   },
+   "prompt": {
+    "en": "Write two sentences: where you are from, and your nationality.",
+    "ru": "Напишите два предложения: откуда вы и какая у вас национальность."
+   },
+   "modelAnswer": "أَنَا مِنْ رُوسِيَا. أَنَا رُوسِيَّةٌ.",
+   "selfCheckList": [
+    {
+     "en": "I started with أَنَا.",
+     "ru": "Я начал(а) с أَنَا."
+    },
+    {
+     "en": "I used مِنْ before the country.",
+     "ru": "Я использовал(а) مِنْ перед страной."
+    },
+    {
+     "en": "My nationality word matches me (man or woman).",
+     "ru": "Слово национальности подходит мне (мужской/женский род)."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Tell three people where you are from, in Arabic. Ask each one «min ayna anta/anti?» and write down one answer.",
+    "ru": "Расскажите по-арабски трём людям, откуда вы. Спросите каждого «мин айна анта/анти?» и запишите один ответ."
+   }
+  }
+ ]
+}

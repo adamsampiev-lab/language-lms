@@ -1,0 +1,451 @@
+{
+ "id": "a1-u08-c01",
+ "title": {
+  "en": "What did you do yesterday?",
+  "ru": "Что ты делал вчера?",
+  "ar": "مَاذَا فَعَلْتَ أَمْسِ؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "Past tense endings",
+   "ru": "Окончания прошедшего времени"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "What did you do last weekend? Tell it in your language first.",
+     "ru": "Что вы делали на прошлых выходных? Сначала расскажите по-русски."
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "ذَهَبْتُ",
+     "tl": {
+      "en": "dhahabtu",
+      "ru": "захабту"
+     },
+     "en": "I went",
+     "ru": "я пошёл, я поехал"
+    },
+    {
+     "ar": "أَكَلْتُ",
+     "tl": {
+      "en": "akaltu",
+      "ru": "акалту"
+     },
+     "en": "I ate",
+     "ru": "я ел"
+    },
+    {
+     "ar": "شَرِبْتُ",
+     "tl": {
+      "en": "sharibtu",
+      "ru": "шарибту"
+     },
+     "en": "I drank",
+     "ru": "я пил"
+    },
+    {
+     "ar": "قَرَأْتُ",
+     "tl": {
+      "en": "qaraʾtu",
+      "ru": "караʼту"
+     },
+     "en": "I read",
+     "ru": "я читал"
+    },
+    {
+     "ar": "كَتَبْتُ",
+     "tl": {
+      "en": "katabtu",
+      "ru": "катабту"
+     },
+     "en": "I wrote",
+     "ru": "я писал"
+    },
+    {
+     "ar": "لَعِبْتُ",
+     "tl": {
+      "en": "laʿibtu",
+      "ru": "лаʿибту"
+     },
+     "en": "I played",
+     "ru": "я играл"
+    },
+    {
+     "ar": "زُرْتُ",
+     "tl": {
+      "en": "zurtu",
+      "ru": "зурту"
+     },
+     "en": "I visited",
+     "ru": "я навестил"
+    },
+    {
+     "ar": "اِشْتَرَيْتُ",
+     "tl": {
+      "en": "ishtaraytu",
+      "ru": "иштарейту"
+     },
+     "en": "I bought",
+     "ru": "я купил"
+    },
+    {
+     "ar": "رَأَيْتُ",
+     "tl": {
+      "en": "raʾaytu",
+      "ru": "раʼейту"
+     },
+     "en": "I saw",
+     "ru": "я видел"
+    },
+    {
+     "ar": "أَمْسِ",
+     "tl": {
+      "en": "amsi",
+      "ru": "амси"
+     },
+     "en": "yesterday",
+     "ru": "вчера"
+    },
+    {
+     "ar": "الْأُسْبُوعَ الْمَاضِيَ",
+     "tl": {
+      "en": "al-usbūʿa l-māḍiya",
+      "ru": "ал-усбуʿа л-мадия"
+     },
+     "en": "last week",
+     "ru": "на прошлой неделе"
+    },
+    {
+     "ar": "مَاذَا فَعَلْتَ؟",
+     "tl": {
+      "en": "mādhā faʿalta?",
+      "ru": "маза фаʿалта?"
+     },
+     "en": "what did you do?",
+     "ru": "что ты сделал?"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Layla asks Daniel about his weekend.",
+    "ru": "Лейла спрашивает Дэниела о выходных."
+   },
+   "lines": [
+    {
+     "ar": "مَاذَا فَعَلْتَ أَمْسِ يَا دَانِيَال؟",
+     "tl": {
+      "en": "mādhā faʿalta amsi yā dāniyāl?",
+      "ru": "маза фаʿалта амси я даниял?"
+     },
+     "en": "What did you do yesterday, Daniel?",
+     "ru": "Что ты делал вчера, Дэниел?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "ذَهَبْتُ إِلَى السُّوقِ وَاشْتَرَيْتُ كِتَابًا.",
+     "tl": {
+      "en": "dhahabtu ilā s-sūqi wa-shtaraytu kitāban.",
+      "ru": "захабту ила с-суки ва-штарейту китабан."
+     },
+     "en": "I went to the market and bought a book.",
+     "ru": "Я пошёл на рынок и купил книгу.",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "هَلْ قَرَأْتَ الْكِتَابَ؟",
+     "tl": {
+      "en": "hal qaraʾta l-kitāba?",
+      "ru": "хал караʼта л-китаба?"
+     },
+     "en": "Did you read the book?",
+     "ru": "Ты прочитал книгу?",
+     "speaker": "layla"
+    },
+    {
+     "ar": "نَعَمْ، قَرَأْتُ صَفْحَةً وَاحِدَةً فَقَطْ!",
+     "tl": {
+      "en": "naʿam, qaraʾtu ṣafḥatan wāḥidatan faqaṭ!",
+      "ru": "наʿам, караʼту сафхатан вахидатан факат!"
+     },
+     "en": "Yes, only one page!",
+     "ru": "Да, всего одну страницу!",
+     "speaker": "daniel"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "Past tense: endings for I / you / he / she",
+      "ru": "Прошедшее время: окончания"
+     },
+     "explanation": {
+      "en": "The past verb takes an ending, not a prefix: «-tu» = I, «-ta» = you (m), «-ti» = you (f), nothing = he («kataba»), «-at» = she («katabat»). Example: «katabtu» (I wrote), «katabta» (you wrote), «kataba» (he wrote), «katabat» (she wrote).",
+      "ru": "Глагол в прошедшем времени получает окончание: «-ту» — я, «-та» — ты (м), «-ти» — ты (ж), без окончания — он («катаба»), «-ат» — она («катабат»)."
+     },
+     "table": [
+      [
+       {
+        "en": "Who",
+        "ru": "Кто",
+        "ar": "مَنْ"
+       },
+       {
+        "en": "Verb",
+        "ru": "Глагол",
+        "ar": "فِعْل"
+       }
+      ],
+      [
+       {
+        "en": "I",
+        "ru": "я"
+       },
+       "كَتَبْتُ"
+      ],
+      [
+       {
+        "en": "you (m)",
+        "ru": "ты (м)"
+       },
+       "كَتَبْتَ"
+      ],
+      [
+       {
+        "en": "you (f)",
+        "ru": "ты (ж)"
+       },
+       "كَتَبْتِ"
+      ],
+      [
+       {
+        "en": "he",
+        "ru": "он"
+       },
+       "كَتَبَ"
+      ],
+      [
+       {
+        "en": "she",
+        "ru": "она"
+       },
+       "كَتَبَتْ"
+      ]
+     ],
+     "examples": [
+      {
+       "ar": "ذَهَبَتْ لَيْلَى إِلَى الْمَكْتَبَةِ.",
+       "tl": {
+        "en": "dhahabat laylā ilā l-maktabati.",
+        "ru": "захабат лейла ила л-мактабати."
+       },
+       "en": "Layla went to the library.",
+       "ru": "Лейла пошла в библиотеку."
+      },
+      {
+       "ar": "قَرَأْتُ الْكِتَابَ.",
+       "tl": {
+        "en": "qaraʾtu l-kitāba.",
+        "ru": "караʼту л-китаба."
+       },
+       "en": "I read the book.",
+       "ru": "Я прочитал книгу."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you say “I wrote”?",
+      "ru": "Как сказать «я написал»?"
+     },
+     "options": [
+      "كَتَبْتُ",
+      "أَكْتُبُ",
+      "كَتَبَتْ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Who went? “she”.",
+      "ru": "Кто пошёл? «она».",
+      "ar": "ذَهَبَتْ ___ إِلَى السُّوقِ."
+     },
+     "options": [
+      "هِيَ",
+      "أَنَا",
+      "أَنْتَ"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “I bought a book yesterday.”",
+      "ru": "Составьте: «Вчера я купил книгу»."
+     },
+     "words": [
+      "كِتَابًا",
+      "اِشْتَرَيْتُ",
+      "أَمْسِ"
+     ],
+     "answer": "أَمْسِ اِشْتَرَيْتُ كِتَابًا"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the verb: “I ___ to school” (I went).",
+      "ru": "Впишите глагол: «Я ___ в школу» (пошёл)."
+     },
+     "answer": [
+      "ذَهَبْتُ"
+     ],
+     "after": "إِلَى الْمَدْرَسَةِ."
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "أَمْسِ ذَهَبْتُ إِلَى الْمَدِينَةِ مَعَ صَدِيقِي. زُرْنَا الْمَتْحَفَ وَأَكَلْنَا فِي الْمَطْعَمِ. اِشْتَرَيْتُ هَدِيَّةً لِأُمِّي."
+   },
+   "tl": {
+    "en": "amsi dhahabtu ilā l-madīnati maʿa ṣadīqī. zurnā l-matḥafa wa-akalnā fī l-maṭʿami. ishtaraytu hadiyyatan li-ummī.",
+    "ru": "амси захабту ила л-мадинати маʿа садики. зурна л-матхафа ва-акална фи л-матʿами. иштарейту хадийятан ли-умми."
+   },
+   "translation": {
+    "en": "Yesterday I went to the city with my friend. We visited the museum and ate at the restaurant. I bought a gift for my mother.",
+    "ru": "Вчера я ездил в город с другом. Мы посетили музей и поели в ресторане. Я купил подарок маме."
+   },
+   "glossary": [
+    {
+     "ar": "مَتْحَفٌ",
+     "tl": {
+      "en": "matḥafun",
+      "ru": "матхафун"
+     },
+     "en": "museum",
+     "ru": "музей"
+    },
+    {
+     "ar": "هَدِيَّةٌ",
+     "tl": {
+      "en": "hadiyyatun",
+      "ru": "хадийятун"
+     },
+     "en": "gift",
+     "ru": "подарок"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "اِشْتَرَى هَدِيَّةً لِأَبِيهِ.",
+      "en": "He bought a gift for his father.",
+      "ru": "Он купил подарок отцу."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Speaking",
+    "ru": "Говорение",
+    "ar": "مُحَادَثَة"
+   },
+   "task": {
+    "en": "Say aloud what you did yesterday.",
+    "ru": "Скажите вслух, что вы делали вчера."
+   },
+   "turns": [
+    {
+     "ar": "مَاذَا فَعَلْتَ أَمْسِ؟",
+     "tl": {
+      "en": "mādhā faʿalta amsi?",
+      "ru": "маза фаʿалта амси?"
+     },
+     "en": "What did you do yesterday?",
+     "ru": "Что ты делал вчера?",
+     "speaker": "layla",
+     "modelAnswer": "ذَهَبْتُ إِلَى الْعَمَلِ."
+    },
+    {
+     "ar": "مَاذَا أَكَلْتَ؟",
+     "tl": {
+      "en": "mādhā akalta?",
+      "ru": "маза акалта?"
+     },
+     "en": "What did you eat?",
+     "ru": "Что ты ел?",
+     "speaker": "layla",
+     "modelAnswer": "أَكَلْتُ خُبْزًا وَجُبْنًا."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write six sentences about yesterday with past verbs.",
+    "ru": "Напишите шесть предложений о вчерашнем дне с глаголами прошедшего времени."
+   }
+  }
+ ]
+}

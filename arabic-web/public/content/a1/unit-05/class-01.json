@@ -1,0 +1,458 @@
+{
+ "id": "a1-u05-c01",
+ "title": {
+  "en": "Where is the bank?",
+  "ru": "Где банк?",
+  "ar": "أَيْنَ الْبَنْكُ؟"
+ },
+ "estimatedMinutes": 45,
+ "grammarFocus": [
+  {
+   "en": "أَيْنَ؛ في",
+   "ru": "أَيْنَ؛ في"
+  }
+ ],
+ "sections": [
+  {
+   "type": "warmup",
+   "title": {
+    "en": "Warm-up",
+    "ru": "Разминка",
+    "ar": "تَمْهِيد"
+   },
+   "prompts": [
+    {
+     "en": "Name three places on your street in your language. Do you know any in Arabic?",
+     "ru": "Назовите три места на вашей улице. Знаете ли вы их по-арабски?"
+    }
+   ]
+  },
+  {
+   "type": "vocabulary",
+   "title": {
+    "en": "Words",
+    "ru": "Слова",
+    "ar": "كَلِمَات"
+   },
+   "items": [
+    {
+     "ar": "أَيْنَ؟",
+     "tl": {
+      "en": "ayna?",
+      "ru": "ейна?"
+     },
+     "en": "where?",
+     "ru": "где?"
+    },
+    {
+     "ar": "مَدِينَةٌ",
+     "tl": {
+      "en": "madīnatun",
+      "ru": "мадинатун"
+     },
+     "en": "city",
+     "ru": "город"
+    },
+    {
+     "ar": "شَارِعٌ",
+     "tl": {
+      "en": "shāriʿun",
+      "ru": "шариʿун"
+     },
+     "en": "street",
+     "ru": "улица"
+    },
+    {
+     "ar": "بَنْكٌ",
+     "tl": {
+      "en": "bankun",
+      "ru": "банкун"
+     },
+     "en": "bank",
+     "ru": "банк"
+    },
+    {
+     "ar": "صَيْدَلِيَّةٌ",
+     "tl": {
+      "en": "ṣaydaliyyatun",
+      "ru": "сейдалийятун"
+     },
+     "en": "pharmacy",
+     "ru": "аптека"
+    },
+    {
+     "ar": "مَطْعَمٌ",
+     "tl": {
+      "en": "maṭʿamun",
+      "ru": "матʿамун"
+     },
+     "en": "restaurant",
+     "ru": "ресторан"
+    },
+    {
+     "ar": "مَدْرَسَةٌ",
+     "tl": {
+      "en": "madrasatun",
+      "ru": "мадрасатун"
+     },
+     "en": "school",
+     "ru": "школа"
+    },
+    {
+     "ar": "مَسْجِدٌ",
+     "tl": {
+      "en": "masjidun",
+      "ru": "масджидун"
+     },
+     "en": "mosque",
+     "ru": "мечеть"
+    },
+    {
+     "ar": "سُوقٌ",
+     "tl": {
+      "en": "sūqun",
+      "ru": "сукун"
+     },
+     "en": "market",
+     "ru": "рынок"
+    },
+    {
+     "ar": "حَدِيقَةٌ",
+     "tl": {
+      "en": "ḥadīqatun",
+      "ru": "хадикатун"
+     },
+     "en": "park, garden",
+     "ru": "парк, сад"
+    },
+    {
+     "ar": "مَكْتَبَةٌ",
+     "tl": {
+      "en": "maktabatun",
+      "ru": "мактабатун"
+     },
+     "en": "library, bookshop",
+     "ru": "библиотека, книжный"
+    },
+    {
+     "ar": "مُسْتَشْفًى",
+     "tl": {
+      "en": "mustashfan",
+      "ru": "мусташфан"
+     },
+     "en": "hospital",
+     "ru": "больница"
+    },
+    {
+     "ar": "قَرِيبٌ",
+     "tl": {
+      "en": "qarībun",
+      "ru": "карибун"
+     },
+     "en": "near",
+     "ru": "близко"
+    },
+    {
+     "ar": "بَعِيدٌ",
+     "tl": {
+      "en": "baʿīdun",
+      "ru": "баʿидун"
+     },
+     "en": "far",
+     "ru": "далеко"
+    }
+   ]
+  },
+  {
+   "type": "roleplayDialogue",
+   "title": {
+    "en": "Role-play",
+    "ru": "Диалог",
+    "ar": "حِوَار"
+   },
+   "setting": {
+    "en": "Daniel is lost near the bookshop and asks a passer-by.",
+    "ru": "Дэниел заблудился возле книжного и спрашивает прохожего."
+   },
+   "lines": [
+    {
+     "ar": "عَفْوًا، أَيْنَ الْبَنْكُ مِنْ فَضْلِكَ؟",
+     "tl": {
+      "en": "ʿafwan, ayna l-banku min faḍlika?",
+      "ru": "ʿафван, ейна л-банку мин фадлика?"
+     },
+     "en": "Excuse me, where is the bank, please?",
+     "ru": "Извините, где банк, пожалуйста?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "الْبَنْكُ فِي شَارِعِ الْجَامِعَةِ.",
+     "tl": {
+      "en": "al-banku fī shāriʿi l-jāmiʿati.",
+      "ru": "ал-банку фи шариʿи л-джамиʿати."
+     },
+     "en": "The bank is on University Street.",
+     "ru": "Банк на улице Университетской.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "هَلْ هُوَ قَرِيبٌ مِنْ هُنَا؟",
+     "tl": {
+      "en": "hal huwa qarībun min hunā?",
+      "ru": "хал хува карибун мин хуна?"
+     },
+     "en": "Is it near from here?",
+     "ru": "Это недалеко отсюда?",
+     "speaker": "daniel"
+    },
+    {
+     "ar": "نَعَمْ، هُوَ قَرِيبٌ. وَالصَّيْدَلِيَّةُ أَيْضًا.",
+     "tl": {
+      "en": "naʿam, huwa qarībun. wa-ṣ-ṣaydaliyyatu ayḍan.",
+      "ru": "наʿам, хува карибун. ва-с-сейдалийяту ейдан."
+     },
+     "en": "Yes, it is near. And the pharmacy too.",
+     "ru": "Да, недалеко. И аптека тоже.",
+     "speaker": "karim"
+    },
+    {
+     "ar": "شُكْرًا جَزِيلًا.",
+     "tl": {
+      "en": "shukran jazīlan.",
+      "ru": "шукран джазилан."
+     },
+     "en": "Thank you very much.",
+     "ru": "Большое спасибо.",
+     "speaker": "daniel"
+    }
+   ]
+  },
+  {
+   "type": "grammar",
+   "title": {
+    "en": "Grammar",
+    "ru": "Грамматика",
+    "ar": "قَوَاعِد"
+   },
+   "points": [
+    {
+     "heading": {
+      "en": "أَيْنَ + noun",
+      "ru": "أَيْنَ + существительное"
+     },
+     "explanation": {
+      "en": "«Ayna» (where) is followed by the noun with «al-»: «ayna l-masjidu?» (Where is the mosque?). The answer has no verb: «al-masjidu qarībun» (the mosque is near).",
+      "ru": "«Айна» (где) + слово с «аль-»: «айна ль-масджиду?» (Где мечеть?). В ответе нет глагола: «аль-масджиду карибун» (мечеть близко)."
+     },
+     "examples": [
+      {
+       "ar": "أَيْنَ الْمَطْعَمُ؟",
+       "tl": {
+        "en": "ayna l-maṭʿamu?",
+        "ru": "ейна л-матʿаму?"
+       },
+       "en": "Where is the restaurant?",
+       "ru": "Где ресторан?"
+      },
+      {
+       "ar": "الْمَدْرَسَةُ بَعِيدَةٌ.",
+       "tl": {
+        "en": "al-madrasatu baʿīdatun.",
+        "ru": "ал-мадрасату баʿидатун."
+       },
+       "en": "The school is far.",
+       "ru": "Школа далеко."
+      }
+     ]
+    },
+    {
+     "heading": {
+      "en": "في = in, on, at",
+      "ru": "في = в, на"
+     },
+     "explanation": {
+      "en": "«Fī» means “in / on / at”. The next word ends in «-i»: «fī l-madīnati» (in the city), «fī shāriʿi …» (on … street).",
+      "ru": "«Фи» — «в / на». Следующее слово получает окончание «-и»: «фи ль-мадинати» (в городе)."
+     },
+     "examples": [
+      {
+       "ar": "أَنَا فِي الْمَكْتَبَةِ.",
+       "tl": {
+        "en": "anā fī l-maktabati.",
+        "ru": "ана фи л-мактабати."
+       },
+       "en": "I am in the library.",
+       "ru": "Я в библиотеке."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "title": {
+    "en": "Practice",
+    "ru": "Практика",
+    "ar": "تَدْرِيب"
+   },
+   "items": [
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "How do you ask “Where is the market?”",
+      "ru": "Как спросить «Где рынок?»"
+     },
+     "options": [
+      "أَيْنَ السُّوقُ؟",
+      "مَنْ السُّوقُ؟"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "mcq",
+     "question": {
+      "en": "Which word fits? (in)",
+      "ru": "Какое слово подходит? (в)",
+      "ar": "الْمَسْجِدُ ___ الْمَدِينَةِ."
+     },
+     "options": [
+      "فِي",
+      "أَيْنَ",
+      "هُنَا"
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "order",
+     "prompt": {
+      "en": "Put in order: “The pharmacy is near.”",
+      "ru": "Составьте: «Аптека близко»."
+     },
+     "words": [
+      "قَرِيبَةٌ",
+      "الصَّيْدَلِيَّةُ"
+     ],
+     "answer": "الصَّيْدَلِيَّةُ قَرِيبَةٌ"
+    },
+    {
+     "kind": "gap",
+     "prompt": {
+      "en": "Type the question word: “___ al-bank?” (where)",
+      "ru": "Впишите вопросительное слово: «___ аль-банк?» (где)"
+     },
+     "answer": [
+      "أَيْنَ"
+     ],
+     "after": "الْبَنْكُ؟"
+    },
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "الْمُسْتَشْفَى مَطْعَمٌ.",
+      "en": "The hospital is a restaurant.",
+      "ru": "Больница — это ресторан."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "reading",
+   "title": {
+    "en": "Reading",
+    "ru": "Чтение",
+    "ar": "قِرَاءَة"
+   },
+   "text": {
+    "ar": "أَنَا فِي مَدِينَةٍ كَبِيرَةٍ. الْمَدْرَسَةُ قَرِيبَةٌ مِنْ بَيْتِي. وَالسُّوقُ بَعِيدٌ. فِي الْمَدِينَةِ حَدِيقَةٌ جَمِيلَةٌ وَمَسْجِدٌ قَدِيمٌ."
+   },
+   "tl": {
+    "en": "anā fī madīnatin kabīratin. al-madrasatu qarībatun min baytī. wa-s-sūqu baʿīdun. fī l-madīnati ḥadīqatun jamīlatun wa-masjidun qadīmun.",
+    "ru": "ана фи мадинатин кабиратин. ал-мадрасату карибатун мин бейти. ва-с-суку баʿидун. фи л-мадинати хадикатун джамилатун ва-масджидун кадимун."
+   },
+   "translation": {
+    "en": "I am in a big city. The school is near my house. The market is far. In the city there is a beautiful park and an old mosque.",
+    "ru": "Я в большом городе. Школа недалеко от моего дома. Рынок далеко. В городе есть красивый парк и старая мечеть."
+   },
+   "glossary": [
+    {
+     "ar": "جَمِيلٌ",
+     "tl": {
+      "en": "jamīlun",
+      "ru": "джамилун"
+     },
+     "en": "beautiful",
+     "ru": "красивый"
+    },
+    {
+     "ar": "قَدِيمٌ",
+     "tl": {
+      "en": "qadīmun",
+      "ru": "кадимун"
+     },
+     "en": "old (thing)",
+     "ru": "старый (о вещи)"
+    }
+   ],
+   "questions": [
+    {
+     "kind": "trueFalse",
+     "statement": {
+      "ar": "السُّوقُ قَرِيبٌ.",
+      "en": "The market is near.",
+      "ru": "Рынок близко."
+     },
+     "answer": false
+    }
+   ]
+  },
+  {
+   "type": "speaking",
+   "title": {
+    "en": "Speaking",
+    "ru": "Говорение",
+    "ar": "مُحَادَثَة"
+   },
+   "task": {
+    "en": "Answer aloud, using the places in your own city.",
+    "ru": "Отвечайте вслух, используя места вашего города."
+   },
+   "turns": [
+    {
+     "ar": "أَيْنَ الْمَدْرَسَةُ؟",
+     "tl": {
+      "en": "ayna l-madrasatu?",
+      "ru": "ейна л-мадрасату?"
+     },
+     "en": "Where is the school?",
+     "ru": "Где школа?",
+     "speaker": "karim",
+     "modelAnswer": "الْمَدْرَسَةُ قَرِيبَةٌ."
+    },
+    {
+     "ar": "هَلِ السُّوقُ بَعِيدٌ؟",
+     "tl": {
+      "en": "hali s-sūqu baʿīdun?",
+      "ru": "хали с-суку баʿидун?"
+     },
+     "en": "Is the market far?",
+     "ru": "Рынок далеко?",
+     "speaker": "karim",
+     "modelAnswer": "نَعَمْ، هُوَ بَعِيدٌ."
+    }
+   ]
+  },
+  {
+   "type": "homework",
+   "title": {
+    "en": "Homework",
+    "ru": "Домашнее задание",
+    "ar": "وَاجِب"
+   },
+   "task": {
+    "en": "Write five sentences about places in your city: «fī madīnatī … ».",
+    "ru": "Напишите пять предложений о местах в вашем городе: «фи мадинати …»."
+   }
+  }
+ ]
+}
