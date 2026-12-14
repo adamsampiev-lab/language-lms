@@ -176,6 +176,10 @@ class SectionEditor extends StatelessWidget {
             _TableField(row: row, onChanged: onChanged),
           ]),
         ));
+        body.addAll([
+          FieldLabel(l.practiceField),
+          PracticeLinesField(section: section, target: target, hint: '${l.practiceFieldHint}\nHer gece {okurum}. = I read every night. | okursun, okur', onChanged: onChanged),
+        ]);
       case 'speaking':
         body.addAll([
           JsonTextField(map: section, field: 'task', lang: 'en', label: l.taskLabel, minLines: 2, maxLines: 6, onChanged: onChanged),
@@ -351,6 +355,74 @@ class _PairLinesFieldState extends State<PairLinesField> {
           widget.map[widget.field] = [
             for (final line in v.split('\n'))
               if (splitPairLine(line) case final p?) [p.$1, p.$2],
+          ];
+          widget.onChanged();
+        },
+      );
+}
+
+/// One practice line: "Her gece {okurum}. = I read every night. | okursun, okur".
+/// The English and the wrong options are optional. Null when the line has
+/// no gap in curly brackets.
+Map<String, dynamic>? parsePracticeLine(String line, String target) {
+  var rest = line.trim();
+  var wrong = <String>[];
+  final bar = rest.lastIndexOf('|');
+  if (bar >= 0) {
+    wrong = [for (final w in rest.substring(bar + 1).split(',')) if (w.trim().isNotEmpty) w.trim()];
+    rest = rest.substring(0, bar).trim();
+  }
+  var en = '';
+  final eq = rest.lastIndexOf('=');
+  if (eq >= 0) {
+    en = rest.substring(eq + 1).trim();
+    rest = rest.substring(0, eq).trim();
+  }
+  if (!RegExp(r'\{[^}]+\}').hasMatch(rest)) return null;
+  return {target: rest, if (en.isNotEmpty) 'en': en, 'wrong': wrong};
+}
+
+/// The section's practice questions typed as lines (see parsePracticeLine).
+class PracticeLinesField extends StatefulWidget {
+  final Map<String, dynamic> section;
+  final String target;
+  final String hint;
+  final VoidCallback onChanged;
+  const PracticeLinesField({super.key, required this.section, required this.target, required this.hint, required this.onChanged});
+  @override
+  State<PracticeLinesField> createState() => _PracticeLinesFieldState();
+}
+
+class _PracticeLinesFieldState extends State<PracticeLinesField> {
+  late final _c = TextEditingController(text: [
+    for (final p in (widget.section['practice'] as List? ?? const []))
+      if (p is Map)
+        [
+          p[widget.target] ?? '',
+          if ((p['en'] ?? '').toString().isNotEmpty) ' = ${p['en']}',
+          if ((p['wrong'] as List? ?? const []).isNotEmpty) ' | ${(p['wrong'] as List).join(', ')}',
+        ].join(),
+  ].join('\n'));
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => LetterTextField(
+        controller: _c,
+        hintText: widget.hint,
+        minLines: 6,
+        maxLines: 30,
+        lettersOnlyWhenFocused: true,
+        onChanged: (v) {
+          // Edited questions lose the "auto" mark, so the starter tool
+          // never overwrites them.
+          widget.section['practice'] = [
+            for (final line in v.split('\n'))
+              if (parsePracticeLine(line, widget.target) case final p?) p,
           ];
           widget.onChanged();
         },

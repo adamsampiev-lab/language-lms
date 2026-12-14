@@ -4,7 +4,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:cay_turkce/screens/tutor/section_editors.dart' show formSectionTypes, splitPairLine;
+import 'package:cay_turkce/screens/tutor/section_editors.dart' show formSectionTypes, splitPairLine, parsePracticeLine;
 import 'package:cay_turkce/sections/section_labels.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -74,5 +74,34 @@ void main() {
     expect(splitPairLine('köpek\tdog'), ('köpek', 'dog'));
     expect(splitPairLine('Bu ne? = Bu bir simit.'), ('Bu ne?', 'Bu bir simit.'));
     expect(splitPairLine('   '), isNull);
+  });
+
+  test('practice lines parse', () {
+    final p = parsePracticeLine('Her gece {okurum}. = I read every night. | okursun, okur', 'tr')!;
+    expect(p['tr'], 'Her gece {okurum}.');
+    expect(p['en'], 'I read every night.');
+    expect(p['wrong'], ['okursun', 'okur']);
+    expect(parsePracticeLine('No gap here = nothing', 'tr'), isNull);
+    expect(parsePracticeLine('Bu {çay}.', 'tr')!['wrong'], isEmpty);
+  });
+
+  test('every grammar section has at least 6 practice questions with a gap', () {
+    final index = jsonDecode(File('assets/content/index.json').readAsStringSync()) as Map;
+    for (final u in (index['units'] as List)) {
+      final dir = File('assets/content/$u').parent.path;
+      final unit = jsonDecode(File('assets/content/$u').readAsStringSync()) as Map;
+      for (final id in unit['lessons'] as List) {
+        final n = (id as String).split('-l').last;
+        final lesson = jsonDecode(File('$dir/lesson-$n.json').readAsStringSync()) as Map;
+        for (final s in lesson['sections'] as List) {
+          if (s['type'] != 'grammar') continue;
+          final items = (s['practice'] as List? ?? const []);
+          expect(items.length, greaterThanOrEqualTo(6), reason: id);
+          for (final it in items) {
+            expect(RegExp(r'\{[^}]+\}').hasMatch(it['tr'] as String), isTrue, reason: '$id ${it['tr']}');
+          }
+        }
+      }
+    }
   });
 }

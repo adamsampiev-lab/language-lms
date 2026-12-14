@@ -22,6 +22,7 @@ import '../utils/localized.dart';
 import '../widgets/access_gate.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/common.dart';
+import 'practice_screen.dart';
 
 /// One grammar point, with where it comes from.
 class GrammarTopic {
@@ -224,6 +225,12 @@ class _GrammarScreenState extends State<GrammarScreen> {
                     LevelBadge(t.level),
                     const SizedBox(width: 8),
                     if (def != null) Text(tx(def.name, lang), style: TextStyle(color: c.muted, fontWeight: FontWeight.w600)),
+                    const Spacer(),
+                    TextButton.icon(
+                      onPressed: () => context.go('/practice-level/${t.level}'),
+                      icon: const Icon(Icons.shuffle_rounded, size: 18),
+                      label: Text(l.mixedPractice),
+                    ),
                   ]),
                 ));
               }
@@ -252,12 +259,17 @@ class _TopicCard extends StatelessWidget {
     final c = context.c;
     final lang = context.select<AppState, String>((s) => s.uiLang);
     final p = topic.point;
+    final best = context.select<AppState, int?>((s) => s.practiceBest(practiceKey(topic.lesson.id, topic.sectionIndex)));
     final explanation = tx(p['explanation'], lang).replaceAll('\n', ' ');
     return Panel(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       onTap: () => context.go('/grammar/${Uri.encodeComponent(topic.id)}'),
       child: Row(children: [
-        LevelBadge(topic.level),
+        Column(mainAxisSize: MainAxisSize.min, children: [
+          LevelBadge(topic.level),
+          const SizedBox(height: 6),
+          PracticeStars(best),
+        ]),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -282,6 +294,18 @@ class _TopicCard extends StatelessWidget {
             ],
           ]),
         ),
+        if (Breakpoints.isPhone(context))
+          IconButton(
+            tooltip: l.practice,
+            icon: Icon(Icons.quiz_rounded, color: c.accent),
+            onPressed: () => context.go('/practice/${topic.lesson.id}/${topic.sectionIndex}'),
+          )
+        else
+          TextButton.icon(
+            icon: const Icon(Icons.quiz_rounded, size: 18),
+            label: Text(l.practice),
+            onPressed: () => context.go('/practice/${topic.lesson.id}/${topic.sectionIndex}'),
+          ),
         Icon(Icons.chevron_right, color: c.muted),
       ]),
     );
@@ -347,6 +371,11 @@ class GrammarTopicScreen extends StatelessWidget {
               const SizedBox(height: 16),
               Wrap(spacing: 10, runSpacing: 10, children: [
                 FilledButton.icon(
+                  icon: const Icon(Icons.quiz_rounded, size: 18),
+                  label: Text(l.practice),
+                  onPressed: () => context.go('/practice/${t.lesson.id}/${t.sectionIndex}'),
+                ),
+                OutlinedButton.icon(
                   icon: const Icon(Icons.school_outlined, size: 18),
                   label: Text(l.openLesson),
                   onPressed: () => context.go('/lesson/${t.lesson.id}?s=$visibleIndex'),

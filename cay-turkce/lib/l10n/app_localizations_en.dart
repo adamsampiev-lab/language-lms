@@ -1288,4 +1288,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noGrammarFound => 'No grammar topics match your search.';
+
+  @override
+  String get practice => 'Practice';
+
+  @override
+  String get practicePick => 'Pick the right word';
+
+  @override
+  String get practiceType => 'Type the missing word';
+
+  @override
+  String get practiceTypeHint => 'Type here';
+
+  @override
+  String get practiceRetryNote => 'Let\'s try the ones you missed once more.';
+
+  @override
+  String get practiceDone => 'Round finished';
+
+  @override
+  String get practiceAgain => 'New round';
+
+  @override
+  String get practiceNone =>
+      'There are no practice questions for this topic yet.';
+
+  @override
+  String practiceTopic(String topic) {
+    return 'Topic: $topic';
+  }
+
+  @override
+  String mixedPracticeLevel(String level) {
+    return 'Mixed practice: $level';
+  }
+
+  @override
+  String get mixedPractice => 'Mixed practice';
+
+  @override
+  String get practiceField => 'Practice questions';
+
+  @override
+  String get practiceFieldHint =>
+      'One per line. Put the missing word in curly brackets, then = English, then | wrong options:';
 }

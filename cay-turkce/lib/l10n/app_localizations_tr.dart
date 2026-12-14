@@ -1273,4 +1273,48 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noGrammarFound => 'Aramanızla eşleşen konu yok.';
+
+  @override
+  String get practice => 'Alıştırma';
+
+  @override
+  String get practicePick => 'Doğru kelimeyi seç';
+
+  @override
+  String get practiceType => 'Eksik kelimeyi yaz';
+
+  @override
+  String get practiceTypeHint => 'Buraya yaz';
+
+  @override
+  String get practiceRetryNote => 'Yanlış yaptıklarını bir kez daha deneyelim.';
+
+  @override
+  String get practiceDone => 'Tur bitti';
+
+  @override
+  String get practiceAgain => 'Yeni tur';
+
+  @override
+  String get practiceNone => 'Bu konu için henüz alıştırma sorusu yok.';
+
+  @override
+  String practiceTopic(String topic) {
+    return 'Konu: $topic';
+  }
+
+  @override
+  String mixedPracticeLevel(String level) {
+    return 'Karışık alıştırma: $level';
+  }
+
+  @override
+  String get mixedPractice => 'Karışık alıştırma';
+
+  @override
+  String get practiceField => 'Alıştırma soruları';
+
+  @override
+  String get practiceFieldHint =>
+      'Her satıra bir soru. Eksik kelimeyi süslü paranteze yaz, sonra = İngilizcesi, sonra | yanlış seçenekler:';
 }

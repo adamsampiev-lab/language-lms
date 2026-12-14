@@ -2344,6 +2344,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No grammar topics match your search.'**
   String get noGrammarFound;
+
+  /// No description provided for @practice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get practice;
+
+  /// No description provided for @practicePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the right word'**
+  String get practicePick;
+
+  /// No description provided for @practiceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the missing word'**
+  String get practiceType;
+
+  /// No description provided for @practiceTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type here'**
+  String get practiceTypeHint;
+
+  /// No description provided for @practiceRetryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s try the ones you missed once more.'**
+  String get practiceRetryNote;
+
+  /// No description provided for @practiceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Round finished'**
+  String get practiceDone;
+
+  /// No description provided for @practiceAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'New round'**
+  String get practiceAgain;
+
+  /// No description provided for @practiceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no practice questions for this topic yet.'**
+  String get practiceNone;
+
+  /// No description provided for @practiceTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic: {topic}'**
+  String practiceTopic(String topic);
+
+  /// No description provided for @mixedPracticeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed practice: {level}'**
+  String mixedPracticeLevel(String level);
+
+  /// No description provided for @mixedPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed practice'**
+  String get mixedPractice;
+
+  /// No description provided for @practiceField.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice questions'**
+  String get practiceField;
+
+  /// No description provided for @practiceFieldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One per line. Put the missing word in curly brackets, then = English, then | wrong options:'**
+  String get practiceFieldHint;
 }
 
 class _AppLocalizationsDelegate

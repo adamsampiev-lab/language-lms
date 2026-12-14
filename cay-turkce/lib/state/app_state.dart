@@ -24,6 +24,10 @@ class AppState extends ChangeNotifier {
     _mode = StudyMode.values.byName(_prefs.getString('studyMode') ?? defaultMode);
     _done = (_prefs.getStringList('doneSections') ?? const []).toSet();
     _lastLessonId = _prefs.getString('lastLesson');
+    for (final e in _prefs.getStringList('practiceBest') ?? const <String>[]) {
+      final i = e.lastIndexOf('=');
+      if (i > 0) _practiceBest[e.substring(0, i)] = int.tryParse(e.substring(i + 1)) ?? 0;
+    }
   }
 
   static Future<AppState> load(AppConfig config) async =>
@@ -66,6 +70,16 @@ class AppState extends ChangeNotifier {
     final k = '$lessonId#$sectionIndex';
     value ? _done.add(k) : _done.remove(k);
     _prefs.setStringList('doneSections', _done.toList());
+    notifyListeners();
+  }
+
+  // ---- grammar practice: best score (0-100) per topic key ----
+  final Map<String, int> _practiceBest = {};
+  int? practiceBest(String key) => _practiceBest[key];
+  void savePractice(String key, int percent) {
+    if ((_practiceBest[key] ?? -1) >= percent) return;
+    _practiceBest[key] = percent;
+    _prefs.setStringList('practiceBest', [for (final e in _practiceBest.entries) '${e.key}=${e.value}']);
     notifyListeners();
   }
 

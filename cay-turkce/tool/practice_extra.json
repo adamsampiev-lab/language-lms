@@ -1,0 +1,197 @@
+{
+  "_comment": "Hand-written grammar practice for topics where make_practice.py finds too few sentences. Each item: [sentence with {gap}, English, wrong option, wrong option].",
+  "a1-u01-l01": [
+    ["{Bu} çay. (near me)", "This is tea.", "Şu", "O"],
+    ["Bu kahve {mi}?", "Is this coffee?", "mı", "mu"],
+    ["Bu simit {mi}?", "Is this a simit?", "mı", "mü"],
+    ["O Pamuk {mu}?", "Is that Pamuk?", "mı", "mü"],
+    ["Bu çay {mı}?", "Is this tea?", "mi", "mu"],
+    ["Bu {ne}? – Bu simit.", "What is this? – This is a simit.", "mi", "kim"],
+    ["Hayır, bu kahve {değil}.", "No, this isn't coffee.", "yok", "mi"],
+    ["Şu Türk kahvesi {mi}?", "Is that Turkish coffee?", "mı", "mu"]
+  ],
+  "a2-u02-l02": [
+    ["Bu sahil benim evim {gibi}.", "This beach is like my home.", "kadar", "daha"],
+    ["Kar {gibi} beyaz.", "White as snow.", "kadar", "için"],
+    ["Tom, Murat Bey {kadar} yaşlı değil.", "Tom isn't as old as Murat Bey.", "gibi", "daha"],
+    ["Sofia, Elif {kadar} çalışkan.", "Sofia is as hard-working as Elif.", "gibi", "için"],
+    ["Ne {kadar} çok insan var!", "There are so many people!", "gibi", "daha"],
+    ["Kadıköy, {Moda'dan} daha kalabalık.", "Kadıköy is more crowded than Moda.", "Moda'da", "Moda'ya"],
+    ["Elif {benim} gibi öğretmen.", "Elif is a teacher like me.", "ben", "beni"],
+    ["O {senin} kadar uzun değil.", "He isn't as tall as you.", "sen", "sana"]
+  ],
+  "a2-u03-l03": [
+    ["Masa tenisi {hem} eğlenceli hem de sağlıklı.", "Table tennis is both fun and healthy.", "ne", "ya"],
+    ["{Ne} yüzerim ne de koşarım.", "I neither swim nor run.", "Hem", "İster"],
+    ["Ne çay ne kahve {istiyorum}.", "I want neither tea nor coffee.", "istemiyorum", "istemem"],
+    ["{İster} yaz ister kış, denize girerim.", "Summer or winter, I go into the sea.", "Hem", "Ne"],
+    ["Hem yüzerim {hem} koşarım.", "I both swim and run.", "ne", "ya"],
+    ["Ne Tom ne Sofia {geldi}.", "Neither Tom nor Sofia came.", "gelmedi", "gelmez"],
+    ["{Ya} bugün ya yarın ararım.", "I'll call either today or tomorrow.", "Ne", "Hem"]
+  ],
+  "a2-u07-l01": [
+    ["Bu hediye {senin} için.", "This present is for you.", "sen", "sana"],
+    ["Ütü, {gömlekler} için.", "The iron is for the shirts.", "gömleklere", "gömlekleri"],
+    ["Türkçe {öğrenmek} için İstanbul'a geldim.", "I came to Istanbul to learn Turkish.", "öğrenmak", "öğreniyor"],
+    ["Bu makine kahve {yapmak} için kullanılır.", "This machine is used to make coffee.", "yapmek", "yapar"],
+    ["Bu çiçekler {annem} için.", "These flowers are for my mother.", "anneme", "annemi"]
+  ],
+  "a2-u07-l02": [
+    ["'Kaç saat?' {diye} sordu.", "'How many hours?' she asked.", "dedi", "için"],
+    ["'Yarım saat' diye cevap {verdi}.", "'Half an hour,' he answered.", "dedi", "sordu"],
+    ["'Telefonunu ne zaman alıyorsun?' {diye} sordu.", "'When are you getting your phone?' she asked.", "dedi", "gibi"],
+    ["'Tamam' {dedi}.", "'OK,' he said.", "diye", "sordu"],
+    ["'Yardım edin!' diye {bağırdı}.", "'Help!' she shouted.", "dedi", "diye"],
+    ["'Bu ne kadar?' {diye} sordum.", "'How much is this?' I asked.", "dedim", "gibi"],
+    ["'Geliyor {musun}?' diye sordu.", "'Are you coming?' he asked.", "mısın", "müsün"]
+  ],
+  "b1-u02-l02": [
+    ["İnsanlarla kolay {anlaşırım}.", "I get on easily with people.", "anlaşabilir", "anlaşırsın"],
+    ["Sizinle {görüşmek} isterim.", "I would like to meet with you.", "görüşmeyi", "görüşür"],
+    ["Müşterilerle e-postayla {yazışırım}.", "I correspond with customers by email.", "yazarım", "yazışabilirsin"],
+    ["Üç dil {konuşabilirim}.", "I can speak three languages.", "konuşabilirsin", "konuşurum"],
+    ["Bu pozisyon için {başvurmak} istiyorum.", "I want to apply for this position.", "başvurmayı", "başvururum"],
+    ["İlanınızı {gördüm}.", "I saw your advert.", "görüyorum", "görürüm"]
+  ],
+  "b1-u02-l03": [
+    ["{Bence} dijital gazete daha pratik.", "I think the digital newspaper is more practical.", "Sence", "Bana"],
+    ["Ayşe {Hanım'a} katılıyorum.", "I agree with Ayşe Hanım.", "Hanım'ı", "Hanım'dan"],
+    ["Bu {fikre} katılmıyorum.", "I don't agree with this idea.", "fikri", "fikirden"],
+    ["{Haklısınız} ama dijital gazete daha ucuz.", "You're right, but the digital paper is cheaper.", "Katılıyorum", "Bence"],
+    ["Sana {katılıyorum}.", "I agree with you.", "katılırım", "katılıyorsun"],
+    ["Pek {sanmıyorum}.", "I don't really think so.", "sanıyorum", "katılmıyorum"],
+    ["Ben de öyle {düşünüyorum}.", "I think so too.", "düşünmüyorum", "düşünürsün"]
+  ],
+  "b1-u05-l03": [
+    ["1985'te Kars'ta dünyaya {geldi}.", "She was born in Kars in 1985.", "gelir", "gelecek"],
+    ["Okula {gidemedi}.", "She couldn't go to school.", "gitmedi", "gidebildi"],
+    ["1787'de Viyana'ya {gider}.", "In 1787 he goes to Vienna.", "gitti", "gidecek"],
+    ["Üniversiteden {mezun} oldu.", "She graduated from university.", "doğdu", "evlendi"]
+  ],
+  "b1-u06-l03": [
+    ["Festival her yıl haziranda {düzenlenir}.", "The festival is organised every June.", "düzenler", "düzenlenecek"],
+    ["Tören cumartesi {yapılacak}.", "The ceremony will be held on Saturday.", "yapacak", "yapıldı"],
+    ["Sonuçlar yarın {açıklanacak}.", "The results will be announced tomorrow.", "açıklayacak", "açıklandı"],
+    ["İlk olarak 1960'larda {düzenlenmiş}.", "It was first organised in the 1960s.", "düzenlemiş", "düzenlenecek"],
+    ["Ödüller akşam {verilecek}.", "The prizes will be given in the evening.", "verecek", "verildi"],
+    ["Konser parkta {yapıldı}.", "The concert was held in the park.", "yaptı", "yapılacak"],
+    ["Bu şenlik yüz yıldır {kutlanıyormuş}.", "Apparently this festival has been celebrated for a hundred years.", "kutluyormuş", "kutlanacak"]
+  ],
+  "b1-u07-l02": [
+    ["Bahçeye ilk {geldiğin} gün", "The day you first came to the garden", "geldiğim", "gelen"],
+    ["{Doğduğum} şehir", "The city where I was born", "Doğduğun", "Doğan"],
+    ["Annemin bana {öğrettiği} tarif", "The recipe my mother taught me", "öğrettiğim", "öğreten"],
+    ["{Onun} yaptığı çay benimkinden kötü.", "The tea he makes is worse than mine.", "O", "Ona"],
+    ["{Tanımadığım} insanlar", "People I don't know", "Tanıdığım", "Tanımayan"],
+    ["Bu {görmediğim} bir film.", "This is a film I haven't seen.", "gördüğüm", "görmeyen"],
+    ["{Hasan'ın} yaptığı çay", "The tea Hasan makes", "Hasan", "Hasan'a"]
+  ],
+  "b1-u08-l01": [
+    ["Türküler {söylüyormuş}.", "He used to sing folk songs (so they say).", "söyledi", "söyleyecek"],
+    ["Kerem bunu {duyunca} yola düşmüş.", "When Kerem heard this, he set off.", "duyarken", "duyduk"],
+    ["Bu hikâye âşıklar tarafından {anlatılır}.", "This story is told by minstrels.", "anlatır", "anlattı"],
+    ["Bir varmış, bir {yokmuş}.", "Once upon a time.", "yoktu", "yok"],
+    ["Eve {gelince} yemek yedik.", "When we came home, we ate.", "gelirken", "gelmiş"]
+  ],
+  "b1-u08-l03": [
+    ["{Okuduğu} kitap", "The book she is reading", "Okuyan", "Okuyacak"],
+    ["Babam beni zor şartlarda {okuttu}.", "My father put me through school in hard conditions.", "okudu", "okundu"],
+    ["{Kurulan} dostluklar", "The friendships that are formed", "Kuran", "Kurduğum"],
+    ["Annem dört çocuk {büyüttü}.", "My mother raised four children.", "büyüdü", "büyütüldü"]
+  ],
+  "b2-u03-l01": [
+    ["\"Yarın gelirim\" {dedi}.", "'I'll come tomorrow,' she said.", "diye", "söyledi"],
+    ["Elif yarın {geleceğini} söyledi.", "Elif said she would come tomorrow.", "geldiğini", "gelmesini"],
+    ["Tom Ada'yı {sevdiğini} söyledi.", "Tom said he loved Ada.", "seveceğini", "sevmesini"]
+  ],
+  "b2-u03-l03": [
+    ["Size uzun bir ömür {sürmenizi} dilerim.", "I wish you a long life.", "sürdüğünüzü", "süreceğinizi"],
+    ["Babası ne {yaptığını} sormuş.", "His father asked what he was doing.", "yapmasını", "yapacak"],
+    ["Bize {gelmesini} istedi.", "She asked him to come to us.", "geldiğini", "geleceğini"],
+    ["Gelip {gelmediğini} sordu.", "He asked whether she had come.", "gelmesini", "gelmeyeceğini"]
+  ],
+  "c1-u01-l02": [
+    ["{Hele} son maçta herkes pes etmişti.", "Especially in the last match everyone had given up.", "Nitekim", "Dolayısıyla"],
+    ["{Üstelik} kimse hesabını ödemeden gitmedi.", "What's more, nobody left without paying.", "Nitekim", "Sonucunda"],
+    ["Bu performans {sonucunda} ilgi arttı.", "As a result of this performance, interest grew.", "nedeniyle", "dolayısıyla"],
+    ["Yağmur {nedeniyle} maç ertelendi.", "The match was postponed because of the rain.", "sonucunda", "üstelik"],
+    ["Maliyet arttı; {dolayısıyla} fiyatlar yükseldi.", "Costs rose; consequently, prices went up.", "üstelik", "nedeniyle"],
+    ["Çocuklar {bile} bu kuralı biliyor.", "Even children know this rule.", "zaten", "hele"],
+    ["Bunu {zaten} biliyordum.", "I knew that already.", "bile", "üstelik"]
+  ],
+  "c1-u02-l01": [
+    ["Teknoloji {geliştikçe} hayat kolaylaşıyor.", "The more technology develops, the easier life gets.", "gelişince", "geliştiği hâlde"],
+    ["Bunu biliyordu, {oysa} kimseye söylemedi.", "He knew this, yet he told no one.", "artık", "giderek"],
+    ["Şehir {giderek} büyüyor.", "The city is gradually growing.", "hâlâ", "eskiden"],
+    ["Eskiden mektup yazardık, {artık} mesaj atıyoruz.", "We used to write letters; now we send messages.", "hâlâ", "eskiden"],
+    ["Yıllar geçti ama o {hâlâ} aynı evde oturuyor.", "Years have passed but she still lives in the same house.", "artık", "giderek"]
+  ],
+  "c1-u02-l03": [
+    ["Büyük {olasılıkla} toplantı ertelenecek.", "Most likely the meeting will be postponed.", "olasılığı", "olası"],
+    ["Bu sorun kolay {çözülmeyebilir}.", "This problem may not be solved easily.", "çözülebilir", "çözülmez"]
+  ],
+  "c1-u04-l01": [
+    ["İnsana {kıyasla} köpeğin kokusu çok güçlüdür.", "Compared with humans, a dog's sense of smell is very strong.", "oranla", "benzer"],
+    ["Boyuna {oranla} çok hızlı koşar.", "For his height he runs very fast.", "kıyasla", "gibi"],
+    ["Kedi {aslana} benzer.", "The cat resembles the lion.", "aslanı", "aslandan"],
+    ["{Dediğiniz} gibi bu kolay değil.", "As you say, this isn't easy.", "Diyen", "Dediğim kadar"],
+    ["Bir araştırmaya {göre} kediler günde on altı saat uyur.", "According to a study, cats sleep sixteen hours a day.", "kıyasla", "gibi"],
+    ["{Bildiğiniz} gibi toplantı yarın.", "As you know, the meeting is tomorrow.", "Bilen", "Bileceğiniz"],
+    ["Bunun sağlığa iyi geldiği ileri {sürülmektedir}.", "It is claimed that this is good for health.", "sürmektedir", "sürülecek"]
+  ],
+  "c1-u05-l01": [
+    ["Kitap ilk kez 1950'de {yayımlanmıştır}.", "The book was first published in 1950.", "yayımlamıştır", "yayımlanacaktır"],
+    ["Şehir Romalılar {tarafından} kurulmuştur.", "The city was founded by the Romans.", "aracılığıyla", "sonucunda"]
+  ],
+  "c1-u05-l03": [
+    ["Tahta {çıktıktan} sonra yazmaya devam etti.", "After he came to the throne, he went on writing.", "çıkmadan", "çıkınca"],
+    ["Sefere {çıkmadan} önce vasiyetini yazdı.", "Before setting off on the campaign, he wrote his will.", "çıktıktan", "çıkarken"],
+    ["O {zamandan} beri yüzyıllar geçti.", "Centuries have passed since then.", "zamanda", "zamana"],
+    ["Bu hükümdar {döneminde} edebiyat çok gelişti.", "In this ruler's period, literature developed greatly.", "dönemden", "döneme"],
+    ["İstanbul'a {taşındığımdan} beri Türkçe konuşuyorum.", "I've been speaking Turkish since I moved to Istanbul.", "taşındıktan", "taşınmadan"]
+  ],
+  "c1-u06-l01": [
+    ["Katılmanızdan memnuniyet {duyarız}.", "We would be pleased by your participation.", "duyarsınız", "ederiz"],
+    ["{Katılırsanız} memnun oluruz.", "We'd be glad if you came.", "Katılmanızı", "Katıldığınız"],
+    ["Son başvuru tarihini {hatırlatırız}.", "We remind you of the deadline.", "hatırlarız", "hatırlatırsınız"],
+    ["Bilgi {verilmesini} rica ederiz.", "We request that information be given.", "vermesini", "verildiğini"],
+    ["Programı bilgilerinize {sunarız}.", "We submit the programme for your information.", "sunarsınız", "sunulur"]
+  ],
+  "c1-u06-l02": [
+    ["Seksen bildiri {sunulacaktır}.", "Eighty papers will be presented.", "sunacaktır", "sunulmuştur"],
+    ["Bildiriler {yayımlanacaktır}.", "The papers will be published.", "yayımlayacaktır", "yayımlamıştır"],
+    ["{Sayın} Rektörüm, değerli konuklar…", "Dear Rector, valued guests…", "Değerli", "Muhterem"],
+    ["Başarılar {diler}, saygılar sunarım.", "I wish you success and offer my respects.", "dilerim", "diledi"],
+    ["Toplantı saat onda {başlayacaktır}.", "The meeting will begin at ten.", "başlanacaktır", "başlamıştır"]
+  ],
+  "c1-u06-l03": [
+    ["{Öncelikle} konuyu tanıtacağım.", "First of all, I will introduce the topic.", "Sonuç olarak", "Son olarak"],
+    ["{Sonuç olarak} iki dil benzer eğilimler gösteriyor.", "In conclusion, the two languages show similar tendencies.", "Öncelikle", "İkinci olarak"],
+    ["Tema {bakımından} ortak yönler var.", "There are common points in terms of theme.", "nedeniyle", "sayesinde"],
+    ["Türkçede at sık {geçerken} İspanyolcada boğa öne çıkıyor.", "While the horse appears often in Turkish, in Spanish the bull stands out.", "geçtikçe", "geçince"]
+  ],
+  "c1-u07-l01": [
+    ["Satışlar iki {katına} çıktı.", "Sales doubled.", "katı", "kat"],
+    ["Müşterilerin üçte {biri} geldi.", "A third of the customers came.", "bir", "birini"],
+    ["En {az} yirmi lira ödedi.", "He paid at least twenty lira.", "fazla", "kadar"],
+    ["Fiyatlar yüzde on {oranında} düştü.", "Prices fell by ten per cent.", "kadarı", "katında"],
+    ["{Yaklaşık} elli kişi geldi.", "About fifty people came.", "En fazla", "Ortalama"],
+    ["Satışlar yüzde elli oranında {arttı}.", "Sales rose by fifty per cent.", "azalttı", "artırıldı"]
+  ],
+  "c1-u07-l02": [
+    ["Son on {yılda} öğrenci sayısı beş kat arttı.", "In the last ten years the number of students rose five-fold.", "yıldan", "yıla"],
+    ["Oran yıldan {yıla} azalıyor.", "The rate is falling year by year.", "yılda", "yılı"],
+    ["Burs programı {sayesinde} öğrenci sayısı arttı.", "Thanks to the scholarship programme, student numbers rose.", "yüzünden", "rağmen"],
+    ["Yüksek puan istenmesi {nedeniyle} kabul oranı düşüktür.", "Because high scores are required, the acceptance rate is low.", "sayesinde", "sonra"],
+    ["Trafik {yüzünden} geç kaldım.", "I was late because of the traffic.", "sayesinde", "için"],
+    ["Notlar ölçüt olarak {kullanılıyor}.", "Grades are used as a criterion.", "kullanıyor", "kullanılacak"],
+    ["Bursa başvuranlara öncelik {verilir}.", "Priority is given to scholarship applicants.", "verir", "verildi"]
+  ],
+  "c1-u07-l03": [
+    ["Bunun doğru {olmadığına} inanıyorum.", "I believe that this is not true.", "olduğuna", "olmasına"]
+  ],
+  "c1-u08-l03": [
+    ["{Duruşuna} bakılırsa kendinden emin biri.", "Judging by her posture, she's a confident person.", "Duruşu", "Duruşunu"],
+    ["Çok {çalıştığı} hâlde sınavı geçemedi.", "Although he worked hard, he couldn't pass the exam.", "çalışmakla", "çalışarak"]
+  ]
+}

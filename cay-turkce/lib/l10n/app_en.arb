@@ -663,5 +663,32 @@
       }
     }
   },
-  "noGrammarFound": "No grammar topics match your search."
+  "noGrammarFound": "No grammar topics match your search.",
+  "practice": "Practice",
+  "practicePick": "Pick the right word",
+  "practiceType": "Type the missing word",
+  "practiceTypeHint": "Type here",
+  "practiceRetryNote": "Let's try the ones you missed once more.",
+  "practiceDone": "Round finished",
+  "practiceAgain": "New round",
+  "practiceNone": "There are no practice questions for this topic yet.",
+  "practiceTopic": "Topic: {topic}",
+  "@practiceTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "mixedPracticeLevel": "Mixed practice: {level}",
+  "@mixedPracticeLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "mixedPractice": "Mixed practice",
+  "practiceField": "Practice questions",
+  "practiceFieldHint": "One per line. Put the missing word in curly brackets, then = English, then | wrong options:"
 }

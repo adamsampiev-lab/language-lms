@@ -374,5 +374,18 @@
   "grammarCount": "{count} konu",
   "openLesson": "Derse git",
   "fromLesson": "Ders: {title}",
-  "noGrammarFound": "Aramanızla eşleşen konu yok."
+  "noGrammarFound": "Aramanızla eşleşen konu yok.",
+  "practice": "Alıştırma",
+  "practicePick": "Doğru kelimeyi seç",
+  "practiceType": "Eksik kelimeyi yaz",
+  "practiceTypeHint": "Buraya yaz",
+  "practiceRetryNote": "Yanlış yaptıklarını bir kez daha deneyelim.",
+  "practiceDone": "Tur bitti",
+  "practiceAgain": "Yeni tur",
+  "practiceNone": "Bu konu için henüz alıştırma sorusu yok.",
+  "practiceTopic": "Konu: {topic}",
+  "mixedPracticeLevel": "Karışık alıştırma: {level}",
+  "mixedPractice": "Karışık alıştırma",
+  "practiceField": "Alıştırma soruları",
+  "practiceFieldHint": "Her satıra bir soru. Eksik kelimeyi süslü paranteze yaz, sonra = İngilizcesi, sonra | yanlış seçenekler:"
 }

@@ -206,8 +206,20 @@ class FirestoreContentRepository extends ContentRepository {
         for (final h in l.data['handouts'] as List? ?? const [])
           if ((h as Map)['starter'] == true && !have.contains(h['url'])) h,
       ];
-      if (missing.isEmpty) continue;
+      // Also add starter grammar practice to grammar sections that have none.
       final updated = existing.copy();
+      var practiceAdded = false;
+      final newGrammar = [for (final s in l.data['sections'] as List? ?? const []) if ((s as Map)['type'] == 'grammar') s];
+      var g = 0;
+      for (final s in updated.data['sections'] as List? ?? const []) {
+        if ((s as Map)['type'] != 'grammar') continue;
+        if (g < newGrammar.length && (s['practice'] as List? ?? const []).isEmpty && newGrammar[g]['practice'] != null) {
+          s['practice'] = newGrammar[g]['practice'];
+          practiceAdded = true;
+        }
+        g++;
+      }
+      if (missing.isEmpty && !practiceAdded) continue;
       updated.data['handouts'] = [...missing, ...(existing.data['handouts'] as List? ?? const [])];
       await saveLesson(updated);
       n++;
