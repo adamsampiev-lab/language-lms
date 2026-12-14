@@ -139,6 +139,64 @@ class FirestoreContentRepository extends ContentRepository {
     }
   }
 
+  // ----- Grammar index -----
+  // One document per level, lessons/_grammar_<level>, holding the grammar
+  // sections of every lesson of that level (see grammarIndexLesson). The
+  // Grammar tab reads 1 document per level instead of every lesson.
+  // It lives in "lessons" with published: true, so the existing rules
+  // (students with access, tutors) apply without changes. The Tutor area
+  // keeps it up to date on every save and delete. Drafts are left out.
+  DocumentReference<Map<String, dynamic>> _grammarDoc(String level) => _db.collection('lessons').doc('_grammar_$level');
+
+  @override
+  Future<List<Lesson>?> grammarLessons(String level) async {
+    try {
+      final d = await _grammarDoc(level).get();
+      if (!d.exists) return null;
+      return [for (final m in jsonDecode(d['json'] as String) as List) Lesson(Map<String, dynamic>.from(m as Map))];
+    } on FirebaseException {
+      return null;
+    }
+  }
+
+  bool _batchImport = false;
+
+  Future<void> _updateGrammarIndex(String level, {Lesson? put, String? removeId}) async {
+    if (_batchImport) return;
+    try {
+      final old = await grammarLessons(level) ?? const <Lesson>[];
+      final id = put?.id ?? removeId;
+      await _writeGrammarIndex(level, [
+        for (final l in old)
+          if (l.id != id) grammarIndexLesson(l),
+        if (put != null && put.published) grammarIndexLesson(put),
+      ]);
+    } on FirebaseException {
+      // The index is only a speed-up; the Grammar tab falls back to lessons.
+    }
+  }
+
+  Future<void> _writeGrammarIndex(String level, List<Map<String, dynamic>> list) => _grammarDoc(level).set({
+        'level': level,
+        'published': true,
+        'updatedAt': FieldValue.serverTimestamp(),
+        'json': jsonEncode(list),
+      });
+
+  /// Rebuilds every level's grammar index from the lessons (Tutor area).
+  Future<void> rebuildGrammarIndex() async {
+    final byLevel = <String, List<Map<String, dynamic>>>{};
+    for (final u in units) {
+      for (final id in u.lessonIds) {
+        final l = await lesson(id);
+        if (l != null && l.published) (byLevel[l.level] ??= []).add(grammarIndexLesson(l));
+      }
+    }
+    for (final e in byLevel.entries) {
+      await _writeGrammarIndex(e.key, e.value);
+    }
+  }
+
   @override
   Future<void> saveLesson(Lesson lesson) async {
     final batch = _db.batch()
@@ -157,15 +215,18 @@ class FirestoreContentRepository extends ContentRepository {
         'json': jsonEncode(lessonCardJson(lesson)),
       });
     await batch.commit();
+    await _updateGrammarIndex(lesson.level, put: lesson);
     notifyListeners();
   }
 
   @override
   Future<void> deleteLesson(String lessonId) async {
+    final old = await lesson(lessonId);
     final batch = _db.batch()
       ..delete(_db.collection('lessons').doc(lessonId))
       ..delete(_db.collection('lessonCards').doc(lessonId));
     await batch.commit();
+    if (old != null) await _updateGrammarIndex(old.level, removeId: lessonId);
     notifyListeners();
   }
 
@@ -185,6 +246,8 @@ class FirestoreContentRepository extends ContentRepository {
         jsonDecode(await rootBundle.loadString('assets/content/$path')) as Map<String, dynamic>;
     final index = jsonDecode(await rootBundle.loadString('assets/content/index.json')) as Map<String, dynamic>;
     var n = 0;
+    // Saves below skip the grammar index; it is rebuilt once at the end.
+    _batchImport = true;
     for (final path in (index['units'] as List? ?? const [])) {
       final u = Unit(await read(path as String));
       if ((await _db.collection('units').doc(u.id).get()).exists) continue;
@@ -231,6 +294,8 @@ class FirestoreContentRepository extends ContentRepository {
       c.forEach((id, v) => _cast[id] = CastMember(id, v['name'] as String, v['role']));
       n++;
     }
+    _batchImport = false;
+    await rebuildGrammarIndex();
     await writeAppSettings();
     notifyListeners();
     return n;

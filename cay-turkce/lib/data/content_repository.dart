@@ -49,6 +49,11 @@ abstract class ContentRepository extends ChangeNotifier {
 
   Future<Lesson?> lesson(String id);
 
+  /// Grammar sections of all lessons of a level in one read (see
+  /// grammarIndexLesson). Null means "not available": the Grammar tab then
+  /// loads the lessons one by one.
+  Future<List<Lesson>?> grammarLessons(String level) async => null;
+
   Unit? unitById(String id) {
     for (final u in units) {
       if (u.id == id) return u;
@@ -97,4 +102,16 @@ Map<String, dynamic> lessonCardJson(Lesson lesson) {
       {'type': s.data['type'], 'title': s.data['title'], 'visibility': s.data['visibility']},
   ];
   return d;
+}
+
+/// A lesson cut down to what the Grammar tab and practice need: its details
+/// and its grammar sections. Other sections keep only type and visibility,
+/// so section numbers stay the same.
+Map<String, dynamic> grammarIndexLesson(Lesson l) {
+  final m = Map<String, dynamic>.from(l.toJson())..remove('handouts');
+  m['sections'] = [
+    for (final s in l.sections)
+      s.type == 'grammar' ? s.toJson() : {'type': s.type, if (s.data['visibility'] != null) 'visibility': s.data['visibility']},
+  ];
+  return m;
 }

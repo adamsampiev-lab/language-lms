@@ -81,7 +81,9 @@ service cloud.firestore {
       allow update: if (isSelf(uid)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'consent', 'paymentNotice'])
           && request.resource.data.name is string
-          && request.resource.data.name.size() <= 100)
+          && request.resource.data.name.size() <= 100
+          && (!('paymentNotice' in request.resource.data)
+            || request.resource.data.paymentNotice.get('note', '').size() <= 2000))
         || (isTutor()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['accessUntil', 'tutorNote']));
       allow delete: if isSelf(uid) || isTutor();

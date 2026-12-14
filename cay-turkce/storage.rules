@@ -1,7 +1,8 @@
 rules_version = '2';
 
 // Uploaded files: lesson audio/pictures (media/) and handouts (handouts/).
-// Anyone with the app can read them; only tutors can upload (see
+// Anyone with a file's link can open it, but only tutors can list the
+// folders (so the files can't be browsed); only tutors can upload (see
 // firestore.rules for how a user becomes a tutor).
 service firebase.storage {
   match /b/{bucket}/o {
@@ -11,12 +12,14 @@ service firebase.storage {
     }
 
     match /media/{lessonId}/{fileName} {
-      allow read: if true;
+      allow get: if true;
+      allow list: if isTutor();
       allow write: if isTutor() && request.resource.size < 50 * 1024 * 1024;
     }
 
     match /handouts/{lessonId}/{fileName} {
-      allow read: if true;
+      allow get: if true;
+      allow list: if isTutor();
       allow write: if isTutor() && request.resource.size < 30 * 1024 * 1024;
     }
   }

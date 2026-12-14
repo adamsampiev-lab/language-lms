@@ -53,8 +53,20 @@ class GrammarIndex {
 
   static Future<List<GrammarTopic>> _build(ContentRepository repo, AppConfig cfg) async {
     final order = {for (var i = 0; i < cfg.levels.length; i++) cfg.levels[i].id: i};
+    // One read per level from the grammar index when the backend has one;
+    // otherwise (demo, or before the index is built) every lesson.
     final ids = [for (final u in repo.units) ...u.lessonIds];
-    final lessons = await Future.wait(ids.map(repo.lesson));
+    final wanted = ids.toSet();
+    final lessons = <Lesson?>[];
+    for (final level in {for (final u in repo.units) u.level}) {
+      final fromIndex = await repo.grammarLessons(level);
+      if (fromIndex != null) {
+        lessons.addAll(fromIndex.where((l) => wanted.contains(l.id)));
+      } else {
+        final levelIds = [for (final u in repo.units) if (u.level == level) ...u.lessonIds];
+        lessons.addAll(await Future.wait(levelIds.map(repo.lesson)));
+      }
+    }
     final out = <GrammarTopic>[];
     for (final lesson in lessons) {
       if (lesson == null || !lesson.published) continue;
