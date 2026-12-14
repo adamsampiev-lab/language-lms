@@ -1275,6 +1275,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noGrammarFound => 'Aramanızla eşleşen konu yok.';
 
   @override
+  String get backToLesson => 'Derse dön';
+
+  @override
+  String get practiceThisGrammar => 'Bu konuyu çalış';
+
+  @override
   String get practice => 'Alıştırma';
 
   @override

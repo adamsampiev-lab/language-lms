@@ -1290,6 +1290,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noGrammarFound => 'No grammar topics match your search.';
 
   @override
+  String get backToLesson => 'Back to the lesson';
+
+  @override
+  String get practiceThisGrammar => 'Practice this grammar';
+
+  @override
   String get practice => 'Practice';
 
   @override

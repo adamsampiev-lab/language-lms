@@ -664,6 +664,8 @@
     }
   },
   "noGrammarFound": "No grammar topics match your search.",
+  "backToLesson": "Back to the lesson",
+  "practiceThisGrammar": "Practice this grammar",
   "practice": "Practice",
   "practicePick": "Pick the right word",
   "practiceType": "Type the missing word",

@@ -375,6 +375,8 @@
   "openLesson": "Derse git",
   "fromLesson": "Ders: {title}",
   "noGrammarFound": "Aramanızla eşleşen konu yok.",
+  "backToLesson": "Derse dön",
+  "practiceThisGrammar": "Bu konuyu çalış",
   "practice": "Alıştırma",
   "practicePick": "Doğru kelimeyi seç",
   "practiceType": "Eksik kelimeyi yaz",

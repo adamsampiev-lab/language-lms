@@ -21,7 +21,11 @@ import 'text_sections.dart';
 class SectionView extends StatelessWidget {
   final Lesson lesson;
   final Section section;
-  const SectionView({super.key, required this.lesson, required this.section});
+  /// Position in lesson.sections and in the student's visible list (for the
+  /// grammar "Practice" button); null in the tutor's preview.
+  final int? sectionIndex;
+  final int? visibleIndex;
+  const SectionView({super.key, required this.lesson, required this.section, this.sectionIndex, this.visibleIndex});
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +77,12 @@ class SectionView extends StatelessWidget {
       'vocabulary' => VocabularySection(lesson: lesson, section: s),
       'roleplayDialogue' || 'dialogue' => DialogueSection(section: s),
       'quiz' || 'practice' => QuizSection(items: s.list('items'), sectionKey: s.hashCode),
-      'grammar' => GrammarSection(section: s),
+      'grammar' => GrammarSection(
+          section: s,
+          practicePath: sectionIndex == null || s.list('practice').isEmpty
+              ? null
+              : '/practice/${lesson.id}/$sectionIndex?back=${Uri.encodeComponent('/lesson/${lesson.id}?s=${visibleIndex ?? 0}')}',
+        ),
       'listening' => ListeningSection(section: s),
       'video' => VideoSection(section: s),
       'reading' => ReadingSection(section: s),

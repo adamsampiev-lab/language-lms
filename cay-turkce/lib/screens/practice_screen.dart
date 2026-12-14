@@ -111,10 +111,14 @@ class PracticeScreen extends StatelessWidget {
   final String? lessonId;
   final int sectionIndex;
   final String? level;
-  const PracticeScreen.topic({super.key, required String this.lessonId, required this.sectionIndex}) : level = null;
+  /// Opened from a lesson: where "Back" goes (a /lesson/… path).
+  final String? back;
+  const PracticeScreen.topic({super.key, required String this.lessonId, required this.sectionIndex, this.back})
+      : level = null;
   const PracticeScreen.level({super.key, required String this.level})
       : lessonId = null,
-        sectionIndex = 0;
+        sectionIndex = 0,
+        back = null;
 
   String get key_ => level != null ? 'level:$level' : practiceKey(lessonId!, sectionIndex);
 
@@ -157,10 +161,14 @@ class PracticeScreen extends StatelessWidget {
               }
             }
             if (level != null) title = l.mixedPracticeLevel(level!);
+            final fromLesson = back != null && back!.startsWith('/lesson/') ? back : null;
             return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Breadcrumbs([
                 (l.home, () => context.go('/')),
-                (l.grammarTab, () => context.go(lvl == null ? '/grammar' : '/grammar?level=$lvl')),
+                if (fromLesson != null)
+                  (l.backToLesson, () => context.go(fromLesson))
+                else
+                  (l.grammarTab, () => context.go(lvl == null ? '/grammar' : '/grammar?level=$lvl')),
                 (l.practice, null),
               ]),
               const SizedBox(height: 14),
@@ -172,7 +180,9 @@ class PracticeScreen extends StatelessWidget {
               if (pool.isEmpty)
                 Panel(child: Text(l.practiceNone))
               else
-                _PracticeRun(key: ValueKey(key_), pool: pool, saveKey: key_, backTo: lvl == null ? '/grammar' : '/grammar?level=$lvl'),
+                _PracticeRun(key: ValueKey(key_), pool: pool, saveKey: key_,
+                    backTo: fromLesson ?? (lvl == null ? '/grammar' : '/grammar?level=$lvl'),
+                    backLabel: fromLesson != null ? l.backToLesson : null),
             ]);
           },
         ),
@@ -185,7 +195,8 @@ class _PracticeRun extends StatefulWidget {
   final List<PracticeItem> pool;
   final String saveKey;
   final String backTo;
-  const _PracticeRun({super.key, required this.pool, required this.saveKey, required this.backTo});
+  final String? backLabel;
+  const _PracticeRun({super.key, required this.pool, required this.saveKey, required this.backTo, this.backLabel});
   @override
   State<_PracticeRun> createState() => _PracticeRunState();
 }
@@ -520,7 +531,7 @@ class _PracticeRunState extends State<_PracticeRun> {
           OutlinedButton.icon(
             onPressed: () => context.go(widget.backTo),
             icon: const Icon(Icons.menu_book_rounded, size: 18),
-            label: Text(l.grammarTab),
+            label: Text(widget.backLabel ?? l.grammarTab),
           ),
         ]),
       ]),

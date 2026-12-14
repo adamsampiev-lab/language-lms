@@ -97,7 +97,9 @@ class VocabularySection extends StatelessWidget {
 // ------------------------------------------------------------------ grammar
 class GrammarSection extends StatelessWidget {
   final Section section;
-  const GrammarSection({super.key, required this.section});
+  /// Where the "Practice" button goes; null hides it.
+  final String? practicePath;
+  const GrammarSection({super.key, required this.section, this.practicePath});
 
   @override
   Widget build(BuildContext context) {
@@ -128,6 +130,15 @@ class GrammarSection extends StatelessWidget {
         if (p['table'] is List) _GrammarTable(rows: p['table'] as List),
         const SizedBox(height: 22),
       ],
+      if (practicePath != null)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: FilledButton.icon(
+            onPressed: () => context.go(practicePath!),
+            icon: const Icon(Icons.quiz_rounded, size: 18),
+            label: Text(AppLocalizations.of(context).practiceThisGrammar),
+          ),
+        ),
     ]);
   }
 }

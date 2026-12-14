@@ -2345,6 +2345,18 @@ abstract class AppLocalizations {
   /// **'No grammar topics match your search.'**
   String get noGrammarFound;
 
+  /// No description provided for @backToLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the lesson'**
+  String get backToLesson;
+
+  /// No description provided for @practiceThisGrammar.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice this grammar'**
+  String get practiceThisGrammar;
+
   /// No description provided for @practice.
   ///
   /// In en, this message translates to:

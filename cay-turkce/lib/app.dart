@@ -156,7 +156,9 @@ GoRouter _buildRouter(AuthService auth) {
       GoRoute(
         path: '/practice/:lesson/:section',
         builder: (_, s) => PracticeScreen.topic(
-            lessonId: s.pathParameters['lesson']!, sectionIndex: int.tryParse(s.pathParameters['section']!) ?? 0),
+            lessonId: s.pathParameters['lesson']!,
+            sectionIndex: int.tryParse(s.pathParameters['section']!) ?? 0,
+            back: s.uri.queryParameters['back']),
       ),
       GoRoute(path: '/practice-level/:level', builder: (_, s) => PracticeScreen.level(level: s.pathParameters['level']!)),
       GoRoute(path: '/level/:id', builder: (_, s) => LevelScreen(levelId: s.pathParameters['id']!)),

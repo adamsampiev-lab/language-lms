@@ -167,6 +167,7 @@ class _LessonScreenState extends State<LessonScreen> {
             key: ValueKey('${lesson.id}#${visible[current].$1}'),
             lesson: lesson,
             originalIndex: visible[current].$1,
+            visibleIndex: current,
             section: visible[current].$2,
             hasPrev: current > 0,
             hasNext: current < total - 1,
@@ -449,6 +450,7 @@ class _SectionListState extends State<_SectionList> {
 class _SectionPanel extends StatelessWidget {
   final Lesson lesson;
   final int originalIndex;
+  final int visibleIndex;
   final Section section;
   final bool hasPrev, hasNext;
   final VoidCallback onPrev, onNext;
@@ -457,6 +459,7 @@ class _SectionPanel extends StatelessWidget {
     super.key,
     required this.lesson,
     required this.originalIndex,
+    required this.visibleIndex,
     required this.section,
     required this.hasPrev,
     required this.hasNext,
@@ -474,7 +477,7 @@ class _SectionPanel extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Panel(
         padding: EdgeInsets.all(phone ? 18 : 28),
-        child: SectionView(lesson: lesson, section: section),
+        child: SectionView(lesson: lesson, section: section, sectionIndex: originalIndex, visibleIndex: visibleIndex),
       ),
       const SizedBox(height: 16),
       Wrap(
