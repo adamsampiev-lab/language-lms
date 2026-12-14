@@ -66,9 +66,29 @@ class LocalContentRepository extends ContentRepository {
     final raw = prefs.getString(_prefsKey);
     if (raw != null) {
       final o = jsonDecode(raw) as Map<String, dynamic>;
-      (o['units'] as Map? ?? {}).forEach((id, j) => _units[id] = Unit(Map<String, dynamic>.from(j)));
+      final deleted = {...(o['deletedLessons'] as List? ?? const [])};
+      (o['units'] as Map? ?? {}).forEach((id, j) {
+        final saved = Unit(Map<String, dynamic>.from(j));
+        final bundled = _units[id];
+        // A unit saved on this device before new starter lessons were added
+        // (e.g. the A1 alphabet lesson): add them back, in the starter order,
+        // then the lessons the tutor added.
+        if (bundled != null) {
+          final have = saved.lessonIds;
+          final missing = bundled.lessonIds.where((l) => !have.contains(l) && !deleted.contains(l));
+          if (missing.isNotEmpty) {
+            final order = [
+              for (final l in bundled.lessonIds)
+                if (have.contains(l) || !deleted.contains(l)) l,
+              ...have.where((l) => !bundled.lessonIds.contains(l)),
+            ];
+            saved.data['lessons'] = order;
+          }
+        }
+        _units[id] = saved;
+      });
       (o['lessons'] as Map? ?? {}).forEach((id, j) => _lessons[id] = Lesson(Map<String, dynamic>.from(j)));
-      for (final id in (o['deletedLessons'] as List? ?? const [])) {
+      for (final id in deleted) {
         _lessons.remove(id);
       }
     }
