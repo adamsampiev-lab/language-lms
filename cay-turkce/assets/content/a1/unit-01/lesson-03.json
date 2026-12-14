@@ -869,5 +869,19 @@
     "en": "Find a real café menu online (Turkish). Write 5 sentences: 'Menüde … var.' and one price: '… … lira.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a1-u01-l03-grammar.pdf",
+   "fileName": "a1-u01-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a1-u01-l03-reading.pdf",
+   "fileName": "a1-u01-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -460,5 +460,19 @@
     "en": "Find a video or article about Cappadocia. Write five sentences about what you can do there."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u06-l03-grammar.pdf",
+   "fileName": "b2-u06-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u06-l03-reading.pdf",
+   "fileName": "b2-u06-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

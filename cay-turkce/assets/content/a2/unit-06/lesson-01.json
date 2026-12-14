@@ -726,5 +726,19 @@
     "en": "Write a real message in Turkish to someone you miss (you don't have to send it!). Use at least 3 feeling words."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u06-l01-grammar.pdf",
+   "fileName": "a2-u06-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u06-l01-reading.pdf",
+   "fileName": "a2-u06-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

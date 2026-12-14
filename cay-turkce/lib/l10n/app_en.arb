@@ -508,7 +508,7 @@
   "liveEnded": "The live class has ended.",
   "liveDemoNote": "Demo: this works between tabs of the same browser.",
   "importStarter": "Import starter lessons",
-  "importStarterHelp": "Copies the lessons that come with the app into the database. Lessons already there are kept.",
+  "importStarterHelp": "Copies the lessons that come with the app into the database. Lessons already there are kept; new starter practice PDFs (Additional materials) are added to them.",
   "importDone": "{count, plural, =0{Nothing new to import} =1{1 item imported} other{{count} items imported}}",
   "@importDone": {
     "placeholders": {
@@ -613,5 +613,55 @@
   "makeTutorHelp": "Give this person the Tutor area (lessons, students, live class).",
   "isTutorNow": "This person is a tutor.",
   "tutorAdded": "Tutor added. They can sign in at /#/tutor",
-  "tutorRemoved": "Tutor removed"
+  "tutorRemoved": "Tutor removed",
+  "addPoint": "Add grammar point",
+  "pointHeading": "Heading (e.g. \"var / yok\")",
+  "examplesLabel": "Examples",
+  "addExample": "Add example",
+  "tableField": "Table (optional): one row per line, cells separated by |",
+  "tableHint": "word | + ending | meaning",
+  "taskLabel": "Task for the student",
+  "addTurn": "Add a line to answer",
+  "numbersField": "Numbers: one per line, e.g. 5 = beş",
+  "noteLabel": "Note",
+  "pairsField": "Pairs to match: one per line, left = right",
+  "pairsHint": "Bu ne? = Bu bir simit.",
+  "pasteList": "Paste a list",
+  "pasteListHelp": "One per line: word = meaning (a tab also works). They are added after the existing rows.",
+  "pasteListAdded": "{count} rows added",
+  "@pasteListAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addLabel": "Add",
+  "advancedJsonDev": "Advanced (for developers): edit as code",
+  "additionalMaterials": "Additional materials",
+  "additionalMaterialsHelp": "Extra practice sheets for this lesson. Tap one to open it.",
+  "noAdditionalMaterials": "No extra materials for this lesson yet.",
+  "additionalMaterialsEditorHelp": "PDF or Word files. They appear in the lesson as the last item, after Homework.",
+  "grammarTab": "Grammar",
+  "grammarTabSubtitle": "All grammar topics, every level",
+  "grammarSearch": "Search grammar (e.g. -da, var, past tense)",
+  "allLevels": "All",
+  "grammarCount": "{count} topics",
+  "@grammarCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openLesson": "Open the lesson",
+  "fromLesson": "From lesson: {title}",
+  "@fromLesson": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "noGrammarFound": "No grammar topics match your search."
 }

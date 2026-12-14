@@ -644,5 +644,19 @@
     "en": "Read the headlines of one Turkish news website. Choose one headline and write your opinion about it in three sentences."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u02-l03-grammar.pdf",
+   "fileName": "b1-u02-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u02-l03-reading.pdf",
+   "fileName": "b1-u02-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

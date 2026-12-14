@@ -757,5 +757,19 @@
     "en": "Leave a short book recommendation for the club: 'Bu kitabı tavsiye ederim çünkü …' (3–4 sentences). Read it to your tutor next lesson."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u03-l01-grammar.pdf",
+   "fileName": "a2-u03-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u03-l01-reading.pdf",
+   "fileName": "a2-u03-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

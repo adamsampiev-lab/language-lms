@@ -548,5 +548,19 @@
     "en": "Check the weather forecast for Istanbul for the next three days on a Turkish site. Write it down in Turkish."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u06-l01-grammar.pdf",
+   "fileName": "b2-u06-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u06-l01-reading.pdf",
+   "fileName": "b2-u06-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

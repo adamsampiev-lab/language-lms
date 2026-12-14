@@ -680,5 +680,19 @@
     "en": "Go to a market or shop and note 5 prices in Turkish. Write sentences like: 'Domatesin kilosu kırk lira.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u05-l01-grammar.pdf",
+   "fileName": "a2-u05-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u05-l01-reading.pdf",
+   "fileName": "a2-u05-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

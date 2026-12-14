@@ -456,5 +456,19 @@
     "en": "Choose one technology you use daily. Write 8 sentences: how it changed your life, what risks it carries, and what will probably happen next."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u02-l03-grammar.pdf",
+   "fileName": "c1-u02-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u02-l03-reading.pdf",
+   "fileName": "c1-u02-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

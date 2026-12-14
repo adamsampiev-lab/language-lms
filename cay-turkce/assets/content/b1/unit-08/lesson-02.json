@@ -552,5 +552,19 @@
     "en": "Choose one of your ten rules and follow it every day this week. Write two sentences about how it went."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u08-l02-grammar.pdf",
+   "fileName": "b1-u08-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u08-l02-reading.pdf",
+   "fileName": "b1-u08-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

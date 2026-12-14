@@ -551,5 +551,19 @@
     "en": "Choose one habit you want to build. Write a three-sentence plan and tell your tutor next week if it worked."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u07-l03-grammar.pdf",
+   "fileName": "b2-u07-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u07-l03-reading.pdf",
+   "fileName": "b2-u07-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

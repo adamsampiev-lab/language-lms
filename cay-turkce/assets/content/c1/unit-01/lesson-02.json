@@ -442,5 +442,19 @@
     "en": "Read a match report in Turkish. Collect five emphasis or cause–result expressions and write your own sentence with each."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u01-l02-grammar.pdf",
+   "fileName": "c1-u01-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u01-l02-reading.pdf",
+   "fileName": "c1-u01-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

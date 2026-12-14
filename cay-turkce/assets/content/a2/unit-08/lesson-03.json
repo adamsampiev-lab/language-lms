@@ -706,5 +706,19 @@
     "en": "Write a thank-you card in Turkish to someone who helped you learn something this year. Use at least one -(y)an phrase."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u08-l03-grammar.pdf",
+   "fileName": "a2-u08-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u08-l03-reading.pdf",
+   "fileName": "a2-u08-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -475,5 +475,19 @@
     "en": "Collect five Turkish proverbs from relatives or friends. Write each with the meaning and an example sentence."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u03-l01-grammar.pdf",
+   "fileName": "c1-u03-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u03-l01-reading.pdf",
+   "fileName": "c1-u03-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

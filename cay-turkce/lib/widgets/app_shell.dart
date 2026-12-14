@@ -237,6 +237,19 @@ class _TopBar extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
+                // Grammar tab: always one tap away, on every screen.
+                if (wide)
+                  TextButton.icon(
+                    icon: Icon(Icons.menu_book_rounded, color: context.c.accent),
+                    label: Text(AppLocalizations.of(context).grammarTab, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    onPressed: () => context.go('/grammar'),
+                  )
+                else
+                  IconButton(
+                    tooltip: AppLocalizations.of(context).grammarTab,
+                    icon: Icon(Icons.menu_book_rounded, color: context.c.accent),
+                    onPressed: () => context.go('/grammar'),
+                  ),
                 if (wide) ...[
                   const _Switches(),
                   const SizedBox(width: 8),

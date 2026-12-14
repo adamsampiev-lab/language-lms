@@ -736,5 +736,19 @@
     "en": "Write a list of 5 things in your home with intensified adjectives, e.g. 'Mutfağım tertemiz.', 'Defterim yepyeni.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u02-l01-grammar.pdf",
+   "fileName": "a2-u02-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u02-l01-reading.pdf",
+   "fileName": "a2-u02-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

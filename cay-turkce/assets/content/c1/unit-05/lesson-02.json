@@ -456,5 +456,19 @@
     "en": "Choose an ancient site in Türkiye. Write six sentences about it, with at least two deduction forms."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u05-l02-grammar.pdf",
+   "fileName": "c1-u05-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u05-l02-reading.pdf",
+   "fileName": "c1-u05-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

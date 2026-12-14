@@ -558,5 +558,19 @@
     "en": "Find the box office top 5 in Türkiye this week. Write the genre of each film."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u06-l02-grammar.pdf",
+   "fileName": "b1-u06-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u06-l02-reading.pdf",
+   "fileName": "b1-u06-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

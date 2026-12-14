@@ -603,5 +603,19 @@
     "en": "Watch a short Turkish film or trailer online. Write three sentences about it."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u05-l02-grammar.pdf",
+   "fileName": "b1-u05-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u05-l02-reading.pdf",
+   "fileName": "b1-u05-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

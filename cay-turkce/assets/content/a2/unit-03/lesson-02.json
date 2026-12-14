@@ -704,5 +704,19 @@
     "en": "Ask three people about their favourite film. Write one sentence for each: 'Ali'ye göre en güzel film … çünkü …'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u03-l02-grammar.pdf",
+   "fileName": "a2-u03-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u03-l02-reading.pdf",
+   "fileName": "a2-u03-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

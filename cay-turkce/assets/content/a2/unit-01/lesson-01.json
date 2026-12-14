@@ -799,5 +799,19 @@
     "en": "Ask a friend or family member about their morning. Write 5 sentences about it in Turkish with önce and sonra, e.g. 'Annem kahvaltıdan önce yürüyüş yapıyor.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u01-l01-grammar.pdf",
+   "fileName": "a2-u01-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u01-l01-reading.pdf",
+   "fileName": "a2-u01-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

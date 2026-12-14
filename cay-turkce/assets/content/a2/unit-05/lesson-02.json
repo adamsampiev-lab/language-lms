@@ -660,5 +660,19 @@
     "en": "Write down everything you spend money on for three days. Then write 3 sentences: 'Kahve almayıp evden götürebilirim.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u05-l02-grammar.pdf",
+   "fileName": "a2-u05-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u05-l02-reading.pdf",
+   "fileName": "a2-u05-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

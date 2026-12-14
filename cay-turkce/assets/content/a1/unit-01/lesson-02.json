@@ -697,5 +697,19 @@
     "en": "Choose 3 famous people. Write one sentence for each: '… Brezilyalı. Futbolcu.' Your tutor guesses who they are."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a1-u01-l02-grammar.pdf",
+   "fileName": "a1-u01-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a1-u01-l02-reading.pdf",
+   "fileName": "a1-u01-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

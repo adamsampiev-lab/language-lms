@@ -660,5 +660,19 @@
     "en": "Find the user manual of one device in your home. Translate 3 simple instructions into Turkish (use the -In / -yIn form from Unit 4)."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u07-l01-grammar.pdf",
+   "fileName": "a2-u07-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u07-l01-reading.pdf",
+   "fileName": "a2-u07-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

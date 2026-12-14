@@ -620,5 +620,19 @@
     "en": "Find one product manual or warranty card at home. Write in Turkish: what it is, how long the warranty is and what you must do if it breaks."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u04-l03-grammar.pdf",
+   "fileName": "b1-u04-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u04-l03-reading.pdf",
+   "fileName": "b1-u04-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

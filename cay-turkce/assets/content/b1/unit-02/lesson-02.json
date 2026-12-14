@@ -596,5 +596,19 @@
     "en": "Find a real Turkish job advert online (e.g. on a job site). Write down five requirements and say which ones you meet."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u02-l02-grammar.pdf",
+   "fileName": "b1-u02-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u02-l02-reading.pdf",
+   "fileName": "b1-u02-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

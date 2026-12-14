@@ -474,5 +474,19 @@
     "en": "Interview two people about their exercise habits. Summarise the results in five formal sentences, e.g. 'Katılımcıların çoğu haftada iki kez spor yapmaktadır.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u01-l03-grammar.pdf",
+   "fileName": "c1-u01-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u01-l03-reading.pdf",
+   "fileName": "c1-u01-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

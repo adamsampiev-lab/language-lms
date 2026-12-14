@@ -601,5 +601,19 @@
     "en": "Ask a Turkish friend or colleague about a New Year tradition in their family. Write it in three sentences."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u07-l01-grammar.pdf",
+   "fileName": "b1-u07-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u07-l01-reading.pdf",
+   "fileName": "b1-u07-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -477,5 +477,19 @@
     "en": "Ask an older person how a daily activity used to be. Write five sentences using eskiden, artık and giderek."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u02-l01-grammar.pdf",
+   "fileName": "c1-u02-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u02-l01-reading.pdf",
+   "fileName": "c1-u02-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

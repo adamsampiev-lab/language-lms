@@ -665,5 +665,19 @@
     "en": "Find out the dates of the next Ramazan Bayramı and Kurban Bayramı. Write one sentence about each."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u07-l02-grammar.pdf",
+   "fileName": "b1-u07-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u07-l02-reading.pdf",
+   "fileName": "b1-u07-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

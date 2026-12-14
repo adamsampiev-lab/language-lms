@@ -675,5 +675,19 @@
     "en": "Do an online personality test in your language. Translate your result into 4–5 Turkish sentences."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u08-l01-grammar.pdf",
+   "fileName": "a2-u08-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u08-l01-reading.pdf",
+   "fileName": "a2-u08-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

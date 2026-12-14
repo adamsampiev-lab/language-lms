@@ -699,5 +699,19 @@
     "en": "Find the opening hours and ticket price of one museum in Türkiye online. Write 4 sentences: 'Müzeye girmek … lira. … kapalı.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u04-l01-grammar.pdf",
+   "fileName": "a2-u04-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u04-l01-reading.pdf",
+   "fileName": "a2-u04-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

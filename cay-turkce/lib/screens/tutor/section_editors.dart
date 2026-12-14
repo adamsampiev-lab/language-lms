@@ -1,8 +1,8 @@
 // One form per section type. Each edits the section's JSON map in place.
 //
-// Types with a form: warm-up, words, role-play, reading, listening, video,
-// quiz / practice, writing, homework. Other types (grammar, speaking,
-// numbers, matching) open the JSON editor until they get their own form.
+// Every section type has a typing form, so the tutor never needs to edit
+// code. The raw JSON editor stays available under "Advanced (for
+// developers)" and opens by itself only for an unknown section type.
 
 import 'dart:convert';
 
@@ -15,6 +15,7 @@ import '../../l10n/app_localizations.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/letter_text_field.dart';
+import '../../widgets/common.dart';
 import 'editor_fields.dart';
 
 /// A new, empty section of [type], ready to fill in.
@@ -40,7 +41,8 @@ Map<String, dynamic> newSection(String type) => switch (type) {
 
 /// Types that have a real form (others use the JSON editor).
 const formSectionTypes = {
-  'warmup', 'vocabulary', 'roleplayDialogue', 'reading', 'listening', 'video', 'quiz', 'practice', 'writing', 'homework',
+  'warmup', 'vocabulary', 'roleplayDialogue', 'dialogue', 'reading', 'listening', 'video', 'quiz', 'practice', 'writing',
+  'homework', 'grammar', 'speaking', 'numbers', 'unitReview', 'matching',
 };
 
 class SectionEditor extends StatelessWidget {
@@ -83,6 +85,7 @@ class SectionEditor extends StatelessWidget {
       case 'vocabulary':
         body.add(_wordRows(context, section.putIfAbsent('items', () => <dynamic>[]) as List, target, targetName, l.addWord));
       case 'roleplayDialogue':
+      case 'dialogue':
         body.addAll([
           JsonTextField(map: section, field: 'setting', lang: 'en', label: l.setting, onChanged: onChanged),
           const SizedBox(height: 10),
@@ -157,6 +160,50 @@ class SectionEditor extends StatelessWidget {
           FieldLabel(l.glossary),
           _wordRows(context, section.putIfAbsent('glossary', () => <dynamic>[]) as List, target, targetName, l.addWord),
         ]);
+      case 'grammar':
+        body.add(RowListEditor(
+          rows: section.putIfAbsent('points', () => <dynamic>[]) as List,
+          addLabel: l.addPoint,
+          onChanged: onChanged,
+          newRow: () => <String, dynamic>{'heading': <String, dynamic>{}, 'explanation': <String, dynamic>{}, 'examples': <dynamic>[]},
+          rowBuilder: (context, row, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            JsonTextField(map: row, field: 'heading', lang: 'en', label: l.pointHeading, letters: true, onChanged: onChanged),
+            const SizedBox(height: 8),
+            JsonTextField(map: row, field: 'explanation', lang: 'en', label: l.explanation, minLines: 3, maxLines: 12, letters: true, onChanged: onChanged),
+            FieldLabel(l.examplesLabel),
+            _wordRows(context, row.putIfAbsent('examples', () => <dynamic>[]) as List, target, targetName, l.addExample, example: true),
+            const SizedBox(height: 8),
+            _TableField(row: row, onChanged: onChanged),
+          ]),
+        ));
+      case 'speaking':
+        body.addAll([
+          JsonTextField(map: section, field: 'task', lang: 'en', label: l.taskLabel, minLines: 2, maxLines: 6, onChanged: onChanged),
+          FieldLabel(l.secSpeaking),
+          RowListEditor(
+            rows: section.putIfAbsent('turns', () => <dynamic>[]) as List,
+            addLabel: l.addTurn,
+            onChanged: onChanged,
+            newRow: () => <String, dynamic>{'speaker': '', target: '', 'modelAnswer': ''},
+            rowBuilder: (context, row, _) => Column(children: [
+              JsonTextField(map: row, field: 'speaker', label: l.speaker, onChanged: onChanged),
+              const SizedBox(height: 8),
+              FieldPair(
+                JsonTextField(map: row, field: target, label: '${l.line} ($targetName)', letters: true, onChanged: onChanged),
+                JsonTextField(map: row, field: 'modelAnswer', label: l.modelAnswer, letters: true, onChanged: onChanged),
+              ),
+            ]),
+          ),
+        ]);
+      case 'numbers':
+        body.addAll([
+          PairLinesField(map: section, field: 'items', label: l.numbersField, hint: '5 = beş', onChanged: onChanged),
+          const SizedBox(height: 10),
+          JsonTextField(map: section, field: 'note', lang: 'en', label: l.noteLabel, minLines: 1, maxLines: 4, onChanged: onChanged),
+        ]);
+      case 'unitReview':
+      case 'matching':
+        body.add(PairLinesField(map: section, field: 'pairs', label: l.pairsField, hint: l.pairsHint, onChanged: onChanged));
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -168,18 +215,191 @@ class SectionEditor extends StatelessWidget {
     ]);
   }
 
-  Widget _wordRows(BuildContext context, List rows, String target, String targetName, String addLabel) {
+  /// Word / meaning rows (vocabulary, glossary, grammar examples) with a
+  /// "Paste a list" button, so a whole list can be typed in one go.
+  Widget _wordRows(BuildContext context, List rows, String target, String targetName, String addLabel, {bool example = false}) {
     final l = AppLocalizations.of(context);
-    return RowListEditor(
+    return _PasteableRows(
       rows: rows,
-      compact: true,
-      addLabel: addLabel,
+      target: target,
       onChanged: onChanged,
-      newRow: () => <String, dynamic>{target: '', 'en': ''},
-      rowBuilder: (context, row, _) => FieldPair(
-        JsonTextField(map: row, field: target, label: '${l.word} ($targetName)', letters: true, onChanged: onChanged),
-        JsonTextField(map: row, field: 'en', label: l.meaning, onChanged: onChanged),
+      builder: (key) => RowListEditor(
+        key: key,
+        rows: rows,
+        compact: true,
+        addLabel: addLabel,
+        onChanged: onChanged,
+        newRow: () => <String, dynamic>{target: '', 'en': ''},
+        rowBuilder: (context, row, _) => FieldPair(
+          JsonTextField(map: row, field: target, label: '${example ? l.example : l.word} ($targetName)', letters: true, onChanged: onChanged),
+          JsonTextField(map: row, field: 'en', label: example ? l.translation : l.meaning, onChanged: onChanged),
+        ),
       ),
+    );
+  }
+}
+
+/// Wraps a word list and adds "Paste a list": the tutor pastes lines like
+/// "kedi = cat" and each line becomes a row.
+class _PasteableRows extends StatefulWidget {
+  final List rows;
+  final String target;
+  final VoidCallback onChanged;
+  final Widget Function(Key key) builder;
+  const _PasteableRows({required this.rows, required this.target, required this.onChanged, required this.builder});
+  @override
+  State<_PasteableRows> createState() => _PasteableRowsState();
+}
+
+class _PasteableRowsState extends State<_PasteableRows> {
+  int _gen = 0; // bumped after a paste so the row list rebuilds
+
+  Future<void> _paste() async {
+    final l = AppLocalizations.of(context);
+    final c = TextEditingController();
+    final text = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.pasteList),
+        content: SizedBox(
+          width: 520,
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text(l.pasteListHelp, style: TextStyle(color: ctx.c.muted)),
+            const SizedBox(height: 10),
+            LetterTextField(controller: c, labelText: 'kedi = cat', minLines: 6, maxLines: 14, lettersOnlyWhenFocused: true),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: Text(l.addLabel)),
+        ],
+      ),
+    );
+    c.dispose();
+    if (text == null) return;
+    var n = 0;
+    for (final line in text.split('\n')) {
+      final pair = splitPairLine(line);
+      if (pair == null) continue;
+      widget.rows.add(<String, dynamic>{widget.target: pair.$1, 'en': pair.$2});
+      n++;
+    }
+    if (n == 0) return;
+    setState(() => _gen++);
+    widget.onChanged();
+    if (mounted) toast(context, l.pasteListAdded(n));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      widget.builder(ValueKey(_gen)),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(icon: const Icon(Icons.content_paste, size: 18), label: Text(l.pasteList), onPressed: _paste),
+      ),
+    ]);
+  }
+}
+
+/// Splits "left = right" (or "left, tab, right", or "left – right") into two parts.
+(String, String)? splitPairLine(String line) {
+  final t = line.trim();
+  if (t.isEmpty) return null;
+  for (final sep in ['=', '\t', ' – ', ' — ', ' - ']) {
+    final i = t.indexOf(sep);
+    if (i > 0) return (t.substring(0, i).trim(), t.substring(i + sep.length).trim());
+  }
+  return (t, '');
+}
+
+/// A list of `[left, right]` pairs edited as "left = right" lines
+/// (numbers, matching games).
+class PairLinesField extends StatefulWidget {
+  final Map<String, dynamic> map;
+  final String field;
+  final String label;
+  final String hint;
+  final VoidCallback onChanged;
+  const PairLinesField({super.key, required this.map, required this.field, required this.label, required this.hint, required this.onChanged});
+  @override
+  State<PairLinesField> createState() => _PairLinesFieldState();
+}
+
+class _PairLinesFieldState extends State<PairLinesField> {
+  late final _c = TextEditingController(text: [
+    for (final p in (widget.map[widget.field] as List? ?? const []))
+      if (p is List && p.length >= 2) '${p[0]} = ${p[1]}',
+  ].join('\n'));
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => LetterTextField(
+        controller: _c,
+        labelText: widget.label,
+        hintText: widget.hint,
+        minLines: 6,
+        maxLines: 24,
+        lettersOnlyWhenFocused: true,
+        onChanged: (v) {
+          widget.map[widget.field] = [
+            for (final line in v.split('\n'))
+              if (splitPairLine(line) case final p?) [p.$1, p.$2],
+          ];
+          widget.onChanged();
+        },
+      );
+}
+
+/// Grammar table typed as text: one row per line, cells separated by "|".
+/// The first line is the header row.
+class _TableField extends StatefulWidget {
+  final Map<String, dynamic> row;
+  final VoidCallback onChanged;
+  const _TableField({required this.row, required this.onChanged});
+  @override
+  State<_TableField> createState() => _TableFieldState();
+}
+
+class _TableFieldState extends State<_TableField> {
+  late final _c = TextEditingController(text: [
+    for (final r in (widget.row['table'] as List? ?? const [])) (r as List).join(' | '),
+  ].join('\n'));
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return LetterTextField(
+      controller: _c,
+      labelText: l.tableField,
+      hintText: l.tableHint,
+      minLines: 2,
+      maxLines: 12,
+      lettersOnlyWhenFocused: true,
+      onChanged: (v) {
+        final rows = [
+          for (final line in v.split('\n'))
+            if (line.trim().isNotEmpty) [for (final cell in line.split('|')) cell.trim()],
+        ];
+        if (rows.isEmpty) {
+          widget.row.remove('table');
+        } else {
+          widget.row['table'] = rows;
+        }
+        widget.onChanged();
+      },
     );
   }
 }
@@ -491,14 +711,14 @@ class _JsonEditorState extends State<_JsonEditor> {
         alignment: AlignmentDirectional.centerStart,
         child: TextButton.icon(
           icon: const Icon(Icons.data_object, size: 18),
-          label: Text(l.advancedJson),
+          label: Text(l.advancedJsonDev),
           onPressed: () => setState(() => _open = true),
         ),
       );
     }
     _c ??= TextEditingController(text: const JsonEncoder.withIndent('  ').convert(widget.section));
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      FieldLabel(l.advancedJson),
+      FieldLabel(l.advancedJsonDev),
       if (!formSectionTypes.contains(widget.section['type']))
         Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(l.jsonEditorHelp, style: TextStyle(color: context.c.muted))),
       TextField(

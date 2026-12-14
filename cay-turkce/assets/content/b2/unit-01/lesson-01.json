@@ -562,5 +562,19 @@
     "en": "Find a real job advert in Turkish for a job you would like. Underline five phrases you could use in your own cover letter."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u01-l01-grammar.pdf",
+   "fileName": "b2-u01-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u01-l01-reading.pdf",
+   "fileName": "b2-u01-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

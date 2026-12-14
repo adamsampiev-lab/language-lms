@@ -733,5 +733,19 @@
     "en": "Count the plastic things you throw away in one day. Write the list in Turkish and compare it with a friend: 'Benim çöpüm onunki kadar büyük değil.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u02-l02-grammar.pdf",
+   "fileName": "a2-u02-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u02-l02-reading.pdf",
+   "fileName": "a2-u02-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

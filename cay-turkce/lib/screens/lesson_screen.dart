@@ -6,6 +6,7 @@
 // Sections can be shown only in live class or only in self-study
 // (the "visibility" field), so the list follows the current mode.
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -92,12 +93,18 @@ class _LessonScreenState extends State<LessonScreen> {
       for (var i = 0; i < all.length; i++)
         if (_visibleInMode(all[i], isLive)) (i, all[i]),
     ];
-    final current = visible.isEmpty ? 0 : widget.sectionIndex.clamp(0, visible.length - 1);
+    // "Additional materials" (the lesson's PDF/Word files) is one more item
+    // after the last section, so it sits right after Homework. Students see
+    // it when there are files; the tutor always sees it.
+    final isTutor = context.watch<AuthService>().isTutor;
+    final showMaterials = lesson.handouts.isNotEmpty || isTutor;
+    final total = visible.length + (showMaterials ? 1 : 0);
+    final current = total == 0 ? 0 : widget.sectionIndex.clamp(0, total - 1);
+    final onMaterials = showMaterials && current == visible.length;
     void goTo(int i) => context.go('/lesson/${lesson.id}?s=$i');
 
     // Teaching live: every move of the tutor is sent to the students.
     final live = context.watch<LiveService>();
-    final isTutor = context.watch<AuthService>().isTutor;
     if (live.hosting != null && isLive) {
       WidgetsBinding.instance.addPostFrameCallback((_) => live.moveTo(lesson.id, current));
     }
@@ -145,17 +152,24 @@ class _LessonScreenState extends State<LessonScreen> {
       current: current,
       onTap: goTo,
       horizontal: !wide,
+      materialsLabel: showMaterials ? l.additionalMaterials : null,
     );
 
-    final body = visible.isEmpty
+    final body = total == 0
         ? Text(l.noLessonsYet)
-        : _SectionPanel(
+        : onMaterials
+            ? _MaterialsPanel(
+                handouts: lesson.handouts,
+                hasPrev: visible.isNotEmpty,
+                onPrev: () => goTo(current - 1),
+              )
+            : _SectionPanel(
             key: ValueKey('${lesson.id}#${visible[current].$1}'),
             lesson: lesson,
             originalIndex: visible[current].$1,
             section: visible[current].$2,
             hasPrev: current > 0,
-            hasNext: current < visible.length - 1,
+            hasNext: current < total - 1,
             onPrev: () => goTo(current - 1),
             onNext: () => goTo(current + 1),
           );
@@ -169,10 +183,7 @@ class _LessonScreenState extends State<LessonScreen> {
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               SizedBox(
                 width: 240,
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  sectionNav,
-                  if (lesson.handouts.isNotEmpty) ...[const SizedBox(height: 20), _Handouts(lesson.handouts)],
-                ]),
+                child: sectionNav,
               ),
               const SizedBox(width: 28),
               Expanded(child: body),
@@ -181,7 +192,6 @@ class _LessonScreenState extends State<LessonScreen> {
             sectionNav,
             const SizedBox(height: 14),
             body,
-            if (lesson.handouts.isNotEmpty) ...[const SizedBox(height: 20), _Handouts(lesson.handouts)],
           ],
         ]),
       ),
@@ -319,12 +329,15 @@ class _SectionList extends StatefulWidget {
   final int current;
   final ValueChanged<int> onTap;
   final bool horizontal;
+  /// Label of the extra last item ("Additional materials"), or null.
+  final String? materialsLabel;
   const _SectionList({
     required this.lesson,
     required this.visible,
     required this.current,
     required this.onTap,
     required this.horizontal,
+    this.materialsLabel,
   });
 
   @override
@@ -372,10 +385,10 @@ class _SectionListState extends State<_SectionList> {
     final c = context.c;
 
     Widget item(int i) {
-      final (orig, s) = visible[i];
+      final extra = i == visible.length; // the "Additional materials" item
       final selected = i == current;
-      final done = state.isDone(lesson.id, orig);
-      final label = shortSectionLabel(s, l);
+      final done = !extra && state.isDone(lesson.id, visible[i].$1);
+      final label = extra ? widget.materialsLabel! : shortSectionLabel(visible[i].$2, l);
       final badge = Container(
         width: 22,
         height: 22,
@@ -385,7 +398,9 @@ class _SectionListState extends State<_SectionList> {
           color: selected ? c.accent : (done ? c.accentSoft : Colors.transparent),
           border: Border.all(color: selected || done ? c.accent : c.line, width: 1.5),
         ),
-        child: done && !selected
+        child: extra
+            ? Icon(Icons.folder_open, size: 13, color: selected ? c.onAccent : c.muted)
+            : done && !selected
             ? Icon(Icons.check, size: 13, color: c.accent)
             : Text('${i + 1}',
                 style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: selected ? c.onAccent : c.muted)),
@@ -415,17 +430,18 @@ class _SectionListState extends State<_SectionList> {
       );
     }
 
+    final count = visible.length + (widget.materialsLabel != null ? 1 : 0);
     if (horizontal) {
       return SizedBox(
         height: 46,
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: Row(children: [for (var i = 0; i < visible.length; i++) item(i)]),
+          child: Row(children: [for (var i = 0; i < count; i++) item(i)]),
         ),
       );
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      for (var i = 0; i < visible.length; i++) item(i),
+      for (var i = 0; i < count; i++) item(i),
     ]);
   }
 }
@@ -491,29 +507,58 @@ class _SectionPanel extends StatelessWidget {
   }
 }
 
-class _Handouts extends StatelessWidget {
+/// "Additional materials": the lesson's PDF and Word files (practice sheets
+/// the tutor can open during class, or students can use for extra practice).
+/// The tutor adds files in the Tutor area (lesson editor).
+class _MaterialsPanel extends StatelessWidget {
   final List<Handout> handouts;
-  const _Handouts(this.handouts);
+  final bool hasPrev;
+  final VoidCallback onPrev;
+  const _MaterialsPanel({required this.handouts, required this.hasPrev, required this.onPrev});
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final c = context.c;
+    final phone = Breakpoints.isPhone(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(l.handouts, style: const TextStyle(fontWeight: FontWeight.w700)),
-      const SizedBox(height: 8),
-      for (final h in handouts)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Panel(
-            padding: const EdgeInsets.all(12),
-            onTap: () => openHandout(h),
-            child: Row(children: [
-              Icon(h.isPdf ? Icons.picture_as_pdf_outlined : Icons.description_outlined, color: context.c.accent),
-              const SizedBox(width: 10),
-              Expanded(child: Text(h.title, style: const TextStyle(fontWeight: FontWeight.w600))),
-              Icon(Icons.open_in_new, size: 16, color: context.c.muted),
-            ]),
-          ),
+      Panel(
+        padding: EdgeInsets.all(phone ? 18 : 28),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Icon(Icons.folder_open, color: c.accent),
+            const SizedBox(width: 10),
+            Expanded(child: Text(l.additionalMaterials, style: Theme.of(context).textTheme.titleLarge)),
+          ]),
+          const SizedBox(height: 6),
+          Text(handouts.isEmpty ? l.noAdditionalMaterials : l.additionalMaterialsHelp, style: TextStyle(color: c.muted)),
+          const SizedBox(height: 16),
+          for (final h in handouts)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Panel(
+                padding: const EdgeInsets.all(14),
+                onTap: () => openHandout(h, webAppUrl: context.read<AppConfig>().webAppUrl),
+                child: Row(children: [
+                  Icon(h.isPdf ? Icons.picture_as_pdf_outlined : Icons.description_outlined, color: c.accent, size: 28),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(h.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                      Text(h.isPdf ? 'PDF' : 'Word', style: TextStyle(color: c.muted, fontSize: 12.5)),
+                    ]),
+                  ),
+                  Icon(Icons.open_in_new, size: 18, color: c.muted),
+                ]),
+              ),
+            ),
+        ]),
+      ),
+      const SizedBox(height: 16),
+      if (hasPrev)
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(onPressed: onPrev, child: Text('← ${l.previous}')),
         ),
     ]);
   }
@@ -523,8 +568,12 @@ class _Handouts extends StatelessWidget {
 /// Word files open in Microsoft's free online viewer (read-only, no
 /// download button needed, no conversion server to pay for). Data-URL files
 /// from demo mode open directly.
-Future<void> openHandout(Handout h) async {
+Future<void> openHandout(Handout h, {String webAppUrl = ''}) async {
   var url = h.url;
+  // Starter materials are shipped with the web app ("materials/....pdf").
+  if (!url.startsWith('http') && !url.startsWith('data:')) {
+    url = kIsWeb || webAppUrl.isEmpty ? Uri.base.resolve(url).toString() : Uri.parse(webAppUrl).resolve(url).toString();
+  }
   if (h.isWord && url.startsWith('http')) {
     url = 'https://view.officeapps.live.com/op/view.aspx?src=${Uri.encodeComponent(url)}';
   }

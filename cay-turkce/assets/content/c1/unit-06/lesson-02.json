@@ -451,5 +451,19 @@
     "en": "Write the opening paragraph of a speech for a school or company event, using at least five formulas from this lesson."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u06-l02-grammar.pdf",
+   "fileName": "c1-u06-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u06-l02-reading.pdf",
+   "fileName": "c1-u06-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

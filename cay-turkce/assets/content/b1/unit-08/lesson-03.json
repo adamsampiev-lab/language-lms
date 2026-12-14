@@ -478,5 +478,19 @@
     "en": "Congratulations on finishing B1! Record yourself telling your life story (3 minutes) and listen to it. Note three things you're proud of."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u08-l03-grammar.pdf",
+   "fileName": "b1-u08-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u08-l03-reading.pdf",
+   "fileName": "b1-u08-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

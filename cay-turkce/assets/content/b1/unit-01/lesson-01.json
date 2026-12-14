@@ -590,5 +590,19 @@
     "en": "Listen to a neighbour, colleague or friend this week and write three 'news items' from your life for Nar Postası (one sentence each)."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u01-l01-grammar.pdf",
+   "fileName": "b1-u01-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u01-l01-reading.pdf",
+   "fileName": "b1-u01-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

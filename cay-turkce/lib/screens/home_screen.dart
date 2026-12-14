@@ -17,6 +17,7 @@ import '../utils/localized.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/brand_mark.dart';
 import '../widgets/common.dart';
+import 'grammar_screen.dart';
 import 'contact_enrol.dart';
 import 'join_screen.dart';
 
@@ -57,6 +58,8 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 20),
               const JoinCodeBox(),
             ],
+            const SizedBox(height: 28),
+            const _GrammarCard(),
             const SizedBox(height: 36),
             Row(children: [
               Expanded(child: Text(l.chooseLevel, style: Theme.of(context).textTheme.headlineSmall)),
@@ -327,6 +330,46 @@ class _AngleClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(_AngleClipper old) => old.rtl != rtl;
+}
+
+/// Home entry to the Grammar tab: every grammar topic, every level.
+class _GrammarCard extends StatelessWidget {
+  const _GrammarCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final cfg = context.read<AppConfig>();
+    final c = context.c;
+    final repo = context.watch<ContentRepository>();
+    final levels = [for (final lv in cfg.levels) if (repo.unitsOfLevel(lv.id).isNotEmpty) lv.id];
+    return Panel(
+      borderColor: c.accent,
+      onTap: () => context.go('/grammar'),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      child: Row(children: [
+        Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(color: c.accent, borderRadius: BorderRadius.circular(12)),
+          child: Icon(Icons.menu_book_rounded, color: c.onAccent, size: 28),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.grammarTab, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 2),
+            Text(l.grammarTabSubtitle, style: TextStyle(color: c.muted)),
+            if (levels.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Wrap(spacing: 6, runSpacing: 6, children: [for (final id in levels) LevelBadge(id)]),
+            ],
+          ]),
+        ),
+        Icon(Icons.arrow_forward, color: c.accent),
+      ]),
+    );
+  }
 }
 
 class _LevelCard extends StatelessWidget {

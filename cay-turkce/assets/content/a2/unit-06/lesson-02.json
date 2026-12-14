@@ -666,5 +666,19 @@
     "en": "Ask three people 'Seni ne mutlu eder?' in Turkish or your language. Write their answers in Turkish."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u06-l02-grammar.pdf",
+   "fileName": "a2-u06-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u06-l02-reading.pdf",
+   "fileName": "a2-u06-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -600,5 +600,19 @@
     "en": "Ask a Turkish friend or search online: At what age do children in Türkiye start school, and how many years of school are compulsory? Write three sentences."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u03-l02-grammar.pdf",
+   "fileName": "b1-u03-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u03-l02-reading.pdf",
+   "fileName": "b1-u03-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -522,5 +522,19 @@
     "en": "Donate or swap one book this week, or borrow a Turkish book from a library. Write two sentences about it."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u03-l03-grammar.pdf",
+   "fileName": "b1-u03-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u03-l03-reading.pdf",
+   "fileName": "b1-u03-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

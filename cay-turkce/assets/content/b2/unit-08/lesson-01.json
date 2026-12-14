@@ -539,5 +539,19 @@
     "en": "Learn to make Turkish coffee (a video or with a friend). Write the steps in five sentences."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u08-l01-grammar.pdf",
+   "fileName": "b2-u08-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u08-l01-reading.pdf",
+   "fileName": "b2-u08-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -461,5 +461,19 @@
     "en": "Choose a plant in your kitchen or garden. Research how it survives and write six sentences with purpose clauses."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u04-l02-grammar.pdf",
+   "fileName": "c1-u04-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u04-l02-reading.pdf",
+   "fileName": "c1-u04-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -594,5 +594,19 @@
     "en": "Ask an older person in your life one question about life. Write their answer as reported speech."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u05-l03-grammar.pdf",
+   "fileName": "b2-u05-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u05-l03-reading.pdf",
+   "fileName": "b2-u05-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -616,5 +616,19 @@
     "en": "Look up one exchange or scholarship programme for Türkiye (e.g. Türkiye Bursları). Write down three conditions for applying."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u01-l03-grammar.pdf",
+   "fileName": "b2-u01-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u01-l03-reading.pdf",
+   "fileName": "b2-u01-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

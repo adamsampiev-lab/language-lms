@@ -988,7 +988,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importStarterHelp =>
-      'Copies the lessons that come with the app into the database. Lessons already there are kept.';
+      'Copies the lessons that come with the app into the database. Lessons already there are kept; new starter practice PDFs (Additional materials) are added to them.';
 
   @override
   String importDone(int count) {
@@ -1191,4 +1191,101 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tutorRemoved => 'Tutor removed';
+
+  @override
+  String get addPoint => 'Add grammar point';
+
+  @override
+  String get pointHeading => 'Heading (e.g. \"var / yok\")';
+
+  @override
+  String get examplesLabel => 'Examples';
+
+  @override
+  String get addExample => 'Add example';
+
+  @override
+  String get tableField =>
+      'Table (optional): one row per line, cells separated by |';
+
+  @override
+  String get tableHint => 'word | + ending | meaning';
+
+  @override
+  String get taskLabel => 'Task for the student';
+
+  @override
+  String get addTurn => 'Add a line to answer';
+
+  @override
+  String get numbersField => 'Numbers: one per line, e.g. 5 = beş';
+
+  @override
+  String get noteLabel => 'Note';
+
+  @override
+  String get pairsField => 'Pairs to match: one per line, left = right';
+
+  @override
+  String get pairsHint => 'Bu ne? = Bu bir simit.';
+
+  @override
+  String get pasteList => 'Paste a list';
+
+  @override
+  String get pasteListHelp =>
+      'One per line: word = meaning (a tab also works). They are added after the existing rows.';
+
+  @override
+  String pasteListAdded(int count) {
+    return '$count rows added';
+  }
+
+  @override
+  String get addLabel => 'Add';
+
+  @override
+  String get advancedJsonDev => 'Advanced (for developers): edit as code';
+
+  @override
+  String get additionalMaterials => 'Additional materials';
+
+  @override
+  String get additionalMaterialsHelp =>
+      'Extra practice sheets for this lesson. Tap one to open it.';
+
+  @override
+  String get noAdditionalMaterials => 'No extra materials for this lesson yet.';
+
+  @override
+  String get additionalMaterialsEditorHelp =>
+      'PDF or Word files. They appear in the lesson as the last item, after Homework.';
+
+  @override
+  String get grammarTab => 'Grammar';
+
+  @override
+  String get grammarTabSubtitle => 'All grammar topics, every level';
+
+  @override
+  String get grammarSearch => 'Search grammar (e.g. -da, var, past tense)';
+
+  @override
+  String get allLevels => 'All';
+
+  @override
+  String grammarCount(int count) {
+    return '$count topics';
+  }
+
+  @override
+  String get openLesson => 'Open the lesson';
+
+  @override
+  String fromLesson(String title) {
+    return 'From lesson: $title';
+  }
+
+  @override
+  String get noGrammarFound => 'No grammar topics match your search.';
 }

@@ -697,5 +697,19 @@
     "en": "Check the weather forecast for three Turkish cities. Write one sentence for each: 'Yarın Trabzon'da hava yağmurlu ve serin olacak.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u04-l02-grammar.pdf",
+   "fileName": "a2-u04-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u04-l02-reading.pdf",
+   "fileName": "a2-u04-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

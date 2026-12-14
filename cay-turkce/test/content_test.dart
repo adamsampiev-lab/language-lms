@@ -4,6 +4,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:cay_turkce/screens/tutor/section_editors.dart' show formSectionTypes, splitPairLine;
 import 'package:cay_turkce/sections/section_labels.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -48,5 +49,30 @@ void main() {
       expect(RegExp(r'Yedi\s*İklim|YEDİ|bookPage|01_Input|sayfa_|internal(Source|Ref)', caseSensitive: false).hasMatch(t), isFalse,
           reason: f.path);
     }
+  });
+
+  test('every lesson has its two starter practice PDFs, and the files exist', () {
+    for (final l in lessons.values) {
+      final starter = [for (final h in (l['handouts'] as List? ?? const [])) if (h['starter'] == true) h];
+      expect(starter.length, 2, reason: '${l['id']}: starter materials');
+      for (final h in starter) {
+        expect(File('web${h['url']}').existsSync(), isTrue, reason: 'missing web${h['url']}');
+      }
+    }
+  });
+
+  test('every section type the content uses has a typing form (no JSON needed)', () {
+    for (final l in lessons.values) {
+      for (final s in l['sections'] as List) {
+        expect(formSectionTypes.contains(s['type']), isTrue, reason: '${l['id']}: ${s['type']} has no form');
+      }
+    }
+  });
+
+  test('pasted lines split into two parts', () {
+    expect(splitPairLine('kedi = cat'), ('kedi', 'cat'));
+    expect(splitPairLine('köpek\tdog'), ('köpek', 'dog'));
+    expect(splitPairLine('Bu ne? = Bu bir simit.'), ('Bu ne?', 'Bu bir simit.'));
+    expect(splitPairLine('   '), isNull);
   });
 }

@@ -1,6 +1,7 @@
 {
   "_comment": "Çay & Türkçe (tutor Kadir Yilmaz). Decisions: see DECISIONS.md in the project folder.",
   "appName": "Çay & Türkçe",
+  "webAppUrl": "https://cay-turkce.web.app",
   "tutorName": "Kadir Yilmaz",
   "targetLanguage": {
     "code": "tr",

@@ -628,5 +628,19 @@
     "en": "Cook something from a Turkish recipe this week. Write three sentences: what went well and what went wrong."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u04-l02-grammar.pdf",
+   "fileName": "b2-u04-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u04-l02-reading.pdf",
+   "fileName": "b2-u04-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

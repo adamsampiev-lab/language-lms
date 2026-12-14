@@ -709,5 +709,19 @@
     "en": "Find another Nasreddin Hoca story (in Turkish or English). Prepare to tell it in Turkish in 5–6 sentences next lesson."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u06-l03-grammar.pdf",
+   "fileName": "a2-u06-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u06-l03-reading.pdf",
+   "fileName": "a2-u06-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

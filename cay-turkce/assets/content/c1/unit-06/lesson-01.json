@@ -493,5 +493,19 @@
     "en": "Write a formal reply accepting an invitation to give a talk. Use at least four formal phrases from this lesson."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u06-l01-grammar.pdf",
+   "fileName": "c1-u06-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u06-l01-reading.pdf",
+   "fileName": "c1-u06-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

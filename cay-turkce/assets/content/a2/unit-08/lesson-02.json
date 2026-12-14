@@ -668,5 +668,19 @@
     "en": "Write the life story of someone in your family in 6 sentences. Use -mış for things you only heard about."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u08-l02-grammar.pdf",
+   "fileName": "a2-u08-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u08-l02-reading.pdf",
+   "fileName": "a2-u08-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

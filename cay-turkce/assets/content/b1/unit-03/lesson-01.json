@@ -584,5 +584,19 @@
     "en": "Write a 'keşke' message to a friend about something you missed together (a party, a trip, a dinner)."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u03-l01-grammar.pdf",
+   "fileName": "b1-u03-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u03-l01-reading.pdf",
+   "fileName": "b1-u03-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

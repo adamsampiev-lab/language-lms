@@ -806,5 +806,19 @@
     "en": "Ask an older person in your family about their childhood. Write 5 sentences about what they told you, with -mış: 'Dedem küçükken köyde yaşamış.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u01-l02-grammar.pdf",
+   "fileName": "a2-u01-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u01-l02-reading.pdf",
+   "fileName": "a2-u01-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

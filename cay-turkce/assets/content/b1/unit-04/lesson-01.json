@@ -601,5 +601,19 @@
     "en": "Write down five things you can do in Turkish now that you couldn't do when you started."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u04-l01-grammar.pdf",
+   "fileName": "b1-u04-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u04-l01-reading.pdf",
+   "fileName": "b1-u04-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

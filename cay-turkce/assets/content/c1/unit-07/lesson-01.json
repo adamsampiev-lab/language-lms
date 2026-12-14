@@ -516,5 +516,19 @@
     "en": "Find a statistic in a Turkish news story. Rewrite it in three sentences, using percentage, fraction and increase / decrease language."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u07-l01-grammar.pdf",
+   "fileName": "c1-u07-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u07-l01-reading.pdf",
+   "fileName": "c1-u07-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

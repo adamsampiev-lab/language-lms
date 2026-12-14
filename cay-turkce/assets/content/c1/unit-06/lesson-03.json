@@ -453,5 +453,19 @@
     "en": "Write the abstract for a presentation you might give. Include aim, method, findings and conclusion in five or six sentences."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u06-l03-grammar.pdf",
+   "fileName": "c1-u06-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u06-l03-reading.pdf",
+   "fileName": "c1-u06-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

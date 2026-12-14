@@ -701,5 +701,19 @@
     "en": "Find out which three houseplants are poisonous for cats or dogs. Write them in Turkish: '… kediler için zehirli.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u07-l03-grammar.pdf",
+   "fileName": "a2-u07-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u07-l03-reading.pdf",
+   "fileName": "a2-u07-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

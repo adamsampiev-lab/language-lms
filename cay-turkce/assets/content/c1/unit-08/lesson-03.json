@@ -475,5 +475,19 @@
     "en": "Observe a stranger on a bus or in a café and describe your impression in five cautious sentences. Then write one sentence about how you may be wrong."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u08-l03-grammar.pdf",
+   "fileName": "c1-u08-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u08-l03-reading.pdf",
+   "fileName": "c1-u08-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

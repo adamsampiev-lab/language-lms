@@ -528,5 +528,19 @@
     "en": "Choose a person from your own life. Write a six-sentence portrait with three character adjectives."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u08-l01-grammar.pdf",
+   "fileName": "c1-u08-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u08-l01-reading.pdf",
+   "fileName": "c1-u08-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

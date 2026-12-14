@@ -725,5 +725,19 @@
     "en": "Draw a simple map of your way to work or school. Write 4 sentences: 'Evden … kadar yürüyorum. … sonra …'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u02-l03-grammar.pdf",
+   "fileName": "a2-u02-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u02-l03-reading.pdf",
+   "fileName": "a2-u02-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -725,5 +725,19 @@
     "en": "Cook a simple Turkish dish at home (or watch a video recipe). Write down 5 instructions you heard or used, in the -In / -yIn form."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u04-l03-grammar.pdf",
+   "fileName": "a2-u04-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u04-l03-reading.pdf",
+   "fileName": "a2-u04-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

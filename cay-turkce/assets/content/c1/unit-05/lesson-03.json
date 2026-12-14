@@ -450,5 +450,19 @@
     "en": "Create a timeline of your own life with five events. Write each event in a sentence with a time clause."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u05-l03-grammar.pdf",
+   "fileName": "c1-u05-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u05-l03-reading.pdf",
+   "fileName": "c1-u05-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -513,5 +513,19 @@
     "en": "Try one new study method this week (flashcards, mind maps, reading aloud). Write three sentences about how it went."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u07-l01-grammar.pdf",
+   "fileName": "b2-u07-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u07-l01-reading.pdf",
+   "fileName": "b2-u07-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

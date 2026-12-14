@@ -539,5 +539,19 @@
     "en": "Find a sports news article in Turkish. Underline all the formal verb forms (-mAktA, -dığı bildirildi). Rewrite two sentences in everyday language."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u01-l01-grammar.pdf",
+   "fileName": "c1-u01-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u01-l01-reading.pdf",
+   "fileName": "c1-u01-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -213,10 +213,12 @@ class _LessonEditorScreenState extends State<LessonEditorScreen> {
             ),
             const SizedBox(height: 16),
 
-            // ---------------- handouts
+            // ---------------- additional materials (handouts)
             Panel(
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(l.handouts, style: Theme.of(context).textTheme.titleLarge),
+                Text(l.additionalMaterials, style: Theme.of(context).textTheme.titleLarge),
+                const SizedBox(height: 4),
+                Text(l.additionalMaterialsEditorHelp, style: TextStyle(color: context.c.muted)),
                 const SizedBox(height: 10),
                 for (var i = 0; i < _handouts.length; i++)
                   Padding(

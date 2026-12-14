@@ -671,5 +671,19 @@
     "en": "Take photos of 5 things at home. Label each one in Turkish: 'Bu …'. Ask your tutor about one word you don't know: '… Türkçe ne?'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a1-u01-l01-grammar.pdf",
+   "fileName": "a1-u01-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a1-u01-l01-reading.pdf",
+   "fileName": "a1-u01-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -540,5 +540,19 @@
     "en": "Find out how many people live in villages and in cities in Türkiye today. Write two sentences about it."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u05-l01-grammar.pdf",
+   "fileName": "b2-u05-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u05-l01-reading.pdf",
+   "fileName": "b2-u05-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

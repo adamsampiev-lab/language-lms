@@ -471,5 +471,19 @@
     "en": "Find a Turkish poem or lyric you like. Underline each simile and metaphor and write a short note on what they express."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u03-l03-grammar.pdf",
+   "fileName": "c1-u03-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u03-l03-reading.pdf",
+   "fileName": "c1-u03-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

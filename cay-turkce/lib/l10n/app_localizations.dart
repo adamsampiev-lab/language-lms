@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1835,7 +1832,7 @@ abstract class AppLocalizations {
   /// No description provided for @importStarterHelp.
   ///
   /// In en, this message translates to:
-  /// **'Copies the lessons that come with the app into the database. Lessons already there are kept.'**
+  /// **'Copies the lessons that come with the app into the database. Lessons already there are kept; new starter practice PDFs (Additional materials) are added to them.'**
   String get importStarterHelp;
 
   /// No description provided for @importDone.
@@ -2173,6 +2170,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tutor removed'**
   String get tutorRemoved;
+
+  /// No description provided for @addPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add grammar point'**
+  String get addPoint;
+
+  /// No description provided for @pointHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Heading (e.g. \"var / yok\")'**
+  String get pointHeading;
+
+  /// No description provided for @examplesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples'**
+  String get examplesLabel;
+
+  /// No description provided for @addExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Add example'**
+  String get addExample;
+
+  /// No description provided for @tableField.
+  ///
+  /// In en, this message translates to:
+  /// **'Table (optional): one row per line, cells separated by |'**
+  String get tableField;
+
+  /// No description provided for @tableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'word | + ending | meaning'**
+  String get tableHint;
+
+  /// No description provided for @taskLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task for the student'**
+  String get taskLabel;
+
+  /// No description provided for @addTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a line to answer'**
+  String get addTurn;
+
+  /// No description provided for @numbersField.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers: one per line, e.g. 5 = beş'**
+  String get numbersField;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get noteLabel;
+
+  /// No description provided for @pairsField.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairs to match: one per line, left = right'**
+  String get pairsField;
+
+  /// No description provided for @pairsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bu ne? = Bu bir simit.'**
+  String get pairsHint;
+
+  /// No description provided for @pasteList.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a list'**
+  String get pasteList;
+
+  /// No description provided for @pasteListHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One per line: word = meaning (a tab also works). They are added after the existing rows.'**
+  String get pasteListHelp;
+
+  /// No description provided for @pasteListAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rows added'**
+  String pasteListAdded(int count);
+
+  /// No description provided for @addLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addLabel;
+
+  /// No description provided for @advancedJsonDev.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced (for developers): edit as code'**
+  String get advancedJsonDev;
+
+  /// No description provided for @additionalMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional materials'**
+  String get additionalMaterials;
+
+  /// No description provided for @additionalMaterialsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra practice sheets for this lesson. Tap one to open it.'**
+  String get additionalMaterialsHelp;
+
+  /// No description provided for @noAdditionalMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'No extra materials for this lesson yet.'**
+  String get noAdditionalMaterials;
+
+  /// No description provided for @additionalMaterialsEditorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF or Word files. They appear in the lesson as the last item, after Homework.'**
+  String get additionalMaterialsEditorHelp;
+
+  /// No description provided for @grammarTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar'**
+  String get grammarTab;
+
+  /// No description provided for @grammarTabSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All grammar topics, every level'**
+  String get grammarTabSubtitle;
+
+  /// No description provided for @grammarSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search grammar (e.g. -da, var, past tense)'**
+  String get grammarSearch;
+
+  /// No description provided for @allLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allLevels;
+
+  /// No description provided for @grammarCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} topics'**
+  String grammarCount(int count);
+
+  /// No description provided for @openLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the lesson'**
+  String get openLesson;
+
+  /// No description provided for @fromLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'From lesson: {title}'**
+  String fromLesson(String title);
+
+  /// No description provided for @noGrammarFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No grammar topics match your search.'**
+  String get noGrammarFound;
 }
 
 class _AppLocalizationsDelegate

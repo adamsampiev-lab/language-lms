@@ -694,5 +694,19 @@
     "en": "Find a sports or hobby course in your city. Write 4 sentences about it in Turkish: what, where, when, how much."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u03-l03-grammar.pdf",
+   "fileName": "a2-u03-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u03-l03-reading.pdf",
+   "fileName": "a2-u03-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -459,5 +459,19 @@
     "en": "Read a short text about the history of an invention. Retell it in six sentences with narrative connectors."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u05-l01-grammar.pdf",
+   "fileName": "c1-u05-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u05-l01-reading.pdf",
+   "fileName": "c1-u05-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

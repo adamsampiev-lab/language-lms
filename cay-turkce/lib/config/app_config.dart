@@ -160,6 +160,11 @@ class ContactConfig {
 
 class AppConfig {
   final String appName;
+
+  /// Address of the web app (e.g. https://cay-turkce.web.app). Phone apps
+  /// use it to open files that ship with the web app, such as the starter
+  /// "Additional materials" PDFs.
+  final String webAppUrl;
   final String tutorName;
 
   /// The language being taught, e.g. "tr". Lesson text in this language is
@@ -232,6 +237,7 @@ class AppConfig {
 
   const AppConfig({
     required this.appName,
+    this.webAppUrl = '',
     required this.tutorName,
     required this.targetLanguageCode,
     required this.targetLanguageName,
@@ -285,6 +291,7 @@ class AppConfig {
     final levelSystem = j['levelSystem'] as Map<String, dynamic>;
     return AppConfig(
       appName: j['appName'] as String,
+      webAppUrl: (j['webAppUrl'] ?? '') as String,
       tutorName: (j['tutorName'] ?? '') as String,
       targetLanguageCode: target['code'] as String,
       targetLanguageName: asLocalizedMap(target['name']),

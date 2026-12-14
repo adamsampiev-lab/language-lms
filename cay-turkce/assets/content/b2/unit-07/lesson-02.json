@@ -472,5 +472,19 @@
     "en": "Read a formal notice (e.g. rules of a library, a flat, or a website's terms). Underline all the condition phrases."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u07-l02-grammar.pdf",
+   "fileName": "b2-u07-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u07-l02-reading.pdf",
+   "fileName": "b2-u07-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

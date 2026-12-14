@@ -488,5 +488,19 @@
     "en": "Watch an animal documentary in Turkish. Write six sentences that compare one animal's behaviour with a human one."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u04-l01-grammar.pdf",
+   "fileName": "c1-u04-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u04-l01-reading.pdf",
+   "fileName": "c1-u04-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

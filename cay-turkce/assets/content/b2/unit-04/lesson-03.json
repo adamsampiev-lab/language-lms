@@ -513,5 +513,19 @@
     "en": "Learn three Turkish food idioms (e.g. 'Ağzının tadını bilmek', 'Yemeden içmeden kesilmek'). Write a sentence with each one."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b2-u04-l03-grammar.pdf",
+   "fileName": "b2-u04-l03-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b2-u04-l03-reading.pdf",
+   "fileName": "b2-u04-l03-reading.pdf",
+   "starter": true
+  }
  ]
 }

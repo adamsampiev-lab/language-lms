@@ -557,5 +557,19 @@
     "en": "Write to someone you haven't talked to for a long time. Then write three sentences in Turkish: when you last met, how you used to keep in touch and when you will meet again."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/b1-u02-l01-grammar.pdf",
+   "fileName": "b1-u02-l01-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/b1-u02-l01-reading.pdf",
+   "fileName": "b1-u02-l01-reading.pdf",
+   "starter": true
+  }
  ]
 }

@@ -630,5 +630,19 @@
     "en": "Check your phone's screen-time report. Write 3 sentences about it in Turkish, e.g. 'En çok … uygulamasını kullanmışım.'"
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/a2-u07-l02-grammar.pdf",
+   "fileName": "a2-u07-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/a2-u07-l02-reading.pdf",
+   "fileName": "a2-u07-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

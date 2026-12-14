@@ -970,7 +970,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get importStarterHelp =>
-      'Uygulamayla gelen dersleri veritabanına kopyalar. Zaten var olan dersler korunur.';
+      'Uygulamayla gelen dersleri veritabanına kopyalar. Zaten var olan dersler korunur; yeni başlangıç alıştırma PDF\'leri (Ek materyaller) bu derslere eklenir.';
 
   @override
   String importDone(int count) {
@@ -1173,4 +1173,104 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tutorRemoved => 'Eğitmenlik kaldırıldı';
+
+  @override
+  String get addPoint => 'Dil bilgisi konusu ekle';
+
+  @override
+  String get pointHeading => 'Başlık (örn. \"var / yok\")';
+
+  @override
+  String get examplesLabel => 'Örnekler';
+
+  @override
+  String get addExample => 'Örnek ekle';
+
+  @override
+  String get tableField =>
+      'Tablo (isteğe bağlı): her satır bir satıra, hücreler | ile ayrılır';
+
+  @override
+  String get tableHint => 'kelime | + ek | anlam';
+
+  @override
+  String get taskLabel => 'Öğrenciye görev';
+
+  @override
+  String get addTurn => 'Cevaplanacak satır ekle';
+
+  @override
+  String get numbersField => 'Sayılar: her satıra bir tane, örn. 5 = beş';
+
+  @override
+  String get noteLabel => 'Not';
+
+  @override
+  String get pairsField =>
+      'Eşleştirilecek çiftler: her satıra bir tane, sol = sağ';
+
+  @override
+  String get pairsHint => 'Bu ne? = Bu bir simit.';
+
+  @override
+  String get pasteList => 'Liste yapıştır';
+
+  @override
+  String get pasteListHelp =>
+      'Her satıra bir tane: kelime = anlam (sekme de olur). Mevcut satırların sonuna eklenir.';
+
+  @override
+  String pasteListAdded(int count) {
+    return '$count satır eklendi';
+  }
+
+  @override
+  String get addLabel => 'Ekle';
+
+  @override
+  String get advancedJsonDev =>
+      'Gelişmiş (geliştiriciler için): kod olarak düzenle';
+
+  @override
+  String get additionalMaterials => 'Ek materyaller';
+
+  @override
+  String get additionalMaterialsHelp =>
+      'Bu ders için ek alıştırma sayfaları. Açmak için dokunun.';
+
+  @override
+  String get noAdditionalMaterials => 'Bu ders için henüz ek materyal yok.';
+
+  @override
+  String get additionalMaterialsEditorHelp =>
+      'PDF veya Word dosyaları. Derste Ödev\'den sonra son madde olarak görünür.';
+
+  @override
+  String get grammarTab => 'Dil bilgisi';
+
+  @override
+  String get grammarTabSubtitle => 'Tüm seviyelerdeki tüm dil bilgisi konuları';
+
+  @override
+  String get grammarSearch =>
+      'Dil bilgisinde ara (örn. -da, var, geçmiş zaman)';
+
+  @override
+  String get allLevels => 'Tümü';
+
+  @override
+  String grammarCount(int count) {
+    return '$count konu';
+  }
+
+  @override
+  String get openLesson => 'Derse git';
+
+  @override
+  String fromLesson(String title) {
+    return 'Ders: $title';
+  }
+
+  @override
+  String get noGrammarFound => 'Aramanızla eşleşen konu yok.';
 }

@@ -442,5 +442,19 @@
     "en": "Find the number of international students in your country (approximate) and write four sentences describing the trend."
    }
   }
+ ],
+ "handouts": [
+  {
+   "title": "Grammar practice",
+   "url": "/materials/c1-u07-l02-grammar.pdf",
+   "fileName": "c1-u07-l02-grammar.pdf",
+   "starter": true
+  },
+  {
+   "title": "Reading practice",
+   "url": "/materials/c1-u07-l02-reading.pdf",
+   "fileName": "c1-u07-l02-reading.pdf",
+   "starter": true
+  }
  ]
 }

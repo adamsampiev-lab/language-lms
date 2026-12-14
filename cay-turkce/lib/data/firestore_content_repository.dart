@@ -193,8 +193,23 @@ class FirestoreContentRepository extends ContentRepository {
     }
     for (final path in (index['lessons'] as List? ?? const [])) {
       final l = Lesson(await read(path as String));
-      if ((await _db.collection('lessons').doc(l.id).get()).exists) continue;
-      await saveLesson(l);
+      final existing = await lesson(l.id);
+      if (existing == null) {
+        await saveLesson(l);
+        n++;
+        continue;
+      }
+      // Lesson already there (maybe edited by the tutor): keep it, but add any
+      // new starter "Additional materials" PDFs it doesn't have yet.
+      final have = {for (final h in existing.data['handouts'] as List? ?? const []) (h as Map)['url']};
+      final missing = [
+        for (final h in l.data['handouts'] as List? ?? const [])
+          if ((h as Map)['starter'] == true && !have.contains(h['url'])) h,
+      ];
+      if (missing.isEmpty) continue;
+      final updated = existing.copy();
+      updated.data['handouts'] = [...missing, ...(existing.data['handouts'] as List? ?? const [])];
+      await saveLesson(updated);
       n++;
     }
     final castPath = index['cast'] as String?;

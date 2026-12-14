@@ -27,6 +27,7 @@ import 'config/app_config.dart';
 import 'data/auth_service.dart';
 import 'data/live_service.dart';
 import 'l10n/app_localizations.dart';
+import 'screens/grammar_screen.dart';
 import 'screens/account/access_screen.dart';
 import 'screens/account/account_screen.dart';
 import 'screens/account/auth_screen.dart';
@@ -149,6 +150,8 @@ GoRouter _buildRouter(AuthService auth) {
     },
     routes: [
       GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
+      GoRoute(path: '/grammar', builder: (_, s) => GrammarScreen(level: s.uri.queryParameters['level'])),
+      GoRoute(path: '/grammar/:id', builder: (_, s) => GrammarTopicScreen(topicId: s.pathParameters['id']!)),
       GoRoute(path: '/level/:id', builder: (_, s) => LevelScreen(levelId: s.pathParameters['id']!)),
       GoRoute(path: '/unit/:id', builder: (_, s) => UnitScreen(unitId: s.pathParameters['id']!)),
       GoRoute(
