@@ -58,8 +58,6 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 20),
               const JoinCodeBox(),
             ],
-            const SizedBox(height: 28),
-            const _GrammarCard(),
             const SizedBox(height: 36),
             Row(children: [
               Expanded(child: Text(l.chooseLevel, style: Theme.of(context).textTheme.headlineSmall)),
@@ -80,6 +78,8 @@ class HomeScreen extends StatelessWidget {
                 ],
               );
             }),
+            const SizedBox(height: 20),
+            const _GrammarCard(),
             const SizedBox(height: 48),
             const ContactSection(),
             const SizedBox(height: 40),

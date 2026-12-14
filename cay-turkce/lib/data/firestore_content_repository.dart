@@ -248,9 +248,16 @@ class FirestoreContentRepository extends ContentRepository {
     var n = 0;
     // Saves below skip the grammar index; it is rebuilt once at the end.
     _batchImport = true;
+    // Units already there keep their content, but get any new starter
+    // lessons (e.g. the alphabet lesson at the start of A1 Unit 1) in the
+    // bundled order; they are merged in after the lessons below.
+    final unitsToMerge = <Unit>[];
     for (final path in (index['units'] as List? ?? const [])) {
       final u = Unit(await read(path as String));
-      if ((await _db.collection('units').doc(u.id).get()).exists) continue;
+      if ((await _db.collection('units').doc(u.id).get()).exists) {
+        unitsToMerge.add(u);
+        continue;
+      }
       await saveUnit(u);
       n++;
     }
@@ -293,6 +300,24 @@ class FirestoreContentRepository extends ContentRepository {
       await _db.doc('settings/cast').set({'json': jsonEncode(c)});
       c.forEach((id, v) => _cast[id] = CastMember(id, v['name'] as String, v['role']));
       n++;
+    }
+    for (final bundled in unitsToMerge) {
+      final existing = unitById(bundled.id);
+      if (existing == null) continue;
+      final have = existing.lessonIds;
+      if (bundled.lessonIds.every(have.contains)) continue;
+      // Bundled order first, then lessons the tutor added.
+      final order = [...bundled.lessonIds, ...have.where((id) => !bundled.lessonIds.contains(id))];
+      final updated = Unit(Map<String, dynamic>.from(existing.data)..['lessons'] = order);
+      await saveUnit(updated);
+      n++;
+      // Number the lessons 1, 2, 3 … in their new order.
+      for (var i = 0; i < order.length; i++) {
+        final l = await lesson(order[i]);
+        if (l == null || l.number == i + 1) continue;
+        final c = l.copy()..data['lesson'] = i + 1;
+        await saveLesson(c);
+      }
     }
     _batchImport = false;
     await rebuildGrammarIndex();

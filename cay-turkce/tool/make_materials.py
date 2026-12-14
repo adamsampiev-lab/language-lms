@@ -435,6 +435,61 @@ def answer_key(story, key, note):
     story.append(Paragraph(note, S['small']))
 
 
+# ------------------------------------------------- alphabet lesson PDF
+# The alphabet lesson has no sentences to build the usual grammar sheet
+# from, so it gets its own: letters, missing letters, capitals, vowels.
+
+def alphabet_pdf(L, level_name, path, rnd):
+    story = []
+    header(story, 'Grammar practice', L, level_name)
+    points = grammar_points(L)
+    story.append(Paragraph('The Turkish alphabet', S['h2']))
+    if points and points[0].get('table'):
+        story.append(grid([[r[0], r[1], r[3]] for r in points[0]['table']]))
+    for p in points[1:]:
+        part = [Paragraph(esc(tx(p.get('heading'))), S['h3']), Paragraph(esc(tx(p.get('explanation'))), S['body'])]
+        story.append(KeepTogether(part))
+    key = []
+
+    words_ = [('ç', '_ay', 'tea'), ('ı', 'k_z', 'girl'), ('ö', 'g_z', 'eye'), ('ş', '_eker', 'sugar'),
+              ('ğ', 'da_', 'mountain'), ('c', '_ami', 'mosque'), ('ü', '_züm', 'grapes'), ('i', '_ki', 'two'),
+              ('ş', 'te_ekkürler', 'thanks'), ('ı', 'hay_r', 'no')]
+    story.append(Paragraph('A. Write the missing letter', S['h2']))
+    story.append(Paragraph('Use the letters in the box. / Eksik harfi yazın.', S['inst']))
+    story.append(word_bank(['c', 'ç', 'ğ', 'ı', 'i', 'ö', 'ş', 'ü']))
+    for i, (_, w, en) in enumerate(words_, 1):
+        story.append(Paragraph(f'{i}. {esc(w.replace("_", " ___ "))}   <font color="#6B6360">({esc(en)})</font>', S['item']))
+    key.append(('A', [a for a, _, _ in words_]))
+
+    pairs = ['İ', 'ı', 'Ş', 'ç', 'Ğ', 'ö', 'Ü', 'I']
+    other = {'İ': 'i', 'ı': 'I', 'Ş': 'ş', 'ç': 'Ç', 'Ğ': 'ğ', 'ö': 'Ö', 'Ü': 'ü', 'I': 'ı'}
+    story.append(Paragraph('B. Capital or small?', S['h2']))
+    story.append(Paragraph('Write the other form of each letter. Careful with the dots! / Büyük ya da küçük harfini yazın.', S['inst']))
+    story.append(Paragraph('   '.join(f'{i}. {esc(x)} → ____' for i, x in enumerate(pairs, 1)), S['item']))
+    key.append(('B', [other[x] for x in pairs]))
+
+    vow = [('çay', 'back'), ('kedi', 'front'), ('okul', 'back'), ('göz', 'front'), ('kız', 'back'),
+           ('üzüm', 'front'), ('su', 'back'), ('şeker', 'front')]
+    story.append(Paragraph('C. Back or front vowel?', S['h2']))
+    story.append(Paragraph('Look at the last vowel of each word. Back: a ı o u. Front: e i ö ü. / Son ünlü kalın mı, ince mi?', S['inst']))
+    for i, (w, _) in enumerate(vow, 1):
+        story.append(Paragraph(f'{i}. {esc(w)}  →  back / front', S['item']))
+    key.append(('C', [v for _, v in vow]))
+
+    spell = ['çay', 'şeker', 'dağ', 'İstanbul']
+    names = {'çay': 'çe, a, ye', 'şeker': 'şe, e, ke, e, re', 'dağ': 'de, a, yumuşak ge',
+             'İstanbul': 'i, se, te, a, ne, be, u, le'}
+    part = [Paragraph('D. Spell it', S['h2']),
+            Paragraph('Write the letter names, then say them aloud. Last: spell your own name. / Harf harf yazın.', S['inst'])]
+    for i, w in enumerate(spell + ['your name'], 1):
+        part.append(Paragraph(f'{i}. {esc(w)}:  ' + '_' * 50, S['item']))
+    story.append(KeepTogether(part))
+    key.append(('D', [names[w] for w in spell] + ['answers will vary']))
+
+    answer_key(story, key, 'Letter names: a, be, ce, çe, de, e, fe, ge, yumuşak ge, he, ı, i, je, ke, le, me, ne, o, ö, pe, re, se, şe, te, u, ü, ve, ye, ze.')
+    build(path, 'Grammar practice', L['id'], story)
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -450,7 +505,8 @@ def main():
         rnd = random.Random(L['id'])  # same lesson → same exercises every run
         lid = L['id']
         g, r = f'{lid}-grammar.pdf', f'{lid}-reading.pdf'
-        grammar_pdf(L, level_names.get(L['level'], ''), os.path.join(OUT, g), rnd)
+        make = alphabet_pdf if L.get('worksheet') == 'alphabet' else grammar_pdf
+        make(L, level_names.get(L['level'], ''), os.path.join(OUT, g), rnd)
         reading_pdf(L, level_names.get(L['level'], ''), os.path.join(OUT, r), rnd, cast)
         starter = [
             {'title': 'Grammar practice', 'url': f'/materials/{g}', 'fileName': g, 'starter': True},
@@ -458,7 +514,8 @@ def main():
         ]
         own = [h for h in L.get('handouts', []) if not h.get('starter')]
         L['handouts'] = starter + own
-        json.dump(L, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        json.dump(L, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+        open(p, 'a', encoding='utf-8').write('\n')
         n += 1
     print(f'{n} lessons, {2 * n} PDFs in web/materials')
 

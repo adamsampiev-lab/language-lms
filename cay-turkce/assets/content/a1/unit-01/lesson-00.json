@@ -1,0 +1,909 @@
+{
+  "id": "a1-u01-l00",
+  "level": "A1",
+  "unit": 1,
+  "lesson": 1,
+  "title": {
+    "tr": "Türk alfabesi",
+    "en": "The Turkish alphabet"
+  },
+  "grammarFocus": [
+    "the 29 letters",
+    "ç, ğ, ı, ö, ş, ü",
+    "c, j and the two i's",
+    "front and back vowels"
+  ],
+  "estimatedMinutes": 45,
+  "worksheet": "alphabet",
+  "sections": [
+    {
+      "type": "warmup",
+      "title": {
+        "en": "Warm-up"
+      },
+      "prompts": [
+        {
+          "en": "Which Turkish words do you already know? Try to write one down."
+        },
+        {
+          "en": "Look at these letters: ç ğ ı ö ş ü. Have you seen any of them before? Where?"
+        }
+      ],
+      "liveNote": {
+        "en": "Tutor: 2–3 minutes. Write the student's Turkish words on the screen and point out any special letters."
+      }
+    },
+    {
+      "type": "vocabulary",
+      "title": {
+        "en": "Words for this lesson"
+      },
+      "items": [
+        {
+          "tr": "alfabe",
+          "en": "alphabet"
+        },
+        {
+          "tr": "harf",
+          "en": "letter"
+        },
+        {
+          "tr": "ses",
+          "en": "sound"
+        },
+        {
+          "tr": "kelime",
+          "en": "word"
+        },
+        {
+          "tr": "Nasıl yazılır?",
+          "en": "How is it written? / How do you spell it?"
+        },
+        {
+          "tr": "Tekrar, lütfen.",
+          "en": "Again, please."
+        },
+        {
+          "tr": "çay",
+          "en": "tea"
+        },
+        {
+          "tr": "şeker",
+          "en": "sugar"
+        },
+        {
+          "tr": "dağ",
+          "en": "mountain"
+        },
+        {
+          "tr": "kız",
+          "en": "girl"
+        },
+        {
+          "tr": "iki",
+          "en": "two"
+        },
+        {
+          "tr": "göz",
+          "en": "eye"
+        },
+        {
+          "tr": "üzüm",
+          "en": "grapes"
+        },
+        {
+          "tr": "cami",
+          "en": "mosque"
+        },
+        {
+          "tr": "su",
+          "en": "water"
+        },
+        {
+          "tr": "ev",
+          "en": "house"
+        },
+        {
+          "tr": "teşekkürler",
+          "en": "thanks"
+        },
+        {
+          "tr": "tamam",
+          "en": "OK"
+        }
+      ]
+    },
+    {
+      "type": "grammar",
+      "title": {
+        "en": "The Turkish alphabet"
+      },
+      "points": [
+        {
+          "heading": {
+            "en": "29 letters, one sound each"
+          },
+          "explanation": {
+            "en": "Turkish has 29 letters. Each letter always has the same sound, and every letter is pronounced: there are no silent letters (except ğ). If you can read the alphabet, you can read any Turkish word aloud. There is no q, w or x."
+          },
+          "table": [
+            [
+              "Letter",
+              "Name",
+              "Sounds like",
+              "Example"
+            ],
+            [
+              "A a",
+              "a",
+              "a in 'father'",
+              "araba (car)"
+            ],
+            [
+              "B b",
+              "be",
+              "b",
+              "bir (one)"
+            ],
+            [
+              "C c",
+              "ce",
+              "j in 'jam'",
+              "cami (mosque)"
+            ],
+            [
+              "Ç ç",
+              "çe",
+              "ch in 'chair'",
+              "çay (tea)"
+            ],
+            [
+              "D d",
+              "de",
+              "d",
+              "dört (four)"
+            ],
+            [
+              "E e",
+              "e",
+              "e in 'pen'",
+              "ev (house)"
+            ],
+            [
+              "F f",
+              "fe",
+              "f",
+              "fincan (cup)"
+            ],
+            [
+              "G g",
+              "ge",
+              "g in 'go'",
+              "gün (day)"
+            ],
+            [
+              "Ğ ğ",
+              "yumuşak ge",
+              "silent: makes the vowel before it longer",
+              "dağ (mountain)"
+            ],
+            [
+              "H h",
+              "he",
+              "h in 'hat'",
+              "hayır (no)"
+            ],
+            [
+              "I ı",
+              "ı",
+              "like the a in 'about' (no dot!)",
+              "kız (girl)"
+            ],
+            [
+              "İ i",
+              "i",
+              "ee in 'see'",
+              "iki (two)"
+            ],
+            [
+              "J j",
+              "je",
+              "s in 'pleasure'",
+              "jeton (token)"
+            ],
+            [
+              "K k",
+              "ke",
+              "k",
+              "kedi (cat)"
+            ],
+            [
+              "L l",
+              "le",
+              "l",
+              "limon (lemon)"
+            ],
+            [
+              "M m",
+              "me",
+              "m",
+              "masa (table)"
+            ],
+            [
+              "N n",
+              "ne",
+              "n",
+              "ne (what)"
+            ],
+            [
+              "O o",
+              "o",
+              "o in 'not'",
+              "okul (school)"
+            ],
+            [
+              "Ö ö",
+              "ö",
+              "like German ö / French 'eu'",
+              "göz (eye)"
+            ],
+            [
+              "P p",
+              "pe",
+              "p",
+              "peynir (cheese)"
+            ],
+            [
+              "R r",
+              "re",
+              "a short rolled r",
+              "renk (colour)"
+            ],
+            [
+              "S s",
+              "se",
+              "s in 'sun'",
+              "su (water)"
+            ],
+            [
+              "Ş ş",
+              "şe",
+              "sh in 'shop'",
+              "şeker (sugar)"
+            ],
+            [
+              "T t",
+              "te",
+              "t",
+              "tuz (salt)"
+            ],
+            [
+              "U u",
+              "u",
+              "oo in 'book'",
+              "un (flour)"
+            ],
+            [
+              "Ü ü",
+              "ü",
+              "like German ü / French 'u'",
+              "üzüm (grapes)"
+            ],
+            [
+              "V v",
+              "ve",
+              "v (softer, close to w)",
+              "var (there is)"
+            ],
+            [
+              "Y y",
+              "ye",
+              "y in 'yes'",
+              "yok (there isn't)"
+            ],
+            [
+              "Z z",
+              "ze",
+              "z",
+              "zeytin (olive)"
+            ]
+          ],
+          "examples": [
+            {
+              "tr": "çay",
+              "en": "ç-a-y: three letters, three sounds"
+            },
+            {
+              "tr": "şeker",
+              "en": "ş-e-k-e-r"
+            }
+          ]
+        },
+        {
+          "heading": {
+            "en": "Six letters English doesn't have"
+          },
+          "explanation": {
+            "en": "ç = ch, ş = sh, ğ = silent (it lengthens the vowel before it), ı = a short 'uh' without a dot, ö and ü = rounded vowels like German ö and ü."
+          },
+          "table": [
+            [
+              "Letter",
+              "Sounds like",
+              "Example"
+            ],
+            [
+              "ç",
+              "ch",
+              "çay (tea)"
+            ],
+            [
+              "ş",
+              "sh",
+              "şeker (sugar)"
+            ],
+            [
+              "ğ",
+              "longer vowel",
+              "dağ (mountain)"
+            ],
+            [
+              "ı",
+              "'uh'",
+              "kız (girl)"
+            ],
+            [
+              "ö",
+              "German ö",
+              "göz (eye)"
+            ],
+            [
+              "ü",
+              "German ü",
+              "üzüm (grapes)"
+            ]
+          ],
+          "examples": [
+            {
+              "tr": "Çay, şekersiz.",
+              "en": "Tea, without sugar."
+            },
+            {
+              "tr": "Dağ çok güzel.",
+              "en": "The mountain is very beautiful."
+            }
+          ]
+        },
+        {
+          "heading": {
+            "en": "Careful: c, j and the two i's"
+          },
+          "explanation": {
+            "en": "c sounds like English j (cami = 'jah-mee'). j sounds like the s in 'pleasure'. Turkish has two different i's: i with a dot (İ i) and ı without a dot (I ı). The dot stays on the capital letter too: İstanbul, but Isparta."
+          },
+          "examples": [
+            {
+              "tr": "cami",
+              "en": "mosque (say 'jah-mee')"
+            },
+            {
+              "tr": "İstanbul",
+              "en": "capital İ keeps its dot"
+            },
+            {
+              "tr": "Isparta",
+              "en": "a city: capital I without a dot"
+            }
+          ]
+        },
+        {
+          "heading": {
+            "en": "Front and back vowels"
+          },
+          "explanation": {
+            "en": "Turkish has 8 vowels. Back vowels: a, ı, o, u. Front vowels: e, i, ö, ü. This matters a lot: endings change their vowel to match the last vowel of the word (vowel harmony). You will see it in the next lesson with mi / mı / mu / mü."
+          },
+          "table": [
+            [
+              "",
+              "Unrounded",
+              "Rounded"
+            ],
+            [
+              "Back",
+              "a  ı",
+              "o  u"
+            ],
+            [
+              "Front",
+              "e  i",
+              "ö  ü"
+            ]
+          ],
+          "examples": [
+            {
+              "tr": "çay mı?",
+              "en": "a → mı (back)"
+            },
+            {
+              "tr": "kedi mi?",
+              "en": "i → mi (front)"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "tr": "{ç}ay",
+          "en": "tea",
+          "wrong": [
+            "c",
+            "s"
+          ]
+        },
+        {
+          "tr": "{ş}eker",
+          "en": "sugar",
+          "wrong": [
+            "s",
+            "ç"
+          ]
+        },
+        {
+          "tr": "k{ı}z",
+          "en": "girl",
+          "wrong": [
+            "i",
+            "u"
+          ]
+        },
+        {
+          "tr": "{i}ki",
+          "en": "two",
+          "wrong": [
+            "ı",
+            "ü"
+          ]
+        },
+        {
+          "tr": "g{ö}z",
+          "en": "eye",
+          "wrong": [
+            "o",
+            "ü"
+          ]
+        },
+        {
+          "tr": "{ü}züm",
+          "en": "grapes",
+          "wrong": [
+            "u",
+            "ö"
+          ]
+        },
+        {
+          "tr": "da{ğ}",
+          "en": "mountain",
+          "wrong": [
+            "g",
+            "h"
+          ]
+        },
+        {
+          "tr": "{c}ami",
+          "en": "mosque",
+          "wrong": [
+            "ç",
+            "j"
+          ]
+        },
+        {
+          "tr": "teşekkürler → {ş} (sounds like 'sh')",
+          "en": "",
+          "wrong": [
+            "s",
+            "ç"
+          ]
+        },
+        {
+          "tr": "Back vowels → a, {ı}, o, u",
+          "en": "",
+          "wrong": [
+            "i",
+            "ü"
+          ]
+        },
+        {
+          "tr": "Front vowels → e, i, {ö}, ü",
+          "en": "",
+          "wrong": [
+            "o",
+            "a"
+          ]
+        },
+        {
+          "tr": "{İ}stanbul",
+          "en": "Istanbul (the capital keeps its dot)",
+          "wrong": [
+            "I"
+          ]
+        },
+        {
+          "tr": "Bu {çay} mı?",
+          "en": "Is this tea?",
+          "wrong": [
+            "cay",
+            "şay"
+          ]
+        },
+        {
+          "tr": "{Şeker} var mı?",
+          "en": "Is there sugar?",
+          "wrong": [
+            "Seker",
+            "Çeker"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": {
+        "en": "Which letter is missing?"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "choice",
+          "prompt": "___ay (tea)",
+          "options": [
+            "c",
+            "ç",
+            "s"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "choice",
+          "prompt": "k___z (girl)",
+          "options": [
+            "i",
+            "ı",
+            "u"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "choice",
+          "prompt": "g___z (eye)",
+          "options": [
+            "o",
+            "ö",
+            "ü"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "choice",
+          "prompt": "___eker (sugar)",
+          "options": [
+            "s",
+            "ş",
+            "ç"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "choice",
+          "prompt": "da___ (mountain)",
+          "options": [
+            "g",
+            "ğ",
+            "h"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "choice",
+          "prompt": "___ami (mosque)",
+          "options": [
+            "c",
+            "ç",
+            "j"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "choice",
+          "prompt": "___züm (grapes)",
+          "options": [
+            "u",
+            "ü",
+            "ö"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "choice",
+          "prompt": "___ki (two)",
+          "options": [
+            "ı",
+            "i",
+            "e"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "type": "matching",
+      "title": {
+        "en": "Capital and small letters"
+      },
+      "check": "automatic",
+      "style": "matching",
+      "pairs": [
+        [
+          "İ",
+          "i"
+        ],
+        [
+          "I",
+          "ı"
+        ],
+        [
+          "Ç",
+          "ç"
+        ],
+        [
+          "Ş",
+          "ş"
+        ],
+        [
+          "Ğ",
+          "ğ"
+        ],
+        [
+          "Ö",
+          "ö"
+        ],
+        [
+          "Ü",
+          "ü"
+        ]
+      ]
+    },
+    {
+      "type": "roleplayDialogue",
+      "title": {
+        "tr": "Bulmaca",
+        "en": "The crossword"
+      },
+      "setting": {
+        "en": "Morning at Nar Tea Garden. Murat Bey is doing the newspaper crossword. Elif is cleaning the tables."
+      },
+      "lines": [
+        {
+          "speaker": "murat",
+          "tr": "Elif, \"şeker\" nasıl yazılır?",
+          "en": "Elif, how do you spell 'şeker'?"
+        },
+        {
+          "speaker": "elif",
+          "tr": "Şe, e, ke, e, re. Şeker.",
+          "en": "Ş, e, k, e, r. Şeker."
+        },
+        {
+          "speaker": "murat",
+          "tr": "Şe… Ş! Teşekkürler. Peki \"dağ\"?",
+          "en": "Ş… Ş! Thanks. And 'dağ'?"
+        },
+        {
+          "speaker": "elif",
+          "tr": "De, a, yumuşak ge. Dağ.",
+          "en": "D, a, soft g. Dağ."
+        },
+        {
+          "speaker": "murat",
+          "tr": "Yumuşak ge… Tamam. Son kelime: \"göz\".",
+          "en": "Soft g… OK. Last word: 'göz'."
+        },
+        {
+          "speaker": "elif",
+          "tr": "Ge, ö, ze. Göz.",
+          "en": "G, ö, z. Göz."
+        },
+        {
+          "speaker": "murat",
+          "tr": "Bitti! Bir çay, lütfen!",
+          "en": "Done! A tea, please!"
+        },
+        {
+          "speaker": "elif",
+          "tr": "Tabii! Çe, a, ye: çay!",
+          "en": "Of course! Ç, a, y: tea!"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Did you understand?"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Murat Bey ne yapıyor?",
+            "en": "What is Murat Bey doing?"
+          },
+          "options": [
+            "a crossword",
+            "a phone call",
+            "breakfast"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "\"Dağ\" nasıl yazılır?",
+            "en": "How does Elif spell 'dağ'?"
+          },
+          "options": [
+            "de, a, ge",
+            "de, a, yumuşak ge",
+            "de, a, he"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Son kelime \"göz\".",
+            "en": "The last word is 'göz'."
+          },
+          "answer": true
+        },
+        {
+          "kind": "order",
+          "words": [
+            "lütfen",
+            "Bir",
+            "çay,"
+          ],
+          "answer": "Bir çay, lütfen"
+        }
+      ]
+    },
+    {
+      "type": "listening",
+      "title": {
+        "en": "Listen",
+        "tr": "Dinle"
+      },
+      "visibility": "liveAndSelfStudy",
+      "items": [
+        {
+          "title": {
+            "tr": "Alfabe öğreniyorum"
+          },
+          "audioFile": "media/a1-u01-l01-t3.mp3",
+          "image": "media/a1-u01-l01-t3.jpg"
+        }
+      ],
+      "tutorNote": {
+        "en": "Play the track. The student points to each letter in the alphabet table as they hear it, then reads the table aloud."
+      },
+      "selfStudyNote": {
+        "en": "Listen and follow the letters in the alphabet table. Then read the table aloud yourself."
+      }
+    },
+    {
+      "type": "reading",
+      "title": {
+        "tr": "Kelimeleri oku",
+        "en": "Read the words aloud"
+      },
+      "text": "Çay. Şeker. Su. Simit. Kedi. Kız. Göz. Üzüm. Dağ. İstanbul. Kadıköy. Merhaba! Teşekkürler!",
+      "translation": {
+        "en": "Tea. Sugar. Water. Simit. Cat. Girl. Eye. Grapes. Mountain. Istanbul. Kadıköy. Hello! Thanks!"
+      },
+      "glossary": [
+        {
+          "tr": "Kadıköy",
+          "en": "a district of Istanbul (where Nar Tea Garden is)"
+        },
+        {
+          "tr": "simit",
+          "en": "sesame bread ring"
+        }
+      ]
+    },
+    {
+      "type": "speaking",
+      "title": {
+        "en": "Spell your name"
+      },
+      "task": {
+        "en": "Say your name, then spell it with Turkish letter names (a, be, ce, çe …)."
+      },
+      "live": {
+        "en": "Tutor plays Elif. Ask the student to spell their name, their city and one Turkish word. Then the student asks the tutor."
+      },
+      "selfStudy": {
+        "mode": "readAloud",
+        "en": "Read the question, answer aloud, then tap to see a model answer."
+      },
+      "turns": [
+        {
+          "speaker": "elif",
+          "tr": "Merhaba! Adın ne?",
+          "modelAnswer": "Benim adım Anna."
+        },
+        {
+          "speaker": "elif",
+          "tr": "Nasıl yazılır?",
+          "modelAnswer": "A, ne, ne, a."
+        },
+        {
+          "speaker": "elif",
+          "tr": "\"Çay\" nasıl yazılır?",
+          "modelAnswer": "Çe, a, ye."
+        },
+        {
+          "speaker": "elif",
+          "tr": "\"Şeker\" nasıl yazılır?",
+          "modelAnswer": "Şe, e, ke, e, re."
+        }
+      ]
+    },
+    {
+      "type": "writing",
+      "title": {
+        "en": "Write special letters"
+      },
+      "check": "selfCheck",
+      "prompt": {
+        "en": "Write 6 words from this lesson, one with each special letter: ç, ğ, ı, ö, ş, ü. Then write your name and your city."
+      },
+      "modelAnswer": "çay, dağ, kız, göz, şeker, üzüm. Anna, Londra.",
+      "selfCheckList": [
+        {
+          "en": "I used ç, ğ, ı, ö, ş and ü once each."
+        },
+        {
+          "en": "I wrote ı without a dot and i with a dot."
+        },
+        {
+          "en": "I wrote my name and my city."
+        }
+      ]
+    },
+    {
+      "type": "homework",
+      "optional": true,
+      "title": {
+        "en": "Homework (if your tutor gives it)"
+      },
+      "task": {
+        "en": "Find 5 Turkish words around you (a shop sign, a menu, a package) with special letters. Write them down and practise reading them aloud."
+      }
+    }
+  ],
+  "handouts": [
+    {
+      "title": "Grammar practice",
+      "url": "/materials/a1-u01-l00-grammar.pdf",
+      "fileName": "a1-u01-l00-grammar.pdf",
+      "starter": true
+    },
+    {
+      "title": "Reading practice",
+      "url": "/materials/a1-u01-l00-reading.pdf",
+      "fileName": "a1-u01-l00-reading.pdf",
+      "starter": true
+    }
+  ]
+}

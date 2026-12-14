@@ -11,6 +11,9 @@
  },
  "canDo": [
   {
+   "en": "I can read Turkish words aloud and spell my name."
+  },
+  {
    "en": "I can greet people and say my name."
   },
   {
@@ -24,6 +27,7 @@
   }
  ],
  "lessons": [
+  "a1-u01-l00",
   "a1-u01-l01",
   "a1-u01-l02",
   "a1-u01-l03"
