@@ -1,4 +1,4 @@
-# Bayan — арабский по «Al-Arabiyya Bayna Yadaik» (мобильная PWA)
+# Yusr (يُسر) — арабский по «Al-Arabiyya Bayna Yadaik» (мобильная PWA)
 
 Лёгкое веб-приложение (React + Vite, без Flutter), ставится на телефон с сайта и работает офлайн.
 Интерфейс: арабский (RTL), английский, русский. Название меняется в `src/config.ts`.

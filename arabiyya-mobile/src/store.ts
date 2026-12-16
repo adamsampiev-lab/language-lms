@@ -18,7 +18,7 @@ interface State {
   progress: Progress;
 }
 
-const KEY = 'bayan.v1';
+const KEY = 'yusr.v1';
 const defaultLang = (): Lang => {
   const n = (navigator.language || 'en').toLowerCase();
   return n.startsWith('ru') ? 'ru' : n.startsWith('ar') ? 'ar' : 'en';

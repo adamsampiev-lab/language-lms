@@ -20,7 +20,7 @@ export function Home() {
   return (
     <div className="home">
       <div className="brand">
-        <div className="logo">ب</div>
+        <div className="logo">ي</div>
         <div>
           <div className="brand-name">{name}</div>
           <div className="muted">
