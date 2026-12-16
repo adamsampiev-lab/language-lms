@@ -1,7 +1,8 @@
 // Interface language, vowel marks, translations, Arabic text size, reset.
 import { useI18n } from '../i18n';
 import { resetProgress, setSetting, useSettings } from '../store';
-import { Ar, TopBar } from '../components/ui';
+import { Ar } from '../components/ui';
+import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
 import type { Lang } from '../types';
 
 const LANGS: { id: Lang; label: string }[] = [
@@ -14,8 +15,10 @@ export function SettingsPage() {
   const { t } = useI18n();
   const s = useSettings();
   return (
-    <div>
-      <TopBar title={t('profile')} />
+    <Shell>
+      <Crumbs items={[[t('home'), '/'], [t('profile')]]} />
+      <h1 className="display page-title">{t('profile')}</h1>
+      <Panel className="settings">
       <section className="setting">
         <h4>{t('lang')}</h4>
         <div className="seg">
@@ -36,6 +39,18 @@ export function SettingsPage() {
       <section className="setting row">
         <h4>{t('translation')}</h4>
         <Toggle on={s.translation} set={(v) => setSetting('translation', v)} />
+      </section>
+      <section className="setting row">
+        <h4>{t('appearance')}</h4>
+        <PillToggle
+          dense
+          options={[
+            ['light', '☀ ' + t('light')],
+            ['dark', '☾ ' + t('dark')],
+          ]}
+          value={s.theme === 'dark' || (s.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'}
+          onChange={(v) => setSetting('theme', v as 'light' | 'dark')}
+        />
       </section>
       <section className="setting">
         <h4>{t('textSize')}</h4>
@@ -58,7 +73,8 @@ export function SettingsPage() {
           {t('resetProgress')}
         </button>
       </section>
-    </div>
+      </Panel>
+    </Shell>
   );
 }
 

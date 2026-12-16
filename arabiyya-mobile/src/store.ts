@@ -7,6 +7,7 @@ export interface Settings {
   harakat: boolean;
   translation: boolean;
   arSize: number; // 1 = normal
+  theme: 'light' | 'dark' | 'system';
 }
 export interface Progress {
   done: Record<string, true>; // "b1u01/3" -> lesson completed
@@ -27,11 +28,11 @@ function load(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '');
     return {
-      settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, ...s.settings },
+      settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'system', ...s.settings },
       progress: { done: {}, steps: {}, ...s.progress },
     };
   } catch {
-    return { settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1 }, progress: { done: {}, steps: {} } };
+    return { settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'system' }, progress: { done: {}, steps: {} } };
   }
 }
 

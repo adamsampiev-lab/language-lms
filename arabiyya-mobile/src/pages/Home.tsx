@@ -1,69 +1,94 @@
-// "Continue": one big button back to where the learner stopped, plus the current unit at a glance.
-import { APP } from '../config';
+// Home: photo hero card with "Continue", then the four books as level cards, then Words.
 import { loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
 import { go } from '../router';
-import { Ar, Icon, KIND_ICON } from '../components/ui';
+import { Icon } from '../components/ui';
+import { Eyebrow, Footer, Panel, Shell } from '../components/shell';
 import { KIND } from '../strings';
+import { imgUrl } from '../content';
 
 export function Home() {
   const { t, tx, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
   const prog = useProgress();
-  if (!idx) return <div className="loading" />;
+  if (!idx) return <Shell>{null}</Shell>;
   const last = prog.last;
   const unit = idx.units.find((u) => u.id === (last?.unit ?? 'b1u01')) ?? idx.units[0];
   const lesson = unit.lessons.find((l) => l.n === (last?.lesson ?? 1)) ?? unit.lessons[0];
-  const doneCount = Object.keys(prog.done).length;
-  const name = lang === 'ar' ? APP.nameAr : lang === 'ru' ? APP.nameRu : APP.name;
   return (
-    <div className="home">
-      <div className="brand">
-        <div className="logo">ي</div>
-        <div>
-          <div className="brand-name">{name}</div>
-          <div className="muted">
-            {doneCount} {t('lessonsDone')}
+    <Shell>
+      <div className="hero panel">
+        <div className="hero-img">
+          <img src={imgUrl('b1u01', 'p28_0')} alt="" />
+          <span className="credit">{t('photoCredit')}</span>
+        </div>
+        <div className="hero-body">
+          <Eyebrow>Yusr · Al-Arabiyya Bayna Yadaik</Eyebrow>
+          <h1 className="display">{t('heroTitle')}</h1>
+          <p className="lead">{t('heroText')}</p>
+          <div className="btn-row">
+            <button className="btn" onClick={() => go(`/lesson/${unit.id}/${lesson.n}?s=${last?.step ?? 0}`)}>
+              {t('continue')}: {t('unit')} {unit.n} · {t('lesson')} {lesson.n} · {KIND[lesson.kind][lang]}
+            </button>
+            <button className="btn ghost" onClick={() => go('/words')}>
+              <Icon name="cards" /> {t('words')}
+            </button>
           </div>
         </div>
       </div>
 
-      <button
-        className="resume"
-        onClick={() => go(`/lesson/${unit.id}/${lesson.n}?s=${last?.step ?? 0}`)}
-      >
-        <div className="resume-top">
-          <span className="muted-light">{last ? t('lastPlace') : t('startCourse')}</span>
-          <span className="kind-chip">
-            <Icon name={KIND_ICON[lesson.kind]} /> {KIND[lesson.kind][lang]}
-          </span>
-        </div>
-        <div className="resume-unit">
-          {t('book')} {unit.book} · {t('unit')} {unit.n}
-        </div>
-        <Ar big>{unit.title.ar ?? ''}</Ar>
-        {lang !== 'ar' && <div className="resume-sub">{tx(unit.title)}</div>}
-        <div className="resume-go">
-          {t('lesson')} {lesson.n} <Icon name="play" />
-        </div>
-      </button>
-
-      <h3 className="section-h">{t('unit')} {unit.n}</h3>
-      <div className="lesson-strip">
-        {unit.lessons.map((l) => {
-          const done = prog.done[`${unit.id}/${l.n}`];
+      <div className="h2-row">
+        <h2>{t('chooseBook')}</h2>
+        <span className="muted">{t('levels')}</span>
+      </div>
+      <div className="level-grid">
+        {idx.books.map((b) => {
+          const units = idx.units.filter((u) => u.book === b.n);
+          const ready = units.filter((u) => u.ready).length;
+          const pages = units.filter((u) => !u.ready && u.pages).length;
           return (
-            <button key={l.n} className={`ls ${done ? 'done' : ''} ${l.n === lesson.n ? 'cur' : ''}`} onClick={() => go(`/lesson/${unit.id}/${l.n}`)}>
-              <Icon name={done ? 'check' : KIND_ICON[l.kind]} />
-              <span>{l.n}</span>
-            </button>
+            <Panel key={b.n} className="level" onClick={() => go(`/book/${b.n}`)}>
+              <span className="level-n">
+                {t('book')} {b.n}
+              </span>
+              <span className="muted">{tx(b.level)}</span>
+              <span className="level-go">
+                {ready || pages ? (
+                  <>
+                    {ready > 0 && `${ready} ${ready === 1 ? t('unitReady1') : t('unitsReady')}`}
+                    {ready > 0 && pages > 0 && ' + '}
+                    {pages > 0 && `${pages} ${t('pagesReady')}`} <Icon name="arrow" />
+                  </>
+                ) : (
+                  <span className="muted">{t('soon')}</span>
+                )}
+              </span>
+            </Panel>
           );
         })}
       </div>
-      <button className="btn ghost wide" onClick={() => go(`/unit/${unit.id}`)}>
-        {t('course')}
-      </button>
-    </div>
+
+      <Panel className="feature" onClick={() => go('/words')}>
+        <span className="feature-icon">
+          <Icon name="openbook" />
+        </span>
+        <span className="feature-t">
+          <span className="feature-title">{t('words')}</span>
+          <span className="muted">{t('wordsCardText')}</span>
+          <span className="chips">
+            {idx.books.map((b) => (
+              <span key={b.n} className="chip-s">
+                {b.n}
+              </span>
+            ))}
+          </span>
+        </span>
+        <span className="accent flip">
+          <Icon name="arrow" />
+        </span>
+      </Panel>
+      <Footer />
+    </Shell>
   );
 }

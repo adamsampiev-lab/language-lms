@@ -2,6 +2,30 @@
 import type { Lang } from './types';
 
 const S = {
+  home: { ar: 'الرئيسية', en: 'Home', ru: 'Главная' },
+  heroTitle: { ar: 'العربية بين يديك، خطوة خطوة.', en: 'Learn Arabic, one step at a time.', ru: 'Арабский шаг за шагом.' },
+  heroText: {
+    ar: 'دروس قصيرة من سلسلة «العربية بين يديك»: حوارات ومفردات وتراكيب وأصوات وكتابة، على هاتفك.',
+    en: 'Short lessons from the Al-Arabiyya Bayna Yadaik course: dialogues, words, grammar, sounds and writing, right on your phone.',
+    ru: 'Короткие уроки по курсу «Аль-Арабийя байна йадайк»: диалоги, слова, грамматика, звуки и письмо прямо в телефоне.',
+  },
+  chooseBook: { ar: 'اختر الكتاب', en: 'Choose your book', ru: 'Выберите книгу' },
+  levels: { ar: 'المستويات', en: 'Levels', ru: 'Уровни' },
+  unitsReady: { ar: 'وحدات جاهزة', en: 'units ready', ru: 'юн. готово' },
+  unitReady1: { ar: 'وحدة جاهزة', en: 'unit ready', ru: 'юнит готов' },
+  pagesReady: { ar: 'صفحات الكتاب', en: 'book pages', ru: 'страницы учебника' },
+  lessons: { ar: 'الدروس', en: 'Lessons', ru: 'Уроки' },
+  open: { ar: 'افتح', en: 'Open', ru: 'Открыть' },
+  wordsCardText: { ar: 'كل كلمات الدورة، بطاقات وقائمة', en: 'Every word in the course, as cards or a list', ru: 'Все слова курса: карточки и список' },
+  settingsSheet: { ar: 'العرض', en: 'Display', ru: 'Вид' },
+  appearance: { ar: 'المظهر', en: 'Appearance', ru: 'Оформление' },
+  light: { ar: 'فاتح', en: 'Light', ru: 'Светлая' },
+  dark: { ar: 'داكن', en: 'Dark', ru: 'Тёмная' },
+  you: { ar: 'أنت', en: 'YOU', ru: 'ВЫ' },
+  markDone: { ar: 'تمّ', en: 'Mark done', ru: 'Отметить' },
+  doneShort: { ar: 'مكتمل', en: 'Done', ru: 'Пройдено' },
+  bannerSelf: { ar: 'تعلّم ذاتي: ادرس بالسرعة التي تناسبك.', en: 'Self-study: work at your own pace.', ru: 'Самостоятельно: занимайтесь в своём темпе.' },
+  photoCredit: { ar: 'الصورة: العربية بين يديك', en: 'Photo: Al-Arabiyya Bayna Yadaik', ru: 'Фото: Al-Arabiyya Bayna Yadaik' },
   continue: { ar: 'متابعة', en: 'Continue', ru: 'Продолжить' },
   course: { ar: 'الدروس', en: 'Course', ru: 'Курс' },
   words: { ar: 'الكلمات', en: 'Words', ru: 'Слова' },
@@ -89,4 +113,22 @@ export const KIND: Record<string, Record<Lang, string>> = {
   reading: { ar: 'القراءة', en: 'Reading', ru: 'Чтение' },
   writing: { ar: 'الكتابة', en: 'Writing', ru: 'Письмо' },
   test: { ar: 'اختبار', en: 'Test', ru: 'Тест' },
+};
+
+export const STEP: Record<string, Record<Lang, string>> = {
+  dialogue: { ar: 'حوار', en: 'Dialogue', ru: 'Диалог' },
+  vocab: { ar: 'مفردات', en: 'Words', ru: 'Слова' },
+  choice: { ar: 'اختر', en: 'Choose', ru: 'Выбор' },
+  match: { ar: 'صِل', en: 'Match', ru: 'Пары' },
+  order: { ar: 'رتّب', en: 'Order', ru: 'Порядок' },
+  drill: { ar: 'تدريب', en: 'Drill', ru: 'Тренировка' },
+  table: { ar: 'جدول', en: 'Table', ru: 'Таблица' },
+  sounds: { ar: 'أصوات', en: 'Sounds', ru: 'Звуки' },
+  repeat: { ar: 'كرّر', en: 'Repeat', ru: 'Повтор' },
+  answer: { ar: 'أجب', en: 'Answer', ru: 'Ответы' },
+  letters: { ar: 'حروف', en: 'Letters', ru: 'Буквы' },
+  trace: { ar: 'اكتب', en: 'Trace', ru: 'Пропись' },
+  lines: { ar: 'اكتب', en: 'Write', ru: 'Письмо' },
+  pick: { ar: 'اختر', en: 'Pick', ru: 'Выбор' },
+  media: { ar: 'وسائط', en: 'Media', ru: 'Медиа' },
 };

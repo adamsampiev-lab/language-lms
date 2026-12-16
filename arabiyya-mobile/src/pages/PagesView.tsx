@@ -4,6 +4,7 @@ import { loadIndex, pageUrl, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { go } from '../router';
 import { Icon } from '../components/ui';
+import { Crumbs, Shell } from '../components/shell';
 
 export function PagesView({ unit, lesson, at }: { unit: string; lesson: number; at: number }) {
   const { t } = useI18n();
@@ -19,25 +20,23 @@ export function PagesView({ unit, lesson, at }: { unit: string; lesson: number; 
   let pages: number[] = l?.pages ?? [];
   if (!pages.length && u.pages) for (let p = u.pages[0]; p <= u.pages[1]; p++) pages.push(p);
   const available = idx.books.find((b) => b.n === u.book)?.parts.find((p) => p.id === u.part)?.pagesAvailable;
-  const back = () => (history.length > 1 ? history.back() : go(`/unit/${unit}`));
   return (
-    <div className="pages">
-      <header className="lesson-top">
-        <button className="icon-btn" onClick={back} aria-label={t('close')}>
-          <Icon name="close" />
-        </button>
-        <div className="topbar-title">
-          {t('bookPages')} · {t('unit')} {u.n}
-          {lesson ? ` · ${t('lesson')} ${lesson}` : ''}
-        </div>
-        {l && l.steps > 0 ? (
-          <button className="icon-btn" onClick={() => go(`/lesson/${unit}/${lesson}`)} aria-label={t('start')}>
-            <Icon name="play" />
+    <Shell>
+      <Crumbs
+        items={[
+          [t('home'), '/'],
+          [`${t('book')} ${u.book} · ${t('unit')} ${u.n}`, `/unit/${unit}`],
+          [lesson ? `${t('lesson')} ${lesson}` : t('bookPages')],
+        ]}
+      />
+      <div className="h2-row">
+        <h1 className="display page-title">{t('bookPages')}</h1>
+        {l && l.steps > 0 && (
+          <button className="btn small" onClick={() => go(`/lesson/${unit}/${lesson}`)}>
+            <Icon name="play" /> {t('start')}
           </button>
-        ) : (
-          <span className="topbar-pad" />
         )}
-      </header>
+      </div>
       <div className="pages-body" ref={box}>
         {available ? (
           pages.map((p) => <img key={p} id={`pg-${p}`} src={pageUrl(u.part, p)} alt={`${t('page')} ${p}`} loading="lazy" />)
@@ -45,6 +44,6 @@ export function PagesView({ unit, lesson, at }: { unit: string; lesson: number; 
           <div className="placeholder">{t('soon')}</div>
         )}
       </div>
-    </div>
+    </Shell>
   );
 }

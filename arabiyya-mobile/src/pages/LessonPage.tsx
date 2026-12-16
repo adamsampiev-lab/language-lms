@@ -1,20 +1,24 @@
-// Lesson player: one step per screen, progress bar on top, Back/Next under the thumb, swipe to move.
+// A lesson, in the Çay & Türkçe layout: breadcrumbs, title and tags, a strip of
+// numbered step chips, the current step in a white panel, then "Mark done",
+// "← Back" and "Next →" under it. Swipe left/right also moves between steps.
 import { useEffect, useRef } from 'react';
 import { loadIndex, loadUnit, useLoad } from '../content';
 import { useI18n } from '../i18n';
-import { markDone, markStep, useSettings } from '../store';
+import { markDone, markStep, useProgress, useSettings } from '../store';
 import { go } from '../router';
 import { Ar, Icon, KIND_ICON } from '../components/ui';
+import { Crumbs, Eyebrow, InstructionBox, Panel, Shell, Tag } from '../components/shell';
 import { StepView } from '../steps/Steps';
 import { stopAudio } from '../audio';
-import { KIND } from '../strings';
+import { KIND, STEP } from '../strings';
 
 export function LessonPage({ unit, n, step }: { unit: string; n: number; step: number }) {
-  const { t, tr, lang } = useI18n();
+  const { t, tr, tx, lang } = useI18n();
   const { translation } = useSettings();
+  const prog = useProgress();
   const content = useLoad(() => loadUnit(unit), [unit]);
   const idx = useLoad(loadIndex, []);
-  const body = useRef<HTMLDivElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const lesson = content?.lessons.find((l) => l.n === n);
   const total = lesson?.steps.length ?? 0;
@@ -24,21 +28,25 @@ export function LessonPage({ unit, n, step }: { unit: string; n: number; step: n
     if (!lesson) return;
     if (step < total) markStep(unit, n, step);
     else markDone(unit, n);
-    body.current?.scrollTo(0, 0);
+    strip.current?.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     return stopAudio;
   }, [unit, n, step, lesson, total]);
 
-  if (!content || !idx) return <div className="loading" />;
+  if (!content || !idx) return <Shell>{null}</Shell>;
   if (!lesson) return <RedirectPages unit={unit} n={n} />;
-  const to = (s: number) => go(`/lesson/${unit}/${n}?s=${Math.max(0, Math.min(total, s))}`, true);
+  const to = (s: number) => {
+    go(`/lesson/${unit}/${n}?s=${Math.max(0, Math.min(total, s))}`, true);
+    document.querySelector('.lesson-strip')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
   const meta = idx.units.find((u) => u.id === unit)!;
   const nextLesson = meta.lessons.find((l) => l.n === n + 1);
   const cur = lesson.steps[Math.min(step, total - 1)];
+  const seen = prog.steps[`${unit}/${n}`] ?? 0;
+  const lessonDone = !!prog.done[`${unit}/${n}`];
 
-  // swipe between steps (not while drawing or dragging inside a canvas)
   const rtl = lang === 'ar';
   const onTouchStart = (e: React.TouchEvent) => {
-    if ((e.target as HTMLElement).closest('canvas')) return;
+    if ((e.target as HTMLElement).closest('canvas, .lesson-strip')) return;
     touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
   };
   const onTouchEnd = (e: React.TouchEvent) => {
@@ -52,71 +60,91 @@ export function LessonPage({ unit, n, step }: { unit: string; n: number; step: n
   };
 
   return (
-    <div className="lesson">
-      <header className="lesson-top">
-        <button className="icon-btn" onClick={() => go(`/unit/${unit}`)} aria-label={t('close')}>
-          <Icon name="close" />
-        </button>
-        <div className="bar">
-          {lesson.steps.map((_, i) => (
-            <span key={i} className={i < step ? 'past' : i === step ? 'now' : ''} onClick={() => to(i)} />
-          ))}
-        </div>
-        <button
-          className="icon-btn"
-          onClick={() => go(`/pages/${unit}/${n}?p=${finished ? 0 : (cur.page ?? 0)}`)}
-          aria-label={t('bookPage')}
-          title={t('bookPage')}
-        >
-          <Icon name="page" />
-        </button>
-      </header>
-      <div className="lesson-crumb">
-        <Icon name={KIND_ICON[lesson.kind]} /> {t('unit')} {meta.n} · {t('lesson')} {n} · {KIND[lesson.kind][lang]}
+    <Shell>
+      <Crumbs
+        items={[
+          [t('home'), '/'],
+          [`${t('book')} ${meta.book} · ${t('unit')} ${meta.n}`, `/unit/${unit}`],
+          [`${t('lesson')} ${n}`],
+        ]}
+      />
+      <h1 className="display page-title">{tx(lesson.title) || KIND[lesson.kind][lang]}</h1>
+      <div className="tags">
+        <Tag>
+          <Icon name={KIND_ICON[lesson.kind]} /> {KIND[lesson.kind][lang]}
+        </Tag>
+        <Tag>
+          {total} {t('steps')}
+        </Tag>
+        {lessonDone && <Tag>✓ {t('doneShort')}</Tag>}
       </div>
 
-      <div className="lesson-body" ref={body} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <div className="lesson-strip" ref={strip}>
+        {lesson.steps.map((s, i) => {
+          const on = i === step;
+          const ok = !on && (lessonDone || i < seen);
+          return (
+            <button key={i} className={`sc ${on ? 'on' : ''}`} onClick={() => to(i)}>
+              <span className={`sc-n ${on ? 'cur' : ok ? 'ok' : ''}`}>{ok ? <Icon name="check" /> : i + 1}</span>
+              <span className="sc-l">{STEP[s.t]?.[lang] ?? s.t}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {finished ? (
-          <div className="finish">
+          <Panel className="finish">
             <div className="finish-star">
               <Icon name="star" />
             </div>
-            <h2>{t('lessonDone')}</h2>
-            {nextLesson ? (
-              <button className="btn wide" onClick={() => go(`/lesson/${unit}/${nextLesson.n}`)}>
-                {t('nextLesson')}: {KIND[nextLesson.kind][lang]}
+            <h2 className="display">{t('lessonDone')}</h2>
+            <div className="btn-row center">
+              {nextLesson && (
+                <button className="btn" onClick={() => go(`/lesson/${unit}/${nextLesson.n}`)}>
+                  {t('nextLesson')}: {KIND[nextLesson.kind][lang]} <Icon name="arrow" />
+                </button>
+              )}
+              <button className="btn ghost" onClick={() => go(`/unit/${unit}`)}>
+                {t('unit')} {meta.n}
               </button>
-            ) : null}
-            <button className="btn ghost wide" onClick={() => go(`/unit/${unit}`)}>
-              {t('unit')} {meta.n}
-            </button>
-          </div>
+            </div>
+          </Panel>
         ) : (
           <>
-            <div className="instr">
-              {cur.title.ar && <Ar>{cur.title.ar}</Ar>}
-              {translation && tr(cur.title) && <div className="trans">{tr(cur.title)}</div>}
-              {cur.note && lang !== 'ar' && <div className="note">{tr(cur.note)}</div>}
+            <Panel className="step-panel">
+              <Eyebrow>
+                {STEP[cur.t]?.[lang] ?? cur.t} · {step + 1}/{total}
+              </Eyebrow>
+              {cur.title.ar && <Ar className="step-title">{cur.title.ar}</Ar>}
+              {translation && tr(cur.title) && <div className="subtitle">{tr(cur.title)}</div>}
+              {cur.note && lang !== 'ar' && tr(cur.note) && <InstructionBox text={tr(cur.note)} />}
+              <div className="step-body">
+                <StepView key={`${unit}/${n}/${step}`} step={cur} unit={unit} />
+              </div>
+            </Panel>
+            <div className="lesson-nav">
+              <button
+                className="btn ghost small"
+                onClick={() => go(`/pages/${unit}/${n}?p=${cur.page ?? 0}`)}
+                title={t('bookPage')}
+              >
+                <Icon name="page" /> {t('bookPage')}
+              </button>
+              <span className="spacer" />
+              {step > 0 && (
+                <button className="btn text" onClick={() => to(step - 1)}>
+                  <span className="flip">←</span> {t('back')}
+                </button>
+              )}
+              <button className="btn" onClick={() => to(step + 1)}>
+                {step === total - 1 ? t('finish') : t('next')} <span className="flip">→</span>
+              </button>
             </div>
-            <StepView key={`${unit}/${n}/${step}`} step={cur} unit={unit} />
           </>
         )}
       </div>
-
-      {!finished && (
-        <footer className="lesson-nav">
-          <button className="btn ghost" disabled={step === 0} onClick={() => to(step - 1)}>
-            {t('back')}
-          </button>
-          <span className="muted small" dir="ltr">
-            {step + 1} / {total}
-          </span>
-          <button className="btn" onClick={() => to(step + 1)}>
-            {step === total - 1 ? t('finish') : t('next')}
-          </button>
-        </footer>
-      )}
-    </div>
+    </Shell>
   );
 }
 

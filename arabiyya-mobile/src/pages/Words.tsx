@@ -3,7 +3,8 @@ import { useMemo, useState } from 'react';
 import { imgUrl, loadIndex, loadWords, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useSettings } from '../store';
-import { Ar, Play, TopBar } from '../components/ui';
+import { Ar, Play } from '../components/ui';
+import { Crumbs, PillToggle, Shell } from '../components/shell';
 
 export function Words() {
   const { t, lang } = useI18n();
@@ -15,13 +16,14 @@ export function Words() {
   const [i, setI] = useState(0);
   const [flip, setFlip] = useState(false);
   const list = useMemo(() => (words ?? []).filter((w) => unit === 'all' || w.unit === unit), [words, unit]);
-  if (!words || !idx) return <div className="loading" />;
+  if (!words || !idx) return <Shell>{null}</Shell>;
   const units = idx.units.filter((u) => words.some((w) => w.unit === u.id));
   const meaning = (w: (typeof list)[number]) => (lang === 'ar' ? '' : w.tr?.[lang] ?? '');
   const w = list[i % Math.max(list.length, 1)];
   return (
-    <div>
-      <TopBar title={t('words')} />
+    <Shell>
+      <Crumbs items={[[t('home'), '/'], [t('words')]]} />
+      <h1 className="display page-title">{t('words')}</h1>
       <div className="filters">
         <select value={unit} onChange={(e) => (setUnit(e.target.value), setI(0))}>
           <option value="all">{t('all')}</option>
@@ -31,14 +33,14 @@ export function Words() {
             </option>
           ))}
         </select>
-        <div className="seg small">
-          <button className={mode === 'flash' ? 'on' : ''} onClick={() => setMode('flash')}>
-            {t('flash')}
-          </button>
-          <button className={mode === 'list' ? 'on' : ''} onClick={() => setMode('list')}>
-            {t('list')}
-          </button>
-        </div>
+        <PillToggle
+          options={[
+            ['flash', t('flash')],
+            ['list', t('list')],
+          ]}
+          value={mode}
+          onChange={(v) => setMode(v as 'flash' | 'list')}
+        />
       </div>
       {!list.length ? (
         <p className="muted center">{t('wordsEmpty')}</p>
@@ -74,6 +76,6 @@ export function Words() {
           ))}
         </ul>
       )}
-    </div>
+    </Shell>
   );
 }

@@ -1,65 +1,58 @@
-// Course map: books as tabs, units as a list. Everything is open: tap any unit.
-import { useState } from 'react';
+// One book: its units as cards (eyebrow, Arabic title, translation, lessons link).
 import { loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
 import { go } from '../router';
-import { Ar, TopBar } from '../components/ui';
+import { Ar, Icon } from '../components/ui';
+import { Crumbs, Eyebrow, Footer, Panel, PillToggle, Shell } from '../components/shell';
 
-export function Course() {
+export function BookPage({ n }: { n: number }) {
   const { t, tx, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
   const prog = useProgress();
-  const [book, setBook] = useState(() => Number(sessionStorage.getItem('book')) || 1);
-  if (!idx) return <div className="loading" />;
-  const b = idx.books.find((x) => x.n === book)!;
-  const units = idx.units.filter((u) => u.book === book);
+  if (!idx) return <Shell>{null}</Shell>;
+  const b = idx.books.find((x) => x.n === n) ?? idx.books[0];
+  sessionStorage.setItem('book', String(b.n));
+  const units = idx.units.filter((u) => u.book === b.n);
   return (
-    <div>
-      <TopBar title={t('course')} />
-      <div className="seg">
-        {idx.books.map((x) => (
-          <button
-            key={x.n}
-            className={x.n === book ? 'on' : ''}
-            onClick={() => {
-              setBook(x.n);
-              sessionStorage.setItem('book', String(x.n));
-            }}
-          >
-            {t('book')} {x.n}
-          </button>
-        ))}
+    <Shell>
+      <Crumbs items={[[t('home'), '/'], [`${t('book')} ${b.n}`]]} />
+      <h1 className="display page-title">
+        {t('book')} {b.n} · {tx(b.level)}
+      </h1>
+      <div className="book-switch">
+        <PillToggle options={idx.books.map((x) => [x.n, String(x.n)])} value={b.n} onChange={(v) => go(`/book/${v}`, true)} />
       </div>
-      <p className="muted center">{tx(b.level)}</p>
-      <ul className="units">
+      <div className="cards-col">
         {units.map((u) => {
           const done = u.lessons.filter((l) => prog.done[`${u.id}/${l.n}`]).length;
-          const total = u.lessons.length || 1;
+          const open = u.ready || !!u.pages;
           return (
-            <li key={u.id}>
-              <button className="unit-row" onClick={() => go(`/unit/${u.id}`)}>
-                <span className="unit-n">{u.n}</span>
-                <span className="unit-t">
-                  <Ar>{u.title.ar ?? ''}</Ar>
-                  {lang !== 'ar' && <span className="muted">{tx(u.title)}</span>}
-                </span>
-                <span className="unit-meta">
-                  {u.ready ? (
-                    <span className="ring" style={{ ['--p' as string]: `${(done / total) * 100}%` }}>
-                      {done}/{u.lessons.length}
-                    </span>
-                  ) : u.pages ? (
-                    <span className="badge">{t('bookPages')}</span>
-                  ) : (
-                    <span className="badge dim">{t('soon')}</span>
-                  )}
-                </span>
-              </button>
-            </li>
+            <Panel key={u.id} className={`unit-card ${open ? '' : 'dim'}`} onClick={() => go(`/unit/${u.id}`)}>
+              <Eyebrow>
+                {t('book')} {u.book} · {t('unit')} {u.n}
+              </Eyebrow>
+              <Ar className="card-ar">{u.title.ar ?? ''}</Ar>
+              {lang !== 'ar' && <span className="card-sub">{tx(u.title)}</span>}
+              <span className="card-go">
+                {u.ready ? (
+                  <>
+                    {u.lessons.length} {t('lessons').toLowerCase()}
+                    {done > 0 && ` · ${done}/${u.lessons.length} ${t('doneShort').toLowerCase()}`} <Icon name="arrow" />
+                  </>
+                ) : u.pages ? (
+                  <>
+                    {t('bookPages')} <Icon name="arrow" />
+                  </>
+                ) : (
+                  <span className="muted">{t('soon')}</span>
+                )}
+              </span>
+            </Panel>
           );
         })}
-      </ul>
-    </div>
+      </div>
+      <Footer />
+    </Shell>
   );
 }
