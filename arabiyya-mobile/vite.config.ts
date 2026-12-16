@@ -1,0 +1,44 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+import { APP } from './src/config';
+
+// Static build that runs from any folder (relative base + hash routes), installable as a PWA.
+export default defineConfig({
+  base: './',
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      manifest: {
+        name: APP.name,
+        short_name: APP.name,
+        description: 'Arabic course for your phone',
+        start_url: './',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#FBF7F0',
+        theme_color: '#0F5E57',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        // App shell only; content, pictures, page scans and audio are cached the first time they are opened.
+        globPatterns: ['**/*.{js,css,html,woff2,svg}', 'icons/*.png'],
+        runtimeCaching: [
+          { urlPattern: /\/content\/.*\.json$/, handler: 'StaleWhileRevalidate', options: { cacheName: 'content' } },
+          { urlPattern: /\/(img|pages)\/.*\.webp$/, handler: 'CacheFirst', options: { cacheName: 'images' } },
+          {
+            urlPattern: /\/(audio|video)\/.*\.(mp3|m4a|mp4)$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'media', rangeRequests: true },
+          },
+        ],
+      },
+    }),
+  ],
+  build: { target: 'es2020' },
+});
