@@ -181,6 +181,12 @@ class AppConfig {
   /// "almost" when only the marks are missing.
   final Map<String, String> letterFold;
 
+  /// Short note per special letter (localized), e.g.
+  /// {"ç": {"en": "Sounds like ch in \"chair\"..."}}. Shown when a student
+  /// holds or points at a letter key, and in the "?" list beside the keys.
+  /// A capital without its own entry uses the small letter's note.
+  final Map<String, Map<String, dynamic>> letterHints;
+
   final List<UiLanguage> uiLanguages;
   final String defaultUiLanguage;
 
@@ -244,6 +250,7 @@ class AppConfig {
     required this.specialLettersLower,
     required this.specialLettersUpper,
     required this.letterFold,
+    this.letterHints = const {},
     required this.uiLanguages,
     required this.defaultUiLanguage,
     required this.levelSystemName,
@@ -275,6 +282,10 @@ class AppConfig {
 
   List<Locale> get locales => uiLanguages.map((l) => Locale(l.code)).toList();
 
+  /// The note for one special letter, or null when there is none.
+  Map<String, dynamic>? hintFor(String letter) =>
+      letterHints[letter] ?? letterHints[letter.toLowerCase()];
+
   LevelDef? levelById(String id) {
     for (final l in levels) {
       if (l.id == id) return l;
@@ -298,6 +309,10 @@ class AppConfig {
       specialLettersLower: List<String>.from(letters['lower'] ?? const []),
       specialLettersUpper: List<String>.from(letters['upper'] ?? const []),
       letterFold: Map<String, String>.from(letters['fold'] ?? const {}),
+      letterHints: {
+        for (final e in ((letters['hints'] ?? const {}) as Map).entries)
+          e.key as String: asLocalizedMap(e.value),
+      },
       uiLanguages: [
         for (final l in (j['interfaceLanguages'] as List))
           UiLanguage(l['code'] as String, l['label'] as String),

@@ -389,5 +389,8 @@
   "mixedPracticeLevel": "Karışık alıştırma: {level}",
   "mixedPractice": "Karışık alıştırma",
   "practiceField": "Alıştırma soruları",
-  "practiceFieldHint": "Her satıra bir soru. Eksik kelimeyi süslü paranteze yaz, sonra = İngilizcesi, sonra | yanlış seçenekler:"
+  "practiceFieldHint": "Her satıra bir soru. Eksik kelimeyi süslü paranteze yaz, sonra = İngilizcesi, sonra | yanlış seçenekler:",
+  "lettersHelp": "Bu harfler nasıl okunur?",
+  "lettersHelpTitle": "Özel harfler",
+  "lettersHelpIntro": "Yazmak için harf tuşuna dokun. Notu görmek için tuşa basılı tut ya da üzerine gel."
 }

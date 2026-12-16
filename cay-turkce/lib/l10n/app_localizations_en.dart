@@ -1339,4 +1339,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get practiceFieldHint =>
       'One per line. Put the missing word in curly brackets, then = English, then | wrong options:';
+
+  @override
+  String get lettersHelp => 'How do these letters sound?';
+
+  @override
+  String get lettersHelpTitle => 'Special letters';
+
+  @override
+  String get lettersHelpIntro => 'Tap a letter key to type it. Hold a key, or point at it, to see its note.';
 }

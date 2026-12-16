@@ -1323,4 +1323,13 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get practiceFieldHint =>
       'Her satıra bir soru. Eksik kelimeyi süslü paranteze yaz, sonra = İngilizcesi, sonra | yanlış seçenekler:';
+
+  @override
+  String get lettersHelp => 'Bu harfler nasıl okunur?';
+
+  @override
+  String get lettersHelpTitle => 'Özel harfler';
+
+  @override
+  String get lettersHelpIntro => 'Yazmak için harf tuşuna dokun. Notu görmek için tuşa basılı tut ya da üzerine gel.';
 }

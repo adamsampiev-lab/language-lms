@@ -692,5 +692,8 @@
   },
   "mixedPractice": "Mixed practice",
   "practiceField": "Practice questions",
-  "practiceFieldHint": "One per line. Put the missing word in curly brackets, then = English, then | wrong options:"
+  "practiceFieldHint": "One per line. Put the missing word in curly brackets, then = English, then | wrong options:",
+  "lettersHelp": "How do these letters sound?",
+  "lettersHelpTitle": "Special letters",
+  "lettersHelpIntro": "Tap a letter key to type it. Hold a key, or point at it, to see its note."
 }

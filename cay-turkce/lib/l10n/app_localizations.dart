@@ -2434,6 +2434,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One per line. Put the missing word in curly brackets, then = English, then | wrong options:'**
   String get practiceFieldHint;
+
+  /// No description provided for @lettersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How do these letters sound?'**
+  String get lettersHelp;
+
+  /// No description provided for @lettersHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Special letters'**
+  String get lettersHelpTitle;
+
+  /// No description provided for @lettersHelpIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a letter key to type it. Hold a key, or point at it, to see its note.'**
+  String get lettersHelpIntro;
 }
 
 class _AppLocalizationsDelegate

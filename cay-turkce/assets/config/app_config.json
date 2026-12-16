@@ -37,6 +37,36 @@
       "â": "a",
       "î": "i",
       "û": "u"
+    },
+    "hints": {
+      "ç": {
+        "en": "Sounds like ch in \"chair\". Example: çay (tea)",
+        "tr": "İngilizcedeki \"ch\" sesi (chair). Örnek: çay"
+      },
+      "ğ": {
+        "en": "Soft g: not said aloud. It makes the vowel before it longer. Example: dağ (mountain)",
+        "tr": "Yumuşak g: okunmaz, önündeki ünlüyü uzatır. Örnek: dağ"
+      },
+      "ı": {
+        "en": "i without a dot: a short \"uh\", like the a in \"about\". Example: kız (girl)",
+        "tr": "Noktasız ı: \"about\" kelimesindeki a gibi kısa bir ses. Örnek: kız"
+      },
+      "ö": {
+        "en": "Say \"e\" with rounded lips, like German ö. Example: göz (eye)",
+        "tr": "Dudaklar yuvarlak \"e\" (Almancadaki ö gibi). Örnek: göz"
+      },
+      "ş": {
+        "en": "Sounds like sh in \"shop\". Example: şeker (sugar)",
+        "tr": "İngilizcedeki \"sh\" sesi (shop). Örnek: şeker"
+      },
+      "ü": {
+        "en": "Say \"ee\" with rounded lips, like German ü. Example: üzüm (grapes)",
+        "tr": "Dudaklar yuvarlak \"i\" (Almancadaki ü gibi). Örnek: üzüm"
+      },
+      "İ": {
+        "en": "Capital i keeps its dot and sounds like ee in \"see\". Example: İstanbul",
+        "tr": "Büyük noktalı İ: noktasını korur, \"see\" kelimesindeki ee gibi okunur. Örnek: İstanbul"
+      }
     }
   },
   "interfaceLanguages": [
