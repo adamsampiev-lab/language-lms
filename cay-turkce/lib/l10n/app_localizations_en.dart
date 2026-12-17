@@ -1348,4 +1348,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lettersHelpIntro => 'Tap a letter key to type it. Hold a key, or point at it, to see its note.';
+
+  @override
+  String lettersBarNote(String language) {
+    return 'Your keyboard may not have these $language letters (an English keyboard doesn\'t). Tap one to type it.';
+  }
+
+  @override
+  String get dictationTitle => 'Listen and write the word';
+
+  @override
+  String get listenAgain => 'Listen';
+
+  @override
+  String get speechUnavailable => 'Sound can\'t play on this device. In a live class, your tutor says the word.';
+
+  @override
+  String dictationAnswer(String word) {
+    return 'The word was: $word';
+  }
 }

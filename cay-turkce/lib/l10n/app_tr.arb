@@ -392,5 +392,10 @@
   "practiceFieldHint": "Her satıra bir soru. Eksik kelimeyi süslü paranteze yaz, sonra = İngilizcesi, sonra | yanlış seçenekler:",
   "lettersHelp": "Bu harfler nasıl okunur?",
   "lettersHelpTitle": "Özel harfler",
-  "lettersHelpIntro": "Yazmak için harf tuşuna dokun. Notu görmek için tuşa basılı tut ya da üzerine gel."
+  "lettersHelpIntro": "Yazmak için harf tuşuna dokun. Notu görmek için tuşa basılı tut ya da üzerine gel.",
+  "lettersBarNote": "Klavyende bu {language} harfler olmayabilir (İngilizce klavyede yoktur). Yazmak için birine dokun.",
+  "dictationTitle": "Dinle ve kelimeyi yaz",
+  "listenAgain": "Dinle",
+  "speechUnavailable": "Bu cihazda ses çalınamıyor. Canlı derste kelimeyi öğretmenin söyler.",
+  "dictationAnswer": "Kelime: {word}"
 }

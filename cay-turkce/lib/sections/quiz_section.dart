@@ -6,6 +6,9 @@
 //   choice     prompt (e.g. "Bu çay ___?") + options + answer (index)
 //   trueFalse  statement + answer (true/false)
 //   order      words to put in order + answer (the full sentence)
+//   dictation  answer (the word or phrase) + optional hint (its meaning) and
+//              audioFile/audioUrl. The student listens and types what they
+//              hear. Without a recording the device's own voice says it.
 // Each item may have "feedback" shown after answering.
 
 import 'package:flutter/material.dart';
@@ -15,7 +18,11 @@ import '../config/app_config.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../sections/basic_sections.dart' show AudioPlayerTile;
+import '../utils/answer_check.dart';
 import '../utils/localized.dart';
+import '../utils/speak.dart';
+import '../widgets/letter_text_field.dart';
 
 class QuizSection extends StatefulWidget {
   final List<dynamic> items;
@@ -32,6 +39,11 @@ class _QuizSectionState extends State<QuizSection> {
 
   bool _isCorrect(Map item, dynamic a) {
     if (a == null) return false;
+    if (item['kind'] == 'dictation') {
+      final cfg = context.read<AppConfig>();
+      return checkTypedAnswer(a as String, item['answer'] as String, cfg.targetLanguageCode, cfg.letterFold) ==
+          AnswerResult.correct;
+    }
     return switch (item['kind']) {
       'trueFalse' => a == item['answer'],
       'order' => _normalize(a as String) == _normalize(item['answer'] as String),
@@ -92,6 +104,15 @@ class _QuizItemState extends State<_QuizItem> {
   // For "order" items: indexes of the word tiles tapped so far.
   final List<int> _picked = [];
 
+  // For "dictation" items: what the student typed.
+  final _typed = TextEditingController();
+
+  @override
+  void dispose() {
+    _typed.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
@@ -107,7 +128,7 @@ class _QuizItemState extends State<_QuizItem> {
     final q = item['question'] ?? item['statement'] ?? item['prompt'];
     final qTarget = q is String ? q : txExact(q, target);
     final qUi = q is String ? '' : tx(q, lang);
-    final main = qTarget.isNotEmpty ? qTarget : qUi;
+    final main = qTarget.isNotEmpty ? qTarget : qUi.isNotEmpty ? qUi : (kind == 'dictation' ? l.dictationTitle : '');
     final sub = qTarget.isNotEmpty && qUi != qTarget && lang != target ? qUi : '';
 
     Widget body;
@@ -118,6 +139,9 @@ class _QuizItemState extends State<_QuizItem> {
         break;
       case 'order':
         body = _order(context, List<String>.from(item['words'] as List), item['answer'] as String);
+        break;
+      case 'dictation':
+        body = _dictation(context, item, target);
         break;
       default:
         body = _options(context, [for (final o in item['options'] as List) tx(o, target)], (i) => i,
@@ -136,6 +160,8 @@ class _QuizItemState extends State<_QuizItem> {
               Text(main, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
               if (sub.isNotEmpty) Text(sub, style: TextStyle(color: c.muted)),
               if (kind == 'order') Text(l.putInOrder, style: TextStyle(color: c.muted, fontSize: 13)),
+              if (kind == 'dictation' && tx(item['hint'], lang).isNotEmpty)
+                Text(tx(item['hint'], lang), style: TextStyle(color: c.muted)),
             ]),
           ),
         ]),
@@ -148,7 +174,12 @@ class _QuizItemState extends State<_QuizItem> {
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                [widget.isCorrect ? l.correct : l.notQuite, if (!widget.isCorrect && kind == 'order') l.answerWas(item['answer'] as String), feedback]
+                [
+                  widget.isCorrect ? l.correct : l.notQuite,
+                  if (!widget.isCorrect && kind == 'order') l.answerWas(item['answer'] as String),
+                  if (!widget.isCorrect && kind == 'dictation') l.dictationAnswer(item['answer'] as String),
+                  feedback,
+                ]
                     .where((s) => s.isNotEmpty)
                     .join(' '),
                 style: TextStyle(color: widget.isCorrect ? c.good : c.bad),
@@ -183,6 +214,53 @@ class _QuizItemState extends State<_QuizItem> {
             ),
           );
         }),
+    ]);
+  }
+
+  /// "Listen and write": a Listen button, then a box with the letter keys.
+  Widget _dictation(BuildContext context, Map item, String target) {
+    final l = AppLocalizations.of(context);
+    final answered = widget.answer != null;
+    final audio = (item['audioUrl'] ?? item['audioFile'] ?? '') as String;
+    final word = item['answer'] as String;
+    void submit() {
+      if (answered || _typed.text.trim().isEmpty) return;
+      widget.onAnswer(_typed.text);
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (audio.isNotEmpty)
+        AudioPlayerTile(url: audio)
+      else
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton.icon(
+            icon: const Icon(Icons.volume_up_outlined),
+            label: Text(l.listenAgain),
+            onPressed: () {
+              if (!speakWord(word, target)) {
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.speechUnavailable)));
+              }
+            },
+          ),
+        ),
+      const SizedBox(height: 10),
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(
+          child: LetterTextField(
+            controller: _typed,
+            enabled: !answered,
+            onSubmitted: (_) => submit(),
+          ),
+        ),
+        if (!answered) ...[
+          const SizedBox(width: 10),
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: FilledButton(onPressed: submit, child: Text(l.check)),
+          ),
+        ],
+      ]),
     ]);
   }
 

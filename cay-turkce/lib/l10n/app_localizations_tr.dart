@@ -1332,4 +1332,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lettersHelpIntro => 'Yazmak için harf tuşuna dokun. Notu görmek için tuşa basılı tut ya da üzerine gel.';
+
+  @override
+  String lettersBarNote(String language) {
+    return 'Klavyende bu $language harfler olmayabilir (İngilizce klavyede yoktur). Yazmak için birine dokun.';
+  }
+
+  @override
+  String get dictationTitle => 'Dinle ve kelimeyi yaz';
+
+  @override
+  String get listenAgain => 'Dinle';
+
+  @override
+  String get speechUnavailable => 'Bu cihazda ses çalınamıyor. Canlı derste kelimeyi öğretmenin söyler.';
+
+  @override
+  String dictationAnswer(String word) {
+    return 'Kelime: $word';
+  }
 }

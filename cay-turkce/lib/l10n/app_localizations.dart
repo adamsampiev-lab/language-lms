@@ -2452,6 +2452,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap a letter key to type it. Hold a key, or point at it, to see its note.'**
   String get lettersHelpIntro;
+
+  /// No description provided for @lettersBarNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your keyboard may not have these {language} letters (an English keyboard doesn't). Tap one to type it.'**
+  String lettersBarNote(String language);
+
+  /// No description provided for @dictationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen and write the word'**
+  String get dictationTitle;
+
+  /// No description provided for @listenAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get listenAgain;
+
+  /// No description provided for @speechUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound can't play on this device. In a live class, your tutor says the word.'**
+  String get speechUnavailable;
+
+  /// No description provided for @dictationAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The word was: {word}'**
+  String dictationAnswer(String word);
 }
 
 class _AppLocalizationsDelegate

@@ -15,6 +15,7 @@
   ],
   "estimatedMinutes": 45,
   "worksheet": "alphabet",
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -690,28 +691,28 @@
         },
         {
           "speaker": "elif",
-          "tr": "Şe, e, ke, e, re. Şeker.",
-          "en": "Ş, e, k, e, r. Şeker."
+          "tr": "Ş-e-k-e-r. Şeker.",
+          "en": "Ş-e-k-e-r. Şeker."
         },
         {
           "speaker": "murat",
-          "tr": "Şe… Ş! Teşekkürler. Peki \"dağ\"?",
-          "en": "Ş… Ş! Thanks. And 'dağ'?"
+          "tr": "Ş… Teşekkürler. Peki \"dağ\"?",
+          "en": "Ş… Thanks. And 'dağ'?"
         },
         {
           "speaker": "elif",
-          "tr": "De, a, yumuşak ge. Dağ.",
-          "en": "D, a, soft g. Dağ."
+          "tr": "D-a-ğ. Dağ.",
+          "en": "D-a-ğ. Dağ."
         },
         {
           "speaker": "murat",
-          "tr": "Yumuşak ge… Tamam. Son kelime: \"göz\".",
-          "en": "Soft g… OK. Last word: 'göz'."
+          "tr": "Ğ… Tamam. Son kelime: \"göz\".",
+          "en": "Ğ… OK. Last word: 'göz'."
         },
         {
           "speaker": "elif",
-          "tr": "Ge, ö, ze. Göz.",
-          "en": "G, ö, z. Göz."
+          "tr": "G-ö-z. Göz.",
+          "en": "G-ö-z. Göz."
         },
         {
           "speaker": "murat",
@@ -720,10 +721,78 @@
         },
         {
           "speaker": "elif",
-          "tr": "Tabii! Çe, a, ye: çay!",
-          "en": "Of course! Ç, a, y: tea!"
+          "tr": "Tabii! Ç-a-y: çay!",
+          "en": "Of course! Ç-a-y: tea!"
         }
-      ]
+      ],
+      "starterRevision": 2
+    },
+    {
+      "type": "practice",
+      "title": {
+        "tr": "Bulmaca: duyduğun kelimeyi yaz",
+        "en": "Crossword: write the word you hear"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "dictation",
+          "answer": "şeker",
+          "hint": {
+            "en": "sugar"
+          }
+        },
+        {
+          "kind": "dictation",
+          "answer": "dağ",
+          "hint": {
+            "en": "mountain"
+          }
+        },
+        {
+          "kind": "dictation",
+          "answer": "göz",
+          "hint": {
+            "en": "eye"
+          }
+        },
+        {
+          "kind": "dictation",
+          "answer": "çay",
+          "hint": {
+            "en": "tea"
+          }
+        },
+        {
+          "kind": "dictation",
+          "answer": "kız",
+          "hint": {
+            "en": "girl"
+          }
+        },
+        {
+          "kind": "dictation",
+          "answer": "üzüm",
+          "hint": {
+            "en": "grapes"
+          }
+        },
+        {
+          "kind": "dictation",
+          "answer": "İstanbul",
+          "hint": {
+            "en": "Istanbul"
+          }
+        },
+        {
+          "kind": "dictation",
+          "answer": "teşekkürler",
+          "hint": {
+            "en": "thanks"
+          }
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -752,9 +821,9 @@
             "en": "How does Elif spell 'dağ'?"
           },
           "options": [
-            "de, a, ge",
-            "de, a, yumuşak ge",
-            "de, a, he"
+            "d-a-g",
+            "d-a-ğ",
+            "d-a-h"
           ],
           "answer": 1
         },
@@ -775,7 +844,8 @@
           ],
           "answer": "Bir çay, lütfen"
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "listening",
@@ -827,7 +897,7 @@
         "en": "Spell your name"
       },
       "task": {
-        "en": "Say your name, then spell it with Turkish letter names (a, be, ce, çe …)."
+        "en": "Say your name, then spell it letter by letter."
       },
       "live": {
         "en": "Tutor plays Elif. Ask the student to spell their name, their city and one Turkish word. Then the student asks the tutor."
@@ -845,19 +915,20 @@
         {
           "speaker": "elif",
           "tr": "Nasıl yazılır?",
-          "modelAnswer": "A, ne, ne, a."
+          "modelAnswer": "A-n-n-a."
         },
         {
           "speaker": "elif",
           "tr": "\"Çay\" nasıl yazılır?",
-          "modelAnswer": "Çe, a, ye."
+          "modelAnswer": "Ç-a-y."
         },
         {
           "speaker": "elif",
           "tr": "\"Şeker\" nasıl yazılır?",
-          "modelAnswer": "Şe, e, ke, e, re."
+          "modelAnswer": "Ş-e-k-e-r."
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "writing",

@@ -176,7 +176,29 @@ class _LetterTextFieldState extends State<LetterTextField> {
           // text box, so the box keeps the cursor.
           TextFieldTapRegion(child: Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Wrap(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+            // Students see why the keys are there; the Tutor-area forms
+            // (letters only while typing) skip the note.
+            if (!widget.lettersOnlyWhenFocused) ...[
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 1),
+                  child: Icon(Icons.keyboard_outlined, size: 16, color: context.c.muted),
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    l.lettersBarNote(tx(cfg.targetLanguageName, lang)),
+                    style: TextStyle(fontSize: 12.5, color: context.c.muted),
+                  ),
+                ),
+              ]),
+              const SizedBox(height: 6),
+            ],
+            Wrap(
               spacing: 6,
               runSpacing: 6,
               children: [
@@ -195,6 +217,8 @@ class _LetterTextFieldState extends State<LetterTextField> {
                     tooltip: l.lettersHelp,
                     onTap: () => _showLetterNotes(cfg, lang),
                   ),
+              ],
+            ),
               ],
             ),
           )),

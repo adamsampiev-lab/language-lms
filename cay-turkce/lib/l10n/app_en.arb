@@ -695,5 +695,24 @@
   "practiceFieldHint": "One per line. Put the missing word in curly brackets, then = English, then | wrong options:",
   "lettersHelp": "How do these letters sound?",
   "lettersHelpTitle": "Special letters",
-  "lettersHelpIntro": "Tap a letter key to type it. Hold a key, or point at it, to see its note."
+  "lettersHelpIntro": "Tap a letter key to type it. Hold a key, or point at it, to see its note.",
+  "lettersBarNote": "Your keyboard may not have these {language} letters (an English keyboard doesn't). Tap one to type it.",
+  "@lettersBarNote": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "dictationTitle": "Listen and write the word",
+  "listenAgain": "Listen",
+  "speechUnavailable": "Sound can't play on this device. In a live class, your tutor says the word.",
+  "dictationAnswer": "The word was: {word}",
+  "@dictationAnswer": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -289,7 +289,38 @@ class FirestoreContentRepository extends ContentRepository {
         }
         g++;
       }
-      if (missing.isEmpty && !practiceAdded) continue;
+      // Starter fixes (e.g. tutor feedback on the alphabet lesson): a bundled
+      // lesson with a higher "starterRevision" than the saved one brings its
+      // marked sections over. Each replaces the saved section with the same
+      // type and title, or is added after the section before it.
+      final newRev = (l.data['starterRevision'] as int?) ?? 1;
+      final oldRev = (updated.data['starterRevision'] as int?) ?? 1;
+      var revised = false;
+      if (newRev > oldRev) {
+        final saved = (updated.data['sections'] as List?) ?? <dynamic>[];
+        updated.data['sections'] = saved;
+        String keyOf(Map s) => '${s['type']}|${jsonEncode(s['title'])}';
+        final bundled = l.data['sections'] as List? ?? const [];
+        for (var i = 0; i < bundled.length; i++) {
+          final b = bundled[i] as Map;
+          if (((b['starterRevision'] as int?) ?? 1) <= oldRev) continue;
+          final at = saved.indexWhere((s) => keyOf(s as Map) == keyOf(b));
+          if (at >= 0) {
+            saved[at] = b;
+          } else {
+            var insertAt = saved.length;
+            if (i > 0) {
+              final before = keyOf(bundled[i - 1] as Map);
+              final prev = saved.indexWhere((s) => keyOf(s as Map) == before);
+              if (prev >= 0) insertAt = prev + 1;
+            }
+            saved.insert(insertAt, b);
+          }
+        }
+        updated.data['starterRevision'] = newRev;
+        revised = true;
+      }
+      if (missing.isEmpty && !practiceAdded && !revised) continue;
       updated.data['handouts'] = [...missing, ...(existing.data['handouts'] as List? ?? const [])];
       await saveLesson(updated);
       n++;

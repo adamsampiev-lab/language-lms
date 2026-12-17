@@ -590,6 +590,9 @@ class _QuestionRowState extends State<_QuestionRow> {
         row['prompt'] = q is Map ? q : <String, dynamic>{};
         row['words'] = <dynamic>[];
         row['answer'] = '';
+      } else if (k == 'dictation') {
+        row['answer'] = '';
+        row['hint'] = <String, dynamic>{};
       } else {
         row['question'] = q is Map ? q : <String, dynamic>{};
         row['options'] = <dynamic>['', ''];
@@ -607,11 +610,25 @@ class _QuestionRowState extends State<_QuestionRow> {
           DropdownMenuItem(value: 'mcq', child: Text(l.multipleChoice)),
           DropdownMenuItem(value: 'trueFalse', child: Text(l.trueFalse)),
           DropdownMenuItem(value: 'order', child: Text(l.putInOrder)),
+          DropdownMenuItem(value: 'dictation', child: Text(l.dictationTitle)),
         ],
         onChanged: (v) => v == null || v == kind ? null : switchKind(v),
       ),
       const SizedBox(height: 8),
     ];
+
+    if (kind == 'dictation') {
+      // "Listen and write": the word the app says aloud, and its meaning.
+      row.putIfAbsent('hint', () => <String, dynamic>{});
+      children.addAll([
+        JsonTextField(key: ValueKey('$kind-a'), map: row, field: 'answer', label: '${l.correctAnswer} ($targetName)', letters: true, onChanged: widget.onChanged),
+        const SizedBox(height: 8),
+        JsonTextField(key: ValueKey('$kind-h'), map: row, field: 'hint', lang: 'en', label: '${l.translation} (English)', onChanged: widget.onChanged),
+        const SizedBox(height: 8),
+        JsonTextField(key: ValueKey('$kind-fb'), map: row, field: 'feedback', lang: 'en', label: l.feedback, onChanged: widget.onChanged),
+      ]);
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
+    }
 
     if (row[qField] is String) {
       // e.g. a "choice" prompt like "Bu çay ___?"
