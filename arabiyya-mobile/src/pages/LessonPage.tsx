@@ -79,6 +79,7 @@ export function LessonPage({ unit, n, step }: { unit: string; n: number; step: n
         {lessonDone && <Tag>✓ {t('doneShort')}</Tag>}
       </div>
 
+      <div className="lesson-grid">
       <div className="lesson-strip" ref={strip}>
         {lesson.steps.map((s, i) => {
           const on = i === step;
@@ -143,6 +144,7 @@ export function LessonPage({ unit, n, step }: { unit: string; n: number; step: n
             </div>
           </>
         )}
+      </div>
       </div>
     </Shell>
   );

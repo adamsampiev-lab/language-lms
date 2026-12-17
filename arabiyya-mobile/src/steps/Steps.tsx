@@ -428,14 +428,15 @@ function TraceOne({ text }: { text: string }) {
     const g = c.getContext('2d')!;
     g.scale(dpr, dpr);
     g.clearRect(0, 0, r.width, r.height);
-    g.fillStyle = '#d9d2c5';
+    const css = getComputedStyle(document.documentElement);
+    g.fillStyle = css.getPropertyValue('--line').trim() || '#d9d2c5';
     const size = Math.min(r.height * 0.62, (r.width * 1.6) / Math.max(plain.length, 1));
     g.font = `${size}px "Noto Naskh Arabic", serif`;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.direction = 'rtl';
     g.fillText(plain, r.width / 2, r.height / 2);
-    g.strokeStyle = '#0F5E57';
+    g.strokeStyle = css.getPropertyValue('--accent').trim() || '#C9982E';
     g.lineWidth = Math.max(6, size / 14);
     g.lineCap = 'round';
     g.lineJoin = 'round';
