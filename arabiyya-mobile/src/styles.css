@@ -795,10 +795,10 @@ body::before { content: ''; position: fixed; inset: -10%; z-index: -1; pointer-e
   .appbar-sep { margin: 0 1px; }
 }
 @media (max-width: 380px) { .appbar .app-name .lat-name { display: none; } }
-.feature:has(.lvl-chips) { min-height: 140px; grid-template-rows: auto 1fr; }
+.feature:has(.lvl-chips) { grid-template-rows: auto auto; align-items: center; }
+.feature:has(.lvl-chips) .lvl-chips { align-self: start; }
 .feature:has(.lvl-chips) .feature-icon { width: 84px; height: 84px; border-radius: 20px; }
 .feature:has(.lvl-chips) .feature-icon .icon { width: 42px; height: 42px; }
 @media (min-width: 640px) {
-  .feature:has(.lvl-chips) { min-height: 152px; }
   .feature:has(.lvl-chips) .feature-icon { width: 84px; height: 84px; }
 }
