@@ -4,3 +4,18 @@ export const APP = {
   nameAr: 'يُسر',
   nameRu: 'Юср',
 };
+
+/** The tutor's contacts and standing meeting rooms. Leave a value empty to hide that option.
+ *  Rooms: paste a permanent meeting link (Zoom personal room, Google Meet, Telemost, Jitsi). */
+export const TUTOR = {
+  name: 'Arabic Talk',
+  instagram: 'arabictalkch',
+  telegram: 'adamsampi', // t.me/<name>
+  whatsapp: '', // phone in international format, digits only, e.g. 905551112233
+  rooms: {
+    zoom: '',
+    meet: '',
+    telemost: '',
+    jitsi: 'https://meet.jit.si/Yusr-ArabicTalk',
+  } as Record<string, string>,
+};

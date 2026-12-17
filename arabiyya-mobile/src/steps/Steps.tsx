@@ -163,9 +163,11 @@ function Match({ step, unit }: P<'match'>) {
   function pickRight(i: number) {
     if (sel === null || done.includes(i)) return;
     if (sel === i) {
+      navigator.vibrate?.(8);
       setDone([...done, i]);
       play(step.pairs[i].ar);
     } else {
+      navigator.vibrate?.([18, 40, 18]);
       setBad(i);
       setTimeout(() => setBad(null), 500);
     }

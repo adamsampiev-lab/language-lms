@@ -8,6 +8,9 @@ export interface Settings {
   translation: boolean;
   arSize: number; // 1 = normal
   theme: 'light' | 'dark' | 'system';
+  mode: 'self' | 'tutor';
+  role: 'student' | 'tutor';
+  lessonLink: string; // last meeting link the student pasted
 }
 export interface Progress {
   done: Record<string, true>; // "b1u01/3" -> lesson completed
@@ -28,11 +31,11 @@ function load(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '');
     return {
-      settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'dark', ...s.settings },
+      settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'dark', mode: 'self', role: 'student', lessonLink: '', ...s.settings },
       progress: { done: {}, steps: {}, ...s.progress },
     };
   } catch {
-    return { settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'dark' }, progress: { done: {}, steps: {} } };
+    return { settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'dark', mode: 'self', role: 'student', lessonLink: '' }, progress: { done: {}, steps: {} } };
   }
 }
 

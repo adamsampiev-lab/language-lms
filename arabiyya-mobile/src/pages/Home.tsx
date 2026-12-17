@@ -1,7 +1,7 @@
 // Home: photo hero card with "Continue", then the four books as level cards, then Words.
 import { loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
-import { useProgress } from '../store';
+import { useProgress, useSettings } from '../store';
 import { go } from '../router';
 import { Icon } from '../components/ui';
 import { Eyebrow, Footer, Panel, Shell } from '../components/shell';
@@ -12,7 +12,8 @@ export function Home() {
   const { t, tx, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
   const prog = useProgress();
-  if (!idx) return <Shell>{null}</Shell>;
+  const { mode, lessonLink } = useSettings();
+  if (!idx) return <Shell>{<Skeleton />}</Shell>;
   const last = prog.last;
   const unit = idx.units.find((u) => u.id === (last?.unit ?? 'b1u01')) ?? idx.units[0];
   const lesson = unit.lessons.find((l) => l.n === (last?.lesson ?? 1)) ?? unit.lessons[0];
@@ -20,7 +21,7 @@ export function Home() {
     <Shell>
       <div className="hero panel">
         <div className="hero-img">
-          <img src={imgUrl('b1u01', 'p28_0')} alt="" />
+          <img src={imgUrl('b1u01', 'p28_0')} alt="" width={480} height={360} fetchPriority="high" decoding="async" />
         </div>
         <div className="hero-body">
           <Eyebrow>Yusr · يُسر</Eyebrow>
@@ -37,6 +38,21 @@ export function Home() {
         </div>
       </div>
 
+      {mode === 'tutor' && (
+        <Panel className="feature live-feature" onClick={() => go('/live')}>
+          <span className="feature-icon live-dot">
+            <Icon name="video" />
+          </span>
+          <span className="feature-t">
+            <span className="feature-title">{t('live')}</span>
+            <span className="muted">{lessonLink ? lessonLink.replace(/^https?:\/\//, '').slice(0, 40) : t('liveCardText')}</span>
+          </span>
+          <span className="accent flip">
+            <Icon name="arrow" />
+          </span>
+        </Panel>
+      )}
+
       <div className="h2-row">
         <h2>{t('chooseBook')}</h2>
         <span className="muted">{t('levels')}</span>
@@ -46,12 +62,19 @@ export function Home() {
           const units = idx.units.filter((u) => u.book === b.n);
           const ready = units.filter((u) => u.ready).length;
           const pages = units.filter((u) => !u.ready && u.pages).length;
+          const total = units.filter((u) => u.ready).reduce((n, u) => n + u.lessons.length, 0);
+          const done = units.filter((u) => u.ready).reduce((n, u) => n + u.lessons.filter((l) => prog.done[`${u.id}/${l.n}`]).length, 0);
           return (
             <Panel key={b.n} className="level" onClick={() => go(`/book/${b.n}`)}>
               <span className="level-n">
                 {t('book')} {b.n}
               </span>
               <span className="muted">{tx(b.level)}</span>
+              {total > 0 && (
+                <span className="meter" aria-label={`${done}/${total}`}>
+                  <span style={{ width: `${Math.max(4, (done / total) * 100)}%` }} />
+                </span>
+              )}
               <span className="level-go">
                 {ready || pages ? (
                   <>
@@ -108,5 +131,19 @@ export function Home() {
       </Panel>
       <Footer />
     </Shell>
+  );
+}
+
+function Skeleton() {
+  return (
+    <div className="skel-wrap" aria-hidden="true">
+      <div className="skel hero-skel" />
+      <div className="skel line" />
+      <div className="level-grid">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="skel card-skel" />
+        ))}
+      </div>
+    </div>
   );
 }

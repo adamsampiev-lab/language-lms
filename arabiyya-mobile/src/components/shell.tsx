@@ -4,14 +4,16 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { APP } from '../config';
 import { useI18n } from '../i18n';
-import { go } from '../router';
+import { go, useRoute } from '../router';
 import { setSetting, useSettings } from '../store';
 import { Icon } from './ui';
 import type { Lang } from '../types';
 
 export function Shell({ children, banner = true }: { children: ReactNode; banner?: boolean }) {
   const { t } = useI18n();
+  const s = useSettings();
   const [sheet, setSheet] = useState(false);
+  const { parts } = useRoute();
   return (
     <div className="shell">
       <header className="appbar">
@@ -21,7 +23,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
             <AppName />
           </a>
           <span className="spacer" />
-          <button className="icon-btn accent" onClick={() => go('/words')} aria-label={t('words')} title={t('words')}>
+          <button className="icon-btn accent wide-only" onClick={() => go('/words')} aria-label={t('words')} title={t('words')}>
             <Icon name="openbook" />
           </button>
           <button className="icon-btn" onClick={() => setSheet(true)} aria-label={t('settingsSheet')} title={t('settingsSheet')}>
@@ -34,12 +36,54 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
       </header>
       {banner && (
         <div className="modebar">
-          <div className="page-w">{t('bannerSelf')}</div>
+          <div className="page-w modebar-in">
+            <div className="seg" role="tablist">
+              <span className={`seg-thumb ${s.mode === 'tutor' ? 'end' : ''}`} />
+              <button role="tab" aria-selected={s.mode === 'self'} className={s.mode === 'self' ? 'on' : ''} onClick={() => setSetting('mode', 'self')}>
+                {t('modeSelf')}
+              </button>
+              <button role="tab" aria-selected={s.mode === 'tutor'} className={s.mode === 'tutor' ? 'on' : ''} onClick={() => setSetting('mode', 'tutor')}>
+                {t('modeTutor')}
+              </button>
+            </div>
+            <span className="modebar-text wide-only">{s.mode === 'tutor' ? t('bannerTutor') : t('bannerSelf')}</span>
+          </div>
         </div>
       )}
-      <main className="page-w page">{children}</main>
+      <main key={parts.join('/')} className="page-w page enter">
+        {children}
+      </main>
+      <TabBar route={parts[0] ?? ''} />
       {sheet && <DisplaySheet onClose={() => setSheet(false)} />}
     </div>
+  );
+}
+
+/** Phone-style bottom tabs (hidden on wide screens, where the top bar has the links). */
+function TabBar({ route }: { route: string }) {
+  const { t } = useI18n();
+  const { mode } = useSettings();
+  const tabs: [string, string, string, string[]][] = [
+    ['/', 'home', t('home'), ['']],
+    ['/course', 'book', t('course'), ['course', 'book', 'unit', 'lesson']],
+    ['/words', 'cards', t('words'), ['words']],
+    ['/grammar', 'grammar', t('grammar'), ['grammar']],
+    mode === 'tutor' ? ['/live', 'video', t('liveShort'), ['live']] : ['/settings', 'person', t('profile'), ['settings']],
+  ];
+  return (
+    <nav className="tabbar">
+      {tabs.map(([href, icon, label, routes]) => {
+        const on = routes.includes(route);
+        return (
+          <a key={href} href={'#' + href} className={on ? 'on' : ''} aria-current={on ? 'page' : undefined}>
+            <span className="tab-ico">
+              <Icon name={icon} />
+            </span>
+            <span className="tab-label">{label}</span>
+          </a>
+        );
+      })}
+    </nav>
   );
 }
 
