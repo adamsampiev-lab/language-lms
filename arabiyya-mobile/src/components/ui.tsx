@@ -4,7 +4,7 @@ import { useSettings } from '../store';
 import { stripMarks } from '../script';
 import { useI18n } from '../i18n';
 import { play, sourceFor, type AudioSource } from '../audio';
-import { imgUrl } from '../content';
+import { imgUrl, picUnit } from '../content';
 
 /** Arabic text: honours the vowel-marks switch and the Arabic size setting. */
 export function Ar({ children, big, className = '' }: { children: string; big?: boolean; className?: string }) {
@@ -73,9 +73,10 @@ function usePack(unit: string) {
 }
 
 export function Pic({ unit, img, className = '' }: { unit: string; img?: string; className?: string }) {
-  const pack = usePack(unit);
+  const owner = picUnit(unit, img ?? '');
+  const pack = usePack(owner);
   if (!img) return null;
-  if (PACKED.has(unit)) {
+  if (PACKED.has(owner)) {
     return pack?.[img] ? <img className={`pic ${className}`} src={pack[img]} alt="" draggable={false} /> : <span className={`pic pic-wait ${className}`} />;
   }
   return <img className={`pic ${className}`} src={imgUrl(unit, img)} alt="" loading="lazy" draggable={false} />;

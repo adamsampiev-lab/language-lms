@@ -41,7 +41,15 @@ export function useLoad<T>(f: () => Promise<T>, deps: unknown[]): T | undefined 
   return v;
 }
 
-export const imgUrl = (unit: string, img: string) => `img/${unit.slice(0, unit.indexOf('u'))}/${unit}/${img}.webp?v=3`;
+/** Unit folder that holds a picture: ids like u9_c_white live in b1u09 even when another unit reuses them. */
+export const picUnit = (unit: string, img: string) => {
+  const m = /^u(\d+)_/.exec(img);
+  return m ? `${unit.slice(0, unit.indexOf('u'))}u${m[1].padStart(2, '0')}` : unit;
+};
+export const imgUrl = (unit: string, img: string) => {
+  const u = picUnit(unit, img);
+  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}.webp?v=3`;
+};
 export const pageUrl = (part: string, page: number) => `pages/${part}/${String(page).padStart(3, '0')}.webp`;
 
 /** Word forms (content/forms.json, built by content-src/morph.py). */

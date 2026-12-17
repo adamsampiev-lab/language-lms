@@ -191,6 +191,10 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
             out.append(f'<path d="M-40,{hy-34} Q0,{hy-46} 40,{hy-34}" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round"/>')
             out.append(f'<path d="M-40,{hy-26} Q0,{hy-38} 40,{hy-26}" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round"/>')
             out.append(f'<ellipse cx="{turn*5}" cy="{hy+4}" rx="32" ry="38" fill="{skin}"/>')
+        elif head == "police":
+            out.append(f'<path d="M-38,{hy-6} Q-42,{hy-40} 0,{hy-40} Q40,{hy-40} 38,{hy-6} Z" fill="{hc}"/>')
+            out.append(f'<path d="M-44,{hy-30} Q-46,{hy-78} 0,{hy-80} Q46,{hy-78} 44,{hy-30} Z" fill="#1F2E4A"/><rect x="-46" y="{hy-36}" width="92" height="12" rx="3" fill="#0F1A2E"/>'
+                       f'<path d="M-40,{hy-24} Q0,{hy-12} 40,{hy-24} L36,{hy-30} L-36,{hy-30} Z" fill="#0B0B0B"/><circle cx="0" cy="{hy-56}" r="8" fill="#D4A437"/>')
         elif head == "cap":
             out.append(f'<path d="M-34,{hy-26} Q0,{hy-64} 34,{hy-26} Z" fill="#F3EBD8" stroke="{GOLD}" stroke-width="3"/>')
         else:
