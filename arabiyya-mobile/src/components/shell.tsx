@@ -149,7 +149,7 @@ export function useTheme() {
   const dark = useIsDark();
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#1D1B1A' : '#FFFFFF');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#0B0B0B');
   }, [dark]);
 }
 

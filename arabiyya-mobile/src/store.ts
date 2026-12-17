@@ -28,11 +28,11 @@ function load(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '');
     return {
-      settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'system', ...s.settings },
+      settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'dark', ...s.settings },
       progress: { done: {}, steps: {}, ...s.progress },
     };
   } catch {
-    return { settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'system' }, progress: { done: {}, steps: {} } };
+    return { settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'dark' }, progress: { done: {}, steps: {} } };
   }
 }
 

@@ -2,24 +2,30 @@
    border, pill buttons, red-style eyebrows (here in Yusr teal), display headings.
    Logical properties (inline-start/end) so the Arabic interface mirrors itself. */
 :root {
-  --bg: #F8F7F6;
-  --surface: #FFFFFF;
-  --surface2: #EFEDEB;
-  --ink: #1E1B1A;
-  --muted: #6B6563;
-  --line: #E3E0DE;
-  --accent: #0F5E57;
-  --on-accent: #FFFFFF;
-  --accent-soft: #E2EFEC;
-  --hero: #24201F;
-  --gold: #D9982B;
-  --gold-soft: #FBF0DA;
+  /* Arabic Talk colours: black, gold, cream (from the @arabictalkch logo). */
+  --black: #0B0B0B;
+  --gold-1: #D4A437;
+  --gold-2: #E8C266;
+  --cream: #F3EBD8;
+  --bg: #F6F0E1;
+  --surface: #FFFCF4;
+  --surface2: #EDE4CF;
+  --ink: #15120D;
+  --muted: #6E6452;
+  --line: #E2D6BA;
+  --accent: #C9982E;
+  --accent-ink: #8C6412;
+  --on-accent: #0B0B0B;
+  --accent-soft: #F3E6C3;
+  --hero: #0B0B0B;
+  --gold: #C9982E;
+  --gold-soft: #F6EBCD;
   --ok: #2C7A4B;
   --ok-soft: #E3F2E8;
   --bad: #A3332A;
   --bad-soft: #F8E4E1;
-  --sp-a: #0F5E57;
-  --sp-b: #A2600F;
+  --sp-a: #8C6412;
+  --sp-b: #15120D;
   --sp-c: #6A4FA3;
   --brand: var(--accent);
   --brand-2: var(--gold);
@@ -34,24 +40,25 @@
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #141312;
-  --surface: #1D1B1A;
-  --surface2: #2A2726;
-  --ink: #F2EFED;
-  --muted: #A8A19E;
-  --line: #34302E;
-  --accent: #4FB3A6;
-  --on-accent: #0D1F1D;
-  --accent-soft: #1F3532;
-  --hero: #0E0D0C;
-  --gold: #E0A845;
-  --gold-soft: #3A2F1C;
+  --bg: #0B0B0B;
+  --surface: #151411;
+  --surface2: #221F19;
+  --ink: #F3EBD8;
+  --muted: #B0A58C;
+  --line: #3A3122;
+  --accent: #D4A437;
+  --accent-ink: #E3B84F;
+  --on-accent: #0B0B0B;
+  --accent-soft: #2E2615;
+  --hero: #000000;
+  --gold: #D4A437;
+  --gold-soft: #2E2615;
   --ok: #5CB97F;
   --ok-soft: #1E3325;
   --bad: #E0705F;
   --bad-soft: #3D2420;
-  --sp-a: #4FB3A6;
-  --sp-b: #E0A845;
+  --sp-a: #E3B84F;
+  --sp-b: #F3EBD8;
   --sp-c: #B39DE6;
   color-scheme: dark;
 }
@@ -66,7 +73,7 @@ a { color: inherit; }
 .ar-big { line-height: 1.6; }
 .loading { height: 60vh; }
 .muted { color: var(--muted); }
-.accent { color: var(--accent); }
+.accent { color: var(--accent-ink); }
 .spacer { flex: 1; }
 .small { font-size: .85rem; }
 .center { text-align: center; justify-content: center; }
@@ -88,7 +95,7 @@ a { color: inherit; }
 .app-name { font-family: 'Bricolage Grotesque', 'Noto Sans', sans-serif; font-weight: 700; letter-spacing: -.3px; white-space: nowrap; }
 .ar-name { font-family: 'Noto Naskh Arabic', serif; }
 .icon-btn { border: 0; background: transparent; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
-.icon-btn.accent { color: var(--accent); }
+.icon-btn.accent { color: var(--accent-ink); }
 .icon-btn:active { background: var(--surface2); }
 .modebar { background: var(--surface2); font-size: 14px; padding: 10px 0; }
 
@@ -110,7 +117,7 @@ a { color: inherit; }
 .crumbs { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
 .crumbs .sep { margin: 0 6px; }
 .crumbs a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--muted); }
-.eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.eyebrow { color: var(--accent-ink); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
 [dir='rtl'] .eyebrow { letter-spacing: 0; font-size: 13px; }
 .ctag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; background: var(--surface2); border-radius: 99px; font-size: 12px; color: var(--muted); }
 .ctag .icon { width: 14px; height: 14px; }
@@ -129,19 +136,19 @@ a { color: inherit; }
 .ibox { display: flex; gap: 10px; align-items: flex-start; background: var(--surface2); border-radius: 12px; padding: 14px; margin-top: 14px; line-height: 1.45; }
 .ibox-tag { background: var(--ink); color: var(--bg); font-size: 11px; font-weight: 800; letter-spacing: .8px; padding: 3px 7px; border-radius: 5px; flex: none; }
 .foot { margin-top: 48px; border-top: 1px solid var(--line); padding: 18px 0 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; color: var(--muted); font-size: 14px; }
-.foot a { color: var(--accent); text-decoration: none; }
+.foot a { color: var(--accent-ink); text-decoration: none; }
 
 /* ---------- buttons ---------- */
 .btn { border: 0; background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 12px 18px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 6px; justify-content: center; min-height: 44px; text-align: center; }
 .btn .icon { width: 18px; height: 18px; }
 .btn:disabled { opacity: .35; }
 .btn.ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-.btn.text { background: transparent; color: var(--accent); padding-inline: 10px; }
+.btn.text { background: transparent; color: var(--accent-ink); padding-inline: 10px; }
 .btn.small { min-height: 36px; padding: 6px 14px; font-size: 14px; }
 .btn.wide { width: 100%; }
 .btn.danger { color: var(--bad); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.badge { font-size: .75rem; padding: .2rem .55rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.badge { font-size: .75rem; padding: .2rem .55rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap; }
 .row-center { display: flex; justify-content: center; margin: .6rem 0; }
 
 .play { border: 0; background: var(--accent); color: var(--on-accent); height: 44px; min-width: 44px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: .35rem; padding: 0 .7rem; position: relative; flex: none; }
@@ -163,7 +170,7 @@ a { color: inherit; }
 .level-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .level { border-color: var(--accent); display: flex; flex-direction: column; gap: 4px; padding: 18px 18px 16px; min-height: 128px; }
 .level-n { font-family: var(--display); font-weight: 700; font-size: 22px; }
-.level-go { margin-top: auto; padding-top: 14px; color: var(--accent); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.level-go { margin-top: auto; padding-top: 14px; color: var(--accent-ink); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .level-go .icon, .card-go .icon { width: 15px; height: 15px; }
 .feature { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
 .feature-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; flex: none; }
@@ -179,11 +186,11 @@ a { color: inherit; }
 .unit-card.dim { opacity: .6; }
 .card-ar { font-size: 1.5rem !important; font-weight: 700; line-height: 1.7; }
 .card-sub { color: var(--muted); font-size: 14px; }
-.card-go { margin-top: 12px; color: var(--accent); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.card-go { margin-top: 12px; color: var(--accent-ink); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
 .unit-title { display: block; font-size: 2.1rem !important; font-weight: 700; line-height: 1.6; margin-top: 4px; }
 .lesson-card { display: flex; gap: 16px; align-items: flex-start; }
 .lesson-card.is-done { background: var(--surface2); }
-.lesson-num { font-family: var(--display); color: var(--accent); font-size: 24px; font-weight: 700; width: 28px; text-align: center; flex: none; padding-top: 2px; }
+.lesson-num { font-family: var(--display); color: var(--accent-ink); font-size: 24px; font-weight: 700; width: 28px; text-align: center; flex: none; padding-top: 2px; }
 .lesson-num .icon { width: 24px; height: 24px; }
 .lesson-main { flex: 1; display: flex; flex-direction: column; }
 .lesson-title { font-family: var(--display); font-weight: 700; font-size: 19px; }
@@ -196,7 +203,7 @@ a { color: inherit; }
 .sc-n { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--muted); }
 .sc-n .icon { width: 13px; height: 13px; }
 .sc-n.cur { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.sc-n.ok { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.sc-n.ok { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
 .step-panel { padding: 18px; }
 .step-title { display: block; font-size: 1.35rem !important; font-weight: 700; margin-top: 6px; line-height: 1.7; }
 .step-body { margin-top: 16px; }
@@ -361,3 +368,19 @@ a { color: inherit; }
   .hero h1 { font-size: 40px; }
   .step-panel { padding: 28px; }
 }
+
+/* Brand bar: black with gold, in both themes (as in the Arabic Talk logo). */
+.appbar { background: var(--black); border-bottom: 1px solid #3A3122; color: var(--cream); }
+.appbar .icon-btn { color: var(--gold-2); }
+.appbar .icon-btn:active { background: #ffffff14; }
+.app-name { color: var(--cream); }
+.app-name .accent { color: var(--gold-1); }
+.mark { background: var(--black); color: var(--gold-1); box-shadow: inset 0 0 0 1.5px var(--gold-1), inset 0 0 0 3px var(--black), inset 0 0 0 4px #D4A43766; border-radius: 50%; }
+.mark::after { display: none; }
+.modebar { background: var(--surface2); }
+.level { border-color: var(--accent); }
+.hero-img { background: var(--black); }
+.feature-icon { background: var(--black); color: var(--gold-1); box-shadow: inset 0 0 0 1.5px var(--gold-1); }
+.chip-s { background: var(--black); color: var(--gold-2); }
+.btn.ghost { color: var(--ink); }
+.lesson-num { color: var(--accent-ink); }
