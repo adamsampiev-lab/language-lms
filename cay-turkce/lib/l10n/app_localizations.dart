@@ -2456,7 +2456,7 @@ abstract class AppLocalizations {
   /// No description provided for @lettersBarNote.
   ///
   /// In en, this message translates to:
-  /// **'Your keyboard may not have these {language} letters (an English keyboard doesn't). Tap one to type it.'**
+  /// **'Your keyboard may not have these {language} letters (an English keyboard doesn\'t). Tap one to type it.'**
   String lettersBarNote(String language);
 
   /// No description provided for @dictationTitle.
@@ -2474,7 +2474,7 @@ abstract class AppLocalizations {
   /// No description provided for @speechUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Sound can't play on this device. In a live class, your tutor says the word.'**
+  /// **'Sound can\'t play on this device. In a live class, your tutor says the word.'**
   String get speechUnavailable;
 
   /// No description provided for @dictationAnswer.

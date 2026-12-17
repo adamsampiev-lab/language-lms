@@ -1331,7 +1331,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lettersHelpTitle => 'Özel harfler';
 
   @override
-  String get lettersHelpIntro => 'Yazmak için harf tuşuna dokun. Notu görmek için tuşa basılı tut ya da üzerine gel.';
+  String get lettersHelpIntro =>
+      'Yazmak için harf tuşuna dokun. Notu görmek için tuşa basılı tut ya da üzerine gel.';
 
   @override
   String lettersBarNote(String language) {
@@ -1345,7 +1346,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get listenAgain => 'Dinle';
 
   @override
-  String get speechUnavailable => 'Bu cihazda ses çalınamıyor. Canlı derste kelimeyi öğretmenin söyler.';
+  String get speechUnavailable =>
+      'Bu cihazda ses çalınamıyor. Canlı derste kelimeyi öğretmenin söyler.';
 
   @override
   String dictationAnswer(String word) {

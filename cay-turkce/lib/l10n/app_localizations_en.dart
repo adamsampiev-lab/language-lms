@@ -1347,7 +1347,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lettersHelpTitle => 'Special letters';
 
   @override
-  String get lettersHelpIntro => 'Tap a letter key to type it. Hold a key, or point at it, to see its note.';
+  String get lettersHelpIntro =>
+      'Tap a letter key to type it. Hold a key, or point at it, to see its note.';
 
   @override
   String lettersBarNote(String language) {
@@ -1361,7 +1362,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listenAgain => 'Listen';
 
   @override
-  String get speechUnavailable => 'Sound can\'t play on this device. In a live class, your tutor says the word.';
+  String get speechUnavailable =>
+      'Sound can\'t play on this device. In a live class, your tutor says the word.';
 
   @override
   String dictationAnswer(String word) {
