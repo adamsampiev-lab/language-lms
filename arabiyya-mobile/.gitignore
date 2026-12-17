@@ -2,3 +2,7 @@ node_modules
 dist
 dev-dist
 __pycache__
+
+# tsc -b output (never commit; .js next to .tsx shadows the sources in Vite)
+*.tsbuildinfo
+src/**/*.js

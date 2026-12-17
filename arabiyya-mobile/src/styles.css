@@ -681,7 +681,7 @@ body::before { content: ''; position: fixed; inset: -10%; z-index: -1; pointer-e
   -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
 }
 .lesson-card.is-done { background: var(--glass-2); }
-.appbar { background: rgba(11, 11, 11, .72); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-bottom-color: rgba(212, 164, 55, .22); }
+.appbar { background: rgba(11, 11, 11, .9); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-bottom-color: rgba(212, 164, 55, .22); }
 .modebar { background: var(--glass-2); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .pills, .seg { background: var(--glass-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 @media (max-width: 767px) {
@@ -718,3 +718,9 @@ body::before { content: ''; position: fixed; inset: -10%; z-index: -1; pointer-e
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(160deg, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, .25) 38%, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, .18) 100%);
 }
+
+/* Brand wordmark (owner picked variant 1, 2026-12-17): Ruqaa calligraphy يُسر + spaced small caps ЮСР / YUSR */
+.app-name { display: inline-flex; align-items: center; gap: .55em; font-family: inherit; letter-spacing: 0; }
+.app-name .ar-name { font-family: 'Aref Ruqaa', 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 1.55em; line-height: 1; padding: 0 .08em .1em; direction: rtl; }
+.gold-text { background: linear-gradient(170deg, #F6DC8C 0%, #D4A437 45%, #A87A1E 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.app-name .lat-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: .8em; letter-spacing: .45em; color: var(--cream); }
