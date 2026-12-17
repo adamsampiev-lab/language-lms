@@ -54,8 +54,30 @@ export function Play({ text, small, label }: { text: string; small?: boolean; la
   );
 }
 
+// Demo builds (VITE_IMG_PACK=b1u02,b1u03,...) load a unit's pictures as one JSON file of data URIs,
+// to stay under the file limit of the hosting used for previews. Normal builds use one file per picture.
+const PACKED = new Set((import.meta.env.VITE_IMG_PACK || '').split(',').filter(Boolean));
+const packs: Record<string, Promise<Record<string, string>>> = {};
+function usePack(unit: string) {
+  const [map, setMap] = useState<Record<string, string> | null>(null);
+  useEffect(() => {
+    if (!PACKED.has(unit)) return;
+    packs[unit] ??= fetch(`img/${unit.slice(0, unit.indexOf('u'))}/${unit}.pack.json`).then((r) => r.json());
+    let live = true;
+    packs[unit].then((m) => live && setMap(m));
+    return () => {
+      live = false;
+    };
+  }, [unit]);
+  return map;
+}
+
 export function Pic({ unit, img, className = '' }: { unit: string; img?: string; className?: string }) {
+  const pack = usePack(unit);
   if (!img) return null;
+  if (PACKED.has(unit)) {
+    return pack?.[img] ? <img className={`pic ${className}`} src={pack[img]} alt="" draggable={false} /> : <span className={`pic pic-wait ${className}`} />;
+  }
   return <img className={`pic ${className}`} src={imgUrl(unit, img)} alt="" loading="lazy" draggable={false} />;
 }
 

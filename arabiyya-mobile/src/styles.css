@@ -639,3 +639,4 @@ img { -webkit-user-drag: none; }
 .share-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .share-row .btn { justify-content: center; text-decoration: none; }
 .live-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.pic-wait { aspect-ratio: 4/3; }
