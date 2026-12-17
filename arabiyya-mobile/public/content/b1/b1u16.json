@@ -890,11 +890,7 @@
        ],
        "a": 3
       }
-     ],
-     "note": {
-      "ru": "Лишнее: горы (не люди), скауты (не месяц), жертвенное животное (не населённый пункт).",
-      "en": "Odd ones: mountains (not people), scouts (not a month), the sacrificial animal (not a place)."
-     }
+     ]
     },
     {
      "t": "match",
@@ -3838,11 +3834,7 @@
        ],
        "a": 2
       }
-     ],
-     "note": {
-      "ru": "Правильно: أَهْلٌ، إِسْلامٌ، رَكْعَةٌ، الأولى، عُطْلَةٌ.",
-      "en": "Correct: أَهْلٌ، إِسْلامٌ، رَكْعَةٌ، الأولى، عُطْلَةٌ."
-     }
+     ]
     },
     {
      "t": "choice",
@@ -4193,11 +4185,7 @@
        ],
        "a": 3
       }
-     ],
-     "note": {
-      "ru": "Лишние: скауты (не обряд), жертвенное животное (не месяц), шаабан (не обряд хаджа), человек (не путь), праздник (не место), «путешествует» (не обряд), горы (не люди).",
-      "en": "Odd ones: scouts (not a rite), the sacrificial animal (not a month), Sha'ban (not a Hajj rite), person (not a way to travel), Eid (not a place), 'travels' (not a rite), mountains (not people)."
-     }
+     ]
     },
     {
      "t": "homework",

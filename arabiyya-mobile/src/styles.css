@@ -782,3 +782,23 @@ body::before { content: ''; position: fixed; inset: -10%; z-index: -1; pointer-e
 .fm-plain .fm { color: var(--text) !important; }
 .fm-quiz-top .ctag { white-space: nowrap; flex: none; }
 .fm-rootchips { display: inline-flex; gap: inherit; }
+
+/* Owner 2026-12-17 (20:56): Back button in the top bar; Words + Grammar + Forms icons together;
+   feature-card icons the size of the board icon, freed height goes between the text and the 1–4 buttons. */
+.appbar-back { margin-inline-end: 2px; }
+.appbar-sep { width: 1px; height: 22px; background: rgba(212, 164, 55, .25); margin: 0 4px; }
+.top-link.on { background: rgba(212, 164, 55, .16); }
+@media (max-width: 420px) {
+  .appbar-in { padding-inline: 4px; gap: 0; }
+  .appbar .icon-btn { width: 38px; height: 38px; }
+  .appbar .brand { gap: 6px; }
+  .appbar-sep { margin: 0 1px; }
+}
+@media (max-width: 380px) { .appbar .app-name .lat-name { display: none; } }
+.feature:has(.lvl-chips) { min-height: 140px; grid-template-rows: auto 1fr; }
+.feature:has(.lvl-chips) .feature-icon { width: 84px; height: 84px; border-radius: 20px; }
+.feature:has(.lvl-chips) .feature-icon .icon { width: 42px; height: 42px; }
+@media (min-width: 640px) {
+  .feature:has(.lvl-chips) { min-height: 152px; }
+  .feature:has(.lvl-chips) .feature-icon { width: 84px; height: 84px; }
+}

@@ -5,7 +5,7 @@ import { BoardHost } from './Board';
 import { useEffect, useState, type ReactNode } from 'react';
 import { APP } from '../config';
 import { useI18n } from '../i18n';
-import { go, useRoute } from '../router';
+import { go, goBack, useRoute } from '../router';
 import { setSetting, useSettings } from '../store';
 import { Icon } from './ui';
 import type { Lang } from '../types';
@@ -19,14 +19,24 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
     <div className="shell">
       <header className="appbar">
         <div className="appbar-in">
+          {parts.length > 0 && (
+            <button className="icon-btn flip appbar-back" onClick={goBack} aria-label={t('back')} title={t('back')}>
+              <Icon name="back" />
+            </button>
+          )}
           <a className="brand" href="#/">
             <BrandMark />
             <AppName />
           </a>
           <span className="spacer" />
-          <button className="icon-btn accent wide-only" onClick={() => go('/words')} aria-label={t('words')} title={t('words')}>
-            <Icon name="openbook" />
-          </button>
+          {([['/words', 'openbook', t('words'), 'words'], ['/grammar', 'grammar', t('grammar'), 'grammar'], ['/forms', 'forms', t('forms'), 'forms']] as const).map(
+            ([href, icon, label, r]) => (
+              <button key={href} className={`icon-btn accent top-link ${parts[0] === r ? 'on' : ''}`} onClick={() => go(href)} aria-label={label} title={label}>
+                <Icon name={icon} />
+              </button>
+            ),
+          )}
+          <span className="appbar-sep" />
           <button className="icon-btn" onClick={() => setSheet(true)} aria-label={t('settingsSheet')} title={t('settingsSheet')}>
             <Icon name="tune" />
           </button>
