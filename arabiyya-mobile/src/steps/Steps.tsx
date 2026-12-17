@@ -357,11 +357,18 @@ function Repeat({ step, unit }: P<'repeat'>) {
 }
 
 // ---------------- Answer the question (open, self-checked) ----------------
-function Answer({ step }: P<'answer'>) {
+function Answer({ step, unit }: P<'answer'>) {
   const { t } = useI18n();
   const [open, setOpen] = useState<Record<number, boolean>>({});
   return (
     <div className="stack">
+      {step.img && <Pic unit={unit} img={step.img} className="q-pic" />}
+      {step.text && (
+        <div className="card read-text">
+          <Play text={step.text} small />
+          <Ar>{step.text}</Ar>
+        </div>
+      )}
       {step.items.map((x, i) => (
         <div key={i} className="qa">
           <div className="qa-q">

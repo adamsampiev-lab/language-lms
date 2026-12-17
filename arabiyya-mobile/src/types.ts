@@ -42,7 +42,7 @@ export type Step =
   | (StepBase & { t: 'table'; rows: string[][][] })
   | (StepBase & { t: 'sounds'; pairs: { a: string; b: string; words: [string, string][] }[] })
   | (StepBase & { t: 'repeat'; items: { ar: string; ref?: string; img?: Img; tr?: L }[]; big?: boolean })
-  | (StepBase & { t: 'answer'; items: { q: string; a: string }[] })
+  | (StepBase & { t: 'answer'; text?: string; img?: string; items: { q: string; a: string }[] })
   | (StepBase & { t: 'letters'; groups: { letter: string; forms: string[]; words: string[] }[] })
   | (StepBase & { t: 'trace'; items: string[]; copy?: boolean })
   | (StepBase & { t: 'lines' })
