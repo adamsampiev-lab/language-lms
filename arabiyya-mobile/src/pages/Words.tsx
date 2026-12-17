@@ -28,10 +28,10 @@ export function Words() {
   const { t, lang } = useI18n();
   const words = useLoad(loadWords, []);
   const idx = useLoad(loadIndex, []);
-  const [unit, setUnit] = useState('all');
+  const [unit, setUnit] = useState(() => sessionStorage.getItem('wunit') || 'all');
   const [mode, setMode] = useState<Mode>(() => (sessionStorage.getItem('wmode') as Mode) || 'flash');
   const [dir, setDir] = useState<Dir>(() => (sessionStorage.getItem('wdir') as Dir) || 'ar');
-  const list = useMemo(() => (words ?? []).filter((w) => unit === 'all' || w.unit === unit), [words, unit]);
+  const list = useMemo(() => (words ?? []).filter((w) => unit === 'all' || w.unit === unit || (/^b\d$/.test(unit) && w.unit.startsWith(unit + 'u'))), [words, unit]);
   if (!words || !idx) return <Shell>{null}</Shell>;
   const units = idx.units.filter((u) => words.some((w) => w.unit === u.id));
   const other = lang === 'ar' ? 'EN' : lang.toUpperCase();
@@ -54,8 +54,13 @@ export function Words() {
         />
       </div>
       <div className="filters">
-        <select value={unit} onChange={(e) => setUnit(e.target.value)}>
+        <select value={unit} onChange={(e) => (setUnit(e.target.value), sessionStorage.setItem('wunit', e.target.value))}>
           <option value="all">{t('all')}</option>
+          {[...new Set(units.map((u) => u.book))].map((b) => (
+            <option key={'b' + b} value={'b' + b}>
+              {t('book')} {b}
+            </option>
+          ))}
           {units.map((u) => (
             <option key={u.id} value={u.id}>
               {t('book')} {u.book} · {t('unit')} {u.n}

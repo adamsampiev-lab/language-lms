@@ -99,17 +99,11 @@ export function Home() {
         <span className="feature-t">
           <span className="feature-title">{t('words')}</span>
           <span className="muted">{t('wordsCardText')}</span>
-          <span className="chips">
-            {idx.books.map((b) => (
-              <span key={b.n} className="chip-s">
-                {b.n}
-              </span>
-            ))}
-          </span>
         </span>
         <span className="accent flip">
           <Icon name="arrow" />
         </span>
+        <LevelChips books={idx.books.map((b) => b.n)} label={t('book')} onPick={(n) => (sessionStorage.setItem('wunit', 'b' + n), go('/words'))} />
       </Panel>
       <Panel className="feature" onClick={() => go('/grammar')}>
         <span className="feature-icon">
@@ -118,17 +112,11 @@ export function Home() {
         <span className="feature-t">
           <span className="feature-title">{t('grammar')}</span>
           <span className="muted">{t('grammarCardText')}</span>
-          <span className="chips">
-            {idx.books.map((b) => (
-              <span key={b.n} className="chip-s">
-                {b.n}
-              </span>
-            ))}
-          </span>
         </span>
         <span className="accent flip">
           <Icon name="arrow" />
         </span>
+        <LevelChips books={idx.books.map((b) => b.n)} label={t('book')} onPick={(n) => (sessionStorage.setItem('gbook', String(n)), go('/grammar'))} />
       </Panel>
       <Panel className="feature board-feature" onClick={() => openBoard('free', t('boardFree'))}>
         <span className="feature-icon">
@@ -144,6 +132,24 @@ export function Home() {
       </Panel>
       <Footer />
     </Shell>
+  );
+}
+
+function LevelChips({ books, label, onPick }: { books: number[]; label: string; onPick: (n: number) => void }) {
+  return (
+    <span className="lvl-chips">
+      {books.map((n) => (
+        <button
+          key={n}
+          type="button"
+          className="lvl-chip"
+          aria-label={`${label} ${n}`}
+          onClick={(e) => (e.stopPropagation(), onPick(n))}
+        >
+          {n}
+        </button>
+      ))}
+    </span>
   );
 }
 
