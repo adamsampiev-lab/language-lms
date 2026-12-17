@@ -42,7 +42,7 @@ export function Logo({ p, size = 44 }: { p: Platform; size?: number }) {
 }
 
 export function Live() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const s = useSettings();
   const tutor = s.role === 'tutor';
   return (
@@ -63,22 +63,6 @@ export function Live() {
         </div>
       </div>
       {tutor ? <TutorSide /> : <StudentSide />}
-      <h2 className="h2 reveal">{t('platforms')}</h2>
-      <div className="pgrid reveal">
-        {PLATFORMS.map((p) => {
-          const room = TUTOR.rooms[p.id];
-          const contact =
-            p.id === 'telegram' && TUTOR.telegram ? `https://t.me/${TUTOR.telegram}` : p.id === 'whatsapp' && TUTOR.whatsapp ? `https://wa.me/${TUTOR.whatsapp}` : '';
-          const target = room || contact || (tutor ? (p.id === 'jitsi' ? jitsiRoom() : p.create) : '');
-          return (
-            <button key={p.id} className="ptile" disabled={!target} onClick={() => target && open(target)}>
-              <Logo p={p} />
-              <span className="ptile-name">{p.name[lang]}</span>
-              <span className="ptile-sub">{room ? t('tutorRoom') : contact ? t('message') : tutor && target ? t('newMeeting') : '—'}</span>
-            </button>
-          );
-        })}
-      </div>
     </Shell>
   );
 }
@@ -112,7 +96,7 @@ function StudentSide() {
           <Icon name="video" /> {p ? `${t('joinVia')} ${p.name[lang]}` : t('join')}
         </button>
       </Panel>
-      <div className="two-col reveal">
+      <div className="live-cards reveal">
         <Panel className="mini-card" onClick={() => openBoard('live', t('live'))}>
           <Icon name="board" />
           <span className="mini-title">{t('board')}</span>
@@ -125,19 +109,27 @@ function StudentSide() {
             <span className="muted small">{t('homeworkText')}</span>
           </Panel>
         )}
-        {(TUTOR.telegram || TUTOR.whatsapp) && (
-          <Panel
-            className="mini-card"
-            onClick={() =>
-              open(TUTOR.telegram ? `https://t.me/${TUTOR.telegram}?text=${bookMsg}` : `https://wa.me/${TUTOR.whatsapp}?text=${bookMsg}`)
-            }
-          >
-            <Icon name="calendar" />
-            <span className="mini-title">{t('bookLesson')}</span>
-            <span className="muted small">{TUTOR.name}</span>
-          </Panel>
-        )}
       </div>
+      <Panel className="join-card reveal">
+        <span className="join-label">
+          <Icon name="calendar" /> {t('bookTutor')}
+        </span>
+        <div className="contact-row">
+          {TUTOR.telegram && (
+            <a className="btn" href={`https://t.me/${TUTOR.telegram}?text=${bookMsg}`} target="_blank" rel="noopener">
+              <Icon name="send" /> Telegram
+            </a>
+          )}
+          {TUTOR.whatsapp && (
+            <a className="btn ghost" href={`https://wa.me/${TUTOR.whatsapp}?text=${bookMsg}`} target="_blank" rel="noopener">
+              <Icon name="send" /> WhatsApp
+            </a>
+          )}
+          <a className="btn ghost" href={`mailto:${TUTOR.email}?subject=${encodeURIComponent(t('bookTutor'))}&body=${bookMsg}`}>
+            <Icon name="mail" /> {t('email')}
+          </a>
+        </div>
+      </Panel>
     </>
   );
 }
@@ -187,13 +179,20 @@ function TutorRoom() {
         </span>
         <input className="join-input" inputMode="url" placeholder={t('pasteLink')} value={link} onChange={(e) => setLink(e.target.value)} />
       </div>
-      <div className="btn-row">
+      <div className="share-row">
         <button className="btn" disabled={!ok} onClick={() => open(`https://t.me/share/url?url=${encodeURIComponent(link.trim())}&text=${encodeURIComponent(t('live'))}`)}>
           <Icon name="send" /> Telegram
         </button>
         <button className="btn ghost" disabled={!ok} onClick={() => open(`https://wa.me/?text=${text}`)}>
           <Icon name="send" /> WhatsApp
         </button>
+        <a
+          className={`btn ghost ${ok ? '' : 'disabled'}`}
+          aria-disabled={!ok}
+          href={ok ? `mailto:?subject=${encodeURIComponent(t('live'))}&body=${text}` : undefined}
+        >
+          <Icon name="mail" /> {t('email')}
+        </a>
         <button
           className="btn ghost"
           disabled={!ok}

@@ -324,8 +324,35 @@
        "a": "٦٠ كيلًا."
       }
      ]
+    },
+    {
+     "t": "homework",
+     "title": {
+      "ar": "الواجِبُ المَنْزِلِيُّ",
+      "ru": "Домашнее задание",
+      "en": "Homework"
+     },
+     "items": [
+      {
+       "ru": "Прослушайте диалог 3 раза и прочитайте его вслух по ролям.",
+       "en": "Listen to the dialogue 3 times and read it aloud, taking both parts."
+      },
+      {
+       "ru": "Выучите новые слова урока: فاكِهَةٌ، أَرُزٌّ، سَمَكٌ، خُبْزٌ، يَأْكُلُ، مَطْعَمٌ، عَشاءٌ، غَداءٌ.",
+       "en": "Learn the new words: فاكِهَةٌ، أَرُزٌّ، سَمَكٌ، خُبْزٌ، يَأْكُلُ، مَطْعَمٌ، عَشاءٌ، غَداءٌ."
+      },
+      {
+       "ru": "Напишите в тетради 3 своих предложения с новыми словами.",
+       "en": "Write 3 sentences of your own with the new words."
+      },
+      {
+       "ru": "Запишите голосовое сообщение: прочитайте диалог и отправьте репетитору.",
+       "en": "Record a voice message reading the dialogue and send it to your tutor."
+      }
+     ]
     }
-   ]
+   ],
+   "mins": 45
   },
   {
    "n": 2,
@@ -589,8 +616,35 @@
        "a": "أُفَضِّلُ … ."
       }
      ]
+    },
+    {
+     "t": "homework",
+     "title": {
+      "ar": "الواجِبُ المَنْزِلِيُّ",
+      "ru": "Домашнее задание",
+      "en": "Homework"
+     },
+     "items": [
+      {
+       "ru": "Прослушайте диалог 3 раза и прочитайте его вслух по ролям.",
+       "en": "Listen to the dialogue 3 times and read it aloud, taking both parts."
+      },
+      {
+       "ru": "Выучите новые слова урока: ماءٌ، قَهْوَةٌ، شايٌ، حَليبٌ، شَرابٌ، تَمْرٌ، عِنَبٌ، طَعامٌ.",
+       "en": "Learn the new words: ماءٌ، قَهْوَةٌ، شايٌ، حَليبٌ، شَرابٌ، تَمْرٌ، عِنَبٌ، طَعامٌ."
+      },
+      {
+       "ru": "Напишите в тетради 3 своих предложения с новыми словами.",
+       "en": "Write 3 sentences of your own with the new words."
+      },
+      {
+       "ru": "Запишите голосовое сообщение: прочитайте диалог и отправьте репетитору.",
+       "en": "Record a voice message reading the dialogue and send it to your tutor."
+      }
+     ]
     }
-   ]
+   ],
+   "mins": 45
   },
   {
    "n": 3,
@@ -834,8 +888,35 @@
        "a": "آكُلُ … ."
       }
      ]
+    },
+    {
+     "t": "homework",
+     "title": {
+      "ar": "الواجِبُ المَنْزِلِيُّ",
+      "ru": "Домашнее задание",
+      "en": "Homework"
+     },
+     "items": [
+      {
+       "ru": "Прослушайте диалог 3 раза и прочитайте его вслух по ролям.",
+       "en": "Listen to the dialogue 3 times and read it aloud, taking both parts."
+      },
+      {
+       "ru": "Выучите новые слова урока: ضُيوفٌ، جَوْعانُ، مائِدَةٌ، سَلَطَةٌ، يَجْلِسُ، زَوْجَةٌ، زَوْجٌ، دَجاجٌ.",
+       "en": "Learn the new words: ضُيوفٌ، جَوْعانُ، مائِدَةٌ، سَلَطَةٌ، يَجْلِسُ، زَوْجَةٌ، زَوْجٌ، دَجاجٌ."
+      },
+      {
+       "ru": "Напишите в тетради 3 своих предложения с новыми словами.",
+       "en": "Write 3 sentences of your own with the new words."
+      },
+      {
+       "ru": "Запишите голосовое сообщение: прочитайте диалог и отправьте репетитору.",
+       "en": "Record a voice message reading the dialogue and send it to your tutor."
+      }
+     ]
     }
-   ]
+   ],
+   "mins": 45
   },
   {
    "n": 4,
@@ -1180,8 +1261,31 @@
        "b": "الخامِسَةُ"
       }
      ]
+    },
+    {
+     "t": "homework",
+     "title": {
+      "ar": "الواجِبُ المَنْزِلِيُّ",
+      "ru": "Домашнее задание",
+      "en": "Homework"
+     },
+     "items": [
+      {
+       "ru": "Повторите слова юнита в разделе «Слова»: карточки и игра на скорость.",
+       "en": "Revise the unit's words in Words: flip cards and the speed game."
+      },
+      {
+       "ru": "Напишите по памяти 10 слов юнита с переводом.",
+       "en": "Write 10 words from this unit from memory, with their meaning."
+      },
+      {
+       "ru": "Повторите упражнения урока ещё раз без ошибок.",
+       "en": "Do the lesson's exercises again until you make no mistakes."
+      }
+     ]
     }
-   ]
+   ],
+   "mins": 45
   },
   {
    "n": 5,
@@ -1630,8 +1734,31 @@
        ]
       ]
      ]
+    },
+    {
+     "t": "homework",
+     "title": {
+      "ar": "الواجِبُ المَنْزِلِيُّ",
+      "ru": "Домашнее задание",
+      "en": "Homework"
+     },
+     "items": [
+      {
+       "ru": "Перепишите таблицу «Сводка грамматики» в тетрадь.",
+       "en": "Copy the grammar summary table into your notebook."
+      },
+      {
+       "ru": "Составьте по 2 предложения на каждую строку таблицы.",
+       "en": "Make 2 sentences for each row of the table."
+      },
+      {
+       "ru": "Проговорите вслух все тренировки урока, не подглядывая в ответ.",
+       "en": "Say every drill of the lesson aloud without looking at the answer."
+      }
+     ]
     }
-   ]
+   ],
+   "mins": 60
   },
   {
    "n": 6,
@@ -2337,8 +2464,31 @@
        "a": 1
       }
      ]
+    },
+    {
+     "t": "homework",
+     "title": {
+      "ar": "الواجِبُ المَنْزِلِيُّ",
+      "ru": "Домашнее задание",
+      "en": "Homework"
+     },
+     "items": [
+      {
+       "ru": "Прослушайте и повторите пары слов 3 раза, следите за разницей звуков.",
+       "en": "Listen to and repeat the word pairs 3 times, minding the difference between the sounds."
+      },
+      {
+       "ru": "Выучите наизусть один аят из урока и запишите его чтение голосом.",
+       "en": "Learn one verse from the lesson by heart and record yourself reciting it."
+      },
+      {
+       "ru": "Повторите задания на аудирование без подсказок текста.",
+       "en": "Redo the listening tasks without showing the text."
+      }
+     ]
     }
-   ]
+   ],
+   "mins": 60
   },
   {
    "n": 7,
@@ -2733,8 +2883,31 @@
       "ru": "Ответьте о себе, потом задайте эти вопросы партнёру.",
       "en": "Answer about yourself, then ask a partner."
      }
+    },
+    {
+     "t": "homework",
+     "title": {
+      "ar": "الواجِبُ المَنْزِلِيُّ",
+      "ru": "Домашнее задание",
+      "en": "Homework"
+     },
+     "items": [
+      {
+       "ru": "Письменно ответьте на вопросы урока о себе.",
+       "en": "Write your own answers to the lesson's questions."
+      },
+      {
+       "ru": "Запишите рассказ о себе на 1 минуту по теме урока и отправьте репетитору.",
+       "en": "Record a 1-minute talk about yourself on the lesson's topic and send it to your tutor."
+      },
+      {
+       "ru": "Разыграйте диалоги урока с другом или членом семьи.",
+       "en": "Act out the lesson's dialogues with a friend or family member."
+      }
+     ]
     }
-   ]
+   ],
+   "mins": 60
   },
   {
    "n": 8,
@@ -2991,8 +3164,31 @@
        "a": "الشّايَ."
       }
      ]
+    },
+    {
+     "t": "homework",
+     "title": {
+      "ar": "الواجِبُ المَنْزِلِيُّ",
+      "ru": "Домашнее задание",
+      "en": "Homework"
+     },
+     "items": [
+      {
+       "ru": "Прочитайте тексты урока вслух 2 раза.",
+       "en": "Read the lesson's texts aloud twice."
+      },
+      {
+       "ru": "Письменно ответьте на вопросы к текстам полными предложениями.",
+       "en": "Answer the questions about the texts in full sentences, in writing."
+      },
+      {
+       "ru": "Перескажите один текст своими словами (3–4 предложения).",
+       "en": "Retell one text in your own words (3–4 sentences)."
+      }
+     ]
     }
-   ]
+   ],
+   "mins": 45
   },
   {
    "n": 9,
@@ -3435,34 +3631,52 @@
      "t": "match",
      "title": {
       "ar": "التَّدْريبُ (٦): صِلْ بَيْنَ الحَرْفَيْنِ المُتَطابِقَيْنِ.",
-      "ru": "Упражнение 6: соедините одинаковые формы букв.",
-      "en": "Exercise 6: match the identical letter forms."
+      "ru": "Упражнение 6: соедините букву с её названием (транскрипцией).",
+      "en": "Exercise 6: match each letter with its name (transcription)."
      },
      "page": 156,
      "pairs": [
       {
        "ar": "ف",
-       "b": "ف"
+       "bt": {
+        "en": "fā'",
+        "ru": "фа"
+       }
       },
       {
        "ar": "ق",
-       "b": "ق"
+       "bt": {
+        "en": "qāf",
+        "ru": "коф (q)"
+       }
       },
       {
        "ar": "فـ",
-       "b": "فـ"
+       "bt": {
+        "en": "fā' · initial",
+        "ru": "фа · в начале"
+       }
       },
       {
        "ar": "ـفـ",
-       "b": "ـفـ"
+       "bt": {
+        "en": "fā' · medial",
+        "ru": "фа · в середине"
+       }
       },
       {
        "ar": "ـقـ",
-       "b": "ـقـ"
+       "bt": {
+        "en": "qāf · medial",
+        "ru": "коф (q) · в середине"
+       }
       },
       {
        "ar": "قـ",
-       "b": "قـ"
+       "bt": {
+        "en": "qāf · initial",
+        "ru": "коф (q) · в начале"
+       }
       }
      ]
     },
@@ -3758,8 +3972,31 @@
        "say": "طَعام"
       }
      ]
+    },
+    {
+     "t": "homework",
+     "title": {
+      "ar": "الواجِبُ المَنْزِلِيُّ",
+      "ru": "Домашнее задание",
+      "en": "Homework"
+     },
+     "items": [
+      {
+       "ru": "Напишите в тетради каждую букву урока: по 2 строки всех форм.",
+       "en": "Write each letter of the lesson in your notebook: 2 lines of every form."
+      },
+      {
+       "ru": "Перепишите слова урока по 3 раза.",
+       "en": "Copy the lesson's words 3 times each."
+      },
+      {
+       "ru": "Сфотографируйте страницу и отправьте репетитору на проверку.",
+       "en": "Take a photo of the page and send it to your tutor for checking."
+      }
+     ]
     }
-   ]
+   ],
+   "mins": 60
   }
  ]
 }

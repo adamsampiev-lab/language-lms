@@ -27,7 +27,7 @@ for u in units():
             full = by_n.get(l["n"])
             src = full or l
             metas.append({"n": l["n"], "kind": src["kind"], "title": src["title"], "pages": src["pages"],
-                          "steps": len(full["steps"]) if full else 0})
+                          "steps": len(full["steps"]) if full else 0, "mins": full.get("mins") if full else None})
         u["lessons"] = metas
         u["ready"] = True
         for l in data["lessons"]:

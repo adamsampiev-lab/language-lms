@@ -133,6 +133,12 @@ const S = {
   sayFirst: { ar: 'قل الجواب بصوت عالٍ ثم تحقق', en: 'Say it aloud, then check', ru: 'Скажите вслух, потом проверьте' },
   of: { ar: 'من', en: 'of', ru: 'из' },
   steps: { ar: 'خطوات', en: 'steps', ru: 'шагов' },
+  min: { ar: 'دقيقة', en: 'min', ru: 'мин' },
+  email: { ar: 'البريد', en: 'Email', ru: 'Почта' },
+  homeworkHint: { ar: 'أنجِز المهامّ وضع علامة عليها.', en: 'Do the tasks and tick them off.', ru: 'Выполните задания и отметьте их галочкой.' },
+  sendTutor: { ar: 'أرسل إلى المعلّم:', en: 'Send to your tutor:', ru: 'Отправить репетитору:' },
+  bookTutor: { ar: 'احجز درسًا مع المعلّم', en: 'Book a lesson with a tutor', ru: 'Записаться на занятие с репетитором' },
+  shareEmail: { ar: 'البريد', en: 'Email', ru: 'Почта' },
   tapPair: {
     ar: 'اضغط على كلمة ثم على ما يناسبها',
     en: 'Tap a word, then its match',
@@ -201,4 +207,5 @@ export const STEP: Record<string, Record<Lang, string>> = {
   lines: { ar: 'اكتب', en: 'Write', ru: 'Письмо' },
   pick: { ar: 'اختر', en: 'Pick', ru: 'Выбор' },
   media: { ar: 'وسائط', en: 'Media', ru: 'Медиа' },
+  homework: { ar: 'الواجب', en: 'Homework', ru: 'Домашнее задание' },
 };

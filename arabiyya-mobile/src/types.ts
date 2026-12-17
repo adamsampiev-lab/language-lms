@@ -31,8 +31,8 @@ export type ChoiceItem = {
 export type Step =
   | (StepBase & { t: 'dialogue'; img?: Img; lines: { s: string; ar: string; tr?: L }[] })
   | (StepBase & { t: 'vocab'; items: Word[] })
-  | (StepBase & { t: 'choice'; items: ChoiceItem[] })
-  | (StepBase & { t: 'match'; pairs: { ar: string; img?: Img; b?: string }[] })
+  | (StepBase & { t: 'choice'; items: ChoiceItem[]; text?: string; img?: string })
+  | (StepBase & { t: 'match'; pairs: { ar: string; img?: Img; b?: string; bt?: L }[] })
   | (StepBase & { t: 'order'; items: string[]; start?: string[] })
   | (StepBase & {
       t: 'drill';
@@ -47,7 +47,8 @@ export type Step =
   | (StepBase & { t: 'trace'; items: string[]; copy?: boolean })
   | (StepBase & { t: 'lines' })
   | (StepBase & { t: 'pick'; items: { q?: string; opts: string[]; a: number[] }[] })
-  | (StepBase & { t: 'media'; kind: 'audio' | 'video'; src?: string });
+  | (StepBase & { t: 'media'; kind: 'audio' | 'video'; src?: string })
+  | (StepBase & { t: 'homework'; items: L[] });
 
 export type LessonKind =
   | 'dialogue'
@@ -66,6 +67,7 @@ export interface Lesson {
   title: L;
   pages: number[]; // PDF pages of this lesson in the book part
   steps: Step[];
+  mins?: number; // rough lesson length in minutes
 }
 
 export interface UnitContent {
@@ -81,6 +83,7 @@ export interface LessonMeta {
   title: L;
   pages: number[];
   steps: number; // 0 = not yet interactive (book pages only)
+  mins?: number | null;
 }
 export interface UnitMeta {
   id: string;

@@ -79,6 +79,11 @@ export function LessonPage({ unit, n, step }: { unit: string; n: number; step: n
         <Tag>
           {total} {t('steps')}
         </Tag>
+        {lesson.mins && (
+          <Tag>
+            <Icon name="clock" /> ≈ {lesson.mins} {t('min')}
+          </Tag>
+        )}
         {lessonDone && <Tag>✓ {t('doneShort')}</Tag>}
         <button className="ctag tag-btn" onClick={() => openBoard(boardScope, boardTitle)}>
           <Icon name="board" /> {t('board')}
@@ -130,7 +135,7 @@ export function LessonPage({ unit, n, step }: { unit: string; n: number; step: n
               {translation && tr(cur.title) && <div className="subtitle">{tr(cur.title)}</div>}
               {cur.note && lang !== 'ar' && tr(cur.note) && <InstructionBox text={tr(cur.note)} />}
               <div className="step-body">
-                <StepView key={`${unit}/${n}/${step}`} step={cur} unit={unit} />
+                <StepView key={`${unit}/${n}/${step}`} step={cur} unit={unit} lesson={n} />
               </div>
             </Panel>
             <div className="lesson-nav">

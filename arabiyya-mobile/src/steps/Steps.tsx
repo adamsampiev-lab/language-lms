@@ -4,6 +4,7 @@ import type { ChoiceItem, Step } from '../types';
 import { Ar, Icon, Pic, Play } from '../components/ui';
 import { useI18n } from '../i18n';
 import { useSettings } from '../store';
+import { TUTOR } from '../config';
 import { play, sourceFor, stopAudio, type AudioSource } from '../audio';
 import { stripMarks } from '../script';
 
@@ -144,6 +145,13 @@ function ChoiceOne({ item, unit, n }: { item: ChoiceItem; unit: string; n: numbe
 function Choice({ step, unit }: P<'choice'>) {
   return (
     <div className="stack">
+      {step.img && <Pic unit={unit} img={step.img} className="q-pic" />}
+      {step.text && (
+        <div className="card read-text">
+          <Play text={step.text} small />
+          <Ar>{step.text}</Ar>
+        </div>
+      )}
       {step.items.map((it, i) => (
         <ChoiceOne key={i} item={it} unit={unit} n={i + 1} />
       ))}
@@ -153,7 +161,7 @@ function Choice({ step, unit }: P<'choice'>) {
 
 // ---------------- Matching ----------------
 function Match({ step, unit }: P<'match'>) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const seed = step.pairs.map((p) => p.ar).join();
   const left = useMemo(() => shuffled(step.pairs.map((_, i) => i), seed + 'L'), [seed]);
   const right = useMemo(() => shuffled(step.pairs.map((_, i) => i), seed + 'R'), [seed]);
@@ -192,7 +200,13 @@ function Match({ step, unit }: P<'match'>) {
                 className={`m-item ${step.pairs[ri].img ? 'm-img' : ''} ${done.includes(ri) ? 'done c' + (done.indexOf(ri) % 6) : ''} ${bad === ri ? 'shake' : ''}`}
                 onClick={() => pickRight(ri)}
               >
-                {step.pairs[ri].img ? <Pic unit={unit} img={step.pairs[ri].img} /> : <Ar>{step.pairs[ri].b ?? ''}</Ar>}
+                {step.pairs[ri].img ? (
+                  <Pic unit={unit} img={step.pairs[ri].img} />
+                ) : step.pairs[ri].bt ? (
+                  <span className="m-tr">{lang === 'ru' ? step.pairs[ri].bt!.ru : step.pairs[ri].bt!.en}</span>
+                ) : (
+                  <Ar>{step.pairs[ri].b ?? ''}</Ar>
+                )}
               </button>
             </Fragment>
           );
@@ -560,8 +574,65 @@ function Media({ step }: P<'media'>) {
   return <div className="placeholder">{step.kind === 'video' ? t('videoSoon') : t('audioSoon')}</div>;
 }
 
-export function StepView({ step, unit }: { step: Step; unit: string }) {
+// ---------------- Homework ----------------
+const HW_KEY = 'yusr.hw';
+function Homework({ step, where }: { step: Extract<Step, { t: 'homework' }>; where: string }) {
+  const { t, tx } = useI18n();
+  const [done, setDone] = useState<number[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(HW_KEY) || '{}')[where] || [];
+    } catch {
+      return [];
+    }
+  });
+  const toggle = (i: number) => {
+    const next = done.includes(i) ? done.filter((x) => x !== i) : [...done, i];
+    setDone(next);
+    try {
+      const all = JSON.parse(localStorage.getItem(HW_KEY) || '{}');
+      all[where] = next;
+      localStorage.setItem(HW_KEY, JSON.stringify(all));
+    } catch {
+      /* storage full or blocked: keep it for this visit */
+    }
+  };
+  const report = `${t('homework')} (${where}): ${done.length}/${step.items.length} ✓`;
+  const msg = encodeURIComponent(report);
+  const send: [string, string][] = [];
+  if (TUTOR.telegram) send.push(['Telegram', `https://t.me/${TUTOR.telegram}?text=${msg}`]);
+  if (TUTOR.whatsapp) send.push(['WhatsApp', `https://wa.me/${TUTOR.whatsapp}?text=${msg}`]);
+  send.push([t('email'), `mailto:${TUTOR.email}?subject=${encodeURIComponent(t('homework'))}&body=${msg}`]);
+  return (
+    <div className="stack">
+      <p className="hint">{t('homeworkHint')}</p>
+      <ul className="hw-list">
+        {step.items.map((it, i) => (
+          <li key={i}>
+            <button className={`hw-item ${done.includes(i) ? 'on' : ''}`} onClick={() => toggle(i)} aria-pressed={done.includes(i)}>
+              <span className="hw-box">{done.includes(i) && <Icon name="check" />}</span>
+              <span>{tx(it)}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="hw-send">
+        <span className="muted small">{t('sendTutor')}</span>
+        <div className="btn-row">
+          {send.map(([name, url]) => (
+            <a key={name} className="btn ghost" href={url} target="_blank" rel="noopener">
+              <Icon name={name === t('email') ? 'mail' : 'send'} /> {name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function StepView({ step, unit, lesson }: { step: Step; unit: string; lesson?: number }) {
   switch (step.t) {
+    case 'homework':
+      return <Homework step={step} where={`${unit}/${lesson ?? 0}`} />;
     case 'dialogue':
       return <Dialogue step={step} unit={unit} />;
     case 'vocab':

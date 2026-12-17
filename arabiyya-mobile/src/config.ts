@@ -12,6 +12,7 @@ export const TUTOR = {
   instagram: 'arabictalkch',
   telegram: 'adamsampi', // t.me/<name>
   whatsapp: '', // phone in international format, digits only, e.g. 905551112233
+  email: '', // tutor's email for bookings and homework; empty = the student's mail app asks for the address
   rooms: {
     zoom: '',
     meet: '',

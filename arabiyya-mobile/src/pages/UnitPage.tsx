@@ -47,6 +47,7 @@ export function UnitPage({ id }: { id: string }) {
                       {interactive && (
                         <Tag>
                           {l.steps} {t('steps')}
+                          {l.mins ? ` · ≈ ${l.mins} ${t('min')}` : ''}
                         </Tag>
                       )}
                     </span>
