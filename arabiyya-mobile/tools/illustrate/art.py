@@ -59,9 +59,10 @@ def _shade(hexc: str, k: float) -> str:
 
 
 # ---------------------------------------------------------------- person
-def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "stand", face: int = 1, badge: str | None = None) -> str:
+def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "stand", face: int = 1, badge: str | None = None, turn: int = 0) -> str:
     """One person, front view, from the hips up. (x, base) is the bottom centre.
-    pose: stand, wave, point, shake, self, hold (book), talk.  face: 1 looks right, -1 left (arm side)."""
+    pose: stand, wave, point, shake, self, hold (book), talk.  face: 1 looks right, -1 left (arm side).
+    turn: 0 front view; 1 / -1 head in three-quarter view looking right / left."""
     if isinstance(p, str):
         p = CAST[p]
     skin = SKIN[p["skin"]]
@@ -160,11 +161,14 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
     if p["g"] == "f":
         hj = p.get("hijab", "#7B2D3B")
         out.append(f'<path d="M-58,-196 Q-62,-300 0,-322 Q62,-300 58,-196 Q30,-170 0,-168 Q-30,-170 -58,-196 Z" fill="{hj}"/>')
-        out.append(f'<ellipse cx="0" cy="{hy+4}" rx="33" ry="39" fill="{skin}"/>')
+        out.append(f'<ellipse cx="{turn*5}" cy="{hy+4}" rx="33" ry="39" fill="{skin}"/>')
         out.append(f'<path d="M-38,{hy-8} Q0,{hy-58} 38,{hy-8} Q34,{hy-34} 0,{hy-46} Q-34,{hy-34} -38,{hy-8} Z" fill="{_shade(hj,0.85)}"/>')
     else:
-        out.append(f'<ellipse cx="0" cy="{hy}" rx="36" ry="42" fill="{skin}"/>')
-        out.append(f'<ellipse cx="-36" cy="{hy+4}" rx="7" ry="11" fill="{skin}"/><ellipse cx="36" cy="{hy+4}" rx="7" ry="11" fill="{skin}"/>')
+        out.append(f'<ellipse cx="{turn*3}" cy="{hy}" rx="36" ry="42" fill="{skin}"/>')
+        if turn:
+            out.append(f'<ellipse cx="{-turn*25}" cy="{hy+4}" rx="7" ry="11" fill="{_shade(skin,0.9)}"/>')
+        if not turn:
+            out.append(f'<ellipse cx="-36" cy="{hy+4}" rx="7" ry="11" fill="{skin}"/><ellipse cx="36" cy="{hy+4}" rx="7" ry="11" fill="{skin}"/>')
         hc = HAIR.get(p.get("hair", "black"), "#1E1A17")
         head = p.get("head")
         if head == "ghutra":
@@ -175,28 +179,34 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
                 out.append(f'<path d="{gp}" fill="url(#check)"/>')
             out.append(f'<path d="M-40,{hy-34} Q0,{hy-46} 40,{hy-34}" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round"/>')
             out.append(f'<path d="M-40,{hy-26} Q0,{hy-38} 40,{hy-26}" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round"/>')
-            out.append(f'<ellipse cx="0" cy="{hy+4}" rx="32" ry="38" fill="{skin}"/>')
+            out.append(f'<ellipse cx="{turn*5}" cy="{hy+4}" rx="32" ry="38" fill="{skin}"/>')
         elif head == "cap":
             out.append(f'<path d="M-34,{hy-26} Q0,{hy-64} 34,{hy-26} Z" fill="#F3EBD8" stroke="{GOLD}" stroke-width="3"/>')
         else:
             out.append(f'<path d="M-38,{hy-6} Q-42,{hy-56} 0,{hy-50} Q40,{hy-58} 38,{hy-6} Q30,{hy-30} 0,{hy-34} Q-24,{hy-34} -38,{hy-6} Z" fill="{hc}"/>')
         beard = p.get("beard", "none")
         bc = HAIR.get(p.get("hair", "black"), "#1E1A17") if p.get("hair") != "grey" else "#9A948C"
+        out.append(f'<g transform="translate({turn*7},0)">')
         if beard == "full":
             out.append(f'<path d="M-32,{hy+2} Q-30,{hy+50} 0,{hy+54} Q30,{hy+50} 32,{hy+2} Q20,{hy+30} 0,{hy+30} Q-20,{hy+30} -32,{hy+2} Z" fill="{bc}"/>')
         elif beard == "short":
             out.append(f'<path d="M-30,{hy+8} Q-26,{hy+42} 0,{hy+44} Q26,{hy+42} 30,{hy+8} Q20,{hy+32} 0,{hy+32} Q-20,{hy+32} -30,{hy+8} Z" fill="{bc}" opacity=".75"/>')
+        out.append("</g>")
         if p.get("helmet"):
             out.append(f'<path d="M-42,{hy-18} Q-40,{hy-76} 0,{hy-78} Q40,{hy-76} 42,{hy-18} Z" fill="#F2C230"/><rect x="-48" y="{hy-22}" width="96" height="9" rx="4" fill="#E0AE1E"/>')
     if p["g"] == "f" and p.get("helmet"):
         out.append(f'<path d="M-44,{hy-26} Q-42,{hy-84} 0,{hy-86} Q42,{hy-84} 44,{hy-26} Z" fill="#F2C230"/><rect x="-50" y="{hy-30}" width="100" height="9" rx="4" fill="#E0AE1E"/>')
-    # face
+    # face (shifted toward the side the head turns to)
     ey = hy - 2
+    out.append(f'<g transform="translate({turn*11},0)">')
+    if turn:
+        out.append(f'<path d="M{turn*2},{ey+4} L{turn*9},{hy+12} L{turn*1},{hy+13}" stroke="{_shade(skin,0.78)}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
     out.append(f'<circle cx="-13" cy="{ey}" r="3.6" fill="#1E1A17"/><circle cx="13" cy="{ey}" r="3.6" fill="#1E1A17"/>')
     out.append(f'<path d="M-20,{ey-12} Q-13,{ey-16} -6,{ey-12} M6,{ey-12} Q13,{ey-16} 20,{ey-12}" stroke="#2A211B" stroke-width="2.6" fill="none" stroke-linecap="round"/>')
     out.append(f'<path d="M-10,{hy+18} Q0,{hy+26} 10,{hy+18}" stroke="#7A3B2E" stroke-width="3" fill="none" stroke-linecap="round"/>')
     if p.get("glasses"):
         out.append(f'<g fill="none" stroke="#2A2620" stroke-width="2.5"><circle cx="-13" cy="{ey}" r="10"/><circle cx="13" cy="{ey}" r="10"/><line x1="-3" y1="{ey}" x2="3" y2="{ey}"/></g>')
+    out.append("</g>")
     if badge:
         out.append(f'<g transform="translate({-shoulder+22},-150) scale(.34)">{flag(badge, 0, 0, 80)}</g>')
     out.append("</g>")
@@ -398,15 +408,15 @@ def bust(p: str, bg: str | None = None, badge: str | None = None, tag: str | Non
 def two(a: str, b: str, kind: str = "shake", bg: str = "living", icon: str | None = None, badge: str | None = None) -> str:
     """Two people. kind: shake, talk (a speaks to b), point (a points at b: 'you'), near (side by side)."""
     if kind == "shake":
-        body = person(a, 170, 490, 1.05, "shake", 1) + person(b, 470, 490, 1.05, "shake", -1)
+        body = person(a, 170, 490, 1.05, "shake", 1, turn=1) + person(b, 470, 490, 1.05, "shake", -1, turn=-1)
     elif kind == "talk":
-        body = person(a, 190, 490, 1.05, "talk", 1) + person(b, 450, 490, 1.05, "stand", -1, badge=badge)
+        body = person(a, 190, 490, 1.05, "talk", 1, turn=1) + person(b, 450, 490, 1.05, "stand", -1, badge=badge, turn=-1)
     elif kind == "point":
-        body = person(a, 170, 490, 1.0, "point", 1) + person(b, 470, 490, 1.0, "stand", -1, badge=badge)
+        body = person(a, 170, 490, 1.0, "point", 1, turn=1) + person(b, 470, 490, 1.0, "stand", -1, badge=badge, turn=-1)
     elif kind == "near":
-        body = person(a, 230, 490, 1.05, "stand", 1) + person(b, 410, 490, 1.05, "stand", -1)
+        body = person(a, 230, 490, 1.05, "stand", 1, turn=1) + person(b, 410, 490, 1.05, "stand", -1, turn=-1)
     elif kind == "wave":
-        body = person(a, 190, 490, 1.05, "wave", -1) + person(b, 450, 490, 1.05, "wave", 1)
+        body = person(a, 190, 490, 1.05, "wave", -1, turn=1) + person(b, 450, 490, 1.05, "wave", 1, turn=-1)
     else:
         raise ValueError(kind)
     return svg(room(bg) + body + (icon_bubble(70, 26, icon) if icon else ""))
@@ -414,10 +424,10 @@ def two(a: str, b: str, kind: str = "shake", bg: str = "living", icon: str | Non
 
 def this(pointer: str, target: str, third: str | None = None, bg: str = "living", badge: str | None = None) -> str:
     """'this is ...': the speaker stands beside a listener and points to a third person further away."""
-    body = person(pointer, 120, 490, 0.95, "point", 1)
+    body = person(pointer, 120, 490, 0.95, "point", 1, turn=1)
     if third:
-        body += person(third, 290, 500, 0.8, "stand", 1)
-    body += person(target, 510, 490, 1.0, "stand", -1, badge=badge)
+        body += person(third, 290, 500, 0.8, "stand", 1, turn=-1)
+    body += person(target, 510, 490, 1.0, "stand", -1, badge=badge, turn=-1)
     return svg(room(bg) + body)
 
 
