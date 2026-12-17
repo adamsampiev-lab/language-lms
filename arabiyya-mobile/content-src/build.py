@@ -55,3 +55,7 @@ for b, level in LEVELS.items():
 json.dump({"books": books, "units": index_units}, open(os.path.join(content, "index.json"), "w", encoding="utf-8"), ensure_ascii=False)
 json.dump(words, open(os.path.join(content, "words.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print("index:", len(index_units), "units,", sum(u["ready"] for u in index_units), "interactive;", len(words), "words")
+
+# 3. word forms (conjugation / declension tables)
+import morph
+morph.build(content)

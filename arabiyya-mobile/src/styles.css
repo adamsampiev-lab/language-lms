@@ -724,3 +724,61 @@ body::before { content: ''; position: fixed; inset: -10%; z-index: -1; pointer-e
 .app-name .ar-name { font-family: 'Aref Ruqaa', 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 1.55em; line-height: 1; padding: 0 .08em .1em; direction: rtl; }
 .gold-text { background: linear-gradient(170deg, #F6DC8C 0%, #D4A437 45%, #A87A1E 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
 .app-name .lat-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: .8em; letter-spacing: .45em; color: var(--cream); }
+
+/* ---- Word forms («Формы слова») ---- */
+:root { --fm-r: #A87A1E; --fm-p: #6B6152; --fm-x: #2E6FB0; --fm-s: #C0392B; --fm-q: #8A8172; }
+[data-theme='dark'] { --fm-r: #E3B84F; --fm-p: #CFC4AC; --fm-x: #6FB6F0; --fm-s: #F08A78; --fm-q: #9B8F78; }
+.fm-r { color: var(--fm-r); } .fm-p { color: var(--fm-p); } .fm-x { color: var(--fm-x); } .fm-s { color: var(--fm-s); } .fm-q { color: var(--fm-q); }
+.fm-word { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 26px; line-height: 1.6; white-space: nowrap; }
+.fm-intro { margin: -4px 0 14px; }
+.fm-search { width: 100%; min-height: 44px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); padding: 0 14px; font: inherit; margin: 10px 0 14px; }
+.fm-list { display: grid; gap: 10px; }
+@media (min-width: 760px) { .fm-list { grid-template-columns: 1fr 1fr; } }
+.fm-row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; }
+.fm-row-ar { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 26px; min-width: 96px; text-align: center; color: var(--accent-ink); }
+.fm-row-t { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fm-row-t .muted { font-size: 13px; }
+.fm-head { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+.fm-big { border: 0; background: none; font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 44px; color: var(--accent-ink); cursor: pointer; padding: 0 6px; }
+.fm-head-t { display: flex; flex-direction: column; gap: 4px; }
+.fm-head-t b { font-size: 19px; }
+.fm-root { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.fm-rootl { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--line); font-family: 'Noto Naskh Arabic', serif; font-size: 20px; }
+.fm-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: none; }
+.fm-tabs button { flex: none; border: 1px solid var(--line); background: var(--glass-2); color: var(--muted); border-radius: 12px; padding: 9px 14px; font-weight: 600; font-size: 14px; }
+.fm-tabs button.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.fm-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.fm-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.fm-key { display: inline-flex; align-items: center; gap: 5px; }
+.fm-dot { width: 12px; height: 12px; border-radius: 4px; background: currentColor; display: inline-block; }
+.fm-quiz-btn { min-height: 38px; padding: 8px 14px; }
+.fm-table { padding: 8px 10px; }
+.fm-tr { display: grid; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.fm-tr:last-of-type { border-bottom: 0; }
+.fm-th { font-size: 12.5px; color: var(--muted); font-weight: 600; text-align: center; }
+.fm-lab { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; gap: 1px; }
+.fm-lab-ar { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 18px; }
+.fm-lab .muted { font-size: 12.5px; }
+.fm-cell { border: 0; background: none; color: inherit; border-radius: 10px; padding: 2px 4px; cursor: pointer; text-align: center; }
+.fm-cell:active { background: var(--glass-2); }
+.fm-tr:has(.fm-cell + .fm-cell) .fm-word { font-size: 21px; }
+.fm-hint { font-size: 12.5px; text-align: center; margin: 8px 0 2px; }
+.fm-note { font-size: 14px; }
+.fm-h3 { margin: 22px 0 10px; font-size: 17px; }
+.fm-family { display: flex; gap: 8px; flex-wrap: wrap; }
+.fm-chip { border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); border-radius: 12px; padding: 6px 12px; font-size: 14px; }
+.fm-chip span[dir] { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 19px; }
+.fm-quiz { display: flex; flex-direction: column; gap: 14px; }
+.fm-quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.fm-quiz-q { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.fm-big-s { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 32px; color: var(--accent-ink); }
+.fm-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fm-opt { min-height: 64px; }
+.fm-next { align-self: center; }
+.fm-link { margin-top: 6px; border: 0; border-radius: 10px; padding: 4px 10px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; background: var(--accent-soft); color: var(--accent-ink); }
+.fm-link .icon { width: 14px; height: 14px; }
+
+/* quiz: no colour hints before answering; score on one line; root chips in Arabic order */
+.fm-plain .fm { color: var(--text) !important; }
+.fm-quiz-top .ctag { white-space: nowrap; flex: none; }
+.fm-rootchips { display: inline-flex; gap: inherit; }

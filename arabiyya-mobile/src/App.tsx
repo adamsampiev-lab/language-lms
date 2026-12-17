@@ -11,6 +11,7 @@ const LessonPage = lazy(() => import('./pages/LessonPage').then((m) => ({ defaul
 const PagesView = lazy(() => import('./pages/PagesView').then((m) => ({ default: m.PagesView })));
 const Words = lazy(() => import('./pages/Words').then((m) => ({ default: m.Words })));
 const Grammar = lazy(() => import('./pages/Grammar').then((m) => ({ default: m.Grammar })));
+const Forms = lazy(() => import('./pages/Forms').then((m) => ({ default: m.Forms })));
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 
 const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })));
@@ -38,6 +39,7 @@ function Routes() {
   if (r === 'pages' && a) return <PagesView unit={a} lesson={Number(b) || 0} at={Number(query.get('p')) || 0} />;
   if (r === 'words') return <Words />;
   if (r === 'grammar') return <Grammar />;
+  if (r === 'forms') return <Forms id={a} />;
   if (r === 'settings') return <SettingsPage />;
   if (r === 'live') return <Live />;
   return <Home />;

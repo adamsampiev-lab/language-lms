@@ -118,6 +118,19 @@ export function Home() {
         </span>
         <LevelChips books={idx.books.map((b) => b.n)} label={t('book')} onPick={(n) => (sessionStorage.setItem('gbook', String(n)), go('/grammar'))} />
       </Panel>
+      <Panel className="feature" onClick={() => go('/forms')}>
+        <span className="feature-icon">
+          <Icon name="forms" />
+        </span>
+        <span className="feature-t">
+          <span className="feature-title">{t('forms')}</span>
+          <span className="muted">{t('formsCardText')}</span>
+        </span>
+        <span className="accent flip">
+          <Icon name="arrow" />
+        </span>
+        <LevelChips books={idx.books.map((b) => b.n)} label={t('book')} onPick={() => go('/forms')} />
+      </Panel>
       <Panel className="feature board-feature" onClick={() => openBoard('free', t('boardFree'))}>
         <span className="feature-icon">
           <Icon name="board" />

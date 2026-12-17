@@ -7,6 +7,8 @@ import { useSettings } from '../store';
 import { TUTOR } from '../config';
 import { play, sourceFor, stopAudio, type AudioSource } from '../audio';
 import { stripMarks } from '../script';
+import { formKey, loadForms } from '../content';
+import { go } from '../router';
 
 type P<T extends Step['t']> = { step: Extract<Step, { t: T }>; unit: string };
 
@@ -85,17 +87,29 @@ function Dialogue({ step, unit }: P<'dialogue'>) {
 
 // ---------------- Vocabulary cards ----------------
 function Vocab({ step, unit }: P<'vocab'>) {
-  const { tr } = useI18n();
+  const { tr, t } = useI18n();
   const { translation } = useSettings();
+  const [forms, setForms] = useState<Map<string, string>>();
+  useEffect(() => {
+    loadForms().then((items) => setForms(new Map(items.flatMap((x) => x.keys.map((k) => [k, x.id] as [string, string])))));
+  }, []);
   return (
     <div className="grid cards">
-      {step.items.map((w, i) => (
-        <button key={i} className="card word" onClick={() => play(w.ar)}>
-          {w.img ? <Pic unit={unit} img={w.img} /> : <div className="pic-blank" />}
-          <Ar>{w.ar}</Ar>
-          {translation && tr(w.tr) && <span className="trans">{tr(w.tr)}</span>}
-        </button>
-      ))}
+      {step.items.map((w, i) => {
+        const fid = forms?.get(formKey(w.ar));
+        return (
+          <div key={i} className="card word" role="button" tabIndex={0} onClick={() => play(w.ar)}>
+            {w.img ? <Pic unit={unit} img={w.img} /> : <div className="pic-blank" />}
+            <Ar>{w.ar}</Ar>
+            {translation && tr(w.tr) && <span className="trans">{tr(w.tr)}</span>}
+            {fid && (
+              <button className="fm-link" onClick={(e) => (e.stopPropagation(), go('/forms/' + fid))}>
+                <Icon name="forms" /> {t('forms')}
+              </button>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }

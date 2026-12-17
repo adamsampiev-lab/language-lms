@@ -107,6 +107,7 @@ export function Icon({ name }: { name: string }) {
     chat: 'M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z',
     abc: 'M3 5v14h2v-5h4v5h2V5H3zm2 7V7h4v5H5zm8-7v14h6a3 3 0 0 0 1.8-5.4A3 3 0 0 0 19 5h-6zm2 2h4a1 1 0 0 1 0 2h-4V7zm0 4h4a1 1 0 0 1 0 2h-4v-2z',
     grammar: 'M4 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4z',
+    forms: 'M3 5h6v6H3zm2 2v2h2V7zm6-2h10v2H11zm0 4h7v2h-7zM3 13h6v6H3zm2 2v2h2v-2zm6-2h10v2H11zm0 4h7v2h-7z',
     video: 'M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z',
     link: 'M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 0 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z',
     send: 'M2 21l21-9L2 3v7l15 2-15 2z',

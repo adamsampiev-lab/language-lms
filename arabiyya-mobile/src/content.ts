@@ -1,3 +1,4 @@
+import { cleanAnswer } from './script';
 // Loads the content index and unit files (cached in memory; the service worker caches them offline).
 import { useEffect, useState } from 'react';
 import type { ContentIndex, UnitContent } from './types';
@@ -42,3 +43,13 @@ export function useLoad<T>(f: () => Promise<T>, deps: unknown[]): T | undefined 
 
 export const imgUrl = (unit: string, img: string) => `img/${unit.slice(0, unit.indexOf('u'))}/${unit}/${img}.webp?v=3`;
 export const pageUrl = (part: string, page: number) => `pages/${part}/${String(page).padStart(3, '0')}.webp`;
+
+/** Word forms (content/forms.json, built by content-src/morph.py). */
+export interface FormRef { id: string; keys: string[] }
+let formsP: Promise<FormRef[]> | undefined;
+export const loadForms = (): Promise<FormRef[]> => (formsP ??= fetch('content/forms.json').then((r) => r.json()).then((d) => d.items));
+/** Key used to find a vocabulary word in the forms list (no harakat, folded hamza, no ال / tanween). */
+export const formKey = (ar: string) => {
+  const k = cleanAnswer(ar).replace(/[ٌٍ]/g, '');
+  return k.startsWith('ال') ? k.slice(2) : k;
+};

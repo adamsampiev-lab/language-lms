@@ -24,23 +24,19 @@ def strip(s):
 
 
 def stem(text, root):
-    """Split a stem into root / pattern pieces by matching the root letters in order."""
+    """Split a stem into root / pattern pieces by matching the root letters in order.
+    A hollow root's و/ي may show up as ا; an assimilated first و/ي may be missing (يَضَعُ)."""
     rl = [HAMZA.get(c, c) for c in root]
     i, segs = 0, []
     for cl in clusters(text):
         base = HAMZA.get(cl[0], cl[0])
         hit = i < len(rl) and (base == rl[i] or (cl[0] == "ا" and rl[i] in "وي" and 0 < i < len(rl) - 1))
-        if not hit and i > 0 and base == rl[i - 1] and "\u0651" not in prev_cl:
-            hit = False
-        t = "r" if hit else "p"
+        if not hit and i == 0 and len(rl) > 1 and rl[0] in "وي" and base == rl[1]:
+            i, hit = 1, True
         if hit:
             i += 1
-        segs.append([t, cl])
-        prev_cl = cl
+        segs.append(["r" if hit else "p", cl])
     return merge(segs)
-
-
-prev_cl = ""
 
 
 def merge(segs):
@@ -282,6 +278,15 @@ def noun(n):
     return {"id": "n_" + nid, "pos": "noun", "ar": sg, "g": g, "ru": ru, "en": en, "root": " ".join(root), "tables": [t1, t2, t3, t4]}
 
 
+FOLD = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه"})
+
+
+def key(s):
+    k = strip(s).translate(FOLD).strip(" ؟.!")
+    k = k[2:] if k.startswith("ال") else k
+    return k
+
+
 def first_unit(words, *cands):
     keys = {strip(c).replace("ال", "", 1) if strip(c).startswith("ال") else strip(c) for c in cands}
     for w in words:
@@ -299,10 +304,12 @@ def build(content_dir):
     for v in VERBS:
         it = verb(v)
         it["unit"] = first_unit(words, it["ar"], it["past"]) or "b1u07"
+        it["keys"] = sorted({key(it["ar"]), key(it["past"])})
         items.append(it)
     for n in NOUNS:
         it = noun(n)
         it["unit"] = first_unit(words, n[1], n[1] + "ٌ") or "b1u07"
+        it["keys"] = [key(n[1])]
         items.append(it)
     roots = {}
     for it in items:
