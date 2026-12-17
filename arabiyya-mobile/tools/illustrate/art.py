@@ -131,6 +131,9 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
         elif kind == "self":
             d = f"M{sx},-186 Q{sx + side*30},-120 {-side*6},-150"
             hand = (-side * 4, -150)
+        elif kind == "fold":
+            d = f"M{sx},-186 Q{sx + side*26},-130 {side*10},-142"
+            hand = (side * 8, -142)
         elif kind == "hold":
             d = f"M{sx},-186 Q{sx + side*20},-110 {side*6},-96"
             hand = (side * 10, -96)
@@ -144,8 +147,8 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
             f'<circle cx="{hand[0]:.0f}" cy="{hand[1]:.0f}" r="13" fill="{skin}"/>'
         )
 
-    front = {"stand": "down", "wave": "wave", "point": "point", "shake": "shake", "self": "self", "hold": "hold", "talk": "talk"}[pose]
-    back = "hold" if pose == "hold" else "down"
+    front = {"stand": "down", "wave": "wave", "point": "point", "shake": "shake", "self": "self", "hold": "hold", "talk": "talk", "pray": "fold"}[pose]
+    back = "hold" if pose == "hold" else "fold" if pose == "pray" else "down"
     out.append(arm(-face, back))
     out.append(arm(face, front))
     if pose == "hold":
@@ -158,7 +161,12 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
     # neck + head
     out.append(f'<rect x="-14" y="-226" width="28" height="30" fill="{_shade(skin,0.9)}"/>')
     hy = -270  # head centre
-    if p["g"] == "f":
+    if p["g"] == "f" and p.get("long_hair"):
+        hc = HAIR.get(p.get("hair", "brown"), p.get("hair", "#4A3020"))
+        out.append(f'<path d="M-44,{hy-10} Q-50,{hy-62} 0,{hy-60} Q50,{hy-62} 44,{hy-10} L50,-200 L-50,-200 Z" fill="{hc}"/>')
+        out.append(f'<ellipse cx="{turn*4}" cy="{hy+2}" rx="34" ry="40" fill="{skin}"/>')
+        out.append(f'<path d="M-38,{hy-8} Q-30,{hy-52} 0,{hy-48} Q30,{hy-52} 38,{hy-8} Q30,{hy-36} 0,{hy-38} Q-30,{hy-36} -38,{hy-8} Z" fill="{hc}"/>')
+    elif p["g"] == "f":
         hj = p.get("hijab", "#7B2D3B")
         out.append(f'<path d="M-58,-196 Q-62,-300 0,-322 Q62,-300 58,-196 Q30,-170 0,-168 Q-30,-170 -58,-196 Z" fill="{hj}"/>')
         out.append(f'<ellipse cx="{turn*5}" cy="{hy+4}" rx="33" ry="39" fill="{skin}"/>')
