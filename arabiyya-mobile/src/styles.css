@@ -645,3 +645,48 @@ img { -webkit-user-drag: none; }
 .share-row .btn { justify-content: center; text-decoration: none; }
 .live-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
 .pic-wait { aspect-ratio: 4/3; }
+
+/* ---- Squircle buttons (owner 2026-12-17): no fully round buttons ---- */
+.btn, .play, .chip { border-radius: 14px; }
+.icon-btn { border-radius: 12px; }
+.pills, .seg { border-radius: 14px; }
+.pills button, .seg button, .seg-thumb { border-radius: 11px; }
+.ctag, .badge { border-radius: 8px; }
+.sc-n { border-radius: 7px; }
+.num { border-radius: 8px; }
+.g-n { border-radius: 10px; }
+.board-fab { border-radius: 18px; }
+.board-save, .board-toast { border-radius: 12px; }
+.board-group { border-radius: 14px; }
+.size, .tool { border-radius: 10px; }
+.tab-ico { border-radius: 12px !important; }
+.finish-star { border-radius: 26px; }
+
+/* ---- Glass (iOS-like frosted surfaces) ---- */
+:root { --glass: rgba(255, 252, 244, .55); --glass-2: rgba(255, 252, 244, .38); --glass-edge: rgba(255, 255, 255, .7); --glass-shadow: 0 8px 28px rgba(60, 40, 0, .10); }
+[data-theme='dark'] { --glass: rgba(28, 26, 22, .52); --glass-2: rgba(40, 36, 28, .45); --glass-edge: rgba(243, 235, 216, .10); --glass-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+body::before { content: ''; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 12% 18%, rgba(212, 164, 55, .22), transparent 70%),
+    radial-gradient(35% 30% at 88% 40%, rgba(15, 94, 87, .16), transparent 70%),
+    radial-gradient(45% 40% at 30% 90%, rgba(212, 164, 55, .14), transparent 70%); }
+.panel, .choice, .qa, .pick, .grow, .sounds, .rep, .letter, .wlist li, .line, .flashcard, .fface, .sheet, .board-sheet, .lesson-card {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
+}
+.opt, .m-item, .tile, .btn.ghost, .filters select, .ptile, .quick {
+  background: var(--glass-2);
+  -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+}
+.lesson-card.is-done { background: var(--glass-2); }
+.appbar { background: rgba(11, 11, 11, .72); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-bottom-color: rgba(212, 164, 55, .22); }
+.modebar { background: var(--glass-2); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.pills, .seg { background: var(--glass-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+@media (max-width: 767px) {
+  .tabbar { inset: auto 10px calc(env(safe-area-inset-bottom) + 8px); padding: 6px 4px; border-radius: 22px;
+    background: rgba(11, 11, 11, .78); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(212, 164, 55, .25); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 12px 30px rgba(0, 0, 0, .35); }
+}
+.board-fab { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
