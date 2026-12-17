@@ -1,0 +1,440 @@
+// Whiteboard: a full-screen drawing surface that opens over any page (lesson or home).
+// Strokes are kept as vectors in logical units (page width = 1000), so a board looks the
+// same on a phone and on a laptop. Saving is optional: the student or the tutor presses
+// "Save", and the board goes to localStorage ('yusr.boards') with a small preview.
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useI18n } from '../i18n';
+import { useSettings } from '../store';
+import { Icon } from './ui';
+
+type Stroke = { c: string; w: number; e?: 1; p: number[] };
+type Bg = 'light' | 'dark';
+type Paper = 'plain' | 'lines' | 'grid';
+export type SavedBoard = { id: string; scope: string; title: string; at: number; who: string; bg: Bg; paper: Paper; strokes: Stroke[]; thumb: string };
+
+const KEY = 'yusr.boards';
+const LW = 1000; // logical width
+const COLOURS = ['ink', '#D4A437', '#C8323C', '#2E6FB0', '#2E8B57'];
+const SIZES = [3, 7, 16];
+
+// ---------------------------------------------------------------- open/close from anywhere
+let req: { scope: string; title: string } | null = null;
+const subs = new Set<() => void>();
+export function openBoard(scope: string, title: string) {
+  req = { scope, title };
+  subs.forEach((f) => f());
+}
+function closeBoard() {
+  req = null;
+  subs.forEach((f) => f());
+}
+const useBoardReq = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => req);
+
+export function listBoards(): SavedBoard[] {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) || '[]');
+  } catch {
+    return [];
+  }
+}
+function writeBoards(b: SavedBoard[]) {
+  localStorage.setItem(KEY, JSON.stringify(b));
+}
+
+/** Mounted once in the Shell; shows the board when someone calls openBoard(). */
+export function BoardHost() {
+  const r = useBoardReq();
+  useEffect(() => {
+    if (!r) return;
+    const o = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = o;
+    };
+  }, [r]);
+  return r ? <Board key={r.scope} scope={r.scope} title={r.title} /> : null;
+}
+
+const ink = (c: string, bg: Bg) => (c === 'ink' ? (bg === 'dark' ? '#F3EBD8' : '#15120D') : c);
+
+function drawPaper(g: CanvasRenderingContext2D, w: number, h: number, bg: Bg, paper: Paper, k: number) {
+  g.fillStyle = bg === 'dark' ? '#14201C' : '#FBF7EE';
+  g.fillRect(0, 0, w, h);
+  if (paper === 'plain') return;
+  g.strokeStyle = bg === 'dark' ? 'rgba(243,235,216,.12)' : 'rgba(21,18,13,.1)';
+  g.lineWidth = 1;
+  const step = (paper === 'lines' ? 70 : 50) * k;
+  for (let y = step; y < h; y += step) {
+    g.beginPath();
+    g.moveTo(0, y);
+    g.lineTo(w, y);
+    g.stroke();
+  }
+  if (paper === 'grid')
+    for (let x = step; x < w; x += step) {
+      g.beginPath();
+      g.moveTo(x, 0);
+      g.lineTo(x, h);
+      g.stroke();
+    }
+}
+
+function drawStroke(g: CanvasRenderingContext2D, s: Stroke, k: number, bg: Bg) {
+  g.globalCompositeOperation = s.e ? 'destination-out' : 'source-over';
+  g.strokeStyle = ink(s.c, bg);
+  g.lineWidth = s.w * k * (s.e ? 3 : 1);
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+  const p = s.p;
+  g.beginPath();
+  g.moveTo(p[0] * k, p[1] * k);
+  if (p.length === 2) g.lineTo(p[0] * k + 0.1, p[1] * k);
+  for (let i = 2; i < p.length; i += 2) g.lineTo(p[i] * k, p[i + 1] * k);
+  g.stroke();
+  g.globalCompositeOperation = 'source-over';
+}
+
+function Board({ scope, title }: { scope: string; title: string }) {
+  const { t } = useI18n();
+  const { role, mode } = useSettings();
+  const wrap = useRef<HTMLDivElement>(null);
+  const paperC = useRef<HTMLCanvasElement>(null);
+  const inkC = useRef<HTMLCanvasElement>(null);
+  const [strokes, setStrokes] = useState<Stroke[]>([]);
+  const [redo, setRedo] = useState<Stroke[]>([]);
+  const [colour, setColour] = useState('ink');
+  const [size, setSize] = useState(SIZES[1]);
+  const [eraser, setEraser] = useState(false);
+  const [bg, setBg] = useState<Bg>('light');
+  const [paper, setPaper] = useState<Paper>('lines');
+  const [savedId, setSavedId] = useState<string | null>(null);
+  const [dirty, setDirty] = useState(false);
+  const [panel, setPanel] = useState<'none' | 'list' | 'leave'>('none');
+  const [toast, setToast] = useState('');
+  const [dims, setDims] = useState({ w: 0, h: 0 });
+  const cur = useRef<Stroke | null>(null);
+
+  // open the latest board saved for this lesson, if any
+  useEffect(() => {
+    const last = listBoards().filter((b) => b.scope === scope).sort((a, b) => b.at - a.at)[0];
+    if (last) load(last);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scope]);
+
+  useEffect(() => {
+    const el = wrap.current!;
+    const ro = new ResizeObserver(() => setDims({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const k = dims.w / LW;
+  useEffect(() => {
+    const dpr = window.devicePixelRatio || 1;
+    for (const c of [paperC.current!, inkC.current!]) {
+      c.width = dims.w * dpr;
+      c.height = dims.h * dpr;
+      c.getContext('2d')!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    drawPaper(paperC.current!.getContext('2d')!, dims.w, dims.h, bg, paper, k);
+    const g = inkC.current!.getContext('2d')!;
+    g.clearRect(0, 0, dims.w, dims.h);
+    strokes.forEach((s) => drawStroke(g, s, k, bg));
+  }, [dims, strokes, bg, paper, k]);
+
+  const flash = (m: string) => {
+    setToast(m);
+    setTimeout(() => setToast(''), 1800);
+  };
+
+  const pos = (e: React.PointerEvent) => {
+    const r = inkC.current!.getBoundingClientRect();
+    return [Math.round(((e.clientX - r.left) / k) * 10) / 10, Math.round(((e.clientY - r.top) / k) * 10) / 10];
+  };
+  const down = (e: React.PointerEvent) => {
+    if (e.button > 0) return;
+    (e.target as Element).setPointerCapture(e.pointerId);
+    cur.current = { c: colour, w: size, ...(eraser ? { e: 1 as const } : {}), p: pos(e) };
+    drawStroke(inkC.current!.getContext('2d')!, cur.current, k, bg);
+  };
+  const move = (e: React.PointerEvent) => {
+    const s = cur.current;
+    if (!s) return;
+    const pts = (e.nativeEvent as PointerEvent).getCoalescedEvents?.() ?? [e.nativeEvent];
+    const g = inkC.current!.getContext('2d')!;
+    for (const pe of pts) {
+      const r = inkC.current!.getBoundingClientRect();
+      const x = Math.round(((pe.clientX - r.left) / k) * 10) / 10;
+      const y = Math.round(((pe.clientY - r.top) / k) * 10) / 10;
+      const n = s.p.length;
+      drawStroke(g, { ...s, p: [s.p[n - 2], s.p[n - 1], x, y] }, k, bg);
+      s.p.push(x, y);
+    }
+  };
+  const up = () => {
+    if (!cur.current) return;
+    const s = cur.current;
+    cur.current = null;
+    setStrokes((a) => [...a, s]);
+    setRedo([]);
+    setDirty(true);
+  };
+
+  function load(b: SavedBoard) {
+    setStrokes(b.strokes);
+    setBg(b.bg);
+    setPaper(b.paper);
+    setSavedId(b.id);
+    setRedo([]);
+    setDirty(false);
+    setPanel('none');
+  }
+
+  const image = (w: number) => {
+    const c = document.createElement('canvas');
+    const h = Math.round((dims.h / dims.w) * w);
+    c.width = w;
+    c.height = h;
+    const g = c.getContext('2d')!;
+    const kk = w / LW;
+    drawPaper(g, w, h, bg, paper, kk);
+    const layer = document.createElement('canvas');
+    layer.width = w;
+    layer.height = h;
+    const lg = layer.getContext('2d')!;
+    strokes.forEach((s) => drawStroke(lg, s, kk, bg));
+    g.drawImage(layer, 0, 0);
+    return c;
+  };
+
+  const save = () => {
+    const all = listBoards();
+    const who = mode === 'tutor' && role === 'tutor' ? 'tutor' : 'student';
+    const rec: SavedBoard = {
+      id: savedId ?? Math.random().toString(36).slice(2, 10),
+      scope, title, at: Date.now(), who, bg, paper, strokes,
+      thumb: image(320).toDataURL('image/jpeg', 0.7),
+    };
+    try {
+      writeBoards([rec, ...all.filter((b) => b.id !== rec.id)]);
+      setSavedId(rec.id);
+      setDirty(false);
+      flash(t('boardSaved'));
+      return true;
+    } catch {
+      flash(t('boardFull'));
+      return false;
+    }
+  };
+
+  const share = async () => {
+    const blob: Blob = await new Promise((res) => image(1600).toBlob((b) => res(b!), 'image/png'));
+    const file = new File([blob], `yusr-board-${new Date().toISOString().slice(0, 10)}.png`, { type: 'image/png' });
+    if (navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title });
+      } catch {
+        /* cancelled */
+      }
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = file.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+  const undo = () => {
+    if (!strokes.length) return;
+    setRedo((r) => [...r, strokes[strokes.length - 1]]);
+    setStrokes((a) => a.slice(0, -1));
+    setDirty(true);
+  };
+  const redoOne = () => {
+    if (!redo.length) return;
+    setStrokes((a) => [...a, redo[redo.length - 1]]);
+    setRedo((r) => r.slice(0, -1));
+    setDirty(true);
+  };
+  const clear = () => {
+    if (!strokes.length) return;
+    setRedo([]);
+    setStrokes([]);
+    setDirty(true);
+  };
+  const fresh = () => {
+    setStrokes([]);
+    setRedo([]);
+    setSavedId(null);
+    setDirty(false);
+    setPanel('none');
+  };
+  const tryClose = () => (dirty && strokes.length ? setPanel('leave') : closeBoard());
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') tryClose();
+      if ((e.metaKey || e.ctrlKey) && e.key === 'z') (e.shiftKey ? redoOne : undo)();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  return (
+    <div className={`board board-${bg}`} role="dialog" aria-label={t('board')}>
+      <div className="board-top">
+        <button className="board-btn" onClick={tryClose} aria-label={t('close')} title={t('close')}>
+          <Icon name="close" />
+        </button>
+        <div className="board-title">
+          <b>{t('board')}</b>
+          <span>{title}</span>
+        </div>
+        <button className="board-btn" onClick={undo} disabled={!strokes.length} title={t('undo')} aria-label={t('undo')}>
+          <Icon name="undo" />
+        </button>
+        <button className="board-btn" onClick={redoOne} disabled={!redo.length} title={t('redo')} aria-label={t('redo')}>
+          <span className="flip-x">
+            <Icon name="undo" />
+          </span>
+        </button>
+        <button className="board-btn" onClick={() => setPanel(panel === 'list' ? 'none' : 'list')} title={t('boardSavedList')} aria-label={t('boardSavedList')}>
+          <Icon name="folder" />
+        </button>
+        <button className="board-btn" onClick={share} title={t('boardShare')} aria-label={t('boardShare')}>
+          <Icon name="share" />
+        </button>
+        <button className={`board-save ${dirty ? 'on' : ''}`} onClick={save}>
+          <Icon name="save" /> <span>{t('save')}</span>
+        </button>
+      </div>
+
+      <div className="board-area" ref={wrap}>
+        <canvas ref={paperC} className="board-canvas" />
+        <canvas
+          ref={inkC}
+          className={`board-canvas ink ${eraser ? 'erasing' : ''}`}
+          onPointerDown={down}
+          onPointerMove={move}
+          onPointerUp={up}
+          onPointerCancel={up}
+        />
+        {!strokes.length && <div className="board-hint">{t('boardHint')}</div>}
+      </div>
+
+      <div className="board-tools">
+        <div className="board-group">
+          {COLOURS.map((c) => (
+            <button
+              key={c}
+              className={`swatch ${!eraser && colour === c ? 'on' : ''}`}
+              style={{ background: ink(c, bg) }}
+              onClick={() => (setColour(c), setEraser(false))}
+              aria-label={c}
+            />
+          ))}
+        </div>
+        <div className="board-group">
+          {SIZES.map((s) => (
+            <button key={s} className={`size ${size === s ? 'on' : ''}`} onClick={() => setSize(s)} aria-label={`${s}`}>
+              <i style={{ width: s + 4, height: s + 4 }} />
+            </button>
+          ))}
+        </div>
+        <div className="board-group">
+          <button className={`tool ${eraser ? 'on' : ''}`} onClick={() => setEraser(!eraser)} title={t('eraser')} aria-label={t('eraser')}>
+            <Icon name="eraser" />
+          </button>
+          <button className="tool" onClick={clear} title={t('boardClear')} aria-label={t('boardClear')}>
+            <Icon name="trash" />
+          </button>
+          <button className="tool" onClick={() => setPaper(paper === 'plain' ? 'lines' : paper === 'lines' ? 'grid' : 'plain')} title={t('boardPaper')} aria-label={t('boardPaper')}>
+            <Icon name={paper === 'grid' ? 'grid' : paper === 'lines' ? 'lines' : 'square'} />
+          </button>
+          <button className="tool" onClick={() => setBg(bg === 'light' ? 'dark' : 'light')} title={t('boardColour')} aria-label={t('boardColour')}>
+            <Icon name={bg === 'light' ? 'moon' : 'sun'} />
+          </button>
+        </div>
+      </div>
+
+      {toast && <div className="board-toast">{toast}</div>}
+
+      {panel === 'list' && <SavedList scope={scope} onOpen={load} onNew={fresh} onClose={() => setPanel('none')} />}
+
+      {panel === 'leave' && (
+        <div className="board-sheet-bg" onClick={() => setPanel('none')}>
+          <div className="board-sheet" onClick={(e) => e.stopPropagation()}>
+            <h3>{t('boardLeaveQ')}</h3>
+            <div className="btn-row">
+              <button className="btn" onClick={() => save() && closeBoard()}>
+                {t('save')}
+              </button>
+              <button className="btn ghost" onClick={closeBoard}>
+                {t('boardDontSave')}
+              </button>
+              <button className="btn text" onClick={() => setPanel('none')}>
+                {t('cancel')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SavedList({ scope, onOpen, onNew, onClose }: { scope: string; onOpen: (b: SavedBoard) => void; onNew: () => void; onClose: () => void }) {
+  const { t, lang } = useI18n();
+  const [all, setAll] = useState(listBoards);
+  const [onlyHere, setOnlyHere] = useState(scope !== 'free');
+  const items = all.filter((b) => !onlyHere || b.scope === scope).sort((a, b) => b.at - a.at);
+  const del = (id: string) => {
+    const next = all.filter((b) => b.id !== id);
+    writeBoards(next);
+    setAll(next);
+  };
+  const fmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  return (
+    <div className="board-sheet-bg" onClick={onClose}>
+      <div className="board-sheet list" onClick={(e) => e.stopPropagation()}>
+        <div className="board-sheet-head">
+          <h3>{t('boardSavedList')}</h3>
+          <button className="btn small" onClick={onNew}>
+            + {t('boardNew')}
+          </button>
+        </div>
+        {scope !== 'free' && (
+          <div className="seg small">
+            <span className={`seg-thumb ${onlyHere ? '' : 'end'}`} />
+            <button className={onlyHere ? 'on' : ''} onClick={() => setOnlyHere(true)}>
+              {t('boardThisLesson')}
+            </button>
+            <button className={!onlyHere ? 'on' : ''} onClick={() => setOnlyHere(false)}>
+              {t('boardAll')}
+            </button>
+          </div>
+        )}
+        {!items.length && <p className="muted">{t('boardNone')}</p>}
+        <div className="board-grid">
+          {items.map((b) => (
+            <div key={b.id} className="board-item">
+              <button className="board-thumb" onClick={() => onOpen(b)}>
+                <img src={b.thumb} alt="" />
+              </button>
+              <div className="board-meta">
+                <span className="board-item-t">{b.title}</span>
+                <span className="muted">
+                  {fmt.format(b.at)} · {b.who === 'tutor' ? t('iAmTutor') : t('iAmStudent')}
+                </span>
+              </div>
+              <button className="board-btn small" onClick={() => del(b.id)} aria-label={t('delete')}>
+                <Icon name="trash" />
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

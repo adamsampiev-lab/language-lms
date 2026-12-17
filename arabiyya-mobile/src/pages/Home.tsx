@@ -1,4 +1,5 @@
 // Home: photo hero card with "Continue", then the four books as level cards, then Words.
+import { openBoard } from '../components/Board';
 import { loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress, useSettings } from '../store';
@@ -124,6 +125,18 @@ export function Home() {
               </span>
             ))}
           </span>
+        </span>
+        <span className="accent flip">
+          <Icon name="arrow" />
+        </span>
+      </Panel>
+      <Panel className="feature board-feature" onClick={() => openBoard('free', t('boardFree'))}>
+        <span className="feature-icon">
+          <Icon name="board" />
+        </span>
+        <span className="feature-t">
+          <span className="feature-title">{t('board')}</span>
+          <span className="muted">{t('boardCardText')}</span>
         </span>
         <span className="accent flip">
           <Icon name="arrow" />

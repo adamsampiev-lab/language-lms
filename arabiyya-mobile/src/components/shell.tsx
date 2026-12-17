@@ -1,6 +1,7 @@
 // The frame around every screen, in the Çay & Türkçe style: a white top bar
 // (logo + name, Words, display sheet, settings), a grey mode strip, then the page.
 // Plus the small shared pieces: page width, breadcrumbs, eyebrow, tag, panel, pill toggle.
+import { BoardHost } from './Board';
 import { useEffect, useState, type ReactNode } from 'react';
 import { APP } from '../config';
 import { useI18n } from '../i18n';
@@ -55,6 +56,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
       </main>
       <TabBar route={parts[0] ?? ''} />
       {sheet && <DisplaySheet onClose={() => setSheet(false)} />}
+      <BoardHost />
     </div>
   );
 }

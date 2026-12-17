@@ -8,6 +8,7 @@ import { markDone, markStep, useProgress, useSettings } from '../store';
 import { go } from '../router';
 import { Ar, Icon, KIND_ICON } from '../components/ui';
 import { Crumbs, Eyebrow, InstructionBox, Panel, Shell, Tag } from '../components/shell';
+import { openBoard } from '../components/Board';
 import { StepView } from '../steps/Steps';
 import { stopAudio } from '../audio';
 import { KIND, STEP } from '../strings';
@@ -44,6 +45,8 @@ export function LessonPage({ unit, n, step }: { unit: string; n: number; step: n
   const seen = prog.steps[`${unit}/${n}`] ?? 0;
   const lessonDone = !!prog.done[`${unit}/${n}`];
 
+  const boardScope = `${unit}/${n}`;
+  const boardTitle = `${t('book')} ${meta.book} · ${t('unit')} ${meta.n} · ${t('lesson')} ${n}`;
   const rtl = lang === 'ar';
   const onTouchStart = (e: React.TouchEvent) => {
     if ((e.target as HTMLElement).closest('canvas, .lesson-strip')) return;
@@ -77,7 +80,13 @@ export function LessonPage({ unit, n, step }: { unit: string; n: number; step: n
           {total} {t('steps')}
         </Tag>
         {lessonDone && <Tag>✓ {t('doneShort')}</Tag>}
+        <button className="ctag tag-btn" onClick={() => openBoard(boardScope, boardTitle)}>
+          <Icon name="board" /> {t('board')}
+        </button>
       </div>
+      <button className="board-fab" onClick={() => openBoard(boardScope, boardTitle)} aria-label={t('board')} title={t('board')}>
+        <Icon name="board" />
+      </button>
 
       <div className="lesson-grid">
       <div className="lesson-strip" ref={strip}>

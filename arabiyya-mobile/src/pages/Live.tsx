@@ -1,6 +1,7 @@
 // Live lessons with a tutor, without a backend: the app opens the meeting in Zoom, Google Meet,
 // Yandex Telemost, Jitsi, Telegram or WhatsApp. Students paste the link their tutor sent;
 // tutors create a meeting in one tap and send the link to the student.
+import { openBoard } from '../components/Board';
 import { useState } from 'react';
 import { TUTOR } from '../config';
 import { useI18n } from '../i18n';
@@ -112,6 +113,11 @@ function StudentSide() {
         </button>
       </Panel>
       <div className="two-col reveal">
+        <Panel className="mini-card" onClick={() => openBoard('live', t('live'))}>
+          <Icon name="board" />
+          <span className="mini-title">{t('board')}</span>
+          <span className="muted small">{t('boardCardText')}</span>
+        </Panel>
         {prog.last && (
           <Panel className="mini-card" onClick={() => (location.hash = `/lesson/${prog.last!.unit}/${prog.last!.lesson}?s=${prog.last!.step}`)}>
             <Icon name="pen" />
@@ -137,6 +143,20 @@ function StudentSide() {
 }
 
 function TutorSide() {
+  const { t } = useI18n();
+  return (
+    <>
+      <TutorRoom />
+      <Panel className="mini-card reveal" onClick={() => openBoard('live', t('live'))}>
+        <Icon name="board" />
+        <span className="mini-title">{t('board')}</span>
+        <span className="muted small">{t('boardCardText')}</span>
+      </Panel>
+    </>
+  );
+}
+
+function TutorRoom() {
   const { t } = useI18n();
   const [link, setLink] = useState('');
   const [copied, setCopied] = useState(false);
