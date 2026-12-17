@@ -76,6 +76,7 @@ const S = {
   continue: { ar: 'متابعة', en: 'Continue', ru: 'Продолжить' },
   course: { ar: 'الدروس', en: 'Course', ru: 'Курс' },
   words: { ar: 'الكلمات', en: 'Words', ru: 'Слова' },
+  formsShort: { ar: 'التصريف', en: 'Forms', ru: 'Формы' },
   forms: { ar: 'تَصْريفُ الكَلِمَة', en: 'Word forms', ru: 'Формы слова' },
   formsCardText: { ar: 'تصريف الأفعال والأسماء بالألوان', en: 'Verb and noun forms, colour-coded', ru: 'Спряжение и склонение с раскраской частей слова' },
   profile: { ar: 'الإعدادات', en: 'Settings', ru: 'Настройки' },

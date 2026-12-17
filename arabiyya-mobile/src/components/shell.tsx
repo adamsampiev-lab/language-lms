@@ -31,12 +31,12 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
           <span className="spacer" />
           {([['/words', 'openbook', t('words'), 'words'], ['/grammar', 'grammar', t('grammar'), 'grammar'], ['/forms', 'forms', t('forms'), 'forms']] as const).map(
             ([href, icon, label, r]) => (
-              <button key={href} className={`icon-btn accent top-link ${parts[0] === r ? 'on' : ''}`} onClick={() => go(href)} aria-label={label} title={label}>
+              <button key={href} className={`icon-btn accent top-link ${r !== 'words' ? 'wide-only' : ''} ${parts[0] === r ? 'on' : ''}`} onClick={() => go(href)} aria-label={label} title={label}>
                 <Icon name={icon} />
               </button>
             ),
           )}
-          <span className="appbar-sep" />
+          <span className="appbar-sep wide-only" />
           <button className="icon-btn" onClick={() => setSheet(true)} aria-label={t('settingsSheet')} title={t('settingsSheet')}>
             <Icon name="tune" />
           </button>
@@ -80,8 +80,9 @@ function TabBar({ route }: { route: string }) {
     ['/course', 'book', t('course'), ['course', 'book', 'unit', 'lesson']],
     ['/words', 'cards', t('words'), ['words']],
     ['/grammar', 'grammar', t('grammar'), ['grammar']],
-    mode === 'tutor' ? ['/live', 'video', t('liveShort'), ['live']] : ['/settings', 'person', t('profile'), ['settings']],
+    ['/forms', 'forms', t('formsShort'), ['forms']],
   ];
+  if (mode === 'tutor') tabs.push(['/live', 'video', t('liveShort'), ['live']]);
   return (
     <nav className="tabbar">
       {tabs.map(([href, icon, label, routes]) => {
