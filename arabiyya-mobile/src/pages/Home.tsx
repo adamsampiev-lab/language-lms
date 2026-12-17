@@ -21,7 +21,6 @@ export function Home() {
       <div className="hero panel">
         <div className="hero-img">
           <img src={imgUrl('b1u01', 'p28_0')} alt="" />
-          <span className="credit">{t('photoCredit')}</span>
         </div>
         <div className="hero-body">
           <Eyebrow>Yusr · Al-Arabiyya Bayna Yadaik</Eyebrow>

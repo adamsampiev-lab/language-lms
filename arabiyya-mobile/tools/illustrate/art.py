@@ -42,7 +42,7 @@ CAST: dict[str, dict] = {
     "friend_f": dict(g="f", skin="l", top="dress", cloth="#A2513E", hijab="#2F3B4C"),
     "teacher_f": dict(g="f", skin="m", top="dress", cloth="#3A3F4A", hijab="#B8873A", glasses=True),
     "doctor_f": dict(g="f", skin="l", top="coat", cloth="#9FC3D8", hijab="#2E5E8C", steth=True),
-    "engineer_f": dict(g="f", skin="t", top="vest", cloth="#4D6E8F", hijab="#3B3B3B", helmet=True),
+    "engineer_f": dict(g="f", skin="t", top="vest", cloth="#4D6E8F", hijab="#E7D9C0", helmet=True),
     "student_f": dict(g="f", skin="m", top="dress", cloth="#6B7F4A", hijab="#E2B85A", bag=True),
     "turk_f": dict(g="f", skin="l", top="dress", cloth="#8C2F39", hijab="#E7D9C0"),
     "egypt_f": dict(g="f", skin="t", top="dress", cloth="#C9783B", hijab="#1F2A3D"),
@@ -149,7 +149,7 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
     out.append(arm(face, front))
     if pose == "hold":
         out.append(f'<g transform="translate(-34,-128) rotate(-6)"><rect width="68" height="50" rx="4" fill="{GOLD}"/><rect x="4" y="4" width="28" height="42" fill="{CREAM}"/><rect x="36" y="4" width="28" height="42" fill="{CREAM}"/></g>')
-    if p.get("bag"):
+    if p.get("bag") and pose != "hold":
         out.append(f'<path d="M{-shoulder+10},-196 L{shoulder-20},-40" stroke="#2A2620" stroke-width="7"/>')
     if p.get("steth"):
         out.append('<path d="M-16,-196 Q-26,-130 0,-120 Q26,-130 16,-196" fill="none" stroke="#3A3F4A" stroke-width="5"/><circle cx="0" cy="-116" r="8" fill="#9AA3AD"/>')
@@ -169,10 +169,12 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
         head = p.get("head")
         if head == "ghutra":
             col = "#FFFFFF"
-            out.append(f'<path d="M-50,{hy-10} Q-48,{hy-62} 0,{hy-66} Q48,{hy-62} 50,{hy-10} L62,-190 L38,-200 L36,{hy+10} L-36,{hy+10} L-38,-200 L-62,-190 Z" fill="{col}"/>')
+            gp = f"M-46,{hy-14} C-48,{hy-58} -26,{hy-70} 0,{hy-70} C26,{hy-70} 48,{hy-58} 46,{hy-14} L64,-188 L38,-200 L36,{hy+10} L-36,{hy+10} L-38,-200 L-64,-188 Z"
+            out.append(f'<path d="{gp}" fill="{col}"/>')
             if p.get("ghutra") == "red":
-                out.append(f'<path d="M-50,{hy-10} Q-48,{hy-62} 0,{hy-66} Q48,{hy-62} 50,{hy-10} L62,-190 L38,-200 L36,{hy+10} L-36,{hy+10} L-38,-200 L-62,-190 Z" fill="url(#check)"/>')
-            out.append(f'<ellipse cx="0" cy="{hy-44}" rx="44" ry="10" fill="none" stroke="#151515" stroke-width="8"/>')
+                out.append(f'<path d="{gp}" fill="url(#check)"/>')
+            out.append(f'<path d="M-40,{hy-34} Q0,{hy-46} 40,{hy-34}" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round"/>')
+            out.append(f'<path d="M-40,{hy-26} Q0,{hy-38} 40,{hy-26}" fill="none" stroke="#151515" stroke-width="7" stroke-linecap="round"/>')
             out.append(f'<ellipse cx="0" cy="{hy+4}" rx="32" ry="38" fill="{skin}"/>')
         elif head == "cap":
             out.append(f'<path d="M-34,{hy-26} Q0,{hy-64} 34,{hy-26} Z" fill="#F3EBD8" stroke="{GOLD}" stroke-width="3"/>')
@@ -283,8 +285,8 @@ def room(kind: str = "living") -> str:
             '<rect x="20" y="300" width="250" height="70" rx="20" fill="#3E4A57"/><rect x="30" y="260" width="230" height="60" rx="18" fill="#4D5B6A"/>'
             '<rect x="40" y="368" width="8" height="24" fill="#2A2620"/><rect x="242" y="368" width="8" height="24" fill="#2A2620"/>'
             '<rect x="590" y="300" width="34" height="90" rx="6" fill="#B8873A"/><ellipse cx="607" cy="280" rx="34" ry="40" fill="#6E8B5A"/>'
-            '<rect x="70" y="110" width="110" height="80" rx="4" fill="#D4A437"/><rect x="78" y="118" width="94" height="64" fill="#F3EBD8"/>'
-            '<path d="M90,170 L120,140 L140,160 L160,135 L165,170 Z" fill="#B8873A"/>'
+            '<rect x="262" y="54" width="110" height="80" rx="4" fill="#D4A437"/><rect x="270" y="62" width="94" height="64" fill="#F3EBD8"/>'
+            '<path d="M282,114 L312,84 L332,104 L352,79 L357,114 Z" fill="#B8873A"/>'
         )
     if kind == "office":
         return (
@@ -353,3 +355,75 @@ def label(text: str, x: float = 320, y: float = 452) -> str:
         f'<rect x="{x-110}" y="{y-34}" width="220" height="48" rx="24" fill="{BLACK}" opacity=".88"/>'
         f'<text x="{x}" y="{y}" text-anchor="middle" direction="rtl" font-family="Noto Naskh Arabic" font-weight="700" font-size="28" fill="{GOLD2}">{text}</text>'
     )
+
+
+# ---------------------------------------------------------------- scene helpers
+def icon_bubble(x: float, y: float, kind: str, tail: int = -1) -> str:
+    """Speech bubble with a language-free icon: name (ID card), mood (smile), from (globe), hello (wave)."""
+    w = 120
+    tx = x + (28 if tail < 0 else w - 28)
+    g = [f'<rect x="{x}" y="{y}" width="{w}" height="70" rx="22" fill="#FFFFFF" stroke="{GOLD}" stroke-width="3"/>',
+         f'<path d="M{tx-10},{y+68} L{tx + tail*-6},{y+92} L{tx+10},{y+68} Z" fill="#FFFFFF" stroke="{GOLD}" stroke-width="3"/>',
+         f'<rect x="{tx-12}" y="{y+60}" width="24" height="9" fill="#FFFFFF"/>']
+    cx, cy = x + 46, y + 35
+    if kind == "name":
+        g.append(f'<rect x="{cx-26}" y="{cy-17}" width="52" height="34" rx="5" fill="{GOLD}"/><circle cx="{cx-12}" cy="{cy-3}" r="7" fill="{CREAM}"/><rect x="{cx-22}" y="{cy+6}" width="20" height="6" rx="3" fill="{CREAM}"/><rect x="{cx+2}" y="{cy-8}" width="18" height="4" fill="{CREAM}"/><rect x="{cx+2}" y="{cy}" width="14" height="4" fill="{CREAM}"/>')
+    elif kind == "mood":
+        g.append(f'<circle cx="{cx}" cy="{cy}" r="20" fill="{GOLD2}"/><circle cx="{cx-7}" cy="{cy-5}" r="3" fill="#2A211B"/><circle cx="{cx+7}" cy="{cy-5}" r="3" fill="#2A211B"/><path d="M{cx-9},{cy+5} Q{cx},{cy+14} {cx+9},{cy+5}" stroke="#2A211B" stroke-width="3" fill="none" stroke-linecap="round"/>')
+    elif kind == "from":
+        g.append(f'<circle cx="{cx}" cy="{cy}" r="20" fill="#7FB3D5"/><path d="M{cx-14},{cy-8} Q{cx-4},{cy-16} {cx+2},{cy-6} Q{cx-2},{cy+4} {cx-10},{cy+2} Z M{cx+4},{cy+6} Q{cx+14},{cy} {cx+16},{cy+8} Q{cx+8},{cy+18} {cx+2},{cy+14} Z" fill="#6E9B5A"/>')
+    g.append(f'<text x="{x+92}" y="{y+50}" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="40" fill="#15120D">؟</text>')
+    return "".join(g)
+
+
+def name_tag(name: str, x: float, y: float) -> str:
+    return (f'<rect x="{x-62}" y="{y-26}" width="124" height="46" rx="8" fill="#FFFFFF" stroke="{GOLD}" stroke-width="3"/>'
+            f'<text x="{x}" y="{y+8}" text-anchor="middle" direction="rtl" font-family="Noto Naskh Arabic" font-weight="700" font-size="26" fill="#15120D">{name}</text>')
+
+
+BG = {"teacher": "class", "teacher_f": "class", "doctor_m": "clinic", "doctor_f": "clinic", "engineer": "site", "engineer_f": "site",
+      "student_m": "class", "student_f": "class"}
+
+
+def one(p: str, pose: str = "stand", bg: str | None = None, badge: str | None = None, extra: str = "") -> str:
+    return svg(room(bg or BG.get(p, "office")) + person(p, 320, 490, 1.1, pose, 1, badge=badge) + extra)
+
+
+def bust(p: str, bg: str | None = None, badge: str | None = None, tag: str | None = None, land: str | None = None, pose: str = "stand") -> str:
+    back = landmark(land) if land else room(bg or BG.get(p, "living"))
+    body = person(p, 320, 640, 1.55, pose, 1, badge=badge)
+    return svg(back + body + (name_tag(tag, 320, 430) if tag else ""))
+
+
+def two(a: str, b: str, kind: str = "shake", bg: str = "living", icon: str | None = None, badge: str | None = None) -> str:
+    """Two people. kind: shake, talk (a speaks to b), point (a points at b: 'you'), near (side by side)."""
+    if kind == "shake":
+        body = person(a, 170, 490, 1.05, "shake", 1) + person(b, 470, 490, 1.05, "shake", -1)
+    elif kind == "talk":
+        body = person(a, 190, 490, 1.05, "talk", 1) + person(b, 450, 490, 1.05, "stand", -1, badge=badge)
+    elif kind == "point":
+        body = person(a, 170, 490, 1.0, "point", 1) + person(b, 470, 490, 1.0, "stand", -1, badge=badge)
+    elif kind == "near":
+        body = person(a, 230, 490, 1.05, "stand", 1) + person(b, 410, 490, 1.05, "stand", -1)
+    elif kind == "wave":
+        body = person(a, 190, 490, 1.05, "wave", -1) + person(b, 450, 490, 1.05, "wave", 1)
+    else:
+        raise ValueError(kind)
+    return svg(room(bg) + body + (icon_bubble(70, 26, icon) if icon else ""))
+
+
+def this(pointer: str, target: str, third: str | None = None, bg: str = "living", badge: str | None = None) -> str:
+    """'this is ...': the speaker stands beside a listener and points to a third person further away."""
+    body = person(pointer, 120, 490, 0.95, "point", 1)
+    if third:
+        body += person(third, 290, 500, 0.8, "stand", 1)
+    body += person(target, 510, 490, 1.0, "stand", -1, badge=badge)
+    return svg(room(bg) + body)
+
+
+def country(c: str, lab: bool = True) -> str:
+    return svg(landmark(c) + (label(ARNAME[c]) if lab else ""))
+
+
+def from_country(p: str, c: str, tag: str | None = None, pose: str = "stand") -> str:
+    return bust(p, land=c, tag=tag, pose=pose)
