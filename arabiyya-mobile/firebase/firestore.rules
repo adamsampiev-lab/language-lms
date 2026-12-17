@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// Yusr: who may read and change what.
+// * users/{uid}: profile. The user creates it at sign-up and may change only name and the
+//   "I've paid" notice. Tutors and the admin read all profiles and switch access on/off.
+// * tutors/{uid}: marks a tutor. Only the admin adds or removes tutors.
+// * admins/{uid}: marks the admin. Nobody can write it from the app: the owner adds it once
+//   from Cloud Shell (the command is on the Account page, under "For the app owner").
+// * liveSessions/{code}: a lesson by code. A tutor creates it; signed-in users who know the code
+//   read it (no listing); only its tutor changes it.
+// Lesson texts are static files on Hosting, not in the database.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function isTutor() { return signedIn() && (isAdmin() || exists(/databases/$(database)/documents/tutors/$(request.auth.uid))); }
+
+    match /users/{uid} {
+      allow get: if isSelf(uid) || isTutor();
+      allow list: if isTutor();
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'createdAt', 'tutorRequest'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.tutorRequest is bool;
+      allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'paid'])
+          && (!('paid' in request.resource.data) || request.resource.data.paid == null
+              || (request.resource.data.paid.at == request.time && request.resource.data.paid.note.size() <= 300)))
+        || (isTutor() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['accessUntil', 'paid', 'tutorRequest']))
+        || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /tutors/{uid} {
+      allow get: if signedIn();
+      allow list: if isTutor();
+      allow write: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if signedIn();
+      allow list: if isTutor();
+      allow write: if false;
+    }
+
+    match /liveSessions/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid && code.size() == 6;
+      allow update, delete: if isTutor() && resource.data.tutorUid == request.auth.uid
+        && request.resource.data.tutorUid == resource.data.tutorUid;
+    }
+  }
+}

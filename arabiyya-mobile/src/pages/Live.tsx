@@ -8,6 +8,8 @@ import { useI18n } from '../i18n';
 import { setSetting, useProgress, useSettings } from '../store';
 import { Icon } from '../components/ui';
 import { Eyebrow, Panel, PillToggle, Shell } from '../components/shell';
+import { useAccount } from '../backend';
+import { CodeLesson } from '../components/LiveCode';
 
 export interface Platform {
   id: string;
@@ -44,14 +46,15 @@ export function Logo({ p, size = 44 }: { p: Platform; size?: number }) {
 export function Live() {
   const { t } = useI18n();
   const s = useSettings();
-  const tutor = s.role === 'tutor';
+  const { user } = useAccount();
+  const tutor = user ? user.role !== 'student' : s.role === 'tutor';
   return (
     <Shell>
       <div className="reveal">
         <Eyebrow>{t('modeTutor')}</Eyebrow>
         <h1 className="display page-title">{t('live')}</h1>
         <p className="lead">{tutor ? t('startHint') : t('liveIntro')}</p>
-        <div className="live-role">
+        {!user && <div className="live-role">
           <PillToggle
             options={[
               ['student', t('iAmStudent')],
@@ -60,8 +63,9 @@ export function Live() {
             value={s.role}
             onChange={(v) => setSetting('role', v as 'student' | 'tutor')}
           />
-        </div>
+        </div>}
       </div>
+      <CodeLesson tutor={tutor} />
       {tutor ? <TutorSide /> : <StudentSide />}
     </Shell>
   );

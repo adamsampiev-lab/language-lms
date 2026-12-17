@@ -20,3 +20,18 @@ export const TUTOR = {
     jitsi: 'https://meet.jit.si/Yusr-ArabicTalk',
   } as Record<string, string>,
 };
+
+/** Plans and payment (shown on /pricing). Prices are text, so write them as you want them shown,
+ *  e.g. '1 000 ₽', '20 USD'. Empty = "price on request". Payment is a manual transfer: the student
+ *  taps "I've paid", a tutor or the admin sees it on the Users page and switches access on. */
+export const PRICING = {
+  selfStudyMonth: '', // self-study, per month
+  liveHour: '', // lesson with a tutor, per hour
+  trialDays: 7, // free days after sign-up
+  freeUnits: ['b1u01'], // always open, even without an account
+  paywall: true, // lock other units after the trial (only with Firebase; the demo never locks)
+  payment: {
+    // shown under "How to pay"; leave empty to show "the tutor will send the details"
+    details: '',
+  },
+};

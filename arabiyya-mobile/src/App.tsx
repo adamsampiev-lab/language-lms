@@ -14,6 +14,11 @@ const Grammar = lazy(() => import('./pages/Grammar').then((m) => ({ default: m.G
 const Forms = lazy(() => import('./pages/Forms').then((m) => ({ default: m.Forms })));
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 
+const Account = lazy(() => import('./pages/Account').then((m) => ({ default: m.Account })));
+const Pricing = lazy(() => import('./pages/Pricing').then((m) => ({ default: m.Pricing })));
+const Users = lazy(() => import('./pages/Users').then((m) => ({ default: m.Users })));
+const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })));
+const Join = lazy(() => import('./pages/Join').then((m) => ({ default: m.Join })));
 const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })));
 
 export function App() {
@@ -42,5 +47,10 @@ function Routes() {
   if (r === 'forms') return <Forms id={a} />;
   if (r === 'settings') return <SettingsPage />;
   if (r === 'live') return <Live />;
+  if (r === 'account') return <Account />;
+  if (r === 'pricing') return <Pricing />;
+  if (r === 'users') return <Users />;
+  if (r === 'terms') return <Terms />;
+  if (r === 'join') return <Join code={a ?? ''} />;
   return <Home />;
 }

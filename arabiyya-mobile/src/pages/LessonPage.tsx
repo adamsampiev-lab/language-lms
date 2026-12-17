@@ -12,8 +12,56 @@ import { openBoard } from '../components/Board';
 import { StepView } from '../steps/Steps';
 import { stopAudio } from '../audio';
 import { KIND, STEP } from '../strings';
+import { accessInfo, useAccount, useLive } from '../backend';
+import { PRICING } from '../config';
+import { USES_FIREBASE } from '../firebase-config';
+import { useA } from '../acc-strings';
 
-export function LessonPage({ unit, n, step }: { unit: string; n: number; step: number }) {
+/** Lessons outside the free units need an account with access (trial or paid), unless the student
+ *  is following a tutor's live lesson. Only with Firebase: the demo never locks. */
+export function LessonPage(props: { unit: string; n: number; step: number }) {
+  const { ready, user } = useAccount();
+  const live = useLive();
+  const locked = USES_FIREBASE && PRICING.paywall && !PRICING.freeUnits.includes(props.unit) && !live.following && !accessInfo(user).has;
+  if (USES_FIREBASE && !ready) return <Shell>{null}</Shell>;
+  if (locked) return <Locked />;
+  return <LessonInner {...props} />;
+}
+
+function Locked() {
+  const a = useA();
+  const { user } = useAccount();
+  return (
+    <Shell>
+      <Panel className="finish locked">
+        <div className="finish-star">
+          <Icon name="lock" />
+        </div>
+        <h2 className="display">{a('locked')}</h2>
+        <p className="muted">{a('lockedText')}</p>
+        <div className="btn-row center">
+          {!user && (
+            <button
+              className="btn"
+              onClick={() => {
+                sessionStorage.setItem('authMode', 'up');
+                sessionStorage.setItem('afterAuth', location.hash.slice(1));
+                go('/account');
+              }}
+            >
+              {a('signUp')}
+            </button>
+          )}
+          <button className="btn ghost" onClick={() => go('/pricing')}>
+            {a('pricing')}
+          </button>
+        </div>
+      </Panel>
+    </Shell>
+  );
+}
+
+function LessonInner({ unit, n, step }: { unit: string; n: number; step: number }) {
   const { t, tr, tx, lang } = useI18n();
   const { translation } = useSettings();
   const prog = useProgress();

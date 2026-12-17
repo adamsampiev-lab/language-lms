@@ -2,6 +2,7 @@
 // (logo + name, Words, display sheet, settings), a grey mode strip, then the page.
 // Plus the small shared pieces: page width, breadcrumbs, eyebrow, tag, panel, pill toggle.
 import { BoardHost } from './Board';
+import { LiveBanner } from './LiveCode';
 import { useEffect, useState, type ReactNode } from 'react';
 import { APP } from '../config';
 import { useI18n } from '../i18n';
@@ -40,7 +41,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
           <button className="icon-btn" onClick={() => setSheet(true)} aria-label={t('settingsSheet')} title={t('settingsSheet')}>
             <Icon name="tune" />
           </button>
-          <button className="icon-btn" onClick={() => go('/settings')} aria-label={t('profile')} title={t('profile')}>
+          <button className="icon-btn" onClick={() => go('/account')} aria-label={t('profile')} title={t('profile')}>
             <Icon name="account" />
           </button>
         </div>
@@ -61,6 +62,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
           </div>
         </div>
       )}
+      <LiveBanner />
       <main key={parts.join('/')} className="page-w page enter">
         {children}
       </main>
