@@ -70,7 +70,7 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
     dark = _shade(cloth, 0.82)
     out = [f'<g transform="translate({x:.1f},{base:.1f}) scale({s:.3f})">']
     # torso: from y=-200 (shoulders) to 0
-    shoulder = 62 if p["g"] == "m" else 54
+    shoulder = (62 if p["g"] == "m" else 54) + p.get("wide", 0)
     if p["top"] in ("thobe", "kameez", "abaya", "dress"):
         out.append(f'<path d="M{-shoulder},-196 Q0,-212 {shoulder},-196 L{shoulder+14},0 L{-shoulder-14},0 Z" fill="{cloth}"/>')
     else:
@@ -137,6 +137,9 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
         elif kind == "hold":
             d = f"M{sx},-186 Q{sx + side*20},-110 {side*6},-96"
             hand = (side * 10, -96)
+        elif kind == "drink":
+            d = f"M{sx},-186 Q{sx + side*46},-150 {side*48},-222"
+            hand = (side * 48, -224)
         elif kind == "talk":
             d = f"M{sx},-186 Q{sx + side*44},-120 {sx + side*40},-130"
             hand = (sx + side * 42, -134)
@@ -147,7 +150,7 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
             f'<circle cx="{hand[0]:.0f}" cy="{hand[1]:.0f}" r="13" fill="{skin}"/>'
         )
 
-    front = {"stand": "down", "wave": "wave", "point": "point", "shake": "shake", "self": "self", "hold": "hold", "talk": "talk", "pray": "fold"}[pose]
+    front = {"stand": "down", "wave": "wave", "point": "point", "shake": "shake", "self": "self", "hold": "hold", "talk": "talk", "pray": "fold", "drink": "drink"}[pose]
     back = "hold" if pose == "hold" else "fold" if pose == "pray" else "down"
     out.append(arm(-face, back))
     out.append(arm(face, front))
@@ -215,6 +218,10 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
     if p.get("glasses"):
         out.append(f'<g fill="none" stroke="#2A2620" stroke-width="2.5"><circle cx="-13" cy="{ey}" r="10"/><circle cx="13" cy="{ey}" r="10"/><line x1="-3" y1="{ey}" x2="3" y2="{ey}"/></g>')
     out.append("</g>")
+    if pose == "drink":
+        out.append(f'<g transform="translate({face*46},-236) rotate({-face*28})"><path d="M-11,-30 L11,-30 L8,14 L-8,14 Z" fill="{p.get('cup', '#CFE3EE')}" stroke="#FFFFFF" stroke-width="2.5" opacity=".95"/></g>')
+    if p.get("wide", 0) > 10:
+        out.append(f'<path d="M{-shoulder+10},-70 Q0,-30 {shoulder-10},-70" fill="none" stroke="{dark}" stroke-width="4" opacity=".6"/>')
     if badge:
         out.append(f'<g transform="translate({-shoulder+22},-150) scale(.34)">{flag(badge, 0, 0, 80)}</g>')
     out.append("</g>")
