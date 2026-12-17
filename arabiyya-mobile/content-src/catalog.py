@@ -45,6 +45,9 @@ TITLES = {
 # Book 1 part A: printed page 1 = PDF page 23; units start at these printed pages.
 B1A_OFFSET = 22
 B1A_STARTS = [1, 27, 55, 81, 109, 135, 163, 189]
+# Book 1 part B: printed page 239 = PDF page 23 (self-tests sit between some units).
+B1B_OFFSET = -216
+B1B_STARTS = [239, 265, 294, 319, 347, 373, 401, 427]
 B1_LESSONS = [  # (kind, ru, en, first page, last page) relative to the unit's first printed page
     ("dialogue", "Диалог 1", "Dialogue 1", 0, 2), ("dialogue", "Диалог 2", "Dialogue 2", 3, 4),
     ("dialogue", "Диалог 3", "Dialogue 3", 5, 6), ("vocab", "Упражнения на слова", "Word practice", 7, 8),
@@ -72,8 +75,8 @@ def units():
         for i, (ar, ru, en) in enumerate(titles, 1):
             u = {"id": f"b{book}u{i:02d}", "book": book, "n": i, "title": T(ar, ru, en),
                  "part": f"b{book}{'a' if i <= 8 else 'b'}", "lessons": []}
-            if book == 1 and i <= 8:
-                s = B1A_STARTS[i - 1] + B1A_OFFSET
+            if book == 1:
+                s = (B1A_STARTS[i - 1] + B1A_OFFSET) if i <= 8 else (B1B_STARTS[i - 9] + B1B_OFFSET)
                 u["pages"] = [s, s + 25]
                 u["lessons"] = [{"n": k + 1, "kind": kind, "title": T(B1_LESSON_AR[k], ru_, en_),
                                  "pages": list(range(s + a, s + b + 1))} for k, (kind, ru_, en_, a, b) in enumerate(B1_LESSONS)]
