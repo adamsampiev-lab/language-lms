@@ -1949,10 +1949,10 @@
        "say": "أَنا ذاهِبٌ إِلى البَيْتِ.",
        "opts": [
         {
-         "img": "u6_g_house"
+         "img": "u6_g_school"
         },
         {
-         "img": "u6_g_school"
+         "img": "u6_g_house"
         }
        ],
        "a": 1
@@ -1961,10 +1961,10 @@
        "say": "ضَعِ الكِتابَ بِجانِبِكَ.",
        "opts": [
         {
-         "img": "u6_g_book"
+         "img": "u6_g_quran"
         },
         {
-         "img": "u6_g_quran"
+         "img": "u6_g_book"
         }
        ],
        "a": 1
@@ -2318,10 +2318,10 @@
        "say": "أَنا مُسافِرٌ إِلى المَدينَةِ.",
        "opts": [
         {
-         "img": "u6_w_madinah"
+         "img": "u6_w_makkah"
         },
         {
-         "img": "u6_w_makkah"
+         "img": "u6_w_madinah"
         }
        ],
        "a": 1
@@ -2342,10 +2342,10 @@
        "say": "سَأُصَلّي في المَسْجِدِ الحَرامِ.",
        "opts": [
         {
-         "img": "u6_w_haram"
+         "img": "u6_w_nabawi"
         },
         {
-         "img": "u6_w_nabawi"
+         "img": "u6_w_haram"
         }
        ],
        "a": 1
@@ -2366,10 +2366,10 @@
        "say": "ضَعِ القُرْآنَ بِجانِبِكَ.",
        "opts": [
         {
-         "img": "u6_g_quran"
+         "img": "u6_g_paper"
         },
         {
-         "img": "u6_g_paper"
+         "img": "u6_g_quran"
         }
        ],
        "a": 1

@@ -928,10 +928,10 @@
        "say": "مُصَلّى",
        "opts": [
         {
-         "img": "u2_w_musalla"
+         "img": "u2_w_mosque"
         },
         {
-         "img": "u2_w_mosque"
+         "img": "u2_w_musalla"
         }
        ],
        "a": 1
@@ -940,10 +940,10 @@
        "say": "اِبْنَة",
        "opts": [
         {
-         "img": "u2_w_daughter"
+         "img": "u2_w_son"
         },
         {
-         "img": "u2_w_son"
+         "img": "u2_w_daughter"
         }
        ],
        "a": 1
@@ -952,10 +952,10 @@
        "say": "نَظّارَة",
        "opts": [
         {
-         "img": "u2_w_glasses"
+         "img": "u2_w_coat"
         },
         {
-         "img": "u2_w_coat"
+         "img": "u2_w_glasses"
         }
        ],
        "a": 1
@@ -964,10 +964,10 @@
        "say": "يَتَوَضَّأُ",
        "opts": [
         {
-         "img": "u2_w_wudu"
+         "img": "u2_w_prays"
         },
         {
-         "img": "u2_w_prays"
+         "img": "u2_w_wudu"
         }
        ],
        "a": 1
@@ -2040,10 +2040,10 @@
        "say": "اِبْنَة",
        "opts": [
         {
-         "img": "u2_w_daughter"
+         "img": "u2_w_mother"
         },
         {
-         "img": "u2_w_mother"
+         "img": "u2_w_daughter"
         }
        ],
        "a": 1
@@ -2052,10 +2052,10 @@
        "say": "أُخْت",
        "opts": [
         {
-         "img": "u2_g_sister"
+         "img": "u2_g_brother"
         },
         {
-         "img": "u2_g_brother"
+         "img": "u2_g_sister"
         }
        ],
        "a": 1
@@ -2076,10 +2076,10 @@
        "say": "مُصَلّى",
        "opts": [
         {
-         "img": "u2_w_musalla"
+         "img": "u2_w_grandma"
         },
         {
-         "img": "u2_w_grandma"
+         "img": "u2_w_musalla"
         }
        ],
        "a": 1
@@ -2123,10 +2123,10 @@
        "say": "هَذِهِ جَدَّتي.",
        "opts": [
         {
-         "img": "u2_w_grandma"
+         "img": "u2_w_grandpa"
         },
         {
-         "img": "u2_w_grandpa"
+         "img": "u2_w_grandma"
         }
        ],
        "a": 1
@@ -2135,10 +2135,10 @@
        "say": "هُوَ في الحَمّامِ يَتَوَضَّأُ.",
        "opts": [
         {
-         "img": "u2_w_wudu"
+         "img": "u2_w_room"
         },
         {
-         "img": "u2_w_room"
+         "img": "u2_w_wudu"
         }
        ],
        "a": 1
@@ -2159,10 +2159,10 @@
        "say": "هَذا عَمّي.",
        "opts": [
         {
-         "img": "u2_w_uncle"
+         "img": "u2_w_daughter"
         },
         {
-         "img": "u2_w_daughter"
+         "img": "u2_w_uncle"
         }
        ],
        "a": 1

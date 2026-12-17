@@ -2392,10 +2392,10 @@
        "say": "أَسْكُنُ في بَيْتٍ.",
        "opts": [
         {
-         "img": "u3_w_house"
+         "img": "u3_w_flat"
         },
         {
-         "img": "u3_w_flat"
+         "img": "u3_w_house"
         }
        ],
        "a": 1
@@ -2416,10 +2416,10 @@
        "say": "الشَّقَّةُ في الدَّوْرِ الرّابِعِ.",
        "opts": [
         {
-         "img": "u3_g_building"
+         "img": "u3_g_building3"
         },
         {
-         "img": "u3_g_building3"
+         "img": "u3_g_building"
         }
        ],
        "a": 1
@@ -2428,10 +2428,10 @@
        "say": "أُريدُ سِتارَةً.",
        "opts": [
         {
-         "img": "u3_w_curtain"
+         "img": "u3_w_rug"
         },
         {
-         "img": "u3_w_rug"
+         "img": "u3_w_curtain"
         }
        ],
        "a": 1
@@ -2440,10 +2440,10 @@
        "say": "أُريدُ سَريرًا.",
        "opts": [
         {
-         "img": "u3_w_bed"
+         "img": "u3_w_armchair"
         },
         {
-         "img": "u3_w_armchair"
+         "img": "u3_w_bed"
         }
        ],
        "a": 1

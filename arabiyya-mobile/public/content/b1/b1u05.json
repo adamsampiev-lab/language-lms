@@ -2407,10 +2407,10 @@
        "say": "الأُسْرَةُ عَلى المائِدَةِ.",
        "opts": [
         {
-         "img": "u5_w_table"
+         "img": "u5_l_famsit"
         },
         {
-         "img": "u5_l_famsit"
+         "img": "u5_w_table"
         }
        ],
        "a": 1
@@ -2431,10 +2431,10 @@
        "say": "يَشْرَبُ القَهْوَةَ.",
        "opts": [
         {
-         "img": "u5_l_sips"
+         "img": "u5_l_cup"
         },
         {
-         "img": "u5_l_cup"
+         "img": "u5_l_sips"
         }
        ],
        "a": 1
@@ -2455,10 +2455,10 @@
        "say": "هِيَ تَشْرَبُ الحَليبَ.",
        "opts": [
         {
-         "img": "u5_l_she_milk"
+         "img": "u5_w_milk"
         },
         {
-         "img": "u5_w_milk"
+         "img": "u5_l_she_milk"
         }
        ],
        "a": 1

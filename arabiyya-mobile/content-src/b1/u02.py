@@ -128,9 +128,8 @@ L3 = lesson(3, "dialogue", T("الحِوارُ الثّالِثُ", "Где де
 
 # ---------------- Lesson 4: Word practice ----------------
 def two(say, a, b, right=0):
-    opts = [{"img": a}, {"img": b}]
-    if right: opts.reverse()
-    return {"say": say, "opts": opts, "a": right}
+    # right = index (0/1) of the correct picture among a, b as given
+    return {"say": say, "opts": [{"img": a}, {"img": b}], "a": right}
 
 DIGITS = ["٦", "٧", "٨", "٩", "١٠"]
 NUMS = ["سِتَّة", "سَبْعَة", "ثَمانِيَة", "تِسْعَة", "عَشَرَة"]

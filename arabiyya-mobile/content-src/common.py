@@ -14,9 +14,8 @@ def D(n, sub=""):
     return T(f"الحِوارُ {names[0]}{s_ar}: اُنْظُرْ وَاسْتَمِعْ وَأَعِدْ.", f"Диалог {names[1]}{s_ru}: смотрите, слушайте и повторяйте.", f"Dialogue {names[1]}{s_en}: look, listen and repeat.")
 
 def two(say, a, b, right=0):
-    opts = [{"img": a}, {"img": b}]
-    if right: opts.reverse()
-    return {"say": say, "opts": opts, "a": right}
+    # right = index (0/1) of the correct picture among a, b as given
+    return {"say": say, "opts": [{"img": a}, {"img": b}], "a": right}
 
 def pick4(say, imgs, a):
     return {"say": say, "opts": [{"img": i} for i in imgs], "a": a}
