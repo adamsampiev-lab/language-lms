@@ -33,7 +33,7 @@ export type Step =
   | (StepBase & { t: 'vocab'; items: Word[] })
   | (StepBase & { t: 'choice'; items: ChoiceItem[]; text?: string; img?: string })
   | (StepBase & { t: 'match'; pairs: { ar: string; img?: Img; b?: string; bt?: L }[] })
-  | (StepBase & { t: 'order'; items: string[]; start?: string[] })
+  | (StepBase & { t: 'order'; items: string[]; start?: string[]; img?: string })
   | (StepBase & {
       t: 'drill';
       example: string[];

@@ -232,7 +232,7 @@ function Match({ step, unit }: P<'match'>) {
 }
 
 // ---------------- Put in order ----------------
-function Order({ step }: P<'order'>) {
+function Order({ step, unit }: P<'order'>) {
   const { t } = useI18n();
   const pool = useMemo(() => step.start ?? shuffled(step.items, step.items.join()), [step]);
   const [got, setGot] = useState<number[]>([]);
@@ -249,6 +249,7 @@ function Order({ step }: P<'order'>) {
   }
   return (
     <div>
+      {step.img && <Pic unit={unit} img={step.img} className="q-pic" />}
       <p className="hint">{t('tapOrder')}</p>
       <div className="tiles">
         {pool.map((x, i) => (
