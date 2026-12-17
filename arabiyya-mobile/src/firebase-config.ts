@@ -3,11 +3,11 @@
 // every Firebase website ships them. Leave apiKey empty to run in DEMO mode: accounts and live
 // lessons are then kept in this browser only (two tabs of the same browser can try the live sync).
 export const FIREBASE = {
-  apiKey: '',
+  apiKey: 'AIzaSyDP7HdBn-tLztqiFsSklo3CV61A4mpR0uU',
   authDomain: 'yusr-arabic.firebaseapp.com',
   projectId: 'yusr-arabic',
   storageBucket: 'yusr-arabic.firebasestorage.app',
-  messagingSenderId: '',
-  appId: '',
+  messagingSenderId: '1033609808075',
+  appId: '1:1033609808075:web:00a030021bb63ec35ab34e',
 };
 export const USES_FIREBASE = !!FIREBASE.apiKey;
