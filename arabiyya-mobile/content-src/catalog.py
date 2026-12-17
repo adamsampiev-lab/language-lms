@@ -5,10 +5,10 @@ computed. Books 2-4 get lessons when their units are converted."""
 from lib import T
 
 LEVELS = {
-    1: T("المُسْتَوى المُبْتَدِئ", "Начальный уровень", "Beginner"),
-    2: T("المُسْتَوى المُتَوَسِّط", "Средний уровень", "Intermediate"),
-    3: T("المُسْتَوى المُتَقَدِّم", "Продвинутый уровень", "Upper intermediate"),
-    4: T("المُسْتَوى المُتَمَيِّز", "Высокий уровень", "Advanced"),
+    1: T("مُبْتَدِئ", "Начальный", "Beginner"),
+    2: T("مُتَوَسِّط", "Средний", "Intermediate"),
+    3: T("مُتَقَدِّم", "Продвинутый", "Upper intermediate"),
+    4: T("مُتَمَيِّز", "Высокий", "Advanced"),
 }
 
 TITLES = {

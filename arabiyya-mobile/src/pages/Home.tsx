@@ -23,7 +23,7 @@ export function Home() {
           <img src={imgUrl('b1u01', 'p28_0')} alt="" />
         </div>
         <div className="hero-body">
-          <Eyebrow>Yusr · Al-Arabiyya Bayna Yadaik</Eyebrow>
+          <Eyebrow>Yusr · يُسر</Eyebrow>
           <h1 className="display">{t('heroTitle')}</h1>
           <p className="lead">{t('heroText')}</p>
           <div className="btn-row">

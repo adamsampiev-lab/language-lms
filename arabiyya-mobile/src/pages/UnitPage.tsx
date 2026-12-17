@@ -35,7 +35,7 @@ export function UnitPage({ id }: { id: string }) {
                 <Panel
                   key={l.n}
                   className={`lesson-card ${done ? 'is-done' : ''}`}
-                  onClick={() => go(interactive ? `/lesson/${u.id}/${l.n}` : `/pages/${u.id}/${l.n}`)}
+                  onClick={() => interactive && go(`/lesson/${u.id}/${l.n}`)}
                 >
                   <span className="lesson-num">{done ? <Icon name="check" /> : l.n}</span>
                   <span className="lesson-main">
@@ -49,15 +49,9 @@ export function UnitPage({ id }: { id: string }) {
                           {l.steps} {t('steps')}
                         </Tag>
                       )}
-                      {l.pages.length > 0 && u.part === 'b1a' && (
-                        <Tag>
-                          {t('page')} {l.pages[0] - 22}
-                          {l.pages.length > 1 ? `–${l.pages[l.pages.length - 1] - 22}` : ''}
-                        </Tag>
-                      )}
                     </span>
                     <span className="card-go">
-                      {interactive ? t('open') : t('bookPages')} <Icon name="arrow" />
+                      {interactive ? (<>{t('open')} <Icon name="arrow" /></>) : <span className="muted">{t('soon')}</span>}
                     </span>
                   </span>
                 </Panel>
@@ -66,11 +60,7 @@ export function UnitPage({ id }: { id: string }) {
           </div>
         </>
       ) : (
-        u.pages && (
-          <button className="btn" onClick={() => go(`/pages/${u.id}/0`)}>
-            <Icon name="page" /> {t('bookPages')}
-          </button>
-        )
+<p className="lead">{t('soon')}</p>
       )}
       <Footer />
     </Shell>

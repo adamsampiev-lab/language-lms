@@ -125,13 +125,6 @@ export function LessonPage({ unit, n, step }: { unit: string; n: number; step: n
               </div>
             </Panel>
             <div className="lesson-nav">
-              <button
-                className="btn ghost small"
-                onClick={() => go(`/pages/${unit}/${n}?p=${cur.page ?? 0}`)}
-                title={t('bookPage')}
-              >
-                <Icon name="page" /> {t('bookPage')}
-              </button>
               <span className="spacer" />
               {step > 0 && (
                 <button className="btn text" onClick={() => to(step - 1)}>

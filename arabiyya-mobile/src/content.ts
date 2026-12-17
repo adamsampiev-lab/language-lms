@@ -3,7 +3,12 @@ import { useEffect, useState } from 'react';
 import type { ContentIndex, UnitContent } from './types';
 
 let indexP: Promise<ContentIndex> | null = null;
-export const loadIndex = (): Promise<ContentIndex> => (indexP ??= fetch('content/index.json').then((r) => r.json()));
+// Book page scans are not shown in the app (owner, 2026-12-17: nothing should look like it comes from a book),
+// so units that only have scans count as "coming soon".
+export const loadIndex = (): Promise<ContentIndex> =>
+  (indexP ??= fetch('content/index.json')
+    .then((r) => r.json() as Promise<ContentIndex>)
+    .then((ix) => ({ ...ix, units: ix.units.map((u) => ({ ...u, pages: undefined })) })));
 
 const units = new Map<string, Promise<UnitContent>>();
 export function loadUnit(id: string): Promise<UnitContent> {
@@ -35,5 +40,5 @@ export function useLoad<T>(f: () => Promise<T>, deps: unknown[]): T | undefined 
   return v;
 }
 
-export const imgUrl = (unit: string, img: string) => `img/${unit.slice(0, unit.indexOf('u'))}/${unit}/${img}.webp`;
+export const imgUrl = (unit: string, img: string) => `img/${unit.slice(0, unit.indexOf('u'))}/${unit}/${img}.webp?v=3`;
 export const pageUrl = (part: string, page: number) => `pages/${part}/${String(page).padStart(3, '0')}.webp`;

@@ -1,5 +1,5 @@
 // One renderer per step type. Every step is usable alone (self-study) and on a shared screen (live class).
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import type { ChoiceItem, Step } from '../types';
 import { Ar, Icon, Pic, Play } from '../components/ui';
 import { useI18n } from '../i18n';
@@ -174,29 +174,27 @@ function Match({ step, unit }: P<'match'>) {
   return (
     <div>
       <p className="hint">{t('tapPair')}</p>
-      <div className="match">
-        <div className="col">
-          {left.map((i) => (
-            <button
-              key={i}
-              className={`m-item ${sel === i ? 'sel' : ''} ${done.includes(i) ? 'done c' + (done.indexOf(i) % 6) : ''}`}
-              onClick={() => !done.includes(i) && setSel(i)}
-            >
-              <Ar>{step.pairs[i].ar}</Ar>
-            </button>
-          ))}
-        </div>
-        <div className="col">
-          {right.map((i) => (
-            <button
-              key={i}
-              className={`m-item ${step.pairs[i].img ? 'm-img' : ''} ${done.includes(i) ? 'done c' + (done.indexOf(i) % 6) : ''} ${bad === i ? 'shake' : ''}`}
-              onClick={() => pickRight(i)}
-            >
-              {step.pairs[i].img ? <Pic unit={unit} img={step.pairs[i].img} /> : <Ar>{step.pairs[i].b ?? ''}</Ar>}
-            </button>
-          ))}
-        </div>
+      {/* one grid, row by row, so every card in a row (and every row) has the same height */}
+      <div className={`match ${step.pairs.some((p) => p.img) ? 'match-img' : ''}`}>
+        {left.map((li, k) => {
+          const ri = right[k];
+          return (
+            <Fragment key={k}>
+              <button
+                className={`m-item ${sel === li ? 'sel' : ''} ${done.includes(li) ? 'done c' + (done.indexOf(li) % 6) : ''}`}
+                onClick={() => !done.includes(li) && setSel(li)}
+              >
+                <Ar>{step.pairs[li].ar}</Ar>
+              </button>
+              <button
+                className={`m-item ${step.pairs[ri].img ? 'm-img' : ''} ${done.includes(ri) ? 'done c' + (done.indexOf(ri) % 6) : ''} ${bad === ri ? 'shake' : ''}`}
+                onClick={() => pickRight(ri)}
+              >
+                {step.pairs[ri].img ? <Pic unit={unit} img={step.pairs[ri].img} /> : <Ar>{step.pairs[ri].b ?? ''}</Ar>}
+              </button>
+            </Fragment>
+          );
+        })}
       </div>
       {done.length === step.pairs.length && <div className="feedback ok">{t('done')}</div>}
     </div>
