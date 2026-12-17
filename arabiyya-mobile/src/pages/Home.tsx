@@ -88,6 +88,25 @@ export function Home() {
           <Icon name="arrow" />
         </span>
       </Panel>
+      <Panel className="feature" onClick={() => go('/grammar')}>
+        <span className="feature-icon">
+          <Icon name="grammar" />
+        </span>
+        <span className="feature-t">
+          <span className="feature-title">{t('grammar')}</span>
+          <span className="muted">{t('grammarCardText')}</span>
+          <span className="chips">
+            {idx.books.map((b) => (
+              <span key={b.n} className="chip-s">
+                {b.n}
+              </span>
+            ))}
+          </span>
+        </span>
+        <span className="accent flip">
+          <Icon name="arrow" />
+        </span>
+      </Panel>
       <Footer />
     </Shell>
   );

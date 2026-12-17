@@ -444,3 +444,20 @@ a { color: inherit; }
 .akey { flex: 1; max-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-family: 'Noto Naskh Arabic', serif; font-size: 20px; padding: 0; }
 .akey:active { background: var(--accent-soft); }
 .akey.wide { max-width: 220px; flex: 4; }
+
+/* ---------- grammar list ---------- */
+.glist { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
+.grow-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: start; color: var(--ink); width: 100%; }
+.grow-row:last-child { border-bottom: 0; }
+.grow-row:active { background: var(--surface2); }
+.grow-row.dim { opacity: .5; cursor: default; }
+.g-n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--black); color: var(--gold-1); box-shadow: inset 0 0 0 1.5px var(--gold-1); font-weight: 700; flex: none; }
+.g-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.g-unit { font-size: 13px; color: var(--muted); }
+.g-unit .ar { font-size: 1rem !important; line-height: 1.4; }
+.g-topic { font-weight: 700; font-size: 16px; }
+.g-go { color: var(--accent-ink); }
+.g-go .icon { width: 18px; height: 18px; }
+[dir='rtl'] .g-go .icon { transform: scaleX(-1); }
+.book-switch .pills { flex-wrap: wrap; }
+.ar-in { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; }

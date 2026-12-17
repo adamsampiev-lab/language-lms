@@ -10,6 +10,7 @@ import { UnitPage } from './pages/UnitPage';
 import { LessonPage } from './pages/LessonPage';
 import { PagesView } from './pages/PagesView';
 import { Words } from './pages/Words';
+import { Grammar } from './pages/Grammar';
 import { SettingsPage } from './pages/SettingsPage';
 
 export function App() {
@@ -26,6 +27,7 @@ export function App() {
   if (r === 'lesson' && a) return <LessonPage unit={a} n={Number(b) || 1} step={Number(query.get('s')) || 0} />;
   if (r === 'pages' && a) return <PagesView unit={a} lesson={Number(b) || 0} at={Number(query.get('p')) || 0} />;
   if (r === 'words') return <Words />;
+  if (r === 'grammar') return <Grammar />;
   if (r === 'settings') return <SettingsPage />;
   return <Home />;
 }

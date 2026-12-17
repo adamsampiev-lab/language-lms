@@ -45,6 +45,8 @@ const S = {
   rightAnswer: { ar: 'الإجابة الصحيحة', en: 'Right answer', ru: 'Правильный ответ' },
   skip: { ar: 'تخطَّ', en: 'Skip', ru: 'Пропустить' },
   correctOf: { ar: 'صحيح', en: 'correct', ru: 'верно' },
+  grammar: { ar: 'القواعد', en: 'Grammar', ru: 'Грамматика' },
+  grammarCardText: { ar: 'كل موضوعات القواعد في كل الوحدات', en: 'All grammar topics, unit by unit', ru: 'Все темы грамматики по юнитам' },
   continue: { ar: 'متابعة', en: 'Continue', ru: 'Продолжить' },
   course: { ar: 'الدروس', en: 'Course', ru: 'Курс' },
   words: { ar: 'الكلمات', en: 'Words', ru: 'Слова' },
