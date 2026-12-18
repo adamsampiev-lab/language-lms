@@ -13,9 +13,13 @@ FEMALE = ['ar-XA-Chirp3-HD-Kore', 'ar-XA-Chirp3-HD-Aoede', 'ar-XA-Chirp3-HD-Leda
 FEMALE_NAMES = {'خديجة', 'مريم', 'فاطمة', 'زينب', 'عائشة', 'سارة', 'هند', 'ليلى', 'نورة', 'هدى', 'أمل'}
 
 
-def audio_key(ar: str) -> str:
-    s = re.sub('[^\u0621-\u065f\u0670 0-9]', '', ar)
-    s = re.sub(r'\s+', ' ', s).strip()
+def norm(x: str) -> str:
+    return re.sub(r'\s+', ' ', re.sub('[^\u0621-\u065f\u0670 0-9]', '', x)).strip()
+
+
+def audio_key(ar: str, who: str = '') -> str:
+    """Same as audioKey() in src/audio.ts; who = dialogue speaker (own file per speaker)."""
+    s = norm(ar) + ('|' + norm(who) if who else '')
     h = 2166136261
     for c in s:
         h = ((h ^ ord(c)) * 16777619) & 0xFFFFFFFF
@@ -51,7 +55,7 @@ def collect(lessons):
                     if ln['s'] not in grp:
                         grp.append(ln['s'])
                     voice = pool[grp.index(ln['s']) % len(pool)]
-                    out.setdefault(audio_key(ln['ar']), {'text': ln['ar'].strip(), 'voice': voice})
+                    out.setdefault(audio_key(ln['ar'], ln['s']), {'text': ln['ar'].strip(), 'voice': voice})
 
             def walk(x, key=None):
                 if isinstance(x, dict):

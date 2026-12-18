@@ -49,7 +49,7 @@ function Dialogue({ step, unit }: P<'dialogue'>) {
     stop.current = false;
     for (let i = 0; i < step.lines.length && !stop.current; i++) {
       setPlaying(i);
-      await play(step.lines[i].ar);
+      await play(step.lines[i].ar, 1, step.lines[i].s);
     }
     setPlaying(-1);
   }
@@ -71,7 +71,7 @@ function Dialogue({ step, unit }: P<'dialogue'>) {
           <li
             key={i}
             className={`line ${SPEAKER_COLORS[speakers.indexOf(l.s) % 3]} ${playing === i ? 'now' : ''}`}
-            onClick={() => play(l.ar)}
+            onClick={() => play(l.ar, 1, l.s)}
           >
             <div className="who">
               <Ar>{l.s}</Ar>

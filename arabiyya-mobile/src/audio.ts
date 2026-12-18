@@ -5,8 +5,10 @@ import { stripMarks } from './script';
 
 /** File key for an Arabic text: same text → same file. Punctuation is ignored, vowel marks are not
  *  (حالُكَ and حالُكِ sound different). Must match audio_key() in tools/tts/make_list.py. */
-export function audioKey(ar: string): string {
-  const s = ar.replace(/[^\u0621-\u065f\u0670 0-9]/g, '').replace(/\s+/g, ' ').trim();
+const norm = (x: string) => x.replace(/[^\u0621-\u065f\u0670 0-9]/g, '').replace(/\s+/g, ' ').trim();
+/** who = the speaker in a dialogue: the same words said by Khalid and by Khawla are two files. */
+export function audioKey(ar: string, who?: string): string {
+  const s = norm(ar) + (who ? '|' + norm(who) : '');
   let h = 2166136261;
   for (const c of s) h = Math.imul(h ^ c.codePointAt(0)!, 16777619);
   return (h >>> 0).toString(36);
@@ -30,20 +32,23 @@ if ('speechSynthesis' in window) {
 }
 
 export type AudioSource = 'file' | 'synth' | 'none';
-export async function sourceFor(ar: string): Promise<AudioSource> {
+/** The file for this text: the speaker's own recording first, else the plain one. */
+const fileKey = (ar: string, who?: string) =>
+  who && manifest?.has(audioKey(ar, who)) ? audioKey(ar, who) : manifest?.has(audioKey(ar)) ? audioKey(ar) : null;
+export async function sourceFor(ar: string, who?: string): Promise<AudioSource> {
   await manifestReady;
-  if (manifest?.has(audioKey(ar))) return 'file';
+  if (fileKey(ar, who)) return 'file';
   return arVoice ? 'synth' : 'none';
 }
 
 let current: HTMLAudioElement | null = null;
 /** Plays the text; resolves when playback ends. */
-export async function play(ar: string, rate = 1): Promise<AudioSource> {
-  const src = await sourceFor(ar);
+export async function play(ar: string, rate = 1, who?: string): Promise<AudioSource> {
+  const src = await sourceFor(ar, who);
   current?.pause();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   if (src === 'file') {
-    current = new Audio(`audio/${audioKey(ar)}.mp3`);
+    current = new Audio(`audio/${fileKey(ar, who)}.mp3`);
     current.playbackRate = rate;
     await new Promise<void>((res) => {
       current!.onended = () => res();

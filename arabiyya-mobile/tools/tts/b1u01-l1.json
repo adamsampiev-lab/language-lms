@@ -1,23 +1,73 @@
 [
  {
-  "key": "pccvxl",
+  "key": "ngqgg5",
   "text": "السَّلامُ عَلَيْكُمْ.",
   "voice": "ar-XA-Chirp3-HD-Charon"
  },
  {
-  "key": "1kdf1ho",
+  "key": "123pply",
   "text": "وَعَلَيْكُمُ السَّلامُ.",
   "voice": "ar-XA-Chirp3-HD-Puck"
  },
  {
-  "key": "1qqwgt5",
+  "key": "15bw051",
   "text": "اِسْمي خالِد، ما اسْمُكَ؟",
   "voice": "ar-XA-Chirp3-HD-Charon"
  },
  {
-  "key": "unk86m",
+  "key": "x9wpis",
   "text": "اِسْمي خَليل.",
   "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "1t1gnx",
+  "text": "كَيْفَ حالُكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1rjc8d9",
+  "text": "بِخَيْرٍ، وَالحَمْدُ لِلّهِ. وَكَيْفَ حالُكَ أَنْتَ؟",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "e33pzu",
+  "text": "بِخَيْرٍ، وَالحَمْدُ لِلّهِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1bvcx8y",
+  "text": "السَّلامُ عَلَيْكُمْ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "dxda5q",
+  "text": "وَعَلَيْكُمُ السَّلامُ.",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "shaid",
+  "text": "اِسْمي خَوْلَة، ما اسْمُكِ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1u0mgys",
+  "text": "اِسْمي خَديجَة.",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "1b7ths0",
+  "text": "كَيْفَ حالُكِ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "170dtm1",
+  "text": "بِخَيْرٍ، وَالحَمْدُ لِلّهِ. وَكَيْفَ حالُكِ أَنْتِ؟",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "woqt9l",
+  "text": "بِخَيْرٍ، وَالحَمْدُ لِلّهِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
  },
  {
   "key": "1orqno1",
@@ -25,34 +75,9 @@
   "voice": "ar-XA-Chirp3-HD-Charon"
  },
  {
-  "key": "12jm7hf",
-  "text": "بِخَيْرٍ، وَالحَمْدُ لِلّهِ. وَكَيْفَ حالُكَ أَنْتَ؟",
-  "voice": "ar-XA-Chirp3-HD-Puck"
- },
- {
-  "key": "1xba9ri",
-  "text": "بِخَيْرٍ، وَالحَمْدُ لِلّهِ.",
-  "voice": "ar-XA-Chirp3-HD-Charon"
- },
- {
-  "key": "va23pu",
-  "text": "اِسْمي خَوْلَة، ما اسْمُكِ؟",
-  "voice": "ar-XA-Chirp3-HD-Kore"
- },
- {
-  "key": "l2381i",
-  "text": "اِسْمي خَديجَة.",
-  "voice": "ar-XA-Chirp3-HD-Aoede"
- },
- {
   "key": "1rjmolr",
   "text": "كَيْفَ حالُكِ؟",
-  "voice": "ar-XA-Chirp3-HD-Kore"
- },
- {
-  "key": "1iv03ir",
-  "text": "بِخَيْرٍ، وَالحَمْدُ لِلّهِ. وَكَيْفَ حالُكِ أَنْتِ؟",
-  "voice": "ar-XA-Chirp3-HD-Aoede"
+  "voice": "ar-XA-Chirp3-HD-Charon"
  },
  {
   "key": "1nxw2xg",
@@ -75,8 +100,28 @@
   "voice": "ar-XA-Chirp3-HD-Charon"
  },
  {
+  "key": "pccvxl",
+  "text": "السَّلامُ عَلَيْكُمْ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1kdf1ho",
+  "text": "وَعَلَيْكُمُ السَّلامُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
   "key": "1f1rn6s",
   "text": "اِسْمي خالِد.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1xba9ri",
+  "text": "بِخَيْرٍ، وَالحَمْدُ لِلّهِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "l2381i",
+  "text": "اِسْمي خَديجَة.",
   "voice": "ar-XA-Chirp3-HD-Charon"
  }
 ]
