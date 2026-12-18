@@ -7,6 +7,9 @@ import { useA } from '../acc-strings';
 import { go } from '../router';
 import { Icon } from './ui';
 import { Panel } from './shell';
+import { PLATFORMS, detect, jitsiRoom, Logo } from './platforms';
+import { TUTOR } from '../config';
+import { useSettings } from '../store';
 
 const openUrl = (u: string) => window.open(u, '_blank', 'noopener');
 
@@ -19,6 +22,7 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  const { lang } = useSettings();
 
   const needSignIn = () => {
     sessionStorage.setItem('afterAuth', '/live');
@@ -27,7 +31,9 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
 
   if (live.hosting) {
     const c = live.hosting.code;
-    const msg = `${a('codeMsg')} ${c}\n${location.origin}${location.pathname}#/join/${c}`;
+    const join = `${location.origin}${location.pathname}#/join/${c}`;
+    const video = live.hosting.meetingUrl;
+    const msg = `${a('codeMsg')} ${c}\n${join}` + (video ? `\n${a('video')}: ${video}` : '');
     return (
       <Panel className="join-card code-card reveal">
         <span className="join-label">{a('yourCode')}</span>
@@ -35,7 +41,7 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
           {c}
         </div>
         <div className="share-row">
-          <button className="btn" onClick={() => openUrl(`https://t.me/share/url?url=${encodeURIComponent(`${location.origin}${location.pathname}#/join/${c}`)}&text=${encodeURIComponent(`${a('codeMsg')} ${c}`)}`)}>
+          <button className="btn" onClick={() => openUrl(`https://t.me/share/url?url=${encodeURIComponent(join)}&text=${encodeURIComponent(`${a('codeMsg')} ${c}` + (video ? `\n${a('video')}: ${video}` : ''))}`)}>
             <Icon name="send" /> Telegram
           </button>
           <button className="btn ghost" onClick={() => openUrl(`https://wa.me/?text=${encodeURIComponent(msg)}`)}>
@@ -100,8 +106,30 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
       )}
       {tutor ? (
         <>
+          <span className="fld-l">{a('pickPlatform')}</span>
+          <div className="quick-row">
+            {PLATFORMS.filter((p) => p.create || p.id === 'jitsi').map((p) => {
+              const on = !!meet && detect(meet)?.id === p.id;
+              return (
+                <button
+                  key={p.id}
+                  className={`quick ${on ? 'on' : ''}`}
+                  onClick={() => {
+                    const room = TUTOR.rooms[p.id];
+                    if (room) return setMeet(room); // a standing room: nothing to create
+                    if (p.id === 'jitsi') return setMeet(jitsiRoom());
+                    setMeet('');
+                    openUrl(p.create!);
+                  }}
+                >
+                  <Logo p={p} size={32} />
+                  <span>{p.name[lang].replace('Yandex ', '').replace('ياندكس ', '')}</span>
+                </button>
+              );
+            })}
+          </div>
           <label className="fld">
-            <span>{a('meetingLink')}</span>
+            <span>{a('pasteMeeting')}</span>
             <input dir="ltr" inputMode="url" value={meet} onChange={(e) => setMeet(e.target.value)} placeholder="https://" />
           </label>
           <button
@@ -123,6 +151,7 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
           >
             <Icon name="video" /> {a('startByCode')}
           </button>
+          <p className="muted small">{a('noVideoHint')}</p>
         </>
       ) : (
         <form

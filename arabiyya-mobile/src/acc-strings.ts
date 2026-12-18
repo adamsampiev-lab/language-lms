@@ -98,13 +98,24 @@ const A = {
   codeLesson: { ar: 'درس برمز', en: 'Lesson by code', ru: 'Урок по коду' },
   codeTutorText: {
     ar: 'ابدأ الدرس، وأرسل الرمز إلى الطالب. ستتبع شاشته شاشتك.',
-    en: 'Start the lesson and send the code to your student. Their screen follows yours.',
-    ru: 'Начните урок и отправьте код ученику. Его экран будет следовать за вашим.',
+    en: 'Pick a video call, start the lesson and send your student one message with the code and the call link. Their screen follows yours.',
+    ru: 'Выберите видеозвонок, начните урок и отправьте ученику одно сообщение: код и ссылку на звонок. Его экран будет следовать за вашим.',
   },
   codeStudentText: {
     ar: 'أدخل الرمز الذي أرسله المعلّم، وستتبع شاشتك شاشته.',
     en: 'Type the code from your tutor and your screen follows theirs.',
     ru: 'Введите код от репетитора, и ваш экран будет следовать за его экраном.',
+  },
+  pickPlatform: { ar: 'مكالمة الفيديو', en: 'Video call', ru: 'Видеозвонок' },
+  pasteMeeting: {
+    ar: 'رابط الاجتماع (أنشئه في النافذة التي فُتحت، ثم الصقه هنا)',
+    en: 'Meeting link (create it in the tab that opened, then paste it here)',
+    ru: 'Ссылка на встречу (создайте её в открывшейся вкладке и вставьте сюда)',
+  },
+  noVideoHint: {
+    ar: 'يمكن البدء بلا رابط: يمكنك إضافته لاحقًا.',
+    en: 'You can start without a link and add it later.',
+    ru: 'Можно начать и без ссылки — добавить её можно позже.',
   },
   startByCode: { ar: 'ابدأ الدرس', en: 'Start the lesson', ru: 'Начать урок' },
   endLesson: { ar: 'أنهِ الدرس', en: 'End the lesson', ru: 'Завершить урок' },

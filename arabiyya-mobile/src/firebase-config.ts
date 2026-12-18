@@ -10,4 +10,5 @@ export const FIREBASE = {
   messagingSenderId: '1033609808075',
   appId: '1:1033609808075:web:00a030021bb63ec35ab34e',
 };
-export const USES_FIREBASE = !!FIREBASE.apiKey;
+// The demo build (VITE_DEMO=1, used for the Claude artifact) runs without the server.
+export const USES_FIREBASE = !!FIREBASE.apiKey && !import.meta.env.VITE_DEMO;
