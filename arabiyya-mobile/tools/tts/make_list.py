@@ -34,13 +34,16 @@ def is_female(name: str) -> bool:
 
 
 AR = re.compile('[\u0600-\u06ff]')
-SKIP = {'title', 'note', 'tr', 'bt'}
+SKIP = {'title', 'note', 'tr', 'bt', 'ru', 'en', 'level'}
+NOT_AR = re.compile('[A-Za-z\u0400-\u04ff]')  # Latin or Cyrillic: instructions, not for voicing
 
 
 def collect(lessons):
     out = {}
     for l in lessons:
         for st in l['steps']:
+            if st['t'] == 'homework':
+                continue
             if st['t'] == 'dialogue':
                 men, women = [], []
                 for ln in st['lines']:
@@ -58,7 +61,7 @@ def collect(lessons):
                 elif isinstance(x, list):
                     for v in x:
                         walk(v, key)
-                elif isinstance(x, str) and AR.search(x) and key not in ('s', 'img'):
+                elif isinstance(x, str) and AR.search(x) and not NOT_AR.search(x) and key not in ('s', 'img'):
                     out.setdefault(audio_key(x), {'text': x.strip(), 'voice': NARRATOR})
 
             walk(st)
