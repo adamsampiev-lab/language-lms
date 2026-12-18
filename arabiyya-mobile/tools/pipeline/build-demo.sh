@@ -15,8 +15,13 @@ print('packed', sys.argv[1])
 PY
 python3 - <<'PY'
 import base64, glob, json, os
-m = {os.path.basename(f)[:-4]: 'data:audio/mpeg;base64,' + base64.b64encode(open(f, 'rb').read()).decode() for f in sorted(glob.glob('dist/audio/*.mp3'))}
-json.dump(m, open('dist/audio/pack.json', 'w'))
+packs = {}
+for f in sorted(glob.glob('dist/audio/*.mp3')):
+    k = os.path.basename(f)[:-4]
+    packs.setdefault(k[0], {})[k] = 'data:audio/mpeg;base64,' + base64.b64encode(open(f, 'rb').read()).decode()
+for c, m in packs.items():
+    json.dump(m, open(f'dist/audio/pack-{c}.json', 'w'))
+m = [k for p in packs.values() for k in p]
 for f in glob.glob('dist/audio/*.mp3'): os.remove(f)
 print('audio packed', len(m))
 PY

@@ -46,12 +46,15 @@ export async function sourceFor(ar: string, who?: string): Promise<AudioSource> 
   return fileKey(ar, who) ? 'file' : 'none';
 }
 
-// Demo builds (VITE_AUDIO_PACK=1) keep all recordings in one JSON of data URLs (file-count limit).
-let packP: Promise<Record<string, string>> | null = null;
+// Demo builds (VITE_AUDIO_PACK=1) keep the recordings in 36 JSON packs of data URLs, one per first
+// letter of the key (file-count limit of the preview host); a pack loads the first time it is needed.
+const packs: Record<string, Promise<Record<string, string>>> = {};
 const fileUrl = async (key: string) => {
-  if (!import.meta.env.VITE_AUDIO_PACK) return `audio/${key}.mp3?v=${manifest?.get(key) ?? BUILD}`;
-  packP ??= fetch(`audio/pack.json?b=${BUILD}`).then((r) => r.json()).catch(() => ({}));
-  return (await packP)[key] ?? `audio/${key}.mp3?v=${manifest?.get(key) ?? BUILD}`;
+  const url = `audio/${key}.mp3?v=${manifest?.get(key) ?? BUILD}`;
+  if (!import.meta.env.VITE_AUDIO_PACK) return url;
+  const c = key[0];
+  packs[c] ??= fetch(`audio/pack-${c}.json?b=${BUILD}`).then((r) => r.json()).catch(() => ({}));
+  return (await packs[c])[key] ?? url;
 };
 
 let current: HTMLAudioElement | null = null;
