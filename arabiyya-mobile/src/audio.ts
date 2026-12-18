@@ -1,6 +1,5 @@
-// Audio: plays a recorded file when one exists, otherwise a synthetic Arabic voice (if the device has
-// one), otherwise reports "coming soon". Recordings go in public/audio/<key>.mp3 and are listed in
-// public/audio/manifest.json, so adding audio later needs no code change.
+// Audio: plays our own recording (public/audio/<key>.mp3, listed in public/audio/manifest.json).
+// Without a recording nothing plays (the button shows "audio soon"); the device voice is never used.
 import { stripMarks } from './script';
 
 /** File key for an Arabic text: same text → same file. Punctuation is ignored, vowel marks are not
@@ -43,8 +42,8 @@ const fileKey = (ar: string, who?: string) =>
   who && manifest?.has(audioKey(ar, who)) ? audioKey(ar, who) : manifest?.has(audioKey(ar)) ? audioKey(ar) : null;
 export async function sourceFor(ar: string, who?: string): Promise<AudioSource> {
   await manifestReady;
-  if (fileKey(ar, who)) return 'file';
-  return arVoice ? 'synth' : 'none';
+  // Only our own recordings: the device's synthetic voice is never used (owner's rule).
+  return fileKey(ar, who) ? 'file' : 'none';
 }
 
 // Demo builds (VITE_AUDIO_PACK=1) keep all recordings in one JSON of data URLs (file-count limit).
