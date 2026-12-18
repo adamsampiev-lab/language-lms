@@ -14,11 +14,17 @@ export function audioKey(ar: string, who?: string): string {
   return (h >>> 0).toString(36);
 }
 
-let manifest: Set<string> | null = null;
-const manifestReady = fetch('audio/manifest.json')
+// manifest.json = {key: tag}; the tag (part of the file's hash) goes into the URL, so a re-voiced
+// recording is fetched fresh instead of coming from an old cache. Older builds used a plain list.
+let manifest: Map<string, string> | null = null;
+const BUILD = typeof __BUILD__ === 'string' ? __BUILD__ : '';
+const manifestReady = fetch(`audio/manifest.json?b=${BUILD}`, { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : []))
-  .then((keys: string[]) => (manifest = new Set(keys)))
-  .catch(() => (manifest = new Set()));
+  .then((m: string[] | Record<string, string>) =>
+    (manifest = new Map(Array.isArray(m) ? m.map((k) => [k, BUILD] as [string, string]) : Object.entries(m))))
+  .catch(() => (manifest = new Map()));
+// Recordings cached by older builds under one name for every version: drop them once.
+if ('caches' in window) caches.delete('media').catch(() => {});
 
 let arVoice: SpeechSynthesisVoice | null | undefined;
 function findVoice(): SpeechSynthesisVoice | null {
@@ -44,9 +50,9 @@ export async function sourceFor(ar: string, who?: string): Promise<AudioSource> 
 // Demo builds (VITE_AUDIO_PACK=1) keep all recordings in one JSON of data URLs (file-count limit).
 let packP: Promise<Record<string, string>> | null = null;
 const fileUrl = async (key: string) => {
-  if (!import.meta.env.VITE_AUDIO_PACK) return `audio/${key}.mp3`;
-  packP ??= fetch('audio/pack.json').then((r) => r.json()).catch(() => ({}));
-  return (await packP)[key] ?? `audio/${key}.mp3`;
+  if (!import.meta.env.VITE_AUDIO_PACK) return `audio/${key}.mp3?v=${manifest?.get(key) ?? BUILD}`;
+  packP ??= fetch(`audio/pack.json?b=${BUILD}`).then((r) => r.json()).catch(() => ({}));
+  return (await packP)[key] ?? `audio/${key}.mp3?v=${manifest?.get(key) ?? BUILD}`;
 };
 
 let current: HTMLAudioElement | null = null;

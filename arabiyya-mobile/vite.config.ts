@@ -6,6 +6,7 @@ import { APP } from './src/config';
 // Static build that runs from any folder (relative base + hash routes), installable as a PWA.
 export default defineConfig({
   base: './',
+  define: { __BUILD__: JSON.stringify(Date.now().toString(36)) },
   plugins: [
     react(),
     VitePWA({
@@ -34,7 +35,7 @@ export default defineConfig({
           {
             urlPattern: /\/(audio|video)\/.*\.(mp3|m4a|mp4)$/,
             handler: 'CacheFirst',
-            options: { cacheName: 'media', rangeRequests: true },
+            options: { cacheName: 'media-v2', rangeRequests: true },
           },
         ],
       },
