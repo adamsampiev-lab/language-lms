@@ -6,11 +6,11 @@
 // corrected unit. "Restore" puts a lesson back as shipped. Changed Arabic has no recording until voiced.
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { backend } from '../backend';
-import { forgetUnit, loadBuiltIn, loadIndex, useLoad } from '../content';
+import { forgetUnit, isExtraUnit, lessonMeta, loadBuiltIn, loadStatic, refreshExtras, useLoad, type BookExtra } from '../content';
 import { useI18n } from '../i18n';
 import { go } from '../router';
 import { KIND, STEP } from '../strings';
-import type { L, Lesson, Step } from '../types';
+import type { L, Lesson, LessonKind, Step } from '../types';
 import { Icon } from '../components/ui';
 import { Crumbs, Eyebrow, Panel, Shell } from '../components/shell';
 import { BLOCKS, ImagePick, newStep, RowTools, type BlockType } from './Studio';
@@ -42,6 +42,18 @@ const T = {
   saveErr: { ru: 'Не сохранилось. Проверьте интернет', en: 'Not saved. Check the connection' },
   add: { ru: 'Добавить', en: 'Add' },
   del: { ru: 'Удалить', en: 'Delete' },
+  newUnit: { ru: 'Новый юнит', en: 'New unit' },
+  newLesson: { ru: 'Новый урок', en: 'New lesson' },
+  addUnit: { ru: 'Добавить юнит', en: 'Add a unit' },
+  addLesson: { ru: 'Добавить урок', en: 'Add a lesson' },
+  added: { ru: 'новый', en: 'new' },
+  unitTitle: { ru: 'Название юнита', en: 'Unit title' },
+  lessonTitle: { ru: 'Название урока', en: 'Lesson title' },
+  kind: { ru: 'Вид урока', en: 'Lesson type' },
+  emptyLesson: { ru: 'В уроке пока нет блоков. Добавьте первый.', en: 'No blocks yet. Add the first one.' },
+  delUnit: { ru: 'Удалить юнит', en: 'Delete the unit' },
+  delUnitSure: { ru: 'Точно удалить юнит со всеми уроками?', en: 'Delete the unit with all its lessons?' },
+  sure: { ru: 'Точно удалить?', en: 'Delete?' },
   numsHint: { ru: 'номера через запятую, с 0', en: 'numbers, comma-separated, from 0' },
   answerHint: { ru: 'номер правильного варианта, с 0', en: 'number of the right option, from 0' },
 };
@@ -96,14 +108,16 @@ const isL = (v: unknown): v is L =>
   !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length > 0 && Object.entries(v).every(([k, x]) => ['ar', 'ru', 'en'].includes(k) && typeof x === 'string');
 
 // ---------------------------------------------------------------------------------------------
-// The unit being edited (one at a time), saved a moment after each change
+// The level's additions (new units, lesson lists) and the unit being edited, saved a moment after each change
 interface CS {
-  id: string;
+  book: number;
+  extra: BookExtra | null;
+  id: string; // unit being edited
   lessons: Lesson[] | null;
-  orig: Lesson[] | null;
+  orig: Lesson[] | null; // as shipped (null for a unit added here)
   status: '' | 'saving' | 'saved' | 'err';
 }
-let cs: CS = { id: '', lessons: null, orig: null, status: '' };
+let cs: CS = { book: 0, extra: null, id: '', lessons: null, orig: null, status: '' };
 const subs = new Set<() => void>();
 const setCs = (x: Partial<CS>) => {
   cs = { ...cs, ...x };
@@ -115,15 +129,32 @@ const useCs = () =>
     () => cs,
   );
 let timer: ReturnType<typeof setTimeout> | undefined;
+let unitDirty = false;
+let extraDirty = false;
 async function saveNow() {
   clearTimeout(timer);
   timer = undefined;
-  const { id, lessons, orig } = cs;
-  if (!id || !lessons) return;
+  const { id, lessons, orig, extra, book } = cs;
   try {
-    const same = JSON.stringify(lessons) === JSON.stringify(orig);
-    await (await backend()).saveOverride(id, same ? null : lessons);
-    forgetUnit(id);
+    const be = await backend();
+    if (unitDirty && id && lessons) {
+      if (isExtraUnit(id)) {
+        const u = extra?.units.find((x) => x.id === id);
+        if (u) u.lessons = lessons;
+      } else {
+        const same = JSON.stringify(lessons) === JSON.stringify(orig);
+        await be.saveOverride(id, same ? null : lessons);
+        if (extra) {
+          if (same) delete extra.meta[id];
+          else extra.meta[id] = lessonMeta(lessons);
+        }
+      }
+      forgetUnit(id);
+      extraDirty = true;
+    }
+    if (extraDirty && extra) await be.saveOverride('_b' + book, extra.units.length || Object.keys(extra.meta).length ? extra : null);
+    unitDirty = extraDirty = false;
+    refreshExtras();
     setCs({ status: 'saved' });
   } catch {
     setCs({ status: 'err' });
@@ -131,26 +162,51 @@ async function saveNow() {
 }
 const flush = () => (timer ? saveNow() : Promise.resolve());
 addEventListener('beforeunload', () => void flush());
-async function openUnit(id: string) {
+const later = () => {
+  setCs({ status: 'saving' });
+  clearTimeout(timer);
+  timer = setTimeout(saveNow, 900);
+};
+async function openBook(book: number) {
+  if (cs.book === book && cs.extra) return;
+  await flush();
+  setCs({ book, extra: null, id: '', lessons: null, orig: null, status: '' });
+  const x = await (await backend()).getOverride<BookExtra>('_b' + book).catch(() => null);
+  if (cs.book === book) setCs({ extra: { units: x?.units ?? [], meta: x?.meta ?? {} } });
+}
+async function openUnit(book: number, id: string) {
+  await openBook(book);
   if (cs.id === id && cs.lessons) return;
   await flush();
-  setCs({ id, lessons: null, orig: null, status: '' });
+  setCs({ id, lessons: null, orig: null });
+  if (isExtraUnit(id)) {
+    const u = cs.extra?.units.find((x) => x.id === id);
+    setCs({ lessons: structuredClone(u?.lessons ?? []), orig: null });
+    return;
+  }
   const [u, o] = await Promise.all([loadBuiltIn(id), (await backend()).getOverride(id).catch(() => null)]);
   if (cs.id === id) setCs({ lessons: o ?? structuredClone(u.lessons), orig: u.lessons });
 }
-function editLesson(n: number, f: (l: Lesson) => void) {
+function editLessons(f: (ls: Lesson[]) => void) {
   if (!cs.lessons) return;
-  setCs({
-    lessons: cs.lessons.map((l) => {
-      if (l.n !== n) return l;
-      const c = structuredClone(l);
-      f(c);
-      return c;
-    }),
-    status: 'saving',
+  const c = structuredClone(cs.lessons);
+  f(c);
+  setCs({ lessons: c });
+  unitDirty = true;
+  later();
+}
+const editLesson = (n: number, f: (l: Lesson) => void) =>
+  editLessons((ls) => {
+    const l = ls.find((x) => x.n === n);
+    if (l) f(l);
   });
-  clearTimeout(timer);
-  timer = setTimeout(saveNow, 900);
+function editExtra(f: (x: BookExtra) => void) {
+  if (!cs.extra) return;
+  const c = structuredClone(cs.extra);
+  f(c);
+  setCs({ extra: c });
+  extraDirty = true;
+  later();
 }
 const move = <X,>(a: X[], i: number, d: number) => {
   const j = i + d;
@@ -162,9 +218,9 @@ const move = <X,>(a: X[], i: number, d: number) => {
 export function CoreLevels() {
   const t = useT();
   const { tx } = useI18n();
-  const idx = useLoad(loadIndex, []);
+  const idx = useLoad(loadStatic, []);
   if (!idx) return null;
-  const books = idx.books.filter((b) => !b.custom && idx.units.some((u) => u.book === b.n && u.ready));
+  const books = idx.books.filter((b) => idx.units.some((u) => u.book === b.n && u.ready));
   return (
     <>
       <h2 className="h2 studio-h2">{t('core')}</h2>
@@ -177,7 +233,7 @@ export function CoreLevels() {
               {t('level')} {b.n}
             </span>
             <span className="card-go">
-              {idx.units.filter((u) => u.book === b.n && u.ready).length} {t('units')} <Icon name="arrow" />
+              <Icon name="arrow" />
             </span>
           </Panel>
         ))}
@@ -188,88 +244,196 @@ export function CoreLevels() {
 
 export function Core({ parts }: { parts: string[] }) {
   const [book, unit, n] = parts;
+  const bn = Number((book || 'b1').slice(1)) || 1;
   useEffect(() => () => void flush(), [parts.join('/')]);
-  if (unit && n) return <CoreLesson book={book} unit={unit} n={Number(n)} />;
-  if (unit) return <CoreUnit book={book} unit={unit} />;
-  return <CoreBook book={book || 'b1'} />;
+  if (unit && n) return <CoreLesson bn={bn} unit={unit} n={Number(n)} />;
+  if (unit) return <CoreUnit bn={bn} unit={unit} />;
+  return <CoreBook bn={bn} />;
 }
 
-function CoreBook({ book }: { book: string }) {
+/** Units of a level: the shipped ones and those added here, with their numbers. */
+function useUnits(bn: number) {
+  const idx = useLoad(loadStatic, []);
+  const { extra } = useCs();
+  if (!idx || !extra) return null;
+  const own = idx.units.filter((u) => u.book === bn && u.ready).map((u) => ({ id: u.id, n: u.n, title: u.title, added: false }));
+  const last = Math.max(0, ...idx.units.filter((u) => u.book === bn).map((u) => u.n));
+  return [...own, ...extra.units.map((u, i) => ({ id: u.id, n: last + i + 1, title: u.title, added: true }))];
+}
+
+function CoreBook({ bn }: { bn: number }) {
   const t = useT();
-  const { t: tt, tx } = useI18n();
-  const idx = useLoad(loadIndex, []);
-  const bn = Number(book.slice(1));
+  const { t: tt, tx, lang } = useI18n();
+  useEffect(() => void openBook(bn), [bn]);
+  const list = useUnits(bn);
+  const add = () => {
+    const ids = new Set(cs.extra?.units.map((u) => u.id));
+    let k = 1;
+    while (ids.has(`b${bn}x${String(k).padStart(2, '0')}`)) k++;
+    const id = `b${bn}x${String(k).padStart(2, '0')}`;
+    editExtra((x) => void x.units.push({ id, title: { ar: '', ru: T.newUnit.ru, en: T.newUnit.en }, lessons: [] }));
+    go(`/studio/core/b${bn}/${id}`);
+  };
   return (
     <Shell>
       <Crumbs items={[[tt('home'), '/'], [t('studio'), '/studio'], [`${t('level')} ${bn}`]]} />
-      <h1 className="display page-title">
-        {t('level')} {bn}
-      </h1>
-      <div className="cards-col studio-list">
-        {idx?.units
-          .filter((u) => u.book === bn && u.ready)
-          .map((u) => (
-            <Panel key={u.id} className="unit-card" onClick={() => go(`/studio/core/${book}/${u.id}`)}>
+      <div className="studio-head">
+        <h1 className="display page-title">
+          {t('level')} {bn}
+        </h1>
+        <SaveState />
+      </div>
+      {!list ? (
+        <div className="loading" />
+      ) : (
+        <div className="cards-col studio-list">
+          {list.map((u) => (
+            <Panel key={u.id} className="unit-card" onClick={() => go(`/studio/core/b${bn}/${u.id}`)}>
               <Eyebrow>
                 {t('unit')} {u.n}
+                {u.added && <span className="st-tag on"> {t('added')}</span>}
               </Eyebrow>
-              <span className="studio-title">{tx(u.title)}</span>
+              <span className="studio-title">{tx(u.title) || (lang === 'ru' ? T.newUnit.ru : T.newUnit.en)}</span>
               <span className="card-go">
                 <Icon name="arrow" />
               </span>
             </Panel>
           ))}
-      </div>
+          <button className="btn block" onClick={add}>
+            + {t('addUnit')}
+          </button>
+        </div>
+      )}
     </Shell>
   );
 }
 
-function CoreUnit({ book, unit }: { book: string; unit: string }) {
+function CoreUnit({ bn, unit }: { bn: number; unit: string }) {
   const t = useT();
   const { tx, lang } = useI18n();
-  const { lessons, orig, id } = useCs();
-  useEffect(() => void openUnit(unit), [unit]);
-  const bn = Number(book.slice(1));
-  const un = Number(unit.slice(unit.indexOf('u') + 1));
-  const ready = id === unit && lessons && orig;
+  const { lessons, orig, id, extra } = useCs();
+  const [sure, setSure] = useState(false);
+  useEffect(() => void openUnit(bn, unit), [bn, unit]);
+  const list = useUnits(bn);
+  const me = list?.find((u) => u.id === unit);
+  const added = isExtraUnit(unit);
+  const xu = extra?.units.find((u) => u.id === unit);
+  const ready = id === unit && lessons;
+  const addLesson = () => {
+    const n = Math.max(0, ...(lessons ?? []).map((l) => l.n)) + 1;
+    editLessons((ls) => void ls.push({ n, kind: 'vocab', title: { ar: '', ru: T.newLesson.ru, en: T.newLesson.en }, pages: [], steps: [] }));
+    go(`/studio/core/b${bn}/${unit}/${n}`);
+  };
   return (
     <Shell>
-      <Crumbs items={[[t('studio'), '/studio'], [`${t('level')} ${bn}`, `/studio/core/${book}`], [`${t('unit')} ${un}`]]} />
+      <Crumbs items={[[t('studio'), '/studio'], [`${t('level')} ${bn}`, `/studio/core/b${bn}`], [`${t('unit')} ${me?.n ?? ''}`]]} />
       <div className="studio-head">
         <h1 className="display page-title">
-          {t('unit')} {un}
+          {t('unit')} {me?.n ?? ''}
         </h1>
         <SaveState />
       </div>
+      {added && xu && (
+        <Panel className="stack">
+          <LFields label={t('unitTitle')} value={xu.title} onSet={(v) => editExtra((x) => void (x.units.find((u) => u.id === unit)!.title = v))} />
+        </Panel>
+      )}
       {!ready ? (
         <div className="loading" />
       ) : (
-        <ul className="studio-lessons">
-          {lessons.map((l) => {
-            const o = orig.find((x) => x.n === l.n);
-            const changed = JSON.stringify(o) !== JSON.stringify(l);
-            return (
-              <li key={l.n} className="studio-lesson">
-                <button className="studio-lesson-go" onClick={() => go(`/studio/core/${book}/${unit}/${l.n}`)}>
-                  <Icon name="pen" />
-                  <span>
-                    <b>
-                      {t('lesson')} {l.n}
-                    </b>{' '}
-                    · {tx(l.title) || KIND[l.kind]?.[lang]}
-                    <br />
-                    <small className="muted">
-                      {l.steps.length} {t('blocks')}
-                      {changed && <span className="st-tag on"> {t('changed')}</span>}
-                    </small>
-                  </span>
+        <>
+          <ul className="studio-lessons">
+            {lessons.map((l) => {
+              const o = orig?.find((x) => x.n === l.n);
+              const isNew = !o;
+              const changed = !isNew && JSON.stringify(o) !== JSON.stringify(l);
+              return (
+                <li key={l.n} className="studio-lesson">
+                  <button className="studio-lesson-go" onClick={() => go(`/studio/core/b${bn}/${unit}/${l.n}`)}>
+                    <Icon name="pen" />
+                    <span>
+                      <b>
+                        {t('lesson')} {l.n}
+                      </b>{' '}
+                      · {tx(l.title) || KIND[l.kind]?.[lang]}
+                      <br />
+                      <small className="muted">
+                        {l.steps.length} {t('blocks')}
+                        {changed && <span className="st-tag on"> {t('changed')}</span>}
+                        {isNew && !added && <span className="st-tag on"> {t('added')}</span>}
+                      </small>
+                    </span>
+                  </button>
+                  {isNew && <DelBtn onDel={() => editLessons((ls) => void ls.splice(ls.findIndex((x) => x.n === l.n), 1))} />}
+                </li>
+              );
+            })}
+          </ul>
+          <button className="btn block" onClick={addLesson}>
+            + {t('addLesson')}
+          </button>
+          {added && (
+            <div className="studio-danger">
+              {sure ? (
+                <button
+                  className="btn small danger"
+                  onBlur={() => setSure(false)}
+                  autoFocus
+                  onClick={() => {
+                    setCs({ id: '', lessons: null });
+                    unitDirty = false;
+                    editExtra((x) => void (x.units = x.units.filter((u) => u.id !== unit)));
+                    go(`/studio/core/b${bn}`);
+                  }}
+                >
+                  {t('delUnitSure')}
                 </button>
-              </li>
-            );
-          })}
-        </ul>
+              ) : (
+                <button className="btn text" onClick={() => setSure(true)}>
+                  <Icon name="trash" /> {t('delUnit')}
+                </button>
+              )}
+            </div>
+          )}
+        </>
       )}
     </Shell>
+  );
+}
+
+function DelBtn({ onDel }: { onDel: () => void }) {
+  const t = useT();
+  const [sure, setSure] = useState(false);
+  return sure ? (
+    <button className="btn small danger" onClick={onDel} onBlur={() => setSure(false)} autoFocus>
+      {t('sure')}
+    </button>
+  ) : (
+    <button className="icon-btn" onClick={() => setSure(true)} aria-label={t('del')} title={t('del')}>
+      <Icon name="trash" />
+    </button>
+  );
+}
+
+function LFields({ label, value, onSet }: { label: string; value: L; onSet: (v: L) => void }) {
+  const { lang } = useI18n();
+  return (
+    <div className="fld core-l">
+      <span>{label}</span>
+      <div className="core-l-row">
+        {(['ar', 'ru', 'en'] as const).map((x) => (
+          <input
+            key={x}
+            dir={x === 'ar' ? 'rtl' : 'auto'}
+            lang={x}
+            className={x === 'ar' ? 'ar-input' : ''}
+            placeholder={LBL[x === 'ar' ? 'ar' : x][lang === 'ru' ? 0 : 1]}
+            value={value[x] ?? ''}
+            onChange={(e) => onSet({ ...value, [x]: e.target.value })}
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -285,22 +449,25 @@ function SaveState() {
   );
 }
 
-function CoreLesson({ book, unit, n }: { book: string; unit: string; n: number }) {
+function CoreLesson({ bn, unit, n }: { bn: number; unit: string; n: number }) {
   const t = useT();
   const { tx, lang } = useI18n();
   const { lessons, orig, id } = useCs();
   const [picking, setPicking] = useState(false);
   const [sure, setSure] = useState(false);
-  useEffect(() => void openUnit(unit), [unit]);
-  const bn = Number(book.slice(1));
-  const un = Number(unit.slice(unit.indexOf('u') + 1));
+  const [fresh, setFresh] = useState(-1);
+  useEffect(() => void openUnit(bn, unit), [bn, unit]);
+  const list = useUnits(bn);
+  const un = list?.find((u) => u.id === unit)?.n ?? '';
   const l = id === unit ? lessons?.find((x) => x.n === n) : undefined;
   const o = orig?.find((x) => x.n === n);
   const e = (f: (x: Lesson) => void) => editLesson(n, f);
   const add = (b: BlockType) => {
     e((x) => {
       const hw = x.steps.findIndex((s) => s.t === 'homework');
-      x.steps.splice(hw >= 0 ? hw : x.steps.length, 0, newStep(b, lang));
+      const at = hw >= 0 ? hw : x.steps.length;
+      x.steps.splice(at, 0, newStep(b, lang));
+      setFresh(at);
     });
     setPicking(false);
   };
@@ -309,8 +476,8 @@ function CoreLesson({ book, unit, n }: { book: string; unit: string; n: number }
       <Crumbs
         items={[
           [t('studio'), '/studio'],
-          [`${t('level')} ${bn}`, `/studio/core/${book}`],
-          [`${t('unit')} ${un}`, `/studio/core/${book}/${unit}`],
+          [`${t('level')} ${bn}`, `/studio/core/b${bn}`],
+          [`${t('unit')} ${un}`, `/studio/core/b${bn}/${unit}`],
           [`${t('lesson')} ${n}`],
         ]}
       />
@@ -322,7 +489,21 @@ function CoreLesson({ book, unit, n }: { book: string; unit: string; n: number }
         <div className="loading" />
       ) : (
         <>
+          <Panel className="stack">
+            <LFields label={t('lessonTitle')} value={l.title} onSet={(v) => e((x) => void (x.title = v))} />
+            <label className="fld">
+              <span>{t('kind')}</span>
+              <select value={l.kind} onChange={(ev) => e((x) => void (x.kind = ev.target.value as LessonKind))}>
+                {Object.keys(KIND).map((k) => (
+                  <option key={k} value={k}>
+                    {KIND[k][lang]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </Panel>
           <p className="ibox">{t('audioNote')}</p>
+          {l.steps.length === 0 && <p className="muted">{t('emptyLesson')}</p>}
           {l.steps.map((st, i) => (
             <CoreBlock
               key={i + ':' + l.steps.length + ':' + st.t}
@@ -330,6 +511,7 @@ function CoreLesson({ book, unit, n }: { book: string; unit: string; n: number }
               i={i}
               n={l.steps.length}
               unit={unit}
+              startOpen={i === fresh}
               onSet={(v) => e((x) => void (x.steps[i] = v))}
               onMove={(d) => e((x) => move(x.steps, i, d))}
               onDel={() => e((x) => void x.steps.splice(i, 1))}
@@ -353,7 +535,7 @@ function CoreLesson({ book, unit, n }: { book: string; unit: string; n: number }
               + {t('addBlock')}
             </button>
           )}
-          <button className="btn ghost block" onClick={async () => (await flush(), go(`/lesson/${unit}/${n}`))}>
+          <button className="btn ghost block" disabled={!l.steps.length} onClick={async () => (await flush(), go(`/lesson/${unit}/${n}`))}>
             <Icon name="eye" /> {t('preview')}
           </button>
           {o && JSON.stringify(o) !== JSON.stringify(l) && (
@@ -375,9 +557,9 @@ function CoreLesson({ book, unit, n }: { book: string; unit: string; n: number }
   );
 }
 
-function CoreBlock({ step, i, n, unit, onSet, onMove, onDel }: { step: Step; i: number; n: number; unit: string; onSet: (s: Step) => void; onMove: (d: number) => void; onDel: () => void }) {
+function CoreBlock({ step, i, n, unit, startOpen, onSet, onMove, onDel }: { step: Step; i: number; n: number; unit: string; startOpen?: boolean; onSet: (s: Step) => void; onMove: (d: number) => void; onDel: () => void }) {
   const { lang, tx } = useI18n();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(!!startOpen);
   const name = STEP[step.t]?.[lang] ?? step.t;
   return (
     <Panel className="stack studio-block">

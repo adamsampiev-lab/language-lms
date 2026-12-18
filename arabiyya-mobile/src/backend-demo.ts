@@ -3,7 +3,6 @@
 import type { Assignment, Impl, LiveDoc, Profile, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
-import type { Lesson } from './types';
 
 interface DB {
   users: Record<string, Profile & { password: string }>;
@@ -13,7 +12,7 @@ interface DB {
   cards: Record<string, TutorCard>;
   progress: Record<string, Progress>;
   levels: Record<string, CLevel>;
-  overrides: Record<string, Lesson[]>;
+  overrides: Record<string, unknown>;
   images: Record<string, string>;
   assignments: Record<string, Assignment>;
   me: string | null;
@@ -176,11 +175,11 @@ export function create(): Impl {
       write(db);
     },
     async getOverride(unitId) {
-      return read().overrides[unitId] ?? null;
+      return (read().overrides[unitId] ?? null) as never;
     },
-    async saveOverride(unitId, lessons) {
+    async saveOverride(unitId, data) {
       const db = read();
-      if (lessons) db.overrides[unitId] = lessons;
+      if (data) db.overrides[unitId] = data;
       else delete db.overrides[unitId];
       write(db);
     },

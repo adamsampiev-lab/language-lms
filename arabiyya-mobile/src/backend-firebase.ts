@@ -31,7 +31,6 @@ import { FIREBASE } from './firebase-config';
 import type { Assignment, Impl, LiveDoc, Profile, Role, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
-import type { Lesson } from './types';
 
 const ms = (v: unknown) => (v instanceof Timestamp ? v.toMillis() : typeof v === 'number' ? v : null);
 
@@ -198,14 +197,14 @@ export function create(): Impl {
       const s = await getDoc(doc(db, 'overrides', unitId));
       if (!s.exists()) return null;
       try {
-        return JSON.parse(String(s.data().data)) as Lesson[];
+        return JSON.parse(String(s.data().data));
       } catch {
         return null;
       }
     },
-    async saveOverride(unitId, lessons) {
-      if (!lessons) return deleteDoc(doc(db, 'overrides', unitId));
-      await setDoc(doc(db, 'overrides', unitId), { data: JSON.stringify(lessons), by: auth.currentUser!.uid, updatedAt: serverTimestamp() });
+    async saveOverride(unitId, data) {
+      if (!data) return deleteDoc(doc(db, 'overrides', unitId));
+      await setDoc(doc(db, 'overrides', unitId), { data: JSON.stringify(data), by: auth.currentUser!.uid, updatedAt: serverTimestamp() });
     },
     async saveImage(data) {
       const r = await addDoc(collection(db, 'cimages'), { ownerUid: auth.currentUser!.uid, data });

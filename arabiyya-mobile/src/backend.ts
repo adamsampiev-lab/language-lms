@@ -84,8 +84,9 @@ export interface Impl {
   saveLevel(lv: CLevel): Promise<string>; // returns the id (new level: lv.id === '')
   deleteLevel(id: string): Promise<void>;
   // Admin's corrections to the ready-made course: the whole edited lessons list of one unit (null = none)
-  getOverride(unitId: string): Promise<Lesson[] | null>;
-  saveOverride(unitId: string, lessons: Lesson[] | null): Promise<void>;
+  // ("_b1" = the level's own additions: new units and the lesson lists of changed units)
+  getOverride<T = Lesson[]>(id: string): Promise<T | null>;
+  saveOverride(id: string, data: unknown): Promise<void>; // null deletes
   saveImage(dataUrl: string): Promise<string>; // returns "cimg:<id>"
   getImage(id: string): Promise<string | null>; // data URL
   // Homework given to a student

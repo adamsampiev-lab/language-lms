@@ -37,7 +37,7 @@ export function BookPage({ n }: { n: number }) {
               <span className="card-go">
                 {u.ready ? (
                   <>
-                    {u.lessons.length} {t('lessons').toLowerCase()}
+                    {nLessons(u.lessons.length, lang)}
                     {done > 0 && ` · ${done}/${u.lessons.length} ${t('doneShort').toLowerCase()}`} <Icon name="arrow" />
                   </>
                 ) : u.pages ? (
@@ -55,4 +55,14 @@ export function BookPage({ n }: { n: number }) {
       <Footer />
     </Shell>
   );
+}
+
+function nLessons(n: number, lang: string) {
+  if (lang === 'ru') {
+    const a = n % 10, b = n % 100;
+    const w = a === 1 && b !== 11 ? 'урок' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'урока' : 'уроков';
+    return `${n} ${w}`;
+  }
+  if (lang === 'ar') return `${n} الدروس`;
+  return `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
 }

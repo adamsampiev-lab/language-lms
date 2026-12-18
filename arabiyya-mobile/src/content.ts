@@ -1,7 +1,7 @@
 import { cleanAnswer } from './script';
 // Loads the content index and unit files (cached in memory; the service worker caches them offline).
 import { useEffect, useState } from 'react';
-import type { ContentIndex, UnitContent } from './types';
+import type { ContentIndex, L, Lesson, LessonMeta, UnitContent, UnitMeta } from './types';
 import { isCustomUnit, toIndex, toUnit, type CLevel } from './custom';
 
 let staticP: Promise<ContentIndex> | null = null;
@@ -9,7 +9,7 @@ let indexP: Promise<ContentIndex> | null = null;
 let customP: Promise<CLevel[]> | null = null;
 // Book page scans are not shown in the app (owner, 2026-12-17: nothing should look like it comes from a book),
 // so units that only have scans count as "coming soon".
-const loadStatic = () =>
+export const loadStatic = () =>
   (staticP ??= fetch('content/index.json')
     .then((r) => r.json() as Promise<ContentIndex>)
     .then((ix) => ({ ...ix, units: ix.units.map((u) => ({ ...u, pages: undefined })) })));
@@ -24,10 +24,54 @@ export const loadCustom = () =>
     }
   }));
 export const loadIndex = (): Promise<ContentIndex> =>
-  (indexP ??= Promise.all([loadStatic(), loadCustom()]).then(([ix, cl]) => {
+  (indexP ??= Promise.all([loadStatic(), loadCustom()]).then(async ([ix0, cl]) => {
+    const ix = await withExtras(ix0);
     const c = toIndex(cl, Math.max(...ix.books.map((b) => b.n)) + 1);
     return { books: [...ix.books, ...c.books], units: [...ix.units, ...c.units] };
   }));
+
+// ---- The admin's additions to a ready-made level (Tutor area): overrides/_b<n> ----
+/** New units (ids b1x01…) with their lessons, and the lesson lists of changed built-in units. */
+export interface BookExtra {
+  units: { id: string; title: L; lessons: Lesson[] }[];
+  meta: Record<string, LessonMeta[]>;
+}
+const extras = new Map<number, Promise<BookExtra>>();
+export const isExtraUnit = (id: string) => /^b\d+x/.test(id);
+export const loadExtra = (book: number): Promise<BookExtra> => {
+  if (!extras.has(book))
+    extras.set(
+      book,
+      import('./backend').then(async ({ backend }) => {
+        try {
+          const x = await (await backend()).getOverride<BookExtra>('_b' + book);
+          return { units: x?.units ?? [], meta: x?.meta ?? {} };
+        } catch {
+          return { units: [], meta: {} };
+        }
+      }),
+    );
+  return extras.get(book)!;
+};
+export const lessonMeta = (ls: Lesson[]): LessonMeta[] =>
+  ls.map((l) => ({ n: l.n, kind: l.kind, title: l.title, pages: [], steps: l.steps.length, mins: l.mins ?? null }));
+async function withExtras(ix: ContentIndex): Promise<ContentIndex> {
+  const units: UnitMeta[] = [];
+  for (const b of ix.books) {
+    const x = await loadExtra(b.n);
+    const own = ix.units.filter((u) => u.book === b.n).map((u) => (x.meta[u.id] ? { ...u, lessons: x.meta[u.id] } : u));
+    const last = Math.max(0, ...own.map((u) => u.n));
+    const added = x.units.map((u, i) => ({ id: u.id, book: b.n, n: last + i + 1, title: u.title, part: '', ready: true, lessons: lessonMeta(u.lessons) }));
+    units.push(...own, ...added);
+  }
+  return { ...ix, units };
+}
+/** After the admin changes a ready-made level. */
+export function refreshExtras() {
+  extras.clear();
+  indexP = null;
+  [...units.keys()].filter((k) => !isCustomUnit(k)).forEach((k) => units.delete(k));
+}
 /** After a tutor saves, or someone signs in or out. */
 export function refreshCustom() {
   customP = null;
@@ -39,6 +83,17 @@ const units = new Map<string, Promise<UnitContent>>();
 export function loadUnit(id: string): Promise<UnitContent> {
   if (isCustomUnit(id)) {
     if (!units.has(id)) units.set(id, loadCustom().then((cl) => toUnit(cl, id) ?? { id, part: '', lessons: [] }));
+    return units.get(id)!;
+  }
+  if (isExtraUnit(id)) {
+    if (!units.has(id))
+      units.set(
+        id,
+        loadExtra(Number(id.slice(1, id.indexOf('x')))).then((x) => {
+          const u = x.units.find((y) => y.id === id);
+          return { id, part: '', lessons: u?.lessons ?? [] };
+        }),
+      );
     return units.get(id)!;
   }
   if (!units.has(id))
