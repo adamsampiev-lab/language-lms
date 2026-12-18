@@ -35,7 +35,8 @@ function Dialogue({ step, unit }: P<'dialogue'>) {
   const { tr, t } = useI18n();
   const [src, setSrc] = useState<AudioSource | null>(null);
   useEffect(() => {
-    sourceFor(step.lines[0].ar).then(setSrc);
+    // each line has its speaker's own recording: the dialogue is playable when any line is
+    Promise.all(step.lines.map((l) => sourceFor(l.ar, l.s))).then((x) => setSrc(x.includes('file') ? 'file' : 'none'));
   }, [step]);
   const { translation } = useSettings();
   const [playing, setPlaying] = useState(-1);
