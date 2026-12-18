@@ -41,6 +41,14 @@ export async function sourceFor(ar: string, who?: string): Promise<AudioSource> 
   return arVoice ? 'synth' : 'none';
 }
 
+// Demo builds (VITE_AUDIO_PACK=1) keep all recordings in one JSON of data URLs (file-count limit).
+let packP: Promise<Record<string, string>> | null = null;
+const fileUrl = async (key: string) => {
+  if (!import.meta.env.VITE_AUDIO_PACK) return `audio/${key}.mp3`;
+  packP ??= fetch('audio/pack.json').then((r) => r.json()).catch(() => ({}));
+  return (await packP)[key] ?? `audio/${key}.mp3`;
+};
+
 let current: HTMLAudioElement | null = null;
 /** Plays the text; resolves when playback ends. */
 export async function play(ar: string, rate = 1, who?: string): Promise<AudioSource> {
@@ -48,7 +56,7 @@ export async function play(ar: string, rate = 1, who?: string): Promise<AudioSou
   current?.pause();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   if (src === 'file') {
-    current = new Audio(`audio/${fileKey(ar, who)}.mp3`);
+    current = new Audio(await fileUrl(fileKey(ar, who)!));
     current.playbackRate = rate;
     await new Promise<void>((res) => {
       current!.onended = () => res();
