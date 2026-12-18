@@ -19,8 +19,14 @@ def token():
     # a gcloud token lasts an hour: fetch a fresh one every 40 minutes for long runs
     with _lock:
         if time.time() - _tok['at'] > 2400:
-            _tok['t'] = subprocess.check_output(['gcloud', 'auth', 'print-access-token'], text=True).strip()
-            _tok['at'] = time.time()
+            for attempt in range(10):
+                r = subprocess.run(['gcloud', 'auth', 'print-access-token'], capture_output=True, text=True)
+                if r.returncode == 0 and r.stdout.strip():
+                    _tok['t'], _tok['at'] = r.stdout.strip(), time.time()
+                    break
+                if not _tok['t']:
+                    sys.exit('gcloud sign-in needed: run  gcloud auth login  and then this command again.')
+                time.sleep(15)  # keep the old token (valid for up to an hour) and try again
         return _tok['t']
 
 
