@@ -2,6 +2,7 @@
 // Every form is split into coloured parts: root, pattern letters, prefix, ending, separate particle.
 // List (/forms) → word (/forms/<id>) with table tabs, colour legend, family of the same root and a quiz.
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useI18n } from '../i18n';
 import { useSettings } from '../store';
 import { go } from '../router';
@@ -9,7 +10,7 @@ import { play } from '../audio';
 import { stripMarks, cleanAnswer } from '../script';
 import { Icon } from '../components/ui';
 import { Crumbs, PillToggle, Shell } from '../components/shell';
-import { loadForms } from '../content';
+import { formKey, loadForms } from '../content';
 import type { Lang } from '../types';
 
 type Seg = [string, string];
@@ -111,15 +112,25 @@ function FormList({ items }: { items: FormItem[] }) {
 }
 
 function FormView({ item, items }: { item: FormItem; items: FormItem[] }) {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
+  return (
+    <Shell>
+      <Crumbs items={[[t('home'), '/'], [t('forms'), '/forms'], [item.ar]]} />
+      <FormBody item={item} items={items} onOpen={(id) => go('/forms/' + id)} />
+    </Shell>
+  );
+}
+
+/** The word's head, table tabs, legend, quiz and family: used by the page and by the sheet in «Слова». */
+function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; onOpen: (id: string) => void }) {
+  const { lang } = useI18n();
   const { harakat } = useSettings();
   const [tab, setTab] = useState(0);
   const [quiz, setQuiz] = useState(false);
   const table = item.tables[Math.min(tab, item.tables.length - 1)];
   const fam = item.family.map((f) => items.find((x) => x.id === f)).filter(Boolean) as FormItem[];
   return (
-    <Shell>
-      <Crumbs items={[[t('home'), '/'], [t('forms'), '/forms'], [item.ar]]} />
+    <>
       <div className="fm-head panel">
         <button className="fm-big" dir="rtl" onClick={() => play(item.ar)}>{harakat ? item.ar : stripMarks(item.ar)}</button>
         <div className="fm-head-t">
@@ -155,15 +166,53 @@ function FormView({ item, items }: { item: FormItem; items: FormItem[] }) {
           <h3 className="fm-h3">{tx(L.family, lang)}</h3>
           <div className="fm-family">
             {fam.map((f) => (
-              <button key={f.id} className="fm-chip" onClick={() => go('/forms/' + f.id)}>
+              <button key={f.id} className="fm-chip" onClick={() => onOpen(f.id)}>
                 <span dir="rtl">{f.ar}</span> <span className="muted">{lang === 'ar' ? f.en : f[lang]}</span>
               </button>
             ))}
           </div>
         </>
       )}
-    </Shell>
+    </>
   );
+}
+
+/** Forms of one word in a sheet over the current page (Words: cards and typing), so practice is not lost. */
+export function FormsSheet({ id, onClose }: { id: string; onClose: () => void }) {
+  const { t } = useI18n();
+  const [items, setItems] = useState<FormItem[]>();
+  const [cur, setCur] = useState(id);
+  useEffect(() => void loadForms().then((x) => setItems(x as unknown as FormItem[])), []);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    addEventListener('keydown', esc);
+    document.body.classList.add('no-scroll');
+    return () => (removeEventListener('keydown', esc), document.body.classList.remove('no-scroll'));
+  }, [onClose]);
+  const item = items?.find((x) => x.id === cur);
+  return createPortal(
+    <div className="fm-sheet-bg" onClick={onClose}>
+      <div className="fm-sheet" role="dialog" aria-label={t('forms')} onClick={(e) => e.stopPropagation()}>
+        <div className="fm-sheet-top">
+          <b>{t('forms')}</b>
+          <button className="icon-btn" onClick={onClose} aria-label={t('close')}>
+            <Icon name="close" />
+          </button>
+        </div>
+        {item && items && <FormBody key={item.id} item={item} items={items} onOpen={setCur} />}
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+/** Form id for an Arabic word (or undefined when the word has no forms table). */
+export function useFormId(ar: string | undefined) {
+  const [map, setMap] = useState<Map<string, string>>();
+  useEffect(() => {
+    loadForms().then((items) => setMap(new Map(items.flatMap((x) => x.keys.map((k) => [k, x.id] as [string, string])))));
+  }, []);
+  return ar ? map?.get(formKey(ar)) : undefined;
 }
 
 function TableView({ table, marks, lang }: { table: Table; marks: boolean; lang: Lang }) {

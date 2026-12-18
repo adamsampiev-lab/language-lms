@@ -18,7 +18,7 @@ import base64, glob, json, os
 packs = {}
 for f in sorted(glob.glob('dist/audio/*.mp3')):
     k = os.path.basename(f)[:-4]
-    packs.setdefault(k[0], {})[k] = 'data:audio/mpeg;base64,' + base64.b64encode(open(f, 'rb').read()).decode()
+    packs.setdefault(k[-1], {})[k] = 'data:audio/mpeg;base64,' + base64.b64encode(open(f, 'rb').read()).decode()
 for c, m in packs.items():
     json.dump(m, open(f'dist/audio/pack-{c}.json', 'w'))
 m = [k for p in packs.values() for k in p]

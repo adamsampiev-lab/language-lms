@@ -9,6 +9,7 @@ import { useI18n } from '../i18n';
 import { Ar, Icon, Play } from '../components/ui';
 import { Crumbs, PillToggle, Shell } from '../components/shell';
 import { cleanAnswer } from '../script';
+import { FormsSheet, useFormId } from './Forms';
 import type { Lang } from '../types';
 
 type Mode = 'flash' | 'speed' | 'type';
@@ -96,6 +97,22 @@ function Side({ w, arabic, big }: { w: WordEntry; arabic: boolean; big?: boolean
   return arabic ? <Ar big={big}>{w.ar}</Ar> : <span className={big ? 'w-mean big' : 'w-mean'}>{meaningOf(w, lang)}</span>;
 }
 
+/** «Формы слова» button for words that have a forms table; opens them in a sheet over the practice. */
+function FormsBtn({ ar }: { ar: string }) {
+  const { t } = useI18n();
+  const id = useFormId(ar);
+  const [open, setOpen] = useState(false);
+  if (!id) return null;
+  return (
+    <>
+      <button type="button" className="btn ghost fm-open" onClick={(e) => (e.stopPropagation(), setOpen(true))}>
+        <Icon name="forms" /> {t('forms')}
+      </button>
+      {open && <FormsSheet id={id} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
 function Flash({ list, dir }: { list: WordEntry[]; dir: Dir }) {
   const { t } = useI18n();
   const [order, setOrder] = useState(() => list.map((_, i) => i));
@@ -132,6 +149,7 @@ function Flash({ list, dir }: { list: WordEntry[]; dir: Dir }) {
         </button>
       </div>
       <div className="row-center">
+        {flip && <FormsBtn ar={w.ar} />}
         <button className="btn text" onClick={() => (setOrder(shuffle(order)), setI(0), setFlip(false))}>
           ⤮ {t('shuffle')}
         </button>
@@ -317,6 +335,11 @@ function TypeIt({ list, dir }: { list: WordEntry[]; dir: Dir }) {
         <div className={`type-res ${res ? 'ok' : 'no'}`}>
           {res ? `✓ ${t('correct')}` : `${t('rightAnswer')}:`} {!res && <Side w={w} arabic={toArabic} />}
           {res && <Side w={w} arabic={toArabic} />}
+        </div>
+      )}
+      {res !== null && (
+        <div className="row-center">
+          <FormsBtn ar={w.ar} />
         </div>
       )}
       {toArabic && (

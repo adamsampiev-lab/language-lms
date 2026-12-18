@@ -46,13 +46,13 @@ export async function sourceFor(ar: string, who?: string): Promise<AudioSource> 
   return fileKey(ar, who) ? 'file' : 'none';
 }
 
-// Demo builds (VITE_AUDIO_PACK=1) keep the recordings in 36 JSON packs of data URLs, one per first
+// Demo builds (VITE_AUDIO_PACK=1) keep the recordings in 36 JSON packs of data URLs, one per last
 // letter of the key (file-count limit of the preview host); a pack loads the first time it is needed.
 const packs: Record<string, Promise<Record<string, string>>> = {};
 const fileUrl = async (key: string) => {
   const url = `audio/${key}.mp3?v=${manifest?.get(key) ?? BUILD}`;
   if (!import.meta.env.VITE_AUDIO_PACK) return url;
-  const c = key[0];
+  const c = key[key.length - 1];
   packs[c] ??= fetch(`audio/pack-${c}.json?b=${BUILD}`).then((r) => r.json()).catch(() => ({}));
   return (await packs[c])[key] ?? url;
 };
