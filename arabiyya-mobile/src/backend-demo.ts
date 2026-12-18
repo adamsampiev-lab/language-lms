@@ -1,20 +1,23 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
-import type { Impl, LiveDoc, Profile } from './backend';
+import type { Impl, LiveDoc, Profile, TutorCard } from './backend';
+import type { Progress } from './store';
 
 interface DB {
   users: Record<string, Profile & { password: string }>;
   admins: string[];
   tutors: string[];
   live: Record<string, LiveDoc>;
+  cards: Record<string, TutorCard>;
+  progress: Record<string, Progress>;
   me: string | null;
 }
 const KEY = 'yusr.demo';
 const read = (): DB => {
   try {
-    return { users: {}, admins: [], tutors: [], live: {}, me: null, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+    return { users: {}, admins: [], tutors: [], live: {}, cards: {}, progress: {}, me: null, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
   } catch {
-    return { users: {}, admins: [], tutors: [], live: {}, me: null };
+    return { users: {}, admins: [], tutors: [], live: {}, cards: {}, progress: {}, me: null };
   }
 };
 const write = (db: DB) => localStorage.setItem(KEY, JSON.stringify(db));
@@ -23,7 +26,7 @@ const role = (db: DB, uid: string) => (db.admins.includes(uid) ? 'admin' : db.tu
 const pub = (db: DB, uid: string): Profile => {
   const { password: _pw, ...p } = db.users[uid];
   void _pw;
-  return { ...p, role: role(db, uid) };
+  return { ...p, tutorUid: p.tutorUid ?? null, role: role(db, uid) };
 };
 
 export function create(): Impl {
@@ -66,7 +69,7 @@ export function create(): Impl {
       if (password.length < 6) throw fail('auth/weak-password');
       if (Object.values(db.users).some((u) => u.email === email)) throw fail('auth/email-already-in-use');
       const uid = 'u' + Math.random().toString(36).slice(2, 10);
-      db.users[uid] = { uid, name, email, password, role: 'student', tutorRequest: tutor, createdAt: Date.now(), accessUntil: null, paid: null };
+      db.users[uid] = { uid, name, email, password, role: 'student', tutorRequest: tutor, createdAt: Date.now(), accessUntil: null, paid: null, tutorUid: null };
       if (db.admins.length === 0) db.admins.push(uid);
       write(db);
       setMe(uid);
@@ -133,6 +136,30 @@ export function create(): Impl {
     },
     async liveGet(code) {
       return read().live[code] ?? null;
+    },
+    async getTutorCard(uid) {
+      return read().cards[uid] ?? null;
+    },
+    async setTutorCard(c) {
+      const db = read();
+      db.cards[me()!] = c;
+      write(db);
+    },
+    async setMyTutor(tutorUid) {
+      const db = read();
+      db.users[me()!].tutorUid = tutorUid;
+      write(db);
+    },
+    async loadProgress() {
+      const uid = me();
+      return uid ? (read().progress[uid] ?? null) : null;
+    },
+    async saveProgress(p) {
+      const uid = me();
+      if (!uid) return;
+      const db = read();
+      db.progress[uid] = p;
+      write(db);
     },
   };
 }

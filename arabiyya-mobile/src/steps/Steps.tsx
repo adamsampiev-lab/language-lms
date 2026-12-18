@@ -3,8 +3,9 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import type { ChoiceItem, Step } from '../types';
 import { Ar, Icon, Pic, Play } from '../components/ui';
 import { useI18n } from '../i18n';
-import { useSettings } from '../store';
-import { TUTOR } from '../config';
+import { setHw, useProgress, useSettings } from '../store';
+import { DEFAULT_CARD, hasContacts, tutorCard, useAccount, type TutorCard } from '../backend';
+import { ShareMenu } from '../components/ShareMenu';
 import { play, sourceFor, stopAudio, type AudioSource } from '../audio';
 import { stripMarks } from '../script';
 import { formKey, loadForms } from '../content';
@@ -590,33 +591,30 @@ function Media({ step }: P<'media'>) {
 }
 
 // ---------------- Homework ----------------
-const HW_KEY = 'yusr.hw';
-function Homework({ step, where }: { step: Extract<Step, { t: 'homework' }>; where: string }) {
+// Ticks are kept with the progress (so they follow the account to every device).
+// A student sends the result to their tutor; a tutor sends the task with a lesson link to a student.
+function Homework({ step, where, title }: { step: Extract<Step, { t: 'homework' }>; where: string; title: string }) {
   const { t, tx } = useI18n();
-  const [done, setDone] = useState<number[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem(HW_KEY) || '{}')[where] || [];
-    } catch {
-      return [];
-    }
-  });
-  const toggle = (i: number) => {
-    const next = done.includes(i) ? done.filter((x) => x !== i) : [...done, i];
-    setDone(next);
-    try {
-      const all = JSON.parse(localStorage.getItem(HW_KEY) || '{}');
-      all[where] = next;
-      localStorage.setItem(HW_KEY, JSON.stringify(all));
-    } catch {
-      /* storage full or blocked: keep it for this visit */
-    }
-  };
-  const report = `${t('homework')} (${where}): ${done.length}/${step.items.length} ✓`;
-  const msg = encodeURIComponent(report);
-  const send: [string, string][] = [];
-  if (TUTOR.telegram) send.push(['Telegram', `https://t.me/${TUTOR.telegram}?text=${msg}`]);
-  if (TUTOR.whatsapp) send.push(['WhatsApp', `https://wa.me/${TUTOR.whatsapp}?text=${msg}`]);
-  send.push([t('email'), `mailto:${TUTOR.email}?subject=${encodeURIComponent(t('homework'))}&body=${msg}`]);
+  const prog = useProgress();
+  const { role } = useSettings();
+  const { user } = useAccount();
+  const done = prog.hw[where] ?? [];
+  const staff = user ? user.role !== 'student' : role === 'tutor';
+  const [card, setCard] = useState<TutorCard | null>(DEFAULT_CARD);
+  useEffect(() => {
+    let off = false;
+    if (staff || !user?.tutorUid) setCard(DEFAULT_CARD);
+    else tutorCard(user.tutorUid).then((c) => !off && setCard(hasContacts(c) ? c : DEFAULT_CARD));
+    return () => {
+      off = true;
+    };
+  }, [staff, user?.tutorUid]);
+  const toggle = (i: number) => setHw(where, done.includes(i) ? done.filter((x) => x !== i) : [...done, i]);
+  const head = `${t('homework')} · ${title}`;
+  const lines = step.items.map((it, i) => `${staff ? `${i + 1}.` : done.includes(i) ? '✓' : '○'} ${tx(it)}`);
+  const text = staff
+    ? `${head}\n${lines.join('\n')}\n\n${t('hwOpen')}:`
+    : `${head}\n${lines.join('\n')}\n${t('hwDone')}: ${done.length}/${step.items.length}${user ? `\n${user.name}` : ''}`;
   return (
     <div className="stack">
       <p className="hint">{t('homeworkHint')}</p>
@@ -631,23 +629,24 @@ function Homework({ step, where }: { step: Extract<Step, { t: 'homework' }>; whe
         ))}
       </ul>
       <div className="hw-send">
-        <span className="muted small">{t('sendTutor')}</span>
-        <div className="btn-row">
-          {send.map(([name, url]) => (
-            <a key={name} className="btn ghost" href={url} target="_blank" rel="noopener">
-              <Icon name={name === t('email') ? 'mail' : 'send'} /> {name}
-            </a>
-          ))}
-        </div>
+        {staff && <span className="muted small">{t('sendStudentHint')}</span>}
+        {!staff && !hasContacts(card) && <span className="muted small">{t('noContacts')}</span>}
+        <ShareMenu
+          label={t(staff ? 'sendStudent' : 'sendTutor')}
+          subject={head}
+          text={text}
+          url={staff ? location.href : undefined}
+          to={staff ? undefined : card}
+        />
       </div>
     </div>
   );
 }
 
-export function StepView({ step, unit, lesson }: { step: Step; unit: string; lesson?: number }) {
+export function StepView({ step, unit, lesson, title = '' }: { step: Step; unit: string; lesson?: number; title?: string }) {
   switch (step.t) {
     case 'homework':
-      return <Homework step={step} where={`${unit}/${lesson ?? 0}`} />;
+      return <Homework step={step} where={`${unit}/${lesson ?? 0}`} title={title} />;
     case 'dialogue':
       return <Dialogue step={step} unit={unit} />;
     case 'vocab':

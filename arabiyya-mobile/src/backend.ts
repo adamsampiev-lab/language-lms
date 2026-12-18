@@ -8,7 +8,8 @@
 //   screen follows the tutor's (the tutor's page address is shared through liveSessions/{code}).
 import { useSyncExternalStore } from 'react';
 import { USES_FIREBASE } from './firebase-config';
-import { PRICING } from './config';
+import { PRICING, TUTOR } from './config';
+import type { Progress } from './store';
 
 export type Role = 'student' | 'tutor' | 'admin';
 export interface Profile {
@@ -20,6 +21,14 @@ export interface Profile {
   createdAt: number; // ms
   accessUntil: number | null; // ms; paid access switched on by a tutor / the admin
   paid: { at: number; note: string } | null; // the student's "I've paid" notice
+  tutorUid: string | null; // the student's tutor: set when the student joins that tutor's lesson by code
+}
+/** How students reach a tutor. The tutor fills it in at sign-up or on the Account page; empty = hidden. */
+export interface TutorCard {
+  name: string;
+  telegram: string; // user name, without @
+  whatsapp: string; // phone, digits only
+  email: string;
 }
 export interface LiveDoc {
   code: string;
@@ -45,6 +54,11 @@ export interface Impl {
   liveUpdate(code: string, data: Partial<LiveDoc>): Promise<void>;
   liveWatch(code: string, cb: (d: LiveDoc | null) => void): () => void;
   liveGet(code: string): Promise<LiveDoc | null>;
+  getTutorCard(uid: string): Promise<TutorCard | null>;
+  setTutorCard(card: TutorCard): Promise<void>; // the signed-in tutor's own card
+  setMyTutor(tutorUid: string): Promise<void>; // the signed-in student's tutor
+  loadProgress(): Promise<Partial<Progress> | null>; // the signed-in user's progress on the server
+  saveProgress(p: Progress): Promise<void>;
 }
 
 // ---- account state -------------------------------------------------------------------------
@@ -72,6 +86,30 @@ const sub = (l: () => void) => {
   return () => subs.delete(l);
 };
 export const useAccount = () => useSyncExternalStore(sub, () => acc);
+/** Account changes outside React (progress sync). */
+export function onAccount(f: (p: Profile | null) => void) {
+  const l = () => f(acc.user);
+  subs.add(l);
+  backend();
+  l();
+  return () => subs.delete(l);
+}
+
+// ---- tutor contacts ---------------------------------------------------------------------------
+export const cleanCard = (c: TutorCard): TutorCard => ({
+  name: c.name.trim().slice(0, 80),
+  telegram: c.telegram.trim().replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)?@?/i, '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 40),
+  whatsapp: c.whatsapp.replace(/\D/g, '').slice(0, 20),
+  email: c.email.trim().slice(0, 100),
+});
+/** Built-in contacts from config.ts: used when a student has no tutor yet, or the tutor left no card. */
+export const DEFAULT_CARD: TutorCard = { name: TUTOR.name, telegram: TUTOR.telegram, whatsapp: TUTOR.whatsapp, email: TUTOR.email };
+const cards = new Map<string, Promise<TutorCard | null>>();
+export function tutorCard(uid: string, fresh = false) {
+  if (fresh || !cards.has(uid)) cards.set(uid, backend().then((b) => b.getTutorCard(uid)).catch(() => null));
+  return cards.get(uid)!;
+}
+export const hasContacts = (c: TutorCard | null) => !!c && !!(c.telegram || c.whatsapp || c.email);
 
 export const DAY = 86400000;
 export function accessInfo(p: Profile | null) {
@@ -174,6 +212,10 @@ export async function joinLive(raw: string): Promise<boolean> {
     if (doc.route && doc.route !== route()) location.hash = doc.route;
   });
   if (d.route !== route()) location.hash = d.route;
+  // remember who teaches this student, so homework goes to this tutor's contacts
+  const u = acc.user;
+  if (u && u.role === 'student' && u.tutorUid !== d.tutorUid)
+    b.setMyTutor(d.tutorUid).then(() => b.refresh()).catch(() => {});
   return true;
 }
 export function leaveLive() {

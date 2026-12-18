@@ -18,11 +18,14 @@ import '@fontsource/noto-naskh-arabic/arabic-400.css';
 import '@fontsource/noto-naskh-arabic/arabic-600.css';
 import './styles.css';
 import { App } from './App';
+import { startSync } from './sync';
 
 // Offline support. Skipped where service workers are not allowed (e.g. inside a preview frame).
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true })).catch(() => {});
 }
+
+startSync();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

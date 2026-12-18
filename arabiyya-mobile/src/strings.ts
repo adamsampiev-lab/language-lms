@@ -139,7 +139,21 @@ const S = {
   min: { ar: 'دقيقة', en: 'min', ru: 'мин' },
   email: { ar: 'البريد', en: 'Email', ru: 'Почта' },
   homeworkHint: { ar: 'أنجِز المهامّ وضع علامة عليها.', en: 'Do the tasks and tick them off.', ru: 'Выполните задания и отметьте их галочкой.' },
-  sendTutor: { ar: 'أرسل إلى المعلّم:', en: 'Send to your tutor:', ru: 'Отправить репетитору:' },
+  sendTutor: { ar: 'أرسل إلى المعلّم', en: 'Send to my tutor', ru: 'Отправить репетитору' },
+  sendStudent: { ar: 'أرسل إلى الطالب', en: 'Send to a student', ru: 'Отправить студенту' },
+  sendStudentHint: {
+    ar: 'أرسل هذا الواجب مع رابط الدرس إلى طالبك.',
+    en: 'Send this homework with a link to the lesson to your student.',
+    ru: 'Отправьте это задание студенту вместе со ссылкой на урок.',
+  },
+  otherApp: { ar: 'تطبيق آخر…', en: 'Other app…', ru: 'Другое приложение…' },
+  noContacts: {
+    ar: 'لم يضف معلّمك وسيلة تواصل بعد: انسخ النص وأرسله بنفسك.',
+    en: "Your tutor hasn't added contacts yet: copy the text and send it yourself.",
+    ru: 'Репетитор ещё не указал контакты: скопируйте текст и отправьте сами.',
+  },
+  hwOpen: { ar: 'افتح الدرس', en: 'Open the lesson', ru: 'Открыть урок' },
+  hwDone: { ar: 'أنجزت', en: 'Done', ru: 'Выполнено' },
   bookTutor: { ar: 'احجز درسًا مع المعلّم', en: 'Book a lesson with a tutor', ru: 'Записаться на занятие с репетитором' },
   shareEmail: { ar: 'البريد', en: 'Email', ru: 'Почта' },
   tapPair: {

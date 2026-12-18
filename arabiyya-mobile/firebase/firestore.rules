@@ -6,6 +6,10 @@ rules_version = '2';
 // * tutors/{uid}: marks a tutor. Only the admin adds or removes tutors.
 // * admins/{uid}: marks the admin. Nobody can write it from the app: the owner adds it once
 //   from Cloud Shell (the command is on the Account page, under "For the app owner").
+// * tutorCards/{uid}: how students reach a tutor (Telegram, WhatsApp, email). Its owner writes it,
+//   signed-in users read it (homework "Send to my tutor").
+// * progress/{uid}: lessons done, steps, homework ticks, last lesson: the same on every device.
+//   Only its owner writes it; the owner and tutors read it.
 // * liveSessions/{code}: a lesson by code. A tutor creates it; signed-in users who know the code
 //   read it (no listing); only its tutor changes it.
 // Lesson texts are static files on Hosting, not in the database.
@@ -25,9 +29,13 @@ service cloud.firestore {
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.createdAt == request.time
         && request.resource.data.tutorRequest is bool;
-      allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'paid'])
+      allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'paid', 'tutorUid'])
           && (!('paid' in request.resource.data) || request.resource.data.paid == null
-              || (request.resource.data.paid.at == request.time && request.resource.data.paid.note.size() <= 300)))
+              || (request.resource.data.paid.at == request.time && request.resource.data.paid.note.size() <= 300))
+          && (!('tutorUid' in request.resource.data) || request.resource.data.tutorUid == null
+              || (request.resource.data.tutorUid is string
+                  && (exists(/databases/$(database)/documents/tutors/$(request.resource.data.tutorUid))
+                      || exists(/databases/$(database)/documents/admins/$(request.resource.data.tutorUid))))))
         || (isTutor() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['accessUntil', 'paid', 'tutorRequest']))
         || isAdmin();
       allow delete: if isAdmin();
@@ -43,6 +51,26 @@ service cloud.firestore {
       allow get: if signedIn();
       allow list: if isTutor();
       allow write: if false;
+    }
+
+    match /tutorCards/{uid} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow write: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['name', 'telegram', 'whatsapp', 'email'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.telegram is string && request.resource.data.telegram.size() <= 40
+        && request.resource.data.whatsapp is string && request.resource.data.whatsapp.size() <= 20
+        && request.resource.data.email is string && request.resource.data.email.size() <= 100;
+      allow delete: if isSelf(uid) || isAdmin();
+    }
+
+    match /progress/{uid} {
+      allow get: if isSelf(uid) || isTutor();
+      allow list: if isTutor();
+      allow write: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['done', 'steps', 'hw', 'last', 'updatedAt'])
+        && request.resource.data.done is map && request.resource.data.steps is map && request.resource.data.hw is map;
     }
 
     match /liveSessions/{code} {

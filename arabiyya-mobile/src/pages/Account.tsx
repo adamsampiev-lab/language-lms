@@ -1,7 +1,7 @@
 // Account: sign in / sign up (student, or tutor waiting for approval), then the profile:
 // role, access status, links to Pricing, Users (tutors/admin) and Settings, sign out.
-import { useState } from 'react';
-import { accessInfo, backend, errKey, useAccount, type Profile } from '../backend';
+import { useEffect, useState } from 'react';
+import { accessInfo, backend, cleanCard, errKey, hasContacts, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go } from '../router';
@@ -30,6 +30,7 @@ function AuthForm() {
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
   const [tutor, setTutor] = useState(false);
+  const [card, setCard] = useState<TutorCard>({ name: '', telegram: '', whatsapp: '', email: '' });
   const [agree, setAgree] = useState(false);
   const [err, setErr] = useState('');
   const [msg, setMsg] = useState('');
@@ -44,7 +45,10 @@ function AuthForm() {
     setBusy(true);
     try {
       const b = await backend();
-      if (mode === 'up') await b.signUp(name.trim(), email.trim(), pw, tutor);
+      if (mode === 'up') {
+        await b.signUp(name.trim(), email.trim(), pw, tutor);
+        if (tutor) await b.setTutorCard(cleanCard({ ...card, name: name.trim() })).catch(() => {});
+      }
       else await b.signIn(email.trim(), pw);
       const back = sessionStorage.getItem('afterAuth');
       sessionStorage.removeItem('afterAuth');
@@ -99,6 +103,7 @@ function AuthForm() {
               <input type="checkbox" checked={tutor} onChange={(e) => setTutor(e.target.checked)} />
               <span>{a('iTeach')}</span>
             </label>
+            {tutor && <ContactFields card={card} onChange={setCard} />}
             <label className="chk">
               <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
               <span>
@@ -123,6 +128,88 @@ function AuthForm() {
         )}
       </form>
     </Panel>
+  );
+}
+
+function ContactFields({ card, onChange }: { card: TutorCard; onChange: (c: TutorCard) => void }) {
+  const a = useA();
+  const f = (k: keyof TutorCard) => (e: React.ChangeEvent<HTMLInputElement>) => onChange({ ...card, [k]: e.target.value });
+  return (
+    <div className="contact-fields">
+      <strong>{a('myContacts')}</strong>
+      <small className="muted">{a('myContactsHint')}</small>
+      <label className="fld">
+        <span>{a('tgUser')}</span>
+        <input value={card.telegram} onChange={f('telegram')} placeholder="@username" dir="ltr" autoComplete="off" />
+      </label>
+      <label className="fld">
+        <span>{a('waPhone')}</span>
+        <input value={card.whatsapp} onChange={f('whatsapp')} placeholder="+90 555 111 22 33" dir="ltr" inputMode="tel" autoComplete="tel" />
+      </label>
+      <label className="fld">
+        <span>{a('contactEmail')}</span>
+        <input type="email" value={card.email} onChange={f('email')} dir="ltr" inputMode="email" />
+      </label>
+    </div>
+  );
+}
+
+/** A tutor's own contacts, as students see them when sending homework. */
+function MyContacts({ p }: { p: Profile }) {
+  const a = useA();
+  const [card, setCard] = useState<TutorCard | null>(null);
+  const [state, setState] = useState<'' | 'saved' | 'err'>('');
+  useEffect(() => {
+    tutorCard(p.uid, true).then((c) => setCard(c ?? { name: p.name, telegram: '', whatsapp: '', email: '' }));
+  }, [p.uid, p.name]);
+  if (!card) return null;
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const c = cleanCard({ ...card, name: card.name || p.name });
+      await (await backend()).setTutorCard(c);
+      setCard(c);
+      tutorCard(p.uid, true);
+      setState('saved');
+    } catch {
+      setState('err');
+    }
+  };
+  return (
+    <Panel className="reveal">
+      <form className="auth-form" onSubmit={save}>
+        <ContactFields
+          card={card}
+          onChange={(c) => {
+            setCard(c);
+            setState('');
+          }}
+        />
+        {state === 'saved' && <p className="form-ok">{a('saved')}</p>}
+        {state === 'err' && <p className="form-err">{a('errUnknown')}</p>}
+        <button className="btn block">{a('save')}</button>
+      </form>
+    </Panel>
+  );
+}
+
+/** A student's tutor (from the last lesson by code). */
+function MyTutor({ uid }: { uid: string | null }) {
+  const a = useA();
+  const [card, setCard] = useState<TutorCard | null>(null);
+  useEffect(() => {
+    if (uid) tutorCard(uid).then(setCard);
+  }, [uid]);
+  return (
+    <div className="access-row">
+      <Eyebrow>{a('myTutor')}</Eyebrow>
+      <span>{uid ? card?.name || '…' : <span className="muted small">{a('noTutorYet')}</span>}</span>
+      {uid && card && hasContacts(card) && (
+        <span className="muted small" dir="ltr">
+          {[card.telegram && `@${card.telegram}`, card.whatsapp && `+${card.whatsapp}`, card.email].filter(Boolean).join(' · ')}
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -160,7 +247,9 @@ function ProfileView({ p }: { p: Profile }) {
             {staff ? a('fullAccess') : acc.has ? `${a(acc.trial ? 'trialUntil' : 'paidUntil')} ${fmtDate(acc.until, lang)}` : a('noAccess')}
           </span>
         </div>
+        {!staff && <MyTutor uid={p.tutorUid} />}
       </Panel>
+      {(staff || p.tutorRequest) && <MyContacts p={p} />}
       <div className="acc-links reveal">
         {!staff && (
           <Panel className="mini-card" onClick={() => go('/pricing')}>

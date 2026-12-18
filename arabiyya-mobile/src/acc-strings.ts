@@ -140,6 +140,23 @@ const A = {
     en: 'Unit 1 is free. Sign up for a free trial, or choose a plan.',
     ru: 'Юнит 1 бесплатный. Зарегистрируйтесь, чтобы получить пробный период, или выберите тариф.',
   },
+  myContacts: { ar: 'وسائل التواصل للطلاب', en: 'Contacts for students', ru: 'Контакты для учеников' },
+  myContactsHint: {
+    ar: 'يرى طلابك ما تملؤه هنا فقط عند إرسال الواجب. اترك الحقل فارغًا لإخفائه.',
+    en: 'Your students see only what you fill in here when they send homework. Leave a field empty to hide it.',
+    ru: 'Ученики видят только то, что вы здесь заполните, когда отправляют домашнее задание. Пустое поле не показывается.',
+  },
+  tgUser: { ar: 'تيليجرام (اسم المستخدم)', en: 'Telegram (user name)', ru: 'Telegram (имя пользователя)' },
+  waPhone: { ar: 'واتساب (رقم الهاتف)', en: 'WhatsApp (phone number)', ru: 'WhatsApp (номер телефона)' },
+  contactEmail: { ar: 'البريد للواجبات', en: 'Email for homework', ru: 'Почта для домашних заданий' },
+  save: { ar: 'حفظ', en: 'Save', ru: 'Сохранить' },
+  saved: { ar: 'تم الحفظ', en: 'Saved', ru: 'Сохранено' },
+  myTutor: { ar: 'معلّمي', en: 'My tutor', ru: 'Мой репетитор' },
+  noTutorYet: {
+    ar: 'سيظهر هنا معلّمك بعد أول درس بالرمز.',
+    en: 'Your tutor appears here after your first lesson by code.',
+    ru: 'Ваш репетитор появится здесь после первого занятия по коду.',
+  },
   // errors
   errExists: { ar: 'هذا البريد مسجّل بالفعل.', en: 'This email is already registered.', ru: 'Этот email уже зарегистрирован.' },
   errEmail: { ar: 'البريد غير صحيح.', en: 'The email is not valid.', ru: 'Неверный email.' },

@@ -183,7 +183,7 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
               {translation && tr(cur.title) && <div className="subtitle">{tr(cur.title)}</div>}
               {cur.note && lang !== 'ar' && tr(cur.note) && <InstructionBox text={tr(cur.note)} />}
               <div className="step-body">
-                <StepView key={`${unit}/${n}/${step}`} step={cur} unit={unit} lesson={n} />
+                <StepView key={`${unit}/${n}/${step}`} step={cur} unit={unit} lesson={n} title={boardTitle} />
               </div>
             </Panel>
             <div className="lesson-nav">

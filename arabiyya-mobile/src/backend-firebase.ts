@@ -25,7 +25,8 @@ import {
   updateDoc,
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
-import type { Impl, LiveDoc, Profile, Role } from './backend';
+import type { Impl, LiveDoc, Profile, Role, TutorCard } from './backend';
+import type { Progress } from './store';
 
 const ms = (v: unknown) => (v instanceof Timestamp ? v.toMillis() : typeof v === 'number' ? v : null);
 
@@ -51,6 +52,7 @@ export function create(): Impl {
       createdAt: ms(d.createdAt) ?? Date.now(),
       accessUntil: ms(d.accessUntil),
       paid: paid?.at ? { at: ms(paid.at) ?? 0, note: paid.note ?? '' } : null,
+      tutorUid: typeof d.tutorUid === 'string' ? d.tutorUid : null,
     };
   }
   async function load(u: User | null) {
@@ -136,6 +138,40 @@ export function create(): Impl {
       } catch {
         return null;
       }
+    },
+    async getTutorCard(uid) {
+      const s = await getDoc(doc(db, 'tutorCards', uid));
+      if (!s.exists()) return null;
+      const d = s.data();
+      return { name: String(d.name ?? ''), telegram: String(d.telegram ?? ''), whatsapp: String(d.whatsapp ?? ''), email: String(d.email ?? '') } as TutorCard;
+    },
+    async setTutorCard(c) {
+      await setDoc(doc(db, 'tutorCards', auth.currentUser!.uid), { name: c.name, telegram: c.telegram, whatsapp: c.whatsapp, email: c.email });
+    },
+    async setMyTutor(tutorUid) {
+      await updateDoc(doc(db, 'users', auth.currentUser!.uid), { tutorUid });
+    },
+    // map keys like "b1u01/3" are stored as "b1u01~3" (plain field names, safe everywhere)
+    async loadProgress() {
+      const u = auth.currentUser;
+      if (!u) return null;
+      const s = await getDoc(doc(db, 'progress', u.uid));
+      if (!s.exists()) return null;
+      const d = s.data();
+      const dec = <T,>(m: unknown) => Object.fromEntries(Object.entries((m ?? {}) as Record<string, T>).map(([k, v]) => [k.replace('~', '/'), v]));
+      return { done: dec<true>(d.done), steps: dec<number>(d.steps), hw: dec<number[]>(d.hw), last: d.last ?? undefined } as Partial<Progress>;
+    },
+    async saveProgress(p) {
+      const u = auth.currentUser;
+      if (!u) return;
+      const enc = <T,>(m: Record<string, T>) => Object.fromEntries(Object.entries(m).map(([k, v]) => [k.replace('/', '~'), v]));
+      await setDoc(doc(db, 'progress', u.uid), {
+        done: enc(p.done),
+        steps: enc(p.steps),
+        hw: enc(p.hw ?? {}),
+        last: p.last ? { unit: p.last.unit, lesson: p.last.lesson, step: p.last.step, at: p.last.at ?? 0 } : null,
+        updatedAt: serverTimestamp(),
+      });
     },
   };
 }
