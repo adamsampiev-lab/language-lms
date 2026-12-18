@@ -32,6 +32,21 @@ def audio_key(ar: str, who: str = '') -> str:
             return out
 
 
+NARRATOR_F = 'ar-XA-Chirp3-HD-Kore'
+
+
+def says_woman(text: str) -> bool:
+    """Phrases said to or by a woman get the female narrator: حالُكِ، أَنْتِ، اسْمي خَديجَة."""
+    words = re.findall('[\u0621-\u065f\u0670]+', text)
+    for i, w in enumerate(words):
+        if re.search('[كت]\u0650$', w):  # -kI / -tI: "you" to a woman
+            return True
+        bare = MARKS.sub('', w)
+        if bare in FEMALE_NAMES or (i > 0 and MARKS.sub('', words[i - 1]) == 'اسمي' and bare.endswith('ة')):
+            return True
+    return False
+
+
 def is_female(name: str) -> bool:
     n = MARKS.sub('', name).strip()
     return n in FEMALE_NAMES or n.endswith('ة')
@@ -66,7 +81,7 @@ def collect(lessons):
                     for v in x:
                         walk(v, key)
                 elif isinstance(x, str) and AR.search(x) and not NOT_AR.search(x) and key not in ('s', 'img'):
-                    out.setdefault(audio_key(x), {'text': x.strip(), 'voice': NARRATOR})
+                    out.setdefault(audio_key(x), {'text': x.strip(), 'voice': NARRATOR_F if says_woman(x) else NARRATOR})
 
             walk(st)
     return [{'key': k, **v} for k, v in out.items()]

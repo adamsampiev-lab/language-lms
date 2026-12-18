@@ -77,7 +77,7 @@
  {
   "key": "1rjmolr",
   "text": "كَيْفَ حالُكِ؟",
-  "voice": "ar-XA-Chirp3-HD-Charon"
+  "voice": "ar-XA-Chirp3-HD-Kore"
  },
  {
   "key": "1nxw2xg",
@@ -87,7 +87,7 @@
  {
   "key": "1gq6ew6",
   "text": "أَنْتِ",
-  "voice": "ar-XA-Chirp3-HD-Charon"
+  "voice": "ar-XA-Chirp3-HD-Kore"
  },
  {
   "key": "sfroug",
@@ -97,7 +97,7 @@
  {
   "key": "nfyucy",
   "text": "ما اسْمُكِ؟",
-  "voice": "ar-XA-Chirp3-HD-Charon"
+  "voice": "ar-XA-Chirp3-HD-Kore"
  },
  {
   "key": "pccvxl",
@@ -122,6 +122,6 @@
  {
   "key": "l2381i",
   "text": "اِسْمي خَديجَة.",
-  "voice": "ar-XA-Chirp3-HD-Charon"
+  "voice": "ar-XA-Chirp3-HD-Kore"
  }
 ]

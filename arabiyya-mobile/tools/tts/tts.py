@@ -40,11 +40,16 @@ name = Path(sys.argv[1]).stem
 items = json.loads(Path(sys.argv[1]).read_text())
 Path('audio').mkdir(exist_ok=True)
 Path('samples').mkdir(exist_ok=True)
+# which voice made each file: a file is made again when its voice changes
+vfile = Path('audio/voices.json')
+made = json.loads(vfile.read_text()) if vfile.exists() else {}
 done = []
 for i, it in enumerate(items, 1):
     out = Path('audio') / f"{it['key']}.mp3"
-    if out.exists() or say(it['text'], it['voice'], out):
+    if (out.exists() and made.get(it['key']) == it['voice']) or say(it['text'], it['voice'], out):
+        made[it['key']] = it['voice']
         done.append(it['key'])
+    vfile.write_text(json.dumps(made))
     print(f'\r{i}/{len(items)}', end='', flush=True)
 print()
 for v in SAMPLE_VOICES:
