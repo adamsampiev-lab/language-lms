@@ -6,6 +6,7 @@ import { useI18n } from '../i18n';
 import { setHw, useProgress, useSettings } from '../store';
 import { DEFAULT_CARD, hasContacts, tutorCard, useAccount, type TutorCard } from '../backend';
 import { ShareMenu } from '../components/ShareMenu';
+import { AssignBox } from '../components/Assign';
 import { play, sourceFor, stopAudio, type AudioSource } from '../audio';
 import { stripMarks } from '../script';
 import { formKey, loadForms } from '../content';
@@ -100,7 +101,7 @@ function Vocab({ step, unit }: P<'vocab'>) {
         const fid = forms?.get(formKey(w.ar));
         return (
           <div key={i} className="card word" role="button" tabIndex={0} onClick={() => play(w.ar)}>
-            {w.img ? <Pic unit={unit} img={w.img} /> : <div className="pic-blank" />}
+            {w.img ? <Pic unit={unit} img={w.img} /> : step.items.some((x) => x.img) ? <div className="pic-blank" /> : null}
             <Ar>{w.ar}</Ar>
             {translation && tr(w.tr) && <span className="trans">{tr(w.tr)}</span>}
             {fid && (
@@ -578,6 +579,36 @@ function Pick({ step }: P<'pick'>) {
   );
 }
 
+// ---------------- Text / extra material (Tutor area) ----------------
+function TextStep({ step, unit }: P<'text'>) {
+  const { tr, t } = useI18n();
+  const { translation } = useSettings();
+  const paras = (step.ar ?? '').split(/\n\s*\n|\n/).filter((x) => x.trim());
+  return (
+    <div className="stack text-step">
+      <Pic unit={unit} img={step.img} className="hero" />
+      {paras.length > 0 && (
+        <div className="text-ar">
+          {paras.map((p, i) => (
+            <p key={i}>
+              <Ar>{p}</Ar>
+            </p>
+          ))}
+          <div className="row-center">
+            <Play text={paras.join(' ')} label />
+          </div>
+        </div>
+      )}
+      {translation && tr(step.tr) && <div className="text-tr">{tr(step.tr)}</div>}
+      {step.link && (
+        <a className="btn ghost block" href={step.link} target="_blank" rel="noopener">
+          <Icon name="link" /> {step.linkLabel || t('openLink')}
+        </a>
+      )}
+    </div>
+  );
+}
+
 // ---------------- Placeholders ----------------
 function Media({ step }: P<'media'>) {
   const { t } = useI18n();
@@ -638,6 +669,15 @@ function Homework({ step, where, title }: { step: Extract<Step, { t: 'homework' 
           url={staff ? location.href : undefined}
           to={staff ? undefined : card}
         />
+        {user && staff && (
+          <AssignBox
+            unit={where.slice(0, where.lastIndexOf('/'))}
+            lesson={Number(where.slice(where.lastIndexOf('/') + 1))}
+            step={Number(new URLSearchParams(location.hash.split('?')[1] ?? '').get('s')) || 0}
+            title={title}
+            items={step.items}
+          />
+        )}
       </div>
     </div>
   );
@@ -675,6 +715,8 @@ export function StepView({ step, unit, lesson, title = '' }: { step: Step; unit:
       return <Pick step={step} unit={unit} />;
     case 'media':
       return <Media step={step} unit={unit} />;
+    case 'text':
+      return <TextStep step={step} unit={unit} />;
     default:
       return null;
   }

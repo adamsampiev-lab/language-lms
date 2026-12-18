@@ -252,6 +252,12 @@ function ProfileView({ p }: { p: Profile }) {
       {(staff || p.tutorRequest) && <MyContacts p={p} />}
       <div className="acc-links reveal">
         {!staff && (
+          <Panel className="mini-card" onClick={() => go('/tasks')}>
+            <Icon name="pen" />
+            <span className="mini-title">{a('myTasks')}</span>
+          </Panel>
+        )}
+        {!staff && (
           <Panel className="mini-card" onClick={() => go('/pricing')}>
             <Icon name="star" />
             <span className="mini-title">{a('pricing')}</span>
@@ -261,6 +267,12 @@ function ProfileView({ p }: { p: Profile }) {
           <Icon name="video" />
           <span className="mini-title">{a('codeLesson')}</span>
         </Panel>
+        {staff && (
+          <Panel className="mini-card" onClick={() => go('/studio')}>
+            <Icon name="pen" />
+            <span className="mini-title">{a('studio')}</span>
+          </Panel>
+        )}
         {staff && (
           <Panel className="mini-card" onClick={() => go('/users')}>
             <Icon name="person" />

@@ -48,7 +48,9 @@ export type Step =
   | (StepBase & { t: 'lines' })
   | (StepBase & { t: 'pick'; items: { q?: string; opts: string[]; a: number[] }[] })
   | (StepBase & { t: 'media'; kind: 'audio' | 'video'; src?: string })
-  | (StepBase & { t: 'homework'; items: L[] });
+  | (StepBase & { t: 'homework'; items: L[] })
+  // text or extra material made by a tutor: Arabic text, translation, picture, link
+  | (StepBase & { t: 'text'; ar?: string; tr?: L; img?: Img; link?: string; linkLabel?: string });
 
 export type LessonKind =
   | 'dialogue'
@@ -97,6 +99,8 @@ export interface UnitMeta {
 }
 export interface BookMeta {
   n: number;
+  custom?: boolean; // made by a tutor in the Tutor area
+  draft?: boolean; // not published yet: only tutors see it
   level: L;
   parts: { id: string; pagesAvailable: boolean }[];
 }

@@ -1,6 +1,9 @@
 // Users (admin) / Students (tutor): payment notices, access on/off, tutor requests and approval.
 import { useEffect, useState } from 'react';
-import { accessInfo, backend, DAY, useAccount, type Profile } from '../backend';
+import { accessInfo, backend, DAY, useAccount, type Assignment, type Profile } from '../backend';
+import type { Progress } from '../store';
+import { TaskCard } from '../components/Assign';
+import { loadIndex, useLoad } from '../content';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { RoleTag } from './Account';
@@ -90,6 +93,7 @@ export function Users() {
                   </p>
                 )}
                 {u.tutorRequest && u.role === 'student' && <p className="form-ok">{a('tutorPending')}</p>}
+                {u.role === 'student' && <StudentProgress uid={u.uid} />}
                 <div className="btn-row">
                   {u.role === 'student' && (
                     <>
@@ -125,5 +129,67 @@ export function Users() {
         </div>
       )}
     </Shell>
+  );
+}
+
+/** A student's progress and the homework given to them (ticks come from their own progress). */
+function StudentProgress({ uid }: { uid: string }) {
+  const a = useA();
+  const { t, lang } = useI18n();
+  const idx = useLoad(loadIndex, []);
+  const [open, setOpen] = useState(false);
+  const [p, setP] = useState<Partial<Progress> | null | undefined>(undefined);
+  const [tasks, setTasks] = useState<Assignment[] | null>(null);
+  const load = async () => {
+    const b = await backend();
+    const [pp, tt] = await Promise.all([b.progressOf(uid).catch(() => null), b.listAssignments(uid).catch(() => [])]);
+    setP(pp);
+    setTasks(tt.sort((x, y) => y.createdAt - x.createdAt));
+  };
+  useEffect(() => {
+    if (open) load();
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!open)
+    return (
+      <button className="btn small ghost" onClick={() => setOpen(true)}>
+        {a('progress')}
+      </button>
+    );
+  if (p === undefined) return <div className="loading" />;
+  const done = Object.keys(p?.done ?? {}).length;
+  const last = p?.last;
+  return (
+    <div className="st-progress stack">
+      <strong>{a('progress')}</strong>
+      {!p ? (
+        <span className="muted small">{a('noProgress')}</span>
+      ) : (
+        <span className="small">
+          {a('lessonsDone')}: <b>{done}</b>
+          {last && (
+            <>
+              {' · '}
+              {a('lastLesson')}: <a href={`#/lesson/${last.unit}/${last.lesson}`}>{(() => {
+                  const m = idx?.units.find((x) => x.id === last.unit);
+                  return m ? `${t('book')} ${m.book} · ${t('unit')} ${m.n} · ${t('lesson')} ${last.lesson}` : `${t('lesson')} ${last.lesson}`;
+                })()}</a>
+              {last.at ? ` · ${fmtDate(last.at, lang)}` : ''}
+            </>
+          )}
+        </span>
+      )}
+      {(tasks ?? []).map((x) => (
+        <TaskCard
+          key={x.id}
+          t={x}
+          showStudent
+          ticks={p?.hw?.[`${x.unit}/${x.lesson}`] ?? []}
+          onRemove={async () => {
+            await (await backend()).deleteAssignment(x.id);
+            load();
+          }}
+        />
+      ))}
+    </div>
   );
 }

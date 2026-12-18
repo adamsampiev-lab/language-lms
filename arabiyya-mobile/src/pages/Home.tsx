@@ -8,12 +8,20 @@ import { Icon } from '../components/ui';
 import { Eyebrow, Footer, Panel, Shell } from '../components/shell';
 import { KIND } from '../strings';
 import { imgUrl } from '../content';
+import { useAccount } from '../backend';
+import { useMyTasks } from './Tasks';
+import { useA } from '../acc-strings';
+import { taskState } from '../components/Assign';
 
 export function Home() {
   const { t, tx, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
   const prog = useProgress();
   const { mode, lessonLink } = useSettings();
+  const { user } = useAccount();
+  const a = useA();
+  const tasks = useMyTasks();
+  const openTasks = (tasks ?? []).filter((x) => !taskState(x, prog.hw[`${x.unit}/${x.lesson}`] ?? []).done).length;
   if (!idx) return <Shell>{<Skeleton />}</Shell>;
   const last = prog.last;
   const unit = idx.units.find((u) => u.id === (last?.unit ?? 'b1u01')) ?? idx.units[0];
@@ -71,6 +79,7 @@ export function Home() {
                 {t('book')} {b.n}
               </span>
               <span className="muted">{tx(b.level)}</span>
+              {b.draft && <span className="st-tag">{t('draft')}</span>}
               {total > 0 && (
                 <span className="meter" aria-label={`${done}/${total}`}>
                   <span style={{ width: `${Math.max(4, (done / total) * 100)}%` }} />
@@ -92,6 +101,37 @@ export function Home() {
         })}
       </div>
 
+      {user && user.role === 'student' && (tasks?.length ?? 0) > 0 && (
+        <Panel className="feature" onClick={() => go('/tasks')}>
+          <span className="feature-icon">
+            <Icon name="pen" />
+          </span>
+          <span className="feature-t">
+            <span className="feature-title">
+              {a('myTasks')}
+              {openTasks > 0 && <span className="count-badge">{openTasks}</span>}
+            </span>
+            <span className="muted">{a('myTasksText')}</span>
+          </span>
+          <span className="accent flip">
+            <Icon name="arrow" />
+          </span>
+        </Panel>
+      )}
+      {user && user.role !== 'student' && (
+        <Panel className="feature" onClick={() => go('/studio')}>
+          <span className="feature-icon">
+            <Icon name="pen" />
+          </span>
+          <span className="feature-t">
+            <span className="feature-title">{t('studio')}</span>
+            <span className="muted">{t('studioCardText')}</span>
+          </span>
+          <span className="accent flip">
+            <Icon name="arrow" />
+          </span>
+        </Panel>
+      )}
       <Panel className="feature" onClick={() => go('/words')}>
         <span className="feature-icon">
           <Icon name="openbook" />
@@ -103,7 +143,7 @@ export function Home() {
         <span className="accent flip">
           <Icon name="arrow" />
         </span>
-        <LevelChips books={idx.books.map((b) => b.n)} label={t('book')} onPick={(n) => (sessionStorage.setItem('wunit', 'b' + n), go('/words'))} />
+        <LevelChips books={idx.books.filter((b) => !b.custom).map((b) => b.n)} label={t('book')} onPick={(n) => (sessionStorage.setItem('wunit', 'b' + n), go('/words'))} />
       </Panel>
       <Panel className="feature" onClick={() => go('/grammar')}>
         <span className="feature-icon">
@@ -116,7 +156,7 @@ export function Home() {
         <span className="accent flip">
           <Icon name="arrow" />
         </span>
-        <LevelChips books={idx.books.map((b) => b.n)} label={t('book')} onPick={(n) => (sessionStorage.setItem('gbook', String(n)), go('/grammar'))} />
+        <LevelChips books={idx.books.filter((b) => !b.custom).map((b) => b.n)} label={t('book')} onPick={(n) => (sessionStorage.setItem('gbook', String(n)), go('/grammar'))} />
       </Panel>
       <Panel className="feature" onClick={() => go('/forms')}>
         <span className="feature-icon">
@@ -129,7 +169,7 @@ export function Home() {
         <span className="accent flip">
           <Icon name="arrow" />
         </span>
-        <LevelChips books={idx.books.map((b) => b.n)} label={t('book')} onPick={() => go('/forms')} />
+        <LevelChips books={idx.books.filter((b) => !b.custom).map((b) => b.n)} label={t('book')} onPick={() => go('/forms')} />
       </Panel>
       <Panel className="feature board-feature" onClick={() => openBoard('free', t('boardFree'))}>
         <span className="feature-icon">

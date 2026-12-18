@@ -19,6 +19,8 @@ const Pricing = lazy(() => import('./pages/Pricing').then((m) => ({ default: m.P
 const Users = lazy(() => import('./pages/Users').then((m) => ({ default: m.Users })));
 const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })));
 const Join = lazy(() => import('./pages/Join').then((m) => ({ default: m.Join })));
+const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Studio })));
+const Tasks = lazy(() => import('./pages/Tasks').then((m) => ({ default: m.Tasks })));
 const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })));
 
 export function App() {
@@ -51,6 +53,8 @@ function Routes() {
   if (r === 'pricing') return <Pricing />;
   if (r === 'users') return <Users />;
   if (r === 'terms') return <Terms />;
+  if (r === 'studio') return <Studio parts={parts.slice(1)} />;
+  if (r === 'tasks') return <Tasks />;
   if (r === 'join') return <Join code={a ?? ''} />;
   return <Home />;
 }

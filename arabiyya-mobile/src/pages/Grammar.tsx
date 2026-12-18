@@ -39,7 +39,7 @@ export function Grammar() {
       <h1 className="display page-title">{t('grammar')}</h1>
       <div className="book-switch">
         <PillToggle
-          options={idx.books.map((b) => [b.n, `${t('book')} ${b.n}`])}
+          options={idx.books.filter((b) => !b.custom).map((b) => [b.n, `${t('book')} ${b.n}`])}
           value={book}
           onChange={(v) => (setBook(v), sessionStorage.setItem('gbook', String(v)))}
         />

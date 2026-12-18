@@ -18,6 +18,9 @@ import {
   getDoc,
   getDocs,
   getFirestore,
+  addDoc,
+  query,
+  where,
   onSnapshot,
   serverTimestamp,
   setDoc,
@@ -25,8 +28,9 @@ import {
   updateDoc,
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
-import type { Impl, LiveDoc, Profile, Role, TutorCard } from './backend';
+import type { Assignment, Impl, LiveDoc, Profile, Role, TutorCard } from './backend';
 import type { Progress } from './store';
+import type { CLevel } from './custom';
 
 const ms = (v: unknown) => (v instanceof Timestamp ? v.toMillis() : typeof v === 'number' ? v : null);
 
@@ -155,11 +159,64 @@ export function create(): Impl {
     async loadProgress() {
       const u = auth.currentUser;
       if (!u) return null;
-      const s = await getDoc(doc(db, 'progress', u.uid));
+      return this.progressOf(u.uid);
+    },
+    async progressOf(uid) {
+      const s = await getDoc(doc(db, 'progress', uid));
       if (!s.exists()) return null;
       const d = s.data();
       const dec = <T,>(m: unknown) => Object.fromEntries(Object.entries((m ?? {}) as Record<string, T>).map(([k, v]) => [k.replace('~', '/'), v]));
       return { done: dec<true>(d.done), steps: dec<number>(d.steps), hw: dec<number[]>(d.hw), last: d.last ?? undefined } as Partial<Progress>;
+    },
+    async listLevels(all) {
+      const q = all ? collection(db, 'clevels') : query(collection(db, 'clevels'), where('published', '==', true));
+      const r = await getDocs(q);
+      return r.docs.map((d) => {
+        const x = d.data();
+        let units = [];
+        try {
+          units = JSON.parse(String(x.data ?? '[]'));
+        } catch {
+          /* broken level: show it empty */
+        }
+        return { id: d.id, ownerUid: String(x.ownerUid ?? ''), ownerName: String(x.ownerName ?? ''), title: String(x.title ?? ''), sub: String(x.sub ?? ''), published: !!x.published, order: Number(x.order ?? 0), units } as CLevel;
+      });
+    },
+    async saveLevel(lv) {
+      const body = { ownerUid: lv.ownerUid, ownerName: lv.ownerName, title: lv.title, sub: lv.sub, published: lv.published, order: lv.order, data: JSON.stringify(lv.units), updatedAt: serverTimestamp() };
+      if (lv.id) {
+        await setDoc(doc(db, 'clevels', lv.id), body);
+        return lv.id;
+      }
+      return (await addDoc(collection(db, 'clevels'), body)).id;
+    },
+    async deleteLevel(id) {
+      await deleteDoc(doc(db, 'clevels', id));
+    },
+    async saveImage(data) {
+      const r = await addDoc(collection(db, 'cimages'), { ownerUid: auth.currentUser!.uid, data });
+      return 'cimg:' + r.id;
+    },
+    async getImage(id) {
+      try {
+        const s = await getDoc(doc(db, 'cimages', id));
+        return s.exists() ? String(s.data().data) : null;
+      } catch {
+        return null;
+      }
+    },
+    async createAssignment(a) {
+      await addDoc(collection(db, 'assignments'), { ...a, due: a.due ? Timestamp.fromMillis(a.due) : null, createdAt: serverTimestamp() });
+    },
+    async listAssignments(studentUid) {
+      const r = await getDocs(query(collection(db, 'assignments'), where('studentUid', '==', studentUid)));
+      return r.docs.map((d) => {
+        const x = d.data();
+        return { ...(x as Assignment), id: d.id, due: ms(x.due), createdAt: ms(x.createdAt) ?? Date.now() };
+      });
+    },
+    async deleteAssignment(id) {
+      await deleteDoc(doc(db, 'assignments', id));
     },
     async saveProgress(p) {
       const u = auth.currentUser;

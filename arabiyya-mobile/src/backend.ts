@@ -10,6 +10,8 @@ import { useSyncExternalStore } from 'react';
 import { USES_FIREBASE } from './firebase-config';
 import { PRICING, TUTOR } from './config';
 import type { Progress } from './store';
+import type { CLevel } from './custom';
+import type { L } from './types';
 
 export type Role = 'student' | 'tutor' | 'admin';
 export interface Profile {
@@ -29,6 +31,23 @@ export interface TutorCard {
   telegram: string; // user name, without @
   whatsapp: string; // phone, digits only
   email: string;
+}
+/** Homework a tutor gave one student: a lesson's homework step, with a due date. The ticks are the
+ *  student's own homework ticks (progress.hw), so the tutor sees them without anything being sent. */
+export interface Assignment {
+  id: string;
+  tutorUid: string;
+  tutorName: string;
+  studentUid: string;
+  studentName: string;
+  unit: string;
+  lesson: number;
+  step: number; // the homework step in that lesson
+  title: string; // "Level 1 · Unit 2 · Lesson 3"
+  items: L[]; // the tasks, copied so "My homework" shows them without loading the lesson
+  due: number | null; // ms, end of the due day
+  note: string;
+  createdAt: number;
 }
 export interface LiveDoc {
   code: string;
@@ -59,6 +78,17 @@ export interface Impl {
   setMyTutor(tutorUid: string): Promise<void>; // the signed-in student's tutor
   loadProgress(): Promise<Partial<Progress> | null>; // the signed-in user's progress on the server
   saveProgress(p: Progress): Promise<void>;
+  // Tutor area: levels made by tutors (students get published ones only) and their pictures
+  listLevels(all: boolean): Promise<CLevel[]>;
+  saveLevel(lv: CLevel): Promise<string>; // returns the id (new level: lv.id === '')
+  deleteLevel(id: string): Promise<void>;
+  saveImage(dataUrl: string): Promise<string>; // returns "cimg:<id>"
+  getImage(id: string): Promise<string | null>; // data URL
+  // Homework given to a student
+  createAssignment(a: Omit<Assignment, 'id' | 'createdAt'>): Promise<void>;
+  listAssignments(studentUid: string): Promise<Assignment[]>;
+  deleteAssignment(id: string): Promise<void>;
+  progressOf(uid: string): Promise<Partial<Progress> | null>; // tutors: a student's progress
 }
 
 // ---- account state -------------------------------------------------------------------------
@@ -86,6 +116,18 @@ const sub = (l: () => void) => {
   return () => subs.delete(l);
 };
 export const useAccount = () => useSyncExternalStore(sub, () => acc);
+/** The account once it is known (null = signed out). */
+export const accountReady = () =>
+  new Promise<Profile | null>((res) => {
+    if (acc.ready) return res(acc.user);
+    const l = () => {
+      if (!acc.ready) return;
+      subs.delete(l);
+      res(acc.user);
+    };
+    subs.add(l);
+    backend();
+  });
 /** Account changes outside React (progress sync). */
 export function onAccount(f: (p: Profile | null) => void) {
   const l = () => f(acc.user);

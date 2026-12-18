@@ -2,9 +2,11 @@
 // and "Continue" are kept in the account (progress/{uid}) as well as on the device. On sign-in and
 // whenever the app comes back to the screen, the two are merged; changes are sent ~1.5 s later.
 import { backend, onAccount } from './backend';
+import { refreshCustom } from './content';
 import { getProgress, mergeProgress, replaceProgress, subscribeStore } from './store';
 
 let uid: string | null = null;
+let seen = '';
 let sent = '';
 let timer: ReturnType<typeof setTimeout> | undefined;
 const snap = () => JSON.stringify(getProgress());
@@ -43,6 +45,11 @@ async function pull(force = false) {
 export function startSync() {
   onAccount((p) => {
     const next = p?.uid ?? null;
+    const key = `${next}:${p?.role ?? ''}`;
+    if (key !== seen) {
+      if (seen) refreshCustom();
+      seen = key;
+    }
     if (next === uid) return;
     uid = next;
     sent = '';

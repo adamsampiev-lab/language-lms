@@ -1,7 +1,8 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
-import type { Impl, LiveDoc, Profile, TutorCard } from './backend';
+import type { Assignment, Impl, LiveDoc, Profile, TutorCard } from './backend';
 import type { Progress } from './store';
+import type { CLevel } from './custom';
 
 interface DB {
   users: Record<string, Profile & { password: string }>;
@@ -10,14 +11,17 @@ interface DB {
   live: Record<string, LiveDoc>;
   cards: Record<string, TutorCard>;
   progress: Record<string, Progress>;
+  levels: Record<string, CLevel>;
+  images: Record<string, string>;
+  assignments: Record<string, Assignment>;
   me: string | null;
 }
 const KEY = 'yusr.demo';
 const read = (): DB => {
   try {
-    return { users: {}, admins: [], tutors: [], live: {}, cards: {}, progress: {}, me: null, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+    return { users: {}, admins: [], tutors: [], live: {}, cards: {}, progress: {}, levels: {}, images: {}, assignments: {}, me: null, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
   } catch {
-    return { users: {}, admins: [], tutors: [], live: {}, cards: {}, progress: {}, me: null };
+    return { users: {}, admins: [], tutors: [], live: {}, cards: {}, progress: {}, levels: {}, images: {}, assignments: {}, me: null };
   }
 };
 const write = (db: DB) => localStorage.setItem(KEY, JSON.stringify(db));
@@ -153,6 +157,48 @@ export function create(): Impl {
     async loadProgress() {
       const uid = me();
       return uid ? (read().progress[uid] ?? null) : null;
+    },
+    async listLevels(all) {
+      return Object.values(read().levels).filter((l) => all || l.published);
+    },
+    async saveLevel(lv) {
+      const db = read();
+      const id = lv.id || 'L' + Math.random().toString(36).slice(2, 10);
+      db.levels[id] = { ...lv, id };
+      write(db);
+      return id;
+    },
+    async deleteLevel(id) {
+      const db = read();
+      delete db.levels[id];
+      write(db);
+    },
+    async saveImage(data) {
+      const db = read();
+      const id = 'i' + Math.random().toString(36).slice(2, 10);
+      db.images[id] = data;
+      write(db);
+      return 'cimg:' + id;
+    },
+    async getImage(id) {
+      return read().images[id] ?? null;
+    },
+    async createAssignment(a) {
+      const db = read();
+      const id = 'a' + Math.random().toString(36).slice(2, 10);
+      db.assignments[id] = { ...a, id, createdAt: Date.now() };
+      write(db);
+    },
+    async listAssignments(studentUid) {
+      return Object.values(read().assignments).filter((a) => a.studentUid === studentUid);
+    },
+    async deleteAssignment(id) {
+      const db = read();
+      delete db.assignments[id];
+      write(db);
+    },
+    async progressOf(uid) {
+      return read().progress[uid] ?? null;
     },
     async saveProgress(p) {
       const uid = me();

@@ -1,0 +1,921 @@
+// Tutor area (/studio): tutors and the admin make their own levels, units, lessons and blocks with
+// simple forms, no code. Blocks are the app's own step types, so lessons look like the built-in ones.
+//   /studio                    levels
+//   /studio/<level>            the level: units and their lessons
+//   /studio/<level>/<unit>/<lesson>   the lesson: its blocks
+// Saving is automatic (a moment after each change). Pictures are made smaller in the browser
+// (at most 100 KB) and stored separately.
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { backend, useAccount, type Profile } from '../backend';
+import { refreshCustom } from '../content';
+import { newKey, shownLessons, unitId, type CLesson, type CLevel, type CUnit } from '../custom';
+import { useI18n } from '../i18n';
+import { go } from '../router';
+import { KIND } from '../strings';
+import type { L, LessonKind, Step } from '../types';
+import { Icon, Pic } from '../components/ui';
+import { Crumbs, Eyebrow, Panel, Shell } from '../components/shell';
+
+// ---------------------------------------------------------------------------------------------
+// Texts (ru / en; the Arabic interface shows English here)
+const S = {
+  studio: { ru: 'Кабинет репетитора', en: 'Tutor area' },
+  intro: {
+    ru: 'Создавайте свои уровни, юниты и уроки. Всё через простые формы: выберите блок, вставьте арабский текст и перевод. Сохраняется само.',
+    en: 'Make your own levels, units and lessons with simple forms: pick a block, paste the Arabic and the translation. Everything saves by itself.',
+  },
+  onlyTutors: { ru: 'Кабинет доступен репетиторам и администратору.', en: 'The tutor area is for tutors and the admin.' },
+  toAccount: { ru: 'Войти', en: 'Sign in' },
+  newLevel: { ru: 'Новый уровень', en: 'New level' },
+  noLevels: { ru: 'Своих уровней пока нет.', en: 'No levels of your own yet.' },
+  levelTitle: { ru: 'Название уровня', en: 'Level name' },
+  levelSub: { ru: 'Коротко о нём (необязательно)', en: 'Short description (optional)' },
+  published: { ru: 'Показывать ученикам', en: 'Show to students' },
+  publishedOn: { ru: 'Опубликован', en: 'Published' },
+  draft: { ru: 'Черновик', en: 'Draft' },
+  draftHint: { ru: 'Черновик видят только репетиторы.', en: 'Only tutors see a draft.' },
+  author: { ru: 'Автор', en: 'Author' },
+  readOnly: { ru: 'Это уровень другого репетитора: можно смотреть, менять нельзя.', en: "Another tutor's level: you can look, not change it." },
+  unit: { ru: 'Юнит', en: 'Unit' },
+  lesson: { ru: 'Урок', en: 'Lesson' },
+  units: { ru: 'юнитов', en: 'units' },
+  addUnit: { ru: 'Добавить юнит', en: 'Add a unit' },
+  addLesson: { ru: 'Добавить урок', en: 'Add a lesson' },
+  titleAr: { ru: 'Название по-арабски (необязательно)', en: 'Arabic title (optional)' },
+  titleTr: { ru: 'Название (перевод)', en: 'Title (translation)' },
+  kind: { ru: 'Тип урока', en: 'Lesson type' },
+  blocks: { ru: 'блоков', en: 'blocks' },
+  emptyLesson: { ru: 'Пустой урок ученики не увидят.', en: 'Students do not see an empty lesson.' },
+  addBlock: { ru: 'Добавить блок', en: 'Add a block' },
+  whichBlock: { ru: 'Какой блок добавить?', en: 'Which block?' },
+  preview: { ru: 'Посмотреть как ученик', en: 'See it as a student' },
+  saving: { ru: 'Сохраняю…', en: 'Saving…' },
+  saved: { ru: 'Сохранено', en: 'Saved' },
+  saveErr: { ru: 'Не сохранилось. Проверьте интернет.', en: 'Not saved. Check the connection.' },
+  del: { ru: 'Удалить', en: 'Delete' },
+  sure: { ru: 'Точно удалить?', en: 'Delete for sure?' },
+  up: { ru: 'Выше', en: 'Up' },
+  down: { ru: 'Ниже', en: 'Down' },
+  taskAr: { ru: 'Задание по-арабски (необязательно)', en: 'Task in Arabic (optional)' },
+  taskTr: { ru: 'Задание (перевод)', en: 'Task (translation)' },
+  arabic: { ru: 'Арабский', en: 'Arabic' },
+  translation: { ru: 'Перевод', en: 'Translation' },
+  who: { ru: 'Кто говорит', en: 'Speaker' },
+  addRow: { ru: 'Добавить строку', en: 'Add a row' },
+  paste: { ru: 'Вставить списком', en: 'Paste a list' },
+  pasteAdd: { ru: 'Добавить из списка', en: 'Add from the list' },
+  pasteWords: { ru: 'Одна строка = одно слово: арабский = перевод', en: 'One line per word: Arabic = translation' },
+  pasteDialogue: { ru: 'Одна строка = одна реплика: Имя: арабский = перевод', en: 'One line per line: Name: Arabic = translation' },
+  pasteTasks: { ru: 'Одна строка = одно задание', en: 'One line per task' },
+  question: { ru: 'Вопрос', en: 'Question' },
+  addQuestion: { ru: 'Добавить вопрос', en: 'Add a question' },
+  options: { ru: 'Варианты ответа (отметьте правильный)', en: 'Answers (mark the right one)' },
+  addOption: { ru: 'Добавить вариант', en: 'Add an answer' },
+  right: { ru: 'Правильный', en: 'Right' },
+  tasks: { ru: 'Задания', en: 'Tasks' },
+  link: { ru: 'Ссылка (необязательно): видео, документ, Google Диск…', en: 'Link (optional): video, document, Google Drive…' },
+  linkLabel: { ru: 'Текст на кнопке ссылки', en: 'Link button text' },
+  textAr: { ru: 'Текст по-арабски', en: 'Arabic text' },
+  textTr: { ru: 'Перевод текста', en: 'Translation of the text' },
+  picture: { ru: 'Картинка', en: 'Picture' },
+  picNote: {
+    ru: 'Картинка: JPG, PNG или WebP, не больше 100 КБ. Если файл больше, приложение само уменьшит его.',
+    en: 'Picture: JPG, PNG or WebP, up to 100 KB. Bigger files are made smaller automatically.',
+  },
+  picBig: { ru: 'Не получилось уменьшить картинку до 100 КБ. Возьмите другую.', en: "Couldn't make the picture smaller than 100 KB. Try another one." },
+  orPicture: { ru: 'или картинка', en: 'or a picture' },
+  pairsNote: { ru: 'Нужно минимум 2 пары. Справа перевод или картинка.', en: 'At least 2 pairs. On the right: a translation or a picture.' },
+  hidden: { ru: 'Пока не заполнено: ученик этот блок не увидит.', en: 'Not filled in yet: students will not see this block.' },
+};
+type SK = keyof typeof S;
+function useS() {
+  const { lang } = useI18n();
+  return (k: SK) => S[k][lang === 'ru' ? 'ru' : 'en'];
+}
+
+// Blocks the tutor can add
+type BlockType = 'text' | 'vocab' | 'dialogue' | 'match' | 'choice' | 'homework' | 'material';
+const BLOCKS: { id: BlockType; icon: string; ru: [string, string]; en: [string, string] }[] = [
+  { id: 'text', icon: 'page', ru: ['Текст', 'Арабский текст с переводом и картинкой'], en: ['Text', 'Arabic text with a translation and a picture'] },
+  { id: 'vocab', icon: 'cards', ru: ['Слова', 'Карточки: слово, перевод, картинка'], en: ['Words', 'Cards: word, translation, picture'] },
+  { id: 'dialogue', icon: 'chat', ru: ['Диалог', 'Реплики с переводом и озвучкой'], en: ['Dialogue', 'Lines with translation and audio'] },
+  { id: 'match', icon: 'grid', ru: ['Пары', 'Соединить слово с переводом или картинкой'], en: ['Pairs', 'Match a word with its translation or picture'] },
+  { id: 'choice', icon: 'checkcircle', ru: ['Вопрос с вариантами', 'Выбрать правильный ответ'], en: ['Multiple choice', 'Pick the right answer'] },
+  { id: 'homework', icon: 'pen', ru: ['Домашнее задание', 'Список заданий с галочками'], en: ['Homework', 'Tasks to tick off'] },
+  { id: 'material', icon: 'link', ru: ['Доп. материал', 'Ссылка на видео, файл или сайт с пояснением'], en: ['Extra material', 'A link to a video, file or site, with a note'] },
+];
+const both = (s: string): L => ({ ru: s, en: s });
+function newStep(t: BlockType, lang: string): Step {
+  const b = BLOCKS.find((x) => x.id === t)!;
+  const title = { ar: '', ...both(lang === 'ru' ? b.ru[0] : b.en[0]) };
+  switch (t) {
+    case 'text':
+      return { t: 'text', title, ar: '', tr: both('') };
+    case 'material':
+      return { t: 'text', title, ar: '', tr: both(''), link: '', linkLabel: '' };
+    case 'vocab':
+      return { t: 'vocab', title: { ar: 'مُفْرَدات', ...both(title.ru!) }, items: [{ ar: '', tr: both('') }] };
+    case 'dialogue':
+      return { t: 'dialogue', title: { ar: 'حِوار', ...both(title.ru!) }, lines: [{ s: '', ar: '', tr: both('') }] };
+    case 'match':
+      return { t: 'match', title: { ar: 'صِلْ', ...both(lang === 'ru' ? 'Соедините пары' : 'Match the pairs') }, pairs: [{ ar: '', bt: both('') }, { ar: '', bt: both('') }] };
+    case 'choice':
+      return { t: 'choice', title: { ar: 'اِخْتَرِ الْجَوابَ الصَّحيحَ', ...both(lang === 'ru' ? 'Выберите правильный ответ' : 'Choose the right answer') }, items: [{ q: '', opts: [{ ar: '' }, { ar: '' }], a: 0 }] };
+    case 'homework':
+      return { t: 'homework', title: { ar: 'الواجِب', ...both(title.ru!) }, items: [both('')] };
+  }
+}
+const blockOf = (st: Step): BlockType => (st.t === 'text' ? (st.link !== undefined ? 'material' : 'text') : (st.t as BlockType));
+
+// ---------------------------------------------------------------------------------------------
+// Levels, kept here while the tutor works; each change is saved a moment later
+interface St {
+  levels: CLevel[] | null;
+  status: '' | 'saving' | 'saved' | 'err';
+}
+let st: St = { levels: null, status: '' };
+const subs = new Set<() => void>();
+const setSt = (x: Partial<St>) => {
+  st = { ...st, ...x };
+  subs.forEach((l) => l());
+};
+const useSt = () =>
+  useSyncExternalStore(
+    (l) => (subs.add(l), () => subs.delete(l)),
+    () => st,
+  );
+const timers = new Map<string, ReturnType<typeof setTimeout>>();
+async function saveNow(id: string) {
+  clearTimeout(timers.get(id));
+  timers.delete(id);
+  const lv = st.levels?.find((l) => l.id === id);
+  if (!lv) return;
+  setSt({ status: 'saving' });
+  try {
+    await (await backend()).saveLevel(lv);
+    refreshCustom();
+    setSt({ status: timers.size ? 'saving' : 'saved' });
+  } catch {
+    setSt({ status: 'err' });
+  }
+}
+const flush = () => Promise.all([...timers.keys()].map(saveNow));
+function edit(id: string, f: (lv: CLevel) => void) {
+  if (!st.levels) return;
+  setSt({
+    levels: st.levels.map((l) => {
+      if (l.id !== id) return l;
+      const c = structuredClone(l);
+      f(c);
+      return c;
+    }),
+    status: 'saving',
+  });
+  clearTimeout(timers.get(id));
+  timers.set(
+    id,
+    setTimeout(() => saveNow(id), 900),
+  );
+}
+async function loadLevels() {
+  try {
+    setSt({ levels: await (await backend()).listLevels(true) });
+  } catch {
+    setSt({ levels: [], status: 'err' });
+  }
+}
+window.addEventListener('beforeunload', () => void flush());
+const move = <T,>(a: T[], i: number, d: number) => {
+  const j = i + d;
+  if (j < 0 || j >= a.length) return;
+  [a[i], a[j]] = [a[j], a[i]];
+};
+const canEdit = (u: Profile, lv: CLevel) => u.role === 'admin' || lv.ownerUid === u.uid;
+
+// ---------------------------------------------------------------------------------------------
+export function Studio({ parts }: { parts: string[] }) {
+  const s = useS();
+  const { t } = useI18n();
+  const { ready, user } = useAccount();
+  const { levels } = useSt();
+  useEffect(() => {
+    if (user && user.role !== 'student') loadLevels();
+  }, [user?.uid, user?.role]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => void flush(), [parts.join('/')]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!ready) return <Shell>{null}</Shell>;
+  if (!user || user.role === 'student')
+    return (
+      <Shell>
+        <Crumbs items={[[t('home'), '/'], [s('studio')]]} />
+        <h1 className="display page-title">{s('studio')}</h1>
+        <Panel>
+          <p>{s('onlyTutors')}</p>
+          {!user && (
+            <button className="btn" onClick={() => (sessionStorage.setItem('afterAuth', '/studio'), go('/account'))}>
+              {s('toAccount')}
+            </button>
+          )}
+        </Panel>
+      </Shell>
+    );
+  if (!levels) return <Shell>{<div className="loading" />}</Shell>;
+  const [lid, ukey, lkey] = parts;
+  const lv = lid ? levels.find((l) => l.id === lid) : undefined;
+  if (lid && !lv) return <LevelList user={user} levels={levels} />;
+  if (lv && ukey && lkey) {
+    const u = lv.units.find((x) => x.key === ukey);
+    const l = u?.lessons.find((x) => x.key === lkey);
+    if (u && l) return <LessonEditor lv={lv} u={u} l={l} ro={!canEdit(user, lv)} />;
+  }
+  if (lv) return <LevelEditor lv={lv} ro={!canEdit(user, lv)} />;
+  return <LevelList user={user} levels={levels} />;
+}
+
+function SaveState() {
+  const s = useS();
+  const { status } = useSt();
+  if (!status) return null;
+  return (
+    <span className={`save-state ${status}`}>
+      {status === 'saved' && <Icon name="check" />}
+      {s(status === 'saving' ? 'saving' : status === 'saved' ? 'saved' : 'saveErr')}
+    </span>
+  );
+}
+
+function LevelList({ user, levels }: { user: Profile; levels: CLevel[] }) {
+  const s = useS();
+  const { t } = useI18n();
+  const [busy, setBusy] = useState(false);
+  const create = async () => {
+    setBusy(true);
+    try {
+      const lv: CLevel = { id: '', ownerUid: user.uid, ownerName: user.name, title: s('newLevel'), sub: '', published: false, order: Date.now(), units: [] };
+      const id = await (await backend()).saveLevel(lv);
+      setSt({ levels: [...(st.levels ?? []), { ...lv, id }] });
+      refreshCustom();
+      go(`/studio/${id}`);
+    } catch {
+      setSt({ status: 'err' });
+    } finally {
+      setBusy(false);
+    }
+  };
+  const sorted = [...levels].sort((a, b) => a.order - b.order);
+  return (
+    <Shell>
+      <Crumbs items={[[t('home'), '/'], [s('studio')]]} />
+      <h1 className="display page-title">{s('studio')}</h1>
+      <p className="muted">{s('intro')}</p>
+      <button className="btn block" onClick={create} disabled={busy}>
+        + {s('newLevel')}
+      </button>
+      <div className="cards-col studio-list">
+        {sorted.length === 0 && <p className="muted">{s('noLevels')}</p>}
+        {sorted.map((lv) => (
+          <Panel key={lv.id} className="unit-card" onClick={() => go(`/studio/${lv.id}`)}>
+            <Eyebrow>
+              <span className={`st-tag ${lv.published ? 'on' : ''}`}>{s(lv.published ? 'publishedOn' : 'draft')}</span>
+              {lv.ownerUid !== user.uid && ` · ${s('author')}: ${lv.ownerName}`}
+            </Eyebrow>
+            <span className="studio-title">{lv.title}</span>
+            {lv.sub && <span className="card-sub">{lv.sub}</span>}
+            <span className="card-go">
+              {lv.units.length} {s('units')} <Icon name="arrow" />
+            </span>
+          </Panel>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+function Fld({ label, value, onChange, ar, area, ro, placeholder }: { label: string; value: string; onChange: (v: string) => void; ar?: boolean; area?: boolean; ro?: boolean; placeholder?: string }) {
+  const props = {
+    value,
+    readOnly: ro,
+    placeholder,
+    dir: ar ? 'rtl' : 'auto',
+    lang: ar ? 'ar' : undefined,
+    className: ar ? 'ar-input' : '',
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(e.target.value),
+  };
+  return (
+    <label className="fld">
+      <span>{label}</span>
+      {area ? <textarea rows={ar ? 4 : 3} {...props} /> : <input {...props} />}
+    </label>
+  );
+}
+
+function RowTools({ i, n, onMove, onDel, ro }: { i: number; n: number; onMove: (d: number) => void; onDel: () => void; ro?: boolean }) {
+  const s = useS();
+  const [sure, setSure] = useState(false);
+  if (ro) return null;
+  return (
+    <span className="row-tools">
+      <button className="icon-btn" disabled={i === 0} onClick={() => onMove(-1)} title={s('up')} aria-label={s('up')}>
+        <span className="rot-up">
+          <Icon name="arrow" />
+        </span>
+      </button>
+      <button className="icon-btn" disabled={i === n - 1} onClick={() => onMove(1)} title={s('down')} aria-label={s('down')}>
+        <span className="rot-down">
+          <Icon name="arrow" />
+        </span>
+      </button>
+      {sure ? (
+        <button className="btn small danger" onClick={onDel} onBlur={() => setSure(false)} autoFocus>
+          {s('sure')}
+        </button>
+      ) : (
+        <button className="icon-btn" onClick={() => setSure(true)} title={s('del')} aria-label={s('del')}>
+          <Icon name="trash" />
+        </button>
+      )}
+    </span>
+  );
+}
+
+function LevelEditor({ lv, ro }: { lv: CLevel; ro: boolean }) {
+  const s = useS();
+  const { t, lang } = useI18n();
+  const [sure, setSure] = useState(false);
+  const e = (f: (x: CLevel) => void) => !ro && edit(lv.id, f);
+  const remove = async () => {
+    await (await backend()).deleteLevel(lv.id);
+    setSt({ levels: (st.levels ?? []).filter((l) => l.id !== lv.id) });
+    refreshCustom();
+    go('/studio', true);
+  };
+  return (
+    <Shell>
+      <Crumbs items={[[s('studio'), '/studio'], [lv.title]]} />
+      <div className="studio-head">
+        <h1 className="display page-title">{lv.title || s('newLevel')}</h1>
+        <SaveState />
+      </div>
+      {ro && <p className="form-ok">{s('readOnly')}</p>}
+      <Panel className="stack">
+        <Fld label={s('levelTitle')} value={lv.title} ro={ro} onChange={(v) => e((x) => void (x.title = v))} />
+        <Fld label={s('levelSub')} value={lv.sub} ro={ro} onChange={(v) => e((x) => void (x.sub = v))} />
+        <label className="chk">
+          <input type="checkbox" checked={lv.published} disabled={ro} onChange={(ev) => e((x) => void (x.published = ev.target.checked))} />
+          <span>
+            {s('published')}
+            {!lv.published && <small className="muted"> · {s('draftHint')}</small>}
+          </span>
+        </label>
+      </Panel>
+
+      {lv.units.map((u, k) => (
+        <Panel key={u.key} className="stack studio-unit">
+          <div className="studio-row">
+            <Eyebrow>
+              {s('unit')} {k + 1}
+            </Eyebrow>
+            <RowTools i={k} n={lv.units.length} ro={ro} onMove={(d) => e((x) => move(x.units, k, d))} onDel={() => e((x) => void x.units.splice(k, 1))} />
+          </div>
+          <Fld label={s('titleTr')} value={u.title} ro={ro} onChange={(v) => e((x) => void (x.units[k].title = v))} />
+          <Fld label={s('titleAr')} value={u.ar} ar ro={ro} onChange={(v) => e((x) => void (x.units[k].ar = v))} />
+          <ol className="studio-lessons">
+            {u.lessons.map((l, j) => (
+              <li key={l.key} className="studio-lesson">
+                <button className="studio-lesson-go" onClick={() => go(`/studio/${lv.id}/${u.key}/${l.key}`)}>
+                  <span className="sl-n">{j + 1}</span>
+                  <span className="sl-t">
+                    <strong>{l.title || `${s('lesson')} ${j + 1}`}</strong>
+                    <small className="muted">
+                      {KIND[l.kind][lang]} · {l.steps.length} {s('blocks')}
+                    </small>
+                  </span>
+                  <Icon name="pen" />
+                </button>
+                <RowTools i={j} n={u.lessons.length} ro={ro} onMove={(d) => e((x) => move(x.units[k].lessons, j, d))} onDel={() => e((x) => void x.units[k].lessons.splice(j, 1))} />
+              </li>
+            ))}
+          </ol>
+          {!ro && (
+            <button
+              className="btn ghost"
+              onClick={() => {
+                const key = newKey();
+                e((x) => void x.units[k].lessons.push({ key, ar: '', title: `${s('lesson')} ${u.lessons.length + 1}`, kind: 'vocab', steps: [] }));
+                go(`/studio/${lv.id}/${u.key}/${key}`);
+              }}
+            >
+              + {s('addLesson')}
+            </button>
+          )}
+        </Panel>
+      ))}
+      {!ro && (
+        <button className="btn block" onClick={() => e((x) => void x.units.push({ key: newKey(), ar: '', title: `${s('unit')} ${x.units.length + 1}`, lessons: [] }))}>
+          + {s('addUnit')}
+        </button>
+      )}
+      {!ro && (
+        <div className="studio-danger">
+          {sure ? (
+            <button className="btn danger" onClick={remove}>
+              {s('sure')}
+            </button>
+          ) : (
+            <button className="btn text" onClick={() => setSure(true)}>
+              <Icon name="trash" /> {s('del')}: {lv.title}
+            </button>
+          )}
+        </div>
+      )}
+      <p className="muted small">
+        {t('home')} → {s('studio')}
+      </p>
+    </Shell>
+  );
+}
+
+function LessonEditor({ lv, u, l, ro }: { lv: CLevel; u: CUnit; l: CLesson; ro: boolean }) {
+  const s = useS();
+  const { lang } = useI18n();
+  const [picking, setPicking] = useState(false);
+  const uk = lv.units.indexOf(u);
+  const lk = u.lessons.indexOf(l);
+  const e = (f: (x: CLesson) => void) => !ro && edit(lv.id, (x) => f(x.units[uk].lessons[lk]));
+  const preview = async () => {
+    await flush();
+    const shown = shownLessons(u);
+    const n = shown.findIndex((x) => x.key === l.key) + 1;
+    if (n > 0) go(`/lesson/${unitId(lv, u)}/${n}`);
+  };
+  const add = (t: BlockType) => {
+    e((x) => void x.steps.push(newStep(t, lang)));
+    setPicking(false);
+    setTimeout(() => document.querySelector('.studio-block:last-of-type')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  };
+  return (
+    <Shell>
+      <Crumbs
+        items={[
+          [s('studio'), '/studio'],
+          [lv.title, `/studio/${lv.id}`],
+          [`${s('unit')} ${uk + 1} · ${s('lesson')} ${lk + 1}`],
+        ]}
+      />
+      <div className="studio-head">
+        <h1 className="display page-title">{l.title || `${s('lesson')} ${lk + 1}`}</h1>
+        <SaveState />
+      </div>
+      <Panel className="stack">
+        <Fld label={s('titleTr')} value={l.title} ro={ro} onChange={(v) => e((x) => void (x.title = v))} />
+        <Fld label={s('titleAr')} value={l.ar} ar ro={ro} onChange={(v) => e((x) => void (x.ar = v))} />
+        <label className="fld">
+          <span>{s('kind')}</span>
+          <select value={l.kind} disabled={ro} onChange={(ev) => e((x) => void (x.kind = ev.target.value as LessonKind))}>
+            {Object.keys(KIND).map((k) => (
+              <option key={k} value={k}>
+                {KIND[k][lang]}
+              </option>
+            ))}
+          </select>
+        </label>
+      </Panel>
+      {l.steps.length === 0 && <p className="muted">{s('emptyLesson')}</p>}
+      {l.steps.map((step, i) => (
+        <BlockEditor
+          key={i + ':' + l.steps.length}
+          step={step}
+          i={i}
+          n={l.steps.length}
+          ro={ro}
+          onChange={(f) => e((x) => f(x.steps[i]))}
+          onMove={(d) => e((x) => move(x.steps, i, d))}
+          onDel={() => e((x) => void x.steps.splice(i, 1))}
+        />
+      ))}
+      {!ro &&
+        (picking ? (
+          <Panel className="stack">
+            <Eyebrow>{s('whichBlock')}</Eyebrow>
+            <div className="block-grid">
+              {BLOCKS.map((b) => (
+                <button key={b.id} className="block-tile" onClick={() => add(b.id)}>
+                  <Icon name={b.icon} />
+                  <strong>{(lang === 'ru' ? b.ru : b.en)[0]}</strong>
+                  <small className="muted">{(lang === 'ru' ? b.ru : b.en)[1]}</small>
+                </button>
+              ))}
+            </div>
+          </Panel>
+        ) : (
+          <button className="btn block" onClick={() => setPicking(true)}>
+            + {s('addBlock')}
+          </button>
+        ))}
+      <button className="btn ghost block" onClick={preview} disabled={l.steps.length === 0}>
+        <Icon name="eye" /> {s('preview')}
+      </button>
+    </Shell>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// One block: its form
+type Ed = (f: (st: Step) => void) => void;
+function BlockEditor({ step, i, n, ro, onChange, onMove, onDel }: { step: Step; i: number; n: number; ro: boolean; onChange: Ed; onMove: (d: number) => void; onDel: () => void }) {
+  const s = useS();
+  const { lang } = useI18n();
+  const bt = blockOf(step);
+  const b = BLOCKS.find((x) => x.id === bt);
+  const [open, setOpen] = useState(true);
+  return (
+    <Panel className="stack studio-block">
+      <div className="studio-row">
+        <button className="block-head" onClick={() => setOpen(!open)} aria-expanded={open}>
+          <span className="block-ico">
+            <Icon name={b?.icon ?? 'page'} />
+          </span>
+          <strong>
+            {i + 1}. {b ? (lang === 'ru' ? b.ru : b.en)[0] : step.t}
+          </strong>
+        </button>
+        <RowTools i={i} n={n} ro={ro} onMove={onMove} onDel={onDel} />
+      </div>
+      {open && (
+        <fieldset className="stack block-body" disabled={ro}>
+          <Fld label={s('taskTr')} value={step.title.ru ?? ''} onChange={(v) => onChange((x) => void (x.title = { ...x.title, ...both(v) }))} />
+          <Fld label={s('taskAr')} value={step.title.ar ?? ''} ar onChange={(v) => onChange((x) => void (x.title = { ...x.title, ar: v }))} />
+          {step.t === 'text' && <TextForm step={step} onChange={onChange} material={bt === 'material'} />}
+          {step.t === 'vocab' && <VocabForm step={step} onChange={onChange} />}
+          {step.t === 'dialogue' && <DialogueForm step={step} onChange={onChange} />}
+          {step.t === 'match' && <MatchForm step={step} onChange={onChange} />}
+          {step.t === 'choice' && <ChoiceForm step={step} onChange={onChange} />}
+          {step.t === 'homework' && <HomeworkForm step={step} onChange={onChange} />}
+        </fieldset>
+      )}
+      {!ro && open && <BlockHiddenNote step={step} />}
+    </Panel>
+  );
+}
+function BlockHiddenNote({ step }: { step: Step }) {
+  const s = useS();
+  const [ok, setOk] = useState(true);
+  useEffect(() => {
+    import('../custom').then((m) => setOk(!!m.cleanStep(step)));
+  }, [step]);
+  return ok ? null : <p className="muted small">{s('hidden')}</p>;
+}
+
+type F<T extends Step['t']> = { step: Extract<Step, { t: T }>; onChange: Ed };
+const isAr = (x: string) => /[\u0600-\u06FF]/.test(x);
+/** "كتاب = книга" (or with a tab / dash): Arabic and translation, in either order. */
+function splitLine(line: string): [string, string] {
+  const m = line.split(/\s*(?:=|\t|\s[—–-]\s)\s*/);
+  let a = (m[0] ?? '').trim();
+  let b = m.slice(1).join(' ').trim();
+  if (!isAr(a) && isAr(b)) [a, b] = [b, a];
+  return [a, b];
+}
+const lines = (x: string) =>
+  x
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+function PasteBox({ hint, onAdd }: { hint: string; onAdd: (text: string) => void }) {
+  const s = useS();
+  const [open, setOpen] = useState(false);
+  const [v, setV] = useState('');
+  if (!open)
+    return (
+      <button type="button" className="btn text small" onClick={() => setOpen(true)}>
+        <Icon name="copy" /> {s('paste')}
+      </button>
+    );
+  return (
+    <div className="paste-box">
+      <small className="muted">{hint}</small>
+      <textarea rows={5} value={v} dir="auto" onChange={(e) => setV(e.target.value)} placeholder={'كِتاب = книга\nقَلَم = ручка'} />
+      <button
+        type="button"
+        className="btn small"
+        onClick={() => {
+          onAdd(v);
+          setV('');
+          setOpen(false);
+        }}
+      >
+        {s('pasteAdd')}
+      </button>
+    </div>
+  );
+}
+
+function TextForm({ step, onChange, material }: F<'text'> & { material: boolean }) {
+  const s = useS();
+  return (
+    <>
+      <Fld label={s('textAr')} area ar value={step.ar ?? ''} onChange={(v) => onChange((x) => void ((x as typeof step).ar = v))} />
+      <Fld label={s('textTr')} area value={step.tr?.ru ?? ''} onChange={(v) => onChange((x) => void ((x as typeof step).tr = both(v)))} />
+      <ImagePick img={step.img} onChange={(img) => onChange((x) => void ((x as typeof step).img = img))} />
+      {(material || step.link !== undefined) && (
+        <>
+          <Fld label={s('link')} value={step.link ?? ''} placeholder="https://" onChange={(v) => onChange((x) => void ((x as typeof step).link = v.trim()))} />
+          <Fld label={s('linkLabel')} value={step.linkLabel ?? ''} onChange={(v) => onChange((x) => void ((x as typeof step).linkLabel = v))} />
+        </>
+      )}
+    </>
+  );
+}
+
+function VocabForm({ step, onChange }: F<'vocab'>) {
+  const s = useS();
+  const ed = (f: (x: typeof step) => void) => onChange((x) => f(x as typeof step));
+  return (
+    <div className="rows">
+      {step.items.map((w, k) => (
+        <div key={k} className="row-card">
+          <div className="row-fields">
+            <input className="ar-input" dir="rtl" lang="ar" placeholder={s('arabic')} value={w.ar} onChange={(e) => ed((x) => void (x.items[k].ar = e.target.value))} />
+            <input dir="auto" placeholder={s('translation')} value={w.tr?.ru ?? ''} onChange={(e) => ed((x) => void (x.items[k].tr = both(e.target.value)))} />
+          </div>
+          <ImagePick small img={w.img} onChange={(img) => ed((x) => void (x.items[k].img = img))} />
+          <button type="button" className="icon-btn" onClick={() => ed((x) => void x.items.splice(k, 1))} aria-label={s('del')}>
+            <Icon name="close" />
+          </button>
+        </div>
+      ))}
+      <div className="btn-row">
+        <button type="button" className="btn ghost small" onClick={() => ed((x) => void x.items.push({ ar: '', tr: both('') }))}>
+          + {s('addRow')}
+        </button>
+        <PasteBox
+          hint={s('pasteWords')}
+          onAdd={(v) =>
+            ed((x) => {
+              x.items = x.items.filter((w) => w.ar.trim());
+              for (const l of lines(v)) {
+                const [a, b] = splitLine(l);
+                x.items.push({ ar: a, tr: both(b) });
+              }
+            })
+          }
+        />
+      </div>
+      <PicNote />
+    </div>
+  );
+}
+
+function DialogueForm({ step, onChange }: F<'dialogue'>) {
+  const s = useS();
+  const ed = (f: (x: typeof step) => void) => onChange((x) => f(x as typeof step));
+  return (
+    <div className="rows">
+      <ImagePick img={step.img} onChange={(img) => ed((x) => void (x.img = img))} />
+      {step.lines.map((l, k) => (
+        <div key={k} className="row-card">
+          <div className="row-fields">
+            <input className="ar-input who-input" dir="auto" placeholder={s('who')} value={l.s} onChange={(e) => ed((x) => void (x.lines[k].s = e.target.value))} />
+            <input className="ar-input" dir="rtl" lang="ar" placeholder={s('arabic')} value={l.ar} onChange={(e) => ed((x) => void (x.lines[k].ar = e.target.value))} />
+            <input dir="auto" placeholder={s('translation')} value={l.tr?.ru ?? ''} onChange={(e) => ed((x) => void (x.lines[k].tr = both(e.target.value)))} />
+          </div>
+          <button type="button" className="icon-btn" onClick={() => ed((x) => void x.lines.splice(k, 1))} aria-label={s('del')}>
+            <Icon name="close" />
+          </button>
+        </div>
+      ))}
+      <div className="btn-row">
+        <button
+          type="button"
+          className="btn ghost small"
+          onClick={() =>
+            ed((x) => {
+              const prev = x.lines.map((y) => y.s).filter(Boolean);
+              const names = [...new Set(prev)];
+              const last = prev[prev.length - 1];
+              x.lines.push({ s: names.length === 2 ? names.find((y) => y !== last)! : '', ar: '', tr: both('') });
+            })
+          }
+        >
+          + {s('addRow')}
+        </button>
+        <PasteBox
+          hint={s('pasteDialogue')}
+          onAdd={(v) =>
+            ed((x) => {
+              x.lines = x.lines.filter((y) => y.ar.trim());
+              for (const l of lines(v)) {
+                const m = /^([^:：]{1,30})[:：]\s*(.*)$/.exec(l);
+                const [a, b] = splitLine(m ? m[2] : l);
+                x.lines.push({ s: m ? m[1].trim() : '', ar: a, tr: both(b) });
+              }
+            })
+          }
+        />
+      </div>
+    </div>
+  );
+}
+
+function MatchForm({ step, onChange }: F<'match'>) {
+  const s = useS();
+  const ed = (f: (x: typeof step) => void) => onChange((x) => f(x as typeof step));
+  return (
+    <div className="rows">
+      <small className="muted">{s('pairsNote')}</small>
+      {step.pairs.map((p, k) => (
+        <div key={k} className="row-card">
+          <div className="row-fields">
+            <input className="ar-input" dir="rtl" lang="ar" placeholder={s('arabic')} value={p.ar} onChange={(e) => ed((x) => void (x.pairs[k].ar = e.target.value))} />
+            <input dir="auto" placeholder={s('translation')} value={p.bt?.ru ?? ''} onChange={(e) => ed((x) => void (x.pairs[k].bt = both(e.target.value)))} />
+          </div>
+          <ImagePick small label={s('orPicture')} img={p.img} onChange={(img) => ed((x) => void (x.pairs[k].img = img))} />
+          <button type="button" className="icon-btn" onClick={() => ed((x) => void x.pairs.splice(k, 1))} aria-label={s('del')}>
+            <Icon name="close" />
+          </button>
+        </div>
+      ))}
+      <div className="btn-row">
+        <button type="button" className="btn ghost small" onClick={() => ed((x) => void x.pairs.push({ ar: '', bt: both('') }))}>
+          + {s('addRow')}
+        </button>
+        <PasteBox
+          hint={s('pasteWords')}
+          onAdd={(v) =>
+            ed((x) => {
+              x.pairs = x.pairs.filter((y) => y.ar.trim());
+              for (const l of lines(v)) {
+                const [a, b] = splitLine(l);
+                x.pairs.push({ ar: a, bt: both(b) });
+              }
+            })
+          }
+        />
+      </div>
+      <PicNote />
+    </div>
+  );
+}
+
+function ChoiceForm({ step, onChange }: F<'choice'>) {
+  const s = useS();
+  const ed = (f: (x: typeof step) => void) => onChange((x) => f(x as typeof step));
+  return (
+    <div className="rows">
+      {step.items.map((q, k) => (
+        <div key={k} className="q-card stack">
+          <div className="studio-row">
+            <Eyebrow>
+              {s('question')} {k + 1}
+            </Eyebrow>
+            <button type="button" className="icon-btn" onClick={() => ed((x) => void x.items.splice(k, 1))} aria-label={s('del')}>
+              <Icon name="close" />
+            </button>
+          </div>
+          <input className="ar-input" dir="rtl" lang="ar" placeholder={s('question')} value={q.q ?? ''} onChange={(e) => ed((x) => void (x.items[k].q = e.target.value))} />
+          <ImagePick small img={q.img} onChange={(img) => ed((x) => void (x.items[k].img = img))} />
+          <small className="muted">{s('options')}</small>
+          {q.opts.map((o, j) => (
+            <div key={j} className="opt-row">
+              <label className={`opt-right ${q.a === j ? 'on' : ''}`} title={s('right')}>
+                <input type="radio" name={`q${k}-${step.items.length}`} checked={q.a === j} onChange={() => ed((x) => void (x.items[k].a = j))} />
+                <Icon name={q.a === j ? 'checkcircle' : 'circle'} />
+              </label>
+              <input className="ar-input" dir="rtl" lang="ar" value={o.ar ?? ''} onChange={(e) => ed((x) => void (x.items[k].opts[j].ar = e.target.value))} />
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() =>
+                  ed((x) => {
+                    x.items[k].opts.splice(j, 1);
+                    if (x.items[k].a >= j && x.items[k].a > 0) x.items[k].a--;
+                  })
+                }
+                aria-label={s('del')}
+              >
+                <Icon name="close" />
+              </button>
+            </div>
+          ))}
+          <button type="button" className="btn text small" onClick={() => ed((x) => void x.items[k].opts.push({ ar: '' }))}>
+            + {s('addOption')}
+          </button>
+        </div>
+      ))}
+      <button type="button" className="btn ghost small" onClick={() => ed((x) => void x.items.push({ q: '', opts: [{ ar: '' }, { ar: '' }], a: 0 }))}>
+        + {s('addQuestion')}
+      </button>
+    </div>
+  );
+}
+
+function HomeworkForm({ step, onChange }: F<'homework'>) {
+  const s = useS();
+  const ed = (f: (x: typeof step) => void) => onChange((x) => f(x as typeof step));
+  return (
+    <div className="rows">
+      {step.items.map((it, k) => (
+        <div key={k} className="row-card">
+          <div className="row-fields">
+            <input dir="auto" placeholder={`${s('tasks')} ${k + 1}`} value={it.ru ?? ''} onChange={(e) => ed((x) => void (x.items[k] = both(e.target.value)))} />
+          </div>
+          <button type="button" className="icon-btn" onClick={() => ed((x) => void x.items.splice(k, 1))} aria-label={s('del')}>
+            <Icon name="close" />
+          </button>
+        </div>
+      ))}
+      <div className="btn-row">
+        <button type="button" className="btn ghost small" onClick={() => ed((x) => void x.items.push(both('')))}>
+          + {s('addRow')}
+        </button>
+        <PasteBox
+          hint={s('pasteTasks')}
+          onAdd={(v) =>
+            ed((x) => {
+              x.items = [...x.items.filter((y) => y.ru?.trim()), ...lines(v).map(both)];
+            })
+          }
+        />
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Pictures: made smaller in the browser (WebP, at most 100 KB), then stored in the database.
+const MAX = 100 * 1024;
+const bytes = (dataUrl: string) => Math.ceil(((dataUrl.length - dataUrl.indexOf(',') - 1) * 3) / 4);
+async function shrink(file: File): Promise<string | null> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    for (const side of [960, 800, 640, 480, 360]) {
+      const k = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k);
+      c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+      for (const q of [0.85, 0.7, 0.55, 0.4]) {
+        let d = c.toDataURL('image/webp', q);
+        if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/jpeg', q); // Safari without WebP encoding
+        if (bytes(d) <= MAX) return d;
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function PicNote() {
+  const s = useS();
+  return <small className="muted pic-note">{s('picNote')}</small>;
+}
+
+function ImagePick({ img, onChange, small, label }: { img?: string; onChange: (img: string | undefined) => void; small?: boolean; label?: string }) {
+  const s = useS();
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const pick = async (f?: File) => {
+    if (!f) return;
+    setErr('');
+    setBusy(true);
+    const d = await shrink(f);
+    if (!d) {
+      setErr(s('picBig'));
+      setBusy(false);
+      return;
+    }
+    try {
+      onChange(await (await backend()).saveImage(d));
+    } catch {
+      setErr(s('saveErr'));
+    }
+    setBusy(false);
+  };
+  return (
+    <div className={`img-pick ${small ? 'small' : ''}`}>
+      {img ? (
+        <span className="img-thumb">
+          <Pic unit="" img={img} />
+          <button type="button" className="icon-btn" onClick={() => onChange(undefined)} aria-label={s('del')}>
+            <Icon name="close" />
+          </button>
+        </span>
+      ) : (
+        <button type="button" className={`btn ghost ${small ? 'small' : ''}`} disabled={busy} onClick={() => input.current?.click()}>
+          {busy ? <span className="spin" /> : <Icon name="page" />} {small ? label || s('picture') : s('picture')}
+        </button>
+      )}
+      <input ref={input} type="file" accept="image/*" hidden onChange={(e) => (pick(e.target.files?.[0]), (e.target.value = ''))} />
+      {!small && !img && <PicNote />}
+      {err && <small className="form-err">{err}</small>}
+    </div>
+  );
+}

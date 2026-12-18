@@ -10,6 +10,11 @@ rules_version = '2';
 //   signed-in users read it (homework "Send to my tutor").
 // * progress/{uid}: lessons done, steps, homework ticks, last lesson: the same on every device.
 //   Only its owner writes it; the owner and tutors read it.
+// * clevels/{id}: levels made in the Tutor area (whole level as JSON in `data`). Signed-in users
+//   read published ones, tutors read all; a tutor changes own levels, the admin any.
+// * cimages/{id}: pictures for those levels (data URL, at most ~140 KB of text).
+// * assignments/{id}: homework a tutor gave one student. The student reads own ones; tutors
+//   read, create and delete. The ticks are in the student's progress doc.
 // * liveSessions/{code}: a lesson by code. A tutor creates it; signed-in users who know the code
 //   read it (no listing); only its tutor changes it.
 // Lesson texts are static files on Hosting, not in the database.
@@ -71,6 +76,37 @@ service cloud.firestore {
       allow write: if isSelf(uid)
         && request.resource.data.keys().hasOnly(['done', 'steps', 'hw', 'last', 'updatedAt'])
         && request.resource.data.done is map && request.resource.data.steps is map && request.resource.data.hw is map;
+    }
+
+    match /clevels/{id} {
+      allow get, list: if isTutor() || (signedIn() && resource.data.published == true);
+      allow create: if isTutor() && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ownerUid', 'ownerName', 'title', 'sub', 'published', 'order', 'data', 'updatedAt'])
+        && request.resource.data.data is string && request.resource.data.published is bool;
+      allow update: if isTutor() && (resource.data.ownerUid == request.auth.uid || isAdmin())
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.keys().hasOnly(['ownerUid', 'ownerName', 'title', 'sub', 'published', 'order', 'data', 'updatedAt'])
+        && request.resource.data.data is string && request.resource.data.published is bool;
+      allow delete: if isTutor() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+    }
+
+    match /cimages/{id} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if isTutor() && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ownerUid', 'data'])
+        && request.resource.data.data is string && request.resource.data.data.size() <= 145000
+        && request.resource.data.data.matches('data:image/.*');
+      allow delete: if isTutor() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+    }
+
+    match /assignments/{id} {
+      allow get, list: if isTutor() || (signedIn() && resource.data.studentUid == request.auth.uid);
+      allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'studentUid', 'studentName', 'unit', 'lesson', 'step', 'title', 'items', 'due', 'note', 'createdAt'])
+        && request.resource.data.note is string && request.resource.data.note.size() <= 500;
+      allow update: if false;
+      allow delete: if isTutor();
     }
 
     match /liveSessions/{code} {

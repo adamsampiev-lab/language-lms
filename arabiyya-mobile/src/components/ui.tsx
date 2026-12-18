@@ -72,7 +72,29 @@ function usePack(unit: string) {
   return map;
 }
 
+// Pictures uploaded in the Tutor area: "cimg:<id>" (loaded from the database once) or a data URL.
+const cimgs = new Map<string, Promise<string | null>>();
+export const cimgSrc = (img: string) => {
+  if (!cimgs.has(img))
+    cimgs.set(
+      img,
+      import('../backend').then(async (m) => (await m.backend()).getImage(img.slice(5))).catch(() => null),
+    );
+  return cimgs.get(img)!;
+};
+function CPic({ img, className }: { img: string; className: string }) {
+  const [src, setSrc] = useState<string | null>(img.startsWith('data:') ? img : null);
+  useEffect(() => {
+    if (img.startsWith('cimg:')) cimgSrc(img).then(setSrc);
+  }, [img]);
+  return src ? <img className={`pic ${className}`} src={src} alt="" draggable={false} /> : <span className={`pic pic-wait ${className}`} />;
+}
+
 export function Pic({ unit, img, className = '' }: { unit: string; img?: string; className?: string }) {
+  if (img && (img.startsWith('cimg:') || img.startsWith('data:'))) return <CPic img={img} className={className} />;
+  return <BookPic unit={unit} img={img} className={className} />;
+}
+function BookPic({ unit, img, className = '' }: { unit: string; img?: string; className?: string }) {
   const owner = picUnit(unit, img ?? '');
   const pack = usePack(owner);
   if (!img) return null;

@@ -152,6 +152,14 @@ const S = {
     en: "Your tutor hasn't added contacts yet: copy the text and send it yourself.",
     ru: 'Репетитор ещё не указал контакты: скопируйте текст и отправьте сами.',
   },
+  studio: { ar: 'مساحة المعلّم', en: 'Tutor area', ru: 'Кабинет репетитора' },
+  studioCardText: {
+    ar: 'مستوياتك ووحداتك ودروسك: نماذج بسيطة بلا برمجة.',
+    en: 'Your own levels, units and lessons: simple forms, no code.',
+    ru: 'Свои уровни, юниты и уроки: простые формы, без кода.',
+  },
+  draft: { ar: 'مسودة', en: 'Draft', ru: 'Черновик' },
+  openLink: { ar: 'افتح', en: 'Open', ru: 'Открыть' },
   hwOpen: { ar: 'افتح الدرس', en: 'Open the lesson', ru: 'Открыть урок' },
   hwDone: { ar: 'أنجزت', en: 'Done', ru: 'Выполнено' },
   bookTutor: { ar: 'احجز درسًا مع المعلّم', en: 'Book a lesson with a tutor', ru: 'Записаться на занятие с репетитором' },
@@ -225,4 +233,5 @@ export const STEP: Record<string, Record<Lang, string>> = {
   pick: { ar: 'اختر', en: 'Pick', ru: 'Выбор' },
   media: { ar: 'وسائط', en: 'Media', ru: 'Медиа' },
   homework: { ar: 'الواجب', en: 'Homework', ru: 'Домашнее задание' },
+  text: { ar: 'نصّ', en: 'Text', ru: 'Текст' },
 };

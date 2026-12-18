@@ -2,17 +2,45 @@ import { cleanAnswer } from './script';
 // Loads the content index and unit files (cached in memory; the service worker caches them offline).
 import { useEffect, useState } from 'react';
 import type { ContentIndex, UnitContent } from './types';
+import { isCustomUnit, toIndex, toUnit, type CLevel } from './custom';
 
+let staticP: Promise<ContentIndex> | null = null;
 let indexP: Promise<ContentIndex> | null = null;
+let customP: Promise<CLevel[]> | null = null;
 // Book page scans are not shown in the app (owner, 2026-12-17: nothing should look like it comes from a book),
 // so units that only have scans count as "coming soon".
-export const loadIndex = (): Promise<ContentIndex> =>
-  (indexP ??= fetch('content/index.json')
+const loadStatic = () =>
+  (staticP ??= fetch('content/index.json')
     .then((r) => r.json() as Promise<ContentIndex>)
     .then((ix) => ({ ...ix, units: ix.units.map((u) => ({ ...u, pages: undefined })) })));
+/** Tutor-made levels this person may see: tutors see drafts too, students only published ones. */
+export const loadCustom = () =>
+  (customP ??= import('./backend').then(async ({ accountReady, backend }) => {
+    const u = await accountReady();
+    try {
+      return await (await backend()).listLevels(!!u && u.role !== 'student');
+    } catch {
+      return [];
+    }
+  }));
+export const loadIndex = (): Promise<ContentIndex> =>
+  (indexP ??= Promise.all([loadStatic(), loadCustom()]).then(([ix, cl]) => {
+    const c = toIndex(cl, Math.max(...ix.books.map((b) => b.n)) + 1);
+    return { books: [...ix.books, ...c.books], units: [...ix.units, ...c.units] };
+  }));
+/** After a tutor saves, or someone signs in or out. */
+export function refreshCustom() {
+  customP = null;
+  indexP = null;
+  [...units.keys()].filter(isCustomUnit).forEach((k) => units.delete(k));
+}
 
 const units = new Map<string, Promise<UnitContent>>();
 export function loadUnit(id: string): Promise<UnitContent> {
+  if (isCustomUnit(id)) {
+    if (!units.has(id)) units.set(id, loadCustom().then((cl) => toUnit(cl, id) ?? { id, part: '', lessons: [] }));
+    return units.get(id)!;
+  }
   const book = id.slice(0, id.indexOf('u'));
   if (!units.has(id)) units.set(id, fetch(`content/${book}/${id}.json`).then((r) => r.json() as Promise<UnitContent>));
   return units.get(id)!;
