@@ -3,9 +3,10 @@
 // public/audio/manifest.json, so adding audio later needs no code change.
 import { stripMarks } from './script';
 
-/** File key for an Arabic text: same text → same file, marks and punctuation ignored. */
+/** File key for an Arabic text: same text → same file. Punctuation is ignored, vowel marks are not
+ *  (حالُكَ and حالُكِ sound different). Must match audio_key() in tools/tts/make_list.py. */
 export function audioKey(ar: string): string {
-  const s = stripMarks(ar).replace(/[^ء-ي0-9 ]/g, '').trim();
+  const s = ar.replace(/[^\u0621-\u065f\u0670 0-9]/g, '').replace(/\s+/g, ' ').trim();
   let h = 2166136261;
   for (const c of s) h = Math.imul(h ^ c.codePointAt(0)!, 16777619);
   return (h >>> 0).toString(36);

@@ -1,0 +1,87 @@
+[
+ {
+  "key": "pccvxl",
+  "text": "السَّلامُ عَلَيْكُمْ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1kdf1ho",
+  "text": "وَعَلَيْكُمُ السَّلامُ.",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "1qqwgt5",
+  "text": "اِسْمي خالِد، ما اسْمُكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "unk86m",
+  "text": "اِسْمي خَليل.",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "1orqno1",
+  "text": "كَيْفَ حالُكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "12jm7hf",
+  "text": "بِخَيْرٍ، وَالحَمْدُ لِلّهِ. وَكَيْفَ حالُكَ أَنْتَ؟",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "1xba9ri",
+  "text": "بِخَيْرٍ، وَالحَمْدُ لِلّهِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "va23pu",
+  "text": "اِسْمي خَوْلَة، ما اسْمُكِ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "l2381i",
+  "text": "اِسْمي خَديجَة.",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "1rjmolr",
+  "text": "كَيْفَ حالُكِ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1iv03ir",
+  "text": "بِخَيْرٍ، وَالحَمْدُ لِلّهِ. وَكَيْفَ حالُكِ أَنْتِ؟",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "1nxw2xg",
+  "text": "أَنْتَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1gq6ew6",
+  "text": "أَنْتِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "sfroug",
+  "text": "ما اسْمُكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "nfyucy",
+  "text": "ما اسْمُكِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1f1rn6s",
+  "text": "اِسْمي خالِد.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1nf8k25",
+  "text": "Выучите новые слова урока: كَيْفَ حالُكَ؟، كَيْفَ حالُكِ؟، أَنْتَ، أَنْتِ، ما اسْمُكَ؟، ما اسْمُكِ؟.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ }
+]
