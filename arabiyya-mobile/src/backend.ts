@@ -10,6 +10,7 @@ import { useSyncExternalStore } from 'react';
 import { USES_FIREBASE } from './firebase-config';
 import { PRICING, TUTOR } from './config';
 import type { Progress } from './store';
+import type { Lesson } from './types';
 import type { CLevel } from './custom';
 import type { L } from './types';
 
@@ -82,6 +83,9 @@ export interface Impl {
   listLevels(all: boolean): Promise<CLevel[]>;
   saveLevel(lv: CLevel): Promise<string>; // returns the id (new level: lv.id === '')
   deleteLevel(id: string): Promise<void>;
+  // Admin's corrections to the ready-made course: the whole edited lessons list of one unit (null = none)
+  getOverride(unitId: string): Promise<Lesson[] | null>;
+  saveOverride(unitId: string, lessons: Lesson[] | null): Promise<void>;
   saveImage(dataUrl: string): Promise<string>; // returns "cimg:<id>"
   getImage(id: string): Promise<string | null>; // data URL
   // Homework given to a student

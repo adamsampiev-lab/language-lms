@@ -3,6 +3,7 @@
 import type { Assignment, Impl, LiveDoc, Profile, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
+import type { Lesson } from './types';
 
 interface DB {
   users: Record<string, Profile & { password: string }>;
@@ -12,6 +13,7 @@ interface DB {
   cards: Record<string, TutorCard>;
   progress: Record<string, Progress>;
   levels: Record<string, CLevel>;
+  overrides: Record<string, Lesson[]>;
   images: Record<string, string>;
   assignments: Record<string, Assignment>;
   me: string | null;
@@ -19,9 +21,9 @@ interface DB {
 const KEY = 'yusr.demo';
 const read = (): DB => {
   try {
-    return { users: {}, admins: [], tutors: [], live: {}, cards: {}, progress: {}, levels: {}, images: {}, assignments: {}, me: null, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+    return { users: {}, admins: [], tutors: [], live: {}, cards: {}, progress: {}, levels: {}, overrides: {}, images: {}, assignments: {}, me: null, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
   } catch {
-    return { users: {}, admins: [], tutors: [], live: {}, cards: {}, progress: {}, levels: {}, images: {}, assignments: {}, me: null };
+    return { users: {}, admins: [], tutors: [], live: {}, cards: {}, progress: {}, levels: {}, overrides: {}, images: {}, assignments: {}, me: null };
   }
 };
 const write = (db: DB) => localStorage.setItem(KEY, JSON.stringify(db));
@@ -171,6 +173,15 @@ export function create(): Impl {
     async deleteLevel(id) {
       const db = read();
       delete db.levels[id];
+      write(db);
+    },
+    async getOverride(unitId) {
+      return read().overrides[unitId] ?? null;
+    },
+    async saveOverride(unitId, lessons) {
+      const db = read();
+      if (lessons) db.overrides[unitId] = lessons;
+      else delete db.overrides[unitId];
       write(db);
     },
     async saveImage(data) {

@@ -41,10 +41,27 @@ export function loadUnit(id: string): Promise<UnitContent> {
     if (!units.has(id)) units.set(id, loadCustom().then((cl) => toUnit(cl, id) ?? { id, part: '', lessons: [] }));
     return units.get(id)!;
   }
-  const book = id.slice(0, id.indexOf('u'));
-  if (!units.has(id)) units.set(id, fetch(`content/${book}/${id}.json`).then((r) => r.json() as Promise<UnitContent>));
+  if (!units.has(id))
+    units.set(
+      id,
+      Promise.all([loadBuiltIn(id), loadOverride(id)]).then(([u, o]) => (o ? { ...u, lessons: o } : u)),
+    );
   return units.get(id)!;
 }
+/** The ready-made unit as shipped, without the admin's corrections. */
+export const loadBuiltIn = (id: string) =>
+  fetch(`content/${id.slice(0, id.indexOf('u'))}/${id}.json`).then((r) => r.json() as Promise<UnitContent>);
+/** The admin's corrections to a ready-made unit (Tutor area), if any. */
+const loadOverride = (id: string) =>
+  import('./backend').then(async ({ backend }) => {
+    try {
+      return await (await backend()).getOverride(id);
+    } catch {
+      return null;
+    }
+  });
+/** After the admin saves a correction: the next visit loads the unit again. */
+export const forgetUnit = (id: string) => void units.delete(id);
 
 export interface WordEntry {
   ar: string;

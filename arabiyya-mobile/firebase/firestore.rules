@@ -90,8 +90,18 @@ service cloud.firestore {
       allow delete: if isTutor() && (resource.data.ownerUid == request.auth.uid || isAdmin());
     }
 
+    // overrides/{unitId}: the admin's corrections to a ready-made unit (edited lessons as JSON); anyone reads
+    match /overrides/{unitId} {
+      allow get: if true;
+      allow list: if false;
+      allow write: if isAdmin() && request.resource.data.keys().hasOnly(['data', 'by', 'updatedAt'])
+        && request.resource.data.data is string && request.resource.data.data.size() <= 900000
+        && request.resource.data.by == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+
     match /cimages/{id} {
-      allow get: if signedIn();
+      allow get: if true;
       allow list: if false;
       allow create: if isTutor() && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['ownerUid', 'data'])

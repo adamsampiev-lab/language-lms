@@ -15,6 +15,7 @@ import { KIND } from '../strings';
 import type { L, LessonKind, Step } from '../types';
 import { Icon, Pic } from '../components/ui';
 import { Crumbs, Eyebrow, Panel, Shell } from '../components/shell';
+import { Core, CoreLevels } from './StudioCore';
 
 // ---------------------------------------------------------------------------------------------
 // Texts (ru / en; the Arabic interface shows English here)
@@ -27,6 +28,7 @@ const S = {
   onlyTutors: { ru: 'Кабинет доступен репетиторам и администратору.', en: 'The tutor area is for tutors and the admin.' },
   toAccount: { ru: 'Войти', en: 'Sign in' },
   newLevel: { ru: 'Новый уровень', en: 'New level' },
+  myLevels: { ru: 'Свои уровни', en: 'Your own levels' },
   noLevels: { ru: 'Своих уровней пока нет.', en: 'No levels of your own yet.' },
   levelTitle: { ru: 'Название уровня', en: 'Level name' },
   levelSub: { ru: 'Коротко о нём (необязательно)', en: 'Short description (optional)' },
@@ -94,8 +96,8 @@ function useS() {
 }
 
 // Blocks the tutor can add
-type BlockType = 'text' | 'vocab' | 'dialogue' | 'match' | 'choice' | 'homework' | 'material';
-const BLOCKS: { id: BlockType; icon: string; ru: [string, string]; en: [string, string] }[] = [
+export type BlockType = 'text' | 'vocab' | 'dialogue' | 'match' | 'choice' | 'homework' | 'material';
+export const BLOCKS: { id: BlockType; icon: string; ru: [string, string]; en: [string, string] }[] = [
   { id: 'text', icon: 'page', ru: ['Текст', 'Арабский текст с переводом и картинкой'], en: ['Text', 'Arabic text with a translation and a picture'] },
   { id: 'vocab', icon: 'cards', ru: ['Слова', 'Карточки: слово, перевод, картинка'], en: ['Words', 'Cards: word, translation, picture'] },
   { id: 'dialogue', icon: 'chat', ru: ['Диалог', 'Реплики с переводом и озвучкой'], en: ['Dialogue', 'Lines with translation and audio'] },
@@ -105,7 +107,7 @@ const BLOCKS: { id: BlockType; icon: string; ru: [string, string]; en: [string, 
   { id: 'material', icon: 'link', ru: ['Доп. материал', 'Ссылка на видео, файл или сайт с пояснением'], en: ['Extra material', 'A link to a video, file or site, with a note'] },
 ];
 const both = (s: string): L => ({ ru: s, en: s });
-function newStep(t: BlockType, lang: string): Step {
+export function newStep(t: BlockType, lang: string): Step {
   const b = BLOCKS.find((x) => x.id === t)!;
   const title = { ar: '', ...both(lang === 'ru' ? b.ru[0] : b.en[0]) };
   switch (t) {
@@ -219,6 +221,7 @@ export function Studio({ parts }: { parts: string[] }) {
         </Panel>
       </Shell>
     );
+  if (parts[0] === 'core') return user.role === 'admin' ? <Core parts={parts.slice(1)} /> : <LevelList user={user} levels={levels ?? []} />;
   if (!levels) return <Shell>{<div className="loading" />}</Shell>;
   const [lid, ukey, lkey] = parts;
   const lv = lid ? levels.find((l) => l.id === lid) : undefined;
@@ -268,6 +271,8 @@ function LevelList({ user, levels }: { user: Profile; levels: CLevel[] }) {
       <Crumbs items={[[t('home'), '/'], [s('studio')]]} />
       <h1 className="display page-title">{s('studio')}</h1>
       <p className="muted">{s('intro')}</p>
+      {user.role === 'admin' && <CoreLevels />}
+      <h2 className="h2 studio-h2">{s('myLevels')}</h2>
       <button className="btn block" onClick={create} disabled={busy}>
         + {s('newLevel')}
       </button>
@@ -291,7 +296,7 @@ function LevelList({ user, levels }: { user: Profile; levels: CLevel[] }) {
   );
 }
 
-function Fld({ label, value, onChange, ar, area, ro, placeholder }: { label: string; value: string; onChange: (v: string) => void; ar?: boolean; area?: boolean; ro?: boolean; placeholder?: string }) {
+export function Fld({ label, value, onChange, ar, area, ro, placeholder }: { label: string; value: string; onChange: (v: string) => void; ar?: boolean; area?: boolean; ro?: boolean; placeholder?: string }) {
   const props = {
     value,
     readOnly: ro,
@@ -309,7 +314,7 @@ function Fld({ label, value, onChange, ar, area, ro, placeholder }: { label: str
   );
 }
 
-function RowTools({ i, n, onMove, onDel, ro }: { i: number; n: number; onMove: (d: number) => void; onDel: () => void; ro?: boolean }) {
+export function RowTools({ i, n, onMove, onDel, ro }: { i: number; n: number; onMove: (d: number) => void; onDel: () => void; ro?: boolean }) {
   const s = useS();
   const [sure, setSure] = useState(false);
   if (ro) return null;
@@ -877,7 +882,7 @@ function PicNote() {
   return <small className="muted pic-note">{s('picNote')}</small>;
 }
 
-function ImagePick({ img, onChange, small, label }: { img?: string; onChange: (img: string | undefined) => void; small?: boolean; label?: string }) {
+export function ImagePick({ img, onChange, small, label, unit = '' }: { img?: string; onChange: (img: string | undefined) => void; small?: boolean; label?: string; unit?: string }) {
   const s = useS();
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -903,7 +908,7 @@ function ImagePick({ img, onChange, small, label }: { img?: string; onChange: (i
     <div className={`img-pick ${small ? 'small' : ''}`}>
       {img ? (
         <span className="img-thumb">
-          <Pic unit="" img={img} />
+          <Pic unit={unit} img={img} />
           <button type="button" className="icon-btn" onClick={() => onChange(undefined)} aria-label={s('del')}>
             <Icon name="close" />
           </button>

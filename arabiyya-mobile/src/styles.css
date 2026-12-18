@@ -992,3 +992,16 @@ body.no-scroll { overflow: hidden; }
 @media (min-width: 768px) { .fm-sheet-bg { align-items: center; } .fm-sheet { border-radius: 18px; border-bottom: 1px solid var(--line, rgba(212,164,55,.25)); } }
 @keyframes fmUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fmFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Tutor area: ready-made course editor */
+.studio-h2 { margin: 22px 0 6px; }
+.core-sub { display: block; font-weight: 400; margin-top: 2px; }
+.core-form .fld > span { font-size: 13px; }
+.core-l-row { display: grid; gap: 6px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .core-l-row { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
+.core-list > .rows { display: grid; gap: 8px; }
+.core-item { align-items: flex-start; }
+.core-item.flat { align-items: center; }
+.core-item-body { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.core-obj { display: grid; gap: 8px; }
+.core-add { justify-self: start; margin-top: 6px; }
