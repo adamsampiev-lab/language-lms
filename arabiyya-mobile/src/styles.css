@@ -969,3 +969,8 @@ fieldset.block-body { border: 0; padding: 0; margin: 0; min-width: 0; }
 .task-items li.on svg { color: var(--ok, #3fae6a); }
 .st-progress { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .count-badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-inline-start: 8px; border-radius: 8px; background: var(--accent); color: var(--on-accent, #111); font-size: 13px; vertical-align: middle; }
+
+/* whiteboard button: movable and half see-through (owner 2026-12-18) */
+.board-fab { opacity: .6; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; transition: opacity .2s, transform .15s; }
+.board-fab:hover, .board-fab:focus-visible { opacity: 1; }
+.board-fab.dragging { opacity: .9; cursor: grabbing; transform: scale(1.08); animation: none; }

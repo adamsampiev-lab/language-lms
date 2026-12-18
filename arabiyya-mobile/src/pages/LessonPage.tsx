@@ -10,6 +10,7 @@ import { Ar, Icon, KIND_ICON } from '../components/ui';
 import { Crumbs, Eyebrow, InstructionBox, Panel, Shell, Tag } from '../components/shell';
 import { openBoard } from '../components/Board';
 import { StepView } from '../steps/Steps';
+import { DragFab } from '../components/DragFab';
 import { stopAudio } from '../audio';
 import { KIND, STEP } from '../strings';
 import { accessInfo, useAccount, useLive } from '../backend';
@@ -137,9 +138,9 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
           <Icon name="board" /> {t('board')}
         </button>
       </div>
-      <button className="board-fab" onClick={() => openBoard(boardScope, boardTitle)} aria-label={t('board')} title={t('board')}>
+      <DragFab onTap={() => openBoard(boardScope, boardTitle)} label={t('board')}>
         <Icon name="board" />
-      </button>
+      </DragFab>
 
       <div className="lesson-grid">
       <div className="lesson-strip" ref={strip}>

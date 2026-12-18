@@ -76,15 +76,13 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
 /** Phone-style bottom tabs (hidden on wide screens, where the top bar has the links). */
 function TabBar({ route }: { route: string }) {
   const { t } = useI18n();
-  const { mode } = useSettings();
+  // owner 2026-12-18: no Course and no Live here (both are on Home)
   const tabs: [string, string, string, string[]][] = [
-    ['/', 'home', t('home'), ['']],
-    ['/course', 'book', t('course'), ['course', 'book', 'unit', 'lesson']],
+    ['/', 'home', t('home'), ['', 'course', 'book', 'unit', 'lesson']],
     ['/words', 'cards', t('words'), ['words']],
     ['/grammar', 'grammar', t('grammar'), ['grammar']],
     ['/forms', 'forms', t('formsShort'), ['forms']],
   ];
-  if (mode === 'tutor') tabs.push(['/live', 'video', t('liveShort'), ['live']]);
   return (
     <nav className="tabbar">
       {tabs.map(([href, icon, label, routes]) => {
