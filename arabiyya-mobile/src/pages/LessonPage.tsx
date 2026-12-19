@@ -8,11 +8,12 @@ import { markDone, markStep, useProgress, useSettings } from '../store';
 import { go } from '../router';
 import { Ar, Icon, KIND_ICON } from '../components/ui';
 import { Crumbs, Eyebrow, InstructionBox, Panel, Shell, Tag } from '../components/shell';
-import { openBoard } from '../components/Board';
+import { openBoard, setBoardHere } from '../components/Board';
 import { StepView } from '../steps/Steps';
-import { DragFab } from '../components/DragFab';
 import { stopAudio } from '../audio';
 import { KIND, STEP } from '../strings';
+import type { Step } from '../types';
+import { useLessonFiles } from '../components/Files';
 import { accessInfo, useAccount, useLive } from '../backend';
 import { PRICING } from '../config';
 import { USES_FIREBASE } from '../firebase-config';
@@ -71,7 +72,10 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
   const strip = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const lesson = content?.lessons.find((l) => l.n === n);
-  const total = lesson?.steps.length ?? 0;
+  const files = useLessonFiles(unit, n);
+  const { user: me } = useAccount();
+  const steps = lesson ? viewSteps(lesson.steps, (files?.length ?? 0) > 0 || (!!me && me.role !== 'student')) : [];
+  const total = steps.length;
   const finished = step >= total && total > 0;
 
   useEffect(() => {
@@ -90,12 +94,18 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
   };
   const meta = idx.units.find((u) => u.id === unit)!;
   const nextLesson = meta.lessons.find((l) => l.n === n + 1);
-  const cur = lesson.steps[Math.min(step, total - 1)];
+  const cur = steps[Math.min(step, total - 1)];
+  const ctx = {
+    dialogues: lesson.steps.filter((x) => x.t === 'dialogue').length,
+    dlgStep: steps.findIndex((x) => x.t === 'dialogues' || x.t === 'dialogue'),
+    vocabStep: steps.findIndex((x) => x.t === 'vocab'),
+  };
   const seen = prog.steps[`${unit}/${n}`] ?? 0;
   const lessonDone = !!prog.done[`${unit}/${n}`];
 
   const boardScope = `${unit}/${n}`;
   const boardTitle = `${t('book')} ${meta.book} · ${t('unit')} ${meta.n} · ${t('lesson')} ${n}`;
+  setBoardHere({ scope: boardScope, title: boardTitle });
   const rtl = lang === 'ar';
   const onTouchStart = (e: React.TouchEvent) => {
     if ((e.target as HTMLElement).closest('canvas, .lesson-strip')) return;
@@ -138,13 +148,10 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
           <Icon name="board" /> {t('board')}
         </button>
       </div>
-      <DragFab onTap={() => openBoard(boardScope, boardTitle)} label={t('board')}>
-        <Icon name="board" />
-      </DragFab>
 
       <div className="lesson-grid">
       <div className="lesson-strip" ref={strip}>
-        {lesson.steps.map((s, i) => {
+        {steps.map((s, i) => {
           const on = i === step;
           const ok = !on && (lessonDone || i < seen);
           return (
@@ -180,11 +187,11 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
               <Eyebrow>
                 {STEP[cur.t]?.[lang] ?? cur.t} · {step + 1}/{total}
               </Eyebrow>
-              {cur.title.ar && <Ar className="step-title">{cur.title.ar}</Ar>}
+              {cur.title?.ar && <Ar className="step-title">{cur.title.ar}</Ar>}
               {translation && tr(cur.title) && <div className="subtitle">{tr(cur.title)}</div>}
               {cur.note && lang !== 'ar' && tr(cur.note) && <InstructionBox text={tr(cur.note)} />}
               <div className="step-body">
-                <StepView key={`${unit}/${n}/${step}`} step={cur} unit={unit} lesson={n} title={boardTitle} />
+                <StepView key={`${unit}/${n}/${step}`} step={cur} unit={unit} lesson={n} title={boardTitle} ctx={ctx} />
               </div>
             </Panel>
             <div className="lesson-nav">
@@ -209,4 +216,18 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
 function RedirectPages({ unit, n }: { unit: string; n: number }) {
   useEffect(() => go(`/pages/${unit}/${n}`, true), [unit, n]);
   return null;
+}
+
+/** What the student pages through: all dialogues on one page (where the first one was), and
+ * the extra-materials page last. */
+export function viewSteps(src: Step[], withFiles: boolean): Step[] {
+  const dl = src.filter((x): x is Extract<Step, { t: 'dialogue' }> => x.t === 'dialogue');
+  const out: Step[] = [];
+  for (const x of src) {
+    if (x.t !== 'dialogue') out.push(x);
+    else if (dl.length < 2) out.push(x);
+    else if (x === dl[0]) out.push({ t: 'dialogues', title: { ar: '', ru: '', en: '' }, items: dl });
+  }
+  if (withFiles) out.push({ t: 'files', title: { ar: 'مَوادُّ إِضافِيَّةٌ', ru: 'Дополнительные материалы', en: 'Extra materials' } });
+  return out;
 }

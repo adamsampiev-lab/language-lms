@@ -11,6 +11,7 @@ import { Crumbs, PillToggle, Shell } from '../components/shell';
 import { cleanAnswer } from '../script';
 import { FormsSheet, useFormId } from './Forms';
 import type { Lang } from '../types';
+import { wordScore } from '../store';
 
 type Mode = 'flash' | 'speed' | 'type';
 type Dir = 'ar' | 'tr'; // which side is shown as the prompt
@@ -26,34 +27,17 @@ const shuffle = <T,>(a: T[]) => {
 };
 
 export function Words() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const words = useLoad(loadWords, []);
   const idx = useLoad(loadIndex, []);
   const [unit, setUnit] = useState(() => sessionStorage.getItem('wunit') || 'all');
-  const [mode, setMode] = useState<Mode>(() => (sessionStorage.getItem('wmode') as Mode) || 'flash');
-  const [dir, setDir] = useState<Dir>(() => (sessionStorage.getItem('wdir') as Dir) || 'ar');
   const list = useMemo(() => (words ?? []).filter((w) => unit === 'all' || w.unit === unit || (/^b\d$/.test(unit) && w.unit.startsWith(unit + 'u'))), [words, unit]);
   if (!words || !idx) return <Shell>{null}</Shell>;
   const units = idx.units.filter((u) => words.some((w) => w.unit === u.id));
-  const other = lang === 'ar' ? 'EN' : lang.toUpperCase();
-  const pick = (m: Mode) => (setMode(m), sessionStorage.setItem('wmode', m));
-  const pickDir = (d: Dir) => (setDir(d), sessionStorage.setItem('wdir', d));
-  const key = `${unit}/${dir}/${lang}`;
   return (
     <Shell>
       <Crumbs items={[[t('home'), '/'], [t('words')]]} />
       <h1 className="display page-title">{t('words')}</h1>
-      <div className="w-modes">
-        <PillToggle
-          options={[
-            ['flash', t('wFlash')],
-            ['speed', t('wSpeed')],
-            ['type', t('wType')],
-          ]}
-          value={mode}
-          onChange={pick}
-        />
-      </div>
       <div className="filters">
         <select value={unit} onChange={(e) => (setUnit(e.target.value), sessionStorage.setItem('wunit', e.target.value))}>
           <option value="all">{t('all')}</option>
@@ -68,6 +52,36 @@ export function Words() {
             </option>
           ))}
         </select>
+      </div>
+      <WordModes list={list} scoreKey={units.some((u) => u.id === unit) ? `unit:${unit}` : undefined} />
+    </Shell>
+  );
+}
+
+/** The three modes over a list of words (the Words page, and every "Words" block of a lesson).
+ *  scoreKey: where the best % of the speed game and of typing is kept (homework counts it). */
+export function WordModes({ list, scoreKey, inLesson }: { list: WordEntry[]; scoreKey?: string; inLesson?: boolean }) {
+  const { t, lang } = useI18n();
+  const [mode, setMode] = useState<Mode>(() => (inLesson ? 'flash' : (sessionStorage.getItem('wmode') as Mode) || 'flash'));
+  const [dir, setDir] = useState<Dir>(() => (sessionStorage.getItem('wdir') as Dir) || 'ar');
+  const other = lang === 'ar' ? 'EN' : lang.toUpperCase();
+  const pick = (m: Mode) => (setMode(m), inLesson || sessionStorage.setItem('wmode', m));
+  const pickDir = (d: Dir) => (setDir(d), sessionStorage.setItem('wdir', d));
+  const key = `${list.length}/${list[0]?.ar}/${dir}/${lang}`;
+  return (
+    <div className={inLesson ? 'wmodes in-lesson' : 'wmodes'}>
+      <div className="w-modes">
+        <PillToggle
+          options={[
+            ['flash', t('wFlash')],
+            ['speed', t('wSpeed')],
+            ['type', t('wType')],
+          ]}
+          value={mode}
+          onChange={pick}
+        />
+      </div>
+      <div className="filters">
         <PillToggle
           dense
           options={[
@@ -83,11 +97,11 @@ export function Words() {
       ) : mode === 'flash' ? (
         <Flash key={key} list={list} dir={dir} />
       ) : mode === 'speed' ? (
-        <Speed key={key} list={list} dir={dir} />
+        <Speed key={key} list={list} dir={dir} onEnd={(pct) => scoreKey && wordScore(scoreKey, 'speed', pct)} />
       ) : (
-        <TypeIt key={key} list={list} dir={dir} />
+        <TypeIt key={key} list={list} dir={dir} onPass={(pct) => scoreKey && wordScore(scoreKey, 'type', pct)} />
       )}
-    </Shell>
+    </div>
   );
 }
 
@@ -159,13 +173,14 @@ function Flash({ list, dir }: { list: WordEntry[]; dir: Dir }) {
 }
 
 const ROUND = 60;
-function Speed({ list, dir }: { list: WordEntry[]; dir: Dir }) {
+function Speed({ list, dir, onEnd }: { list: WordEntry[]; dir: Dir; onEnd?: (pct: number) => void }) {
   const { t, lang } = useI18n();
   const label = (w: WordEntry) => (dir === 'ar' ? meaningOf(w, lang) : w.ar);
   const bestKey = `yusr.best.${dir}`;
   const [state, setState] = useState<'intro' | 'play' | 'end'>('intro');
   const [left, setLeft] = useState(ROUND);
   const [score, setScore] = useState(0);
+  const [tries, setTries] = useState(0);
   const [q, setQ] = useState<{ w: WordEntry; opts: string[] } | null>(null);
   const [chosen, setChosen] = useState<string | null>(null);
   const best = Number(localStorage.getItem(bestKey) || 0);
@@ -189,14 +204,20 @@ function Speed({ list, dir }: { list: WordEntry[]; dir: Dir }) {
     if (state === 'play' && left <= 0) {
       setState('end');
       if (score > best) localStorage.setItem(bestKey, String(score));
+      if (tries >= Math.min(5, list.length)) onEnd?.(Math.round((score / Math.max(1, tries)) * 100));
     }
-  }, [left, state, score, best, bestKey]);
+  }, [left, state, score, best, bestKey, tries, list.length, onEnd]);
 
   if (state === 'intro' || state === 'end')
     return (
       <div className="panel speed-card center">
         {state === 'end' && <div className="eyebrow">{t('timeUp')}</div>}
         {state === 'end' ? <div className="big-score">{score}</div> : <p className="lead">{t('speedIntro')}</p>}
+        {state === 'end' && tries > 0 && (
+          <p className="pct-line">
+            {Math.round((score / tries) * 100)}% {t('correctPct')} ({score}/{tries})
+          </p>
+        )}
         <p className="muted">
           {t('best')}: {Math.max(best, state === 'end' ? score : 0)}
         </p>
@@ -204,6 +225,7 @@ function Speed({ list, dir }: { list: WordEntry[]; dir: Dir }) {
           className="btn"
           onClick={() => {
             setScore(0);
+            setTries(0);
             setLeft(ROUND);
             next();
             setState('play');
@@ -218,6 +240,7 @@ function Speed({ list, dir }: { list: WordEntry[]; dir: Dir }) {
   const answer = (o: string) => {
     if (chosen) return;
     setChosen(o);
+    setTries((x) => x + 1);
     if (o === right) setScore((s) => s + 1);
     setTimeout(next, o === right ? 350 : 900);
   };
@@ -269,8 +292,8 @@ function checkTyped(input: string, w: WordEntry, toArabic: boolean, lang: Lang) 
   return !!got && (variants.includes(got) || normTr(want) === got);
 }
 
-const KEYS = ['ض ص ث ق ف غ ع ه خ ح ج د', 'ش س ي ب ل ا ت ن م ك ط', 'ء ئ ؤ ر ى ة و ز ظ ذ أ إ آ'];
-function TypeIt({ list, dir }: { list: WordEntry[]; dir: Dir }) {
+export const KEYS = ['ض ص ث ق ف غ ع ه خ ح ج د', 'ش س ي ب ل ا ت ن م ك ط', 'ء ئ ؤ ر ى ة و ز ظ ذ أ إ آ'];
+function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (pct: number) => void }) {
   const { t, lang } = useI18n();
   const toArabic = dir === 'tr';
   const [order, setOrder] = useState(() => shuffle(list));
@@ -278,18 +301,26 @@ function TypeIt({ list, dir }: { list: WordEntry[]; dir: Dir }) {
   const [text, setText] = useState('');
   const [res, setRes] = useState<null | boolean>(null);
   const [ok, setOk] = useState(0);
+  const [passOk, setPassOk] = useState(0); // right answers in this pass through the list
+  const [passPct, setPassPct] = useState<number | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const w = order[i % order.length];
   const check = () => {
     if (res !== null) return next();
     const r = checkTyped(text, w, toArabic, lang);
     setRes(r);
-    if (r) setOk(ok + 1);
+    if (r) (setOk(ok + 1), setPassOk(passOk + 1));
   };
   const next = () => {
     setRes(null);
     setText('');
-    if (i + 1 >= order.length) setOrder(shuffle(list));
+    if (i + 1 >= order.length) {
+      const pct = Math.round((passOk / order.length) * 100);
+      setPassPct(pct);
+      onPass?.(pct);
+      setPassOk(0);
+      setOrder(shuffle(list));
+    }
     setI((i + 1) % order.length);
     setTimeout(() => input.current?.focus(), 0);
   };
@@ -303,6 +334,11 @@ function TypeIt({ list, dir }: { list: WordEntry[]; dir: Dir }) {
           {ok} {t('correctOf')}
         </span>
       </div>
+      {passPct !== null && (
+        <p className="pct-line center">
+          {t('lastPass')}: {passPct}% {t('correctPct')}
+        </p>
+      )}
       <div className="panel speed-q">
         <Side w={w} arabic={!toArabic} big />
         {!toArabic && <Play text={w.ar} small />}

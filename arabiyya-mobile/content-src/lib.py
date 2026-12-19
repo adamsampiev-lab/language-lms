@@ -76,29 +76,31 @@ def _letters_to_names(s):
     t["en"] = t["en"].split(":")[0] + ": match each letter with its name (transcription)."
 
 
+# homework templates: (ru, en, do) where do = what the app checks itself: "listen" (every dialogue
+# of the lesson played to the end 3 times), "words" (80% in the speed game or 60% in typing),
+# "write" (text written in the app's window), None = an ordinary tick. No voice recordings.
 HW = {
-    "dialogue": [("Прослушайте диалог 3 раза и прочитайте его вслух по ролям.", "Listen to the dialogue 3 times and read it aloud, taking both parts."),
-                 ("Выучите новые слова урока: {words}.", "Learn the new words: {words}."),
-                 ("Напишите в тетради 3 своих предложения с новыми словами.", "Write 3 sentences of your own with the new words."),
-                 ("Запишите голосовое сообщение: прочитайте диалог и отправьте репетитору.", "Record a voice message reading the dialogue and send it to your tutor.")],
-    "vocab": [("Повторите слова юнита в разделе «Слова»: карточки и игра на скорость.", "Revise the unit's words in Words: flip cards and the speed game."),
-              ("Напишите по памяти 10 слов юнита с переводом.", "Write 10 words from this unit from memory, with their meaning."),
-              ("Повторите упражнения урока ещё раз без ошибок.", "Do the lesson's exercises again until you make no mistakes.")],
-    "grammar": [("Перепишите таблицу «Сводка грамматики» в тетрадь.", "Copy the grammar summary table into your notebook."),
-                ("Составьте по 2 предложения на каждую строку таблицы.", "Make 2 sentences for each row of the table."),
-                ("Проговорите вслух все тренировки урока, не подглядывая в ответ.", "Say every drill of the lesson aloud without looking at the answer.")],
-    "sounds": [("Прослушайте и повторите пары слов 3 раза, следите за разницей звуков.", "Listen to and repeat the word pairs 3 times, minding the difference between the sounds."),
-               ("Выучите наизусть один аят из урока и запишите его чтение голосом.", "Learn one verse from the lesson by heart and record yourself reciting it."),
-               ("Повторите задания на аудирование без подсказок текста.", "Redo the listening tasks without showing the text.")],
-    "speaking": [("Письменно ответьте на вопросы урока о себе.", "Write your own answers to the lesson's questions."),
-                 ("Запишите рассказ о себе на 1 минуту по теме урока и отправьте репетитору.", "Record a 1-minute talk about yourself on the lesson's topic and send it to your tutor."),
-                 ("Разыграйте диалоги урока с другом или членом семьи.", "Act out the lesson's dialogues with a friend or family member.")],
-    "reading": [("Прочитайте тексты урока вслух 2 раза.", "Read the lesson's texts aloud twice."),
-                ("Письменно ответьте на вопросы к текстам полными предложениями.", "Answer the questions about the texts in full sentences, in writing."),
-                ("Перескажите один текст своими словами (3–4 предложения).", "Retell one text in your own words (3–4 sentences).")],
-    "writing": [("Напишите в тетради каждую букву урока: по 2 строки всех форм.", "Write each letter of the lesson in your notebook: 2 lines of every form."),
-                ("Перепишите слова урока по 3 раза.", "Copy the lesson's words 3 times each."),
-                ("Сфотографируйте страницу и отправьте репетитору на проверку.", "Take a photo of the page and send it to your tutor for checking.")],
+    "dialogue": [("Прослушайте каждый диалог урока 3 раза до конца.", "Listen to each dialogue of the lesson 3 times, to the end.", "listen"),
+                 ("Выучите новые слова урока: {words}.", "Learn the new words: {words}.", "words"),
+                 ("Напишите в окне 3 своих предложения с новыми словами.", "Write 3 sentences of your own with the new words in the window.", "write"),
+                 ("Прочитайте диалог вслух по ролям.", "Read the dialogue aloud, taking both parts.", None)],
+    "vocab": [("Выучите слова урока: «Карточки», затем «На скорость» или «Написать».", "Learn the lesson's words: Cards, then Speed or Write.", "words"),
+              ("Напишите в окне по памяти 10 слов юнита с переводом.", "Write 10 words from this unit from memory, with their meaning, in the window.", "write"),
+              ("Повторите упражнения урока ещё раз без ошибок.", "Do the lesson's exercises again until you make no mistakes.", None)],
+    "grammar": [("Перепишите в окне таблицу «Сводка грамматики».", "Copy the grammar summary table in the window.", "write"),
+                ("Напишите в окне по 2 предложения на каждую строку таблицы.", "Write 2 sentences for each row of the table in the window.", "write"),
+                ("Проговорите вслух все тренировки урока, не подглядывая в ответ.", "Say every drill of the lesson aloud without looking at the answer.", None)],
+    "sounds": [("Прослушайте и повторите пары слов 3 раза, следите за разницей звуков.", "Listen to and repeat the word pairs 3 times, minding the difference between the sounds.", None),
+               ("Выучите наизусть один аят из урока.", "Learn one verse from the lesson by heart.", None),
+               ("Повторите задания на аудирование без подсказок текста.", "Redo the listening tasks without showing the text.", None)],
+    "speaking": [("Ответьте в окне на вопросы урока о себе.", "Answer the lesson's questions about yourself in the window.", "write"),
+                 ("Напишите в окне рассказ о себе по теме урока (5–6 предложений).", "Write about yourself on the lesson's topic in the window (5–6 sentences).", "write"),
+                 ("Разыграйте диалоги урока с другом или членом семьи.", "Act out the lesson's dialogues with a friend or family member.", None)],
+    "reading": [("Прочитайте тексты урока вслух 2 раза.", "Read the lesson's texts aloud twice.", None),
+                ("Ответьте в окне на вопросы к текстам полными предложениями.", "Answer the questions about the texts in full sentences in the window.", "write"),
+                ("Напишите в окне пересказ одного текста своими словами (3–4 предложения).", "Retell one text in your own words in the window (3–4 sentences).", "write")],
+    "writing": [("Напишите в окне каждую букву урока во всех формах.", "Write each letter of the lesson in all its forms in the window.", "write"),
+                ("Напишите в окне слова урока по 3 раза.", "Write the lesson's words 3 times each in the window.", "write")],
 }
 
 
@@ -108,12 +110,18 @@ def _homework(lesson):
         if s["t"] == "vocab":
             words += [w["ar"] for w in s["items"]][:8]
     items = []
-    for ru, en in HW.get(lesson["kind"], HW["vocab"]):
+    has_dlg = any(s["t"] == "dialogue" for s in lesson["steps"])
+    for ru, en, do in HW.get(lesson["kind"], HW["vocab"]):
         if "{words}" in ru:
             if not words:
                 continue
             ru, en = ru.format(words="، ".join(words)), en.format(words="، ".join(words))
-        items.append(tr(ru, en))
+        if do == "listen" and not has_dlg:
+            continue
+        item = tr(ru, en)
+        if do:
+            item["do"] = do
+        items.append(item)
     return step("homework", T("الواجِبُ المَنْزِلِيُّ", "Домашнее задание", "Homework"), items=items)
 
 

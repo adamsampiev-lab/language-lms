@@ -28,7 +28,7 @@ import {
   updateDoc,
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
-import type { Assignment, Impl, LiveDoc, Profile, Role, TutorCard } from './backend';
+import type { Assignment, Impl, LessonFile, LiveDoc, Profile, Role, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
 
@@ -155,6 +155,9 @@ export function create(): Impl {
     async setMyTutor(tutorUid) {
       await updateDoc(doc(db, 'users', auth.currentUser!.uid), { tutorUid });
     },
+    async requestTutor() {
+      await updateDoc(doc(db, 'users', auth.currentUser!.uid), { tutorRequest: true });
+    },
     // map keys like "b1u01/3" are stored as "b1u01~3" (plain field names, safe everywhere)
     async loadProgress() {
       const u = auth.currentUser;
@@ -166,7 +169,15 @@ export function create(): Impl {
       if (!s.exists()) return null;
       const d = s.data();
       const dec = <T,>(m: unknown) => Object.fromEntries(Object.entries((m ?? {}) as Record<string, T>).map(([k, v]) => [k.replace('~', '/'), v]));
-      return { done: dec<true>(d.done), steps: dec<number>(d.steps), hw: dec<number[]>(d.hw), last: d.last ?? undefined } as Partial<Progress>;
+      return {
+        done: dec<true>(d.done),
+        steps: dec<number>(d.steps),
+        hw: dec<number[]>(d.hw),
+        listen: dec<number>(d.listen),
+        words: dec<{ speed?: number; type?: number }>(d.words),
+        texts: dec<string>(d.texts),
+        last: d.last ?? undefined,
+      } as Partial<Progress>;
     },
     async listLevels(all) {
       const q = all ? collection(db, 'clevels') : query(collection(db, 'clevels'), where('published', '==', true));
@@ -206,6 +217,36 @@ export function create(): Impl {
       if (!data) return deleteDoc(doc(db, 'overrides', unitId));
       await setDoc(doc(db, 'overrides', unitId), { data: JSON.stringify(data), by: auth.currentUser!.uid, updatedAt: serverTimestamp() });
     },
+    // a file is split into parts of ≤700 000 base64 characters (Firestore keeps ≤1 MB per document)
+    async listFiles(lesson) {
+      const r = await getDocs(query(collection(db, 'mfiles'), where('lesson', '==', lesson)));
+      return r.docs
+        .map((d) => {
+          const x = d.data();
+          return { id: d.id, lesson: x.lesson, name: x.name, type: x.type, size: x.size, parts: x.parts, by: x.by, at: x.at?.toMillis?.() ?? 0 } as LessonFile;
+        })
+        .sort((a, b) => a.at - b.at);
+    },
+    async uploadFile(lesson, name, type, data, onPart) {
+      const P = 700000;
+      const parts = Math.max(1, Math.ceil(data.length / P));
+      const ref = doc(collection(db, 'mfiles'));
+      const by = auth.currentUser!.uid;
+      for (let i = 0; i < parts; i++) {
+        await setDoc(doc(db, 'mfiles', ref.id, 'parts', String(i)), { d: data.slice(i * P, (i + 1) * P), by });
+        onPart?.(i + 1, parts);
+      }
+      // the file shows up only once every part is there
+      await setDoc(ref, { lesson, name: name.slice(0, 200), type: type.slice(0, 120), size: Math.round((data.length * 3) / 4), parts, by, at: serverTimestamp() });
+    },
+    async fileData(f) {
+      const ps = await Promise.all(Array.from({ length: f.parts }, (_, i) => getDoc(doc(db, 'mfiles', f.id, 'parts', String(i)))));
+      return ps.map((p) => String(p.data()?.d ?? '')).join('');
+    },
+    async deleteFile(f) {
+      await deleteDoc(doc(db, 'mfiles', f.id));
+      await Promise.all(Array.from({ length: f.parts }, (_, i) => deleteDoc(doc(db, 'mfiles', f.id, 'parts', String(i))).catch(() => {})));
+    },
     async saveImage(data) {
       const r = await addDoc(collection(db, 'cimages'), { ownerUid: auth.currentUser!.uid, data });
       return 'cimg:' + r.id;
@@ -239,6 +280,9 @@ export function create(): Impl {
         done: enc(p.done),
         steps: enc(p.steps),
         hw: enc(p.hw ?? {}),
+        listen: enc(p.listen ?? {}),
+        words: enc(p.words ?? {}),
+        texts: enc(p.texts ?? {}),
         last: p.last ? { unit: p.last.unit, lesson: p.last.lesson, step: p.last.step, at: p.last.at ?? 0 } : null,
         updatedAt: serverTimestamp(),
       });

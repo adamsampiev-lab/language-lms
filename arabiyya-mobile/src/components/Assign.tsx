@@ -27,7 +27,7 @@ export function AssignBox({ unit, lesson, step, title, items }: { unit: string; 
   if (!user || user.role === 'student') return null;
   if (!open)
     return (
-      <button className="btn ghost block" onClick={() => setOpen(true)}>
+      <button className="btn block" onClick={() => setOpen(true)}>
         <Icon name="person" /> {a('assign')}
       </button>
     );

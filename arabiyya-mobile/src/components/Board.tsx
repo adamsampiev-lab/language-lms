@@ -24,6 +24,14 @@ export function openBoard(scope: string, title: string) {
   req = { scope, title };
   subs.forEach((f) => f());
 }
+/** The page's own board (a lesson sets it); the top-bar button opens it, else the free board. */
+let here: { scope: string; title: string } | null = null;
+export function setBoardHere(v: { scope: string; title: string } | null) {
+  here = v;
+}
+export function openHereBoard(freeTitle: string) {
+  openBoard(here?.scope ?? 'free', here?.title ?? freeTitle);
+}
 function closeBoard() {
   req = null;
   subs.forEach((f) => f());

@@ -17,6 +17,9 @@ export interface Progress {
   steps: Record<string, number>; // "b1u01/3" -> furthest step reached
   last?: { unit: string; lesson: number; step: number; at?: number }; // at = ms, newest wins across devices
   hw: Record<string, number[]>; // "b1u01/3" -> ticked homework items
+  listen?: Record<string, number>; // "b1u01/3#0" -> times dialogue 0 of the lesson was played to the end
+  words?: Record<string, { speed?: number; type?: number }>; // "b1u01/3" -> best % in the speed game / typing
+  texts?: Record<string, string>; // "b1u01/3#2" -> what the student wrote for homework item 2
 }
 interface State {
   settings: Settings;
@@ -82,6 +85,20 @@ export function setHw(where: string, items: number[]) {
   const p = state.progress;
   set({ ...state, progress: { ...p, hw: { ...p.hw, [where]: items } } });
 }
+export function countListen(key: string) {
+  const p = state.progress;
+  set({ ...state, progress: { ...p, listen: { ...p.listen, [key]: (p.listen?.[key] ?? 0) + 1 } } });
+}
+export function wordScore(key: string, mode: 'speed' | 'type', pct: number) {
+  const p = state.progress;
+  const cur = p.words?.[key] ?? {};
+  if ((cur[mode] ?? -1) >= pct) return;
+  set({ ...state, progress: { ...p, words: { ...p.words, [key]: { ...cur, [mode]: pct } } } });
+}
+export function setText(key: string, text: string) {
+  const p = state.progress;
+  set({ ...state, progress: { ...p, texts: { ...p.texts, [key]: text } } });
+}
 export const getProgress = () => state.progress;
 /** Combine this device's progress with another device's: lessons done and homework ticks add up,
  *  the furthest step wins, and "Continue" points at the most recent lesson on any device. */
@@ -91,7 +108,15 @@ export function mergeProgress(a: Progress, b: Partial<Progress>): Progress {
   const hw = { ...a.hw };
   for (const [k, v] of Object.entries(b.hw ?? {})) hw[k] = [...new Set([...(hw[k] ?? []), ...v])];
   const last = (b.last?.at ?? 0) > (a.last?.at ?? 0) ? b.last : a.last;
-  return { done: { ...a.done, ...b.done }, steps, hw, last };
+  const listen = { ...a.listen };
+  for (const [k, v] of Object.entries(b.listen ?? {})) listen[k] = Math.max(v, listen[k] ?? 0);
+  const words = { ...a.words };
+  for (const [k, v] of Object.entries(b.words ?? {}))
+    words[k] = { speed: Math.max(v.speed ?? 0, words[k]?.speed ?? 0) || undefined, type: Math.max(v.type ?? 0, words[k]?.type ?? 0) || undefined };
+  for (const w of Object.values(words)) for (const m of ['speed', 'type'] as const) if (w[m] === undefined) delete w[m];
+  const texts = { ...b.texts, ...a.texts };
+  for (const [k, v] of Object.entries(b.texts ?? {})) if (!texts[k]) texts[k] = v;
+  return { done: { ...a.done, ...b.done }, steps, hw, last, listen, words, texts };
 }
 export function replaceProgress(p: Progress) {
   set({ ...state, progress: p });

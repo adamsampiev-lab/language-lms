@@ -28,6 +28,9 @@ export type ChoiceItem = {
   a: number; // index of the right option
 };
 
+/** A homework item that the app checks itself: dialogues heard 3×, words practised, text written. */
+export type HwDo = 'listen' | 'words' | 'write';
+
 export type Step =
   | (StepBase & { t: 'dialogue'; img?: Img; lines: { s: string; ar: string; tr?: L }[] })
   | (StepBase & { t: 'vocab'; items: Word[] })
@@ -48,7 +51,11 @@ export type Step =
   | (StepBase & { t: 'lines' })
   | (StepBase & { t: 'pick'; items: { q?: string; opts: string[]; a: number[] }[] })
   | (StepBase & { t: 'media'; kind: 'audio' | 'video'; src?: string })
-  | (StepBase & { t: 'homework'; items: L[] })
+  | (StepBase & { t: 'homework'; items: (L & { do?: HwDo })[] })
+  // view only: all dialogues of a lesson on one page (LessonPage builds it)
+  | (StepBase & { t: 'dialogues'; items: (StepBase & { t: 'dialogue'; img?: Img; lines: { s: string; ar: string; tr?: L }[] })[] })
+  // view only: the lesson's extra files (PDF, Word) that tutors upload
+  | (StepBase & { t: 'files' })
   // text or extra material made by a tutor: Arabic text, translation, picture, link
   | (StepBase & { t: 'text'; ar?: string; tr?: L; img?: Img; link?: string; linkLabel?: string });
 

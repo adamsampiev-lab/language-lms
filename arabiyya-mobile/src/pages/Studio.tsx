@@ -5,6 +5,7 @@
 //   /studio/<level>/<unit>/<lesson>   the lesson: its blocks
 // Saving is automatic (a moment after each change). Pictures are made smaller in the browser
 // (at most 100 KB) and stored separately.
+import { Files, filesTitle } from '../components/Files';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { backend, useAccount, type Profile } from '../backend';
 import { refreshCustom } from '../content';
@@ -517,6 +518,7 @@ function LessonEditor({ lv, u, l, ro }: { lv: CLevel; u: CUnit; l: CLesson; ro: 
             + {s('addBlock')}
           </button>
         ))}
+      <LessonFilesPanel unit={unitId(lv, u)} n={shownLessons(u).findIndex((x) => x.key === l.key) + 1} />
       <button className="btn ghost block" onClick={preview} disabled={l.steps.length === 0}>
         <Icon name="eye" /> {s('preview')}
       </button>
@@ -922,5 +924,20 @@ export function ImagePick({ img, onChange, small, label, unit = '' }: { img?: st
       {!small && !img && <PicNote />}
       {err && <small className="form-err">{err}</small>}
     </div>
+  );
+}
+
+/** "Extra materials" of a lesson in the editors: PDF and Word files students open in the lesson. */
+export function LessonFilesPanel({ unit, n }: { unit: string; n: number }) {
+  const { lang } = useI18n();
+  return (
+    <Panel className="stack">
+      <Eyebrow>{filesTitle(lang)}</Eyebrow>
+      {n > 0 ? (
+        <Files unit={unit} lesson={n} manage />
+      ) : (
+        <p className="muted small">{lang === 'ru' ? 'Сначала добавьте в урок хотя бы один блок.' : 'Add at least one block to the lesson first.'}</p>
+      )}
+    </Panel>
   );
 }

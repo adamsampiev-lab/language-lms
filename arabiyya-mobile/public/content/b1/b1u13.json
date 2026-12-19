@@ -270,20 +270,23 @@
      },
      "items": [
       {
-       "ru": "Прослушайте диалог 3 раза и прочитайте его вслух по ролям.",
-       "en": "Listen to the dialogue 3 times and read it aloud, taking both parts."
+       "ru": "Прослушайте каждый диалог урока 3 раза до конца.",
+       "en": "Listen to each dialogue of the lesson 3 times, to the end.",
+       "do": "listen"
       },
       {
        "ru": "Выучите новые слова урока: تَذْكِرَةٌ، تَذاكِرُ، حَجْزٌ، يُغادِرُ، الخُطوطُ السُّعودِيَّةُ، الخُطوطُ الإِنْدونيسِيَّةُ، تَأْشيرَةُ الخُروجِ، تَأْشيرَةُ الدُّخولِ.",
-       "en": "Learn the new words: تَذْكِرَةٌ، تَذاكِرُ، حَجْزٌ، يُغادِرُ، الخُطوطُ السُّعودِيَّةُ، الخُطوطُ الإِنْدونيسِيَّةُ، تَأْشيرَةُ الخُروجِ، تَأْشيرَةُ الدُّخولِ."
+       "en": "Learn the new words: تَذْكِرَةٌ، تَذاكِرُ، حَجْزٌ، يُغادِرُ، الخُطوطُ السُّعودِيَّةُ، الخُطوطُ الإِنْدونيسِيَّةُ، تَأْشيرَةُ الخُروجِ، تَأْشيرَةُ الدُّخولِ.",
+       "do": "words"
       },
       {
-       "ru": "Напишите в тетради 3 своих предложения с новыми словами.",
-       "en": "Write 3 sentences of your own with the new words."
+       "ru": "Напишите в окне 3 своих предложения с новыми словами.",
+       "en": "Write 3 sentences of your own with the new words in the window.",
+       "do": "write"
       },
       {
-       "ru": "Запишите голосовое сообщение: прочитайте диалог и отправьте репетитору.",
-       "en": "Record a voice message reading the dialogue and send it to your tutor."
+       "ru": "Прочитайте диалог вслух по ролям.",
+       "en": "Read the dialogue aloud, taking both parts."
       }
      ]
     }
@@ -574,20 +577,23 @@
      },
      "items": [
       {
-       "ru": "Прослушайте диалог 3 раза и прочитайте его вслух по ролям.",
-       "en": "Listen to the dialogue 3 times and read it aloud, taking both parts."
+       "ru": "Прослушайте каждый диалог урока 3 раза до конца.",
+       "en": "Listen to each dialogue of the lesson 3 times, to the end.",
+       "do": "listen"
       },
       {
        "ru": "Выучите новые слова урока: فُنْدُقٌ، يُقيمُ، قادِمٌ، ضابِطٌ، زِيارَةٌ.",
-       "en": "Learn the new words: فُنْدُقٌ، يُقيمُ، قادِمٌ، ضابِطٌ، زِيارَةٌ."
+       "en": "Learn the new words: فُنْدُقٌ، يُقيمُ، قادِمٌ، ضابِطٌ، زِيارَةٌ.",
+       "do": "words"
       },
       {
-       "ru": "Напишите в тетради 3 своих предложения с новыми словами.",
-       "en": "Write 3 sentences of your own with the new words."
+       "ru": "Напишите в окне 3 своих предложения с новыми словами.",
+       "en": "Write 3 sentences of your own with the new words in the window.",
+       "do": "write"
       },
       {
-       "ru": "Запишите голосовое сообщение: прочитайте диалог и отправьте репетитору.",
-       "en": "Record a voice message reading the dialogue and send it to your tutor."
+       "ru": "Прочитайте диалог вслух по ролям.",
+       "en": "Read the dialogue aloud, taking both parts."
       }
      ]
     }
@@ -834,20 +840,23 @@
      },
      "items": [
       {
-       "ru": "Прослушайте диалог 3 раза и прочитайте его вслух по ролям.",
-       "en": "Listen to the dialogue 3 times and read it aloud, taking both parts."
+       "ru": "Прослушайте каждый диалог урока 3 раза до конца.",
+       "en": "Listen to each dialogue of the lesson 3 times, to the end.",
+       "do": "listen"
       },
       {
        "ru": "Выучите новые слова урока: يَفْتَحُ، حَقيبَةٌ، بَنْغَلاديش، يَفْقِدُ، لَوْنٌ.",
-       "en": "Learn the new words: يَفْتَحُ، حَقيبَةٌ، بَنْغَلاديش، يَفْقِدُ، لَوْنٌ."
+       "en": "Learn the new words: يَفْتَحُ، حَقيبَةٌ، بَنْغَلاديش، يَفْقِدُ، لَوْنٌ.",
+       "do": "words"
       },
       {
-       "ru": "Напишите в тетради 3 своих предложения с новыми словами.",
-       "en": "Write 3 sentences of your own with the new words."
+       "ru": "Напишите в окне 3 своих предложения с новыми словами.",
+       "en": "Write 3 sentences of your own with the new words in the window.",
+       "do": "write"
       },
       {
-       "ru": "Запишите голосовое сообщение: прочитайте диалог и отправьте репетитору.",
-       "en": "Record a voice message reading the dialogue and send it to your tutor."
+       "ru": "Прочитайте диалог вслух по ролям.",
+       "en": "Read the dialogue aloud, taking both parts."
       }
      ]
     }
@@ -1306,12 +1315,14 @@
      },
      "items": [
       {
-       "ru": "Повторите слова юнита в разделе «Слова»: карточки и игра на скорость.",
-       "en": "Revise the unit's words in Words: flip cards and the speed game."
+       "ru": "Выучите слова урока: «Карточки», затем «На скорость» или «Написать».",
+       "en": "Learn the lesson's words: Cards, then Speed or Write.",
+       "do": "words"
       },
       {
-       "ru": "Напишите по памяти 10 слов юнита с переводом.",
-       "en": "Write 10 words from this unit from memory, with their meaning."
+       "ru": "Напишите в окне по памяти 10 слов юнита с переводом.",
+       "en": "Write 10 words from this unit from memory, with their meaning, in the window.",
+       "do": "write"
       },
       {
        "ru": "Повторите упражнения урока ещё раз без ошибок.",
@@ -1849,12 +1860,14 @@
      },
      "items": [
       {
-       "ru": "Перепишите таблицу «Сводка грамматики» в тетрадь.",
-       "en": "Copy the grammar summary table into your notebook."
+       "ru": "Перепишите в окне таблицу «Сводка грамматики».",
+       "en": "Copy the grammar summary table in the window.",
+       "do": "write"
       },
       {
-       "ru": "Составьте по 2 предложения на каждую строку таблицы.",
-       "en": "Make 2 sentences for each row of the table."
+       "ru": "Напишите в окне по 2 предложения на каждую строку таблицы.",
+       "en": "Write 2 sentences for each row of the table in the window.",
+       "do": "write"
       },
       {
        "ru": "Проговорите вслух все тренировки урока, не подглядывая в ответ.",
@@ -2347,8 +2360,8 @@
        "en": "Listen to and repeat the word pairs 3 times, minding the difference between the sounds."
       },
       {
-       "ru": "Выучите наизусть один аят из урока и запишите его чтение голосом.",
-       "en": "Learn one verse from the lesson by heart and record yourself reciting it."
+       "ru": "Выучите наизусть один аят из урока.",
+       "en": "Learn one verse from the lesson by heart."
       },
       {
        "ru": "Повторите задания на аудирование без подсказок текста.",
@@ -2855,12 +2868,14 @@
      },
      "items": [
       {
-       "ru": "Письменно ответьте на вопросы урока о себе.",
-       "en": "Write your own answers to the lesson's questions."
+       "ru": "Ответьте в окне на вопросы урока о себе.",
+       "en": "Answer the lesson's questions about yourself in the window.",
+       "do": "write"
       },
       {
-       "ru": "Запишите рассказ о себе на 1 минуту по теме урока и отправьте репетитору.",
-       "en": "Record a 1-minute talk about yourself on the lesson's topic and send it to your tutor."
+       "ru": "Напишите в окне рассказ о себе по теме урока (5–6 предложений).",
+       "en": "Write about yourself on the lesson's topic in the window (5–6 sentences).",
+       "do": "write"
       },
       {
        "ru": "Разыграйте диалоги урока с другом или членом семьи.",
@@ -3344,12 +3359,14 @@
        "en": "Read the lesson's texts aloud twice."
       },
       {
-       "ru": "Письменно ответьте на вопросы к текстам полными предложениями.",
-       "en": "Answer the questions about the texts in full sentences, in writing."
+       "ru": "Ответьте в окне на вопросы к текстам полными предложениями.",
+       "en": "Answer the questions about the texts in full sentences in the window.",
+       "do": "write"
       },
       {
-       "ru": "Перескажите один текст своими словами (3–4 предложения).",
-       "en": "Retell one text in your own words (3–4 sentences)."
+       "ru": "Напишите в окне пересказ одного текста своими словами (3–4 предложения).",
+       "en": "Retell one text in your own words in the window (3–4 sentences).",
+       "do": "write"
       }
      ]
     }
@@ -4152,16 +4169,14 @@
      },
      "items": [
       {
-       "ru": "Напишите в тетради каждую букву урока: по 2 строки всех форм.",
-       "en": "Write each letter of the lesson in your notebook: 2 lines of every form."
+       "ru": "Напишите в окне каждую букву урока во всех формах.",
+       "en": "Write each letter of the lesson in all its forms in the window.",
+       "do": "write"
       },
       {
-       "ru": "Перепишите слова урока по 3 раза.",
-       "en": "Copy the lesson's words 3 times each."
-      },
-      {
-       "ru": "Сфотографируйте страницу и отправьте репетитору на проверку.",
-       "en": "Take a photo of the page and send it to your tutor for checking."
+       "ru": "Напишите в окне слова урока по 3 раза.",
+       "en": "Write the lesson's words 3 times each in the window.",
+       "do": "write"
       }
      ]
     }

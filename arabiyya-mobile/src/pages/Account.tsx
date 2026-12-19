@@ -241,6 +241,14 @@ function ProfileView({ p }: { p: Profile }) {
           <RoleTag p={p} />
         </div>
         {p.tutorRequest && p.role === 'student' && <p className="form-ok">{a('tutorPending')}</p>}
+        {!p.tutorRequest && p.role === 'student' && (
+          <div className="stack ask-tutor">
+            <button className="btn ghost block" onClick={async () => { const b = await backend(); await b.requestTutor(); await b.refresh(); }}>
+              <Icon name="person" /> {a('askTutor')}
+            </button>
+            <small className="muted">{a('askTutorHint')}</small>
+          </div>
+        )}
         <div className="access-row">
           <Eyebrow>{a('access')}</Eyebrow>
           <span className={acc.has ? 'ok-text' : 'bad-text'}>

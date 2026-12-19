@@ -1005,3 +1005,50 @@ body.no-scroll { overflow: hidden; }
 .core-item-body { flex: 1; min-width: 0; display: grid; gap: 8px; }
 .core-obj { display: grid; gap: 8px; }
 .core-add { justify-self: start; margin-top: 6px; }
+
+/* pairs: clear selection + numbered pairs (colour is not the only cue) */
+.m-item { position: relative; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.m-item.sel { border: 3px solid var(--gold, #D4A437); background: var(--gold-soft); transform: translateY(-3px) scale(1.03); box-shadow: 0 0 0 4px rgba(212,164,55,.28), 0 10px 22px rgba(0,0,0,.28); z-index: 1; }
+.match:has(.m-item.sel) .m-item:not(.sel):not(.done) { opacity: .92; }
+.m-item.done { border: 2px solid rgba(0,0,0,.18); opacity: .9; }
+.m-item.done.c0 { border-color: #3d9a85; } .m-item.done.c1 { border-color: #c9952b; } .m-item.done.c2 { border-color: #8b6fc6; }
+.m-item.done.c3 { border-color: #4f84c4; } .m-item.done.c4 { border-color: #c45b7f; } .m-item.done.c5 { border-color: #5fa046; }
+.m-num { position: absolute; top: 4px; inset-inline-start: 4px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 8px; background: #0B0B0B; color: #D4A437; font: 700 .78rem/22px Figtree, system-ui, sans-serif; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.m-num.m-pick { background: #D4A437; color: #0B0B0B; }
+
+.dialogues { display: grid; gap: 1.6rem; }
+.dlg-part + .dlg-part { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.dlg-part > .step-title { margin-bottom: .2rem; }
+.heard { margin-inline-start: .4rem; font-size: .78rem; opacity: .75; }
+
+/* smart homework */
+.hw-item { cursor: default; }
+.hw-item.on span:last-child { opacity: 1; text-decoration: none; }
+.hw-item .hw-box { background: none; padding: 0; cursor: pointer; }
+.hw-item.auto:not(.on) .hw-box { border-style: dashed; opacity: .75; }
+.hw-item.auto:not(.on) .hw-box svg { width: 13px; height: 13px; }
+.hw-text { flex: 1; min-width: 0; display: grid; gap: 6px; text-align: start; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.hw-item.on .hw-text > span:first-child { opacity: .65; text-decoration: line-through; }
+.hw-meter { display: flex; flex-wrap: wrap; gap: 6px; }
+.hw-meter span { font-size: 13px; padding: 2px 9px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted, inherit); }
+.hw-meter span.ok { border-color: var(--accent); color: var(--accent); }
+.hw-written { font-size: 14px; opacity: .8; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 4.5em; overflow: hidden; }
+.hw-go { font-size: 13px; font-weight: 600; color: var(--accent); }
+/* writing window */
+.write-sheet { display: grid; gap: 10px; }
+.write-box { width: 100%; min-height: 150px; resize: vertical; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-family: 'Noto Naskh Arabic', Figtree, serif; font-size: 20px; line-height: 1.7; }
+.write-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.akey.mark { font-size: 22px; }
+.write-sheet .akeys { margin-top: 0; }
+/* lesson words block */
+.wmodes.in-lesson .w-modes { margin-top: 0; }
+.pct-line { font-weight: 600; margin: .3rem 0; }
+/* extra materials */
+.file-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.file-row { display: flex; gap: 8px; align-items: center; }
+.file-open { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; text-align: start; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.file-t { flex: 1; min-width: 0; display: grid; }
+.file-t strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-ico { flex: none; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font: 800 12px/1 Figtree, sans-serif; color: #fff; }
+.file-ico.pdf { background: #b3261e; } .file-ico.doc { background: #2b579a; }
+.ask-tutor { margin-top: 10px; }

@@ -1,16 +1,18 @@
 // One renderer per step type. Every step is usable alone (self-study) and on a shared screen (live class).
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import type { ChoiceItem, Step } from '../types';
+import type { ChoiceItem, HwDo, L, Step } from '../types';
 import { Ar, Icon, Pic, Play } from '../components/ui';
 import { useI18n } from '../i18n';
-import { setHw, useProgress, useSettings } from '../store';
+import { countListen, setHw, setText, useProgress, useSettings } from '../store';
+import { WriteSheet } from '../components/WriteSheet';
 import { DEFAULT_CARD, hasContacts, tutorCard, useAccount, type TutorCard } from '../backend';
 import { ShareMenu } from '../components/ShareMenu';
 import { AssignBox } from '../components/Assign';
 import { play, sourceFor, stopAudio, type AudioSource } from '../audio';
 import { stripMarks } from '../script';
-import { formKey, loadForms } from '../content';
 import { go } from '../router';
+import { Files } from '../components/Files';
+import { WordModes } from '../pages/Words';
 
 type P<T extends Step['t']> = { step: Extract<Step, { t: T }>; unit: string };
 
@@ -31,7 +33,8 @@ function shuffled<T>(xs: T[], seed: string): T[] {
 
 // ---------------- Dialogue ----------------
 const SPEAKER_COLORS = ['sp-a', 'sp-b', 'sp-c'];
-function Dialogue({ step, unit }: P<'dialogue'>) {
+let dlgRun = 0; // only the newest "Listen" keeps playing
+function Dialogue({ step, unit, hk }: P<'dialogue'> & { hk?: string }) {
   const { tr, t } = useI18n();
   const [src, setSrc] = useState<AudioSource | null>(null);
   useEffect(() => {
@@ -48,12 +51,17 @@ function Dialogue({ step, unit }: P<'dialogue'>) {
   }, []);
   async function playAll() {
     stop.current = false;
-    for (let i = 0; i < step.lines.length && !stop.current; i++) {
+    const run = ++dlgRun;
+    let i = 0;
+    for (; i < step.lines.length && !stop.current && run === dlgRun; i++) {
       setPlaying(i);
       await play(step.lines[i].ar, 1, step.lines[i].s);
     }
-    setPlaying(-1);
+    if (!stop.current) setPlaying(-1);
+    // played to the end: counts for the homework "listen 3 times"
+    if (hk && i === step.lines.length && !stop.current && run === dlgRun) countListen(hk);
   }
+  const heard = useProgress().listen?.[hk ?? ''] ?? 0;
   return (
     <div className="dialogue">
       <Pic unit={unit} img={step.img} className="hero" />
@@ -64,6 +72,7 @@ function Dialogue({ step, unit }: P<'dialogue'>) {
           <button className="btn ghost" onClick={playAll}>
             <Icon name="play" /> {t('listen')}
             {src === 'synth' && <span className="synth">{t('synth')}</span>}
+            {hk && heard > 0 && <span className="heard">×{heard}</span>}
           </button>
         )}
       </div>
@@ -89,32 +98,10 @@ function Dialogue({ step, unit }: P<'dialogue'>) {
 }
 
 // ---------------- Vocabulary cards ----------------
-function Vocab({ step, unit }: P<'vocab'>) {
-  const { tr, t } = useI18n();
-  const { translation } = useSettings();
-  const [forms, setForms] = useState<Map<string, string>>();
-  useEffect(() => {
-    loadForms().then((items) => setForms(new Map(items.flatMap((x) => x.keys.map((k) => [k, x.id] as [string, string])))));
-  }, []);
-  return (
-    <div className="grid cards">
-      {step.items.map((w, i) => {
-        const fid = forms?.get(formKey(w.ar));
-        return (
-          <div key={i} className="card word" role="button" tabIndex={0} onClick={() => play(w.ar)}>
-            {w.img ? <Pic unit={unit} img={w.img} /> : step.items.some((x) => x.img) ? <div className="pic-blank" /> : null}
-            <Ar>{w.ar}</Ar>
-            {translation && tr(w.tr) && <span className="trans">{tr(w.tr)}</span>}
-            {fid && (
-              <button className="fm-link" onClick={(e) => (e.stopPropagation(), go('/forms/' + fid))}>
-                <Icon name="forms" /> {t('forms')}
-              </button>
-            )}
-          </div>
-        );
-      })}
-    </div>
-  );
+function Vocab({ step, unit, lesson }: P<'vocab'> & { lesson: number }) {
+  // the lesson's words in the same three modes as the Words page; results count for homework
+  const list = useMemo(() => step.items.map((w) => ({ ar: w.ar, tr: { en: w.tr?.en, ru: w.tr?.ru }, unit })), [step.items, unit]);
+  return <WordModes list={list} scoreKey={`${unit}/${lesson}`} inLesson />;
 }
 
 // ---------------- Multiple choice (text, pictures or audio prompt) ----------------
@@ -209,14 +196,18 @@ function Match({ step, unit }: P<'match'>) {
             <Fragment key={k}>
               <button
                 className={`m-item ${sel === li ? 'sel' : ''} ${done.includes(li) ? 'done c' + (done.indexOf(li) % 6) : ''}`}
-                onClick={() => !done.includes(li) && setSel(li)}
+                onClick={() => !done.includes(li) && setSel(sel === li ? null : li)}
+                aria-pressed={sel === li}
               >
+                {done.includes(li) && <span className="m-num">{done.indexOf(li) + 1}</span>}
+                {sel === li && <span className="m-num m-pick">✓</span>}
                 <Ar>{step.pairs[li].ar}</Ar>
               </button>
               <button
                 className={`m-item ${step.pairs[ri].img ? 'm-img' : ''} ${done.includes(ri) ? 'done c' + (done.indexOf(ri) % 6) : ''} ${bad === ri ? 'shake' : ''}`}
                 onClick={() => pickRight(ri)}
               >
+                {done.includes(ri) && <span className="m-num">{done.indexOf(ri) + 1}</span>}
                 {step.pairs[ri].img ? (
                   <Pic unit={unit} img={step.pairs[ri].img} />
                 ) : step.pairs[ri].bt ? (
@@ -625,7 +616,19 @@ function Media({ step }: P<'media'>) {
 // ---------------- Homework ----------------
 // Ticks are kept with the progress (so they follow the account to every device).
 // A student sends the result to their tutor; a tutor sends the task with a lesson link to a student.
-function Homework({ step, where, title }: { step: Extract<Step, { t: 'homework' }>; where: string; title: string }) {
+export type LessonCtx = { dialogues: number; dlgStep: number; vocabStep: number };
+const hwKind = (it: L & { do?: HwDo }): HwDo | 'voice' | undefined => {
+  if (it.do) return it.do;
+  const x = `${it.ru} ${it.en}`;
+  if (/голос|Запишите (рассказ|голос)|record (a|yourself)|voice message/i.test(x)) return 'voice';
+  if (/Прослушайте .*диалог|Listen to the dialogue/i.test(x)) return 'listen';
+  if (/(Выучите|Повторите) .*слова|(learn|revise) the .*words/i.test(x)) return 'words';
+  if (/в окне|in the window/i.test(x)) return 'write';
+  return undefined;
+};
+const LISTEN_TIMES = 3;
+
+function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homework' }>; where: string; title: string; ctx?: LessonCtx }) {
   const { t, tx } = useI18n();
   const prog = useProgress();
   const { role } = useSettings();
@@ -633,6 +636,7 @@ function Homework({ step, where, title }: { step: Extract<Step, { t: 'homework' 
   const done = prog.hw[where] ?? [];
   const staff = user ? user.role !== 'student' : role === 'tutor';
   const [card, setCard] = useState<TutorCard | null>(DEFAULT_CARD);
+  const [writing, setWriting] = useState<number | null>(null);
   useEffect(() => {
     let off = false;
     if (staff || !user?.tutorUid) setCard(DEFAULT_CARD);
@@ -641,57 +645,158 @@ function Homework({ step, where, title }: { step: Extract<Step, { t: 'homework' 
       off = true;
     };
   }, [staff, user?.tutorUid]);
+  const unit = where.slice(0, where.lastIndexOf('/'));
+  const lessonN = Number(where.slice(where.lastIndexOf('/') + 1));
+  const items = step.items.map((it, i) => ({ it, i, kind: hwKind(it) })).filter((x) => x.kind !== 'voice');
+  const D = ctx?.dialogues ?? 0;
+  const heard = (k: number) => prog.listen?.[`${where}#${k}`] ?? 0;
+  const ws = { ...prog.words?.[`unit:${unit}`] };
+  for (const m of ['speed', 'type'] as const) ws[m] = Math.max(ws[m] ?? 0, prog.words?.[where]?.[m] ?? 0) || undefined;
+  const text = (i: number) => prog.texts?.[`${where}#${i}`] ?? '';
+  // items the app checks itself: null = an ordinary tick
+  const auto = (kind: string | undefined, i: number): boolean | null =>
+    kind === 'listen' && D > 0
+      ? Array.from({ length: D }, (_, k) => heard(k)).every((h) => h >= LISTEN_TIMES)
+      : kind === 'words'
+        ? (ws.speed ?? 0) >= 80 || (ws.type ?? 0) >= 60
+        : kind === 'write'
+          ? text(i).trim().length > 0
+          : null;
+  const autoKey = items.map(({ kind, i }) => `${i}:${auto(kind, i)}`).join();
+  useEffect(() => {
+    if (staff) return;
+    let next = [...done];
+    for (const { kind, i } of items) {
+      const a = auto(kind, i);
+      if (a === true && !next.includes(i)) next.push(i);
+      if (a === false && next.includes(i)) next = next.filter((x) => x !== i);
+    }
+    if (next.length !== done.length || next.some((x) => !done.includes(x))) setHw(where, next);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoKey, staff]);
   const toggle = (i: number) => setHw(where, done.includes(i) ? done.filter((x) => x !== i) : [...done, i]);
+  const toStep = (s: number) => s >= 0 && go(`/lesson/${unit}/${lessonN}?s=${s}`, true);
+  const open = (kind: string | undefined, i: number) => {
+    if (kind === 'listen' && ctx && ctx.dlgStep >= 0) return toStep(ctx.dlgStep);
+    if (kind === 'words') {
+      if (ctx && ctx.vocabStep >= 0) return toStep(ctx.vocabStep);
+      sessionStorage.setItem('wunit', unit);
+      return go('/words');
+    }
+    if (kind === 'write') return setWriting(i);
+    toggle(i);
+  };
   const head = `${t('homework')} · ${title}`;
-  const lines = step.items.map((it, i) => `${staff ? `${i + 1}.` : done.includes(i) ? '✓' : '○'} ${tx(it)}`);
-  const text = staff
+  const lines = items.map(({ it, i }) => {
+    const w = text(i).trim();
+    return `${staff ? `${i + 1}.` : done.includes(i) ? '✓' : '○'} ${tx(it)}${!staff && w ? `\n   ✎ ${w.replace(/\n/g, '\n     ')}` : ''}`;
+  });
+  const msg = staff
     ? `${head}\n${lines.join('\n')}\n\n${t('hwOpen')}:`
-    : `${head}\n${lines.join('\n')}\n${t('hwDone')}: ${done.length}/${step.items.length}${user ? `\n${user.name}` : ''}`;
+    : `${head}\n${lines.join('\n')}\n${t('hwDone')}: ${items.filter((x) => done.includes(x.i)).length}/${items.length}${user ? `\n${user.name}` : ''}`;
   return (
     <div className="stack">
       <p className="hint">{t('homeworkHint')}</p>
       <ul className="hw-list">
-        {step.items.map((it, i) => (
-          <li key={i}>
-            <button className={`hw-item ${done.includes(i) ? 'on' : ''}`} onClick={() => toggle(i)} aria-pressed={done.includes(i)}>
-              <span className="hw-box">{done.includes(i) && <Icon name="check" />}</span>
-              <span>{tx(it)}</span>
-            </button>
-          </li>
-        ))}
+        {items.map(({ it, i, kind }) => {
+          const a = auto(kind, i);
+          const on = done.includes(i);
+          return (
+            <li key={i} className="hw-li">
+              <div className={`hw-item ${on ? 'on' : ''} ${a !== null ? 'auto' : ''}`}>
+                <button
+                  className="hw-box"
+                  onClick={() => (a === null ? toggle(i) : open(kind, i))}
+                  aria-pressed={on}
+                  aria-label={a === null ? t('hwTick') : t('hwAutoTick')}
+                  title={a === null ? t('hwTick') : t('hwAutoTick')}
+                >
+                  {on ? <Icon name="check" /> : a !== null ? <Icon name="lock" /> : null}
+                </button>
+                <button className="hw-text" onClick={() => open(kind, i)}>
+                  <span>{tx(it)}</span>
+                  {kind === 'listen' && D > 0 && (
+                    <span className="hw-meter">
+                      {Array.from({ length: D }, (_, k) => (
+                        <span key={k} className={heard(k) >= LISTEN_TIMES ? 'ok' : ''}>
+                          {t('dlgN')} {k + 1}: {Math.min(heard(k), LISTEN_TIMES)}/{LISTEN_TIMES}
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                  {kind === 'words' && (
+                    <span className="hw-meter">
+                      <span className={(ws.speed ?? 0) >= 80 ? 'ok' : ''}>
+                        {t('wSpeed')}: {ws.speed != null ? `${ws.speed}%` : '—'} / 80%
+                      </span>
+                      <span className={(ws.type ?? 0) >= 60 ? 'ok' : ''}>
+                        {t('wType')}: {ws.type != null ? `${ws.type}%` : '—'} / 60%
+                      </span>
+                    </span>
+                  )}
+                  {kind === 'write' && text(i).trim() && <span className="hw-written">✎ {text(i).trim()}</span>}
+                  {a !== null && <span className="hw-go">{kind === 'write' ? t('hwWrite') : t('hwOpenIt')} →</span>}
+                </button>
+              </div>
+            </li>
+          );
+        })}
       </ul>
+      {writing !== null && (
+        <WriteSheet title={tx(step.items[writing])} value={text(writing)} onChange={(v) => setText(`${where}#${writing}`, v)} onClose={() => setWriting(null)} />
+      )}
       <div className="hw-send">
-        {staff && <span className="muted small">{t('sendStudentHint')}</span>}
-        {!staff && !hasContacts(card) && <span className="muted small">{t('noContacts')}</span>}
-        <ShareMenu
-          label={t(staff ? 'sendStudent' : 'sendTutor')}
-          subject={head}
-          text={text}
-          url={staff ? location.href : undefined}
-          to={staff ? undefined : card}
-        />
-        {user && staff && (
-          <AssignBox
-            unit={where.slice(0, where.lastIndexOf('/'))}
-            lesson={Number(where.slice(where.lastIndexOf('/') + 1))}
-            step={Number(new URLSearchParams(location.hash.split('?')[1] ?? '').get('s')) || 0}
-            title={title}
-            items={step.items}
-          />
+        {staff ? (
+          user && (
+            <AssignBox
+              unit={where.slice(0, where.lastIndexOf('/'))}
+              lesson={Number(where.slice(where.lastIndexOf('/') + 1))}
+              step={Number(new URLSearchParams(location.hash.split('?')[1] ?? '').get('s')) || 0}
+              title={title}
+              items={step.items}
+            />
+          )
+        ) : (
+          <>
+            {!hasContacts(card) && <span className="muted small">{t('noContacts')}</span>}
+            <ShareMenu label={t('sendTutor')} subject={head} text={msg} to={card} />
+          </>
         )}
       </div>
     </div>
   );
 }
 
-export function StepView({ step, unit, lesson, title = '' }: { step: Step; unit: string; lesson?: number; title?: string }) {
+function DlgPart({ step, unit, hk, k }: P<'dialogue'> & { hk: string; k: number }) {
+  const { tr } = useI18n();
+  const { translation } = useSettings();
+  return (
+    <section className="dlg-part" id={`dlg-${k}`}>
+      {step.title.ar && <Ar className="step-title">{step.title.ar}</Ar>}
+      {translation && tr(step.title) && <div className="subtitle">{tr(step.title)}</div>}
+      <Dialogue step={step} unit={unit} hk={hk} />
+    </section>
+  );
+}
+
+export function StepView({ step, unit, lesson, title = '', ctx }: { step: Step; unit: string; lesson?: number; title?: string; ctx?: LessonCtx }) {
   switch (step.t) {
     case 'homework':
-      return <Homework step={step} where={`${unit}/${lesson ?? 0}`} title={title} />;
+      return <Homework step={step} where={`${unit}/${lesson ?? 0}`} title={title} ctx={ctx} />;
     case 'dialogue':
-      return <Dialogue step={step} unit={unit} />;
+      return <Dialogue step={step} unit={unit} hk={`${unit}/${lesson ?? 0}#0`} />;
+    case 'dialogues':
+      return (
+        <div className="dialogues">
+          {step.items.map((d, k) => (
+            <DlgPart key={k} step={d} unit={unit} hk={`${unit}/${lesson ?? 0}#${k}`} k={k} />
+          ))}
+        </div>
+      );
+    case 'files':
+      return <Files unit={unit} lesson={lesson ?? 0} />;
     case 'vocab':
-      return <Vocab step={step} unit={unit} />;
+      return <Vocab step={step} unit={unit} lesson={lesson ?? 0} />;
     case 'choice':
       return <Choice step={step} unit={unit} />;
     case 'match':

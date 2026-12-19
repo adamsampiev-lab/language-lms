@@ -77,6 +77,7 @@ export interface Impl {
   getTutorCard(uid: string): Promise<TutorCard | null>;
   setTutorCard(card: TutorCard): Promise<void>; // the signed-in tutor's own card
   setMyTutor(tutorUid: string): Promise<void>; // the signed-in student's tutor
+  requestTutor(): Promise<void>; // the signed-in student asks the admin for the tutor role
   loadProgress(): Promise<Partial<Progress> | null>; // the signed-in user's progress on the server
   saveProgress(p: Progress): Promise<void>;
   // Tutor area: levels made by tutors (students get published ones only) and their pictures
@@ -94,6 +95,22 @@ export interface Impl {
   listAssignments(studentUid: string): Promise<Assignment[]>;
   deleteAssignment(id: string): Promise<void>;
   progressOf(uid: string): Promise<Partial<Progress> | null>; // tutors: a student's progress
+  // Extra materials of a lesson (PDF, Word) that tutors upload; "lesson" = "b1u01~3"
+  listFiles(lesson: string): Promise<LessonFile[]>;
+  uploadFile(lesson: string, name: string, type: string, data: string, onPart?: (done: number, all: number) => void): Promise<void>; // data = base64
+  fileData(f: LessonFile): Promise<string>; // base64
+  deleteFile(f: LessonFile): Promise<void>;
+}
+
+export interface LessonFile {
+  id: string;
+  lesson: string;
+  name: string;
+  type: string; // MIME type
+  size: number; // bytes
+  parts: number;
+  by: string;
+  at: number;
 }
 
 // ---- account state -------------------------------------------------------------------------

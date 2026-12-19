@@ -198,6 +198,18 @@ const S = {
   eraser: { ar: 'ممحاة', en: 'Eraser', ru: 'Ластик' },
   save: { ar: 'حفظ', en: 'Save', ru: 'Сохранить' },
   cancel: { ar: 'إلغاء', en: 'Cancel', ru: 'Отмена' },
+  ready: { ar: 'تمّ', en: 'Done', ru: 'Готово' },
+  dlgN: { ar: 'الحوار', en: 'Dialogue', ru: 'Диалог' },
+  hwTick: { ar: 'علامة', en: 'Tick', ru: 'Отметить' },
+  hwAutoTick: { ar: 'تُوضع العلامة تلقائيًا عند الإنجاز', en: 'Ticks itself when done', ru: 'Галочка поставится сама, когда задание выполнено' },
+  hwOpenIt: { ar: 'افتح', en: 'Open', ru: 'Перейти' },
+  hwWrite: { ar: 'اكتب', en: 'Write', ru: 'Написать' },
+  writeTitle: { ar: 'اكتب هنا', en: 'Write here', ru: 'Напишите здесь' },
+  arKeys: { ar: 'لوحة المفاتيح العربية', en: 'Arabic keyboard', ru: 'Арабская клавиатура' },
+  devKeys: { ar: 'لوحة مفاتيح الجهاز', en: 'Device keyboard', ru: 'Клавиатура устройства' },
+  saved: { ar: 'محفوظ', en: 'Saved', ru: 'Сохранено' },
+  correctPct: { ar: 'صحيح', en: 'correct', ru: 'правильно' },
+  lastPass: { ar: 'الجولة الأخيرة', en: 'Last round', ru: 'Последний круг' },
   delete: { ar: 'حذف', en: 'Delete', ru: 'Удалить' },
 } satisfies Record<string, Record<Lang, string>>;
 
@@ -217,6 +229,8 @@ export const KIND: Record<string, Record<Lang, string>> = {
 };
 
 export const STEP: Record<string, Record<Lang, string>> = {
+  dialogues: { ar: 'الحوارات', en: 'Dialogues', ru: 'Диалоги' },
+  files: { ar: 'مواد إضافية', en: 'Extra materials', ru: 'Доп. материалы' },
   dialogue: { ar: 'حوار', en: 'Dialogue', ru: 'Диалог' },
   vocab: { ar: 'مفردات', en: 'Words', ru: 'Слова' },
   choice: { ar: 'اختر', en: 'Choose', ru: 'Выбор' },

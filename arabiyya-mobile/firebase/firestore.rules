@@ -34,7 +34,8 @@ service cloud.firestore {
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.createdAt == request.time
         && request.resource.data.tutorRequest is bool;
-      allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'paid', 'tutorUid'])
+      allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'paid', 'tutorUid', 'tutorRequest'])
+          && request.resource.data.get('tutorRequest', false) is bool
           && (!('paid' in request.resource.data) || request.resource.data.paid == null
               || (request.resource.data.paid.at == request.time && request.resource.data.paid.note.size() <= 300))
           && (!('tutorUid' in request.resource.data) || request.resource.data.tutorUid == null
@@ -74,8 +75,30 @@ service cloud.firestore {
       allow get: if isSelf(uid) || isTutor();
       allow list: if isTutor();
       allow write: if isSelf(uid)
-        && request.resource.data.keys().hasOnly(['done', 'steps', 'hw', 'last', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['done', 'steps', 'hw', 'last', 'updatedAt', 'listen', 'words', 'texts'])
         && request.resource.data.done is map && request.resource.data.steps is map && request.resource.data.hw is map;
+    }
+
+    // mfiles/{id}: a lesson's extra file (PDF, Word): meta here, base64 parts in mfiles/{id}/parts/{i}.
+    // Everyone reads (like lessons); tutors upload; the uploader or the admin deletes.
+    match /mfiles/{id} {
+      allow get, list: if true;
+      allow create: if isTutor()
+        && request.resource.data.keys().hasOnly(['lesson', 'name', 'type', 'size', 'parts', 'by', 'at'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.lesson is string && request.resource.data.lesson.size() <= 80
+        && request.resource.data.name is string && request.resource.data.name.size() <= 200
+        && request.resource.data.type is string && request.resource.data.type.size() <= 120
+        && request.resource.data.parts is int && request.resource.data.parts >= 1 && request.resource.data.parts <= 40
+        && request.resource.data.size is int && request.resource.data.at == request.time;
+      allow delete: if isTutor() && (resource.data.by == request.auth.uid || isAdmin());
+      match /parts/{i} {
+        allow get: if true;
+        allow list: if false;
+        allow create: if isTutor() && request.resource.data.keys().hasOnly(['d', 'by']) && request.resource.data.by == request.auth.uid
+          && request.resource.data.d is string && request.resource.data.d.size() <= 700000;
+        allow delete: if isTutor() && (resource.data.by == request.auth.uid || isAdmin());
+      }
     }
 
     match /clevels/{id} {

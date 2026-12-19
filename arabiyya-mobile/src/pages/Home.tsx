@@ -8,7 +8,8 @@ import { Icon } from '../components/ui';
 import { Eyebrow, Footer, Panel, Shell } from '../components/shell';
 import { KIND } from '../strings';
 import { imgUrl } from '../content';
-import { useAccount } from '../backend';
+import { backend, useAccount } from '../backend';
+import { useEffect, useState } from 'react';
 import { useMyTasks } from './Tasks';
 import { useA } from '../acc-strings';
 import { taskState } from '../components/Assign';
@@ -101,6 +102,7 @@ export function Home() {
         })}
       </div>
 
+      {user?.role === 'admin' && <TutorRequests />}
       {user && user.role === 'student' && (tasks?.length ?? 0) > 0 && (
         <Panel className="feature" onClick={() => go('/tasks')}>
           <span className="feature-icon">
@@ -217,5 +219,33 @@ function Skeleton() {
         ))}
       </div>
     </div>
+  );
+}
+
+/** Admin only: students who asked for the tutor role. */
+function TutorRequests() {
+  const a = useA();
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    backend()
+      .then((b) => b.listUsers())
+      .then((u) => setN(u.filter((x) => x.role === 'student' && x.tutorRequest).length), () => {});
+  }, []);
+  if (!n) return null;
+  return (
+    <Panel className="feature" onClick={() => (sessionStorage.setItem('yusr.ufilter', 'req'), go('/users'))}>
+      <span className="feature-icon">
+        <Icon name="person" />
+      </span>
+      <span className="feature-t">
+        <span className="feature-title">
+          {a('tutorReqs')} <span className="count-badge">{n}</span>
+        </span>
+        <span className="muted">{a('tutorReqsText')}</span>
+      </span>
+      <span className="accent flip">
+        <Icon name="arrow" />
+      </span>
+    </Panel>
   );
 }

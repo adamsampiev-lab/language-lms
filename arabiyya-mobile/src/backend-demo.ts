@@ -1,6 +1,6 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
-import type { Assignment, Impl, LiveDoc, Profile, TutorCard } from './backend';
+import type { Assignment, Impl, LessonFile, LiveDoc, Profile, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
 
@@ -15,6 +15,7 @@ interface DB {
   overrides: Record<string, unknown>;
   images: Record<string, string>;
   assignments: Record<string, Assignment>;
+  files?: Record<string, LessonFile & { data: string }>;
   me: string | null;
 }
 const KEY = 'yusr.demo';
@@ -155,6 +156,11 @@ export function create(): Impl {
       db.users[me()!].tutorUid = tutorUid;
       write(db);
     },
+    async requestTutor() {
+      const db = read();
+      db.users[me()!].tutorRequest = true;
+      write(db);
+    },
     async loadProgress() {
       const uid = me();
       return uid ? (read().progress[uid] ?? null) : null;
@@ -215,6 +221,28 @@ export function create(): Impl {
       if (!uid) return;
       const db = read();
       db.progress[uid] = p;
+      write(db);
+    },
+    async listFiles(lesson) {
+      return Object.values(read().files ?? {})
+        .filter((f) => f.lesson === lesson)
+        .map(({ data: _d, ...f }) => (void _d, f))
+        .sort((a, b) => a.at - b.at);
+    },
+    async uploadFile(lesson, name, type, data, onPart) {
+      if (data.length > 3_000_000) throw fail('demo/too-big');
+      const db = read();
+      const id = Math.random().toString(36).slice(2, 10);
+      db.files = { ...db.files, [id]: { id, lesson, name, type, size: Math.round((data.length * 3) / 4), parts: 1, by: me()!, at: Date.now(), data } };
+      write(db);
+      onPart?.(1, 1);
+    },
+    async fileData(f) {
+      return read().files?.[f.id]?.data ?? '';
+    },
+    async deleteFile(f) {
+      const db = read();
+      delete db.files?.[f.id];
       write(db);
     },
   };

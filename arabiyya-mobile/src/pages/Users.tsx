@@ -16,7 +16,8 @@ export function Users() {
   const { t, lang } = useI18n();
   const { user } = useAccount();
   const [list, setList] = useState<Profile[] | null>(null);
-  const [f, setF] = useState<F>('all');
+  const [f, setF] = useState<F>(() => (sessionStorage.getItem('yusr.ufilter') as F) || 'all');
+  useEffect(() => sessionStorage.removeItem('yusr.ufilter'), []);
   const [q, setQ] = useState('');
   const admin = user?.role === 'admin';
   const staff = user && user.role !== 'student';

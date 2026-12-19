@@ -1,7 +1,7 @@
 // The frame around every screen, in the Çay & Türkçe style: a white top bar
 // (logo + name, Words, display sheet, settings), a grey mode strip, then the page.
 // Plus the small shared pieces: page width, breadcrumbs, eyebrow, tag, panel, pill toggle.
-import { BoardHost } from './Board';
+import { BoardHost, openHereBoard, setBoardHere } from './Board';
 import { LiveBanner } from './LiveCode';
 import { useEffect, useState, type ReactNode } from 'react';
 import { APP } from '../config';
@@ -16,6 +16,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
   const s = useSettings();
   const [sheet, setSheet] = useState(false);
   const { parts } = useRoute();
+  if (parts[0] !== 'lesson') setBoardHere(null);
   return (
     <div className="shell">
       <header className="appbar">
@@ -37,6 +38,9 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
               </button>
             ),
           )}
+          <button className="icon-btn accent top-link" onClick={() => openHereBoard(t('boardFree'))} aria-label={t('board')} title={t('board')}>
+            <Icon name="board" />
+          </button>
           <span className="appbar-sep wide-only" />
           <button className="icon-btn" onClick={() => setSheet(true)} aria-label={t('settingsSheet')} title={t('settingsSheet')}>
             <Icon name="tune" />

@@ -13,7 +13,7 @@ import { KIND, STEP } from '../strings';
 import type { L, Lesson, LessonKind, Step } from '../types';
 import { Icon } from '../components/ui';
 import { Crumbs, Eyebrow, Panel, Shell } from '../components/shell';
-import { BLOCKS, ImagePick, newStep, RowTools, type BlockType } from './Studio';
+import { BLOCKS, ImagePick, newStep, RowTools, LessonFilesPanel, type BlockType } from './Studio';
 
 const T = {
   core: { ru: 'Готовые уровни', en: 'Ready-made levels' },
@@ -535,6 +535,7 @@ function CoreLesson({ bn, unit, n }: { bn: number; unit: string; n: number }) {
               + {t('addBlock')}
             </button>
           )}
+          <LessonFilesPanel unit={unit} n={n} />
           <button className="btn ghost block" disabled={!l.steps.length} onClick={async () => (await flush(), go(`/lesson/${unit}/${n}`))}>
             <Icon name="eye" /> {t('preview')}
           </button>
