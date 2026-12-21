@@ -10,7 +10,7 @@ MARKS = re.compile('[\u064b-\u0652\u0670\u0656-\u065f\u06d6-\u06ed]')
 NARRATOR = 'ar-XA-Chirp3-HD-Charon'
 MALE = ['ar-XA-Chirp3-HD-Charon', 'ar-XA-Chirp3-HD-Puck', 'ar-XA-Chirp3-HD-Fenrir']
 FEMALE = ['ar-XA-Chirp3-HD-Kore', 'ar-XA-Chirp3-HD-Aoede', 'ar-XA-Chirp3-HD-Leda']
-FEMALE_NAMES = {'خديجة', 'مريم', 'فاطمة', 'زينب', 'عائشة', 'سارة', 'هند', 'ليلى', 'نورة', 'هدى', 'أمل'}
+FEMALE_NAMES = {'خديجة', 'مريم', 'فاطمة', 'زينب', 'عائشة', 'سارة', 'هند', 'ليلى', 'نورة', 'هدى', 'أمل', 'ندى', 'إلهام', 'سعاد', 'أسماء', 'رقية', 'حفصة'}
 
 
 def norm(x: str) -> str:
@@ -43,6 +43,9 @@ def says_woman(text: str) -> bool:
             return True
         bare = MARKS.sub('', w)
         if bare in FEMALE_NAMES or (i > 0 and MARKS.sub('', words[i - 1]) == 'اسمي' and bare.endswith('ة')):
+            return True
+        # a woman about herself: أَنا تُرْكِيَّةٌ، أَنا طالِبَةٌ، أَنا مُسافِرَةٌ
+        if bare == 'أنا' and i + 1 < len(words) and MARKS.sub('', words[i + 1]).endswith('ة'):
             return True
     return False
 
