@@ -5,6 +5,7 @@ import { stripMarks } from '../script';
 import { useI18n } from '../i18n';
 import { play, sourceFor, type AudioSource } from '../audio';
 import { imgUrl, picUnit } from '../content';
+import { useSyncedEvent } from '../livesync';
 
 /** Arabic text: honours the vowel-marks switch and the Arabic size setting. */
 export function Ar({ children, big, className = '' }: { children: string; big?: boolean; className?: string }) {
@@ -29,6 +30,12 @@ export function Play({ text, small, label }: { text: string; small?: boolean; la
   useEffect(() => {
     sourceFor(text).then(setSrc);
   }, [text]);
+  // in a live lesson the other side hears it too
+  const fire = useSyncedEvent<number>(`play:${text}`, async () => {
+    setBusy(true);
+    await play(text);
+    setBusy(false);
+  });
   if (src === 'none')
     return (
       <span className={`play off ${small ? 'small' : ''}`} title={t('audioSoon')}>
@@ -40,11 +47,9 @@ export function Play({ text, small, label }: { text: string; small?: boolean; la
     <button
       className={`play ${small ? 'small' : ''} ${busy ? 'busy' : ''}`}
       aria-label={t('listen')}
-      onClick={async (e) => {
+      onClick={(e) => {
         e.stopPropagation();
-        setBusy(true);
-        await play(text);
-        setBusy(false);
+        fire(1);
       }}
     >
       <Icon name="play" />
@@ -114,6 +119,7 @@ export function Icon({ name }: { name: string }) {
     circle: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z',
     checkcircle: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z',
     play: 'M8 5v14l11-7z',
+    sound: 'M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z',
     mute: 'M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z',
     home: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
     book: 'M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z',

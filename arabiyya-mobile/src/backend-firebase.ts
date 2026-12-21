@@ -84,6 +84,7 @@ export function create(): Impl {
     meetingUrl: String(d.meetingUrl ?? ''),
     active: !!d.active,
     groupId: String(d.groupId ?? ''),
+    act: (d.act as LiveDoc['act']) ?? undefined,
   });
 
   return {
@@ -361,7 +362,11 @@ export function create(): Impl {
       await addDoc(collection(db, 'assignments'), { ...a, due: a.due ? Timestamp.fromMillis(a.due) : null, createdAt: serverTimestamp() });
     },
     async listAssignments(studentUid) {
-      const r = await getDocs(query(collection(db, 'assignments'), where('studentUid', '==', studentUid)));
+      // a tutor may read only the tasks he gave (the rules check the query, not each document)
+      const me = auth.currentUser!.uid;
+      const base = query(collection(db, 'assignments'), where('studentUid', '==', studentUid));
+      const own = studentUid === me || (await roleOf(me)) === 'admin';
+      const r = await getDocs(own ? base : query(base, where('tutorUid', '==', me)));
       return r.docs.map((d) => {
         const x = d.data();
         return { ...(x as Assignment), id: d.id, due: ms(x.due), createdAt: ms(x.createdAt) ?? Date.now() };

@@ -208,6 +208,12 @@ const A = {
   },
   wiz3: { ar: 'ابدأ', en: 'Start', ru: 'Начните' },
   cancel: { ar: 'إلغاء', en: 'Cancel', ru: 'Отмена' },
+  liveSound: { ar: 'الصوت عندي أيضًا', en: 'Sound here too', ru: 'Звук и у меня' },
+  liveSoundHint: {
+    ar: 'الصوت يُسمع عند الطالب. شغّله هنا أيضًا إذا أردت أن تسمعه.',
+    en: 'Audio plays on the student’s device. Turn this on to hear it on yours too.',
+    ru: 'Звук играет у ученика. Включите, чтобы слышать и у себя.',
+  },
   joinCall: { ar: 'انضم إلى المكالمة', en: 'Join the call', ru: 'Подключиться к звонку' },
   noCallYet: { ar: 'سيرسل المعلّم رابط المكالمة.', en: 'Your tutor will add the call link.', ru: 'Ссылку на звонок добавит репетитор.' },
   following: { ar: 'درس مع', en: 'Lesson with', ru: 'Урок с' },

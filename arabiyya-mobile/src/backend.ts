@@ -93,6 +93,20 @@ export interface LiveDoc {
   meetingUrl: string;
   active: boolean;
   groupId?: string; // a group's lesson: its members get "Join" without the code
+  act?: LiveActs; // the latest actions inside lesson blocks (play, flip, pick…)
+}
+/** One action inside a block: k = route-scoped key, v = JSON value. */
+export interface LiveAct {
+  id: string;
+  k: string;
+  v: string;
+}
+/** Who sent the actions (uid, device, from the tutor's side) and the sender's last few. */
+export interface LiveActs {
+  by: string;
+  d: string;
+  t: boolean;
+  l: LiveAct[];
 }
 
 export interface Impl {
@@ -264,6 +278,8 @@ interface LiveState {
 }
 let live: LiveState = { hosting: null, following: null, ended: false };
 const lsubs = new Set<() => void>();
+export const subscribeLive = (l: () => void) => (lsubs.add(l), () => lsubs.delete(l));
+export const liveNow = () => live;
 const setLive = (s: Partial<LiveState>) => {
   live = { ...live, ...s };
   sessionStorage.setItem('yusr.live', JSON.stringify({ h: live.hosting?.code, f: live.following?.code }));
@@ -277,6 +293,62 @@ export const useLive = () =>
 
 const route = () => location.hash.replace(/^#/, '') || '/';
 let unwatch: (() => void) | null = null;
+let hostUnwatch: (() => void) | null = null;
+
+// ---- actions inside lesson blocks, both ways (tutor ↔ students) ----
+const DEV = Math.random().toString(36).slice(2, 10); // this tab
+let actN = 0;
+let sent: LiveAct[] = [];
+const seen = new Set<string>();
+const actSubs = new Map<string, Set<(v: unknown) => void>>();
+const recent = new Map<string, { v: unknown; at: number }>();
+const liveCode = () => live.hosting?.code ?? live.following?.code ?? '';
+/** Remember the actions already in a lesson doc, so joining does not replay them. */
+const seedActs = (d: LiveDoc | null) => d?.act?.l?.forEach((a) => seen.add(a.id));
+/** Sends an action to the others in the live lesson (does nothing outside one). */
+export function sendAct(k: string, v: unknown) {
+  const code = liveCode();
+  const u = acc.user;
+  if (!code || !u) return;
+  const a: LiveAct = { id: `${DEV}${++actN}`, k, v: JSON.stringify(v ?? null) };
+  seen.add(a.id);
+  sent = [...sent, a].slice(-6);
+  const act: LiveActs = { by: u.uid, d: DEV, t: !!live.hosting, l: sent };
+  backend().then((b) => b.liveUpdate(code, { act }).catch(() => {}));
+}
+function onActs(d: LiveDoc) {
+  const a = d.act;
+  if (!a || a.d === DEV) return;
+  // a group lesson: a student's actions reach the tutor only, not the other students
+  if (d.groupId && !a.t && !live.hosting) return;
+  for (const x of a.l ?? []) {
+    if (seen.has(x.id)) continue;
+    seen.add(x.id);
+    let v: unknown;
+    try {
+      v = JSON.parse(x.v);
+    } catch {
+      continue;
+    }
+    recent.set(x.k, { v, at: Date.now() });
+    actSubs.get(x.k)?.forEach((f) => f(v));
+  }
+}
+/** Listens for the others' actions on key k. replay: also take one that came in the last 3 s
+ *  (it may arrive just before this block opens on the new page). */
+export function onAct(k: string, f: (v: unknown) => void, replay = true) {
+  if (!actSubs.has(k)) actSubs.set(k, new Set());
+  actSubs.get(k)!.add(f);
+  const r = recent.get(k);
+  if (replay && r && Date.now() - r.at < 3000) queueMicrotask(() => f(r.v));
+  return () => {
+    actSubs.get(k)?.delete(f);
+  };
+}
+function watchHost(b: Impl, code: string) {
+  hostUnwatch?.();
+  hostUnwatch = b.liveWatch(code, (doc) => doc && onActs(doc));
+}
 
 function onHash() {
   if (live.hosting) {
@@ -297,6 +369,7 @@ export async function startLive(meetingUrl: string, groupId = '') {
   await b.liveCreate(doc);
   if (groupId) await b.setGroupLive(groupId, doc.code).catch(() => {});
   setLive({ hosting: doc, following: null });
+  watchHost(b, doc.code);
   setSetting('mode', 'tutor');
   return doc.code;
 }
@@ -309,6 +382,8 @@ export async function endLive() {
   if (!live.hosting) return;
   const { code, groupId } = live.hosting;
   setLive({ hosting: null });
+  hostUnwatch?.();
+  hostUnwatch = null;
   const b = await backend();
   b.liveUpdate(code, { active: false });
   if (groupId) b.setGroupLive(groupId, '').catch(() => {});
@@ -319,6 +394,7 @@ export async function joinLive(raw: string): Promise<boolean> {
   const d = await b.liveGet(code);
   if (!d || !d.active) return false;
   unwatch?.();
+  seedActs(d);
   setLive({ following: d, hosting: null, ended: false });
   setSetting('mode', 'tutor');
   unwatch = b.liveWatch(code, (doc) => {
@@ -329,6 +405,7 @@ export async function joinLive(raw: string): Promise<boolean> {
       return;
     }
     setLive({ following: doc });
+    onActs(doc);
     if (doc.route && doc.route !== route()) location.hash = doc.route;
   });
   if (d.route !== route()) location.hash = d.route;
@@ -352,7 +429,11 @@ try {
   if (s.h)
     backend().then(async (b) => {
       const d = await b.liveGet(s.h);
-      if (d?.active) setLive({ hosting: d });
+      if (d?.active) {
+        seedActs(d);
+        setLive({ hosting: d });
+        watchHost(b, d.code);
+      }
     });
 } catch {
   /* nothing to restore */

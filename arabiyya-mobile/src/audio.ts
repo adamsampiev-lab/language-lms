@@ -58,6 +58,13 @@ const fileUrl = async (key: string) => {
 };
 
 let current: HTMLAudioElement | null = null;
+let muted = false;
+/** Silences this device (the tutor's, in a live lesson): playback still runs, so timing and
+ *  highlighted lines stay in step with the student's screen. */
+export function setMuted(m: boolean) {
+  muted = m;
+  if (current) current.muted = m;
+}
 /** Plays the text; resolves when playback ends. */
 export async function play(ar: string, rate = 1, who?: string): Promise<AudioSource> {
   const src = await sourceFor(ar, who);
@@ -66,12 +73,13 @@ export async function play(ar: string, rate = 1, who?: string): Promise<AudioSou
   if (src === 'file') {
     current = new Audio(await fileUrl(fileKey(ar, who)!));
     current.playbackRate = rate;
+    current.muted = muted;
     await new Promise<void>((res) => {
       current!.onended = () => res();
       current!.onerror = () => res();
       current!.play().catch(() => res());
     });
-  } else if (src === 'synth' && arVoice) {
+  } else if (src === 'synth' && arVoice && !muted) {
     const u = new SpeechSynthesisUtterance(stripMarks(ar) === ar ? ar : ar);
     u.voice = arVoice;
     u.lang = arVoice.lang;

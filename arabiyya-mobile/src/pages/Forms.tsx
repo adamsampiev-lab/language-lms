@@ -1,6 +1,7 @@
 // Word forms («Формы слова»): pre-generated tables (content-src/morph.py → content/forms.json).
 // Every form is split into coloured parts: root, pattern letters, prefix, ending, separate particle.
 // List (/forms) → word (/forms/<id>) with table tabs, colour legend, family of the same root and a quiz.
+import { say } from '../livesync';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useI18n } from '../i18n';
@@ -132,7 +133,7 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
   return (
     <>
       <div className="fm-head panel">
-        <button className="fm-big" dir="rtl" onClick={() => play(item.ar)}>{harakat ? item.ar : stripMarks(item.ar)}</button>
+        <button className="fm-big" dir="rtl" onClick={() => say(item.ar)}>{harakat ? item.ar : stripMarks(item.ar)}</button>
         <div className="fm-head-t">
           <b>{lang === 'ar' ? item.en : item[lang]}</b>
           <span className="muted">{tx(item.pos === 'verb' ? L.verb : L.noun, lang)}{item.past ? ` · ${item.past}` : ''}</span>
@@ -231,7 +232,7 @@ function TableView({ table, marks, lang }: { table: Table; marks: boolean; lang:
             <span className="muted">{tx(r.label, lang)}</span>
           </span>
           {r.cells.map((c, j) => (
-            <button key={j} className="fm-cell" onClick={() => play(cellText(c))}>
+            <button key={j} className="fm-cell" onClick={() => say(cellText(c))}>
               <Word cell={c} marks={marks} />
             </button>
           ))}

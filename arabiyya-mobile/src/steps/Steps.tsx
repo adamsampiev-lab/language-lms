@@ -14,6 +14,7 @@ import { stripMarks } from '../script';
 import { go } from '../router';
 import { Files } from '../components/Files';
 import { WordModes } from '../pages/Words';
+import { say, useSynced, useSyncedEvent } from '../livesync';
 
 type P<T extends Step['t']> = { step: Extract<Step, { t: T }>; unit: string };
 
@@ -50,6 +51,13 @@ function Dialogue({ step, unit, hk }: P<'dialogue'> & { hk?: string }) {
     stop.current = true;
     stopAudio();
   }, []);
+  // in a live lesson «Listen» and a tapped line run on the other screens too
+  const fireAll = useSyncedEvent<number>(`dlg:${hk ?? ''}:all`, () => playAll());
+  const fireLine = useSyncedEvent<number>(`dlg:${hk ?? ''}:line`, (i) => {
+    ++dlgRun;
+    setPlaying(-1);
+    play(step.lines[i].ar, 1, step.lines[i].s);
+  });
   async function playAll() {
     stop.current = false;
     const run = ++dlgRun;
@@ -70,7 +78,7 @@ function Dialogue({ step, unit, hk }: P<'dialogue'> & { hk?: string }) {
         {src === 'none' ? (
           <span className="badge">{t('audioSoon')}</span>
         ) : (
-          <button className="btn ghost" onClick={playAll}>
+          <button className="btn ghost" onClick={() => fireAll(1)}>
             <Icon name="play" /> {t('listen')}
             {src === 'synth' && <span className="synth">{t('synth')}</span>}
             {hk && heard > 0 && <span className="heard">×{heard}</span>}
@@ -82,7 +90,7 @@ function Dialogue({ step, unit, hk }: P<'dialogue'> & { hk?: string }) {
           <li
             key={i}
             className={`line ${SPEAKER_COLORS[speakers.indexOf(l.s) % 3]} ${playing === i ? 'now' : ''}`}
-            onClick={() => play(l.ar, 1, l.s)}
+            onClick={() => fireLine(i)}
           >
             <div className="who">
               <Ar>{l.s}</Ar>
@@ -108,8 +116,8 @@ function Vocab({ step, unit, lesson }: P<'vocab'> & { lesson: number }) {
 // ---------------- Multiple choice (text, pictures or audio prompt) ----------------
 function ChoiceOne({ item, unit, n }: { item: ChoiceItem; unit: string; n: number }) {
   const { t } = useI18n();
-  const [picked, setPicked] = useState<number | null>(null);
-  const [reveal, setReveal] = useState(false);
+  const [picked, setPicked] = useSynced<number | null>(`ch${n}`, null);
+  const [reveal, setReveal] = useSynced(`chr${n}`, false);
   const solved = picked === item.a;
   const audio = item.say ?? (item.hideText ? item.q : undefined);
   const imgs = item.opts.some((o) => o.img);
@@ -170,10 +178,12 @@ function Match({ step, unit }: P<'match'>) {
   const seed = step.pairs.map((p) => p.ar).join();
   const left = useMemo(() => shuffled(step.pairs.map((_, i) => i), seed + 'L'), [seed]);
   const right = useMemo(() => shuffled(step.pairs.map((_, i) => i), seed + 'R'), [seed]);
-  const [sel, setSel] = useState<number | null>(null);
+  const [sel, setSel] = useSynced<number | null>('msel', null);
   const [done, setDone] = useState<number[]>([]);
   const [bad, setBad] = useState<number | null>(null);
-  function pickRight(i: number) {
+  // a right-side tap runs on every screen of a live lesson (with the left pick it was made with)
+  const fireRight = useSyncedEvent<[number | null, number]>('mpick', ([s0, i]) => pickRight(s0, i));
+  function pickRight(sel: number | null, i: number) {
     if (sel === null || done.includes(i)) return;
     if (sel === i) {
       navigator.vibrate?.(8);
@@ -206,7 +216,7 @@ function Match({ step, unit }: P<'match'>) {
               </button>
               <button
                 className={`m-item ${step.pairs[ri].img ? 'm-img' : ''} ${done.includes(ri) ? 'done c' + (done.indexOf(ri) % 6) : ''} ${bad === ri ? 'shake' : ''}`}
-                onClick={() => pickRight(ri)}
+                onClick={() => fireRight([sel, ri])}
               >
                 {done.includes(ri) && <span className="m-num">{done.indexOf(ri) + 1}</span>}
                 {step.pairs[ri].img ? (
@@ -232,6 +242,7 @@ function Order({ step, unit }: P<'order'>) {
   const pool = useMemo(() => step.start ?? shuffled(step.items, step.items.join()), [step]);
   const [got, setGot] = useState<number[]>([]);
   const [bad, setBad] = useState<number | null>(null);
+  const fireTap = useSyncedEvent<number>('otap', (i) => tap(i));
   function tap(i: number) {
     if (got.includes(i)) return;
     if (pool[i] === step.items[got.length]) {
@@ -248,7 +259,7 @@ function Order({ step, unit }: P<'order'>) {
       <p className="hint">{t('tapOrder')}</p>
       <div className="tiles">
         {pool.map((x, i) => (
-          <button key={i} className={`tile ${got.includes(i) ? 'used' : ''} ${bad === i ? 'shake' : ''}`} onClick={() => tap(i)}>
+          <button key={i} className={`tile ${got.includes(i) ? 'used' : ''} ${bad === i ? 'shake' : ''}`} onClick={() => fireTap(i)}>
             <Ar>{x}</Ar>
           </button>
         ))}
@@ -268,13 +279,13 @@ function Order({ step, unit }: P<'order'>) {
 // ---------------- Speaking / sentence drill: cue → say it → reveal model ----------------
 function Drill({ step, unit }: P<'drill'>) {
   const { t } = useI18n();
-  const [open, setOpen] = useState<Record<number, boolean>>({});
+  const [open, setOpen] = useSynced<Record<number, boolean>>('dopen', {});
   return (
     <div className="stack">
       <div className="example">
         <span className="tag">{t('example')}</span>
         {step.example.map((l, i) => (
-          <div key={i} className="ex-line" onClick={() => play(l)}>
+          <div key={i} className="ex-line" onClick={() => say(l)}>
             <Ar>{l}</Ar>
           </div>
         ))}
@@ -314,7 +325,7 @@ function Table({ step }: P<'table'>) {
           {row.map((cell, j) => (
             <div key={j} className={`gcell ${cell.length === 1 ? 'single' : ''}`}>
               {cell.map((l, k) => (
-                <div key={k} onClick={() => play(l)}>
+                <div key={k} onClick={() => say(l)}>
                   <Ar>{l}</Ar>
                 </div>
               ))}
@@ -338,10 +349,10 @@ function Sounds({ step }: P<'sounds'>) {
           </div>
           {p.words.map(([a, b], j) => (
             <div key={j} className="sounds-row">
-              <button className="chip" onClick={() => play(a)}>
+              <button className="chip" onClick={() => say(a)}>
                 <Ar>{a}</Ar>
               </button>
-              <button className="chip alt" onClick={() => play(b)}>
+              <button className="chip alt" onClick={() => say(b)}>
                 <Ar>{b}</Ar>
               </button>
             </div>
@@ -361,12 +372,12 @@ function Repeat({ step, unit }: P<'repeat'>) {
     <div className={imgs ? 'grid cards' : 'stack'}>
       {step.items.map((x, i) =>
         imgs ? (
-          <button key={i} className="card word" onClick={() => play(x.ar)}>
+          <button key={i} className="card word" onClick={() => say(x.ar)}>
             <Pic unit={unit} img={x.img} />
             <Ar>{x.ar}</Ar>
           </button>
         ) : (
-          <div key={i} className="rep" onClick={() => play(x.ar)}>
+          <div key={i} className="rep" onClick={() => say(x.ar)}>
             <Play text={x.ar} small />
             <div>
               <Ar big={step.big}>{x.ar}</Ar>
@@ -383,7 +394,7 @@ function Repeat({ step, unit }: P<'repeat'>) {
 // ---------------- Answer the question (open, self-checked) ----------------
 function Answer({ step, unit }: P<'answer'>) {
   const { t } = useI18n();
-  const [open, setOpen] = useState<Record<number, boolean>>({});
+  const [open, setOpen] = useSynced<Record<number, boolean>>('aopen', {});
   return (
     <div className="stack">
       {step.img && <Pic unit={unit} img={step.img} className="q-pic" />}
@@ -401,7 +412,7 @@ function Answer({ step, unit }: P<'answer'>) {
             <Ar>{x.q}</Ar>
           </div>
           {open[i] ? (
-            <div className="qa-a" onClick={() => play(x.a)}>
+            <div className="qa-a" onClick={() => say(x.a)}>
               <Ar>{x.a}</Ar>
             </div>
           ) : (
@@ -421,7 +432,7 @@ function Letters({ step }: P<'letters'>) {
     <div className="stack">
       {step.groups.map((g, i) => (
         <div key={i} className="letter">
-          <button className="letter-big" onClick={() => play(g.letter)}>
+          <button className="letter-big" onClick={() => say(g.letter)}>
             <Ar big>{g.letter}</Ar>
           </button>
           <div className="forms">
@@ -433,7 +444,7 @@ function Letters({ step }: P<'letters'>) {
           </div>
           <div className="lwords">
             {g.words.map((w, j) => (
-              <button key={j} className="chip" onClick={() => play(w)}>
+              <button key={j} className="chip" onClick={() => say(w)}>
                 <Ar>{w}</Ar>
               </button>
             ))}
@@ -513,7 +524,7 @@ function TraceOne({ text }: { text: string }) {
 }
 function Trace({ step }: P<'trace'>) {
   const { t } = useI18n();
-  const [i, setI] = useState(0);
+  const [i, setI] = useSynced('trace', 0);
   return (
     <div>
       <p className="hint">{t('draw')}</p>
@@ -532,7 +543,7 @@ function Trace({ step }: P<'trace'>) {
 // ---------------- Pick in each group (odd one out / matching word / circle the letter) ----------------
 function Pick({ step }: P<'pick'>) {
   const { t } = useI18n();
-  const [picked, setPicked] = useState<Record<number, number[]>>({});
+  const [picked, setPicked] = useSynced<Record<number, number[]>>('pick', {});
   return (
     <div className="stack">
       {step.items.map((g, i) => {

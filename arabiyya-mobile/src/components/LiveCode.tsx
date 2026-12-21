@@ -10,6 +10,7 @@ import { Panel } from './shell';
 import { PLATFORMS, detect, jitsiRoom, Logo } from './platforms';
 import { TUTOR } from '../config';
 import { useSettings } from '../store';
+import { setLiveSound, useLiveSound } from '../livesync';
 
 const openUrl = (u: string) => window.open(u, '_blank', 'noopener');
 
@@ -144,6 +145,7 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
 export function LiveBanner() {
   const a = useA();
   const live = useLive();
+  const sound = useLiveSound();
   const { user } = useAccount();
   const [glive, setGlive] = useState<Group | null>(null);
   const gkey = user?.role === 'student' ? user.groups.join() : '';
@@ -172,6 +174,15 @@ export function LiveBanner() {
         <span className="lb-t">
           <b dir="ltr">{live.hosting.code}</b> · {a('leading')}
         </span>
+        {/* sound plays on the student's device; the tutor hears it too only when this is on */}
+        <button
+          className={`btn small ghost ${sound ? 'on' : ''}`}
+          onClick={() => setLiveSound(!sound)}
+          aria-pressed={sound}
+          title={a('liveSoundHint')}
+        >
+          <Icon name={sound ? 'sound' : 'mute'} /> {a('liveSound')}
+        </button>
         <button className="btn small ghost" onClick={() => go('/live')} aria-label={a('sendCode')} title={a('sendCode')}>
           <Icon name="send" />
         </button>

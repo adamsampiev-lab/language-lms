@@ -12,6 +12,8 @@ import { cleanAnswer } from '../script';
 import { FormsSheet, useFormId } from './Forms';
 import type { Lang } from '../types';
 import { wordScore } from '../store';
+import { useSynced } from '../livesync';
+import { liveNow } from '../backend';
 
 type Mode = 'flash' | 'speed' | 'type';
 type Dir = 'ar' | 'tr'; // which side is shown as the prompt
@@ -25,6 +27,19 @@ const shuffle = <T,>(a: T[]) => {
   }
   return b;
 };
+/** In a live lesson both screens must start with the same order: shuffle by the words, not at random. */
+const sameShuffle = <T extends { ar: string }>(a: T[]) => {
+  let h = 11;
+  for (const w of a) for (const c of w.ar) h = (h * 31 + c.charCodeAt(0)) | 0;
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    h = (h * 1103515245 + 12345) | 0;
+    const j = Math.abs(h) % (i + 1);
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+};
+const inLive = () => !!(liveNow().hosting || liveNow().following);
 
 export function Words() {
   const { t } = useI18n();
@@ -62,8 +77,8 @@ export function Words() {
  *  scoreKey: where the best % of the speed game and of typing is kept (homework counts it). */
 export function WordModes({ list, scoreKey, inLesson }: { list: WordEntry[]; scoreKey?: string; inLesson?: boolean }) {
   const { t, lang } = useI18n();
-  const [mode, setMode] = useState<Mode>(() => (inLesson ? 'flash' : (sessionStorage.getItem('wmode') as Mode) || 'flash'));
-  const [dir, setDir] = useState<Dir>(() => (sessionStorage.getItem('wdir') as Dir) || 'ar');
+  const [mode, setMode] = useSynced<Mode>('wmode', () => (inLesson ? 'flash' : (sessionStorage.getItem('wmode') as Mode) || 'flash'));
+  const [dir, setDir] = useSynced<Dir>('wdir', () => (sessionStorage.getItem('wdir') as Dir) || 'ar');
   const other = lang === 'ar' ? 'EN' : lang.toUpperCase();
   const pick = (m: Mode) => (setMode(m), inLesson || sessionStorage.setItem('wmode', m));
   const pickDir = (d: Dir) => (setDir(d), sessionStorage.setItem('wdir', d));
@@ -129,9 +144,9 @@ function FormsBtn({ ar }: { ar: string }) {
 
 function Flash({ list, dir }: { list: WordEntry[]; dir: Dir }) {
   const { t } = useI18n();
-  const [order, setOrder] = useState(() => list.map((_, i) => i));
-  const [i, setI] = useState(0);
-  const [flip, setFlip] = useState(false);
+  const [order, setOrder] = useSynced('forder', () => list.map((_, i) => i));
+  const [i, setI] = useSynced('fi', 0);
+  const [flip, setFlip] = useSynced('fflip', false);
   const w = list[order[i % order.length]];
   const move = (d: number) => {
     setFlip(false);
@@ -296,10 +311,10 @@ export const KEYS = ['ض ص ث ق ف غ ع ه خ ح ج د', 'ش س ي ب ل ا �
 function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (pct: number) => void }) {
   const { t, lang } = useI18n();
   const toArabic = dir === 'tr';
-  const [order, setOrder] = useState(() => shuffle(list));
-  const [i, setI] = useState(0);
-  const [text, setText] = useState('');
-  const [res, setRes] = useState<null | boolean>(null);
+  const [order, setOrder] = useSynced('torder', () => (inLive() ? sameShuffle(list) : shuffle(list)));
+  const [i, setI] = useSynced('ti', 0);
+  const [text, setText] = useSynced('ttext', '');
+  const [res, setRes] = useSynced<null | boolean>('tres', null);
   const [ok, setOk] = useState(0);
   const [passOk, setPassOk] = useState(0); // right answers in this pass through the list
   const [passPct, setPassPct] = useState<number | null>(null);
