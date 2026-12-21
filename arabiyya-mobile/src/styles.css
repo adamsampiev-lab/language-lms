@@ -1052,3 +1052,23 @@ body.no-scroll { overflow: hidden; }
 .file-ico { flex: none; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font: 800 12px/1 Figtree, sans-serif; color: #fff; }
 .file-ico.pdf { background: #b3261e; } .file-ico.doc { background: #2b579a; }
 .ask-tutor { margin-top: 10px; }
+
+/* whiteboard text tool */
+.board-type { position: absolute; z-index: 3; min-width: 140px; min-height: 1.6em; max-width: calc(100% - 20px); padding: 2px 6px; margin: -4px 0 0 -6px;
+  background: rgba(255,255,255,.08); border: 1.5px dashed #D4A437; border-radius: 6px; outline: none; resize: both;
+  font-family: 'Noto Naskh Arabic', Figtree, system-ui, sans-serif; line-height: 1.45; field-sizing: content; }
+.tool.text-tool { font: 800 18px/1 Figtree, sans-serif; }
+
+/* start a lesson */
+.room-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.room-t { flex: 1; min-width: 0; display: grid; }
+.room-url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.big-start { min-height: 56px; font-size: 18px; }
+.wiz-steps { display: flex; align-items: center; gap: 8px; }
+.wiz-steps > span { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; border: 1.5px solid var(--line); }
+.wiz-steps > span.on { border-color: #D4A437; color: #D4A437; }
+.wiz-steps > span.done { background: #D4A437; color: #0B0B0B; border-color: #D4A437; }
+.wiz { display: grid; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); }
+.wiz.on { border-color: #D4A437; box-shadow: 0 0 0 3px rgba(212,164,55,.15); }
+.wiz.done { opacity: .75; }
+.paste-row { display: flex; gap: 8px; } .paste-row input { flex: 1; min-width: 0; }

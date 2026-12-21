@@ -3,9 +3,10 @@
 // whenever the app comes back to the screen, the two are merged; changes are sent ~1.5 s later.
 import { backend, onAccount } from './backend';
 import { refreshCustom } from './content';
-import { getProgress, mergeProgress, replaceProgress, subscribeStore } from './store';
+import { getProgress, mergeProgress, replaceProgress, setSetting, subscribeStore } from './store';
 
 let uid: string | null = null;
+let modeKey = '';
 let seen = '';
 let sent = '';
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -50,6 +51,11 @@ export function startSync() {
       if (seen) refreshCustom();
       seen = key;
     }
+    // the mode follows the account: a student with a tutor (or a tutor) is "with a tutor";
+    // set on sign-in and whenever the student gets a tutor
+    const mk = p ? `${p.uid}:${p.role}:${p.tutorUid ?? ''}` : '';
+    if (p && mk !== modeKey) setSetting('mode', p.role !== 'student' || p.tutorUid ? 'tutor' : 'self');
+    modeKey = mk;
     if (next === uid) return;
     uid = next;
     sent = '';

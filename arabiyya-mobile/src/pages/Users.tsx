@@ -1,5 +1,5 @@
 // Users (admin) / Students (tutor): payment notices, access on/off, tutor requests and approval.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { accessInfo, backend, DAY, useAccount, type Assignment, type Profile } from '../backend';
 import type { Progress } from '../store';
 import { TaskCard } from '../components/Assign';
@@ -8,8 +8,9 @@ import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { RoleTag } from './Account';
 import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
+import { GroupsPanel, InviteBox } from '../components/Groups';
 
-type F = 'all' | 'paid' | 'req' | 'tutors';
+type F = 'all' | 'paid' | 'req' | 'tutors' | 'groups';
 
 export function Users() {
   const a = useA();
@@ -43,17 +44,26 @@ export function Users() {
     .filter((u) => (f === 'paid' ? !!u.paid : f === 'req' ? u.tutorRequest && u.role === 'student' : f === 'tutors' ? u.role !== 'student' : true))
     .filter((u) => !q || (u.name + ' ' + u.email).toLowerCase().includes(q.toLowerCase()))
     .sort((x, y) => Number(!!y.paid) - Number(!!x.paid) || Number(y.tutorRequest) - Number(x.tutorRequest) || y.createdAt - x.createdAt);
-  const filters: [F, string][] = [
+  const nReq = (list ?? []).filter((u) => u.tutorRequest && u.role === 'student').length;
+  const nPaid = (list ?? []).filter((u) => !!u.paid).length;
+  const badge = (n: number) => (n > 0 ? <span className="count-badge">{n}</span> : null);
+  const filters: [F, ReactNode][] = [
     ['all', a('fAll')],
-    ['paid', a('fPaid')],
-    ...(admin ? ([['req', a('fRequests')], ['tutors', a('fTutors')]] as [F, string][]) : []),
+    ['paid', <>{a('fPaid')} {badge(nPaid)}</>],
+    ['groups', a('groups')],
+    ...(admin ? ([['req', <>{a('fRequests')} {badge(nReq)}</>], ['tutors', a('fTutors')]] as [F, ReactNode][]) : []),
   ];
 
   return (
     <Shell>
       <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a(admin ? 'users' : 'students')]]} />
       <h1 className="display page-title">{a(admin ? 'users' : 'students')}</h1>
+      <InviteBox />
       <PillToggle dense options={filters} value={f} onChange={(v) => setF(v as F)} />
+      {f === 'groups' ? (
+        <GroupsPanel students={(list ?? []).filter((u) => u.role === 'student' && (admin ? true : u.tutorUid === user?.uid))} onChanged={reload} />
+      ) : (
+      <>
       <input className="search" placeholder="🔍" value={q} onChange={(e) => setQ(e.target.value)} />
       {list === null ? (
         <div className="loading" />
@@ -118,6 +128,18 @@ export function Users() {
                       {a('decline')}
                     </button>
                   )}
+                  {admin && u.role === 'student' && (
+                    <select className="tutor-pick" value={u.tutorUid ?? ''} onChange={(e) => act((b) => b.setStudentTutor(u.uid, e.target.value || null))} aria-label={a('myTutor')}>
+                      <option value="">{a('noTutorYet')}</option>
+                      {(list ?? [])
+                        .filter((x) => x.role !== 'student')
+                        .map((x) => (
+                          <option key={x.uid} value={x.uid}>
+                            {a('myTutor')}: {x.name}
+                          </option>
+                        ))}
+                    </select>
+                  )}
                   {admin && u.role === 'tutor' && (
                     <button className="btn small ghost danger" onClick={() => act((b) => b.setTutor(u.uid, false))}>
                       {a('removeTutor')}
@@ -128,6 +150,8 @@ export function Users() {
             );
           })}
         </div>
+      )}
+      </>
       )}
     </Shell>
   );

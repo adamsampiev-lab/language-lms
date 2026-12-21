@@ -1,6 +1,7 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
-import type { Assignment, Impl, LessonFile, LiveDoc, Profile, TutorCard } from './backend';
+import type { Assignment, Group, Impl, Invite, LessonFile, LiveDoc, Profile, Submission, TutorCard } from './backend';
+import { newCode } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
 
@@ -16,6 +17,9 @@ interface DB {
   images: Record<string, string>;
   assignments: Record<string, Assignment>;
   files?: Record<string, LessonFile & { data: string }>;
+  invites?: Record<string, Invite>;
+  groups?: Record<string, Group>;
+  subs?: Record<string, Submission>;
   me: string | null;
 }
 const KEY = 'yusr.demo';
@@ -32,7 +36,7 @@ const role = (db: DB, uid: string) => (db.admins.includes(uid) ? 'admin' : db.tu
 const pub = (db: DB, uid: string): Profile => {
   const { password: _pw, ...p } = db.users[uid];
   void _pw;
-  return { ...p, tutorUid: p.tutorUid ?? null, role: role(db, uid) };
+  return { ...p, tutorUid: p.tutorUid ?? null, groups: p.groups ?? [], role: role(db, uid) };
 };
 
 export function create(): Impl {
@@ -75,7 +79,7 @@ export function create(): Impl {
       if (password.length < 6) throw fail('auth/weak-password');
       if (Object.values(db.users).some((u) => u.email === email)) throw fail('auth/email-already-in-use');
       const uid = 'u' + Math.random().toString(36).slice(2, 10);
-      db.users[uid] = { uid, name, email, password, role: 'student', tutorRequest: tutor, createdAt: Date.now(), accessUntil: null, paid: null, tutorUid: null };
+      db.users[uid] = { uid, name, email, password, role: 'student', tutorRequest: tutor, createdAt: Date.now(), accessUntil: null, paid: null, tutorUid: null, groups: [] };
       if (db.admins.length === 0) db.admins.push(uid);
       write(db);
       setMe(uid);
@@ -106,7 +110,104 @@ export function create(): Impl {
     },
     async listUsers() {
       const db = read();
-      return Object.keys(db.users).map((uid) => pub(db, uid));
+      const m = me()!;
+      const all = Object.keys(db.users).map((uid) => pub(db, uid));
+      return role(db, m) === 'admin' ? all : all.filter((u) => u.tutorUid === m);
+    },
+    async setStudentTutor(uid, tutorUid) {
+      const db = read();
+      db.users[uid].tutorUid = tutorUid;
+      db.users[uid].groups = [];
+      write(db);
+    },
+    async myInvite() {
+      const db = read();
+      const m = me()!;
+      const own = Object.values(db.invites ?? {}).find((i) => i.tutorUid === m && !i.groupId);
+      if (own) return own.code;
+      const code = newCode();
+      db.invites = { ...db.invites, [code]: { code, tutorUid: m, tutorName: db.users[m].name, groupId: '', groupName: '' } };
+      write(db);
+      return code;
+    },
+    async getInvite(code) {
+      return read().invites?.[code] ?? null;
+    },
+    async acceptInvite(inv) {
+      const db = read();
+      const u = db.users[me()!];
+      u.tutorUid = inv.tutorUid;
+      if (inv.groupId) u.groups = [...new Set([...(u.groups ?? []), inv.groupId])];
+      write(db);
+      emit();
+    },
+    async listGroups() {
+      const db = read();
+      const m = me()!;
+      return Object.values(db.groups ?? {}).filter((g) => role(db, m) === 'admin' || g.tutorUid === m);
+    },
+    async saveGroup(g) {
+      const db = read();
+      const m = me()!;
+      if (g.id && db.groups?.[g.id]) {
+        db.groups[g.id].name = g.name;
+        write(db);
+        return g.id;
+      }
+      const id = 'g' + Math.random().toString(36).slice(2, 10);
+      const code = newCode();
+      db.groups = { ...db.groups, [id]: { id, tutorUid: m, name: g.name, invite: code, live: '' } };
+      db.invites = { ...db.invites, [code]: { code, tutorUid: m, tutorName: db.users[m].name, groupId: id, groupName: g.name } };
+      write(db);
+      return id;
+    },
+    async deleteGroup(id) {
+      const db = read();
+      const inv = db.groups?.[id]?.invite;
+      delete db.groups?.[id];
+      if (inv) delete db.invites?.[inv];
+      write(db);
+    },
+    async setInGroup(uid, gid, inside) {
+      const db = read();
+      const u = db.users[uid];
+      const set = new Set(u.groups ?? []);
+      if (inside) set.add(gid);
+      else set.delete(gid);
+      u.groups = [...set];
+      write(db);
+      if (uid === me()) emit();
+    },
+    async setGroupLive(gid, code) {
+      const db = read();
+      if (db.groups?.[gid]) db.groups[gid].live = code;
+      write(db);
+    },
+    watchGroups(ids, f) {
+      const send = () => f(ids.map((id) => read().groups?.[id]).filter((g): g is Group => !!g));
+      send();
+      const on = (e: StorageEvent) => e.key === KEY && send();
+      window.addEventListener('storage', on);
+      const t = setInterval(send, 3000);
+      return () => (window.removeEventListener('storage', on), clearInterval(t));
+    },
+    async sendSubmission(x) {
+      const db = read();
+      const id = 's' + Math.random().toString(36).slice(2, 10);
+      db.subs = { ...db.subs, [id]: { ...x, id, at: Date.now(), status: 'new', comment: '', grade: '', checkedAt: null } };
+      write(db);
+    },
+    async listSubmissions(asTutor) {
+      const m = me()!;
+      return Object.values(read().subs ?? {})
+        .filter((x) => (asTutor ? x.tutorUid === m : x.studentUid === m))
+        .sort((a, b) => b.at - a.at);
+    },
+    async checkSubmission(id, comment, grade) {
+      const db = read();
+      const x = db.subs?.[id];
+      if (x) Object.assign(x, { status: 'checked', comment, grade, checkedAt: Date.now() });
+      write(db);
     },
     async setAccess(uid, until) {
       const db = read();

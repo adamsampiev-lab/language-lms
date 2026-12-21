@@ -11,6 +11,7 @@ import { imgUrl } from '../content';
 import { backend, useAccount } from '../backend';
 import { useEffect, useState } from 'react';
 import { useMyTasks } from './Tasks';
+import { useInboxCount } from './Inbox';
 import { useA } from '../acc-strings';
 import { taskState } from '../components/Assign';
 
@@ -103,6 +104,7 @@ export function Home() {
       </div>
 
       {user?.role === 'admin' && <TutorRequests />}
+      {user && user.role !== 'student' && <InboxCard />}
       {user && user.role === 'student' && (tasks?.length ?? 0) > 0 && (
         <Panel className="feature" onClick={() => go('/tasks')}>
           <span className="feature-icon">
@@ -242,6 +244,28 @@ function TutorRequests() {
           {a('tutorReqs')} <span className="count-badge">{n}</span>
         </span>
         <span className="muted">{a('tutorReqsText')}</span>
+      </span>
+      <span className="accent flip">
+        <Icon name="arrow" />
+      </span>
+    </Panel>
+  );
+}
+
+/** Tutors: the inbox of homework sent by students, with the number of new ones. */
+function InboxCard() {
+  const a = useA();
+  const n = useInboxCount();
+  return (
+    <Panel className="feature" onClick={() => go('/inbox')}>
+      <span className="feature-icon">
+        <Icon name="mail" />
+      </span>
+      <span className="feature-t">
+        <span className="feature-title">
+          {a('inbox')} {n > 0 && <span className="count-badge">{n}</span>}
+        </span>
+        <span className="muted">{a('inboxText')}</span>
       </span>
       <span className="accent flip">
         <Icon name="arrow" />

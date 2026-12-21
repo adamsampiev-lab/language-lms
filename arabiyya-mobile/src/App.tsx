@@ -21,6 +21,8 @@ const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms
 const Join = lazy(() => import('./pages/Join').then((m) => ({ default: m.Join })));
 const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Studio })));
 const Tasks = lazy(() => import('./pages/Tasks').then((m) => ({ default: m.Tasks })));
+const Invite = lazy(() => import('./pages/Invite').then((m) => ({ default: m.Invite })));
+const Inbox = lazy(() => import('./pages/Inbox').then((m) => ({ default: m.Inbox })));
 const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })));
 
 export function App() {
@@ -56,5 +58,7 @@ function Routes() {
   if (r === 'studio') return <Studio parts={parts.slice(1)} />;
   if (r === 'tasks') return <Tasks />;
   if (r === 'join') return <Join code={a ?? ''} />;
+  if (r === 'invite') return <Invite code={a ?? ''} />;
+  if (r === 'inbox') return <Inbox />;
   return <Home />;
 }

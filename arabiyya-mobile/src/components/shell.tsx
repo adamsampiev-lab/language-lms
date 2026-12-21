@@ -3,6 +3,7 @@
 // Plus the small shared pieces: page width, breadcrumbs, eyebrow, tag, panel, pill toggle.
 import { BoardHost, openHereBoard, setBoardHere } from './Board';
 import { LiveBanner } from './LiveCode';
+import { useLive } from '../backend';
 import { useEffect, useState, type ReactNode } from 'react';
 import { APP } from '../config';
 import { useI18n } from '../i18n';
@@ -17,6 +18,8 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
   const [sheet, setSheet] = useState(false);
   const { parts } = useRoute();
   if (parts[0] !== 'lesson') setBoardHere(null);
+  const live = useLive();
+  const liveOn = !!(live.hosting || live.following); // during a live lesson the banner replaces the mode switch
   return (
     <div className="shell">
       <header className="appbar">
@@ -50,7 +53,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
           </button>
         </div>
       </header>
-      {banner && (
+      {banner && !liveOn && (
         <div className="modebar">
           <div className="page-w modebar-in">
             <div className="seg" role="tablist">
@@ -220,7 +223,7 @@ export function PillToggle<T>({
   onChange,
   dense,
 }: {
-  options: [T, string][];
+  options: [T, ReactNode][];
   value: T;
   onChange: (v: T) => void;
   dense?: boolean;

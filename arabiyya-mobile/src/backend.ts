@@ -6,6 +6,7 @@
 //   created becomes the admin, so the owner can try every screen.
 // Live lesson: the tutor starts a lesson and gets a 6-letter code; students type the code and their
 //   screen follows the tutor's (the tutor's page address is shared through liveSessions/{code}).
+import { setSetting } from './store';
 import { useSyncExternalStore } from 'react';
 import { USES_FIREBASE } from './firebase-config';
 import { PRICING, TUTOR } from './config';
@@ -24,7 +25,40 @@ export interface Profile {
   createdAt: number; // ms
   accessUntil: number | null; // ms; paid access switched on by a tutor / the admin
   paid: { at: number; note: string } | null; // the student's "I've paid" notice
-  tutorUid: string | null; // the student's tutor: set when the student joins that tutor's lesson by code
+  tutorUid: string | null; // the student's tutor: set by the tutor's invitation link (or a lesson by code)
+  groups: string[]; // ids of the tutor's groups the student is in
+}
+/** A tutor's invitation: a student who opens #/invite/<code> is tied to this tutor (and the group). */
+export interface Invite {
+  code: string;
+  tutorUid: string;
+  tutorName: string;
+  groupId: string; // '' = personal invitation
+  groupName: string;
+}
+/** A tutor's group of students; live = code of its running lesson ('' when none). */
+export interface Group {
+  id: string;
+  tutorUid: string;
+  name: string;
+  invite: string;
+  live: string;
+}
+/** Homework a student sent to own tutor (the tutor's inbox). */
+export interface Submission {
+  id: string;
+  tutorUid: string;
+  studentUid: string;
+  studentName: string;
+  unit: string;
+  lesson: number;
+  title: string;
+  items: { text: string; done: boolean; note?: string; written?: string }[];
+  at: number;
+  status: 'new' | 'checked';
+  comment: string;
+  grade: string;
+  checkedAt: number | null;
 }
 /** How students reach a tutor. The tutor fills it in at sign-up or on the Account page; empty = hidden. */
 export interface TutorCard {
@@ -32,6 +66,7 @@ export interface TutorCard {
   telegram: string; // user name, without @
   whatsapp: string; // phone, digits only
   email: string;
+  room?: string; // the tutor's standing video-call link (Zoom personal room, Telemost, Telegram…)
 }
 /** Homework a tutor gave one student: a lesson's homework step, with a due date. The ticks are the
  *  student's own homework ticks (progress.hw), so the tutor sees them without anything being sent. */
@@ -57,6 +92,7 @@ export interface LiveDoc {
   route: string;
   meetingUrl: string;
   active: boolean;
+  groupId?: string; // a group's lesson: its members get "Join" without the code
 }
 
 export interface Impl {
@@ -95,6 +131,20 @@ export interface Impl {
   listAssignments(studentUid: string): Promise<Assignment[]>;
   deleteAssignment(id: string): Promise<void>;
   progressOf(uid: string): Promise<Partial<Progress> | null>; // tutors: a student's progress
+  // Invitations, groups, the tutor's inbox
+  setStudentTutor(uid: string, tutorUid: string | null): Promise<void>; // the admin moves a student
+  myInvite(): Promise<string>; // the signed-in tutor's personal invitation code (made once)
+  getInvite(code: string): Promise<Invite | null>;
+  acceptInvite(inv: Invite): Promise<void>; // the signed-in student: this tutor (and group)
+  listGroups(): Promise<Group[]>; // own groups (the admin: all)
+  saveGroup(g: { id?: string; name: string }): Promise<string>;
+  deleteGroup(id: string): Promise<void>;
+  setInGroup(studentUid: string, groupId: string, inside: boolean): Promise<void>;
+  setGroupLive(groupId: string, code: string): Promise<void>;
+  watchGroups(ids: string[], cb: (g: Group[]) => void): () => void;
+  sendSubmission(s: Omit<Submission, 'id' | 'at' | 'status' | 'comment' | 'grade' | 'checkedAt'>): Promise<void>;
+  listSubmissions(asTutor: boolean): Promise<Submission[]>;
+  checkSubmission(id: string, comment: string, grade: string): Promise<void>;
   // Extra materials of a lesson (PDF, Word) that tutors upload; "lesson" = "b1u01~3"
   listFiles(lesson: string): Promise<LessonFile[]>;
   uploadFile(lesson: string, name: string, type: string, data: string, onPart?: (done: number, all: number) => void): Promise<void>; // data = base64
@@ -165,6 +215,7 @@ export const cleanCard = (c: TutorCard): TutorCard => ({
   telegram: c.telegram.trim().replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)?@?/i, '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 40),
   whatsapp: c.whatsapp.replace(/\D/g, '').slice(0, 20),
   email: c.email.trim().slice(0, 100),
+  room: (c.room ?? '').trim().slice(0, 300),
 });
 /** Built-in contacts from config.ts: used when a student has no tutor yet, or the tutor left no card. */
 export const DEFAULT_CARD: TutorCard = { name: TUTOR.name, telegram: TUTOR.telegram, whatsapp: TUTOR.whatsapp, email: TUTOR.email };
@@ -238,13 +289,15 @@ function onHash() {
 }
 window.addEventListener('hashchange', onHash);
 
-export async function startLive(meetingUrl: string) {
+export async function startLive(meetingUrl: string, groupId = '') {
   const b = await backend();
   const u = acc.user;
   if (!u) throw new Error('not-signed-in');
-  const doc: LiveDoc = { code: newCode(), tutorUid: u.uid, tutorName: u.name, route: route(), meetingUrl, active: true };
+  const doc: LiveDoc = { code: newCode(), tutorUid: u.uid, tutorName: u.name, route: route(), meetingUrl, active: true, groupId };
   await b.liveCreate(doc);
+  if (groupId) await b.setGroupLive(groupId, doc.code).catch(() => {});
   setLive({ hosting: doc, following: null });
+  setSetting('mode', 'tutor');
   return doc.code;
 }
 export async function setLiveMeeting(meetingUrl: string) {
@@ -254,9 +307,11 @@ export async function setLiveMeeting(meetingUrl: string) {
 }
 export async function endLive() {
   if (!live.hosting) return;
-  const code = live.hosting.code;
+  const { code, groupId } = live.hosting;
   setLive({ hosting: null });
-  (await backend()).liveUpdate(code, { active: false });
+  const b = await backend();
+  b.liveUpdate(code, { active: false });
+  if (groupId) b.setGroupLive(groupId, '').catch(() => {});
 }
 export async function joinLive(raw: string): Promise<boolean> {
   const code = normCode(raw);
@@ -265,6 +320,7 @@ export async function joinLive(raw: string): Promise<boolean> {
   if (!d || !d.active) return false;
   unwatch?.();
   setLive({ following: d, hosting: null, ended: false });
+  setSetting('mode', 'tutor');
   unwatch = b.liveWatch(code, (doc) => {
     if (!doc || !doc.active) {
       unwatch?.();

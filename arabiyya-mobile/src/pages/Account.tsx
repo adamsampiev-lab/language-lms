@@ -1,7 +1,7 @@
 // Account: sign in / sign up (student, or tutor waiting for approval), then the profile:
 // role, access status, links to Pricing, Users (tutors/admin) and Settings, sign out.
 import { useEffect, useState } from 'react';
-import { accessInfo, backend, cleanCard, errKey, hasContacts, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
+import { accessInfo, backend, cleanCard, errKey, hasContacts, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go } from '../router';
@@ -256,6 +256,7 @@ function ProfileView({ p }: { p: Profile }) {
           </span>
         </div>
         {!staff && <MyTutor uid={p.tutorUid} />}
+        {!staff && <TutorCodeEntry />}
       </Panel>
       {(staff || p.tutorRequest) && <MyContacts p={p} />}
       <div className="acc-links reveal">
@@ -308,5 +309,37 @@ function ProfileView({ p }: { p: Profile }) {
         </details>
       )}
     </>
+  );
+}
+
+/** A student types the tutor's code (from the invitation) to study with that tutor. */
+function TutorCodeEntry() {
+  const a = useA();
+  const [open, setOpen] = useState(false);
+  const [code, setCode] = useState('');
+  const [err, setErr] = useState('');
+  if (!open)
+    return (
+      <button className="btn text small" onClick={() => setOpen(true)}>
+        {a('haveTutor')}
+      </button>
+    );
+  return (
+    <form
+      className="code-form"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setErr('');
+        const inv = await (await backend()).getInvite(code);
+        if (!inv) return setErr(a('badInvite'));
+        go(`/invite/${inv.code}`);
+      }}
+    >
+      <input className="code-input" dir="ltr" autoCapitalize="characters" placeholder={a('tutorCode')} value={code} onChange={(e) => setCode(normCode(e.target.value))} />
+      <button className="btn" disabled={code.length !== 6}>
+        OK
+      </button>
+      {err && <p className="form-err">{err}</p>}
+    </form>
   );
 }

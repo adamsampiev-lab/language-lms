@@ -5,7 +5,8 @@ import { Ar, Icon, Pic, Play } from '../components/ui';
 import { useI18n } from '../i18n';
 import { countListen, setHw, setText, useProgress, useSettings } from '../store';
 import { WriteSheet } from '../components/WriteSheet';
-import { DEFAULT_CARD, hasContacts, tutorCard, useAccount, type TutorCard } from '../backend';
+import { backend, DEFAULT_CARD, hasContacts, tutorCard, useAccount, type TutorCard } from '../backend';
+import { useA } from '../acc-strings';
 import { ShareMenu } from '../components/ShareMenu';
 import { AssignBox } from '../components/Assign';
 import { play, sourceFor, stopAudio, type AudioSource } from '../audio';
@@ -686,6 +687,35 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
     if (kind === 'write') return setWriting(i);
     toggle(i);
   };
+  const a = useA();
+  const [sending, setSending] = useState(false);
+  const [sentOk, setSentOk] = useState(false);
+  const sendInApp = async () => {
+    if (!user?.tutorUid) return;
+    setSending(true);
+    try {
+      await (await backend()).sendSubmission({
+        tutorUid: user.tutorUid,
+        studentUid: user.uid,
+        studentName: user.name,
+        unit,
+        lesson: lessonN,
+        title: title.slice(0, 200),
+        items: items.map(({ it, i, kind }) => ({
+          text: tx(it),
+          done: done.includes(i),
+          ...(kind === 'listen' && D > 0 ? { note: Array.from({ length: D }, (_, k) => `${t('dlgN')} ${k + 1}: ${Math.min(heard(k), LISTEN_TIMES)}/${LISTEN_TIMES}`).join(', ') } : {}),
+          ...(kind === 'words' ? { note: `${t('wSpeed')} ${ws.speed ?? 0}%, ${t('wType')} ${ws.type ?? 0}%` } : {}),
+          ...(text(i).trim() ? { written: text(i).trim().slice(0, 3000) } : {}),
+        })),
+      });
+      setSentOk(true);
+    } catch {
+      setSentOk(false);
+    } finally {
+      setSending(false);
+    }
+  };
   const head = `${t('homework')} · ${title}`;
   const lines = items.map(({ it, i }) => {
     const w = text(i).trim();
@@ -758,8 +788,20 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
           )
         ) : (
           <>
-            {!hasContacts(card) && <span className="muted small">{t('noContacts')}</span>}
-            <ShareMenu label={t('sendTutor')} subject={head} text={msg} to={card} />
+            {user?.tutorUid ? (
+              <>
+                <button className="btn block" disabled={sending} onClick={sendInApp}>
+                  <Icon name="send" /> {a('sendInApp')}
+                </button>
+                {sentOk && <p className="form-ok">✓ {a('sentOk')}</p>}
+                <ShareMenu label={a('otherWays')} subject={head} text={msg} to={card} />
+              </>
+            ) : (
+              <>
+                {!hasContacts(card) && <span className="muted small">{t('noContacts')}</span>}
+                <ShareMenu label={t('sendTutor')} subject={head} text={msg} to={card} />
+              </>
+            )}
           </>
         )}
       </div>

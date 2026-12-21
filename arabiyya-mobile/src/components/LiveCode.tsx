@@ -1,8 +1,8 @@
 // Lesson by code. Tutor: "Start the lesson" -> 6-letter code to send; every page the tutor opens
 // (lesson step, words, grammar...) opens on the students' screens. Student: type the code and follow.
 // LiveBanner sits under the top bar while a lesson runs, on every page.
-import { useState } from 'react';
-import { clearEnded, endLive, joinLive, leaveLive, setLiveMeeting, startLive, useAccount, useLive, normCode } from '../backend';
+import { useEffect, useState } from 'react';
+import { backend, cleanCard, type Group, clearEnded, endLive, joinLive, leaveLive, setLiveMeeting, startLive, tutorCard, useAccount, useLive, normCode, type TutorCard } from '../backend';
 import { useA } from '../acc-strings';
 import { go } from '../router';
 import { Icon } from './ui';
@@ -22,7 +22,6 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
-  const { lang } = useSettings();
 
   const needSignIn = () => {
     sessionStorage.setItem('afterAuth', '/live');
@@ -37,6 +36,7 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
     return (
       <Panel className="join-card code-card reveal">
         <span className="join-label">{a('yourCode')}</span>
+        {live.hosting.groupId && <p className="form-ok">✓ {a('groupNotified')}</p>}
         <div className="big-code" dir="ltr">
           {c}
         </div>
@@ -82,10 +82,12 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
         <span className="join-label">
           {a('following')} {live.following.tutorName} · <span dir="ltr">{live.following.code}</span>
         </span>
-        {live.following.meetingUrl && (
-          <button className="btn block" onClick={() => openUrl(live.following!.meetingUrl)}>
-            <Icon name="video" /> {a('video')}
+        {live.following.meetingUrl ? (
+          <button className="btn block glow big-start" onClick={() => openUrl(live.following!.meetingUrl)}>
+            <Icon name="video" /> {a('joinCall')}
           </button>
+        ) : (
+          <p className="muted small">{a('noCallYet')}</p>
         )}
         <button className="btn ghost block" onClick={leaveLive}>
           {a('leave')}
@@ -105,54 +107,7 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
         </p>
       )}
       {tutor ? (
-        <>
-          <span className="fld-l">{a('pickPlatform')}</span>
-          <div className="quick-row">
-            {PLATFORMS.filter((p) => p.create || p.id === 'jitsi').map((p) => {
-              const on = !!meet && detect(meet)?.id === p.id;
-              return (
-                <button
-                  key={p.id}
-                  className={`quick ${on ? 'on' : ''}`}
-                  onClick={() => {
-                    const room = TUTOR.rooms[p.id];
-                    if (room) return setMeet(room); // a standing room: nothing to create
-                    if (p.id === 'jitsi') return setMeet(jitsiRoom());
-                    setMeet('');
-                    openUrl(p.create!);
-                  }}
-                >
-                  <Logo p={p} size={32} />
-                  <span>{p.name[lang].replace('Yandex ', '').replace('ياندكس ', '')}</span>
-                </button>
-              );
-            })}
-          </div>
-          <label className="fld">
-            <span>{a('pasteMeeting')}</span>
-            <input dir="ltr" inputMode="url" value={meet} onChange={(e) => setMeet(e.target.value)} placeholder="https://" />
-          </label>
-          <button
-            className="btn block glow"
-            disabled={busy}
-            onClick={async () => {
-              if (!user) return needSignIn();
-              if (user.role === 'student') return setErr(a('tutorsOnly'));
-              setBusy(true);
-              setErr('');
-              try {
-                await startLive(meet.trim());
-              } catch {
-                setErr(a('errUnknown'));
-              } finally {
-                setBusy(false);
-              }
-            }}
-          >
-            <Icon name="video" /> {a('startByCode')}
-          </button>
-          <p className="muted small">{a('noVideoHint')}</p>
-        </>
+        <TutorStart onNeedSignIn={needSignIn} onErr={setErr} />
       ) : (
         <form
           className="code-form"
@@ -189,6 +144,27 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
 export function LiveBanner() {
   const a = useA();
   const live = useLive();
+  const { user } = useAccount();
+  const [glive, setGlive] = useState<Group | null>(null);
+  const gkey = user?.role === 'student' ? user.groups.join() : '';
+  useEffect(() => {
+    if (!gkey) return setGlive(null);
+    let off: (() => void) | undefined;
+    backend().then((b) => (off = b.watchGroups(gkey.split(','), (gs) => setGlive(gs.find((g) => g.live) ?? null))));
+    return () => off?.();
+  }, [gkey]);
+  if (glive && !live.hosting && !live.following)
+    return (
+      <div className="live-banner">
+        <span className="live-dot-s" />
+        <span className="lb-t">
+          {a('groupLive')} «{glive.name}»
+        </span>
+        <button className="btn small glow" onClick={() => joinLive(glive.live)}>
+          <Icon name="video" /> {a('connect')}
+        </button>
+      </div>
+    );
   if (live.hosting)
     return (
       <div className="live-banner host">
@@ -212,8 +188,8 @@ export function LiveBanner() {
           {a('following')} {live.following.tutorName}
         </span>
         {live.following.meetingUrl && (
-          <button className="btn small" onClick={() => openUrl(live.following!.meetingUrl)}>
-            <Icon name="video" /> {a('video')}
+          <button className="btn small glow" onClick={() => openUrl(live.following!.meetingUrl)}>
+            <Icon name="video" /> {a('joinCall')}
           </button>
         )}
         <button className="btn small ghost" onClick={leaveLive}>
@@ -229,4 +205,166 @@ export function LiveBanner() {
       </div>
     );
   return null;
+}
+
+// ---- tutor: start a lesson. With a saved standing room: one button. First time: 3 short steps
+// (platform -> paste the link, kept as "my room" -> start).
+function TutorStart({ onNeedSignIn, onErr }: { onNeedSignIn: () => void; onErr: (e: string) => void }) {
+  const a = useA();
+  const { lang } = useSettings();
+  const { user } = useAccount();
+  const [card, setCard] = useState<TutorCard | null | undefined>(undefined);
+  const [edit, setEdit] = useState(false);
+  const [plat, setPlat] = useState('');
+  const [link, setLink] = useState('');
+  const [keep, setKeep] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [groups, setGroups] = useState<Group[]>([]);
+  const [gid, setGid] = useState('');
+  useEffect(() => {
+    if (user && user.role !== 'student')
+      backend()
+        .then((b) => b.listGroups())
+        .then(setGroups, () => {});
+  }, [user]);
+  const forWhom =
+    groups.length > 0 ? (
+      <label className="fld">
+        <span>{a('forWhom')}</span>
+        <select value={gid} onChange={(e) => setGid(e.target.value)}>
+          <option value="">{a('byCode')}</option>
+          {groups.map((g) => (
+            <option key={g.id} value={g.id}>
+              {a('group')}: {g.name}
+            </option>
+          ))}
+        </select>
+      </label>
+    ) : null;
+  useEffect(() => {
+    if (user && user.role !== 'student') tutorCard(user.uid, true).then((c) => setCard(c ?? { name: user.name, telegram: '', whatsapp: '', email: '' }));
+    else setCard(null);
+  }, [user]);
+  const room = card?.room ?? '';
+  const start = async (url: string, save: boolean) => {
+    if (!user) return onNeedSignIn();
+    if (user.role === 'student') return onErr(a('tutorsOnly'));
+    // open the call in the same tap (browsers block windows opened later)
+    if (url) openUrl(url);
+    setBusy(true);
+    onErr('');
+    try {
+      if (save && card && url !== card.room) {
+        const c = cleanCard({ ...card, name: card.name || user.name, room: url });
+        await (await backend()).setTutorCard(c);
+        tutorCard(user.uid, true);
+        setCard(c);
+      }
+      await startLive(url, gid);
+    } catch {
+      onErr(a('errUnknown'));
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (card === undefined && user) return <div className="loading" />;
+
+  if (room && !edit) {
+    const p = detect(room);
+    return (
+      <div className="stack">
+        <div className="room-row">
+          {p ? <Logo p={p} size={36} /> : <Icon name="video" />}
+          <span className="room-t">
+            <small className="muted">{a('myRoom')}</small>
+            <span dir="ltr" className="room-url">{room.replace(/^https?:\/\//, '')}</span>
+          </span>
+          <button className="btn small text" onClick={() => (setEdit(true), setLink(room), setPlat(p?.id ?? ''))}>
+            {a('change')}
+          </button>
+        </div>
+        {forWhom}
+        <button className="btn block glow big-start" disabled={busy} onClick={() => start(room, false)}>
+          <Icon name="video" /> {a('startLessonNow')}
+        </button>
+        <p className="muted small">{a('startNowHint')}</p>
+        <button className="btn text small" onClick={() => start('', false)}>
+          {a('startNoVideo')}
+        </button>
+      </div>
+    );
+  }
+
+  const step = !plat ? 1 : !/^https?:\/\/\S+$/i.test(link.trim()) ? 2 : 3;
+  return (
+    <div className="stack wizard">
+      <div className="wiz-steps" aria-label={`${a('step')} ${step} / 3`}>
+        {[1, 2, 3].map((n) => (
+          <span key={n} className={n < step ? 'done' : n === step ? 'on' : ''}>
+            {n < step ? '✓' : n}
+          </span>
+        ))}
+        <small className="muted">
+          {a('step')} {step} / 3
+        </small>
+      </div>
+      <div className={`wiz ${step === 1 ? 'on' : 'done'}`}>
+        <b>1. {a('wiz1')}</b>
+        <div className="quick-row">
+          {PLATFORMS.filter((p) => p.create || p.id === 'jitsi' || p.id === 'telegram').map((p) => (
+            <button
+              key={p.id}
+              className={`quick ${plat === p.id ? 'on' : ''}`}
+              onClick={() => {
+                setPlat(p.id);
+                const r = TUTOR.rooms[p.id];
+                if (r) return setLink(r);
+                if (p.id === 'jitsi') return setLink(jitsiRoom());
+                setLink('');
+                if (p.create) openUrl(p.create);
+              }}
+            >
+              <Logo p={p} size={32} />
+              <span>{p.name[lang].replace('Yandex ', '').replace('ياندكس ', '')}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {plat && (
+        <div className={`wiz ${step === 2 ? 'on' : 'done'}`}>
+          <b>2. {a('wiz2')}</b>
+          <small className="muted">{plat === 'telegram' ? a('wiz2tg') : a('wiz2hint')}</small>
+          <div className="paste-row">
+            <input dir="ltr" inputMode="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://" />
+            {'clipboard' in navigator && 'readText' in navigator.clipboard && (
+              <button className="btn small ghost" onClick={async () => setLink((await navigator.clipboard.readText().catch(() => '')).trim() || link)}>
+                <Icon name="copy" /> {a('paste')}
+              </button>
+            )}
+          </div>
+          <label className="chk">
+            <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} />
+            <span>{a('keepRoom')}</span>
+          </label>
+        </div>
+      )}
+      {step === 3 && (
+        <div className="wiz on">
+          <b>3. {a('wiz3')}</b>
+          {forWhom}
+          <button className="btn block glow big-start" disabled={busy} onClick={() => (setEdit(false), start(link.trim(), keep))}>
+            <Icon name="video" /> {a('startLessonNow')}
+          </button>
+        </div>
+      )}
+      {edit && (
+        <button className="btn text small" onClick={() => setEdit(false)}>
+          {a('cancel')}
+        </button>
+      )}
+      <button className="btn text small" onClick={() => start('', false)}>
+        {a('startNoVideo')}
+      </button>
+    </div>
+  );
 }

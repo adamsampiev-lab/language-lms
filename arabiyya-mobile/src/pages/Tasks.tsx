@@ -1,8 +1,9 @@
 // "My homework": what the tutor gave this student, with due dates. Ticks are the student's own
 // homework ticks (they sync through the account), so the tutor sees them on the Students page.
 import { useEffect, useState } from 'react';
-import { backend, useAccount, type Assignment } from '../backend';
-import { useA } from '../acc-strings';
+import { backend, useAccount, type Assignment, type Submission } from '../backend';
+import { SubItems } from './Inbox';
+import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
 import { go } from '../router';
@@ -27,6 +28,14 @@ export function Tasks() {
   const { ready, user } = useAccount();
   const prog = useProgress();
   const list = useMyTasks();
+  const { lang } = useI18n();
+  const [sent, setSent] = useState<Submission[]>([]);
+  useEffect(() => {
+    if (user)
+      backend()
+        .then((b) => b.listSubmissions(false))
+        .then(setSent, () => {});
+  }, [user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
   const ticks = (x: Assignment) => prog.hw[`${x.unit}/${x.lesson}`] ?? [];
   const sorted = [...(list ?? [])].sort((x, y) => {
     const dx = taskState(x, ticks(x)).done;
@@ -47,6 +56,8 @@ export function Tasks() {
         </Panel>
       ) : list === null ? (
         <div className="loading" />
+      ) : sorted.length === 0 && sent.length > 0 ? (
+        <></>
       ) : sorted.length === 0 ? (
         <p className="muted">{a('noTasks')}</p>
       ) : (
@@ -55,6 +66,34 @@ export function Tasks() {
             <TaskCard key={x.id} t={x} ticks={ticks(x)} onOpen={() => go(`/lesson/${x.unit}/${x.lesson}?s=${x.step}`)} />
           ))}
         </div>
+      )}
+      {sent.length > 0 && (
+        <>
+          <h2 className="h2">{a('sentWorks')}</h2>
+          <div className="cards-col">
+            {sent.map((s) => (
+              <Panel key={s.id} className={`stack sub-card ${s.status}`}>
+                <div className="sub-t">
+                  <b>{s.title}</b>
+                  <small className={s.status === 'checked' ? 'ok-text' : 'muted'}>
+                    {s.status === 'checked' ? `✓ ${a('checkedBy')}` : a('waitCheck')} · {fmtDate(s.at, lang)}
+                  </small>
+                </div>
+                {s.grade && (
+                  <div className="sub-grade">
+                    {a('grade')}: <b>{s.grade}</b>
+                  </div>
+                )}
+                {s.comment && (
+                  <p className="sub-comment" dir="auto">
+                    {s.comment}
+                  </p>
+                )}
+                <SubItems s={s} />
+              </Panel>
+            ))}
+          </div>
+        </>
       )}
     </Shell>
   );

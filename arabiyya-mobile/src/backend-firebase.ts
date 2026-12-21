@@ -26,9 +26,12 @@ import {
   setDoc,
   Timestamp,
   updateDoc,
+  arrayUnion,
+  arrayRemove,
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
-import type { Assignment, Impl, LessonFile, LiveDoc, Profile, Role, TutorCard } from './backend';
+import { newCode as newInviteCode } from './backend';
+import type { Assignment, Group, Impl, LessonFile, LiveDoc, Profile, Role, Submission, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
 
@@ -57,6 +60,7 @@ export function create(): Impl {
       accessUntil: ms(d.accessUntil),
       paid: paid?.at ? { at: ms(paid.at) ?? 0, note: paid.note ?? '' } : null,
       tutorUid: typeof d.tutorUid === 'string' ? d.tutorUid : null,
+      groups: Array.isArray(d.groups) ? (d.groups as string[]) : [],
     };
   }
   async function load(u: User | null) {
@@ -70,6 +74,7 @@ export function create(): Impl {
     cb(toProfile(u.uid, snap.data(), await roleOf(u.uid)));
   }
 
+  const toGroup = (id: string, d: Record<string, unknown>): Group => ({ id, tutorUid: String(d.tutorUid ?? ''), name: String(d.name ?? ''), invite: String(d.invite ?? ''), live: String(d.live ?? '') });
   const live = (code: string) => doc(db, 'liveSessions', code);
   const toLive = (code: string, d: Record<string, unknown>): LiveDoc => ({
     code,
@@ -78,6 +83,7 @@ export function create(): Impl {
     route: String(d.route ?? '/'),
     meetingUrl: String(d.meetingUrl ?? ''),
     active: !!d.active,
+    groupId: String(d.groupId ?? ''),
   });
 
   return {
@@ -109,10 +115,102 @@ export function create(): Impl {
       await load(u);
     },
     async listUsers() {
+      // the admin sees everyone; a tutor only own students
+      const me = auth.currentUser!.uid;
+      if ((await roleOf(me)) !== 'admin') {
+        const r = await getDocs(query(collection(db, 'users'), where('tutorUid', '==', me)));
+        return r.docs.map((d) => toProfile(d.id, d.data(), 'student'));
+      }
       const [users, tutors, admins] = await Promise.all(['users', 'tutors', 'admins'].map((c) => getDocs(collection(db, c))));
       const t = new Set(tutors.docs.map((d) => d.id));
       const a = new Set(admins.docs.map((d) => d.id));
       return users.docs.map((d) => toProfile(d.id, d.data(), a.has(d.id) ? 'admin' : t.has(d.id) ? 'tutor' : 'student'));
+    },
+    async setStudentTutor(uid, tutorUid) {
+      await updateDoc(doc(db, 'users', uid), { tutorUid, groups: [] });
+    },
+    async myInvite() {
+      const u = auth.currentUser!;
+      const r = await getDocs(query(collection(db, 'invites'), where('tutorUid', '==', u.uid)));
+      const own = r.docs.find((d) => !d.data().groupId);
+      if (own) return own.id;
+      const code = newInviteCode();
+      const name = (await getDoc(doc(db, 'users', u.uid))).data()?.name ?? '';
+      await setDoc(doc(db, 'invites', code), { tutorUid: u.uid, tutorName: name, groupId: '', groupName: '', at: serverTimestamp() });
+      return code;
+    },
+    async getInvite(code) {
+      const s = await getDoc(doc(db, 'invites', code)).catch(() => null);
+      if (!s?.exists()) return null;
+      const d = s.data();
+      return { code, tutorUid: d.tutorUid, tutorName: d.tutorName ?? '', groupId: d.groupId ?? '', groupName: d.groupName ?? '' };
+    },
+    async acceptInvite(inv) {
+      const u = auth.currentUser!;
+      await updateDoc(doc(db, 'users', u.uid), inv.groupId ? { tutorUid: inv.tutorUid, groups: arrayUnion(inv.groupId) } : { tutorUid: inv.tutorUid });
+      await load(u);
+    },
+    async listGroups() {
+      const me = auth.currentUser!.uid;
+      const q = (await roleOf(me)) === 'admin' ? collection(db, 'groups') : query(collection(db, 'groups'), where('tutorUid', '==', me));
+      const r = await getDocs(q);
+      return r.docs.map((d) => toGroup(d.id, d.data())).sort((a, b) => a.name.localeCompare(b.name));
+    },
+    async saveGroup(g) {
+      const u = auth.currentUser!;
+      if (g.id) {
+        await updateDoc(doc(db, 'groups', g.id), { name: g.name.slice(0, 80) });
+        return g.id;
+      }
+      const ref = doc(collection(db, 'groups'));
+      const code = newInviteCode();
+      const name = (await getDoc(doc(db, 'users', u.uid))).data()?.name ?? '';
+      await setDoc(ref, { tutorUid: u.uid, name: g.name.slice(0, 80), invite: code, live: '', at: serverTimestamp() });
+      await setDoc(doc(db, 'invites', code), { tutorUid: u.uid, tutorName: name, groupId: ref.id, groupName: g.name.slice(0, 80), at: serverTimestamp() });
+      return ref.id;
+    },
+    async deleteGroup(id) {
+      const g = await getDoc(doc(db, 'groups', id));
+      const inv = g.data()?.invite;
+      await deleteDoc(doc(db, 'groups', id));
+      if (inv) await deleteDoc(doc(db, 'invites', inv)).catch(() => {});
+    },
+    async setInGroup(uid, gid, inside) {
+      await updateDoc(doc(db, 'users', uid), { groups: inside ? arrayUnion(gid) : arrayRemove(gid) });
+    },
+    async setGroupLive(gid, code) {
+      await updateDoc(doc(db, 'groups', gid), { live: code });
+    },
+    watchGroups(ids, f) {
+      const got = new Map<string, Group>();
+      const offs = ids.map((id) =>
+        onSnapshot(
+          doc(db, 'groups', id),
+          (s) => {
+            if (s.exists()) got.set(id, toGroup(id, s.data()));
+            else got.delete(id);
+            f([...got.values()]);
+          },
+          () => {},
+        ),
+      );
+      return () => offs.forEach((o) => o());
+    },
+    async sendSubmission(x) {
+      await addDoc(collection(db, 'submissions'), { ...x, at: serverTimestamp(), status: 'new', comment: '', grade: '', checkedAt: null });
+    },
+    async listSubmissions(asTutor) {
+      const me = auth.currentUser!.uid;
+      const r = await getDocs(query(collection(db, 'submissions'), where(asTutor ? 'tutorUid' : 'studentUid', '==', me)));
+      return r.docs
+        .map((d) => {
+          const x = d.data();
+          return { ...(x as Submission), id: d.id, at: ms(x.at) ?? Date.now(), checkedAt: ms(x.checkedAt) } as Submission;
+        })
+        .sort((a, b) => b.at - a.at);
+    },
+    async checkSubmission(id, comment, grade) {
+      await updateDoc(doc(db, 'submissions', id), { status: 'checked', comment: comment.slice(0, 2000), grade: grade.slice(0, 20), checkedAt: serverTimestamp() });
     },
     async setAccess(uid, until) {
       await updateDoc(doc(db, 'users', uid), { accessUntil: until ? Timestamp.fromMillis(until) : null, paid: null });
@@ -147,10 +245,10 @@ export function create(): Impl {
       const s = await getDoc(doc(db, 'tutorCards', uid));
       if (!s.exists()) return null;
       const d = s.data();
-      return { name: String(d.name ?? ''), telegram: String(d.telegram ?? ''), whatsapp: String(d.whatsapp ?? ''), email: String(d.email ?? '') } as TutorCard;
+      return { name: String(d.name ?? ''), telegram: String(d.telegram ?? ''), whatsapp: String(d.whatsapp ?? ''), email: String(d.email ?? ''), room: String(d.room ?? '') } as TutorCard;
     },
     async setTutorCard(c) {
-      await setDoc(doc(db, 'tutorCards', auth.currentUser!.uid), { name: c.name, telegram: c.telegram, whatsapp: c.whatsapp, email: c.email });
+      await setDoc(doc(db, 'tutorCards', auth.currentUser!.uid), { name: c.name, telegram: c.telegram, whatsapp: c.whatsapp, email: c.email, room: c.room ?? '' });
     },
     async setMyTutor(tutorUid) {
       await updateDoc(doc(db, 'users', auth.currentUser!.uid), { tutorUid });

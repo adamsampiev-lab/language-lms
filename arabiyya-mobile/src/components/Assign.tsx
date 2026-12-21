@@ -1,7 +1,7 @@
 // Homework for one student: the tutor picks students, a due date and a note; the student sees it
 // in "My homework" and the ticks come back to the tutor's Students page by themselves.
 import { useEffect, useState } from 'react';
-import { backend, useAccount, type Assignment, type Profile } from '../backend';
+import { backend, useAccount, type Assignment, type Group, type Profile } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import type { L } from '../types';
@@ -18,11 +18,16 @@ export function AssignBox({ unit, lesson, step, title, items }: { unit: string; 
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
+  const [groups, setGroups] = useState<Group[]>([]);
   useEffect(() => {
-    if (open && !list)
+    if (open && !list) {
       backend()
         .then((b) => b.listUsers())
         .then((u) => setList(u.filter((x) => x.role === 'student')), () => setList([]));
+      backend()
+        .then((b) => b.listGroups())
+        .then(setGroups, () => {});
+    }
   }, [open, list]);
   if (!user || user.role === 'student') return null;
   if (!open)
@@ -73,6 +78,19 @@ export function AssignBox({ unit, lesson, step, title, items }: { unit: string; 
         <p className="muted small">{a('noStudents')}</p>
       ) : (
         <div className="assign-list">
+          {groups.length > 0 && <small className="eyebrow">{a('groups')}</small>}
+          {groups.map((g) => {
+            const ids = (list ?? []).filter((x) => x.groups.includes(g.id)).map((x) => x.uid);
+            const all = ids.length > 0 && ids.every((id) => pick.includes(id));
+            return (
+              <label key={g.id} className="chk assign-st">
+                <input type="checkbox" checked={all} disabled={!ids.length} onChange={() => setPick(all ? pick.filter((x) => !ids.includes(x)) : [...new Set([...pick, ...ids])])} />
+                <span>
+                  <Icon name="users" /> {g.name} <small className="muted">({ids.length})</small>
+                </span>
+              </label>
+            );
+          })}
           {mine.length > 0 && <small className="eyebrow">{a('myStudents')}</small>}
           {mine.map((p) => (
             <Row key={p.uid} p={p} />

@@ -7,7 +7,7 @@ import { useI18n } from '../i18n';
 import { useSettings } from '../store';
 import { Icon } from './ui';
 
-type Stroke = { c: string; w: number; e?: 1; p: number[] };
+type Stroke = { c: string; w: number; e?: 1; p: number[]; tx?: string }; // tx: typed text at p[0], p[1]
 type Bg = 'light' | 'dark';
 type Paper = 'plain' | 'lines' | 'grid';
 export type SavedBoard = { id: string; scope: string; title: string; at: number; who: string; bg: Bg; paper: Paper; strokes: Stroke[]; thumb: string };
@@ -87,7 +87,20 @@ function drawPaper(g: CanvasRenderingContext2D, w: number, h: number, bg: Bg, pa
     }
 }
 
+const fontPx = (w: number) => (w <= 3 ? 22 : w <= 7 ? 34 : 56);
 function drawStroke(g: CanvasRenderingContext2D, s: Stroke, k: number, bg: Bg) {
+  if (s.tx !== undefined) {
+    const px = fontPx(s.w);
+    g.fillStyle = ink(s.c, bg);
+    g.font = `${px * k}px 'Noto Naskh Arabic', Figtree, system-ui, sans-serif`;
+    g.textBaseline = 'top';
+    const rtl = /[\u0600-\u06ff]/.test(s.tx);
+    g.direction = rtl ? 'rtl' : 'ltr';
+    g.textAlign = 'left';
+    s.tx.split('\n').forEach((line, i) => g.fillText(line, s.p[0] * k, (s.p[1] + i * px * 1.45) * k));
+    g.direction = 'ltr';
+    return;
+  }
   g.globalCompositeOperation = s.e ? 'destination-out' : 'source-over';
   g.strokeStyle = ink(s.c, bg);
   g.lineWidth = s.w * k * (s.e ? 3 : 1);
@@ -121,6 +134,16 @@ function Board({ scope, title }: { scope: string; title: string }) {
   const [toast, setToast] = useState('');
   const [dims, setDims] = useState({ w: 0, h: 0 });
   const cur = useRef<Stroke | null>(null);
+  const [textMode, setTextMode] = useState(false);
+  const [typing, setTyping] = useState<{ x: number; y: number; v: string } | null>(null);
+  const commitText = () => {
+    if (typing && typing.v.trim()) {
+      setStrokes((a) => [...a, { c: colour, w: size, p: [typing.x, typing.y], tx: typing.v.replace(/\s+$/, '') }]);
+      setRedo([]);
+      setDirty(true);
+    }
+    setTyping(null);
+  };
 
   // open the latest board saved for this lesson, if any
   useEffect(() => {
@@ -161,6 +184,13 @@ function Board({ scope, title }: { scope: string; title: string }) {
   };
   const down = (e: React.PointerEvent) => {
     if (e.button > 0) return;
+    if (textMode) {
+      e.preventDefault();
+      commitText();
+      const [x, y] = pos(e);
+      setTyping({ x, y, v: '' });
+      return;
+    }
     (e.target as Element).setPointerCapture(e.pointerId);
     cur.current = { c: colour, w: size, ...(eraser ? { e: 1 as const } : {}), p: pos(e) };
     drawStroke(inkC.current!.getContext('2d')!, cur.current, k, bg);
@@ -328,7 +358,20 @@ function Board({ scope, title }: { scope: string; title: string }) {
           onPointerUp={up}
           onPointerCancel={up}
         />
-        {!strokes.length && <div className="board-hint">{t('boardHint')}</div>}
+        {typing && (
+          <textarea
+            className="board-type"
+            autoFocus
+            dir="auto"
+            value={typing.v}
+            placeholder={t('boardTypeHere')}
+            style={{ left: typing.x * k, top: typing.y * k, fontSize: fontPx(size) * k, color: ink(colour, bg) }}
+            onChange={(e) => setTyping({ ...typing, v: e.target.value })}
+            onBlur={commitText}
+            onKeyDown={(e) => e.key === 'Escape' && setTyping(null)}
+          />
+        )}
+        {!strokes.length && !typing && <div className="board-hint">{textMode ? t('boardTextHint') : t('boardHint')}</div>}
       </div>
 
       <div className="board-tools">
@@ -338,7 +381,7 @@ function Board({ scope, title }: { scope: string; title: string }) {
               key={c}
               className={`swatch ${!eraser && colour === c ? 'on' : ''}`}
               style={{ background: ink(c, bg) }}
-              onClick={() => (setColour(c), setEraser(false))}
+              onClick={() => (setColour(c), setEraser(false), typing && setTyping({ ...typing }))}
               aria-label={c}
             />
           ))}
@@ -351,7 +394,10 @@ function Board({ scope, title }: { scope: string; title: string }) {
           ))}
         </div>
         <div className="board-group">
-          <button className={`tool ${eraser ? 'on' : ''}`} onClick={() => setEraser(!eraser)} title={t('eraser')} aria-label={t('eraser')}>
+          <button className={`tool text-tool ${textMode ? 'on' : ''}`} onClick={() => (commitText(), setTextMode(!textMode), setEraser(false))} title={t('boardText')} aria-label={t('boardText')}>
+            T
+          </button>
+          <button className={`tool ${eraser ? 'on' : ''}`} onClick={() => (setEraser(!eraser), setTextMode(false))} title={t('eraser')} aria-label={t('eraser')}>
             <Icon name="eraser" />
           </button>
           <button className="tool" onClick={clear} title={t('boardClear')} aria-label={t('boardClear')}>
