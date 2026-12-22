@@ -12,6 +12,7 @@
     "contrast: oysa, halbuki, -DIğI hâlde"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -159,8 +160,8 @@
         },
         {
           "speaker": "hatice",
-          "tr": "Haber hızlandıkça doğruluğu azalmış, bence.",
-          "en": "As news got faster, its accuracy has dropped, I think."
+          "tr": "Bence haber hızlandıkça doğruluğu azaldı.",
+          "en": "I think as news got faster, it got less accurate."
         },
         {
           "speaker": "tom",
@@ -180,7 +181,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

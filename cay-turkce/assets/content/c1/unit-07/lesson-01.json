@@ -12,6 +12,7 @@
     "describing quantity: yaklaşık, en az, en fazla, … katı"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -194,8 +195,8 @@
         },
         {
           "speaker": "hatice",
-          "tr": "Ben de yarın yedi sayısını hesaba katarım. Yedi benim şans sayım.",
-          "en": "I'll take the number seven into account tomorrow too. Seven is my lucky number."
+          "tr": "Bence tabloya yedi sayısını da ekleyin. Yedi benim şans sayım!",
+          "en": "I think you should add the number seven to the table too. Seven is my lucky number!"
         }
       ],
       "use": {
@@ -205,7 +206,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

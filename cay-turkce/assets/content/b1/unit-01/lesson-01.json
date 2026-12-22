@@ -12,6 +12,7 @@
     "describing people"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -135,7 +136,7 @@
         },
         {
           "speaker": "sofia",
-          "tr": "Yine mi? Geçen ay da yemek yaparken bir fikir gelmişti, mutfak yanmıştı!",
+          "tr": "Yine mi? Geçen ay da yemek yaparken aklına bir fikir gelmişti, mutfak yanmıştı!",
           "en": "Again? Last month an idea came to you while you were cooking too, and the kitchen caught fire!"
         },
         {
@@ -191,7 +192,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

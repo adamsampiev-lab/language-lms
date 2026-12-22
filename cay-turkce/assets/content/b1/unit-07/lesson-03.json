@@ -13,6 +13,7 @@
     "birthday and anniversary wishes"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -141,8 +142,8 @@
         },
         {
           "speaker": "tom",
-          "tr": "Ben. Mahallede tanıyacağım herkesi çağıracağım!",
-          "en": "Me. I'll invite everyone I know in the neighbourhood!"
+          "tr": "Ben. Çağıracağım kişilerin listesi hazır: bütün mahalle!",
+          "en": "Me. The list of people I'll invite is ready: the whole neighbourhood!"
         },
         {
           "speaker": "can",
@@ -192,7 +193,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

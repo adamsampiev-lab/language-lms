@@ -12,6 +12,7 @@
     "interview questions"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -170,8 +171,8 @@
         },
         {
           "speaker": "murat",
-          "tr": "Bizim müşterilerimizle herkes selamlaşır, sohbet eder. Bazıları yıllardır birbiriyle burada görüşür.",
-          "en": "Everyone greets each other and chats with our customers. Some of them have been meeting each other here for years."
+          "tr": "Bizim bahçede herkes selamlaşır, sohbet eder. Bazı müşteriler yıllardır birbiriyle burada görüşür.",
+          "en": "At our place everyone greets each other and chats. Some customers have been meeting each other here for years."
         },
         {
           "speaker": "tom",
@@ -191,7 +192,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

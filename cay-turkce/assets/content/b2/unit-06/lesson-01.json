@@ -13,6 +13,7 @@
     "weather and forecasts"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -176,8 +177,8 @@
         },
         {
           "speaker": "murat",
-          "tr": "(öğleden sonra üçte) Tom! Masaları içeri taşı! Dolu yağıyor!",
-          "en": "(at three in the afternoon) Tom! Carry the tables inside! It's hailing!"
+          "tr": "Tom! Saat üç oldu, masaları içeri taşı! Dolu yağıyor!",
+          "en": "Tom! It's three o'clock, bring the tables inside! It's hailing!"
         },
         {
           "speaker": "hatice",
@@ -192,7 +193,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

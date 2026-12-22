@@ -13,6 +13,7 @@
     "success habits"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -168,8 +169,8 @@
         },
         {
           "speaker": "sofia",
-          "tr": "Ben sınavlara hazırlanırken televizyon izleyeceğim yerde bulmaca çözmeyi deniyorum. Beynin kasları gibi çalışıyor.",
-          "en": "While preparing for exams, instead of watching TV I try solving puzzles. The brain works like muscles."
+          "tr": "Ben sınavlara hazırlanırken televizyon izleyeceğim yerde bulmaca çözüyorum. Beyni bir kas gibi çalıştırıyor.",
+          "en": "While preparing for exams, I solve puzzles instead of watching TV. It works the brain like a muscle."
         },
         {
           "speaker": "can",
@@ -204,7 +205,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

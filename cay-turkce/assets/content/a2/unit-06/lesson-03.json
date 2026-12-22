@@ -13,6 +13,7 @@
     "telling a funny story"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -176,8 +177,8 @@
         },
         {
           "speaker": "murat",
-          "tr": "… ve sonunda Hoca \"Kazanın doğurduğuna inandın, öldüğüne neden inanmıyorsun?\" demiş.",
-          "en": "… and in the end the Hoca said, \"You believed the pot gave birth, so why don't you believe it died?\""
+          "tr": "Neyse… Hoca kazanı geri verirken içine küçük bir tencere koymuş ve 'Kazanınız doğurdu' demiş. Bir süre sonra kazanı yine istemiş ama bu sefer geri vermemiş. 'Kazanınız öldü' demiş. Komşu 'Kazan ölür mü hiç?' diye bağırmış. Hoca da 'Doğurduğuna inandın, öldüğüne neden inanmıyorsun?' demiş.",
+          "en": "Anyway… When Hoca gave the pot back, he put a small saucepan inside and said, 'Your pot gave birth.' Some time later he borrowed the pot again, but this time he didn't give it back. He said, 'Your pot died.' The neighbour shouted, 'How can a pot die?' And Hoca said, 'You believed it gave birth, so why don't you believe it died?'"
         },
         {
           "speaker": "tom",
@@ -197,7 +198,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

@@ -13,6 +13,7 @@
     "time clauses review"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -136,8 +137,8 @@
         },
         {
           "speaker": "komsu",
-          "tr": "(merdivenden) Komşular, bende mum var! Gelin, merdivende oturalım.",
-          "en": "(from the stairs) Neighbours, I've got candles! Come, let's sit on the stairs."
+          "tr": "Komşular, bende mum var! Gelin, merdivende oturalım.",
+          "en": "Neighbours, I've got candles! Come, let's sit on the stairs."
         },
         {
           "speaker": "tom",
@@ -176,8 +177,8 @@
         },
         {
           "speaker": "komsu",
-          "tr": "Aferin! Bak, karanlıkta bile Türkçe öğreniyorsunuz. Bir de benim pişmiş börekten yiyin. Boş tabak geri verilmez, ona göre!",
-          "en": "Well done! See, you learn Turkish even in the dark. And have some of my freshly cooked börek. An empty plate is never returned, mind you!"
+          "tr": "Aferin! Bak, karanlıkta bile Türkçe öğreniyorsunuz. Bir de bu yeni pişmiş börekten yiyin. Boş tabak geri verilmez, ona göre!",
+          "en": "Well done! See, you learn Turkish even in the dark. And have some of this freshly cooked börek. An empty plate is never returned, mind you!"
         },
         {
           "speaker": "tom",
@@ -192,7 +193,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

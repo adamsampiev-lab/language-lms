@@ -13,6 +13,7 @@
     "telling what happened (past tense)"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -156,8 +157,8 @@
         },
         {
           "speaker": "tom",
-          "tr": "Evet, neyse ki taktım.",
-          "en": "Yes, luckily I did."
+          "tr": "Evet, neyse ki takıyordum.",
+          "en": "Yes, luckily I was."
         },
         {
           "speaker": "hemsire",
@@ -197,7 +198,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

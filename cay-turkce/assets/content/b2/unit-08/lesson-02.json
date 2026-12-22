@@ -13,6 +13,7 @@
     "crafts and tradition"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -180,8 +181,8 @@
         },
         {
           "speaker": "usta",
-          "tr": "Elbette. Ama bu kez balonla gelmeyin, ben Mardin'de balon yok diye mutluyum!",
-          "en": "Of course. But don't come by balloon this time, I'm happy there are no balloons in Mardin!"
+          "tr": "Elbette. Ama düğüne yetişsin diye gece gündüz çalışırsam, yorgunluktan düşe yazarım!",
+          "en": "Of course. But if I work day and night to finish it before the wedding, I'll nearly collapse from tiredness!"
         }
       ],
       "use": {
@@ -191,7 +192,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

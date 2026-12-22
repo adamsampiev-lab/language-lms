@@ -12,6 +12,7 @@
     "news-style reporting: … bildirildi, … açıklandı, … kaydedildi"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -157,7 +158,7 @@
         },
         {
           "speaker": "can",
-          "tr": "Kendi kategorimde on ikinci oldum. Süremi on dört dakika düzelttim.",
+          "tr": "Kendi kategorimde on ikinci oldum. Derecemi on dört dakika iyileştirdim.",
           "en": "Twelfth in my category. I improved my time by fourteen minutes."
         },
         {
@@ -187,8 +188,8 @@
         },
         {
           "speaker": "ayse",
-          "tr": "Beni en çok etkileyen hikâye bir kürekçinin hikâyesi. Final yarışında nehirden geçen ördek ailesini görünce durup yol vermiş!",
-          "en": "The story that moves me most is a rower's. In the final race, when he saw a family of ducks crossing the river, he stopped and let them pass!"
+          "tr": "Beni en çok etkileyen hikâye bir kürekçinin hikâyesi. Bir yarış sırasında nehirden geçen bir ördek ailesini görünce durup yol vermiş!",
+          "en": "The story that moves me most is a rower's. During a race, when he saw a family of ducks crossing the river, he stopped and let them pass!"
         },
         {
           "speaker": "tom",
@@ -197,8 +198,8 @@
         },
         {
           "speaker": "ayse",
-          "tr": "Olimpiyat kayıtlarında bu olay yer almaktadır, öyle diyorlar. Yarışı kazanıp kazanmadığını ise kimse hatırlamıyor!",
-          "en": "This event is included in the Olympic records, so they say. But nobody remembers whether he won the race!"
+          "tr": "Olimpiyat kayıtlarında bu olay yer almaktadır. Üstelik durmasına rağmen yarışı yine de kazanmıştır!",
+          "en": "This event is in the Olympic records. And even though he stopped, he still won the race!"
         }
       ],
       "use": {
@@ -208,7 +209,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

@@ -13,6 +13,7 @@
     "-mAlI review"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -166,7 +167,7 @@
         },
         {
           "speaker": "elif",
-          "tr": "Murat Bey, burnunuz kıpkırmızı. Müşterilere de hastalık bulaştırırsınız.",
+          "tr": "Murat Bey, burnunuz kıpkırmızı. Hastalığı müşterilere de bulaştırırsınız.",
           "en": "Murat Bey, your nose is bright red. You'll pass the illness to the customers too."
         },
         {
@@ -202,7 +203,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

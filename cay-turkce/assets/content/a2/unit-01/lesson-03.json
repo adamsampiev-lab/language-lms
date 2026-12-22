@@ -13,6 +13,7 @@
     "job ads and announcements"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -286,7 +287,7 @@
         },
         {
           "speaker": "murat",
-          "tr": "Gidin, gidin. Ama dönmeden önce bana Eskişehir'in meşhur çibörekten getirin!",
+          "tr": "Gidin, gidin. Ama dönmeden önce bana Eskişehir'in meşhur çiböreğinden getirin!",
           "en": "Go, go. But before you come back, bring me some of Eskişehir's famous çibörek!"
         },
         {
@@ -302,7 +303,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

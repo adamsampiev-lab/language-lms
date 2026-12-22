@@ -12,6 +12,7 @@
     "conditional / generic structures: -sA … -DIr, -(y)An … -DIr"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -131,7 +132,7 @@
         },
         {
           "speaker": "hatice",
-          "tr": "Ne ekersen onu biçersin kızım. Bütün gün çalıştım, şimdi yoruluyorum.",
+          "tr": "Ne ekersen onu biçersin kızım. Bütün gün çalıştım, şimdi yorgunum.",
           "en": "You reap what you sow, my girl. I worked all day and now I'm tired."
         },
         {
@@ -182,7 +183,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

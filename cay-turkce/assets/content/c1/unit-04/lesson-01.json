@@ -12,6 +12,7 @@
     "animal behaviour and human behaviour"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -168,8 +169,8 @@
         },
         {
           "speaker": "hatice",
-          "tr": "Benim gençliğimde hayvanlar bizim gibi dosttu. Eşekler hava değişirken huysuzlanır, köpekler depremi önceden anlardı.",
-          "en": "In my youth animals were friends like us. Donkeys got moody when weather changed, dogs sensed earthquakes in advance."
+          "tr": "Benim gençliğimde hayvanlarla dosttuk. Eşekler hava değişmeden önce huysuzlanır, köpekler depremi önceden anlardı.",
+          "en": "In my youth we were friends with animals. Donkeys got moody before the weather changed, dogs sensed earthquakes in advance."
         },
         {
           "speaker": "sofia",
@@ -189,7 +190,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

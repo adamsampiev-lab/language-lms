@@ -13,6 +13,7 @@
     "feelings words"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -141,8 +142,8 @@
         },
         {
           "speaker": "deniz",
-          "tr": "Hayır, hiç duymadım. Ben deliksiz uyurum! Kahve içebilir misin, yoksa çay mı?",
-          "en": "No, I didn't hear a thing. I sleep like a log! Can you drink coffee, or do you prefer tea?"
+          "tr": "Hayır, hiç duymadım. Ben deliksiz uyurum! Kahve mi içersin, çay mı?",
+          "en": "No, I didn't hear a thing. I sleep like a log! Do you drink coffee or tea?"
         },
         {
           "speaker": "elif",
@@ -187,7 +188,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

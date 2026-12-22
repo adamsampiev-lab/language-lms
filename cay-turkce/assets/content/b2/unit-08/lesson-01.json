@@ -13,6 +13,7 @@
     "hospitality"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -175,8 +176,8 @@
         },
         {
           "speaker": "pilar",
-          "tr": "(fincanını bitirince) Şimdi ne yapıyoruz? Fincanı ters mi çeviriyoruz?",
-          "en": "(after finishing her cup) What do we do now? Do we turn the cup upside down?"
+          "tr": "Fincanımı bitirdim. Şimdi ne yapıyoruz? Fincanı ters mi çeviriyoruz?",
+          "en": "I've finished my cup. What do we do now? Do we turn the cup upside down?"
         },
         {
           "speaker": "ayse",
@@ -191,7 +192,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

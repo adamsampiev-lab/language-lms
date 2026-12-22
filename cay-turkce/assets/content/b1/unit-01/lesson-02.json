@@ -12,6 +12,7 @@
     "-(I)yordu with -(y)ken"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -125,7 +126,7 @@
         "en": "Breaking news: Pamuk is missing!"
       },
       "setting": {
-        "en": "Pamuk the cat has disappeared for a day. Tom interviews everyone for the first issue of Nar Postası."
+        "en": "Pamuk the cat has disappeared for a day. Tom interviews everyone for the first issue of Nar Postası. Then Elif calls from Eskişehir."
       },
       "lines": [
         {
@@ -165,8 +166,8 @@
         },
         {
           "speaker": "elif",
-          "tr": "(telefonda) Merhaba! Neden bu kadar gürültü var?",
-          "en": "(on the phone) Hello! Why is there so much noise?"
+          "tr": "Merhaba! Neden bu kadar gürültü var?",
+          "en": "Hello! Why is there so much noise?"
         },
         {
           "speaker": "tom",
@@ -191,7 +192,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",

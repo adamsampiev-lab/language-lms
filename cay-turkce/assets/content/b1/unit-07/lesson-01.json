@@ -12,6 +12,7 @@
     "participle -DIk: what I did / saw / ate"
   ],
   "estimatedMinutes": 50,
+  "starterRevision": 2,
   "sections": [
     {
       "type": "warmup",
@@ -125,7 +126,7 @@
         "en": "Twelve grapes at midnight"
       },
       "setting": {
-        "en": "It's 31 December. The friends are at Tom and Sofia's flat. Everyone brought something for the New Year."
+        "en": "It's 31 December. The friends are at Tom and Sofia's flat. Everyone brought something for the New Year. Murat Bey is on the phone from his home."
       },
       "lines": [
         {
@@ -155,8 +156,8 @@
         },
         {
           "speaker": "murat",
-          "tr": "(telefonda) Nar mı dediniz? Bizim bahçenin narı mı?",
-          "en": "(on the phone) Did you say pomegranate? Our garden's pomegranate?"
+          "tr": "Nar mı dediniz? Bizim bahçenin narı mı?",
+          "en": "Did you say pomegranate? Our garden's pomegranate?"
         },
         {
           "speaker": "deniz",
@@ -191,7 +192,8 @@
         "selfStudy": {
           "en": "Read the dialogue aloud on your own. Tap a line to see the English."
         }
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
