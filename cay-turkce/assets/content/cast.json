@@ -148,5 +148,35 @@
     "role": {
       "en": "Radio newsreader (voice only)"
     }
+  },
+  "irem": {
+    "name": "İrem",
+    "role": {
+      "en": "A young woman from the neighbourhood (listening tracks)"
+    }
+  },
+  "burak": {
+    "name": "Burak",
+    "role": {
+      "en": "A young man from the neighbourhood (listening tracks)"
+    }
+  },
+  "zeynep": {
+    "name": "Zeynep",
+    "role": {
+      "en": "A woman from the neighbourhood (listening tracks)"
+    }
+  },
+  "emre": {
+    "name": "Emre",
+    "role": {
+      "en": "A man from the neighbourhood (listening tracks)"
+    }
+  },
+  "narrator": {
+    "name": "Anlatıcı",
+    "role": {
+      "en": "Narrator (listening tracks)"
+    }
   }
 }
