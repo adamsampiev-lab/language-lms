@@ -4,8 +4,8 @@
   "unit": 1,
   "lesson": 3,
   "title": {
-    "tr": "Sağlıklı yaşam için spor",
-    "en": "Sport for a healthy life"
+    "tr": "Sporcunun tabağı",
+    "en": "The athlete's plate"
   },
   "grammarFocus": [
     "nominalisation: -mAk, -mA, -(y)Iş; abstract nouns -lIk",
@@ -487,17 +487,81 @@
       "items": [
         {
           "title": {
-            "tr": "Sporcular nasıl beslenir?"
+            "tr": "Beslenme üzerine bir konuşma"
           },
-          "audioFile": "media/c1-u01-l03-t1.mp3"
+          "audioFile": "media/c1-u01-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "zeynep",
+              "tr": "Amatör sporcularla çalışırken en sık duyduğum soru, hangi tozun alınması gerektiği. Cevabım genellikle hayal kırıklığı yaratıyor: çoğunuzun toza ihtiyacı yok. Araştırmalar, düzenli ve çeşitli beslenmenin büyük ölçüde yeterli olduğunu göstermektedir. Antrenmandan iki üç saat önce karbonhidrat ağırlıklı bir öğün, sonrasında protein ve su. Terlemeyle tuz kaybedildiği için sıcak havada bir bardak ayran hiç de fena değildir. Uyku ise en çok ihmal edilen 'besin'. Yeterince uyumayan birinin ne yediğinin önemi azalıyor."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about what athletes eat. No transcript is available. Before listening, ask the student what they think an athlete eats before a race. After listening, compare with a normal diet. Treat advice critically; it is general information, not medical advice."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about athletes' nutrition. Note at least three recommendations. Do they apply to ordinary people too? Why or why not?"
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "En sık sorulan soru ne?",
+            "en": "What is she asked most?"
+          },
+          "options": [
+            "Hangi tozun alınacağı",
+            "Kaç saat koşulacağı",
+            "Hangi ayakkabının iyi olduğu"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Antrenman öncesi ne öneriyor?",
+            "en": "What does she advise before training?"
+          },
+          "options": [
+            "Karbonhidrat ağırlıklı öğün",
+            "Sadece su",
+            "Hiçbir şey"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Sıcakta ne iyi gelir?",
+            "en": "What helps in the heat?"
+          },
+          "options": [
+            "Ayran",
+            "Kahve",
+            "Gazoz"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Ona göre uyku önemsizdir.",
+            "en": "She thinks sleep is unimportant."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

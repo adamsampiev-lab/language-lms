@@ -453,17 +453,81 @@
       "items": [
         {
           "title": {
-            "tr": "Bedeniniz sizi ele veriyor"
+            "tr": "İlk izlenim"
           },
-          "audioFile": "media/c1-u08-l03-t1.mp3"
+          "audioFile": "media/c1-u08-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "ayse",
+              "tr": "Yeni komşumuz Tarık Bey için ilk gün kararımı vermiştim: Kaşları çatık, sesi alçak, selamı kısa. Kibirli bir adam olduğu izlenimini veriyordu. Haftalarca ona mesafeli davrandım. Bir gece Pamuk kayboldu. Kapıyı el feneriyle çalan ilk kişi o oldu. Meğer gözleri iyi görmediği için kaşlarını çatıyormuş; alçak sesle konuşması da karısı hasta olduğundan kalma bir alışkanlıkmış. Yüz hatlarına bakılırsa sertti, davranışlarına bakılırsa mahallenin en yumuşak insanı. İlk izlenim büsbütün boş olmamakla birlikte, ona dayanarak hüküm vermek haksızlıkmış."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A recording about body language ('your body gives you away'). No transcript is available. Before listening, ask which gestures the student notices in others. After listening, ask which claims are well supported and which are exaggerated. Remind the student that body language is context- and culture-dependent."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about body language. Note three claims and judge them cautiously. Write two sentences with 'izlenimini veriyor' and one with 'bakılırsa'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Tarık Bey ilk gün nasıl görünüyordu?",
+            "en": "How did Tarık seem at first?"
+          },
+          "options": [
+            "Kibirli",
+            "Neşeli",
+            "Utangaç"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Pamuk kaybolunca ne yaptı?",
+            "en": "What did he do when Pamuk was lost?"
+          },
+          "options": [
+            "El feneriyle kapıyı çaldı.",
+            "Şikâyet etti.",
+            "Uyudu."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kaşlarını neden çatıyormuş?",
+            "en": "Why did he frown?"
+          },
+          "options": [
+            "Gözleri iyi görmediği için",
+            "Kızgın olduğu için",
+            "Güneş yüzünden"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Ayşe ilk izlenime dayanarak hüküm vermenin haksız olduğunu düşünüyor.",
+            "en": "Ayşe thinks judging on first impressions is unfair."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

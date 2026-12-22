@@ -4,8 +4,8 @@
   "unit": 1,
   "lesson": 1,
   "title": {
-    "tr": "Daha hızlı, daha yüksek, daha güçlü",
-    "en": "Faster, higher, stronger"
+    "tr": "Bitiş çizgisinde",
+    "en": "At the finish line"
   },
   "grammarFocus": [
     "formal progressive -mAktA / -mAktAdIr",
@@ -562,17 +562,81 @@
       "items": [
         {
           "title": {
-            "tr": "Olimpiyat oyunlarında yaşanmış ilginç olaylar"
+            "tr": "Sonuncunun alkışı"
           },
-          "audioFile": "media/c1-u01-l01-t1.mp3"
+          "audioFile": "media/c1-u01-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Büyük yarışlar çoğu zaman birincilerle anılmaktadır; oysa tribünleri ayağa kaldıran kimi zaman sonuncudur. Geçtiğimiz pazar İstanbul'da düzenlenen yarı maratonda altmış sekiz yaşındaki Nihat Bey bitiş çizgisine kapanıştan dakikalar sonra ulaştı. Görevliler şeridi toplamaktaydı. Bunun üzerine daha önce yarışı bitiren onlarca koşucu geri dönerek ona eşlik etti. Düzenleme kurulundan yapılan açıklamada, gelecek yıl son koşucu gelinceye kadar çizginin açık tutulacağı bildirildi. Nihat Bey ise yalnızca şunu söyledi: 'Acelem yoktu, söz vermiştim, bitirdim.'"
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about curious incidents in Olympic history. No transcript is available. Before listening, ask the student which Olympic stories they know. While listening, note the year and place of each incident (the book's exercise matches events with Olympic years: Olympia, 1896 Athens, 1912 Stockholm, 1928 Amsterdam, 1948 London, 1960 Rome, 1976 Montreal, 1996 Atlanta, 2012 London). Give the student the list of years and ask them to match as they listen."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about curious incidents at the Olympic Games. Note at least four incidents with the year and place, and retell one in the formal register: '… olduğu kaydedilmiştir'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Nihat Bey kaç yaşında?",
+            "en": "How old is Nihat?"
+          },
+          "options": [
+            "Elli sekiz",
+            "Altmış sekiz",
+            "Yetmiş sekiz"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "O geldiğinde görevliler ne yapıyordu?",
+            "en": "What were the officials doing?"
+          },
+          "options": [
+            "Şeridi topluyorlardı.",
+            "Ödül veriyorlardı.",
+            "Su dağıtıyorlardı."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Diğer koşucular ne yaptı?",
+            "en": "What did the other runners do?"
+          },
+          "options": [
+            "Ona eşlik etti.",
+            "Eve gitti.",
+            "İtiraz etti."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Gelecek yıl çizgi son koşucuya kadar açık kalacak.",
+            "en": "Next year the line stays open for the last runner."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

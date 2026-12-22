@@ -4,8 +4,8 @@
   "unit": 1,
   "lesson": 2,
   "title": {
-    "tr": "Türkiye destan yazdı",
-    "en": "Türkiye wrote an epic"
+    "tr": "Mahallenin kupası",
+    "en": "The neighbourhood's cup"
   },
   "grammarFocus": [
     "emphasis and intensifiers: hele, üstelik, nitekim, zaten",
@@ -430,17 +430,81 @@
       "items": [
         {
           "title": {
-            "tr": "Türkiye destan yazdı"
+            "tr": "Liman takımının yılı"
           },
-          "audioFile": "media/c1-u01-l02-t1.mp3"
+          "audioFile": "media/c1-u01-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "emre",
+              "tr": "Bizim mahalle takımı üç yıl önce dağılmanın eşiğindeydi. Sahamız yoktu, üstelik forma alacak paramız da. Antrenmanları sabah altıda vapur iskelesinin yanındaki boşlukta yapardık. Nitekim ilk sezon on maçın sekizini kaybettik. Ama kimse bırakmadı. Hele kalecimiz Ece, gece vardiyasından çıkıp gelirdi. Geçen mayısta final maçında son dakikada attığımız golle amatör lig şampiyonu olduk. Sonuçta belediye bize saha verdi. Bence asıl kupa o: artık küçükler de bir yerde oynayabiliyor."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A report on a famous victory by a Turkish national team. No transcript is available. Before listening, ask for the student's own sports memories. After listening, compare emotions: the student's memory and the speaker's."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a report about a famous victory. Note what happened in the last minutes and how people reacted. Retell it with 'hele', 'üstelik' and 'nitekim'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Antrenmanlar nerede yapılıyordu?",
+            "en": "Where did they train?"
+          },
+          "options": [
+            "İskelenin yanında",
+            "Okul bahçesinde",
+            "Stadyumda"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "İlk sezon kaç maç kaybettiler?",
+            "en": "How many matches did they lose the first season?"
+          },
+          "options": [
+            "İki",
+            "Sekiz",
+            "On"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ece hangi mevkide?",
+            "en": "What position does Ece play?"
+          },
+          "options": [
+            "Kaleci",
+            "Forvet",
+            "Savunma"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Şampiyonluktan sonra saha kazandılar.",
+            "en": "They got a pitch after winning."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

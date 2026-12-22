@@ -4,8 +4,8 @@
   "unit": 4,
   "lesson": 1,
   "title": {
-    "tr": "Hayvanlar",
-    "en": "Animals"
+    "tr": "Akıllı komşular",
+    "en": "Clever neighbours"
   },
   "grammarFocus": [
     "comparison: benzemek, -dığı gibi, -e göre, -e kıyasla, -e oranla",
@@ -472,23 +472,81 @@
       "items": [
         {
           "title": {
-            "tr": "Hayvan davranışlarının insandaki görünümleri"
+            "tr": "Kargaların hafızası"
           },
-          "audioFile": "media/c1-u04-l01-t1.mp3"
-        },
-        {
-          "title": {
-            "tr": "Benzerlikler"
-          },
-          "audioFile": "media/c1-u04-l01-t2.mp3"
+          "audioFile": "media/c1-u04-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Şehirde en az ilgi gören komşularımızdan biri kargadır. Oysa araştırmacılar, kargaların kendilerine kötü davranan bir insanın yüzünü yıllarca hatırlayabildiğini, üstelik bunu diğerlerine de öğretebildiğini gözlemlemiştir. Bazı kargaların cevizleri yola bırakıp arabaların kırmasını beklediği de bilinmektedir. İnsanlara kıyasla küçücük bir beyne sahip olmalarına karşın, basit aletler kullanabilmeleri şaşırtıcıdır. Bizim gibi aile hâlinde yaşar, yavrularını uzun süre korurlar. Belki de balkonunuzdaki karga sizi sandığınızdan çok daha iyi tanıyordur."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Two recordings about animal behaviour and its echoes in human behaviour. No transcripts are available. Before listening, ask for examples of 'animal-like' human behaviour. After listening, compare behaviours the speakers see as similar. Treat any broad claims critically."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to two recordings about similarities between animals and humans. Note at least three similarities and evaluate whether the claims are convincing. Write sentences with kıyasla, oranla and benzemek."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kargalar neyi hatırlayabiliyor?",
+            "en": "What can crows remember?"
+          },
+          "options": [
+            "İnsan yüzünü",
+            "Telefon sesini",
+            "Araba rengini"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Cevizleri nasıl kırdırıyorlar?",
+            "en": "How do they get walnuts cracked?"
+          },
+          "options": [
+            "Arabalara",
+            "Köpeklere",
+            "Suya atarak"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Kargalar bilgiyi diğerlerine öğretebiliyor.",
+            "en": "Crows can teach others."
+          },
+          "answer": true
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yavruları için ne yaparlar?",
+            "en": "What do they do for their young?"
+          },
+          "options": [
+            "Uzun süre korurlar.",
+            "Hemen bırakırlar.",
+            "Başka yuvaya verirler."
+          ],
+          "answer": 0
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

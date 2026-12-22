@@ -4,8 +4,8 @@
   "unit": 6,
   "lesson": 1,
   "title": {
-    "tr": "Sempozyuma hazırlık",
-    "en": "Preparing for the symposium"
+    "tr": "Buluşmaya hazırlık",
+    "en": "Getting ready for the meeting"
   },
   "grammarFocus": [
     "formal requests and invitations: rica ederim, -mAnIzI rica ederiz, memnuniyet duyarız",
@@ -483,17 +483,81 @@
       "items": [
         {
           "title": {
-            "tr": "Sempozyuma ulaşım"
+            "tr": "Konuklara duyuru"
           },
-          "audioFile": "media/c1-u06-l01-t1.mp3"
+          "audioFile": "media/c1-u06-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Sayın katılımcılar, mahalle kültürü buluşmasına gösterdiğiniz ilgi için teşekkür ederiz. Havalimanından gelecek konuklarımız için cuma günü saat on ve on dörtte iki servis kaldırılacaktır. Servisten yararlanmak isteyenlerin uçuş bilgilerini çarşamba akşamına kadar iletmelerini rica ederiz. Toplu taşımayı tercih edecekler metroyla Kadıköy'e ulaştıktan sonra tabelaları takip edebilir. Kayıt masası sekiz buçukta açılacaktır. Özel beslenme ihtiyacı olanların önceden bildirmesi, ikram planlaması açısından büyük önem taşımaktadır. Sizleri aramızda görmekten memnuniyet duyacağız."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A recording about how to get to the symposium (transport information). No transcript is available. Before listening, ask how the student finds their way to unfamiliar venues. Listen for locations, times and instructions."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to directions for travelling to the symposium. Note the routes and times. Write a short formal email that tells a guest how to get there."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Servisler hangi gün kalkacak?",
+            "en": "Which day do the shuttles run?"
+          },
+          "options": [
+            "Cuma",
+            "Cumartesi",
+            "Çarşamba"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Uçuş bilgileri ne zamana kadar gönderilmeli?",
+            "en": "By when must flight details be sent?"
+          },
+          "options": [
+            "Çarşamba akşamına",
+            "Cuma sabahına",
+            "Pazartesiye"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kayıt masası kaçta açılacak?",
+            "en": "When does registration open?"
+          },
+          "options": [
+            "Sekiz buçukta",
+            "Onda",
+            "On dörtte"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Özel beslenme ihtiyacı bildirilmeli.",
+            "en": "Dietary needs should be notified."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

@@ -4,8 +4,8 @@
   "unit": 5,
   "lesson": 1,
   "title": {
-    "tr": "Yazının macerası",
-    "en": "The adventure of writing"
+    "tr": "İlk satırlar",
+    "en": "The first lines"
   },
   "grammarFocus": [
     "historical narration: -mIş, passive past, -(y)Ip, sonra / ardından",
@@ -447,17 +447,81 @@
       "items": [
         {
           "title": {
-            "tr": "Dilimizi yazıyoruz ve okuyoruz"
+            "tr": "Bir imzanın peşinde"
           },
-          "audioFile": "media/c1-u05-l01-t1.mp3"
+          "audioFile": "media/c1-u05-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Yazı, büyük olasılıkla şiir yazmak için değil, hesap tutmak için icat edilmiştir. Mezopotamya'da bulunan en eski tabletlerin çoğunda koyun, arpa ve borç kayıtları yer almaktadır. Zamanla resimler sadeleştirilmiş, işaretler sesleri göstermeye başlamıştır. Ardından harflerden oluşan alfabeler doğmuş ve okuma yazma daha geniş kesimlere yayılmıştır. Kil tabletlerin birinde bir çırağın aynı satırı defalarca yazdığı, altına da ustasının düzeltme yaptığı görülür. Binlerce yıl önce de birileri ödevinden sıkılmıştır belki. Elinizdeki kalemin arkasında işte bu uzun emek vardır."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about how we write and read our language. No transcript is available. Before listening, ask about the student's writing habits. After listening, ask which letters or spellings cause trouble in Turkish."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk on writing and reading Turkish. Note three points about the alphabet or spelling and compare them with your own language."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yazı büyük olasılıkla ne için icat edildi?",
+            "en": "Why was writing probably invented?"
+          },
+          "options": [
+            "Hesap tutmak için",
+            "Şiir için",
+            "Mektup için"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "En eski tabletlerde ne var?",
+            "en": "What is on the oldest tablets?"
+          },
+          "options": [
+            "Koyun, arpa ve borç kayıtları",
+            "Aşk şiirleri",
+            "Haritalar"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Bir tablette kim düzeltme yapmış?",
+            "en": "Who made corrections on one tablet?"
+          },
+          "options": [
+            "Usta",
+            "Kral",
+            "Tüccar"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Alfabeler resimlerden önce ortaya çıktı.",
+            "en": "Alphabets came before pictures."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

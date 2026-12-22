@@ -4,8 +4,8 @@
   "unit": 4,
   "lesson": 2,
   "title": {
-    "tr": "Bitkiler",
-    "en": "Plants"
+    "tr": "Tohumun yolculuğu",
+    "en": "A seed's journey"
   },
   "grammarFocus": [
     "purpose: -mAk için, -mAk üzere, -sIn diye, -mAsI için",
@@ -474,17 +474,81 @@
       "items": [
         {
           "title": {
-            "tr": "Çiçek kültürü"
+            "tr": "Tohum kütüphanesi"
           },
-          "audioFile": "media/c1-u04-l02-t1.mp3"
+          "audioFile": "media/c1-u04-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "zeynep",
+              "tr": "Belediyenin eski deposunu bir tohum kütüphanesine çevirdik. Amacımız, yerel sebze çeşitleri kaybolmasın diye tohumları korumak ve paylaşmak. Sistem basit: İlkbaharda bir zarf tohum ödünç alıyorsunuz. Bitki büyüyünce en sağlıklı meyveyi ayırıp tohumunu kurutuyor, sonbaharda geri getiriyorsunuz. Tohumlar nemden korunmak üzere cam kavanozlarda, serin ve karanlık bir odada saklanıyor. İlk yıl kırk aile katıldı; on ikisi tohum getiremedi, çünkü kuraklık vurdu. Kimseye ceza yok. Bahçede başarısız olmak da öğrenmenin parçası."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about floriculture and flower culture. No transcript is available. Before listening, ask which flowers have cultural meaning for the student. After listening, ask the student to compare with Turkish flower traditions (tulip, carnation, hyacinth)."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk on flower culture. Note three flowers mentioned and what they mean. Retell one with a purpose clause: '… diye / … için'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Depo neye dönüştürüldü?",
+            "en": "What did the depot become?"
+          },
+          "options": [
+            "Tohum kütüphanesine",
+            "Pazara",
+            "Okula"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Tohumlar ne zaman geri getirilir?",
+            "en": "When are seeds returned?"
+          },
+          "options": [
+            "Sonbaharda",
+            "İlkbaharda",
+            "Kışın"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Tohumlar neyin içinde saklanır?",
+            "en": "What are seeds stored in?"
+          },
+          "options": [
+            "Cam kavanozda",
+            "Plastik torbada",
+            "Toprakta"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Tohum getiremeyenlere ceza verildi.",
+            "en": "Those who returned none were fined."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

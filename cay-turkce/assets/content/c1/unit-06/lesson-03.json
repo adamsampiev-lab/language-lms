@@ -4,8 +4,8 @@
   "unit": 6,
   "lesson": 3,
   "title": {
-    "tr": "Bildiri sunuyorum",
-    "en": "I present a paper"
+    "tr": "İki mahalle, bir selam",
+    "en": "Two neighbourhoods, one greeting"
   },
   "grammarFocus": [
     "academic presentation: öncelikle, ikinci olarak, sonuç olarak, görülmektedir",
@@ -450,17 +450,81 @@
       "items": [
         {
           "title": {
-            "tr": "Kültürel karşılaştırmalar sempozyumu"
+            "tr": "Bir bildiri sunumu"
           },
-          "audioFile": "media/c1-u06-l03-t1.mp3"
+          "audioFile": "media/c1-u06-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "sofia",
+              "tr": "Bildirimde İstanbul ile Sevilla'daki iki mahallede selamlaşma alışkanlıklarını karşılaştırdım. Öncelikle yöntemden söz edeyim: İki ay boyunca sabah saatlerinde bakkal ve kafelerde gözlem yaptım, yirmi kişiyle görüştüm. İkinci olarak bulgular: Her iki yerde de tanımadık birine selam vermek, küçük dükkânlarda süpermarkete göre çok daha yaygın görülmektedir. Fark ise hal hatır sormanın süresinde ortaya çıkmaktadır. Sonuç olarak selamlaşmayı belirleyen şeyin kültürden çok mekânın büyüklüğü olabileceğini düşünüyorum. Örneklemim küçük; bu nedenle kesin konuşmaktan kaçınıyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A recording from a cultural comparison symposium. No transcript is available. Before listening, ask which cultures the student would like to compare. After listening, ask which aspects the speaker compared and which structures they used to mark sections."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a short presentation on cultural comparison. Note the method, one finding and the conclusion. Rewrite them as three sentences using öncelikle, ikinci olarak and sonuç olarak."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Neyi karşılaştırdı?",
+            "en": "What did she compare?"
+          },
+          "options": [
+            "Selamlaşma alışkanlıklarını",
+            "Yemekleri",
+            "Kiraları"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kaç kişiyle görüştü?",
+            "en": "How many people did she interview?"
+          },
+          "options": [
+            "İki",
+            "Yirmi",
+            "İki yüz"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ona göre belirleyici ne olabilir?",
+            "en": "What may be decisive?"
+          },
+          "options": [
+            "Mekânın büyüklüğü",
+            "Hava",
+            "Yaş"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Sonuçların kesin olduğunu söylüyor.",
+            "en": "She says the results are conclusive."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

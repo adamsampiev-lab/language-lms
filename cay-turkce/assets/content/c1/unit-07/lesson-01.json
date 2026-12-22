@@ -4,8 +4,8 @@
   "unit": 7,
   "lesson": 1,
   "title": {
-    "tr": "Abaküsten bilgisayara",
-    "en": "From the abacus to the computer"
+    "tr": "Hiçin değeri",
+    "en": "The value of nothing"
   },
   "grammarFocus": [
     "numbers, fractions, percentages",
@@ -503,29 +503,81 @@
       "items": [
         {
           "title": {
-            "tr": "Pablo Picasso ve 4 rakamı"
+            "tr": "Sıfırın hikâyesi"
           },
-          "audioFile": "media/c1-u07-l01-t1.mp3"
-        },
-        {
-          "title": {
-            "tr": "Satrancın hikâyesi ve uslu sayılar"
-          },
-          "audioFile": "media/c1-u07-l01-t2.mp3"
-        },
-        {
-          "title": {
-            "tr": "Matematiğin hayatımızdaki yeri ve önemi"
-          },
-          "audioFile": "media/c1-u07-l01-t3.mp3"
+          "audioFile": "media/c1-u07-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Hiçliği göstermek için bir işaret kullanmak, bugün bize çok doğal gelse de insanlığın uzun süre aklına gelmemiştir. Bazı eski toplumlar sayılarda boş kalan basamağı yalnızca aralık bırakarak gösteriyordu. Hintli matematikçiler ise sıfırı başlı başına bir sayı olarak ele aldılar. Bu anlayış, İslam dünyasındaki âlimler aracılığıyla geliştirildi ve yaklaşık birkaç yüzyıl içinde Avrupa'ya ulaştı. Avrupa'da başlangıçta kuşkuyla karşılandı; bazı şehirlerde tüccarların yeni rakamları kullanması sınırlandırıldı. Bugün ise cebinizdeki telefon yalnızca sıfırlar ve birlerle çalışıyor. Hiç, meğer ne çok şeymiş."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Three recordings about numbers: an artist and the number four, the story of chess and well-behaved numbers, and the place of mathematics in life. No transcripts are available. Before listening, ask which numbers the student finds interesting. After each recording, ask for one key fact. These recordings mention real people and claims: do not add names in our own materials."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to three short recordings about numbers. For each one note one fact, and one claim you would like to check. Write three sentences using numbers, fractions or percentages."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Sıfırı bir sayı olarak kimler ele aldı?",
+            "en": "Who treated zero as a number?"
+          },
+          "options": [
+            "Hintli matematikçiler",
+            "Romalılar",
+            "Vikingler"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Avrupa'da başta nasıl karşılandı?",
+            "en": "How was it first received in Europe?"
+          },
+          "options": [
+            "Kuşkuyla",
+            "Sevinçle",
+            "İlgisizce"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Telefonlar neyle çalışır?",
+            "en": "What do phones work with?"
+          },
+          "options": [
+            "Sıfırlar ve birlerle",
+            "Harflerle",
+            "Kesirlerle"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Sıfır fikri insanlığın aklına çok erken gelmiştir.",
+            "en": "The idea of zero came very early."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

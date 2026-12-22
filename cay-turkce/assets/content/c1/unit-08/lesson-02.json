@@ -466,17 +466,81 @@
       "items": [
         {
           "title": {
-            "tr": "Karalamalar ve karakter tahlili"
+            "tr": "El yazısı bizi anlatır mı?"
           },
-          "audioFile": "media/c1-u08-l02-t1.mp3"
+          "audioFile": "media/c1-u08-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Geçen akşam bir müşteri peçetedeki imzama bakıp içine kapanık olduğumu söyledi. Ben mi? Bütün mahalle güldü. Merak edip araştırdım. El yazısından karakter okunabileceği sıkça iddia edilmektedir; ancak bunu doğrulayan güvenilir bir kanıt bulunmamaktadır. Yazınız yorgunluğunuzdan, kaleminizden, hatta masanın sallanmasından etkilenebilir. Yorumlar da genellikle herkese uyacak kadar geneldir: 'Bazen neşeli, bazen düşüncelisiniz.' Kim değil ki? Eğlence olarak itirazım yok. Ama bir işe alımda buna bakılıyorsa, o iş yerinden uzak durmanızı öneririm."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A recording about doodles and character analysis. No transcript is available. This is a popular-belief topic: treat the claims critically and tell the student explicitly that doodle analysis has no scientific support. Before listening, ask whether the student doodles. After listening, ask which claims could be tested and how."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk on doodles and personality. Note three claims. For each, write one sentence using 'iddia edilmektedir' and one using 'bilimsel kanıtı yoktur'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Müşteri Murat Bey için ne dedi?",
+            "en": "What did the customer say about him?"
+          },
+          "options": [
+            "İçine kapanık olduğunu",
+            "Çok neşeli olduğunu",
+            "Yalancı olduğunu"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "El yazısıyla karakter okuma bilimsel olarak kanıtlanmıştır.",
+            "en": "Graphology is scientifically proven."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yazıyı ne etkileyebilir?",
+            "en": "What can affect handwriting?"
+          },
+          "options": [
+            "Yorgunluk ve kalem",
+            "Burç",
+            "Kan grubu"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Murat Bey neye karşı uyarıyor?",
+            "en": "What does he warn against?"
+          },
+          "options": [
+            "İşe alımda kullanılmasına",
+            "Peçeteye yazmaya",
+            "İmza atmaya"
+          ],
+          "answer": 0
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

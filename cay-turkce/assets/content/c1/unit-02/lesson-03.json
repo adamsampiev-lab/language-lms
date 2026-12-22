@@ -443,17 +443,81 @@
       "items": [
         {
           "title": {
-            "tr": "Yapay zekâ"
+            "tr": "On yıl sonra mahallemiz"
           },
-          "audioFile": "media/c1-u02-l03-t1.mp3"
+          "audioFile": "media/c1-u02-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Mahalle meclisinde 'On yıl sonra burada nasıl yaşayacağız?' sorusu tartışıldı. Mühendis Selin Hanım'a göre teslimatların bir bölümü muhtemelen küçük robotlarla yapılabilecek, çatıların çoğu güneş paneliyle kaplanabilecek. Bakkal Osman Bey ise bu görüşe temkinli yaklaşıyor: 'Robot veresiye yazar mı?' Uzmanlar, evden çalışma yaygınlaşırsa kafelerin birer ofise dönüşmesi ihtimalinden söz ediyor. Öte yandan kiraların artması olası; bu durumda genç ailelerin taşınmak zorunda kalabileceği de belirtildi. Toplantı kesin bir sonuca varmadan, yalnızca ortak bir dilekle bitti: ağaçlar kalsın."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk on artificial intelligence. No transcript is available. Before listening, ask for the student's views. After listening, ask which claims need evidence and which are predictions. Treat predictions critically."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk on artificial intelligence. Note three benefits and three risks. Mark which statements are facts and which are predictions."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Selin Hanım çatılar için ne diyor?",
+            "en": "What does Selin say about roofs?"
+          },
+          "options": [
+            "Güneş paneliyle kaplanabilir.",
+            "Bahçe olacak.",
+            "Yıkılacak."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Osman Bey neyi soruyor?",
+            "en": "What does Osman ask?"
+          },
+          "options": [
+            "Robotun veresiye yazıp yazmayacağını",
+            "Robotun fiyatını",
+            "Dükkânın kirasını"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Hangi risk belirtildi?",
+            "en": "What risk was mentioned?"
+          },
+          "options": [
+            "Kiraların artması",
+            "Suyun bitmesi",
+            "Okulların kapanması"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Toplantı kesin bir kararla bitti.",
+            "en": "The meeting ended with a firm decision."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
