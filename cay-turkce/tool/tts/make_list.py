@@ -25,7 +25,7 @@ def add(lesson, kind, speaker, text):
         return
     key = hashlib.sha1(f'{speaker}|{text}'.encode()).hexdigest()[:16]
     items.setdefault(key, {'key': key, 'lesson': lesson, 'kind': kind, 'speaker': speaker,
-                           'text': text, 'voice': f'tr-TR-Chirp3-HD-{VOICES[speaker]}'})
+                           'text': text, 'voice': VOICES[speaker]})
 
 
 for f in sorted((here / f'../../assets/content/{level}/unit-{unit:02d}').glob('lesson-*.json')):
@@ -57,7 +57,7 @@ for tr in tracks:
     items[tr['file']] = {
         'key': tr['file'], 'lesson': tr['file'][:10], 'kind': 'listening', 'title': tr['title'],
         'parts': [{'speaker': ln['speaker'], 'text': ln['tr'],
-                   'voice': f"tr-TR-Chirp3-HD-{VOICES[ln['speaker']]}"} for ln in tr['lines']],
+                   'voice': VOICES[ln['speaker']]} for ln in tr['lines']],
         **({'rate': tr['rate']} if 'rate' in tr else {})}
 
 (here / f'{name}.json').write_text(json.dumps(list(items.values()), ensure_ascii=False, indent=1))

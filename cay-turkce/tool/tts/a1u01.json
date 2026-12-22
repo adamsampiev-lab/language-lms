@@ -5,7 +5,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "alfabe",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "2182072fe8717581",
@@ -13,7 +13,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "harf",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "3025cd1a2554efdb",
@@ -21,7 +21,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "ses",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "c4cd3550ba3f777b",
@@ -29,7 +29,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "kelime",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "9c259a1bfd3b9e53",
@@ -37,7 +37,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Nasıl yazılır?",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "afdae2ea511ea99b",
@@ -45,7 +45,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Tekrar, lütfen",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "0d59a48c1c449054",
@@ -53,7 +53,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "çay",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "70dc108728b64359",
@@ -61,7 +61,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "şeker",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "eab17972d148e470",
@@ -69,7 +69,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "dağ",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "02650f84a5f90cc5",
@@ -77,7 +77,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "kız",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "eee1e30c969c0199",
@@ -85,7 +85,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "iki",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "1c5fda10ffbdceca",
@@ -93,7 +93,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "göz",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "1356b80dd902ab7a",
@@ -101,7 +101,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "üzüm",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "d0b3e89dc5782615",
@@ -109,7 +109,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "cami",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "1eb359eb4b2e0c0e",
@@ -117,7 +117,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "su",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "a30eb4088fa75da2",
@@ -125,7 +125,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "ev",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "a7b0598f2594fa7b",
@@ -133,7 +133,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "teşekkürler",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "081d8cbde723889f",
@@ -141,7 +141,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "tamam",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "921f8f35dff5097b",
@@ -149,7 +149,7 @@
   "kind": "dialogue",
   "speaker": "murat",
   "text": "Elif, \"şeker\" nasıl yazılır?",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "39b7133102f369d5",
@@ -157,7 +157,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Ş-e-k-e-r. Şeker.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "b853ba89fc36dec6",
@@ -165,7 +165,7 @@
   "kind": "dialogue",
   "speaker": "murat",
   "text": "Ş… Teşekkürler. Peki \"dağ\"?",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "c9f7c22b00d668e8",
@@ -173,7 +173,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "D-a-ğ. Dağ.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "a74d47241290413c",
@@ -181,7 +181,7 @@
   "kind": "dialogue",
   "speaker": "murat",
   "text": "Ğ… Tamam. Son kelime: \"göz\".",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "841855afa4cae9d4",
@@ -189,7 +189,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "G-ö-z. Göz.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "bd36a71c9897a637",
@@ -197,7 +197,7 @@
   "kind": "dialogue",
   "speaker": "murat",
   "text": "Bitti! Bir çay, lütfen!",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "a5381697ff0528cb",
@@ -205,7 +205,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Tabii! Ç-a-y: çay!",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "cc9dfd290c239a69",
@@ -213,7 +213,7 @@
   "kind": "dictation",
   "speaker": "narrator",
   "text": "İstanbul",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "1c408f0dfb472803",
@@ -221,7 +221,7 @@
   "kind": "reading",
   "speaker": "narrator",
   "text": "Çay. Şeker. Su. Simit. Kedi. Kız. Göz. Üzüm. Dağ. İstanbul. Kadıköy. Merhaba! Teşekkürler!",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "34b4f43b7b9d48b5",
@@ -229,7 +229,7 @@
   "kind": "speaking",
   "speaker": "elif",
   "text": "Merhaba! Adın ne?",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "69748eb05e870b98",
@@ -237,7 +237,7 @@
   "kind": "speaking",
   "speaker": "elif",
   "text": "Nasıl yazılır?",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "23ee073768113aca",
@@ -245,7 +245,7 @@
   "kind": "speaking",
   "speaker": "elif",
   "text": "\"Çay\" nasıl yazılır?",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "b3c5806d873d46a8",
@@ -253,7 +253,7 @@
   "kind": "speaking",
   "speaker": "elif",
   "text": "\"Şeker\" nasıl yazılır?",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "a411ced1c188af8f",
@@ -261,7 +261,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "merhaba",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "d3aa8865b7e708df",
@@ -269,7 +269,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "selam",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "13ddb65fbc842742",
@@ -277,7 +277,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Hoş geldiniz!",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "a2bc665cdae313c6",
@@ -285,7 +285,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Hoş bulduk!",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "ed98f20c504f48ea",
@@ -293,7 +293,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Benim adım",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "8e0ed1d36b31ffa7",
@@ -301,7 +301,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Senin adın ne?",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "9bdbab2c968ca032",
@@ -309,7 +309,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Memnun oldum",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "957e33a0a75b7312",
@@ -317,7 +317,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Ben de",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "02367667cd003887",
@@ -325,7 +325,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "evet",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "94c46386c103d4c9",
@@ -333,7 +333,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "hayır",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "b02eb00574558f66",
@@ -341,7 +341,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "bu, şu, o",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "39eccb08b30067b2",
@@ -349,7 +349,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "ne?",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "61186c45fc657eaa",
@@ -357,7 +357,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "kedi",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "97e58bb61d694eb6",
@@ -365,7 +365,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "simit",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "62ecf236dab9b50a",
@@ -373,7 +373,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "poğaça",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "66c54524b5998299",
@@ -381,7 +381,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "lütfen",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "2b88429f341c74be",
@@ -389,7 +389,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Buyurun",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "a062bd808f238007",
@@ -397,7 +397,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Afiyet olsun!",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "a16f5757539d617b",
@@ -405,7 +405,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Merhaba! Hoş geldiniz!",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "e7f3d64432ff8157",
@@ -413,7 +413,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Hoş bulduk! Merhaba.",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "11403f1fcb66d3bf",
@@ -421,7 +421,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Ben Elif. Senin adın ne?",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "84c2dd10b2f4aa1b",
@@ -429,7 +429,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Benim adım Tom.",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "4abdb8ac14fd0706",
@@ -437,7 +437,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Memnun oldum, Tom.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "ba0b39390773d779",
@@ -445,7 +445,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Ben de memnun oldum.",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "4ee5cd8571ca0b17",
@@ -453,7 +453,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Aa! Bu ne? Bu bir kedi mi?",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "3c259e0d66bcb729",
@@ -461,7 +461,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Evet, bu bir kedi. Onun adı Pamuk.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "b47e607fecfe706d",
@@ -469,7 +469,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Pamuk mu? Çok tatlı!",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "c1a5cfef06dcbff7",
@@ -477,7 +477,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Peki, şu ne?",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "d45555ad0e9ad2ad",
@@ -485,7 +485,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Şu bir simit.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "c815d265bd7fc743",
@@ -493,7 +493,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "O da simit mi?",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "be4ef02f02dcb3c6",
@@ -501,7 +501,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Hayır, o simit değil. O poğaça.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "909ed3e13753bd35",
@@ -509,7 +509,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Tamam! Bir çay ve bir simit, lütfen.",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "6322cec7b82c0389",
@@ -517,7 +517,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Buyurun. Afiyet olsun!",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "476552d8d419f92a",
@@ -525,7 +525,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Teşekkürler!",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "60888396f5fc1464",
@@ -533,7 +533,7 @@
   "kind": "reading",
   "speaker": "narrator",
   "text": "Bu Elif. Elif garson. Bu Murat Bey. Murat Bey çok komik. O da Pamuk. Pamuk bir kedi. Pamuk siyah değil, beyaz. Pamuk çok tembel! Bu çay. Çay çok sıcak.",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "5f4566cb2144b869",
@@ -541,7 +541,7 @@
   "kind": "speaking",
   "speaker": "elif",
   "text": "Ben de memnun oldum. Bu menü.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "2bd752ae1c1b819d",
@@ -549,7 +549,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Günaydın!",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "4a525b09841008a9",
@@ -557,7 +557,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Nerelisin? Nerelisiniz?",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "903567a8108e4d5e",
@@ -565,7 +565,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Ya sen? Ya siz?",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "3fbf86d1986e30fc",
@@ -573,7 +573,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "öğrenci",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "092aaf22a8bc447d",
@@ -581,7 +581,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "turist",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "60c8a410efb7c06d",
@@ -589,7 +589,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "öğretmen",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "8e084505c09a0012",
@@ -597,7 +597,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "doktor",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "b32898227ab35987",
@@ -605,7 +605,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "fotoğrafçı",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "0451381a89d875ce",
@@ -613,7 +613,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "ama",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "d2d3c9c433ae42da",
@@ -621,7 +621,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "şimdi",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "e600e6101a5d64fc",
@@ -629,7 +629,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Bak!",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "bd8323682dd1053d",
@@ -637,7 +637,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "hemen",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "400ee61b4fc7517d",
@@ -645,7 +645,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Kanada, Kanadalı",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "247caacca4fe3c8a",
@@ -653,7 +653,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "İspanya, İspanyalı",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "559f06aa0a14363c",
@@ -661,7 +661,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Almanya, Alman",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "c6d39b784ef873c5",
@@ -669,7 +669,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "İngiltere, İngiliz",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "3172d1fc406ffdbf",
@@ -677,7 +677,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Japonya, Japon",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "bc16829ecb012b09",
@@ -685,7 +685,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Mısır, Mısırlı",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "af8d17837292f85b",
@@ -693,7 +693,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Türkiye, Türk",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "ff3d95fb64278f51",
@@ -701,7 +701,7 @@
   "kind": "dialogue",
   "speaker": "murat",
   "text": "Günaydın! Hoş geldiniz.",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "540b34f390f5e693",
@@ -709,7 +709,7 @@
   "kind": "dialogue",
   "speaker": "sofia",
   "text": "Günaydın! Bir çay, lütfen.",
-  "voice": "tr-TR-Chirp3-HD-Leda"
+  "voice": "Leda"
  },
  {
   "key": "900782c5992504b2",
@@ -717,7 +717,7 @@
   "kind": "dialogue",
   "speaker": "murat",
   "text": "Hemen! Siz turist misiniz?",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "e0185308319b1658",
@@ -725,7 +725,7 @@
   "kind": "dialogue",
   "speaker": "sofia",
   "text": "Hayır, turist değilim. Öğrenciyim.",
-  "voice": "tr-TR-Chirp3-HD-Leda"
+  "voice": "Leda"
  },
  {
   "key": "2c656d6a4850cce2",
@@ -733,7 +733,7 @@
   "kind": "dialogue",
   "speaker": "murat",
   "text": "Nerelisiniz?",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "149c02eee7d417d3",
@@ -741,7 +741,7 @@
   "kind": "dialogue",
   "speaker": "sofia",
   "text": "İspanyalıyım. Madridliyim. Ya siz?",
-  "voice": "tr-TR-Chirp3-HD-Leda"
+  "voice": "Leda"
  },
  {
   "key": "1c0731d4cba6f340",
@@ -749,7 +749,7 @@
   "kind": "dialogue",
   "speaker": "murat",
   "text": "Ben İzmirliyim. Ama şimdi İstanbul'dayım.",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "67f6de99c92a4595",
@@ -757,7 +757,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Merhaba!",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "8e7fa34d04e541e9",
@@ -765,7 +765,7 @@
   "kind": "dialogue",
   "speaker": "murat",
   "text": "Bak, bu Tom. O da öğrenci.",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "34791d69d6200664",
@@ -773,7 +773,7 @@
   "kind": "dialogue",
   "speaker": "sofia",
   "text": "Merhaba Tom! Sen İngiliz misin?",
-  "voice": "tr-TR-Chirp3-HD-Leda"
+  "voice": "Leda"
  },
  {
   "key": "b7758038ff245061",
@@ -781,7 +781,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Hayır, İngiliz değilim. Kanadalıyım. Torontoluyum.",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "bb45655365014586",
@@ -789,7 +789,7 @@
   "kind": "dialogue",
   "speaker": "sofia",
   "text": "Ben de öğrenciyim. Memnun oldum!",
-  "voice": "tr-TR-Chirp3-HD-Leda"
+  "voice": "Leda"
  },
  {
   "key": "479449ff77d57dc6",
@@ -797,7 +797,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Ben de memnun oldum!",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "47859a15fc74b6bf",
@@ -805,7 +805,7 @@
   "kind": "dialogue",
   "speaker": "murat",
   "text": "İki öğrenci, iki çay!",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "e00ebb3231dd0c02",
@@ -813,7 +813,7 @@
   "kind": "dialogue",
   "speaker": "murat",
   "text": "Ha ha! Pamuk da öğrenci mi? Hayır, Pamuk İstanbullu bir kedi!",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "5dabced530f2ac87",
@@ -821,7 +821,7 @@
   "kind": "reading",
   "speaker": "narrator",
   "text": "Merhaba! Ben Yuki. Japonum. Tokyoluyum. Fotoğrafçıyım. İstanbul çok güzel!\n\nBenim adım Ahmed. Mısırlıyım. Kahireliyim. Doktorum. Çay çok güzel… ama kahve de güzel!\n\nMerhaba! Ben Lena. Almanım. Berlinliyim. Öğretmenim. Türkçe zor ama çok eğlenceli!",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "00e3771014ad2c7f",
@@ -829,7 +829,7 @@
   "kind": "speaking",
   "speaker": "murat",
   "text": "Günaydın! Adınız ne?",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "21c2ed543d4a296a",
@@ -837,7 +837,7 @@
   "kind": "speaking",
   "speaker": "murat",
   "text": "Turist misiniz?",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "163046de584eb987",
@@ -845,7 +845,7 @@
   "kind": "speaking",
   "speaker": "murat",
   "text": "Siz Türk müsünüz?",
-  "voice": "tr-TR-Chirp3-HD-Charon"
+  "voice": "Charon"
  },
  {
   "key": "a60fc222e66e6cc0",
@@ -853,7 +853,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "menü",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "cf50d2851ce6c4a9",
@@ -861,7 +861,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "kahve",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "b5df2a673d5d7041",
@@ -869,7 +869,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "tost",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "a310c13fce70cf30",
@@ -877,7 +877,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "kek",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "17d8760c4e3ab721",
@@ -885,7 +885,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "baklava",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "bf359a31084dfd84",
@@ -893,7 +893,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "var",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "2d31810cb54e8e06",
@@ -901,7 +901,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "yok",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "99c7cbaf498ea78e",
@@ -909,7 +909,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "var mı?",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "95ddb17e1b6b60c0",
@@ -917,7 +917,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "maalesef",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "cea0424da0e5cd95",
@@ -925,7 +925,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Ne istersiniz?",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "ce206c1d451a4740",
@@ -933,7 +933,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "nerede?",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "7fb7346c92374a29",
@@ -941,7 +941,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "ağaç",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "397e42e6adf66fd6",
@@ -949,7 +949,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "aç",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "c870d8c631ba7afe",
@@ -957,7 +957,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Gerçekten mi?",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "b0a23eb42675415c",
@@ -965,7 +965,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Hesap, lütfen",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "41c5fa11512610cc",
@@ -973,7 +973,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "Ne kadar?",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "7fa7799f4b9e8d3b",
@@ -981,7 +981,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "lira",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "68933e56d4befff3",
@@ -989,7 +989,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "toplam",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "1b039bb0f35231e5",
@@ -997,7 +997,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "burası, şurası, orası",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "19722cf772380d0f",
@@ -1005,7 +1005,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "masa, sandalye",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "af50d31e78da327b",
@@ -1013,7 +1013,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "sepet",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "d9f09268e492e495",
@@ -1021,7 +1021,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "sıfır",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "d28e0a09ae3e4840",
@@ -1029,7 +1029,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "bir",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "c8597433f20a2abf",
@@ -1037,7 +1037,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "üç",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "27018565d0ab3e28",
@@ -1045,7 +1045,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "dört",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "4f79188da2092e91",
@@ -1053,7 +1053,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "beş",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "07216aec16fc880c",
@@ -1061,7 +1061,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "altı",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "0d114c7988c7cca9",
@@ -1069,7 +1069,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "yedi",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "3d2916a21ae552da",
@@ -1077,7 +1077,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "sekiz",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "e56980b46b028bc8",
@@ -1085,7 +1085,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "dokuz",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "0cc3d2014fda338a",
@@ -1093,7 +1093,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "on",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "c8efadcf6396d611",
@@ -1101,7 +1101,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "yirmi",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "62fe65b73a3512c6",
@@ -1109,7 +1109,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "otuz",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "7a4be0bf8b68ead2",
@@ -1117,7 +1117,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "kırk",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "1ca10213480f83b8",
@@ -1125,7 +1125,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "elli",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "b51f52ec9b287c33",
@@ -1133,7 +1133,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "altmış",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "5921c645b567346c",
@@ -1141,7 +1141,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "yetmiş",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "db94a05c094d94c2",
@@ -1149,7 +1149,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "seksen",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "da511105ebe566bc",
@@ -1157,7 +1157,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "doksan",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "8f9704ca427c054f",
@@ -1165,7 +1165,7 @@
   "kind": "word",
   "speaker": "narrator",
   "text": "yüz",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "cbeb98eb46bb86c1",
@@ -1173,7 +1173,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Buyurun, ne istersiniz?",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "9756dc2784a2fa3d",
@@ -1181,7 +1181,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Menüde neler var?",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "31d515d3e4d93092",
@@ -1189,7 +1189,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Menüde çay, kahve, simit, poğaça ve tost var.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "bceb3caff4205c7a",
@@ -1197,7 +1197,7 @@
   "kind": "dialogue",
   "speaker": "sofia",
   "text": "Baklava var mı?",
-  "voice": "tr-TR-Chirp3-HD-Leda"
+  "voice": "Leda"
  },
  {
   "key": "578c6e81560b0275",
@@ -1205,7 +1205,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Maalesef baklava yok. Ama kek var. Çok güzel!",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "ddedd4a907ffe904",
@@ -1213,7 +1213,7 @@
   "kind": "dialogue",
   "speaker": "sofia",
   "text": "Tamam. Bir çay ve bir kek, lütfen.",
-  "voice": "tr-TR-Chirp3-HD-Leda"
+  "voice": "Leda"
  },
  {
   "key": "8fd90eb2e7a37038",
@@ -1221,7 +1221,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Bir çay ve iki simit, lütfen.",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "b763c8923940fd81",
@@ -1229,7 +1229,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "İki simit mi?",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "210079d0a69b3a55",
@@ -1237,7 +1237,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Evet, iki. Pamuk da aç!",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "fe98c2fdf8677fb1",
@@ -1245,7 +1245,7 @@
   "kind": "dialogue",
   "speaker": "sofia",
   "text": "Pamuk nerede?",
-  "voice": "tr-TR-Chirp3-HD-Leda"
+  "voice": "Leda"
  },
  {
   "key": "799181105f67caa6",
@@ -1253,7 +1253,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Orada! Ağaçta.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "d8b1b04750460579",
@@ -1261,7 +1261,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Ağaçta mı? Gerçekten mi?",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "1f2ee5c3928f96fb",
@@ -1269,7 +1269,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Evet! Pamuk her gün ağaçta.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "84ea3e384fa55cad",
@@ -1277,7 +1277,7 @@
   "kind": "dialogue",
   "speaker": "sofia",
   "text": "Hesap, lütfen. Ne kadar?",
-  "voice": "tr-TR-Chirp3-HD-Leda"
+  "voice": "Leda"
  },
  {
   "key": "9d9f6531b9f3632b",
@@ -1285,7 +1285,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "İki çay kırk lira. İki simit kırk lira. Bir kek altmış lira. Toplam yüz kırk lira.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "7641b9cb48b50aff",
@@ -1293,7 +1293,7 @@
   "kind": "dialogue",
   "speaker": "tom",
   "text": "Buyurun. Teşekkürler!",
-  "voice": "tr-TR-Chirp3-HD-Puck"
+  "voice": "Puck"
  },
  {
   "key": "2078837eae8ebe8c",
@@ -1301,7 +1301,7 @@
   "kind": "dialogue",
   "speaker": "elif",
   "text": "Biz teşekkür ederiz. Yine bekleriz!",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "d9035c9af738b4be",
@@ -1309,7 +1309,7 @@
   "kind": "reading",
   "speaker": "narrator",
   "text": "Burası Nar Çay Bahçesi. Çay bahçesi Kadıköy'de. Burada on masa ve kırk sandalye var. Masalarda kırmızı çaydanlıklar var. Şurası mutfak. Mutfakta Murat Bey var. Orası bahçe. Bahçede büyük bir ağaç var. Ağaçta kim var? Tabii ki Pamuk! Çay bahçesinde internet yok, ama sohbet çok!",
-  "voice": "tr-TR-Chirp3-HD-Aoede"
+  "voice": "Aoede"
  },
  {
   "key": "07a2b79985a0c16a",
@@ -1317,7 +1317,7 @@
   "kind": "speaking",
   "speaker": "elif",
   "text": "Çay, kahve, simit ve tost var.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "6621afd684603d49",
@@ -1325,7 +1325,7 @@
   "kind": "speaking",
   "speaker": "elif",
   "text": "Maalesef yok. Ama kek var.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "2d7f3735b7eee8b1",
@@ -1333,7 +1333,7 @@
   "kind": "speaking",
   "speaker": "elif",
   "text": "Başka bir şey?",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "6566b8b320a30d37",
@@ -1341,7 +1341,7 @@
   "kind": "speaking",
   "speaker": "elif",
   "text": "Toplam yüz lira.",
-  "voice": "tr-TR-Chirp3-HD-Kore"
+  "voice": "Kore"
  },
  {
   "key": "a1-u01-l01-t3",
@@ -1352,7 +1352,7 @@
    {
     "speaker": "narrator",
     "text": "Türk alfabesi. A. Be. Ce. Çe. De. E. Fe. Ge. Yumuşak ge. He. I. İ. Je. Ke. Le. Me. Ne. O. Ö. Pe. Re. Se. Şe. Te. U. Ü. Ve. Ye. Ze. Yirmi dokuz harf. Şimdi sıra sende!",
-    "voice": "tr-TR-Chirp3-HD-Aoede"
+    "voice": "Aoede"
    }
   ],
   "rate": 0.8
@@ -1366,32 +1366,32 @@
    {
     "speaker": "can",
     "text": "Merhaba! Ben Can. Senin adın ne?",
-    "voice": "tr-TR-Chirp3-HD-Fenrir"
+    "voice": "Fenrir"
    },
    {
     "speaker": "ayse",
     "text": "Merhaba! Benim adım Ayşe.",
-    "voice": "tr-TR-Chirp3-HD-Zephyr"
+    "voice": "Zephyr"
    },
    {
     "speaker": "can",
     "text": "Memnun oldum, Ayşe.",
-    "voice": "tr-TR-Chirp3-HD-Fenrir"
+    "voice": "Fenrir"
    },
    {
     "speaker": "ayse",
     "text": "Ben de memnun oldum.",
-    "voice": "tr-TR-Chirp3-HD-Zephyr"
+    "voice": "Zephyr"
    },
    {
     "speaker": "can",
     "text": "Bu çay. Buyur!",
-    "voice": "tr-TR-Chirp3-HD-Fenrir"
+    "voice": "Fenrir"
    },
    {
     "speaker": "ayse",
     "text": "Teşekkürler!",
-    "voice": "tr-TR-Chirp3-HD-Zephyr"
+    "voice": "Zephyr"
    }
   ]
  },
@@ -1404,42 +1404,42 @@
    {
     "speaker": "can",
     "text": "Elif, bu Ayşe.",
-    "voice": "tr-TR-Chirp3-HD-Fenrir"
+    "voice": "Fenrir"
    },
    {
     "speaker": "elif",
     "text": "Merhaba Ayşe! Hoş geldin.",
-    "voice": "tr-TR-Chirp3-HD-Kore"
+    "voice": "Kore"
    },
    {
     "speaker": "ayse",
     "text": "Hoş bulduk. Memnun oldum.",
-    "voice": "tr-TR-Chirp3-HD-Zephyr"
+    "voice": "Zephyr"
    },
    {
     "speaker": "elif",
     "text": "Ben de memnun oldum.",
-    "voice": "tr-TR-Chirp3-HD-Kore"
+    "voice": "Kore"
    },
    {
     "speaker": "ayse",
     "text": "Aa! Bu kedi mi?",
-    "voice": "tr-TR-Chirp3-HD-Zephyr"
+    "voice": "Zephyr"
    },
    {
     "speaker": "elif",
     "text": "Evet, bu bir kedi. Onun adı Pamuk.",
-    "voice": "tr-TR-Chirp3-HD-Kore"
+    "voice": "Kore"
    },
    {
     "speaker": "ayse",
     "text": "Pamuk çok tatlı!",
-    "voice": "tr-TR-Chirp3-HD-Zephyr"
+    "voice": "Zephyr"
    },
    {
     "speaker": "can",
     "text": "Ve çok tembel!",
-    "voice": "tr-TR-Chirp3-HD-Fenrir"
+    "voice": "Fenrir"
    }
   ]
  },
@@ -1452,7 +1452,7 @@
    {
     "speaker": "narrator",
     "text": "Bu Marco. Marco İtalyan. Bu Emma. Emma İngiliz. Bu Kenji. Kenji Japon. Bu Nadia. Nadia Mısırlı. Bu Hans. Hans Alman. Bu Carmen. Carmen İspanyalı. Bu Liam. Liam Kanadalı. Ben Türküm. Ya sen? Sen nerelisin?",
-    "voice": "tr-TR-Chirp3-HD-Aoede"
+    "voice": "Aoede"
    }
   ]
  },
@@ -1465,7 +1465,7 @@
    {
     "speaker": "ayse",
     "text": "Merhaba! Benim adım Ayşe. Soyadım Kaya. Ben Türküm. Ankaralıyım ama şimdi İstanbul'dayım. Öğretmenim. Memnun oldum!",
-    "voice": "tr-TR-Chirp3-HD-Zephyr"
+    "voice": "Zephyr"
    }
   ]
  },
@@ -1478,37 +1478,37 @@
    {
     "speaker": "elif",
     "text": "Günaydın! Ne istersiniz?",
-    "voice": "tr-TR-Chirp3-HD-Kore"
+    "voice": "Kore"
    },
    {
     "speaker": "can",
     "text": "Günaydın! Kahvaltı var mı?",
-    "voice": "tr-TR-Chirp3-HD-Fenrir"
+    "voice": "Fenrir"
    },
    {
     "speaker": "elif",
     "text": "Var. Simit, poğaça, tost ve çay var.",
-    "voice": "tr-TR-Chirp3-HD-Kore"
+    "voice": "Kore"
    },
    {
     "speaker": "can",
     "text": "Kahve yok mu?",
-    "voice": "tr-TR-Chirp3-HD-Fenrir"
+    "voice": "Fenrir"
    },
    {
     "speaker": "elif",
     "text": "Kahve de var.",
-    "voice": "tr-TR-Chirp3-HD-Kore"
+    "voice": "Kore"
    },
    {
     "speaker": "can",
     "text": "Bir tost ve bir çay, lütfen.",
-    "voice": "tr-TR-Chirp3-HD-Fenrir"
+    "voice": "Fenrir"
    },
    {
     "speaker": "elif",
     "text": "Tabii. Afiyet olsun!",
-    "voice": "tr-TR-Chirp3-HD-Kore"
+    "voice": "Kore"
    }
   ]
  },
@@ -1521,7 +1521,7 @@
    {
     "speaker": "narrator",
     "text": "Sıfır, bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz, on. Yirmi, otuz, kırk, elli, altmış, yetmiş, seksen, doksan, yüz. Bahçede on masa ve kırk sandalye var. Bir çay yirmi lira.",
-    "voice": "tr-TR-Chirp3-HD-Aoede"
+    "voice": "Aoede"
    }
   ]
  },
@@ -1534,27 +1534,27 @@
    {
     "speaker": "can",
     "text": "Hesap, lütfen. Ne kadar?",
-    "voice": "tr-TR-Chirp3-HD-Fenrir"
+    "voice": "Fenrir"
    },
    {
     "speaker": "elif",
     "text": "Toplam seksen lira.",
-    "voice": "tr-TR-Chirp3-HD-Kore"
+    "voice": "Kore"
    },
    {
     "speaker": "can",
     "text": "Buyurun. Teşekkürler!",
-    "voice": "tr-TR-Chirp3-HD-Fenrir"
+    "voice": "Fenrir"
    },
    {
     "speaker": "ayse",
     "text": "Hoşça kal, Elif!",
-    "voice": "tr-TR-Chirp3-HD-Zephyr"
+    "voice": "Zephyr"
    },
    {
     "speaker": "elif",
     "text": "Güle güle! Yine bekleriz.",
-    "voice": "tr-TR-Chirp3-HD-Kore"
+    "voice": "Kore"
    }
   ]
  },
@@ -1567,7 +1567,7 @@
    {
     "speaker": "murat",
     "text": "Sabah: Günaydın! Gündüz: İyi günler! Akşam: İyi akşamlar! Gece: İyi geceler! Gelen: Merhaba! Giden: Hoşça kal! Kalan: Güle güle!",
-    "voice": "tr-TR-Chirp3-HD-Charon"
+    "voice": "Charon"
    }
   ]
  }
