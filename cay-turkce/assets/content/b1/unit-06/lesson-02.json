@@ -490,17 +490,24 @@
       "items": [
         {
           "title": {
-            "tr": "Film türleri"
+            "tr": "Sette bir gün"
           },
-          "audioFile": "media/b1-u06-l02-t1.mp3"
+          "audioFile": "media/b1-u06-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "sofia",
+              "tr": "Geçen hafta mahallemizde bir film çekildi. Sokak sabah altıda kapatıldı. Bütün arabalar kaldırıldı ve dükkânların tabelaları değiştirildi. Nar Çay Bahçesi eski bir kahvehaneye dönüştürüldü. Murat Bey'e küçük bir rol verildi. Sadece 'Çaylar geliyor' diyecekti, ama sahne tam on iki kez çekildi."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Short descriptions of five film genres. Pause after each one and ask the student to guess the genre before it is named, then give one example film."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to descriptions of film genres and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -512,51 +519,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Hangi filmler insanları güldürmek için hazırlanır?",
-            "en": "Which films are made to make people laugh?"
+            "tr": "Sokak kaçta kapatıldı?",
+            "en": "When was the street closed?"
           },
           "options": [
-            "Komedi",
-            "Korku",
-            "Tarihi"
+            "Altıda",
+            "Sekizde",
+            "On ikide"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Tarihi filmler belgesellerden nasıl ayrılır?",
-            "en": "How are historical films different from documentaries?"
+            "tr": "Çay bahçesi neye dönüştürüldü?",
+            "en": "What was the tea garden turned into?"
           },
           "options": [
-            "Olaylar izleyiciler için yeniden şekillendirilir",
-            "Daha kısadır",
-            "Siyah beyazdır"
+            "Eski bir kahvehaneye",
+            "Bir okula",
+            "Bir bankaya"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Hangi filmlerde uzay araçları sık sık gösterilir?",
-            "en": "In which films are spaceships often shown?"
+            "tr": "Murat Bey ne diyecekti?",
+            "en": "What was Murat Bey to say?"
           },
           "options": [
-            "Bilim kurgu",
-            "Romantik",
-            "Komedi"
+            "'Çaylar geliyor'",
+            "'Hoş geldiniz'",
+            "'Film bitti'"
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Korku filmlerinde gerilim yüksek seviyededir.",
-            "en": "In horror films suspense is at a high level."
+            "tr": "Sahne bir kerede çekildi.",
+            "en": "The scene was done in one take."
           },
-          "answer": true
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

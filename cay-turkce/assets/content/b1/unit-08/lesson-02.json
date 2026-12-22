@@ -497,17 +497,36 @@
       "items": [
         {
           "title": {
-            "tr": "Bir başarı öyküsü"
+            "tr": "Başarı nedir?"
           },
-          "audioFile": "media/b1-u08-l02-t1.mp3"
+          "audioFile": "media/b1-u08-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Bir radyo programında dinleyicilere başarının sırrını sorduk."
+            },
+            {
+              "speaker": "can",
+              "tr": "Bence her gün az da olsa çalışmak lazım. Ben gitarı böyle öğrendim."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Hata yapmaktan korkmamak gerekiyor. Korksaydım hemşire olamazdım."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Sabır! Ayrıca iyi bir çay. Dükkânı açtığımdan beri ikisi de hiç eksik olmadı."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "The story of a student who came first in a national university exam without a room of her own to study in. After listening, compare her advice with Sofia's."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a success story and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -519,64 +538,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Öğrenci hangi puanda Türkiye birincisi oldu?",
-            "en": "In which score did the student come first in Türkiye?"
+            "tr": "Can'a göre ne lazım?",
+            "en": "What does Can think is needed?"
           },
           "options": [
-            "Dil",
-            "Matematik",
-            "Fen"
+            "Her gün çalışmak",
+            "Para",
+            "Şans"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Evde neden fazla ders çalışamadı?",
-            "en": "Why couldn't she study much at home?"
+            "tr": "Zeynep neyden korkmamalı diyor?",
+            "en": "What should one not fear, says Zeynep?"
           },
           "options": [
-            "Özel bir odası yoktu ve kışın ev soğuktu",
-            "Çok yorgundu",
-            "Çalışıyordu"
+            "Hata yapmaktan",
+            "Sınavdan",
+            "İnsanlardan"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Boş zamanlarının çoğunu nerede geçirdi?",
-            "en": "Where did she spend most of her free time?"
+            "tr": "Can neyi öğrendi?",
+            "en": "What did Can learn?"
           },
           "options": [
-            "Okulda ders çalışarak",
-            "Sinemada",
-            "Arkadaşlarıyla"
+            "Gitarı",
+            "Fransızcayı",
+            "Yüzmeyi"
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Günde on saat ders çalışıyordu.",
-            "en": "She studied ten hours a day."
+            "tr": "Murat Bey sabrın önemli olduğunu söylüyor.",
+            "en": "Murat Bey says patience matters."
           },
-          "answer": false
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Öğrencilere ne tavsiye ediyor?",
-            "en": "What does she recommend to students?"
-          },
-          "options": [
-            "Yazarak ve özet çıkararak çalışmayı",
-            "Gece çalışmayı",
-            "Hiç çalışmamayı"
-          ],
-          "answer": 0
+          "answer": true
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

@@ -461,17 +461,81 @@
       "items": [
         {
           "title": {
-            "tr": "Harika bir çocuk: Bir piyanistin hayatı"
+            "tr": "Murat Bey anlatıyor"
           },
-          "audioFile": "media/b1-u08-l03-t1.mp3"
+          "audioFile": "media/b1-u08-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Trabzon'da doğdum, fındık toplayarak büyüdüm. On sekizimde İstanbul'a gelen bir kamyona bindim. Beni yanına alan bir fırıncı oldu. Sonra postanede işe girdim. Eşimle mektup gönderirken tanıştık. Bahçeyi açacağım gün çok korkuyordum. Şimdi iki çocuğum, bir torunum ve bir de Pamuk var. Yaptıklarımdan hiç pişman değilim."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "The life of a famous Turkish pianist who was a child prodigy. No transcript is available. Before listening, write the timeline headings on the board (2 yaşında, 5 yaşında, 7 yaşında, 16 yaşından beri) and ask the student to fill in what happened at each age."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the life of a famous pianist. Make a timeline: what happened at 2, 5, 7 and 16 years old? Then tell the story aloud."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Murat Bey nerede doğdu?",
+            "en": "Where was Murat Bey born?"
+          },
+          "options": [
+            "Rize'de",
+            "Trabzon'da",
+            "Ordu'da"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "İstanbul'a neyle geldi?",
+            "en": "How did he come to Istanbul?"
+          },
+          "options": [
+            "Kamyonla",
+            "Trenle",
+            "Uçakla"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Eşiyle nerede tanıştı?",
+            "en": "Where did he meet his wife?"
+          },
+          "options": [
+            "Postanede",
+            "Fırında",
+            "Düğünde"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Yaptıklarına pişman.",
+            "en": "He regrets what he has done."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

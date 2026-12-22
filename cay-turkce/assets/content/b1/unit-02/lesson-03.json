@@ -479,17 +479,44 @@
       "items": [
         {
           "title": {
-            "tr": "Geçmişten günümüze gazete"
+            "tr": "Kâğıt mı, ekran mı?"
           },
-          "audioFile": "media/b1-u02-l03-t1.mp3"
+          "audioFile": "media/b1-u02-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Bence gazete kâğıttan okunur. Sayfaları çevirmeyi seviyorum."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Size katılmıyorum. Telefonda haberler hemen geliyor."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Hızlı geliyor ama kimse sonuna kadar okumuyor."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Bu konuda haklısınız. Ben de çoğu zaman sadece başlıklara bakıyorum."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Bana göre ikisi de yaşayacak. Hafta içi ekran, pazar günü gazete."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Anlaştık. Bu pazar gazeteyi birlikte okuyalım."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A short talk about the history of newspapers from Rome and China to today. Before listening, ask the student to guess where the first newspaper appeared. After listening, discuss: will paper newspapers disappear?"
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about the history of newspapers and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -501,51 +528,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "İlk gazete nerede yayımlandı?",
-            "en": "Where was the first newspaper published?"
+            "tr": "Murat Bey neyi seviyor?",
+            "en": "What does Murat Bey like?"
           },
           "options": [
-            "Çin'de",
-            "İngiltere'de",
-            "Türkiye'de"
+            "Sayfaları çevirmeyi",
+            "Televizyon izlemeyi",
+            "Radyo dinlemeyi"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "'Gazete' kelimesi nereden geliyor?",
-            "en": "Where does the word 'gazete' come from?"
+            "tr": "Sofia'ya göre telefonun iyi yanı ne?",
+            "en": "What is good about the phone, says Sofia?"
           },
           "options": [
-            "Küçük bir Venedik parasından",
-            "Bir Roma imparatorundan",
-            "Bir Çin şehrinden"
+            "Haberler hemen geliyor.",
+            "Ucuz.",
+            "Gözleri yormuyor."
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "İlk gazeteler haftada bir sayı çıkıyordu.",
-            "en": "The first newspapers came out once a week."
+            "tr": "Sofia çoğu zaman sadece başlıklara bakıyor.",
+            "en": "Sofia often only reads headlines."
           },
           "answer": true
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Gazetelerin hızla gelişmesine ne yol açtı?",
-            "en": "What made newspapers develop quickly?"
+            "tr": "Ne zaman birlikte okuyacaklar?",
+            "en": "When will they read together?"
           },
           "options": [
-            "Matbaanın keşfi",
-            "Telefon",
-            "Radyo"
+            "Pazartesi",
+            "Pazar",
+            "Cuma"
           ],
-          "answer": 0
+          "answer": 1
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

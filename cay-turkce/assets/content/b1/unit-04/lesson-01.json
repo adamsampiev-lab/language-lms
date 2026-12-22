@@ -592,17 +592,24 @@
       "items": [
         {
           "title": {
-            "tr": "Her kapıyı açan anahtar: Yabancı dil"
+            "tr": "Ne zamandır Türkçe öğreniyorsun?"
           },
-          "audioFile": "media/b1-u04-l01-t1.mp3"
+          "audioFile": "media/b1-u04-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "tom",
+              "tr": "İstanbul'a geleli on sekiz ay oldu. Geldiğimden beri her gün yeni bir kelime yazıyorum. İlk aylarda sadece 'bir çay lütfen' diyebiliyordum. Murat Bey'le tanışalı konuşmam çok gelişti, çünkü benimle hiç İngilizce konuşmuyor. Altı aydır bir de Türkçe radyo dinliyorum. Artık rüyalarımda bile bazen Türkçe konuşuyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about the benefits of learning a foreign language. Before listening, ask the student for three benefits. After listening, check which ones were mentioned."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about learning foreign languages and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -614,51 +621,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Konuşmacıya göre her kapıyı açan anahtar ne?",
-            "en": "According to the speaker, what is the key that opens every door?"
+            "tr": "Tom İstanbul'a geleli ne kadar oldu?",
+            "en": "How long has Tom been in Istanbul?"
           },
           "options": [
-            "Yabancı dil",
-            "Para",
-            "Diploma"
+            "Sekiz ay",
+            "On sekiz ay",
+            "Üç yıl"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Geldiğinden beri her gün ne yapıyor?",
+            "en": "What has he done daily since?"
+          },
+          "options": [
+            "Kelime yazıyor.",
+            "Spor yapıyor.",
+            "Mektup gönderiyor."
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Yabancı dil bilmek hangi hastalığı geciktirebilir?",
-            "en": "Which illness can knowing a foreign language delay?"
+            "tr": "Konuşması neden gelişti?",
+            "en": "Why has his speaking improved?"
           },
           "options": [
-            "Alzheimer",
-            "Grip",
-            "Diyabet"
+            "Murat Bey onunla İngilizce konuşmuyor.",
+            "Kursa gidiyor.",
+            "Film izliyor."
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "İşverenler bazen iki veya üç dil bilen eleman arıyor.",
-            "en": "Employers sometimes look for staff who know two or three languages."
+            "tr": "Bir yıldır radyo dinliyor.",
+            "en": "He has listened to the radio for a year."
           },
-          "answer": true
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Dil bilen biri hangi işleri yapabilir?",
-            "en": "What jobs can someone who knows a language do?"
-          },
-          "options": [
-            "Çevirmenlik ve rehberlik",
-            "Sadece doktorluk",
-            "Hiçbiri"
-          ],
-          "answer": 0
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

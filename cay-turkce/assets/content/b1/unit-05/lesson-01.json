@@ -615,17 +615,24 @@
       "items": [
         {
           "title": {
-            "tr": "Büyük bir bestecinin hayatı"
+            "tr": "Âşık Veysel"
           },
-          "audioFile": "media/b1-u05-l01-t1.mp3"
+          "audioFile": "media/b1-u05-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Âşık Veysel bin sekiz yüz doksan dörtte Sivas'ın bir köyünde dünyaya gelir. Yedi yaşında çiçek hastalığı yüzünden gözlerini kaybeder. Babası oyalansın diye ona bir saz verir. Veysel yıllarca kendi kendine çalışır. Kırk yaşına doğru adını bütün ülke duyar. Toprağı, dostluğu ve yolu anlatır. Bin dokuz yüz yetmiş üçte hayata veda eder."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "The life of a famous composer who became deaf. Before listening, ask the student what they know about him. After listening, link it to Can's quote: the biggest barrier is in people's minds."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the life story of a famous composer and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -637,64 +644,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Besteci hangi şehirde doğdu?",
-            "en": "In which city was the composer born?"
+            "tr": "Veysel nerede doğar?",
+            "en": "Where is Veysel born?"
           },
           "options": [
-            "Bonn",
-            "Viyana",
-            "Berlin"
+            "Sivas'ta",
+            "Konya'da",
+            "Erzurum'da"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "İlk müzik eğitimini kimden aldı?",
-            "en": "Who did he get his first music lessons from?"
+            "tr": "Gözlerini neden kaybeder?",
+            "en": "Why does he lose his sight?"
           },
           "options": [
-            "Babasından",
-            "Mozart'tan",
-            "Annesinden"
+            "Bir kaza yüzünden",
+            "Çiçek hastalığı yüzünden",
+            "Yaşlılık yüzünden"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Mozart'a öğrenci olmak için nereye gitti?",
-            "en": "Where did he go to become Mozart's student?"
+            "tr": "Sazı ona kim verir?",
+            "en": "Who gives him the saz?"
           },
           "options": [
-            "Viyana'ya",
-            "Paris'e",
-            "Londra'ya"
+            "Babası",
+            "Öğretmeni",
+            "Kardeşi"
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Sağır olduktan sonra hiç beste yapmadı.",
-            "en": "After he became deaf he never composed again."
+            "tr": "Kırk yaşından sonra çalmayı bırakır.",
+            "en": "He gives up playing after forty."
           },
           "answer": false
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Kendini nasıl yetiştirdi?",
-            "en": "How did he educate himself?"
-          },
-          "options": [
-            "Kendi kendine",
-            "Pahalı okullarda",
-            "Hiç çalışmadan"
-          ],
-          "answer": 0
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

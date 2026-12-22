@@ -566,17 +566,105 @@
       "items": [
         {
           "title": {
-            "tr": "Çalışmak istiyoruz"
+            "tr": "İş görüşmesi"
           },
-          "audioFile": "media/b1-u02-l02-t1.mp3"
+          "audioFile": "media/b1-u02-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Hoş geldin. Daha önce garsonluk yaptın mı?"
+            },
+            {
+              "speaker": "can",
+              "tr": "İki yaz bir sahil kafesinde çalıştım."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Yoğun günlerde ne yaparsın?"
+            },
+            {
+              "speaker": "can",
+              "tr": "Arkadaşlarımla yardımlaşırım. İşi aramızda paylaşırız."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Müşteriyle tartışırsan?"
+            },
+            {
+              "speaker": "can",
+              "tr": "Tartışmam. Önce dinlerim, sonra anlaşmaya çalışırım."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Güzel. Cumartesi dokuzda gel, bir gün deneyelim."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Two students about to graduate ask their teacher for advice about a job application. No transcript is available. Play once for gist (who is talking, what they want). Play again and ask the student to note two pieces of advice the teacher gives."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to two students asking a teacher for advice about a job. Note who they are, what job they want and two pieces of advice."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Can daha önce nerede çalıştı?",
+            "en": "Where did Can work before?"
+          },
+          "options": [
+            "Sahil kafesinde",
+            "Otelde",
+            "Markette"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yoğun günlerde ne yapar?",
+            "en": "What does he do on busy days?"
+          },
+          "options": [
+            "Erken çıkar.",
+            "Arkadaşlarıyla yardımlaşır.",
+            "Müşteri almaz."
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Can müşteriyle tartışacağını söylüyor.",
+            "en": "Can says he would argue with a customer."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Deneme günü ne zaman?",
+            "en": "When is the trial day?"
+          },
+          "options": [
+            "Cuma",
+            "Cumartesi",
+            "Pazar"
+          ],
+          "answer": 1
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "listening",

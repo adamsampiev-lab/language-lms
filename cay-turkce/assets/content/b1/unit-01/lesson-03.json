@@ -481,17 +481,24 @@
       "items": [
         {
           "title": {
-            "tr": "Bir şirketin öyküsü"
+            "tr": "Nar Çay Bahçesi nasıl açıldı?"
           },
-          "audioFile": "media/b1-u01-l03-t1.mp3"
+          "audioFile": "media/b1-u01-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Yirmi yıl önce bir postanede çalışıyordum. Bir gün eve yürürken boş bir bahçe gördüm. Ortasında küçük bir nar ağacı vardı. O sırada yaşlı bir kadın ağacı suluyordu. Sohbet ederken bana bahçeyi kiraya vermek istediğini söyledi. O gece hiç uyuyamadım. Bir ay sonra işimi bıraktım ve üç masayla çay satmaya başladım."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "The story of a famous search engine company. Before listening, ask what the student already knows. After listening, retell the story together using -iyordu and -dı."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the story of a famous internet company and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -503,64 +510,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Şirketin hikâyesi nerede başladı?",
-            "en": "Where did the company's story begin?"
+            "tr": "Murat Bey önce nerede çalışıyordu?",
+            "en": "Where did Murat Bey work before?"
           },
           "options": [
-            "Bir üniversitede",
-            "Bir bankada",
-            "Bir kafede"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "İki öğrenci başta nasıl anlaşıyordu?",
-            "en": "How did the two students get on at first?"
-          },
-          "options": [
-            "Çok iyi",
-            "Pek iyi anlaşamıyorlardı",
-            "Hiç konuşmuyorlardı"
+            "Bankada",
+            "Postanede",
+            "Okulda"
           ],
           "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "1998'de nerede çalışıyorlardı?",
-            "en": "Where were they working in 1998?"
+            "tr": "Bahçenin ortasında ne vardı?",
+            "en": "What was in the middle of the garden?"
           },
           "options": [
-            "Bir arkadaşlarının garajında",
-            "Bir otelde",
-            "Okul kütüphanesinde"
+            "Nar ağacı",
+            "Havuz",
+            "Çeşme"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yaşlı kadın ne yapıyordu?",
+            "en": "What was the old woman doing?"
+          },
+          "options": [
+            "Ağacı suluyordu.",
+            "Kitap okuyordu.",
+            "Çay içiyordu."
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "1999'da şirkette sekiz kişi çalışıyordu.",
-            "en": "In 1999, eight people were working at the company."
+            "tr": "Murat Bey on masayla başladı.",
+            "en": "Murat Bey started with ten tables."
           },
-          "answer": true
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Hikâyenin mesajı ne?",
-            "en": "What is the message of the story?"
-          },
-          "options": [
-            "Vazgeçmemek",
-            "Erken kalkmak",
-            "Çok para harcamak"
-          ],
-          "answer": 0
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

@@ -599,17 +599,44 @@
       "items": [
         {
           "title": {
-            "tr": "Servis görevlisini beklerken"
+            "tr": "Müşteri hizmetleri"
           },
-          "audioFile": "media/b1-u04-l03-t1.mp3"
+          "audioFile": "media/b1-u04-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Müşteri hizmetlerine hoş geldiniz. Arıza kaydı için biri, sipariş takibi için ikiyi tuşlayın."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "İyi günler. Yeni aldığımız buzdolabı soğutmuyor."
+            },
+            {
+              "speaker": "emre",
+              "tr": "Fatura tarihiniz nedir?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Üç hafta önce aldık, garantisi devam ediyor."
+            },
+            {
+              "speaker": "emre",
+              "tr": "Yarın öğleden önce teknisyen gönderiyorum. Parçayı ücretsiz değiştirtiriz."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Yemekler bozulmadan gelsin lütfen."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A couple waiting for a fridge to be installed call the service line. Compare it with the Tom and Sofia dialogue: what is the same, what is different?"
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a couple calling a service line and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -621,56 +648,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Satıcıya göre servis görevlisi ne zaman gelecekti?",
-            "en": "According to the seller, when would the technician come?"
+            "tr": "Ne arızalı?",
+            "en": "What is faulty?"
           },
           "options": [
-            "Üç gün içinde",
-            "Bir hafta içinde",
-            "Hemen"
+            "Çamaşır makinesi",
+            "Buzdolabı",
+            "Fırın"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ne zaman alınmış?",
+            "en": "When was it bought?"
+          },
+          "options": [
+            "Üç hafta önce",
+            "Üç yıl önce",
+            "Dün"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Kadın kendisi açıp çalıştırırsa ne olur?",
-            "en": "What happens if the woman opens and switches it on herself?"
+            "tr": "Teknisyen ne zaman gelecek?",
+            "en": "When will the technician come?"
           },
           "options": [
-            "Garanti belgesi işe yaramaz",
-            "Buzdolabı bozulur",
-            "Para iade edilir"
+            "Bugün akşam",
+            "Yarın öğleden önce",
+            "Haftaya"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
-          "kind": "mcq",
-          "question": {
-            "tr": "Müşteri temsilcisinin adı ne?",
-            "en": "What is the customer representative's name?"
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Parça için ücret alınacak.",
+            "en": "The part will be charged."
           },
-          "options": [
-            "Esra",
-            "Asuman",
-            "Filiz"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Servis saat kaçta gelecek?",
-            "en": "What time will the service come?"
-          },
-          "options": [
-            "14.00",
-            "10.00",
-            "18.00"
-          ],
-          "answer": 0
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

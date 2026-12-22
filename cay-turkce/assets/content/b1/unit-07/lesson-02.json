@@ -504,17 +504,24 @@
       "items": [
         {
           "title": {
-            "tr": "Şeker gibi bir bayram"
+            "tr": "Bayram sabahı"
           },
-          "audioFile": "media/b1-u07-l02-t1.mp3"
+          "audioFile": "media/b1-u07-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "ayse",
+              "tr": "Çocukken bayram sabahlarında en sevdiğim şey yeni ayakkabılarımdı. Onları giydiğim an koşmak isterdim. Dedemin elini öptüğümüz oda hep kolonya kokardı. Anneannemin şekerleri sakladığı yeri herkes bilirdi ama kimse söylemezdi. Şimdi yaşadığım şehirde ailem yok. Yine de bayramda komşularıma baklava götürüyorum ve 'Bayramınız kutlu olsun' diyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A speaker remembers the Ramazan Bayramı of their childhood. Before listening, ask the student what they remember from the dialogue. After listening, list the bayram traditions in order (arife, morning, visits)."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to someone's memories of bayram and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -526,51 +533,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Bayramdan bir önceki güne ne denir?",
-            "en": "What is the day before the holiday called?"
+            "tr": "Çocukken en sevdiği şey neydi?",
+            "en": "What did she love most as a child?"
           },
           "options": [
-            "Arife günü",
-            "Pazar günü",
-            "Tatil günü"
+            "Yeni ayakkabıları",
+            "Harçlık",
+            "Tatil"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Müslümanlar bayrama kadar ne kadar oruç tutar?",
-            "en": "How long do Muslims fast before the holiday?"
+            "tr": "Oda ne kokardı?",
+            "en": "What did the room smell of?"
           },
           "options": [
-            "Bir ay",
-            "Bir hafta",
-            "Üç gün"
+            "Kahve",
+            "Kolonya",
+            "Çiçek"
           ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Çocuklara bayram için ne alınır?",
-            "en": "What is bought for children for the holiday?"
-          },
-          "options": [
-            "Bayramlık giysiler",
-            "Bisiklet",
-            "Kitap"
-          ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Bayramda küs insanlar barıştırılır.",
-            "en": "At bayram, people who aren't speaking are made to make up."
+            "tr": "Şekerlerin yerini kimse bilmezdi.",
+            "en": "Nobody knew where the sweets were."
           },
-          "answer": true
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Şimdi bayramda ne yapıyor?",
+            "en": "What does she do at bayram now?"
+          },
+          "options": [
+            "Komşulara baklava götürüyor.",
+            "Tatile gidiyor.",
+            "Çalışıyor."
+          ],
+          "answer": 0
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

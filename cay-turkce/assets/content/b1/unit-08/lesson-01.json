@@ -4,8 +4,8 @@
   "unit": 8,
   "lesson": 1,
   "title": {
-    "tr": "Seversin, kavuşamazsın",
-    "en": "You love, but you can't be together"
+    "tr": "Aşk hikâyeleri",
+    "en": "Love stories"
   },
   "grammarFocus": [
     "review: -(y)ken, -iyordu, -mış in stories",
@@ -456,17 +456,24 @@
       "items": [
         {
           "title": {
-            "tr": "Bir halk hikâyesi: Emrah ile Selvihan"
+            "tr": "Kuyu başındaki söz"
           },
-          "audioFile": "media/b1-u08-l01-t1.mp3"
+          "audioFile": "media/b1-u08-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Eski zamanlarda bir köyde Yusuf adında genç bir marangoz yaşarmış. Su almaya giderken Gülsüm'ü görmüş ve âşık olmuş. Gülsüm'ün babası 'Kendi elinle bir ev yapmadan olmaz' demiş. Yusuf üç yıl çalışmış. Ev biterken Gülsüm'ün ailesi başka bir şehre göç etmiş. Yusuf kapıyı yapmış, pencereleri takmış ve beklemiş. Bir bahar sabahı kuyunun başında yine karşılaşmışlar."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Another classic folk love story, set in eastern Anatolia. After listening, compare it with Kerem ile Aslı: how are the two stories similar? Does this one end differently?"
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to another Anatolian love story and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -478,51 +485,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Hikâye hangi kale kentinde başlıyor?",
-            "en": "In which castle town does the story begin?"
+            "tr": "Yusuf ne iş yaparmış?",
+            "en": "What was Yusuf's trade?"
           },
           "options": [
-            "Erciş",
-            "Bursa",
-            "Edirne"
+            "Marangoz",
+            "Çoban",
+            "Fırıncı"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Selvihan Şah'a ne şart koştu?",
-            "en": "What condition did Selvihan set for the Shah?"
+            "tr": "Gülsüm'ün babası ne istemiş?",
+            "en": "What did Gülsüm's father ask?"
           },
           "options": [
-            "Bir bağ yetiştirecek ve bağ üzüm verecek",
-            "Çok altın verecek",
-            "Bir kale yapacak"
+            "Bir ev yapmasını",
+            "Altın vermesini",
+            "Şehre gitmesini"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Emrah Selvihan'ı bulmak için kaç yıl yol aldı?",
-            "en": "How many years did Emrah travel to find Selvihan?"
+            "tr": "Kaç yıl çalışmış?",
+            "en": "How many years did he work?"
           },
           "options": [
-            "Yedi",
-            "İki",
-            "Yirmi"
+            "Bir",
+            "Üç",
+            "Yedi"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Şah onların birbirini sevdiğini anlayınca Selvihan'ı Emrah'a verdi.",
-            "en": "When the Shah understood that they loved each other, he gave Selvihan to Emrah."
+            "tr": "Sonunda tekrar karşılaşmışlar.",
+            "en": "In the end they met again."
           },
           "answer": true
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

@@ -4,8 +4,8 @@
   "unit": 3,
   "lesson": 3,
   "title": {
-    "tr": "Kitapların dünyası",
-    "en": "The world of books"
+    "tr": "Kütüphanede bir gün",
+    "en": "A day at the library"
   },
   "grammarFocus": [
     "conditionals review",
@@ -443,17 +443,44 @@
       "items": [
         {
           "title": {
-            "tr": "Dünyadaki ilginç kütüphaneler"
+            "tr": "Kütüphanede ilk gün"
           },
-          "audioFile": "media/b1-u03-l03-t1.mp3"
+          "audioFile": "media/b1-u03-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "zeynep",
+              "tr": "Üye olmak isterseniz kimliğiniz yeterli. Ücret ödemiyorsunuz."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Kaç kitap alabilirim?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Üç kitap, on beş gün için. Bitiremezseniz süreyi bir kez uzatabilirsiniz."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Gecikirse ne olur?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Para cezası yok, ama geciktiğiniz gün kadar kitap alamazsınız."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Keşke bu kütüphaneyi daha önce bilseydim. Bilseydim o kadar kitap satın almazdım."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Interesting libraries around the world: on a beach, on a bus, in a phone box, on mules. After listening, ask the student which library they would like to visit and why."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a text about unusual libraries around the world and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -465,51 +492,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Bulgaristan'daki kütüphane nerede?",
-            "en": "Where is the library in Bulgaria?"
+            "tr": "Üye olmak için ne gerekiyor?",
+            "en": "What do you need to join?"
           },
           "options": [
-            "Bir kumsalda",
-            "Bir dağda",
-            "Bir trende"
+            "Kimlik",
+            "Fotoğraf",
+            "Para"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Brezilyalı otobüs şoförü ne yaptı?",
-            "en": "What did the Brazilian bus driver do?"
+            "tr": "Kaç kitap alınabilir?",
+            "en": "How many books can you borrow?"
           },
           "options": [
-            "Otobüste kütüphane yarattı",
-            "Kitap yazdı",
-            "Kitapçı açtı"
+            "İki",
+            "Üç",
+            "Beş"
           ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Venezuela'da kitapları köy çocuklarına ne taşıyor?",
-            "en": "What carries books to village children in Venezuela?"
-          },
-          "options": [
-            "Katırlar",
-            "Kamyonlar",
-            "Bisikletler"
-          ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "İstanbul'da durak kütüphanesi projesinde yirmi bin kitap var.",
-            "en": "There are twenty thousand books in the bus stop library project in Istanbul."
+            "tr": "Geç getirince para cezası var.",
+            "en": "There is a fine for late books."
           },
-          "answer": true
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Sofia neye üzülüyor?",
+            "en": "What does Sofia regret?"
+          },
+          "options": [
+            "Kütüphaneyi daha önce bilmemesine",
+            "Kitabı kaybetmesine",
+            "Geç kalmasına"
+          ],
+          "answer": 0
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

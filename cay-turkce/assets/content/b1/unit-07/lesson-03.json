@@ -588,17 +588,48 @@
       "items": [
         {
           "title": {
-            "tr": "Dünyada doğum günü kutlamaları"
+            "tr": "Gizli plan"
           },
-          "audioFile": "media/b1-u07-l03-t1.mp3"
+          "audioFile": "media/b1-u07-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "elif",
+              "tr": "Cumartesi Murat Bey'in doğum günü. Hiçbir şey bilmeyecek."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Pastayı alacak olan kim?"
+            },
+            {
+              "speaker": "elif",
+              "tr": "Sofia. Ben süsleri asacağım."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Benim yapacağım şey ne?"
+            },
+            {
+              "speaker": "elif",
+              "tr": "Onu bahçeden uzak tutacaksın. Balık pazarına götür."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Ne zaman döneceğiz?"
+            },
+            {
+              "speaker": "elif",
+              "tr": "Saat beşte. Kapıdan gireceği an herkes 'İyi ki doğdun' diye bağıracak."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Birthday traditions in Türkiye and around the world. Ask the student which tradition is closest to their own and which surprised them."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to birthday traditions around the world and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -610,51 +641,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Türkiye'de doğum günü kutlanan çocuk ne yapar?",
-            "en": "In Türkiye, what does the birthday child do?"
+            "tr": "Parti ne zaman?",
+            "en": "When is the party?"
           },
           "options": [
-            "Pastanın üzerindeki mumları üfler",
-            "Dans etmez",
-            "Hediye verir"
+            "Cuma",
+            "Cumartesi",
+            "Pazar"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Japonya'da hangi yaşlardaki çocuklar için özel kutlama yapılır?",
-            "en": "In Japan, for children of which ages is a special celebration held?"
+            "tr": "Pastayı kim alacak?",
+            "en": "Who will get the cake?"
           },
           "options": [
-            "Üç, beş ve yedi",
-            "Bir ve iki",
-            "On ve on beş"
+            "Tom",
+            "Elif",
+            "Sofia"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Arjantin ve Meksika'da kızlar için kaç yaşında özel kutlama yapılır?",
-            "en": "At what age is a special celebration held for girls in Argentina and Mexico?"
+            "tr": "Tom Murat Bey'i nereye götürecek?",
+            "en": "Where will Tom take him?"
           },
           "options": [
-            "On beş",
-            "On sekiz",
-            "Yirmi bir"
+            "Balık pazarına",
+            "Sinemaya",
+            "Berbere"
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Bazı Avrupa ülkelerinde yirmi birinci yaş gününde pastanın üzerinde bir anahtar olur.",
-            "en": "In some European countries there is a key on the cake on the 21st birthday."
+            "tr": "Saat beşte dönecekler.",
+            "en": "They will return at five."
           },
           "answer": true
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

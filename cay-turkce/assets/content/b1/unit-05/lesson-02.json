@@ -582,17 +582,40 @@
       "items": [
         {
           "title": {
-            "tr": "Film festivali"
+            "tr": "Film gecesi hazırlığı"
           },
-          "audioFile": "media/b1-u05-l02-t1.mp3"
+          "audioFile": "media/b1-u05-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "ayse",
+              "tr": "Cuma akşamı bahçede film göstereceğiz. Neler yapmamız lazım?"
+            },
+            {
+              "speaker": "can",
+              "tr": "Önce belediyeden izin almamız gerekiyor. Ben yarın gidip soracağım."
+            },
+            {
+              "speaker": "ayse",
+              "tr": "Perde için beyaz bir çarşaf yeter mi?"
+            },
+            {
+              "speaker": "can",
+              "tr": "Yeter, ama rüzgâr varsa iyi bağlamak şart."
+            },
+            {
+              "speaker": "ayse",
+              "tr": "Ben de battaniye toplayacağım. Murat Bey mısır yapmak zorunda kalacak, çünkü söz verdi."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A husband calls his wife to invite her to a film at a festival. Compare the plan with Tom and Sofia's plan. What do both couples have to do before the film?"
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a phone call about a film festival and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -604,56 +627,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Turgut Bey Şeyma Hanım'ı nereye davet ediyor?",
-            "en": "Where does Turgut Bey invite Şeyma Hanım?"
+            "tr": "Film ne zaman?",
+            "en": "When is the film?"
           },
           "options": [
-            "Bir film festivaline",
-            "Bir konsere",
-            "Bir restorana"
+            "Cuma akşamı",
+            "Cumartesi",
+            "Pazar sabahı"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Şeyma Hanım hangi tür filmlerden hoşlanmıyor?",
-            "en": "What kind of films doesn't Şeyma Hanım like?"
+            "tr": "Önce ne yapmaları gerekiyor?",
+            "en": "What must they do first?"
           },
           "options": [
-            "Bilim kurgu",
-            "Dram",
-            "Belgesel"
+            "İzin almaları",
+            "Bilet satmaları",
+            "Sandalye almaları"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Çocukları nereye bırakacaklar?",
-            "en": "Where will they leave the children?"
+            "tr": "Perde ne olacak?",
+            "en": "What will the screen be?"
           },
           "options": [
-            "Şeyma Hanım'ın annesine",
-            "Okula",
-            "Komşuya"
+            "Beyaz çarşaf",
+            "Duvar",
+            "Karton"
           ],
           "answer": 0
         },
         {
-          "kind": "mcq",
-          "question": {
-            "tr": "Biletler saat kaç için?",
-            "en": "What time are the tickets for?"
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Mısırı Murat Bey yapacak.",
+            "en": "Murat Bey will make the popcorn."
           },
-          "options": [
-            "Yedi",
-            "Sekiz",
-            "Dokuz"
-          ],
-          "answer": 0
+          "answer": true
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
