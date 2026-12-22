@@ -78,7 +78,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,7 +87,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1757,23 +1760,11 @@ abstract class AppLocalizations {
   /// **'{days, plural, =1{1 day left} other{{days} days left}}'**
   String daysLeftShort(int days);
 
-  /// No description provided for @startLiveClass.
-  ///
-  /// In en, this message translates to:
-  /// **'Start live class'**
-  String get startLiveClass;
-
   /// No description provided for @liveHostHelp.
   ///
   /// In en, this message translates to:
   /// **'Students enter this code to follow your screen. When you move to another section or lesson, they move too.'**
   String get liveHostHelp;
-
-  /// No description provided for @endLiveClass.
-  ///
-  /// In en, this message translates to:
-  /// **'End class'**
-  String get endLiveClass;
 
   /// No description provided for @joinWithCode.
   ///
@@ -2069,59 +2060,11 @@ abstract class AppLocalizations {
   /// **'My level: {level}'**
   String myLevelIs(String level);
 
-  /// No description provided for @meetingLink.
-  ///
-  /// In en, this message translates to:
-  /// **'Video call link (Zoom or Google Meet)'**
-  String get meetingLink;
-
-  /// No description provided for @meetingLinkHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste your Zoom or Meet link'**
-  String get meetingLinkHint;
-
-  /// No description provided for @meetingNewMeet.
-  ///
-  /// In en, this message translates to:
-  /// **'New Google Meet'**
-  String get meetingNewMeet;
-
-  /// No description provided for @meetingNewZoom.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Zoom'**
-  String get meetingNewZoom;
-
-  /// No description provided for @meetingRemember.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved on this device and shared with students who join.'**
-  String get meetingRemember;
-
-  /// No description provided for @meetingOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'You can start without a link and teach the screen only.'**
-  String get meetingOptional;
-
-  /// No description provided for @startAndOpenCall.
-  ///
-  /// In en, this message translates to:
-  /// **'Start class'**
-  String get startAndOpenCall;
-
   /// No description provided for @openCall.
   ///
   /// In en, this message translates to:
   /// **'Open call'**
   String get openCall;
-
-  /// No description provided for @joinVideoCall.
-  ///
-  /// In en, this message translates to:
-  /// **'Join video call'**
-  String get joinVideoCall;
 
   /// No description provided for @meetingInvalid.
   ///
@@ -2482,6 +2425,798 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The word was: {word}'**
   String dictationAnswer(String word);
+
+  /// No description provided for @startLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Start lesson'**
+  String get startLesson;
+
+  /// No description provided for @startWithoutCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Start without a video call'**
+  String get startWithoutCall;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @startLessonFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'The first time we ask for your video room. After that it is one tap.'**
+  String get startLessonFirst;
+
+  /// No description provided for @startLessonRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens your {name} room and starts the live lesson.'**
+  String startLessonRoom(String name);
+
+  /// No description provided for @liveForWhom.
+  ///
+  /// In en, this message translates to:
+  /// **'For whom:'**
+  String get liveForWhom;
+
+  /// No description provided for @liveForCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with the code'**
+  String get liveForCode;
+
+  /// No description provided for @liveForGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {name}'**
+  String liveForGroup(String name);
+
+  /// No description provided for @liveShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join my live lesson. Code: {code}'**
+  String liveShareText(String code);
+
+  /// No description provided for @roomStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you hold video calls?'**
+  String get roomStep1;
+
+  /// No description provided for @roomStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your video room'**
+  String get roomStep2;
+
+  /// No description provided for @roomOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Another service'**
+  String get roomOther;
+
+  /// No description provided for @roomPasteHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a room or open yours, copy its invitation link and paste it here.'**
+  String get roomPasteHelp;
+
+  /// No description provided for @roomJitsiHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'We made a room for you. You can use it as it is.'**
+  String get roomJitsiHelp;
+
+  /// No description provided for @roomCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a room in {name}'**
+  String roomCreate(String name);
+
+  /// No description provided for @roomLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Room link'**
+  String get roomLink;
+
+  /// No description provided for @roomRemember.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember as my permanent room'**
+  String get roomRemember;
+
+  /// No description provided for @joinCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the call'**
+  String get joinCall;
+
+  /// No description provided for @liveSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound here too'**
+  String get liveSound;
+
+  /// No description provided for @liveSoundHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Recordings play on the student\'s device. Turn this on to hear them here too.'**
+  String get liveSoundHelp;
+
+  /// No description provided for @liveInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Code and link'**
+  String get liveInvite;
+
+  /// No description provided for @liveTapToListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tutor pressed play. Tap ▶ to listen.'**
+  String get liveTapToListen;
+
+  /// No description provided for @hostingGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'You are teaching the group {name}'**
+  String hostingGroup(String name);
+
+  /// No description provided for @followingGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson of the group {name}'**
+  String followingGroup(String name);
+
+  /// No description provided for @groupLessonStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'The lesson of the group {name} has started'**
+  String groupLessonStarted(String name);
+
+  /// No description provided for @endClass.
+  ///
+  /// In en, this message translates to:
+  /// **'End lesson'**
+  String get endClass;
+
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @board.
+  ///
+  /// In en, this message translates to:
+  /// **'Whiteboard'**
+  String get board;
+
+  /// No description provided for @boardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw and type during the lesson, then save or share the picture.'**
+  String get boardSub;
+
+  /// No description provided for @boardFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free page'**
+  String get boardFree;
+
+  /// No description provided for @boardPen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pen'**
+  String get boardPen;
+
+  /// No description provided for @boardText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get boardText;
+
+  /// No description provided for @boardEraser.
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get boardEraser;
+
+  /// No description provided for @boardSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size {n}'**
+  String boardSize(int n);
+
+  /// No description provided for @boardColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get boardColor;
+
+  /// No description provided for @boardUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get boardUndo;
+
+  /// No description provided for @boardRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get boardRedo;
+
+  /// No description provided for @boardClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the page'**
+  String get boardClear;
+
+  /// No description provided for @boardPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain, lines or grid'**
+  String get boardPaper;
+
+  /// No description provided for @boardBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Light or dark page'**
+  String get boardBackground;
+
+  /// No description provided for @boardShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as a picture'**
+  String get boardShare;
+
+  /// No description provided for @boardSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device'**
+  String get boardSaved;
+
+  /// No description provided for @boardSavedList.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved boards'**
+  String get boardSavedList;
+
+  /// No description provided for @boardNoneSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet.'**
+  String get boardNoneSaved;
+
+  /// No description provided for @boardTypeHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Type here'**
+  String get boardTypeHere;
+
+  /// No description provided for @homework.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework'**
+  String get homework;
+
+  /// No description provided for @homeworkNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get homeworkNote;
+
+  /// No description provided for @homeworkAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your written answer'**
+  String get homeworkAnswer;
+
+  /// No description provided for @homeworkSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to my tutor'**
+  String get homeworkSend;
+
+  /// No description provided for @homeworkOtherWays.
+  ///
+  /// In en, this message translates to:
+  /// **'Other ways'**
+  String get homeworkOtherWays;
+
+  /// No description provided for @homeworkEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick a task or write an answer first.'**
+  String get homeworkEmpty;
+
+  /// No description provided for @homeworkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to your tutor'**
+  String get homeworkSent;
+
+  /// No description provided for @homeworkSentOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {date}'**
+  String homeworkSentOn(String date);
+
+  /// No description provided for @homeworkSendAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Do it again'**
+  String get homeworkSendAgain;
+
+  /// No description provided for @homeworkNoTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'To send homework inside the app, enter your tutor\'s code in Account.'**
+  String get homeworkNoTutor;
+
+  /// No description provided for @workWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your tutor'**
+  String get workWaiting;
+
+  /// No description provided for @workChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked'**
+  String get workChecked;
+
+  /// No description provided for @workCheckedGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked · grade {grade}'**
+  String workCheckedGrade(String grade);
+
+  /// No description provided for @tutorComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor\'s comment'**
+  String get tutorComment;
+
+  /// No description provided for @grade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get grade;
+
+  /// No description provided for @workCheckedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: marked as checked'**
+  String workCheckedToast(String name);
+
+  /// No description provided for @assignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this homework'**
+  String get assignTitle;
+
+  /// No description provided for @assignNoStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no students yet. Send them your invitation from the Students page.'**
+  String get assignNoStudents;
+
+  /// No description provided for @assignNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Message to the student (optional)'**
+  String get assignNote;
+
+  /// No description provided for @assignDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get assignDue;
+
+  /// No description provided for @assign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get assign;
+
+  /// No description provided for @assignTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Assign to 1 student} other{Assign to {count} students}}'**
+  String assignTo(int count);
+
+  /// No description provided for @assignDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Assigned to 1 student} other{Assigned to {count} students}}'**
+  String assignDone(int count);
+
+  /// No description provided for @dueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String dueOn(String date);
+
+  /// No description provided for @inbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get inbox;
+
+  /// No description provided for @inboxSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework your students sent'**
+  String get inboxSub;
+
+  /// No description provided for @inboxNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get inboxNew;
+
+  /// No description provided for @inboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to check right now.'**
+  String get inboxEmpty;
+
+  /// No description provided for @inboxNoneChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'No checked homework yet.'**
+  String get inboxNoneChecked;
+
+  /// No description provided for @myTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'My tasks'**
+  String get myTasks;
+
+  /// No description provided for @myTasksSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework from your tutor, grades and comments'**
+  String get myTasksSub;
+
+  /// No description provided for @tasksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet.'**
+  String get tasksEmpty;
+
+  /// No description provided for @sentByMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent by me'**
+  String get sentByMe;
+
+  /// No description provided for @doTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Do the homework'**
+  String get doTask;
+
+  /// No description provided for @tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasks;
+
+  /// No description provided for @tasksNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet.'**
+  String get tasksNone;
+
+  /// No description provided for @studentProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get studentProgress;
+
+  /// No description provided for @progressNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing finished yet.'**
+  String get progressNone;
+
+  /// No description provided for @progressLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{sections, plural, =1{1 section done} other{{sections} sections done}} in {lessons, plural, =1{1 lesson} other{{lessons} lessons}}'**
+  String progressLine(int sections, int lessons);
+
+  /// No description provided for @progressLast.
+  ///
+  /// In en, this message translates to:
+  /// **'last opened: {lesson}'**
+  String progressLast(String lesson);
+
+  /// No description provided for @inviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invites you to study Turkish'**
+  String inviteTitle(String name);
+
+  /// No description provided for @inviteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'After you enrol, {app} shows your tutor your progress and the homework you send.'**
+  String inviteBody(String app);
+
+  /// No description provided for @inviteDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You are enrolled with {name}'**
+  String inviteDone(String name);
+
+  /// No description provided for @inviteDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send homework to your tutor and join live lessons.'**
+  String get inviteDoneBody;
+
+  /// No description provided for @inviteNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no invitation with this code.'**
+  String get inviteNotFound;
+
+  /// No description provided for @inviteIsTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed in as a tutor. Students open this link to enrol.'**
+  String get inviteIsTutor;
+
+  /// No description provided for @inviteSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a tutor. Enrolling here changes your tutor.'**
+  String get inviteSwitch;
+
+  /// No description provided for @enrolWithTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrol'**
+  String get enrolWithTutor;
+
+  /// No description provided for @tutorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor\'s code'**
+  String get tutorCode;
+
+  /// No description provided for @myTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'My tutor'**
+  String get myTutor;
+
+  /// No description provided for @haveTutorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a tutor: enter the code they sent you.'**
+  String get haveTutorHelp;
+
+  /// No description provided for @haveTutorNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tutor: {name}'**
+  String haveTutorNow(String name);
+
+  /// No description provided for @otherTutorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter another code (a group or another tutor)'**
+  String get otherTutorCode;
+
+  /// No description provided for @iAmTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m a tutor'**
+  String get iAmTutor;
+
+  /// No description provided for @tutorRequestHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you teach Turkish? Ask for a tutor account.'**
+  String get tutorRequestHelp;
+
+  /// No description provided for @tutorRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request for a tutor account is waiting for an answer.'**
+  String get tutorRequestSent;
+
+  /// No description provided for @cancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get cancelRequest;
+
+  /// No description provided for @signUpAsTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m a tutor and want to teach here'**
+  String get signUpAsTutor;
+
+  /// No description provided for @myInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your students'**
+  String get myInvite;
+
+  /// No description provided for @myInviteHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever opens this link and enrols becomes your student.'**
+  String get myInviteHelp;
+
+  /// No description provided for @inviteShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invites you to study Turkish. Code: {code}'**
+  String inviteShareText(String name, String code);
+
+  /// No description provided for @inviteShareGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invites you to the group {group}. Code: {code}'**
+  String inviteShareGroup(String name, String group, String code);
+
+  /// No description provided for @myContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'How students can reach me'**
+  String get myContacts;
+
+  /// No description provided for @myContactsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your students\' homework opens in this chat when they choose Telegram or WhatsApp.'**
+  String get myContactsHelp;
+
+  /// No description provided for @groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get groups;
+
+  /// No description provided for @newGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get newGroup;
+
+  /// No description provided for @groupName.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get groupName;
+
+  /// No description provided for @groupsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups yet. A group gets its own invitation, homework and live lessons.'**
+  String get groupsEmpty;
+
+  /// No description provided for @groupInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Group invitation'**
+  String get groupInvite;
+
+  /// No description provided for @groupInviteHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever enrols with it becomes your student and joins the group.'**
+  String get groupInviteHelp;
+
+  /// No description provided for @members.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get members;
+
+  /// No description provided for @membersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{{count} students}}'**
+  String membersCount(int count);
+
+  /// No description provided for @renameGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get renameGroup;
+
+  /// No description provided for @deleteGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete group'**
+  String get deleteGroup;
+
+  /// No description provided for @deleteGroupConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the group {name}? The students stay with you.'**
+  String deleteGroupConfirm(String name);
+
+  /// No description provided for @filterRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get filterRequests;
+
+  /// No description provided for @requestsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests.'**
+  String get requestsEmpty;
+
+  /// No description provided for @requestsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 tutor request is waiting} other{{count} tutor requests are waiting}}'**
+  String requestsWaiting(int count);
+
+  /// No description provided for @studentsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations, groups, progress and access'**
+  String get studentsSub;
+
+  /// No description provided for @wantsToTeach.
+  ///
+  /// In en, this message translates to:
+  /// **'Wants to be a tutor'**
+  String get wantsToTeach;
+
+  /// No description provided for @requestDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Request declined'**
+  String get requestDeclined;
+
+  /// No description provided for @decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get decline;
+
+  /// No description provided for @studentsTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutor'**
+  String get studentsTutor;
+
+  /// No description provided for @noTutor.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get noTutor;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
 }
 
 class _AppLocalizationsDelegate

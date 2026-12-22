@@ -28,6 +28,7 @@ import '../widgets/access_gate.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/common.dart';
 import '../widgets/letter_text_field.dart';
+import '../widgets/live_sync.dart';
 import 'grammar_screen.dart';
 
 /// One practice sentence with one gap.
@@ -80,8 +81,8 @@ class _Q {
 }
 
 /// Builds one round: easy questions first.
-List<_Q> _buildRound(List<PracticeItem> pool, Random rng, {int size = 10}) {
-  final items = [...pool]..shuffle(rng);
+/// [items] come in the order they should be picked.
+List<_Q> _buildRound(List<PracticeItem> items, {int size = 10}) {
   final n = min(size, items.length);
   var needOrder = (n * .3).round(), needType = (n * .3).round();
   var needPick = n - needOrder - needType;
@@ -201,8 +202,8 @@ class _PracticeRun extends StatefulWidget {
   State<_PracticeRun> createState() => _PracticeRunState();
 }
 
-class _PracticeRunState extends State<_PracticeRun> {
-  final _rng = Random();
+class _PracticeRunState extends State<_PracticeRun> with LiveSync<_PracticeRun> {
+  int _round = 0;
   late List<_Q> _queue;
   int _n = 0, _score = 0, _firstTotal = 0;
   final List<_Q> _missed = [];
@@ -220,7 +221,62 @@ class _PracticeRunState extends State<_PracticeRun> {
   @override
   void initState() {
     super.initState();
-    _restart();
+    _restart(0);
+    onLive('typed', (v) => showLiveText(_ctrl, v));
+    onLive('state', _takeState);
+  }
+
+  /// Live lesson: the whole state travels after each step.
+  void _share() {
+    cancelLiveTyping();
+    sendLive('state', {
+      'round': _round,
+      'n': _n,
+      'score': _score,
+      'missed': [for (final q in _missed) _queue.indexOf(q)],
+      'retried': _retried,
+      'right': _right,
+      'almost': _almost,
+      'picked': _picked,
+      'tapped': _tapped,
+      'text': _ctrl.text,
+    });
+  }
+
+  void _takeState(dynamic v) {
+    final m = v as Map;
+    if (m['round'] != _round) _restart(m['round'] as int);
+    _missed
+      ..clear()
+      ..addAll([for (final i in m['missed'] as List) _queue[i as int]]);
+    if (m['retried'] == true) _retry();
+    if (m['n'] != _n) {
+      _n = m['n'] as int;
+      _prepare();
+    }
+    _score = m['score'] as int;
+    _right = m['right'] as bool?;
+    _almost = m['almost'] == true;
+    _picked = m['picked'] as String?;
+    _tapped
+      ..clear()
+      ..addAll((m['tapped'] as List).cast<int>());
+    showLiveText(_ctrl, m['text']);
+    if (_n >= _queue.length) _save();
+  }
+
+  /// Missed questions come once more at the end.
+  void _retry() {
+    if (_retried) return;
+    _retried = true;
+    _queue.addAll([for (final m in _missed) _Q(m.item, m.kind, retry: true)]);
+  }
+
+  void _save() {
+    // After the frame: this may run while the screen is being built.
+    final state = context.read<AppState>();
+    final percent = (_score * 100 / max(1, _firstTotal)).round();
+    WidgetsBinding.instance.addPostFrameCallback((_) => state.savePractice(widget.saveKey, percent));
   }
 
   @override
@@ -229,8 +285,9 @@ class _PracticeRunState extends State<_PracticeRun> {
     super.dispose();
   }
 
-  void _restart() {
-    _queue = _buildRound(widget.pool, _rng);
+  void _restart(int round) {
+    _round = round;
+    _queue = _buildRound(mix(widget.pool, round));
     _firstTotal = _queue.length;
     _n = 0;
     _score = 0;
@@ -247,8 +304,8 @@ class _PracticeRunState extends State<_PracticeRun> {
     _tapped.clear();
     if (_n >= _queue.length) return;
     final q = _queue[_n];
-    _options = [q.item.answer, ...q.item.wrong]..shuffle(_rng);
-    _tiles = [...?q.item.orderWords]..shuffle(_rng);
+    _options = mix([q.item.answer, ...q.item.wrong], '$_round o$_n');
+    _tiles = mix([...?q.item.orderWords], '$_round t$_n');
     // Don't start with the tiles already in order.
     if (_tiles.length > 2 && _tiles.join(' ') == q.item.orderWords!.join(' ')) {
       _tiles = [..._tiles.skip(1), _tiles.first];
@@ -268,20 +325,17 @@ class _PracticeRunState extends State<_PracticeRun> {
         }
       }
     });
+    _share();
   }
 
   void _next() {
     setState(() {
       _n++;
-      if (_n >= _queue.length && !_retried && _missed.isNotEmpty) {
-        _retried = true;
-        _queue.addAll([for (final m in _missed) _Q(m.item, m.kind, retry: true)]);
-      }
-      if (_n >= _queue.length) {
-        context.read<AppState>().savePractice(widget.saveKey, (_score * 100 / max(1, _firstTotal)).round());
-      }
+      if (_n >= _queue.length && _missed.isNotEmpty) _retry();
+      if (_n >= _queue.length) _save();
       _prepare();
     });
+    _share();
   }
 
   String _norm(String s) => lowerFor(s, 'tr').replaceAll(RegExp(r'''[.,!?;:'’"“”…–-]'''), ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
@@ -389,7 +443,7 @@ class _PracticeRunState extends State<_PracticeRun> {
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                 side: BorderSide(color: color, width: done && (isAnswer || o == _picked) ? 2 : 1),
                 foregroundColor: c.ink,
-                textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+                textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 17, fontWeight: FontWeight.w600),
               ),
               onPressed: done
                   ? null
@@ -425,6 +479,7 @@ class _PracticeRunState extends State<_PracticeRun> {
             autofocus: true,
             enabled: _right == null,
             hintText: l.practiceTypeHint,
+            onChanged: (_) => sendLiveTyping('typed', () => _ctrl.text),
             onSubmitted: (_) => check(),
           ),
         ),
@@ -450,7 +505,12 @@ class _PracticeRunState extends State<_PracticeRun> {
           for (var k = 0; k < _tapped.length; k++)
             ActionChip(
               label: Text(built[k], style: const TextStyle(fontSize: 16)),
-              onPressed: _right != null ? null : () => setState(() => _tapped.removeAt(k)),
+              onPressed: _right != null
+                  ? null
+                  : () {
+                      setState(() => _tapped.removeAt(k));
+                      _share();
+                    },
             ),
         ]),
       ),
@@ -460,7 +520,12 @@ class _PracticeRunState extends State<_PracticeRun> {
           if (!_tapped.contains(i))
             ActionChip(
               label: Text(_tiles[i], style: const TextStyle(fontSize: 16)),
-              onPressed: _right != null ? null : () => setState(() => _tapped.add(i)),
+              onPressed: _right != null
+                  ? null
+                  : () {
+                      setState(() => _tapped.add(i));
+                      _share();
+                    },
             ),
       ]),
       if (_right == null) ...[
@@ -524,7 +589,10 @@ class _PracticeRunState extends State<_PracticeRun> {
         const SizedBox(height: 20),
         Wrap(alignment: WrapAlignment.center, spacing: 10, runSpacing: 10, children: [
           FilledButton.icon(
-            onPressed: () => setState(_restart),
+            onPressed: () {
+              setState(() => _restart(_round + 1));
+              _share();
+            },
             icon: const Icon(Icons.refresh, size: 18),
             label: Text(l.practiceAgain),
           ),

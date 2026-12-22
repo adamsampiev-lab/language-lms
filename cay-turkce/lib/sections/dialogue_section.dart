@@ -12,7 +12,8 @@ import '../screens/unit_screen.dart' show SpeakerAvatar;
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/localized.dart';
-import 'basic_sections.dart' show AudioPlayerTile, isUsableUrl;
+import '../widgets/live_sync.dart';
+import 'basic_sections.dart' show AudioPlayerTile, PlayButton, isUsableUrl;
 
 class DialogueSection extends StatefulWidget {
   final Section section;
@@ -21,10 +22,33 @@ class DialogueSection extends StatefulWidget {
   State<DialogueSection> createState() => _DialogueSectionState();
 }
 
-class _DialogueSectionState extends State<DialogueSection> {
+class _DialogueSectionState extends State<DialogueSection> with LiveSync<DialogueSection> {
   String? _role; // null = everyone
   bool _allTranslations = false;
   final Set<int> _open = {};
+
+  @override
+  void initState() {
+    super.initState();
+    onLive('role', (v) => _role = v as String?);
+    onLive('all', (v) => _showAll(v == true));
+    onLive('line', (v) => (v as List)[1] == true ? _open.add(v[0] as int) : _open.remove(v[0]));
+  }
+
+  void _setRole(String? role) {
+    setState(() => _role = role);
+    sendLive('role', role);
+  }
+
+  void _showAll(bool on) {
+    _allTranslations = on;
+    _open.clear();
+  }
+
+  void _toggleLine(int i) {
+    setState(() => _open.contains(i) ? _open.remove(i) : _open.add(i));
+    sendLive('line', [i, _open.contains(i)]);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,16 +82,16 @@ class _DialogueSectionState extends State<DialogueSection> {
       ],
       Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
         Text(l.readAs, style: TextStyle(color: c.muted)),
-        _chip(l.everyone, _role == null, () => setState(() => _role = null)),
-        for (final s in speakers) _chip(nameOf(s), _role == s, () => setState(() => _role = s)),
+        _chip(l.everyone, _role == null, () => _setRole(null)),
+        for (final s in speakers) _chip(nameOf(s), _role == s, () => _setRole(s)),
         const SizedBox(width: 8),
         TextButton.icon(
           icon: Icon(_allTranslations ? Icons.visibility_off_outlined : Icons.translate, size: 18),
           label: Text(_allTranslations ? l.hideTranslation : l.showTranslation),
-          onPressed: () => setState(() {
-            _allTranslations = !_allTranslations;
-            _open.clear();
-          }),
+          onPressed: () {
+            setState(() => _showAll(!_allTranslations));
+            sendLive('all', _allTranslations);
+          },
         ),
       ]),
       const SizedBox(height: 14),
@@ -81,6 +105,7 @@ class _DialogueSectionState extends State<DialogueSection> {
           translation: tx(lines[i][meaningLang] ?? lines[i]['en'], meaningLang),
           right: lines[i]['speaker'] == rightSpeaker,
           mine: _role != null && lines[i]['speaker'] == _role,
+          audio: (lines[i]['audioUrl'] ?? '') as String,
         ),
     ]);
   }
@@ -109,12 +134,13 @@ class _DialogueSectionState extends State<DialogueSection> {
       required String text,
       required String translation,
       required bool right,
-      required bool mine}) {
+      required bool mine,
+      required String audio}) {
     final c = context.c;
     final showT = _allTranslations || _open.contains(index);
     final bubble = Flexible(
       child: GestureDetector(
-        onTap: () => setState(() => _open.contains(index) ? _open.remove(index) : _open.add(index)),
+        onTap: () => _toggleLine(index),
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 10),
           padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
@@ -126,7 +152,10 @@ class _DialogueSectionState extends State<DialogueSection> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(name, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.muted)),
             const SizedBox(height: 2),
-            Text(text, style: const TextStyle(fontSize: 17)),
+            Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Flexible(child: Text(text, style: const TextStyle(fontSize: 17))),
+              if (isUsableUrl(audio)) PlayButton(url: audio, id: 'line$index'),
+            ]),
             if (showT && translation.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(translation, style: TextStyle(color: c.muted, fontSize: 14)),

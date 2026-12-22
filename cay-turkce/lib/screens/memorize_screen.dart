@@ -5,6 +5,9 @@
 //  * Write it     – type the answer; forgiving about capitals, punctuation
 //                   and brackets, "almost" when only special letters differ.
 // One direction switch for all three: target → meaning or meaning → target.
+//
+// In a live lesson the cards and "write it" are the same on both screens.
+// The speed game is not shared: it has its own clock and random words.
 
 import 'dart:async';
 import 'dart:math';
@@ -25,6 +28,7 @@ import '../widgets/access_gate.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/common.dart';
 import '../widgets/letter_text_field.dart';
+import '../widgets/live_sync.dart';
 
 enum _Game { cards, speed, write }
 
@@ -45,7 +49,7 @@ class MemorizeScreen extends StatefulWidget {
   State<MemorizeScreen> createState() => _MemorizeScreenState();
 }
 
-class _MemorizeScreenState extends State<MemorizeScreen> {
+class _MemorizeScreenState extends State<MemorizeScreen> with LiveSync<MemorizeScreen> {
   Lesson? _lesson;
   _Game _game = _Game.cards;
   bool _targetFirst = true; // true: Türkçe → English
@@ -57,6 +61,21 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
     context.read<ContentRepository>().lesson(widget.lessonId).then((l) {
       if (mounted) setState(() => _lesson = l);
     });
+    onLive('game', (v) {
+      _game = _Game.values.byName((v as List)[0] as String);
+      _targetFirst = v[1] == true;
+      _round = v[2] as int;
+    });
+  }
+
+  /// Opens a game (or turns the direction round) here and on the other side.
+  void _open(_Game game, bool targetFirst) {
+    setState(() {
+      _game = game;
+      _targetFirst = targetFirst;
+      _round++;
+    });
+    sendLive('game', [game.name, targetFirst, _round]);
   }
 
   @override
@@ -89,10 +108,7 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
       return Panel(
         borderColor: selected ? context.c.accent : null,
         padding: EdgeInsets.all(phone ? 12 : 16),
-        onTap: () => setState(() {
-          _game = g;
-          _round++;
-        }),
+        onTap: () => _open(g, _targetFirst),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Container(
             padding: const EdgeInsets.all(6),
@@ -141,10 +157,7 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
             PillToggle<bool>(
               options: [(true, '$targetName → $meaningName'), (false, '$meaningName → $targetName')],
               value: _targetFirst,
-              onChanged: (v) => setState(() {
-                _targetFirst = v;
-                _round++;
-              }),
+              onChanged: (v) => _open(_game, v),
             ),
           ]),
           const SizedBox(height: 16),
@@ -153,9 +166,17 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
             child: cards.isEmpty
                 ? Text(l.noLessonsYet)
                 : switch (_game) {
-                    _Game.cards => _CardsGame(key: ValueKey('c$_round'), cards: cards, frontLabel: _targetFirst ? targetName : meaningName),
+                    _Game.cards => LiveScope(
+                        key: ValueKey('c$_round'),
+                        id: 'words/${lesson.id}/cards$_round',
+                        child: _CardsGame(cards: cards, frontLabel: _targetFirst ? targetName : meaningName),
+                      ),
                     _Game.speed => _SpeedGame(key: ValueKey('s$_round'), cards: cards),
-                    _Game.write => _WriteGame(key: ValueKey('w$_round'), cards: cards, typeInTarget: !_targetFirst),
+                    _Game.write => LiveScope(
+                        key: ValueKey('w$_round'),
+                        id: 'words/${lesson.id}/write$_round',
+                        child: _WriteGame(cards: cards, typeInTarget: !_targetFirst),
+                      ),
                   },
           ),
         ]),
@@ -168,21 +189,36 @@ class _MemorizeScreenState extends State<MemorizeScreen> {
 class _CardsGame extends StatefulWidget {
   final List<_Card> cards;
   final String frontLabel;
-  const _CardsGame({super.key, required this.cards, required this.frontLabel});
+  const _CardsGame({required this.cards, required this.frontLabel});
   @override
   State<_CardsGame> createState() => _CardsGameState();
 }
 
-class _CardsGameState extends State<_CardsGame> {
+class _CardsGameState extends State<_CardsGame> with LiveSync<_CardsGame> {
   late List<_Card> _deck = List.of(widget.cards);
   int _i = 0;
+  int _shuffles = 0;
   bool _flipped = false;
 
-  void _go(int d) => setState(() {
-        _i = (_i + d) % _deck.length;
-        if (_i < 0) _i += _deck.length;
-        _flipped = false;
-      });
+  @override
+  void initState() {
+    super.initState();
+    onLive('card', (v) => _show((v as List)[0] as int, v[1] == true, v[2] as int));
+  }
+
+  void _show(int i, bool flipped, int shuffles) {
+    if (shuffles != _shuffles) _deck = mix(widget.cards, shuffles);
+    _shuffles = shuffles;
+    _i = i % _deck.length;
+    _flipped = flipped;
+  }
+
+  void _set(int i, bool flipped, [int? shuffles]) {
+    setState(() => _show(i, flipped, shuffles ?? _shuffles));
+    sendLive('card', [_i, _flipped, _shuffles]);
+  }
+
+  void _go(int d) => _set((_i + d + _deck.length) % _deck.length, false);
 
   @override
   Widget build(BuildContext context) {
@@ -191,7 +227,7 @@ class _CardsGameState extends State<_CardsGame> {
     final card = _deck[_i];
     return Column(children: [
       GestureDetector(
-        onTap: () => setState(() => _flipped = !_flipped),
+        onTap: () => _set(_i, !_flipped),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 220),
           transitionBuilder: (child, a) => ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(a), child: FadeTransition(opacity: a, child: child)),
@@ -230,11 +266,7 @@ class _CardsGameState extends State<_CardsGame> {
         TextButton.icon(
           icon: const Icon(Icons.shuffle, size: 18),
           label: Text(l.shuffle),
-          onPressed: () => setState(() {
-            _deck = List.of(widget.cards)..shuffle();
-            _i = 0;
-            _flipped = false;
-          }),
+          onPressed: () => _set(0, false, _shuffles + 1),
         ),
       ]),
     ]);
@@ -388,12 +420,12 @@ class _SpeedGameState extends State<_SpeedGame> with SingleTickerProviderStateMi
 class _WriteGame extends StatefulWidget {
   final List<_Card> cards;
   final bool typeInTarget; // show special-letter buttons
-  const _WriteGame({super.key, required this.cards, required this.typeInTarget});
+  const _WriteGame({required this.cards, required this.typeInTarget});
   @override
   State<_WriteGame> createState() => _WriteGameState();
 }
 
-class _WriteGameState extends State<_WriteGame> {
+class _WriteGameState extends State<_WriteGame> with LiveSync<_WriteGame> {
   final _ctrl = TextEditingController();
   late List<int> _queue;
   int _n = 0, _score = 0;
@@ -410,14 +442,50 @@ class _WriteGameState extends State<_WriteGame> {
         if (mounted && _finishedWord) _nextFocus.requestFocus();
       });
 
+  /// Which run this is; the word order of a live lesson depends on it.
+  int _run = 0;
+
   @override
   void initState() {
     super.initState();
-    _restart();
+    _restart(0);
+    onLive('typed', (v) => showLiveText(_ctrl, v));
+    onLive('state', _takeState);
   }
 
-  void _restart() {
-    _queue = List.generate(widget.cards.length, (i) => i)..shuffle();
+  /// The whole state travels after each step, so the screens can't drift.
+  void _share() {
+    cancelLiveTyping();
+    sendLive('state', {
+      'run': _run,
+      'n': _n,
+      'score': _score,
+      'missed': _missed,
+      'result': _result?.name,
+      'tried': _triedWrong,
+      'shown': _shown,
+      'text': _ctrl.text,
+    });
+  }
+
+  void _takeState(dynamic v) {
+    final m = v as Map;
+    if (m['run'] != _run) _restart(m['run'] as int);
+    if (m['n'] != _n) _resetWord();
+    _n = m['n'] as int;
+    _score = m['score'] as int;
+    _missed
+      ..clear()
+      ..addAll((m['missed'] as List).cast<int>());
+    _result = AnswerResult.values.asNameMap()[m['result']];
+    _triedWrong = m['tried'] == true;
+    _shown = m['shown'] == true;
+    showLiveText(_ctrl, m['text']);
+  }
+
+  void _restart(int run) {
+    _run = run;
+    _queue = mixed(widget.cards.length, run);
     _n = 0;
     _score = 0;
     _missed.clear();
@@ -453,6 +521,7 @@ class _WriteGameState extends State<_WriteGame> {
       }
       _result = r;
     });
+    _share();
     _focusNext();
   }
 
@@ -467,7 +536,10 @@ class _WriteGameState extends State<_WriteGame> {
         score: _score,
         total: _queue.length,
         missed: _missed.toSet().map((i) => widget.cards[i]).toList(),
-        onAgain: () => setState(_restart),
+        onAgain: () {
+          setState(() => _restart(_run + 1));
+          _share();
+        },
       );
     }
     final card = widget.cards[_queue[_n]];
@@ -497,6 +569,7 @@ class _WriteGameState extends State<_WriteGame> {
               autofocus: true,
               enabled: !_finishedWord,
               showLetters: widget.typeInTarget,
+              onChanged: (_) => sendLiveTyping('typed', () => _ctrl.text),
               onSubmitted: (_) => _finishedWord ? _next() : _check(),
             ),
             if (fb != null) ...[
@@ -514,11 +587,14 @@ class _WriteGameState extends State<_WriteGame> {
               else ...[
                 FilledButton(onPressed: _check, child: Text(l.check)),
                 OutlinedButton(
-                  onPressed: () => setState(() {
-                    if (!_triedWrong) _missed.add(_queue[_n]);
-                    _shown = true;
+                  onPressed: () {
+                    setState(() {
+                      if (!_triedWrong) _missed.add(_queue[_n]);
+                      _shown = true;
+                    });
+                    _share();
                     _focusNext();
-                  }),
+                  },
                   child: Text(l.showAnswer),
                 ),
               ],
@@ -529,10 +605,13 @@ class _WriteGameState extends State<_WriteGame> {
     ]);
   }
 
-  void _next() => setState(() {
-        _n++;
-        _resetWord();
-      });
+  void _next() {
+    setState(() {
+      _n++;
+      _resetWord();
+    });
+    _share();
+  }
 }
 
 // --------------------------------------------------------- start / end cards

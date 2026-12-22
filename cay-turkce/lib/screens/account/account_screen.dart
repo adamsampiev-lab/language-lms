@@ -10,10 +10,13 @@ import 'package:provider/provider.dart';
 
 import '../../config/app_config.dart';
 import '../../data/auth_service.dart';
+import '../../data/tutoring_service.dart';
 import '../../l10n/app_localizations.dart';
+import '../../state/app_state.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/app_shell.dart';
 import '../../widgets/common.dart';
+import '../invite_screen.dart' show TutorCodeBox;
 import 'account_common.dart';
 
 class AccountScreen extends StatelessWidget {
@@ -46,6 +49,40 @@ class AccountScreen extends StatelessWidget {
               Text(_statusText(context, p, cfg.freeTrialDays), style: const TextStyle(fontSize: 17)),
               const SizedBox(height: 14),
               OutlinedButton(onPressed: () => context.go('/access'), child: Text(l.howToPay)),
+            ]),
+          ),
+          const SizedBox(height: 14),
+          Panel(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l.myTutor, style: h),
+              const SizedBox(height: 6),
+              if (p.tutorUid.isEmpty) ...[
+                Text(l.haveTutorHelp, style: TextStyle(color: context.c.muted)),
+                const SizedBox(height: 12),
+                const TutorCodeBox(),
+              ] else ...[
+                Text(l.haveTutorNow(context.select<TutoringService, String>((t) => t.card?.name ?? '')),
+                    style: const TextStyle(fontSize: 17)),
+                for (final g in context.watch<TutoringService>().groups)
+                  Padding(padding: const EdgeInsets.only(top: 6), child: Tag(l.liveForGroup(g.name))),
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  shape: const Border(),
+                  title: Text(l.otherTutorCode, style: TextStyle(color: context.c.muted, fontSize: 14)),
+                  children: const [Padding(padding: EdgeInsets.symmetric(vertical: 8), child: TutorCodeBox())],
+                ),
+              ],
+              const Divider(height: 30),
+              Row(children: [
+                Expanded(
+                  child: Text(p.tutorRequest ? l.tutorRequestSent : l.tutorRequestHelp, style: TextStyle(color: context.c.muted)),
+                ),
+                const SizedBox(width: 10),
+                TextButton(
+                  onPressed: () => context.read<AuthService>().requestTutor(!p.tutorRequest),
+                  child: Text(p.tutorRequest ? l.cancelRequest : l.iAmTutor),
+                ),
+              ]),
             ]),
           ),
           const SizedBox(height: 14),
@@ -122,7 +159,21 @@ class AccountScreen extends StatelessWidget {
 
   void _showData(BuildContext context, StudentProfile p) {
     final l = AppLocalizations.of(context);
-    final text = const JsonEncoder.withIndent('  ').convert(p.toExport());
+    final text = const JsonEncoder.withIndent('  ').convert({
+      ...p.toExport(),
+      'progress': context.read<AppState>().doneSections.toList(),
+      'homework': [
+        for (final s in context.read<TutoringService>().submissions)
+          {
+            'title': s.title,
+            'sentAt': s.at?.toIso8601String(),
+            'items': [for (final i in s.items) i.toMap()],
+            'written': s.written,
+            'comment': s.comment,
+            'grade': s.grade,
+          },
+      ],
+    });
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(

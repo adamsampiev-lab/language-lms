@@ -7,16 +7,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../config/app_config.dart';
 import '../data/auth_service.dart';
 import '../data/live_service.dart';
+import '../data/tutoring_service.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import 'brand_mark.dart';
 import 'common.dart';
+import 'live_banner.dart';
 
 class AppShell extends StatelessWidget {
   final Widget child;
@@ -30,14 +31,15 @@ class AppShell extends StatelessWidget {
     final cfg = context.read<AppConfig>();
     final isLive = context.select<AppState, bool>((s) => s.isLive);
     final l = AppLocalizations.of(context);
-    final showModes = cfg.liveClassMode && cfg.selfStudyMode;
+    // During a live lesson the live banner says it all.
+    final showModes = cfg.liveClassMode && cfg.selfStudyMode && !context.select<LiveService, bool>((s) => s.inLesson);
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
             const _TopBar(),
-            const _LiveBanner(),
+            const LiveBanner(),
             if (showModes)
               Container(
                 width: double.infinity,
@@ -76,13 +78,14 @@ class _AccountButton extends StatelessWidget {
       );
     }
     final tutor = auth.isTutor;
+    final waiting = context.select<TutoringService, int>((t) => t.openWork);
     final p = auth.profile;
     final name = (p?.name.trim().isNotEmpty ?? false) ? p!.name.trim() : (auth.email ?? '');
     final initial = name.isEmpty ? '?' : name.characters.first.toUpperCase();
     final trial = context.read<AppConfig>().freeTrialDays;
     String? status;
     if (tutor) {
-      status = l.roleTutor;
+      status = auth.isAdmin ? l.roleAdmin : l.roleTutor;
     } else if (p != null) {
       status = p.paid()
           ? l.statusPaidShort
@@ -99,6 +102,10 @@ class _AccountButton extends StatelessWidget {
             context.go('/account');
           case 'access':
             context.go('/access');
+          case 'tasks':
+            context.go('/tasks');
+          case 'inbox':
+            context.go('/tutor/inbox');
           case 'tutor':
             context.go('/tutor');
           case 'out':
@@ -121,62 +128,28 @@ class _AccountButton extends StatelessWidget {
           ]),
         ),
         const PopupMenuDivider(),
-        if (tutor)
-          PopupMenuItem<String>(value: 'tutor', child: Text(l.tutorArea))
-        else ...[
+        if (tutor) ...[
+          PopupMenuItem<String>(value: 'tutor', child: Text(l.tutorArea)),
+          PopupMenuItem<String>(value: 'inbox', child: CountLabel(l.inbox, waiting)),
+        ] else ...[
           PopupMenuItem<String>(value: 'account', child: Text(l.account)),
+          PopupMenuItem<String>(value: 'tasks', child: CountLabel(l.myTasks, waiting)),
         ],
         PopupMenuItem<String>(value: 'out', child: Text(l.signOut)),
       ],
       child: Padding(
         padding: const EdgeInsets.all(6),
-        child: CircleAvatar(
-          radius: 15,
-          backgroundColor: c.accent,
-          child: Text(initial, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14)),
+        child: Badge(
+          isLabelVisible: waiting > 0,
+          label: Text('$waiting'),
+          backgroundColor: c.ink,
+          textColor: c.bg,
+          child: CircleAvatar(
+            radius: 15,
+            backgroundColor: c.accent,
+            child: Text(initial, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14)),
+          ),
         ),
-      ),
-    );
-  }
-}
-
-/// Live class strip: "You are teaching live · code K7M2QX  [End class]"
-/// for the tutor, "Following your tutor live · code …  [Leave]" for students.
-class _LiveBanner extends StatelessWidget {
-  const _LiveBanner();
-
-  @override
-  Widget build(BuildContext context) {
-    final live = context.watch<LiveService>();
-    final l = AppLocalizations.of(context);
-    final h = live.hosting, f = live.following;
-    if (h == null && f == null) return const SizedBox.shrink();
-    final c = context.c;
-    return Container(
-      width: double.infinity,
-      color: c.heroBlock,
-      child: _Centered(
-        vertical: 6,
-        child: Row(children: [
-          Container(width: 9, height: 9, decoration: const BoxDecoration(color: Color(0xFFFF5A4E), shape: BoxShape.circle)),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(h != null ? l.hostingLive(h.code) : l.followingLive(f!.code),
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
-          ),
-          if ((h ?? f)!.meetingUrl.isNotEmpty)
-            TextButton.icon(
-              style: TextButton.styleFrom(foregroundColor: Colors.white),
-              icon: const Icon(Icons.videocam_outlined, size: 18),
-              onPressed: () => launchUrl(Uri.parse((h ?? f)!.meetingUrl), webOnlyWindowName: '_blank'),
-              label: Text(h != null ? l.openCall : l.joinVideoCall),
-            ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: Colors.white),
-            onPressed: h != null ? live.end : live.leave,
-            child: Text(h != null ? l.endLiveClass : l.leave),
-          ),
-        ]),
       ),
     );
   }
@@ -297,7 +270,7 @@ class _Switches extends StatelessWidget {
     final state = context.watch<AppState>();
     final l = AppLocalizations.of(context);
 
-    final mode = (cfg.liveClassMode && cfg.selfStudyMode)
+    final mode = cfg.liveClassMode && cfg.selfStudyMode && !context.select<LiveService, bool>((s) => s.inLesson)
         ? PillToggle<StudyMode>(
             options: [(StudyMode.live, l.liveClass), (StudyMode.selfStudy, l.selfStudy)],
             value: state.mode,

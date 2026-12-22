@@ -27,10 +27,42 @@ Tutor: Kadir Yilmaz · Built from `_template` · Colours: Lale 2
 - Privacy notice and terms (EN/TR drafts in `assets/config/legal.json`,
   to be checked by a lawyer). Change the texts → bump `consentVersion` in
   `lib/data/auth_service.dart` and everyone is asked to accept again.
-- Live class: the tutor opens a lesson in Live class mode and taps
-  "Start live class" to get a 6-letter code; students type it on the home
-  page (or open the /join/CODE link) and their screen follows the tutor's.
-  In the demo this works between two tabs of the same browser.
+- Live lesson: "Start lesson" (home page or a lesson). The first time a short
+  wizard asks for the video platform and the room link; afterwards one tap
+  opens the saved room and starts the lesson. Choose for whom: anyone with
+  the code, or a group (its members get a banner, no code needed). Both
+  screens stay in step, also inside the exercises: play, cards, tabs,
+  answers, typed text. The speed game is not shared. Sound plays on the
+  student's device; "Sound here too" in the bar turns it on for the tutor.
+- Self-study / live mode follows the account: a student with a tutor and
+  staff get live mode, everyone else self-study.
+- Students page: personal invitation (link and code), groups with their own
+  invitation, progress and tasks of each student. Tutor requests are shown
+  to the admin with a count.
+- Homework: the tutor gives it to students or a group from the lesson's
+  Homework section; the student presses "Send to my tutor"; the tutor
+  answers in the Inbox with a comment and a grade; the student sees it under
+  "My tasks".
+- Whiteboard (lesson page and home page): pen, text, eraser, three sizes,
+  undo, saved boards, share as a picture.
+
+Two people in one browser (demo): open the app with `?tab=2` in the address
+(`http://localhost:8080/?tab=2`) and that tab gets its own sign-in. Live
+lessons, homework and groups work between the tabs. The demo tutor is also
+the admin.
+
+## Who may see what
+
+| Role | How | Sees |
+|---|---|---|
+| Student | signs up | own account, own homework |
+| Tutor | the admin accepts the request | only their own students (`users.tutorUid`) |
+| Admin | `tool/make-admin.sh` in Cloud Shell | everyone; moves students between tutors |
+
+The rules in `firestore.rules` enforce this; the tests are in
+`tool/rules-test` (`npm install && npm test`, needs Java). Students from
+before the groups update have no tutor yet: only the admin sees them until
+they are moved to a tutor or enter an invitation code.
 
 Listening tracks show "Audio not uploaded yet": the MP3s are on your PC and
 are uploaded when the Firebase project is set up (step C below).
@@ -86,11 +118,12 @@ General steps for a new tutor project:
    `flutterfire configure --project=<project-id>`
 3. In `app_config.json` set `"backend": "firebase"`.
 4. `npm i -g firebase-tools`, `firebase login`, then
-   `firebase deploy --only firestore:rules,storage --project <project-id>`
+   `firebase deploy --only firestore,storage --project <project-id>`
    (No CLI? Paste `firestore.rules` into Firestore → Rules and
    `storage.rules` into Storage → Rules, then Publish.)
-5. Authentication → add Kadir's email/password user, copy its UID;
-   Firestore → collection `tutors` → document with that UID (any field).
+5. Sign up in the app, then in Cloud Shell run `bash make-admin.sh <email>`
+   (in the web zip; source `tool/make-admin.sh`). Other tutors sign up, tick
+   "I'm a tutor", and the admin accepts them on the Students page.
    Sign in to the Tutor area once: it writes `settings/app` (trial days,
    account requirement), which the rules read.
 6. Allow pictures on the web app: `gsutil cors set cors.json gs://<bucket>`
@@ -104,7 +137,7 @@ General steps for a new tutor project:
    Without a PC: Tutor area → "Import starter lessons" copies the bundled
    lessons into the database (the MP3s are then uploaded per lesson in the
    editor).
-8. `flutter build web --release` then `firebase deploy --only hosting`.
+8. `flutter clean`, `flutter build web --release` then `firebase deploy --only hosting`.
 
 ## Adding lessons from the project folder
 

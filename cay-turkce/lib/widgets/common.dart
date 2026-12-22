@@ -152,6 +152,38 @@ class PillToggle<T> extends StatelessWidget {
   }
 }
 
+/// A red circle with a number: things waiting for this person. Nothing for 0.
+class CountBadge extends StatelessWidget {
+  final int count;
+  const CountBadge(this.count, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (count <= 0) return const SizedBox.shrink();
+    return Container(
+      constraints: const BoxConstraints(minWidth: 20),
+      height: 20,
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: context.c.accent, borderRadius: BorderRadius.circular(99)),
+      child: Text('$count', style: TextStyle(color: context.c.onAccent, fontSize: 12, height: 1, fontWeight: FontWeight.w800)),
+    );
+  }
+}
+
+/// A label with a [CountBadge] after it, e.g. on a filter chip.
+class CountLabel extends StatelessWidget {
+  final String text;
+  final int count;
+  const CountLabel(this.text, this.count, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+        Text(text),
+        if (count > 0) ...[const SizedBox(width: 6), CountBadge(count)],
+      ]);
+}
+
 /// Shows a short message at the bottom of the screen.
 void toast(BuildContext context, String message) {
   ScaffoldMessenger.of(context)

@@ -13,6 +13,7 @@ import '../utils/localized.dart';
 import '../widgets/common.dart';
 import 'basic_sections.dart';
 import 'dialogue_section.dart';
+import 'homework_section.dart';
 import 'matching_section.dart';
 import 'quiz_section.dart';
 import 'section_labels.dart';
@@ -88,7 +89,7 @@ class SectionView extends StatelessWidget {
       'reading' => ReadingSection(section: s),
       'speaking' => SpeakingSection(section: s),
       'writing' => WritingSection(section: s),
-      'homework' => HomeworkSection(section: s),
+      'homework' => HomeworkSection(lesson: lesson, section: s, sectionIndex: sectionIndex ?? 0, visibleIndex: visibleIndex ?? 0),
       'numbers' => NumbersSection(section: s),
       'unitReview' || 'matching' => MatchingSection(section: s),
       _ => const SizedBox.shrink(),

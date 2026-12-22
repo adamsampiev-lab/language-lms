@@ -927,14 +927,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get startLiveClass => 'Canlı dersi başlat';
-
-  @override
   String get liveHostHelp =>
       'Öğrenciler ekranını takip etmek için bu kodu girer. Başka bir bölüme veya derse geçtiğinde onlar da geçer.';
-
-  @override
-  String get endLiveClass => 'Dersi bitir';
 
   @override
   String get joinWithCode => 'Ders koduyla katıl';
@@ -1119,34 +1113,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get meetingLink =>
-      'Görüntülü görüşme bağlantısı (Zoom veya Google Meet)';
-
-  @override
-  String get meetingLinkHint => 'Zoom veya Meet bağlantını yapıştır';
-
-  @override
-  String get meetingNewMeet => 'Yeni Google Meet';
-
-  @override
-  String get meetingNewZoom => 'Zoom\'u aç';
-
-  @override
-  String get meetingRemember =>
-      'Bu cihazda saklanır ve katılan öğrencilerle paylaşılır.';
-
-  @override
-  String get meetingOptional =>
-      'Bağlantı olmadan da başlayabilir, yalnızca ekranı gösterebilirsin.';
-
-  @override
-  String get startAndOpenCall => 'Dersi başlat';
-
-  @override
   String get openCall => 'Görüşmeyi aç';
-
-  @override
-  String get joinVideoCall => 'Görüntülü görüşmeye katıl';
 
   @override
   String get meetingInvalid => 'Bağlantı https:// ile başlamalı';
@@ -1353,4 +1320,465 @@ class AppLocalizationsTr extends AppLocalizations {
   String dictationAnswer(String word) {
     return 'Kelime: $word';
   }
+
+  @override
+  String get startLesson => 'Dersi başlat';
+
+  @override
+  String get startWithoutCall => 'Görüntülü arama olmadan başlat';
+
+  @override
+  String get change => 'Değiştir';
+
+  @override
+  String get back => 'Geri';
+
+  @override
+  String get startLessonFirst =>
+      'İlk seferde görüntülü arama odanı sorarız. Sonrasında tek dokunuş yeter.';
+
+  @override
+  String startLessonRoom(String name) {
+    return '$name odanı açar ve canlı dersi başlatır.';
+  }
+
+  @override
+  String get liveForWhom => 'Kimin için:';
+
+  @override
+  String get liveForCode => 'Kodu bilen herkes';
+
+  @override
+  String liveForGroup(String name) {
+    return 'Grup: $name';
+  }
+
+  @override
+  String liveShareText(String code) {
+    return 'Canlı dersime katıl. Kod: $code';
+  }
+
+  @override
+  String get roomStep1 => 'Görüntülü aramayı nerede yapıyorsun?';
+
+  @override
+  String get roomStep2 => 'Görüntülü arama odan';
+
+  @override
+  String get roomOther => 'Başka bir hizmet';
+
+  @override
+  String get roomPasteHelp =>
+      'Bir oda oluştur ya da kendi odanı aç, davet bağlantısını kopyala ve buraya yapıştır.';
+
+  @override
+  String get roomJitsiHelp =>
+      'Senin için bir oda hazırladık. Olduğu gibi kullanabilirsin.';
+
+  @override
+  String roomCreate(String name) {
+    return '$name ile oda oluştur';
+  }
+
+  @override
+  String get roomLink => 'Oda bağlantısı';
+
+  @override
+  String get roomRemember => 'Kalıcı odam olarak hatırla';
+
+  @override
+  String get joinCall => 'Görüşmeye katıl';
+
+  @override
+  String get liveSound => 'Bende de ses';
+
+  @override
+  String get liveSoundHelp =>
+      'Kayıtlar öğrencinin cihazında çalar. Burada da duymak için aç.';
+
+  @override
+  String get liveInvite => 'Kod ve bağlantı';
+
+  @override
+  String get liveTapToListen =>
+      'Öğretmenin kaydı başlattı. Dinlemek için ▶ simgesine dokun.';
+
+  @override
+  String hostingGroup(String name) {
+    return '$name grubuna ders veriyorsun';
+  }
+
+  @override
+  String followingGroup(String name) {
+    return '$name grubunun dersi';
+  }
+
+  @override
+  String groupLessonStarted(String name) {
+    return '$name grubunun dersi başladı';
+  }
+
+  @override
+  String get endClass => 'Dersi bitir';
+
+  @override
+  String get play => 'Çal';
+
+  @override
+  String get pause => 'Duraklat';
+
+  @override
+  String get board => 'Beyaz tahta';
+
+  @override
+  String get boardSub => 'Derste çiz ve yaz, sonra kaydet ya da resmi paylaş.';
+
+  @override
+  String get boardFree => 'Boş sayfa';
+
+  @override
+  String get boardPen => 'Kalem';
+
+  @override
+  String get boardText => 'Metin';
+
+  @override
+  String get boardEraser => 'Silgi';
+
+  @override
+  String boardSize(int n) {
+    return 'Boyut $n';
+  }
+
+  @override
+  String get boardColor => 'Renk';
+
+  @override
+  String get boardUndo => 'Geri al';
+
+  @override
+  String get boardRedo => 'Yinele';
+
+  @override
+  String get boardClear => 'Sayfayı temizle';
+
+  @override
+  String get boardPaper => 'Düz, çizgili ya da kareli';
+
+  @override
+  String get boardBackground => 'Açık ya da koyu sayfa';
+
+  @override
+  String get boardShare => 'Resim olarak paylaş';
+
+  @override
+  String get boardSaved => 'Bu cihaza kaydedildi';
+
+  @override
+  String get boardSavedList => 'Kayıtlı tahtalar';
+
+  @override
+  String get boardNoneSaved => 'Henüz kayıt yok.';
+
+  @override
+  String get boardTypeHere => 'Buraya yaz';
+
+  @override
+  String get homework => 'Ödev';
+
+  @override
+  String get homeworkNote => 'Not (isteğe bağlı)';
+
+  @override
+  String get homeworkAnswer => 'Yazılı cevabın';
+
+  @override
+  String get homeworkSend => 'Öğretmenime gönder';
+
+  @override
+  String get homeworkOtherWays => 'Diğer yollar';
+
+  @override
+  String get homeworkEmpty => 'Önce bir görevi işaretle ya da bir cevap yaz.';
+
+  @override
+  String get homeworkSent => 'Öğretmenine gönderildi';
+
+  @override
+  String homeworkSentOn(String date) {
+    return 'Gönderildi: $date';
+  }
+
+  @override
+  String get homeworkSendAgain => 'Yeniden yap';
+
+  @override
+  String get homeworkNoTutor =>
+      'Ödevi uygulama içinden göndermek için Hesap sayfasında öğretmeninin kodunu gir.';
+
+  @override
+  String get workWaiting => 'Öğretmenini bekliyor';
+
+  @override
+  String get workChecked => 'Kontrol edildi';
+
+  @override
+  String workCheckedGrade(String grade) {
+    return 'Kontrol edildi · not $grade';
+  }
+
+  @override
+  String get tutorComment => 'Öğretmenin yorumu';
+
+  @override
+  String get grade => 'Not';
+
+  @override
+  String workCheckedToast(String name) {
+    return '$name: kontrol edildi olarak işaretlendi';
+  }
+
+  @override
+  String get assignTitle => 'Bu ödevi ver';
+
+  @override
+  String get assignNoStudents =>
+      'Henüz öğrencin yok. Öğrenciler sayfasından davetini gönder.';
+
+  @override
+  String get assignNote => 'Öğrenciye mesaj (isteğe bağlı)';
+
+  @override
+  String get assignDue => 'Teslim tarihi';
+
+  @override
+  String get assign => 'Ödev ver';
+
+  @override
+  String assignTo(int count) {
+    return '$count öğrenciye ver';
+  }
+
+  @override
+  String assignDone(int count) {
+    return '$count öğrenciye verildi';
+  }
+
+  @override
+  String dueOn(String date) {
+    return 'Teslim: $date';
+  }
+
+  @override
+  String get inbox => 'Gelen ödevler';
+
+  @override
+  String get inboxSub => 'Öğrencilerinin gönderdiği ödevler';
+
+  @override
+  String get inboxNew => 'Yeni';
+
+  @override
+  String get inboxEmpty => 'Şu anda kontrol edilecek ödev yok.';
+
+  @override
+  String get inboxNoneChecked => 'Henüz kontrol edilmiş ödev yok.';
+
+  @override
+  String get myTasks => 'Ödevlerim';
+
+  @override
+  String get myTasksSub => 'Öğretmeninin verdiği ödevler, notlar ve yorumlar';
+
+  @override
+  String get tasksEmpty => 'Henüz ödev yok.';
+
+  @override
+  String get sentByMe => 'Gönderdiklerim';
+
+  @override
+  String get doTask => 'Ödevi yap';
+
+  @override
+  String get tasks => 'Ödevler';
+
+  @override
+  String get tasksNone => 'Henüz ödev yok.';
+
+  @override
+  String get studentProgress => 'İlerleme';
+
+  @override
+  String get progressNone => 'Henüz tamamlanan bölüm yok.';
+
+  @override
+  String progressLine(int sections, int lessons) {
+    return '$lessons derste $sections bölüm tamamlandı';
+  }
+
+  @override
+  String progressLast(String lesson) {
+    return 'son açılan: $lesson';
+  }
+
+  @override
+  String inviteTitle(String name) {
+    return '$name seni Türkçe öğrenmeye davet ediyor';
+  }
+
+  @override
+  String inviteBody(String app) {
+    return 'Kaydolduktan sonra $app, ilerlemeni ve gönderdiğin ödevleri öğretmenine gösterir.';
+  }
+
+  @override
+  String inviteDone(String name) {
+    return '$name ile kaydın tamam';
+  }
+
+  @override
+  String get inviteDoneBody =>
+      'Öğretmenine ödev gönderebilir ve canlı derslere katılabilirsin.';
+
+  @override
+  String get inviteNotFound => 'Bu kodla bir davet yok.';
+
+  @override
+  String get inviteIsTutor =>
+      'Öğretmen olarak giriş yaptın. Bu bağlantıyı kaydolmak için öğrenciler açar.';
+
+  @override
+  String get inviteSwitch =>
+      'Zaten bir öğretmenin var. Buraya kaydolursan öğretmenin değişir.';
+
+  @override
+  String get enrolWithTutor => 'Kaydol';
+
+  @override
+  String get tutorCode => 'Öğretmenin kodu';
+
+  @override
+  String get myTutor => 'Öğretmenim';
+
+  @override
+  String get haveTutorHelp => 'Öğretmenim var: sana gönderdiği kodu gir.';
+
+  @override
+  String haveTutorNow(String name) {
+    return 'Öğretmenin: $name';
+  }
+
+  @override
+  String get otherTutorCode => 'Başka bir kod gir (grup ya da başka öğretmen)';
+
+  @override
+  String get iAmTutor => 'Ben öğretmenim';
+
+  @override
+  String get tutorRequestHelp =>
+      'Türkçe öğretiyor musun? Öğretmen hesabı iste.';
+
+  @override
+  String get tutorRequestSent => 'Öğretmen hesabı isteğin yanıt bekliyor.';
+
+  @override
+  String get cancelRequest => 'İsteği geri al';
+
+  @override
+  String get signUpAsTutor => 'Öğretmenim, burada ders vermek istiyorum';
+
+  @override
+  String get myInvite => 'Öğrencilerini davet et';
+
+  @override
+  String get myInviteHelp =>
+      'Bu bağlantıyı açıp kaydolan herkes senin öğrencin olur.';
+
+  @override
+  String inviteShareText(String name, String code) {
+    return '$name seni Türkçe öğrenmeye davet ediyor. Kod: $code';
+  }
+
+  @override
+  String inviteShareGroup(String name, String group, String code) {
+    return '$name seni $group grubuna davet ediyor. Kod: $code';
+  }
+
+  @override
+  String get myContacts => 'Öğrenciler bana nasıl ulaşır';
+
+  @override
+  String get myContactsHelp =>
+      'Öğrencilerin Telegram ya da WhatsApp seçince ödev bu sohbette açılır.';
+
+  @override
+  String get groups => 'Gruplar';
+
+  @override
+  String get newGroup => 'Yeni grup';
+
+  @override
+  String get groupName => 'Grup adı';
+
+  @override
+  String get groupsEmpty =>
+      'Henüz grup yok. Her grubun kendi daveti, ödevleri ve canlı dersleri olur.';
+
+  @override
+  String get groupInvite => 'Grup daveti';
+
+  @override
+  String get groupInviteHelp =>
+      'Bununla kaydolan senin öğrencin olur ve gruba katılır.';
+
+  @override
+  String get members => 'Üyeler';
+
+  @override
+  String membersCount(int count) {
+    return '$count öğrenci';
+  }
+
+  @override
+  String get renameGroup => 'Yeniden adlandır';
+
+  @override
+  String get deleteGroup => 'Grubu sil';
+
+  @override
+  String deleteGroupConfirm(String name) {
+    return '$name grubu silinsin mi? Öğrenciler sende kalır.';
+  }
+
+  @override
+  String get filterRequests => 'İstekler';
+
+  @override
+  String get requestsEmpty => 'İstek yok.';
+
+  @override
+  String requestsWaiting(int count) {
+    return '$count öğretmen isteği bekliyor';
+  }
+
+  @override
+  String get studentsSub => 'Davetler, gruplar, ilerleme ve erişim';
+
+  @override
+  String get wantsToTeach => 'Öğretmen olmak istiyor';
+
+  @override
+  String get requestDeclined => 'İstek reddedildi';
+
+  @override
+  String get decline => 'Reddet';
+
+  @override
+  String get studentsTutor => 'Öğretmen';
+
+  @override
+  String get noTutor => 'yok';
+
+  @override
+  String get roleAdmin => 'Yönetici';
 }

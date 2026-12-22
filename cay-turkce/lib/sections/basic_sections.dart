@@ -1,5 +1,5 @@
-// Simple section types: warm-up, words, grammar, listening, video,
-// homework and numbers. Plus the shared audio player and picture helper.
+// Simple section types: warm-up, words, grammar, listening, video
+// and numbers. Plus the shared audio player and picture helper.
 
 import 'dart:async';
 import 'dart:convert';
@@ -16,6 +16,7 @@ import '../models/content.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/localized.dart';
+import '../widgets/live_sync.dart';
 
 TextStyle _targetStyle(BuildContext c) => const TextStyle(fontSize: 17, fontWeight: FontWeight.w600);
 
@@ -72,14 +73,18 @@ class VocabularySection extends StatelessWidget {
         final cols = box.maxWidth >= 640 ? 2 : 1;
         final w = (box.maxWidth - 12 * (cols - 1)) / cols;
         return Wrap(spacing: 12, runSpacing: 0, children: [
-          for (final w0 in items)
+          for (final (i, w0) in items.indexed)
             SizedBox(
               width: w,
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(border: Border(bottom: BorderSide(color: context.c.line))),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Expanded(child: Text(tx((w0 as Map)[target], target), style: _targetStyle(context))),
+                  if (isUsableUrl((w0 as Map)['audioUrl'] as String?)) ...[
+                    PlayButton(url: w0['audioUrl'] as String, id: 'word$i'),
+                    const SizedBox(width: 6),
+                  ],
+                  Expanded(child: Text(tx(w0[target], target), style: _targetStyle(context))),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(tx(w0[meaningLang] ?? w0['en'], meaningLang),
@@ -213,14 +218,25 @@ class _Transcript extends StatefulWidget {
   State<_Transcript> createState() => _TranscriptState();
 }
 
-class _TranscriptState extends State<_Transcript> {
+class _TranscriptState extends State<_Transcript> with LiveSync<_Transcript> {
   bool _open = false;
+  late final String _key = 'transcript:${widget.text.hashCodeStable}';
+
+  @override
+  void initState() {
+    super.initState();
+    onLive(_key, (v) => _open = v == true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       TextButton(
-        onPressed: () => setState(() => _open = !_open),
+        onPressed: () {
+          setState(() => _open = !_open);
+          sendLive(_key, _open);
+        },
         child: Text(_open ? l.hideTranslation : l.showTranslation),
       ),
       if (_open) Text(widget.text, style: const TextStyle(height: 1.5)),
@@ -243,6 +259,135 @@ Widget smartImage(String url, {BoxFit fit = BoxFit.contain, double? height}) {
   return Image.network(url, fit: fit, height: height);
 }
 
+/// Plays one recording. During a live lesson play, pause and seek are
+/// repeated on the other screens; the tutor's own player runs silently
+/// (unless they turned the sound on), so both stay at the same place.
+mixin _LivePlayer<T extends StatefulWidget> on LiveSync<T> {
+  AudioPlayer? _player;
+  bool _error = false;
+  StreamSubscription? _sub;
+
+  /// The tutor pressed play, but the browser wants a tap here first.
+  bool _needsTap = false;
+
+  String get url;
+  String get playerId;
+
+  bool get playing => (_player?.playing ?? false) && _player?.processingState != ProcessingState.completed;
+
+  @override
+  void initState() {
+    super.initState();
+    live.addListener(_applyVolume);
+    onLive('audio:$playerId', (v) {
+      final [op as String, at as int] = v as List;
+      op == 'play' ? _play(at, remote: true) : _pause(at);
+    });
+  }
+
+  void _applyVolume() => _player?.setVolume(live.muted ? 0 : 1);
+
+  Future<AudioPlayer> _ensure() async {
+    final old = _player;
+    if (old != null) return old;
+    final p = AudioPlayer();
+    _player = p;
+    _applyVolume();
+    _sub = p.playerStateStream.listen((_) => mounted ? setState(() {}) : null);
+    try {
+      await p.setUrl(url);
+    } catch (_) {
+      if (mounted) setState(() => _error = true);
+    }
+    return p;
+  }
+
+  Future<void> _play(int fromMs, {bool remote = false}) async {
+    final p = await _ensure();
+    await p.seek(Duration(milliseconds: fromMs));
+    _needsTap = false;
+    // play() only completes when the recording ends.
+    unawaited(p.play().catchError((_) {}));
+    if (!remote) return;
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    final stuck = p.position.inMilliseconds <= fromMs + 50 && p.processingState == ProcessingState.ready;
+    if (mounted && stuck && (_player?.playing ?? false)) {
+      await p.pause();
+      setState(() => _needsTap = true);
+    }
+  }
+
+  Future<void> _pause(int atMs) async {
+    final p = _player;
+    if (p == null) return;
+    await p.pause();
+    await p.seek(Duration(milliseconds: atMs));
+  }
+
+  int get _positionMs => _player?.position.inMilliseconds ?? 0;
+
+  void togglePlay() {
+    if (playing) {
+      final at = _positionMs;
+      _pause(at);
+      sendLive('audio:$playerId', ['pause', at]);
+    } else {
+      final at = _player?.processingState == ProcessingState.completed ? 0 : _positionMs;
+      _play(at);
+      // After "tap to listen" the others are already playing.
+      if (!_needsTap) sendLive('audio:$playerId', ['play', at]);
+    }
+    setState(() {});
+  }
+
+  void seekTo(int ms) {
+    _player?.seek(Duration(milliseconds: ms));
+    sendLive('audio:$playerId', [playing ? 'play' : 'pause', ms]);
+  }
+
+  @override
+  void dispose() {
+    live.removeListener(_applyVolume);
+    _sub?.cancel();
+    _player?.dispose();
+    super.dispose();
+  }
+}
+
+/// A small play button for one line or one word.
+class PlayButton extends StatefulWidget {
+  final String url;
+
+  /// Unique inside the section, e.g. "line3".
+  final String id;
+  const PlayButton({super.key, required this.url, required this.id});
+  @override
+  State<PlayButton> createState() => _PlayButtonState();
+}
+
+class _PlayButtonState extends State<PlayButton> with LiveSync<PlayButton>, _LivePlayer<PlayButton> {
+  @override
+  String get url => widget.url;
+  @override
+  String get playerId => widget.id;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = context.c;
+    return IconButton(
+      tooltip: _error ? l.audioError : _needsTap ? l.liveTapToListen : l.listenAgain,
+      visualDensity: VisualDensity.compact,
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints(minWidth: 36, minHeight: 32),
+      style: _needsTap ? IconButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent) : null,
+      color: _error ? c.bad : c.accent,
+      icon: Icon(playing ? Icons.pause_circle_outline : Icons.volume_up_outlined, size: 22),
+      onPressed: togglePlay,
+    );
+  }
+}
+
 /// A compact play / pause / seek bar.
 class AudioPlayerTile extends StatefulWidget {
   final String url;
@@ -251,30 +396,14 @@ class AudioPlayerTile extends StatefulWidget {
   State<AudioPlayerTile> createState() => _AudioPlayerTileState();
 }
 
-class _AudioPlayerTileState extends State<AudioPlayerTile> {
-  AudioPlayer? _player;
-  bool _error = false;
-  StreamSubscription? _sub;
-
-  Future<AudioPlayer> _ensure() async {
-    if (_player != null) return _player!;
-    final p = AudioPlayer();
-    _player = p;
-    try {
-      await p.setUrl(widget.url);
-    } catch (_) {
-      if (mounted) setState(() => _error = true);
-    }
-    _sub = p.playerStateStream.listen((_) => mounted ? setState(() {}) : null);
-    return p;
-  }
-
+class _AudioPlayerTileState extends State<AudioPlayerTile> with LiveSync<AudioPlayerTile>, _LivePlayer<AudioPlayerTile> {
   @override
-  void dispose() {
-    _sub?.cancel();
-    _player?.dispose();
-    super.dispose();
-  }
+  String get url => widget.url;
+  @override
+  String get playerId => widget.url.hashCodeStable;
+
+  /// Where the thumb is while someone drags it.
+  double? _drag;
 
   String _fmt(Duration d) => '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
 
@@ -291,21 +420,12 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> {
     }
     if (_error) return Text(l.audioError, style: TextStyle(color: c.bad));
     final p = _player;
-    final playing = p?.playing ?? false;
-    return Row(children: [
+    final bar = Row(children: [
       IconButton.filled(
+        tooltip: playing ? l.pause : l.play,
         style: IconButton.styleFrom(backgroundColor: c.accent, foregroundColor: c.onAccent),
         icon: Icon(playing ? Icons.pause : Icons.play_arrow),
-        onPressed: () async {
-          final pl = await _ensure();
-          if (pl.playing) {
-            await pl.pause();
-          } else {
-            if (pl.processingState == ProcessingState.completed) await pl.seek(Duration.zero);
-            unawaited(pl.play());
-          }
-          setState(() {});
-        },
+        onPressed: togglePlay,
       ),
       const SizedBox(width: 8),
       Expanded(
@@ -320,10 +440,14 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> {
                   return Row(children: [
                     Expanded(
                       child: Slider(
-                        value: max == 0 ? 0 : pos.inMilliseconds.clamp(0, max).toDouble(),
+                        value: max == 0 ? 0 : (_drag ?? pos.inMilliseconds.toDouble()).clamp(0, max),
                         max: max == 0 ? 1 : max,
                         activeColor: c.accent,
-                        onChanged: max == 0 ? null : (v) => p.seek(Duration(milliseconds: v.round())),
+                        onChanged: max == 0 ? null : (v) => setState(() => _drag = v),
+                        onChangeEnd: (v) {
+                          _drag = null;
+                          seekTo(v.round());
+                        },
                       ),
                     ),
                     Text('${_fmt(pos)} / ${_fmt(total)}', style: TextStyle(color: c.muted, fontSize: 12)),
@@ -331,6 +455,11 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> {
                 },
               ),
       ),
+    ]);
+    if (!_needsTap) return bar;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      bar,
+      Text(l.liveTapToListen, style: TextStyle(color: c.accent, fontWeight: FontWeight.w600)),
     ]);
   }
 }
@@ -408,18 +537,6 @@ class _VideoCard extends StatelessWidget {
         ]),
       ),
     );
-  }
-}
-
-// ----------------------------------------------------------------- homework
-class HomeworkSection extends StatelessWidget {
-  final Section section;
-  const HomeworkSection({super.key, required this.section});
-
-  @override
-  Widget build(BuildContext context) {
-    final lang = context.select<AppState, String>((s) => s.uiLang);
-    return Text(tx(section.data['task'], lang), style: const TextStyle(fontSize: 16, height: 1.5));
   }
 }
 

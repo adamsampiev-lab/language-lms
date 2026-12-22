@@ -56,7 +56,17 @@ class AppState extends ChangeNotifier {
   late StudyMode _mode;
   StudyMode get mode => _mode;
   bool get isLive => _mode == StudyMode.live;
+
+  /// The mode follows the account: a tutor, or a student who has one, is
+  /// "with a tutor"; everyone else studies alone. The switch can still
+  /// change it until the account changes.
+  void setModeFor({required bool withTutor}) {
+    if (!config.liveClassMode || !config.selfStudyMode) return;
+    setMode(withTutor ? StudyMode.live : StudyMode.selfStudy);
+  }
+
   void setMode(StudyMode m) {
+    if (_mode == m) return;
     _mode = m;
     _prefs.setString('studyMode', m.name);
     notifyListeners();
@@ -70,6 +80,23 @@ class AppState extends ChangeNotifier {
     final k = '$lessonId#$sectionIndex';
     value ? _done.add(k) : _done.remove(k);
     _prefs.setStringList('doneSections', _done.toList());
+    notifyListeners();
+  }
+
+  Set<String> get doneSections => _done;
+
+  /// Progress saved in the account [uid]. It is added to what this device
+  /// has, or replaces it when the device last belonged to someone else.
+  void takeProgress(String uid, List<String> done, String last) {
+    final owner = _prefs.getString('progressOwner');
+    if (owner != null && owner != uid) {
+      _done.clear();
+      _lastLessonId = null;
+    }
+    _prefs.setString('progressOwner', uid);
+    _done.addAll(done);
+    _prefs.setStringList('doneSections', _done.toList());
+    if (_lastLessonId == null && last.isNotEmpty) _lastLessonId = last;
     notifyListeners();
   }
 

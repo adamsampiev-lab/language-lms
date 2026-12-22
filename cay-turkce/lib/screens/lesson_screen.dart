@@ -8,16 +8,13 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config/app_config.dart';
 import '../data/auth_service.dart';
 import '../data/content_repository.dart';
-import '../data/live_service.dart';
 import '../l10n/app_localizations.dart';
 import '../models/content.dart';
 import '../sections/section_labels.dart';
@@ -27,7 +24,10 @@ import '../theme/app_theme.dart';
 import '../utils/localized.dart';
 import '../widgets/access_gate.dart';
 import '../widgets/app_shell.dart';
+import '../widgets/board.dart';
 import '../widgets/common.dart';
+import '../widgets/live_start.dart';
+import '../widgets/live_sync.dart';
 
 class LessonScreen extends StatefulWidget {
   final String lessonId;
@@ -103,12 +103,6 @@ class _LessonScreenState extends State<LessonScreen> {
     final onMaterials = showMaterials && current == visible.length;
     void goTo(int i) => context.go('/lesson/${lesson.id}?s=$i');
 
-    // Teaching live: every move of the tutor is sent to the students.
-    final live = context.watch<LiveService>();
-    if (live.hosting != null && isLive) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => live.moveTo(lesson.id, current));
-    }
-
     final unit = _repo.units.where((u) => u.lessonIds.contains(lesson.id)).firstOrNull;
     final wide = !Breakpoints.isPhone(context);
 
@@ -140,10 +134,13 @@ class _LessonScreenState extends State<LessonScreen> {
         }
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [title, const SizedBox(height: 10), tags]);
       }),
-      if (isTutor && cfg.liveClassMode && live.hosting == null && live.following == null) ...[
-        const SizedBox(height: 14),
-        _StartLiveButton(lessonId: lesson.id, section: current),
-      ],
+      const SizedBox(height: 14),
+      OutlinedButton.icon(
+        icon: const Icon(Icons.draw_outlined, size: 18),
+        label: Text(l.board),
+        onPressed: () => context.read<BoardController>().open(lesson.id, tx(lesson.title, target)),
+      ),
+      if (isTutor && cfg.liveClassMode) ...[const SizedBox(height: 14), const LiveStartPanel()],
     ]);
 
     final sectionNav = _SectionList(
@@ -163,17 +160,19 @@ class _LessonScreenState extends State<LessonScreen> {
                 hasPrev: visible.isNotEmpty,
                 onPrev: () => goTo(current - 1),
               )
-            : _SectionPanel(
-            key: ValueKey('${lesson.id}#${visible[current].$1}'),
-            lesson: lesson,
-            originalIndex: visible[current].$1,
-            visibleIndex: current,
-            section: visible[current].$2,
-            hasPrev: current > 0,
-            hasNext: current < total - 1,
-            onPrev: () => goTo(current - 1),
-            onNext: () => goTo(current + 1),
-          );
+            : LiveBlock(
+                id: 'lesson/${lesson.id}#${visible[current].$1}',
+                child: _SectionPanel(
+                  lesson: lesson,
+                  originalIndex: visible[current].$1,
+                  visibleIndex: current,
+                  section: visible[current].$2,
+                  hasPrev: current > 0,
+                  hasNext: current < total - 1,
+                  onPrev: () => goTo(current - 1),
+                  onNext: () => goTo(current + 1),
+                ),
+              );
 
     return AppShell(
       child: PageBody(
@@ -204,124 +203,6 @@ class _LessonScreenState extends State<LessonScreen> {
         'selfStudyOnly' => !live,
         _ => true,
       };
-}
-
-/// Tutor only: starts a live class from this lesson. Asks for the Zoom or
-/// Google Meet link (remembered on this device), opens the call, and shares
-/// the link with students through the live session.
-class _StartLiveButton extends StatelessWidget {
-  final String lessonId;
-  final int section;
-  const _StartLiveButton({required this.lessonId, required this.section});
-
-  static const meetingPref = 'tutor_meeting_url';
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: FilledButton.icon(
-        icon: const Icon(Icons.podcasts, size: 18),
-        label: Text(l.startLiveClass),
-        onPressed: () => _begin(context),
-      ),
-    );
-  }
-
-  Future<void> _begin(BuildContext context) async {
-    final prefs = SharedPreferencesAsync();
-    String saved = '';
-    try {
-      saved = await prefs.getString(meetingPref) ?? '';
-    } catch (_) {}
-    if (!context.mounted) return;
-    final state = context.read<AppState>();
-    final live = context.read<LiveService>();
-    final ctl = TextEditingController(text: saved);
-    final l = AppLocalizations.of(context);
-    String? error;
-    final go = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setS) => AlertDialog(
-          title: Text(l.startLiveClass),
-          content: SizedBox(
-            width: 460,
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(l.meetingLink, style: const TextStyle(fontWeight: FontWeight.w600)),
-              const SizedBox(height: 8),
-              TextField(
-                controller: ctl,
-                keyboardType: TextInputType.url,
-                decoration: InputDecoration(hintText: l.meetingLinkHint, errorText: error, isDense: true),
-              ),
-              const SizedBox(height: 10),
-              Wrap(spacing: 8, runSpacing: 4, children: [
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.videocam_outlined, size: 18),
-                  label: Text(l.meetingNewMeet),
-                  onPressed: () => launchUrl(Uri.parse('https://meet.google.com/new'), webOnlyWindowName: '_blank'),
-                ),
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.videocam_outlined, size: 18),
-                  label: Text(l.meetingNewZoom),
-                  onPressed: () => launchUrl(Uri.parse('https://zoom.us/start/videomeeting'), webOnlyWindowName: '_blank'),
-                ),
-              ]),
-              const SizedBox(height: 10),
-              Text('${l.meetingRemember} ${l.meetingOptional}', style: TextStyle(color: ctx.c.muted, fontSize: 12.5)),
-            ]),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-            FilledButton(
-              onPressed: () {
-                final v = ctl.text.trim();
-                if (v.isNotEmpty && !v.startsWith('https://')) {
-                  setS(() => error = l.meetingInvalid);
-                  return;
-                }
-                Navigator.pop(ctx, true);
-              },
-              child: Text(l.startAndOpenCall),
-            ),
-          ],
-        ),
-      ),
-    );
-    final url = ctl.text.trim();
-    ctl.dispose();
-    if (go != true) return;
-    try {
-      await prefs.setString(meetingPref, url);
-    } catch (_) {}
-    if (!state.isLive) state.setMode(StudyMode.live);
-    final code = await live.start(lessonId, section, meetingUrl: url);
-    if (url.isNotEmpty) launchUrl(Uri.parse(url), webOnlyWindowName: '_blank');
-    if (!context.mounted) return;
-    final joinUrl = Uri.base.removeFragment().replace(fragment: '/join/$code').toString();
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l.classCode),
-        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          SelectableText(code, style: Theme.of(ctx).textTheme.displaySmall?.copyWith(letterSpacing: 6, color: ctx.c.accent)),
-          const SizedBox(height: 6),
-          SelectableText(joinUrl, style: TextStyle(color: ctx.c.muted)),
-          const SizedBox(height: 14),
-          Text(l.liveHostHelp),
-        ]),
-        actions: [
-          TextButton(
-            onPressed: () => Clipboard.setData(ClipboardData(text: joinUrl)),
-            child: Text(l.copy),
-          ),
-          FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(l.close)),
-        ],
-      ),
-    );
-  }
 }
 
 class _SectionList extends StatefulWidget {
@@ -456,7 +337,6 @@ class _SectionPanel extends StatelessWidget {
   final VoidCallback onPrev, onNext;
 
   const _SectionPanel({
-    super.key,
     required this.lesson,
     required this.originalIndex,
     required this.visibleIndex,

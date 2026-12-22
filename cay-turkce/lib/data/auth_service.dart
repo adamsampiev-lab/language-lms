@@ -6,17 +6,20 @@
 // After that, access runs until "accessUntil", which only the tutor can set
 // (manual bank transfer / EFT: the student pays, the tutor switches access on).
 //
-// The tutor signs in with the same form. A user is a tutor if a document
-// tutors/{uid} exists in Firestore. That document is created by hand in the
-// Firebase console, so nobody can make themselves a tutor from the app.
+// Roles:
+//   student – users/{uid}; "tutorUid" is the tutor they enrolled with
+//   tutor   – a document tutors/{uid} exists; sees only their own students
+//   admin   – a document admins/{uid} exists; sees everyone, adds tutors and
+//             moves students between tutors. That document can only be made
+//             from Cloud Shell (tool/make-admin.sh), never from the app.
+// Someone can ask to become a tutor (users.tutorRequest); the admin decides.
 // firestore.rules enforces all of this on the server too.
 //
 // Two implementations:
 //   FirebaseAuthService – Firebase Authentication + Firestore users/{uid}
 //   DemoAuthService     – everything kept on this device, for demo mode
 
-import 'dart:convert';
-import 'dart:math';
+import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -24,10 +27,11 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/app_config.dart';
+import 'doc_store.dart';
 
 /// Version of the terms + privacy notice the student accepted. Bump it when
 /// the texts change, and the app asks everyone to accept again.
-const consentVersion = '2026-12-04';
+const consentVersion = '2026-12-22';
 
 class StudentProfile {
   final String uid;
@@ -40,6 +44,15 @@ class StudentProfile {
   final String consentVersionAccepted;
   final String tutorNote;
 
+  /// The tutor this student enrolled with ('' = none).
+  final String tutorUid;
+
+  /// Ids of the tutor's groups this student is in.
+  final List<String> groups;
+
+  /// Asked to become a tutor and waits for the admin.
+  final bool tutorRequest;
+
   const StudentProfile({
     required this.uid,
     required this.name,
@@ -50,7 +63,12 @@ class StudentProfile {
     this.paymentNote = '',
     this.consentVersionAccepted = '',
     this.tutorNote = '',
+    this.tutorUid = '',
+    this.groups = const [],
+    this.tutorRequest = false,
   });
+
+  String get label => name.trim().isEmpty ? email : name.trim();
 
   DateTime? trialEnd(int days) => days <= 0 ? null : createdAt?.add(Duration(days: days));
 
@@ -68,6 +86,8 @@ class StudentProfile {
 
   static DateTime? _date(dynamic v) => v is Timestamp
       ? v.toDate()
+      : v is DateTime
+      ? v
       : v is String
           ? DateTime.tryParse(v)
           : v is int
@@ -84,6 +104,9 @@ class StudentProfile {
         paymentNote: ((m['paymentNotice'] as Map?)?['note'] ?? '') as String,
         consentVersionAccepted: ((m['consent'] as Map?)?['version'] ?? '') as String,
         tutorNote: (m['tutorNote'] ?? '') as String,
+        tutorUid: (m['tutorUid'] ?? '') as String,
+        groups: [for (final g in (m['groups'] as List? ?? const [])) '$g'],
+        tutorRequest: m['tutorRequest'] == true,
       );
 
   /// Everything stored about the student, for "Download my data" (GDPR art. 15/20).
@@ -95,6 +118,8 @@ class StudentProfile {
         'accessUntil': accessUntil?.toIso8601String(),
         'paymentNotice': paymentNoticeAt == null ? null : {'at': paymentNoticeAt!.toIso8601String(), 'note': paymentNote},
         'consentVersion': consentVersionAccepted,
+        'tutorUid': tutorUid,
+        'groups': groups,
       };
 }
 
@@ -108,28 +133,43 @@ class AuthFailure implements Exception {
   String toString() => code;
 }
 
+/// A tutor in the admin's list.
+class TutorInfo {
+  final String uid, name, email;
+  const TutorInfo(this.uid, this.name, this.email);
+  String get label => name.trim().isEmpty ? email : name.trim();
+}
+
 abstract class AuthService extends ChangeNotifier {
+  final DocStore store;
+  AuthService(this.store);
+
   bool get isSignedIn;
+
+  /// Tutor or admin.
   bool get isTutor;
+  bool get isAdmin;
   String? get email;
   String? get uid;
 
-  /// The signed-in student's profile (null for none / tutor without one).
+  /// The signed-in person's profile (null for none / tutor without one).
   StudentProfile? get profile;
+
+  /// How this person is called in invitations and homework.
+  String get displayName {
+    final n = profile?.name.trim() ?? '';
+    return n.isEmpty ? (email ?? '').split('@').first : n;
+  }
 
   Future<void> init();
 
-  Future<void> signUp({required String name, required String email, required String password});
+  Future<void> signUp({required String name, required String email, required String password, bool wantsToTeach = false});
   Future<void> signIn({required String email, required String password});
 
   /// Signs in and checks the account is a tutor; throws not-a-tutor if not.
   Future<void> signInTutor({required String email, required String password});
   Future<void> signOut();
   Future<void> sendPasswordReset(String email);
-
-  Future<void> acceptCurrentConsent();
-  Future<void> updateName(String name);
-  Future<void> sendPaymentNotice(String note);
 
   /// Deletes the account and its data (GDPR art. 17). [password] is needed
   /// when the sign-in is old.
@@ -138,18 +178,69 @@ abstract class AuthService extends ChangeNotifier {
   /// True for the demo: the tutor form asks only for a password.
   bool get needsEmail;
 
-  // ----- tutor: students -----
-  Stream<List<StudentProfile>> students();
-  Future<void> setAccessUntil(String uid, DateTime? until);
-  Future<void> setTutorNote(String uid, String note);
+  // ----- own profile -----
+  static Doc _consent() => {'version': consentVersion, 'at': DocStore.now, 'terms': true, 'privacy': true, 'adult': true};
 
-  /// Is this account a tutor? (for the Students page)
-  Future<bool> isTutorAccount(String uid);
-  Future<void> makeTutor(StudentProfile s);
-  Future<void> removeTutor(String uid);
+  static Doc _newUser(String name, String email, bool wantsToTeach) => {
+        'name': name,
+        'email': email,
+        'createdAt': DocStore.now,
+        'consent': _consent(),
+        if (wantsToTeach) 'tutorRequest': true,
+      };
 
-  static AuthService create(AppConfig config) =>
-      config.usesFirebase ? FirebaseAuthService(config) : DemoAuthService(config);
+  Future<void> _updateMe(Doc data) => store.update('users/${uid!}', data);
+
+  Future<void> acceptCurrentConsent() => _updateMe({'consent': _consent()});
+  Future<void> updateName(String name) => _updateMe({'name': name});
+  Future<void> sendPaymentNotice(String note) => _updateMe({
+        'paymentNotice': {'at': DocStore.now, 'note': note},
+      });
+
+  /// Asks the admin to make this account a tutor (or takes the request back).
+  Future<void> requestTutor(bool on) => _updateMe({'tutorRequest': on});
+
+  /// Homework, tasks and progress of a student who deletes their account.
+  Future<void> _deleteMyData(String uid) async {
+    for (final c in const ['submissions', 'assignments']) {
+      for (final d in await store.findWhere(c, {'studentUid': uid})) {
+        await store.delete('$c/${d.id}');
+      }
+    }
+    await store.delete('progress/$uid');
+    await store.delete('users/$uid');
+  }
+
+  // ----- tutor: own students; admin: everyone -----
+  Stream<List<StudentProfile>> students() =>
+      store.watchWhere('users', isAdmin ? const {} : {'tutorUid': uid}).map((rows) => [for (final r in rows) StudentProfile.fromMap(r.id, r.data)]
+        ..sort((a, b) => (b.createdAt ?? DateTime.now()).compareTo(a.createdAt ?? DateTime.now())));
+
+  Future<void> setAccessUntil(String uid, DateTime? until) =>
+      store.update('users/$uid', {'accessUntil': until ?? DocStore.remove});
+  Future<void> setTutorNote(String uid, String note) => store.update('users/$uid', {'tutorNote': note});
+
+  // ----- admin only -----
+  Stream<List<TutorInfo>> tutors() => store.watchWhere('tutors', const {}).map((rows) => [
+        for (final r in rows) TutorInfo(r.id, (r.data['name'] ?? '') as String, (r.data['email'] ?? '') as String),
+      ]..sort((a, b) => a.label.toLowerCase().compareTo(b.label.toLowerCase())));
+
+  Future<void> makeTutor(StudentProfile s) async {
+    await store.set('tutors/${s.uid}', {'name': s.name, 'email': s.email, 'addedAt': DocStore.now});
+    if (s.tutorRequest) await declineTutor(s.uid);
+  }
+
+  /// Closes a request without making the person a tutor.
+  Future<void> declineTutor(String uid) => store.update('users/$uid', {'tutorRequest': false});
+  Future<void> removeTutor(String uid) => store.delete('tutors/$uid');
+
+  /// Moves a student to another tutor ('' = none). Groups belong to a tutor,
+  /// so the student leaves the old ones.
+  Future<void> moveStudent(String uid, String tutorUid) =>
+      store.update('users/$uid', {'tutorUid': tutorUid, 'groups': <String>[]});
+
+  static AuthService create(AppConfig config, DocStore store) =>
+      config.usesFirebase ? FirebaseAuthService(config, store) : DemoAuthService(config, store);
 }
 
 // =====================================================================
@@ -157,17 +248,18 @@ abstract class AuthService extends ChangeNotifier {
 // =====================================================================
 class FirebaseAuthService extends AuthService {
   final AppConfig config;
-  FirebaseAuthService(this.config);
+  FirebaseAuthService(this.config, super.store);
   final _auth = FirebaseAuth.instance;
-  final _db = FirebaseFirestore.instance;
-  bool _tutor = false;
+  bool _tutor = false, _admin = false;
   StudentProfile? _profile;
-  Object? _profileSub;
+  StreamSubscription<Doc?>? _profileSub;
 
   @override
   bool get isSignedIn => _auth.currentUser != null;
   @override
-  bool get isTutor => _tutor;
+  bool get isTutor => _tutor || _admin;
+  @override
+  bool get isAdmin => _admin;
   @override
   String? get email => _auth.currentUser?.email;
   @override
@@ -176,8 +268,6 @@ class FirebaseAuthService extends AuthService {
   StudentProfile? get profile => _profile;
   @override
   bool get needsEmail => true;
-
-  DocumentReference<Map<String, dynamic>> _userDoc(String uid) => _db.doc('users/$uid');
 
   @override
   Future<void> init() async {
@@ -188,36 +278,49 @@ class FirebaseAuthService extends AuthService {
     });
   }
 
+  Future<bool> _exists(String path) async {
+    try {
+      return await store.get(path) != null;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> _readRole(String uid) async {
+    final r = await Future.wait([_exists('tutors/$uid'), _exists('admins/$uid')]);
+    _tutor = r[0];
+    _admin = r[1];
+  }
+
   Future<void> _refresh(User? u) async {
-    (_profileSub as dynamic)?.cancel();
+    _profileSub?.cancel();
     _profileSub = null;
     if (u == null) {
-      _tutor = false;
+      _tutor = _admin = false;
       _profile = null;
       return;
     }
-    try {
-      _tutor = (await _db.doc('tutors/${u.uid}').get()).exists;
-      // The server rules read the trial length and the account requirement
-      // from settings/app, so keep it in line with app_config.json.
-      if (_tutor) {
-        _db.doc('settings/app').set({
-          'requireAccount': config.requireAccount,
-          'freeTrialDays': config.freeTrialDays,
-        }, SetOptions(merge: true)).ignore();
-      }
-    } catch (_) {
-      _tutor = false;
+    await _readRole(u.uid);
+    // The server rules read the trial length and the account requirement
+    // from settings/app, so keep it in line with app_config.json.
+    if (isTutor) {
+      FirebaseFirestore.instance.doc('settings/app').set({
+        'requireAccount': config.requireAccount,
+        'freeTrialDays': config.freeTrialDays,
+      }, SetOptions(merge: true)).ignore();
     }
+    StudentProfile? read(Doc? d) => d == null ? null : StudentProfile.fromMap(u.uid, d);
     try {
-      final d = await _userDoc(u.uid).get();
-      _profile = d.exists ? StudentProfile.fromMap(u.uid, d.data()!) : null;
+      _profile = read(await store.get('users/${u.uid}'));
     } catch (_) {
       _profile = null;
     }
     // Live updates, so access turns on the moment the tutor switches it.
-    _profileSub = _userDoc(u.uid).snapshots().listen((d) {
-      _profile = d.exists ? StudentProfile.fromMap(u.uid, d.data()!) : null;
+    _profileSub = store.watch('users/${u.uid}').listen((d) async {
+      final asked = _profile?.tutorRequest ?? false;
+      _profile = read(d);
+      // The admin answered a "make me a tutor" request.
+      if (asked && !(_profile?.tutorRequest ?? false)) await _readRole(u.uid);
       notifyListeners();
     }, onError: (_) {});
   }
@@ -233,15 +336,11 @@ class FirebaseAuthService extends AuthService {
       });
 
   @override
-  Future<void> signUp({required String name, required String email, required String password}) async {
+  Future<void> signUp({required String name, required String email, required String password, bool wantsToTeach = false}) async {
     try {
       final cred = await _auth.createUserWithEmailAndPassword(email: email, password: password);
-      await _userDoc(cred.user!.uid).set({
-        'name': name,
-        'email': cred.user!.email ?? email, // as Firebase stores it (the rules compare)
-        'createdAt': FieldValue.serverTimestamp(),
-        'consent': {'version': consentVersion, 'at': FieldValue.serverTimestamp(), 'terms': true, 'privacy': true, 'adult': true},
-      });
+      // The email as Firebase stores it (the rules compare them).
+      await store.set('users/${cred.user!.uid}', AuthService._newUser(name, cred.user!.email ?? email, wantsToTeach));
       await _refresh(cred.user);
       notifyListeners();
     } on FirebaseAuthException catch (e) {
@@ -263,7 +362,7 @@ class FirebaseAuthService extends AuthService {
   @override
   Future<void> signInTutor({required String email, required String password}) async {
     await signIn(email: email, password: password);
-    if (!_tutor) {
+    if (!isTutor) {
       await signOut();
       throw AuthFailure('not-a-tutor');
     }
@@ -286,19 +385,6 @@ class FirebaseAuthService extends AuthService {
   }
 
   @override
-  Future<void> acceptCurrentConsent() => _userDoc(uid!).update({
-        'consent': {'version': consentVersion, 'at': FieldValue.serverTimestamp(), 'terms': true, 'privacy': true, 'adult': true},
-      });
-
-  @override
-  Future<void> updateName(String name) => _userDoc(uid!).update({'name': name});
-
-  @override
-  Future<void> sendPaymentNotice(String note) => _userDoc(uid!).update({
-        'paymentNotice': {'at': FieldValue.serverTimestamp(), 'note': note},
-      });
-
-  @override
   Future<void> deleteAccount({String? password}) async {
     final u = _auth.currentUser;
     if (u == null) return;
@@ -306,7 +392,7 @@ class FirebaseAuthService extends AuthService {
       if (password != null && u.email != null) {
         await u.reauthenticateWithCredential(EmailAuthProvider.credential(email: u.email!, password: password));
       }
-      await _userDoc(u.uid).delete();
+      await _deleteMyData(u.uid);
       await u.delete();
       await _refresh(null);
       notifyListeners();
@@ -314,30 +400,6 @@ class FirebaseAuthService extends AuthService {
       throw _map(e);
     }
   }
-
-  @override
-  Stream<List<StudentProfile>> students() => _db
-      .collection('users')
-      .orderBy('createdAt', descending: true)
-      .snapshots()
-      .map((s) => [for (final d in s.docs) StudentProfile.fromMap(d.id, d.data())]);
-
-  @override
-  Future<void> setAccessUntil(String uid, DateTime? until) =>
-      _userDoc(uid).update({'accessUntil': until == null ? FieldValue.delete() : Timestamp.fromDate(until)});
-
-  @override
-  Future<void> setTutorNote(String uid, String note) => _userDoc(uid).update({'tutorNote': note});
-
-  @override
-  Future<bool> isTutorAccount(String uid) async => (await _db.doc('tutors/$uid').get()).exists;
-
-  @override
-  Future<void> makeTutor(StudentProfile s) =>
-      _db.doc('tutors/${s.uid}').set({'name': s.name, 'email': s.email, 'addedAt': FieldValue.serverTimestamp()});
-
-  @override
-  Future<void> removeTutor(String uid) => _db.doc('tutors/$uid').delete();
 }
 
 // =====================================================================
@@ -345,162 +407,115 @@ class FirebaseAuthService extends AuthService {
 // =====================================================================
 class DemoAuthService extends AuthService {
   final AppConfig config;
-  DemoAuthService(this.config);
+  DemoAuthService(this.config, super.store);
 
-  static const _usersKey = 'demo_users_v1'; // {uid: {..profile.., password}}
-  static const _currentKey = 'demo_current_uid';
-  static const _tutorKey = 'demo_tutor_signed_in';
+  /// The built-in demo tutor, who is also the admin. More tutors can be made
+  /// on the Students page; they sign in with their email like students.
+  static const tutorId = 'demo-tutor';
+  static final _currentKey = 'demo_current_uid${DocStore.demoTab}';
+  static final _tutorKey = 'demo_tutor_signed_in${DocStore.demoTab}';
 
-  Map<String, Map<String, dynamic>> _users = {};
   String? _uid;
   bool _tutor = false;
+  StudentProfile? _profile;
+  StreamSubscription<Doc?>? _sub, _roleSub;
 
   @override
-  bool get isSignedIn => _uid != null || _tutor;
+  bool get isSignedIn => _uid != null;
   @override
-  bool get isTutor => _tutor;
+  bool get isTutor => isAdmin || _tutor;
   @override
-  String? get email => _tutor ? 'demo tutor' : (_uid == null ? null : _users[_uid]?['email'] as String?);
+  bool get isAdmin => _uid == tutorId;
+  @override
+  String? get email => isAdmin ? 'demo tutor' : _profile?.email;
   @override
   String? get uid => _uid;
   @override
-  StudentProfile? get profile => _uid == null || _users[_uid] == null ? null : StudentProfile.fromMap(_uid!, _users[_uid]!);
+  StudentProfile? get profile => _profile;
   @override
   bool get needsEmail => false;
+  @override
+  String get displayName => isAdmin && config.tutorName.isNotEmpty ? config.tutorName : super.displayName;
 
   @override
   Future<void> init() async {
     final p = await SharedPreferences.getInstance();
-    final raw = p.getString(_usersKey);
-    if (raw != null) {
-      _users = (jsonDecode(raw) as Map).map((k, v) => MapEntry(k as String, Map<String, dynamic>.from(v as Map)));
+    await _enter((p.getBool(_tutorKey) ?? false) ? tutorId : p.getString(_currentKey), save: false);
+  }
+
+  Future<void> _enter(String? uid, {bool save = true}) async {
+    _sub?.cancel();
+    _roleSub?.cancel();
+    final d = uid == null ? null : await store.get('users/$uid');
+    if (uid != tutorId && d == null) uid = null;
+    _uid = uid;
+    _profile = d == null ? null : StudentProfile.fromMap(uid!, d);
+    _tutor = uid != null && await store.get('tutors/$uid') != null;
+    if (isAdmin) await store.set('tutors/$tutorId', {'name': displayName, 'email': 'demo tutor', 'addedAt': DocStore.now});
+    if (uid != null && uid != tutorId) {
+      _sub = store.watch('users/$uid').listen((d) {
+        _profile = d == null ? null : StudentProfile.fromMap(uid!, d);
+        notifyListeners();
+      });
+      _roleSub = store.watch('tutors/$uid').listen((d) {
+        if (_tutor == (d != null)) return;
+        _tutor = d != null;
+        notifyListeners();
+      });
     }
-    _uid = p.getString(_currentKey);
-    if (_uid != null && !_users.containsKey(_uid)) _uid = null;
-    _tutor = p.getBool(_tutorKey) ?? false;
+    if (save) {
+      final p = await SharedPreferences.getInstance();
+      uid == null || isAdmin ? await p.remove(_currentKey) : await p.setString(_currentKey, uid);
+      await p.setBool(_tutorKey, isAdmin);
+      notifyListeners();
+    }
   }
 
-  Future<void> _save() async {
-    final p = await SharedPreferences.getInstance();
-    await p.setString(_usersKey, jsonEncode(_users));
-    _uid == null ? await p.remove(_currentKey) : await p.setString(_currentKey, _uid!);
-    await p.setBool(_tutorKey, _tutor);
-    notifyListeners();
-  }
-
-  String? _uidByEmail(String email) {
-    for (final e in _users.entries) {
-      if ((e.value['email'] as String).toLowerCase() == email.toLowerCase()) return e.key;
+  Future<DocRow?> _byEmail(String email) async {
+    for (final r in await store.findWhere('users', const {})) {
+      if ((r.data['email'] as String).toLowerCase() == email.toLowerCase()) return r;
     }
     return null;
   }
 
   @override
-  Future<void> signUp({required String name, required String email, required String password}) async {
+  Future<void> signUp({required String name, required String email, required String password, bool wantsToTeach = false}) async {
     if (!email.contains('@')) throw AuthFailure('invalid-email');
     if (password.length < 6) throw AuthFailure('weak-password');
-    if (_uidByEmail(email) != null) throw AuthFailure('email-in-use');
-    final id = 'demo-${DateTime.now().millisecondsSinceEpoch.toRadixString(36)}${Random().nextInt(1 << 30).toRadixString(36)}';
-    _users[id] = {
-      'name': name,
-      'email': email,
+    if (await _byEmail(email) != null) throw AuthFailure('email-in-use');
+    final id = 'demo-${store.newId().substring(0, 10)}';
+    await store.set('users/$id', {
+      ...AuthService._newUser(name, email, wantsToTeach),
       'password': password, // demo only: never do this with real accounts
-      'createdAt': DateTime.now().toIso8601String(),
-      'consent': {'version': consentVersion},
-    };
-    _uid = id;
-    _tutor = false;
-    await _save();
+    });
+    await _enter(id);
   }
 
   @override
   Future<void> signIn({required String email, required String password}) async {
-    final id = _uidByEmail(email);
-    if (id == null || _users[id]!['password'] != password) throw AuthFailure('wrong-password');
-    _uid = id;
-    _tutor = false;
-    await _save();
+    final r = await _byEmail(email);
+    if (r == null || r.data['password'] != password) throw AuthFailure('wrong-password');
+    await _enter(r.id);
   }
 
   @override
   Future<void> signInTutor({required String email, required String password}) async {
     if (password != config.demoTutorPassword) throw AuthFailure('wrong-password');
-    _tutor = true;
-    _uid = null;
-    await _save();
+    await _enter(tutorId);
   }
 
   @override
-  Future<void> signOut() async {
-    _uid = null;
-    _tutor = false;
-    await _save();
-  }
+  Future<void> signOut() => _enter(null);
 
   @override
   Future<void> sendPasswordReset(String email) async {}
 
   @override
-  Future<void> acceptCurrentConsent() async {
-    _users[_uid!]!['consent'] = {'version': consentVersion};
-    await _save();
-  }
-
-  @override
-  Future<void> updateName(String name) async {
-    _users[_uid!]!['name'] = name;
-    await _save();
-  }
-
-  @override
-  Future<void> sendPaymentNotice(String note) async {
-    _users[_uid!]!['paymentNotice'] = {'at': DateTime.now().toIso8601String(), 'note': note};
-    await _save();
-  }
-
-  @override
   Future<void> deleteAccount({String? password}) async {
-    _users.remove(_uid);
-    _uid = null;
-    await _save();
+    final id = _uid;
+    if (id == null) return;
+    await _sub?.cancel();
+    await _deleteMyData(id);
+    await _enter(null);
   }
-
-  @override
-  Stream<List<StudentProfile>> students() async* {
-    List<StudentProfile> list() => [for (final e in _users.entries) StudentProfile.fromMap(e.key, e.value)]
-      ..sort((a, b) => (b.createdAt ?? DateTime(0)).compareTo(a.createdAt ?? DateTime(0)));
-    yield list();
-    // Re-emit whenever something changes on this device.
-    while (true) {
-      await Future<void>.delayed(const Duration(milliseconds: 700));
-      yield list();
-    }
-  }
-
-  @override
-  Future<void> setAccessUntil(String uid, DateTime? until) async {
-    if (until == null) {
-      _users[uid]?.remove('accessUntil');
-    } else {
-      _users[uid]?['accessUntil'] = until.toIso8601String();
-    }
-    await _save();
-  }
-
-  @override
-  Future<void> setTutorNote(String uid, String note) async {
-    _users[uid]?['tutorNote'] = note;
-    await _save();
-  }
-
-  final Set<String> _demoTutors = {};
-
-  @override
-  Future<bool> isTutorAccount(String uid) async => _demoTutors.contains(uid);
-
-  @override
-  Future<void> makeTutor(StudentProfile s) async => _demoTutors.add(s.uid);
-
-  @override
-  Future<void> removeTutor(String uid) async => _demoTutors.remove(uid);
 }

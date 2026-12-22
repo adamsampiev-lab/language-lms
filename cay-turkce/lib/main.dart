@@ -7,16 +7,20 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'config/app_config.dart';
 import 'data/auth_service.dart';
 import 'data/content_repository.dart';
+import 'data/doc_store.dart';
 import 'data/firestore_content_repository.dart';
 import 'data/live_service.dart';
 import 'data/local_content_repository.dart';
+import 'data/tutoring_service.dart';
 import 'firebase_options.dart';
 import 'state/app_state.dart';
+import 'widgets/board.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,9 +35,12 @@ Future<void> main() async {
 
   final ContentRepository content =
       config.usesFirebase ? FirestoreContentRepository(config) : LocalContentRepository(config);
-  final auth = AuthService.create(config);
+  final store = DocStore.create(config);
+  final auth = AuthService.create(config, store);
   final results = await Future.wait<Object?>([stateFuture, content.init(), auth.init()]);
   final state = results[0] as AppState;
+  state.setModeFor(withTutor: auth.isTutor || (auth.profile?.tutorUid ?? '').isNotEmpty);
+  final live = LiveService(store, auth, await SharedPreferences.getInstance());
 
   runApp(
     MultiProvider(
@@ -42,7 +49,9 @@ Future<void> main() async {
         ChangeNotifierProvider<AppState>.value(value: state),
         ChangeNotifierProvider<ContentRepository>.value(value: content),
         ChangeNotifierProvider<AuthService>.value(value: auth),
-        ChangeNotifierProvider<LiveService>(create: (_) => LiveService.create(config)),
+        ChangeNotifierProvider<LiveService>.value(value: live),
+        ChangeNotifierProvider<TutoringService>(create: (_) => TutoringService(store, auth, state), lazy: false),
+        ChangeNotifierProvider<BoardController>(create: (_) => BoardController()),
       ],
       child: const LmsApp(),
     ),

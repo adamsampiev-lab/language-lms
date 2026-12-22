@@ -12,6 +12,7 @@ import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/localized.dart';
 import '../widgets/letter_text_field.dart';
+import '../widgets/live_sync.dart';
 import 'basic_sections.dart' show AudioPlayerTile, isUsableUrl, smartImage;
 import 'quiz_section.dart';
 
@@ -54,8 +55,14 @@ class ReadingSection extends StatefulWidget {
   State<ReadingSection> createState() => _ReadingSectionState();
 }
 
-class _ReadingSectionState extends State<ReadingSection> {
+class _ReadingSectionState extends State<ReadingSection> with LiveSync<ReadingSection> {
   bool _showTranslation = false;
+
+  @override
+  void initState() {
+    super.initState();
+    onLive('translation', (v) => _showTranslation = v == true);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +90,10 @@ class _ReadingSectionState extends State<ReadingSection> {
           child: TextButton.icon(
             icon: const Icon(Icons.translate, size: 18),
             label: Text(_showTranslation ? l.hideTranslation : l.showTranslation),
-            onPressed: () => setState(() => _showTranslation = !_showTranslation),
+            onPressed: () {
+              setState(() => _showTranslation = !_showTranslation);
+              sendLive('translation', _showTranslation);
+            },
           ),
         ),
         if (_showTranslation) Text(translation, style: TextStyle(color: c.muted, height: 1.55, fontSize: 15)),
@@ -110,8 +120,14 @@ class SpeakingSection extends StatefulWidget {
   State<SpeakingSection> createState() => _SpeakingSectionState();
 }
 
-class _SpeakingSectionState extends State<SpeakingSection> {
+class _SpeakingSectionState extends State<SpeakingSection> with LiveSync<SpeakingSection> {
   final Set<int> _revealed = {};
+
+  @override
+  void initState() {
+    super.initState();
+    onLive('reveal', (v) => _revealed.add(v as int));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -166,7 +182,10 @@ class _SpeakingSectionState extends State<SpeakingSection> {
                   child: OutlinedButton.icon(
                     icon: const Icon(Icons.record_voice_over_outlined, size: 18),
                     label: Text(l.showModelAnswer),
-                    onPressed: () => setState(() => _revealed.add(i)),
+                    onPressed: () {
+                      setState(() => _revealed.add(i));
+                      sendLive('reveal', i);
+                    },
                   ),
                 ),
         ),
@@ -185,10 +204,20 @@ class WritingSection extends StatefulWidget {
   State<WritingSection> createState() => _WritingSectionState();
 }
 
-class _WritingSectionState extends State<WritingSection> {
+class _WritingSectionState extends State<WritingSection> with LiveSync<WritingSection> {
   final _ctrl = TextEditingController();
   bool _showModel = false;
   final Set<int> _ticked = {};
+
+  @override
+  void initState() {
+    super.initState();
+    onLive('text', (v) => showLiveText(_ctrl, v));
+    onLive('model', (v) => _showModel = v == true);
+    onLive('tick', (v) => _tick((v as List)[0] as int, v[1] == true));
+  }
+
+  void _tick(int i, bool on) => on ? _ticked.add(i) : _ticked.remove(i);
 
   @override
   void dispose() {
@@ -209,13 +238,22 @@ class _WritingSectionState extends State<WritingSection> {
       const SizedBox(height: 14),
       Glossary(items: widget.section.list('glossary')),
       const SizedBox(height: 14),
-      LetterTextField(controller: _ctrl, hintText: l.writeHere, minLines: 5, maxLines: 12),
+      LetterTextField(
+        controller: _ctrl,
+        hintText: l.writeHere,
+        minLines: 5,
+        maxLines: 12,
+        onChanged: (_) => sendLiveTyping('text', () => _ctrl.text),
+      ),
       const SizedBox(height: 14),
       if ((d['modelAnswer'] ?? '').toString().isNotEmpty)
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: FilledButton.tonal(
-            onPressed: () => setState(() => _showModel = !_showModel),
+            onPressed: () {
+              setState(() => _showModel = !_showModel);
+              sendLive('model', _showModel);
+            },
             child: Text(_showModel ? l.hideModelAnswer : l.showModelAnswer),
           ),
         ),
@@ -240,7 +278,10 @@ class _WritingSectionState extends State<WritingSection> {
             controlAffinity: ListTileControlAffinity.leading,
             activeColor: c.accent,
             value: _ticked.contains(i),
-            onChanged: (v) => setState(() => v == true ? _ticked.add(i) : _ticked.remove(i)),
+            onChanged: (v) {
+              setState(() => _tick(i, v == true));
+              sendLive('tick', [i, v == true]);
+            },
             title: Text(tx(checks[i], lang)),
           ),
       ],

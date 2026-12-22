@@ -12,9 +12,12 @@
 //   /access                    how to pay (bank transfer) + "I've paid"
 //   /privacy, /terms           legal texts; /consent asks to accept new ones
 //   /enrol, /contact           become a student; contact the tutor
-//   /join/K7M2QX               follow a live class
+//   /join/K7M2QX               follow a live lesson
+//   /invite/K7M2QX             a tutor's (or a group's) invitation
+//   /tasks                     student: homework given and sent
 //   /tutor                     Tutor area (sign-in required)
-//   /tutor/students            student list, access and payments
+//   /tutor/students            students, groups, access and payments
+//   /tutor/inbox               homework to check
 //   /tutor/lesson/<id>         lesson editor
 //   /tutor/unit/<id>           unit editor
 
@@ -34,16 +37,20 @@ import 'screens/account/account_screen.dart';
 import 'screens/account/auth_screen.dart';
 import 'screens/account/legal_screens.dart';
 import 'screens/contact_enrol.dart';
+import 'screens/invite_screen.dart';
 import 'screens/join_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/lesson_screen.dart';
 import 'screens/level_screen.dart';
 import 'screens/memorize_screen.dart';
+import 'screens/tasks_screen.dart';
 import 'screens/tutor/tutor_area.dart' deferred as tutor;
 import 'screens/unit_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
+import 'widgets/board.dart';
 import 'widgets/deferred_screen.dart';
+import 'widgets/live_sync.dart';
 
 class LmsApp extends StatefulWidget {
   const LmsApp({super.key});
@@ -60,22 +67,58 @@ class _LmsAppState extends State<LmsApp> {
   // Built once: building a theme is not free and it only depends on the config.
   late final ThemeData _light = AppTheme.build(context.read<AppConfig>(), Brightness.light);
   late final ThemeData _dark = AppTheme.build(context.read<AppConfig>(), Brightness.dark);
+  late final AuthService _auth = context.read<AuthService>();
+  late String _account;
   String? _lastFollowed;
+  bool _wasInLesson = false;
 
   @override
   void initState() {
     super.initState();
+    _account = _accountKey();
     _live.addListener(_followLive);
+    _auth.addListener(_followAccount);
+    _router.routerDelegate.addListener(_shareRoute);
+    // A lesson picked up again after a page reload.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _followLive());
   }
 
   @override
   void dispose() {
     _live.removeListener(_followLive);
+    _auth.removeListener(_followAccount);
+    _router.routerDelegate.removeListener(_shareRoute);
     super.dispose();
   }
 
-  /// A student following a live class jumps to whatever the tutor shows.
+  bool get _withTutor => _auth.isTutor || (_auth.profile?.tutorUid ?? '').isNotEmpty;
+  String _accountKey() => '${_auth.uid} $_withTutor';
+
+  /// Signing in, out, or getting a tutor sets the study mode.
+  void _followAccount() {
+    final now = _accountKey();
+    if (now == _account) return;
+    _account = now;
+    if (!_live.inLesson) context.read<AppState>().setModeFor(withTutor: _withTutor);
+  }
+
+  /// Teaching live: the page the tutor opens is opened for the students too.
+  /// The tutor's own pages (editor, students, account) are not shared.
+  void _shareRoute() {
+    if (_live.hosting == null) return;
+    final uri = _router.routerDelegate.currentConfiguration.uri;
+    const shared = {'', 'level', 'unit', 'lesson', 'grammar', 'practice', 'practice-level'};
+    if (shared.contains(uri.pathSegments.firstOrNull ?? '')) _live.moveTo(uri.toString());
+  }
+
+  /// A student following a live lesson jumps to whatever the tutor shows.
   void _followLive() {
+    if (!mounted) return;
+    if (_live.inLesson != _wasInLesson) {
+      _wasInLesson = _live.inLesson;
+      final state = context.read<AppState>();
+      _wasInLesson ? state.setMode(StudyMode.live) : state.setModeFor(withTutor: _withTutor);
+    }
     final f = _live.following;
     if (_live.endedNotice) {
       _live.endedNotice = false;
@@ -89,12 +132,9 @@ class _LmsAppState extends State<LmsApp> {
       _lastFollowed = null;
       return;
     }
-    final target = '/lesson/${f.lessonId}?s=${f.sectionIndex}';
-    if (target == _lastFollowed) return;
-    _lastFollowed = target;
-    final state = context.read<AppState>();
-    if (!state.isLive) state.setMode(StudyMode.live);
-    _router.go(target);
+    if (f.route == _lastFollowed || !f.route.startsWith('/')) return;
+    _lastFollowed = f.route;
+    _router.go(f.route);
   }
 
   @override
@@ -120,6 +160,7 @@ class _LmsAppState extends State<LmsApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: _router,
+      builder: (_, child) => BoardLayer(child: child!),
     );
   }
 }
@@ -136,7 +177,7 @@ GoRouter _buildRouter(AuthService auth) {
       }
       if (path == '/tutor/login' && auth.isTutor) return '/tutor';
       // The account page needs a sign-in; sign-in pages don't once signed in.
-      if (path == '/account' && !auth.isSignedIn) return '/sign-in?from=/account';
+      if ((path == '/account' || path == '/tasks') && !auth.isSignedIn) return '/sign-in?from=$path';
       if ((path == '/sign-in' || path == '/sign-up') && auth.isSignedIn && (auth.isTutor || auth.profile != null)) {
         final from = st.uri.queryParameters['from'];
         return (from != null && from.startsWith('/') && !from.startsWith('//')) ? from : '/';
@@ -155,12 +196,15 @@ GoRouter _buildRouter(AuthService auth) {
       GoRoute(path: '/grammar/:id', builder: (_, s) => GrammarTopicScreen(topicId: s.pathParameters['id']!)),
       GoRoute(
         path: '/practice/:lesson/:section',
-        builder: (_, s) => PracticeScreen.topic(
-            lessonId: s.pathParameters['lesson']!,
-            sectionIndex: int.tryParse(s.pathParameters['section']!) ?? 0,
-            back: s.uri.queryParameters['back']),
+        builder: (_, s) => LiveBlock(
+          id: s.uri.path,
+          child: PracticeScreen.topic(
+              lessonId: s.pathParameters['lesson']!,
+              sectionIndex: int.tryParse(s.pathParameters['section']!) ?? 0,
+              back: s.uri.queryParameters['back']),
+        ),
       ),
-      GoRoute(path: '/practice-level/:level', builder: (_, s) => PracticeScreen.level(level: s.pathParameters['level']!)),
+      GoRoute(path: '/practice-level/:level', builder: (_, s) => LiveBlock(id: s.uri.path, child: PracticeScreen.level(level: s.pathParameters['level']!))),
       GoRoute(path: '/level/:id', builder: (_, s) => LevelScreen(levelId: s.pathParameters['id']!)),
       GoRoute(path: '/unit/:id', builder: (_, s) => UnitScreen(unitId: s.pathParameters['id']!)),
       GoRoute(
@@ -170,7 +214,7 @@ GoRouter _buildRouter(AuthService auth) {
           sectionIndex: int.tryParse(s.uri.queryParameters['s'] ?? '') ?? 0,
         ),
         routes: [
-          GoRoute(path: 'words', builder: (_, s) => MemorizeScreen(lessonId: s.pathParameters['id']!)),
+          GoRoute(path: 'words', builder: (_, s) => LiveBlock(id: 'words/${s.pathParameters['id']}', child: MemorizeScreen(lessonId: s.pathParameters['id']!))),
         ],
       ),
       GoRoute(path: '/sign-in', builder: (_, s) => AuthScreen(signUp: false, from: s.uri.queryParameters['from'])),
@@ -183,8 +227,11 @@ GoRouter _buildRouter(AuthService auth) {
       GoRoute(path: '/enrol', builder: (_, _) => const EnrolScreen()),
       GoRoute(path: '/contact', builder: (_, _) => const ContactScreen()),
       GoRoute(path: '/join/:code', builder: (_, s) => JoinScreen(code: s.pathParameters['code']!)),
+      GoRoute(path: '/invite/:code', builder: (_, s) => InviteScreen(key: ValueKey(s.uri.path), code: s.pathParameters['code']!)),
+      GoRoute(path: '/tasks', builder: (_, _) => const TasksScreen()),
+      GoRoute(path: '/tutor/inbox', builder: (_, _) => DeferredScreen(load: tutor.loadLibrary, builder: () => tutor.InboxScreen())),
       GoRoute(path: '/tutor/login', builder: (_, _) => DeferredScreen(load: tutor.loadLibrary, builder: () => tutor.TutorLoginScreen())),
-      GoRoute(path: '/tutor/students', builder: (_, _) => DeferredScreen(load: tutor.loadLibrary, builder: () => tutor.StudentsScreen())),
+      GoRoute(path: '/tutor/students', builder: (_, s) => DeferredScreen(load: tutor.loadLibrary, builder: () => tutor.StudentsScreen(tab: s.uri.queryParameters['tab']))),
       GoRoute(path: '/tutor', builder: (_, _) => DeferredScreen(load: tutor.loadLibrary, builder: () => tutor.TutorHomeScreen())),
       GoRoute(
         path: '/tutor/lesson/:id',

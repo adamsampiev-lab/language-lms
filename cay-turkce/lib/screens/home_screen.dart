@@ -9,14 +9,17 @@ import '../config/app_config.dart';
 import '../data/auth_service.dart';
 import '../data/content_repository.dart';
 import '../data/live_service.dart';
+import '../data/tutoring_service.dart';
 import '../l10n/app_localizations.dart';
 import '../models/content.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/localized.dart';
 import '../widgets/app_shell.dart';
+import '../widgets/board.dart';
 import '../widgets/brand_mark.dart';
 import '../widgets/common.dart';
+import '../widgets/live_start.dart';
 import 'grammar_screen.dart';
 import 'contact_enrol.dart';
 import 'join_screen.dart';
@@ -41,6 +44,7 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _Hero(firstLevel: firstLevelWithUnits),
+            const _MyWork(),
             if (state.isLive && cfg.classLinks.values.any((v) => v.isNotEmpty)) ...[
               const SizedBox(height: 20),
               Wrap(spacing: 10, runSpacing: 10, children: [
@@ -80,6 +84,8 @@ class HomeScreen extends StatelessWidget {
             }),
             const SizedBox(height: 20),
             const _GrammarCard(),
+            const SizedBox(height: 14),
+            const _BoardCard(),
             const SizedBox(height: 48),
             const ContactSection(),
             const SizedBox(height: 40),
@@ -330,6 +336,110 @@ class _AngleClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(_AngleClipper old) => old.rtl != rtl;
+}
+
+/// What waits for the signed-in person: the tutor starts a lesson, checks
+/// homework and (the admin) answers requests; the student sees their tasks.
+class _MyWork extends StatelessWidget {
+  const _MyWork();
+
+  @override
+  Widget build(BuildContext context) {
+    final auth = context.watch<AuthService>();
+    final t = context.watch<TutoringService>();
+    final cfg = context.read<AppConfig>();
+    final l = AppLocalizations.of(context);
+    final hasTutor = auth.profile?.tutorUid.isNotEmpty ?? false;
+    if (!auth.isTutor && !hasTutor && t.submissions.isEmpty) return const SizedBox.shrink();
+
+    final cards = auth.isTutor
+        ? [
+            _WorkCard(Icons.inbox_outlined, l.inbox, l.inboxSub, t.submissions.length, '/tutor/inbox'),
+            _WorkCard(
+              Icons.people_outline,
+              l.students,
+              t.tutorRequests > 0 ? l.requestsWaiting(t.tutorRequests) : l.studentsSub,
+              t.tutorRequests,
+              t.tutorRequests > 0 ? '/tutor/students?tab=requests' : '/tutor/students',
+            ),
+          ]
+        : [_WorkCard(Icons.assignment_outlined, l.myTasks, l.myTasksSub, t.openWork, '/tasks')];
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const SizedBox(height: 20),
+      if (auth.isTutor && cfg.liveClassMode && !context.watch<LiveService>().inLesson) ...[
+        const LiveStartPanel(),
+        const SizedBox(height: 14),
+      ],
+      LayoutBuilder(builder: (context, box) {
+        final cols = box.maxWidth >= 640 ? cards.length : 1;
+        final w = (box.maxWidth - 14 * (cols - 1)) / cols;
+        return Wrap(spacing: 14, runSpacing: 14, children: [for (final x in cards) SizedBox(width: w, child: x)]);
+      }),
+    ]);
+  }
+}
+
+class _WorkCard extends StatelessWidget {
+  final IconData icon;
+  final String title, sub, path;
+  final int count;
+  const _WorkCard(this.icon, this.title, this.sub, this.count, this.path);
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Panel(
+      borderColor: count > 0 ? c.accent : null,
+      onTap: () => context.go(path),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+      child: Row(children: [
+        Icon(icon, color: c.accent, size: 28),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            Text(sub, style: TextStyle(color: c.muted, fontSize: 13)),
+          ]),
+        ),
+        CountBadge(count),
+        const SizedBox(width: 8),
+        Icon(Icons.arrow_forward, size: 18, color: c.muted),
+      ]),
+    );
+  }
+}
+
+/// Opens an empty whiteboard that belongs to no lesson.
+class _BoardCard extends StatelessWidget {
+  const _BoardCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = context.c;
+    return Panel(
+      onTap: () => context.read<BoardController>().open('free', l.boardFree),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      child: Row(children: [
+        Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(color: c.accentSoft, borderRadius: BorderRadius.circular(12)),
+          child: Icon(Icons.draw_outlined, color: c.accent, size: 28),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.board, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 2),
+            Text(l.boardSub, style: TextStyle(color: c.muted)),
+          ]),
+        ),
+        Icon(Icons.arrow_forward, color: c.accent),
+      ]),
+    );
+  }
 }
 
 /// Home entry to the Grammar tab: every grammar topic, every level.

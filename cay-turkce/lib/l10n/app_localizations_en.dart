@@ -945,14 +945,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get startLiveClass => 'Start live class';
-
-  @override
   String get liveHostHelp =>
       'Students enter this code to follow your screen. When you move to another section or lesson, they move too.';
-
-  @override
-  String get endLiveClass => 'End class';
 
   @override
   String get joinWithCode => 'Join with a class code';
@@ -1139,33 +1133,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get meetingLink => 'Video call link (Zoom or Google Meet)';
-
-  @override
-  String get meetingLinkHint => 'Paste your Zoom or Meet link';
-
-  @override
-  String get meetingNewMeet => 'New Google Meet';
-
-  @override
-  String get meetingNewZoom => 'Open Zoom';
-
-  @override
-  String get meetingRemember =>
-      'Saved on this device and shared with students who join.';
-
-  @override
-  String get meetingOptional =>
-      'You can start without a link and teach the screen only.';
-
-  @override
-  String get startAndOpenCall => 'Start class';
-
-  @override
   String get openCall => 'Open call';
-
-  @override
-  String get joinVideoCall => 'Join video call';
 
   @override
   String get meetingInvalid => 'The link must start with https://';
@@ -1369,4 +1337,502 @@ class AppLocalizationsEn extends AppLocalizations {
   String dictationAnswer(String word) {
     return 'The word was: $word';
   }
+
+  @override
+  String get startLesson => 'Start lesson';
+
+  @override
+  String get startWithoutCall => 'Start without a video call';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get startLessonFirst =>
+      'The first time we ask for your video room. After that it is one tap.';
+
+  @override
+  String startLessonRoom(String name) {
+    return 'Opens your $name room and starts the live lesson.';
+  }
+
+  @override
+  String get liveForWhom => 'For whom:';
+
+  @override
+  String get liveForCode => 'Anyone with the code';
+
+  @override
+  String liveForGroup(String name) {
+    return 'Group: $name';
+  }
+
+  @override
+  String liveShareText(String code) {
+    return 'Join my live lesson. Code: $code';
+  }
+
+  @override
+  String get roomStep1 => 'Where do you hold video calls?';
+
+  @override
+  String get roomStep2 => 'Your video room';
+
+  @override
+  String get roomOther => 'Another service';
+
+  @override
+  String get roomPasteHelp =>
+      'Create a room or open yours, copy its invitation link and paste it here.';
+
+  @override
+  String get roomJitsiHelp =>
+      'We made a room for you. You can use it as it is.';
+
+  @override
+  String roomCreate(String name) {
+    return 'Create a room in $name';
+  }
+
+  @override
+  String get roomLink => 'Room link';
+
+  @override
+  String get roomRemember => 'Remember as my permanent room';
+
+  @override
+  String get joinCall => 'Join the call';
+
+  @override
+  String get liveSound => 'Sound here too';
+
+  @override
+  String get liveSoundHelp =>
+      'Recordings play on the student\'s device. Turn this on to hear them here too.';
+
+  @override
+  String get liveInvite => 'Code and link';
+
+  @override
+  String get liveTapToListen => 'Your tutor pressed play. Tap ▶ to listen.';
+
+  @override
+  String hostingGroup(String name) {
+    return 'You are teaching the group $name';
+  }
+
+  @override
+  String followingGroup(String name) {
+    return 'Lesson of the group $name';
+  }
+
+  @override
+  String groupLessonStarted(String name) {
+    return 'The lesson of the group $name has started';
+  }
+
+  @override
+  String get endClass => 'End lesson';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get board => 'Whiteboard';
+
+  @override
+  String get boardSub =>
+      'Draw and type during the lesson, then save or share the picture.';
+
+  @override
+  String get boardFree => 'Free page';
+
+  @override
+  String get boardPen => 'Pen';
+
+  @override
+  String get boardText => 'Text';
+
+  @override
+  String get boardEraser => 'Eraser';
+
+  @override
+  String boardSize(int n) {
+    return 'Size $n';
+  }
+
+  @override
+  String get boardColor => 'Colour';
+
+  @override
+  String get boardUndo => 'Undo';
+
+  @override
+  String get boardRedo => 'Redo';
+
+  @override
+  String get boardClear => 'Clear the page';
+
+  @override
+  String get boardPaper => 'Plain, lines or grid';
+
+  @override
+  String get boardBackground => 'Light or dark page';
+
+  @override
+  String get boardShare => 'Share as a picture';
+
+  @override
+  String get boardSaved => 'Saved on this device';
+
+  @override
+  String get boardSavedList => 'Saved boards';
+
+  @override
+  String get boardNoneSaved => 'Nothing saved yet.';
+
+  @override
+  String get boardTypeHere => 'Type here';
+
+  @override
+  String get homework => 'Homework';
+
+  @override
+  String get homeworkNote => 'Note (optional)';
+
+  @override
+  String get homeworkAnswer => 'Your written answer';
+
+  @override
+  String get homeworkSend => 'Send to my tutor';
+
+  @override
+  String get homeworkOtherWays => 'Other ways';
+
+  @override
+  String get homeworkEmpty => 'Tick a task or write an answer first.';
+
+  @override
+  String get homeworkSent => 'Sent to your tutor';
+
+  @override
+  String homeworkSentOn(String date) {
+    return 'Sent $date';
+  }
+
+  @override
+  String get homeworkSendAgain => 'Do it again';
+
+  @override
+  String get homeworkNoTutor =>
+      'To send homework inside the app, enter your tutor\'s code in Account.';
+
+  @override
+  String get workWaiting => 'Waiting for your tutor';
+
+  @override
+  String get workChecked => 'Checked';
+
+  @override
+  String workCheckedGrade(String grade) {
+    return 'Checked · grade $grade';
+  }
+
+  @override
+  String get tutorComment => 'Tutor\'s comment';
+
+  @override
+  String get grade => 'Grade';
+
+  @override
+  String workCheckedToast(String name) {
+    return '$name: marked as checked';
+  }
+
+  @override
+  String get assignTitle => 'Give this homework';
+
+  @override
+  String get assignNoStudents =>
+      'You have no students yet. Send them your invitation from the Students page.';
+
+  @override
+  String get assignNote => 'Message to the student (optional)';
+
+  @override
+  String get assignDue => 'Due date';
+
+  @override
+  String get assign => 'Assign';
+
+  @override
+  String assignTo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Assign to $count students',
+      one: 'Assign to 1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String assignDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Assigned to $count students',
+      one: 'Assigned to 1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get inbox => 'Inbox';
+
+  @override
+  String get inboxSub => 'Homework your students sent';
+
+  @override
+  String get inboxNew => 'New';
+
+  @override
+  String get inboxEmpty => 'Nothing to check right now.';
+
+  @override
+  String get inboxNoneChecked => 'No checked homework yet.';
+
+  @override
+  String get myTasks => 'My tasks';
+
+  @override
+  String get myTasksSub => 'Homework from your tutor, grades and comments';
+
+  @override
+  String get tasksEmpty => 'No tasks yet.';
+
+  @override
+  String get sentByMe => 'Sent by me';
+
+  @override
+  String get doTask => 'Do the homework';
+
+  @override
+  String get tasks => 'Tasks';
+
+  @override
+  String get tasksNone => 'No tasks yet.';
+
+  @override
+  String get studentProgress => 'Progress';
+
+  @override
+  String get progressNone => 'Nothing finished yet.';
+
+  @override
+  String progressLine(int sections, int lessons) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sections,
+      locale: localeName,
+      other: '$sections sections done',
+      one: '1 section done',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      lessons,
+      locale: localeName,
+      other: '$lessons lessons',
+      one: '1 lesson',
+    );
+    return '$_temp0 in $_temp1';
+  }
+
+  @override
+  String progressLast(String lesson) {
+    return 'last opened: $lesson';
+  }
+
+  @override
+  String inviteTitle(String name) {
+    return '$name invites you to study Turkish';
+  }
+
+  @override
+  String inviteBody(String app) {
+    return 'After you enrol, $app shows your tutor your progress and the homework you send.';
+  }
+
+  @override
+  String inviteDone(String name) {
+    return 'You are enrolled with $name';
+  }
+
+  @override
+  String get inviteDoneBody =>
+      'You can send homework to your tutor and join live lessons.';
+
+  @override
+  String get inviteNotFound => 'There is no invitation with this code.';
+
+  @override
+  String get inviteIsTutor =>
+      'You are signed in as a tutor. Students open this link to enrol.';
+
+  @override
+  String get inviteSwitch =>
+      'You already have a tutor. Enrolling here changes your tutor.';
+
+  @override
+  String get enrolWithTutor => 'Enrol';
+
+  @override
+  String get tutorCode => 'Tutor\'s code';
+
+  @override
+  String get myTutor => 'My tutor';
+
+  @override
+  String get haveTutorHelp => 'I have a tutor: enter the code they sent you.';
+
+  @override
+  String haveTutorNow(String name) {
+    return 'Your tutor: $name';
+  }
+
+  @override
+  String get otherTutorCode => 'Enter another code (a group or another tutor)';
+
+  @override
+  String get iAmTutor => 'I\'m a tutor';
+
+  @override
+  String get tutorRequestHelp =>
+      'Do you teach Turkish? Ask for a tutor account.';
+
+  @override
+  String get tutorRequestSent =>
+      'Your request for a tutor account is waiting for an answer.';
+
+  @override
+  String get cancelRequest => 'Cancel request';
+
+  @override
+  String get signUpAsTutor => 'I\'m a tutor and want to teach here';
+
+  @override
+  String get myInvite => 'Invite your students';
+
+  @override
+  String get myInviteHelp =>
+      'Whoever opens this link and enrols becomes your student.';
+
+  @override
+  String inviteShareText(String name, String code) {
+    return '$name invites you to study Turkish. Code: $code';
+  }
+
+  @override
+  String inviteShareGroup(String name, String group, String code) {
+    return '$name invites you to the group $group. Code: $code';
+  }
+
+  @override
+  String get myContacts => 'How students can reach me';
+
+  @override
+  String get myContactsHelp =>
+      'Your students\' homework opens in this chat when they choose Telegram or WhatsApp.';
+
+  @override
+  String get groups => 'Groups';
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get groupName => 'Group name';
+
+  @override
+  String get groupsEmpty =>
+      'No groups yet. A group gets its own invitation, homework and live lessons.';
+
+  @override
+  String get groupInvite => 'Group invitation';
+
+  @override
+  String get groupInviteHelp =>
+      'Whoever enrols with it becomes your student and joins the group.';
+
+  @override
+  String get members => 'Members';
+
+  @override
+  String membersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get renameGroup => 'Rename';
+
+  @override
+  String get deleteGroup => 'Delete group';
+
+  @override
+  String deleteGroupConfirm(String name) {
+    return 'Delete the group $name? The students stay with you.';
+  }
+
+  @override
+  String get filterRequests => 'Requests';
+
+  @override
+  String get requestsEmpty => 'No requests.';
+
+  @override
+  String requestsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tutor requests are waiting',
+      one: '1 tutor request is waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studentsSub => 'Invitations, groups, progress and access';
+
+  @override
+  String get wantsToTeach => 'Wants to be a tutor';
+
+  @override
+  String get requestDeclined => 'Request declined';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get studentsTutor => 'Tutor';
+
+  @override
+  String get noTutor => 'none';
+
+  @override
+  String get roleAdmin => 'Admin';
 }

@@ -482,9 +482,7 @@
       }
     }
   },
-  "startLiveClass": "Start live class",
   "liveHostHelp": "Students enter this code to follow your screen. When you move to another section or lesson, they move too.",
-  "endLiveClass": "End class",
   "joinWithCode": "Join with a class code",
   "classCode": "Class code",
   "join": "Join",
@@ -597,15 +595,7 @@
       }
     }
   },
-  "meetingLink": "Video call link (Zoom or Google Meet)",
-  "meetingLinkHint": "Paste your Zoom or Meet link",
-  "meetingNewMeet": "New Google Meet",
-  "meetingNewZoom": "Open Zoom",
-  "meetingRemember": "Saved on this device and shared with students who join.",
-  "meetingOptional": "You can start without a link and teach the screen only.",
-  "startAndOpenCall": "Start class",
   "openCall": "Open call",
-  "joinVideoCall": "Join video call",
   "meetingInvalid": "The link must start with https://",
   "roleTutor": "Tutor",
   "makeTutor": "Make tutor",
@@ -714,5 +704,324 @@
         "type": "String"
       }
     }
-  }
+  },
+  "startLesson": "Start lesson",
+  "startWithoutCall": "Start without a video call",
+  "change": "Change",
+  "back": "Back",
+  "startLessonFirst": "The first time we ask for your video room. After that it is one tap.",
+  "startLessonRoom": "Opens your {name} room and starts the live lesson.",
+  "@startLessonRoom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "liveForWhom": "For whom:",
+  "liveForCode": "Anyone with the code",
+  "liveForGroup": "Group: {name}",
+  "@liveForGroup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "liveShareText": "Join my live lesson. Code: {code}",
+  "@liveShareText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "roomStep1": "Where do you hold video calls?",
+  "roomStep2": "Your video room",
+  "roomOther": "Another service",
+  "roomPasteHelp": "Create a room or open yours, copy its invitation link and paste it here.",
+  "roomJitsiHelp": "We made a room for you. You can use it as it is.",
+  "roomCreate": "Create a room in {name}",
+  "@roomCreate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roomLink": "Room link",
+  "roomRemember": "Remember as my permanent room",
+  "joinCall": "Join the call",
+  "liveSound": "Sound here too",
+  "liveSoundHelp": "Recordings play on the student's device. Turn this on to hear them here too.",
+  "liveInvite": "Code and link",
+  "liveTapToListen": "Your tutor pressed play. Tap ▶ to listen.",
+  "hostingGroup": "You are teaching the group {name}",
+  "@hostingGroup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "followingGroup": "Lesson of the group {name}",
+  "@followingGroup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupLessonStarted": "The lesson of the group {name} has started",
+  "@groupLessonStarted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endClass": "End lesson",
+  "play": "Play",
+  "pause": "Pause",
+  "board": "Whiteboard",
+  "boardSub": "Draw and type during the lesson, then save or share the picture.",
+  "boardFree": "Free page",
+  "boardPen": "Pen",
+  "boardText": "Text",
+  "boardEraser": "Eraser",
+  "boardSize": "Size {n}",
+  "@boardSize": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boardColor": "Colour",
+  "boardUndo": "Undo",
+  "boardRedo": "Redo",
+  "boardClear": "Clear the page",
+  "boardPaper": "Plain, lines or grid",
+  "boardBackground": "Light or dark page",
+  "boardShare": "Share as a picture",
+  "boardSaved": "Saved on this device",
+  "boardSavedList": "Saved boards",
+  "boardNoneSaved": "Nothing saved yet.",
+  "boardTypeHere": "Type here",
+  "homework": "Homework",
+  "homeworkNote": "Note (optional)",
+  "homeworkAnswer": "Your written answer",
+  "homeworkSend": "Send to my tutor",
+  "homeworkOtherWays": "Other ways",
+  "homeworkEmpty": "Tick a task or write an answer first.",
+  "homeworkSent": "Sent to your tutor",
+  "homeworkSentOn": "Sent {date}",
+  "@homeworkSentOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeworkSendAgain": "Do it again",
+  "homeworkNoTutor": "To send homework inside the app, enter your tutor's code in Account.",
+  "workWaiting": "Waiting for your tutor",
+  "workChecked": "Checked",
+  "workCheckedGrade": "Checked · grade {grade}",
+  "@workCheckedGrade": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorComment": "Tutor's comment",
+  "grade": "Grade",
+  "workCheckedToast": "{name}: marked as checked",
+  "@workCheckedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assignTitle": "Give this homework",
+  "assignNoStudents": "You have no students yet. Send them your invitation from the Students page.",
+  "assignNote": "Message to the student (optional)",
+  "assignDue": "Due date",
+  "assign": "Assign",
+  "assignTo": "{count, plural, =1{Assign to 1 student} other{Assign to {count} students}}",
+  "@assignTo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assignDone": "{count, plural, =1{Assigned to 1 student} other{Assigned to {count} students}}",
+  "@assignDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueOn": "Due {date}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inbox": "Inbox",
+  "inboxSub": "Homework your students sent",
+  "inboxNew": "New",
+  "inboxEmpty": "Nothing to check right now.",
+  "inboxNoneChecked": "No checked homework yet.",
+  "myTasks": "My tasks",
+  "myTasksSub": "Homework from your tutor, grades and comments",
+  "tasksEmpty": "No tasks yet.",
+  "sentByMe": "Sent by me",
+  "doTask": "Do the homework",
+  "tasks": "Tasks",
+  "tasksNone": "No tasks yet.",
+  "studentProgress": "Progress",
+  "progressNone": "Nothing finished yet.",
+  "progressLine": "{sections, plural, =1{1 section done} other{{sections} sections done}} in {lessons, plural, =1{1 lesson} other{{lessons} lessons}}",
+  "@progressLine": {
+    "placeholders": {
+      "sections": {
+        "type": "int"
+      },
+      "lessons": {
+        "type": "int"
+      }
+    }
+  },
+  "progressLast": "last opened: {lesson}",
+  "@progressLast": {
+    "placeholders": {
+      "lesson": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteTitle": "{name} invites you to study Turkish",
+  "@inviteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteBody": "After you enrol, {app} shows your tutor your progress and the homework you send.",
+  "@inviteBody": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteDone": "You are enrolled with {name}",
+  "@inviteDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteDoneBody": "You can send homework to your tutor and join live lessons.",
+  "inviteNotFound": "There is no invitation with this code.",
+  "inviteIsTutor": "You are signed in as a tutor. Students open this link to enrol.",
+  "inviteSwitch": "You already have a tutor. Enrolling here changes your tutor.",
+  "enrolWithTutor": "Enrol",
+  "tutorCode": "Tutor's code",
+  "myTutor": "My tutor",
+  "haveTutorHelp": "I have a tutor: enter the code they sent you.",
+  "haveTutorNow": "Your tutor: {name}",
+  "@haveTutorNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "otherTutorCode": "Enter another code (a group or another tutor)",
+  "iAmTutor": "I'm a tutor",
+  "tutorRequestHelp": "Do you teach Turkish? Ask for a tutor account.",
+  "tutorRequestSent": "Your request for a tutor account is waiting for an answer.",
+  "cancelRequest": "Cancel request",
+  "signUpAsTutor": "I'm a tutor and want to teach here",
+  "myInvite": "Invite your students",
+  "myInviteHelp": "Whoever opens this link and enrols becomes your student.",
+  "inviteShareText": "{name} invites you to study Turkish. Code: {code}",
+  "@inviteShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteShareGroup": "{name} invites you to the group {group}. Code: {code}",
+  "@inviteShareGroup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "myContacts": "How students can reach me",
+  "myContactsHelp": "Your students' homework opens in this chat when they choose Telegram or WhatsApp.",
+  "groups": "Groups",
+  "newGroup": "New group",
+  "groupName": "Group name",
+  "groupsEmpty": "No groups yet. A group gets its own invitation, homework and live lessons.",
+  "groupInvite": "Group invitation",
+  "groupInviteHelp": "Whoever enrols with it becomes your student and joins the group.",
+  "members": "Members",
+  "membersCount": "{count, plural, =1{1 student} other{{count} students}}",
+  "@membersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "renameGroup": "Rename",
+  "deleteGroup": "Delete group",
+  "deleteGroupConfirm": "Delete the group {name}? The students stay with you.",
+  "@deleteGroupConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filterRequests": "Requests",
+  "requestsEmpty": "No requests.",
+  "requestsWaiting": "{count, plural, =1{1 tutor request is waiting} other{{count} tutor requests are waiting}}",
+  "@requestsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studentsSub": "Invitations, groups, progress and access",
+  "wantsToTeach": "Wants to be a tutor",
+  "requestDeclined": "Request declined",
+  "decline": "Decline",
+  "studentsTutor": "Tutor",
+  "noTutor": "none",
+  "roleAdmin": "Admin"
 }

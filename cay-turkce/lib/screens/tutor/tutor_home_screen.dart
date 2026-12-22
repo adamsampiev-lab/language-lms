@@ -9,6 +9,7 @@ import '../../config/app_config.dart';
 import '../../data/auth_service.dart';
 import '../../data/content_repository.dart';
 import '../../data/local_content_repository.dart';
+import '../../data/tutoring_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/content.dart';
 import '../../state/app_state.dart';
@@ -25,6 +26,7 @@ class TutorHomeScreen extends StatelessWidget {
     final cfg = context.read<AppConfig>();
     final repo = context.watch<ContentRepository>();
     final auth = context.watch<AuthService>();
+    final tutoring = context.watch<TutoringService>();
     final lang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
 
@@ -32,9 +34,14 @@ class TutorHomeScreen extends StatelessWidget {
       title: l.tutorArea,
       actions: [
         TextButton.icon(
+          onPressed: () => context.go('/tutor/inbox'),
+          icon: const Icon(Icons.inbox_outlined, size: 18),
+          label: CountLabel(Breakpoints.isPhone(context) ? '' : l.inbox, tutoring.submissions.length),
+        ),
+        TextButton.icon(
           onPressed: () => context.go('/tutor/students'),
           icon: const Icon(Icons.people_outline, size: 18),
-          label: Text(Breakpoints.isPhone(context) ? '' : l.students),
+          label: CountLabel(Breakpoints.isPhone(context) ? '' : l.students, tutoring.tutorRequests),
         ),
         TextButton.icon(
           onPressed: () => openStudentView(context),

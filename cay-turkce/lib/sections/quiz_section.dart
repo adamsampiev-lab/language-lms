@@ -23,6 +23,7 @@ import '../utils/answer_check.dart';
 import '../utils/localized.dart';
 import '../utils/speak.dart';
 import '../widgets/letter_text_field.dart';
+import '../widgets/live_sync.dart';
 
 class QuizSection extends StatefulWidget {
   final List<dynamic> items;
@@ -32,10 +33,24 @@ class QuizSection extends StatefulWidget {
   State<QuizSection> createState() => _QuizSectionState();
 }
 
-class _QuizSectionState extends State<QuizSection> {
+class _QuizSectionState extends State<QuizSection> with LiveSync<QuizSection> {
   /// Answer per item: int (option index), bool (true/false) or String (order).
   final Map<int, dynamic> _answers = {};
   int _resetCounter = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    for (var i = 0; i < widget.items.length; i++) {
+      onLive('answer$i', (v) => _answers[i] = v);
+    }
+    onLive('reset', (_) => _reset());
+  }
+
+  void _reset() {
+    _answers.clear();
+    _resetCounter++;
+  }
 
   bool _isCorrect(Map item, dynamic a) {
     if (a == null) return false;
@@ -69,7 +84,10 @@ class _QuizSectionState extends State<QuizSection> {
           item: items[i] as Map,
           answer: _answers[i],
           isCorrect: _isCorrect(items[i] as Map, _answers[i]),
-          onAnswer: (a) => setState(() => _answers[i] = a),
+          onAnswer: (a) {
+            setState(() => _answers[i] = a);
+            sendLive('answer$i', a);
+          },
         ),
       if (answered > 0)
         Row(children: [
@@ -79,10 +97,10 @@ class _QuizSectionState extends State<QuizSection> {
           TextButton.icon(
             icon: const Icon(Icons.refresh, size: 18),
             label: Text(l.reset),
-            onPressed: () => setState(() {
-              _answers.clear();
-              _resetCounter++;
-            }),
+            onPressed: () {
+              setState(_reset);
+              sendLive('reset', _resetCounter);
+            },
           ),
         ]),
     ]);
@@ -100,12 +118,32 @@ class _QuizItem extends StatefulWidget {
   State<_QuizItem> createState() => _QuizItemState();
 }
 
-class _QuizItemState extends State<_QuizItem> {
+class _QuizItemState extends State<_QuizItem> with LiveSync<_QuizItem> {
   // For "order" items: indexes of the word tiles tapped so far.
   final List<int> _picked = [];
 
   // For "dictation" items: what the student typed.
   final _typed = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    final n = widget.number;
+    onLive('order$n', (v) => _setPicked((v as List).cast<int>()));
+    onLive('typed$n', (v) => showLiveText(_typed, v));
+  }
+
+  void _setPicked(List<int> next) {
+    final total = (widget.item['words'] as List).length;
+    _picked
+      ..clear()
+      ..addAll(next.where((i) => i >= 0 && i < total));
+  }
+
+  void _pick(List<int> next) {
+    setState(() => _setPicked(next));
+    sendLive('order${widget.number}', next);
+  }
 
   @override
   void dispose() {
@@ -225,6 +263,8 @@ class _QuizItemState extends State<_QuizItem> {
     final word = item['answer'] as String;
     void submit() {
       if (answered || _typed.text.trim().isEmpty) return;
+      cancelLiveTyping();
+      sendLive('typed${widget.number}', _typed.text);
       widget.onAnswer(_typed.text);
     }
 
@@ -250,6 +290,7 @@ class _QuizItemState extends State<_QuizItem> {
           child: LetterTextField(
             controller: _typed,
             enabled: !answered,
+            onChanged: (_) => sendLiveTyping('typed${widget.number}', () => _typed.text),
             onSubmitted: (_) => submit(),
           ),
         ),
@@ -285,7 +326,7 @@ class _QuizItemState extends State<_QuizItem> {
             ActionChip(
               label: Text(words[i], style: const TextStyle(fontSize: 16)),
               backgroundColor: c.surface2,
-              onPressed: answered ? null : () => setState(() => _picked.add(i)),
+              onPressed: answered ? null : () => _pick([..._picked, i]),
             ),
       ]),
       if (!answered) ...[
@@ -296,7 +337,7 @@ class _QuizItemState extends State<_QuizItem> {
             child: Text(l.check),
           ),
           const SizedBox(width: 8),
-          TextButton(onPressed: _picked.isEmpty ? null : () => setState(_picked.clear), child: Text(l.reset)),
+          TextButton(onPressed: _picked.isEmpty ? null : () => _pick(const []), child: Text(l.reset)),
         ]),
       ],
     ]);

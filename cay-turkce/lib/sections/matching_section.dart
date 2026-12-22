@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../models/content.dart';
 import '../theme/app_theme.dart';
+import '../widgets/live_sync.dart';
 
 class MatchingSection extends StatefulWidget {
   final Section section;
@@ -14,37 +15,60 @@ class MatchingSection extends StatefulWidget {
   State<MatchingSection> createState() => _MatchingSectionState();
 }
 
-class _MatchingSectionState extends State<MatchingSection> {
+class _MatchingSectionState extends State<MatchingSection> with LiveSync<MatchingSection> {
   late List<List<String>> _pairs;
   late List<int> _rightOrder;
   int? _selectedLeft;
   final Set<int> _matched = {};
   int? _wrongRight;
+  int _round = 0;
 
   @override
   void initState() {
     super.initState();
     _setup();
+    onLive('left', (v) => _pickLeft(v as int));
+    onLive('right', (v) {
+      // Both picks travel, so a missed "left" can't change the result.
+      _selectedLeft = (v as List)[0] as int;
+      _pickRight(v[1] as int);
+    });
+    onLive('again', (v) => _again(v as int));
+  }
+
+  void _again(int round) {
+    _round = round;
+    _setup();
   }
 
   void _setup() {
     _pairs = [for (final p in widget.section.list('pairs')) [for (final x in p as List) '$x']];
-    _rightOrder = List.generate(_pairs.length, (i) => i)..shuffle();
+    _rightOrder = mixed(_pairs.length, _round);
     _matched.clear();
     _selectedLeft = null;
+    _wrongRight = null;
+  }
+
+  void _pickLeft(int i) {
+    _selectedLeft = i;
+    _wrongRight = null;
+  }
+
+  void _pickRight(int pairIndex) {
+    if (pairIndex == _selectedLeft) {
+      _matched.add(pairIndex);
+      _selectedLeft = null;
+      _wrongRight = null;
+    } else {
+      _wrongRight = pairIndex;
+    }
   }
 
   void _tapRight(int pairIndex) {
     if (_selectedLeft == null || _matched.contains(pairIndex)) return;
-    setState(() {
-      if (pairIndex == _selectedLeft) {
-        _matched.add(pairIndex);
-        _selectedLeft = null;
-        _wrongRight = null;
-      } else {
-        _wrongRight = pairIndex;
-      }
-    });
+    final pick = [_selectedLeft, pairIndex];
+    setState(() => _pickRight(pairIndex));
+    sendLive('right', pick);
   }
 
   @override
@@ -85,10 +109,10 @@ class _MatchingSectionState extends State<MatchingSection> {
                   selected: _selectedLeft == i,
                   done: _matched.contains(i),
                   wrong: false,
-                  onTap: () => setState(() {
-                        _selectedLeft = i;
-                        _wrongRight = null;
-                      })),
+                  onTap: () {
+                    setState(() => _pickLeft(i));
+                    sendLive('left', i);
+                  }),
           ]),
         ),
         const SizedBox(width: 12),
@@ -106,7 +130,13 @@ class _MatchingSectionState extends State<MatchingSection> {
           const SizedBox(width: 8),
           Text(l.allMatched, style: TextStyle(color: c.good, fontWeight: FontWeight.w700)),
           const Spacer(),
-          TextButton(onPressed: () => setState(_setup), child: Text(l.playAgain)),
+          TextButton(
+            onPressed: () {
+              setState(() => _again(_round + 1));
+              sendLive('again', _round);
+            },
+            child: Text(l.playAgain),
+          ),
         ]),
     ]);
   }

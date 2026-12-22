@@ -30,7 +30,7 @@ class _AuthScreenState extends State<AuthScreen> {
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
-  bool _adult = false, _terms = false, _privacy = false;
+  bool _adult = false, _terms = false, _privacy = false, _teach = false;
   bool _busy = false;
   String? _error, _info;
 
@@ -61,7 +61,7 @@ class _AuthScreenState extends State<AuthScreen> {
     setState(() => _busy = true);
     try {
       if (widget.signUp) {
-        await auth.signUp(name: _name.text.trim(), email: _email.text.trim(), password: _password.text);
+        await auth.signUp(name: _name.text.trim(), email: _email.text.trim(), password: _password.text, wantsToTeach: _teach);
       } else {
         await auth.signIn(email: _email.text.trim(), password: _password.text);
       }
@@ -145,6 +145,8 @@ class _AuthScreenState extends State<AuthScreen> {
                 tick(_adult, (v) => _adult = v, l.consentAdult, null),
                 tick(_terms, (v) => _terms = v, l.consentTerms, '/terms'),
                 tick(_privacy, (v) => _privacy = v, l.consentPrivacy, '/privacy'),
+                const Divider(height: 18),
+                tick(_teach, (v) => _teach = v, l.signUpAsTutor, null),
               ],
               if (_error != null) ...[
                 const SizedBox(height: 10),

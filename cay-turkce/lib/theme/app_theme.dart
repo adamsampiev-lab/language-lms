@@ -123,12 +123,14 @@ class AppTheme {
       chipTheme: ChipThemeData(
         backgroundColor: p.surface2,
         side: BorderSide.none,
-        labelStyle: TextStyle(color: p.muted, fontSize: 12),
+        selectedColor: p.accentSoft,
+        checkmarkColor: p.accent,
+        labelStyle: TextStyle(color: p.ink, fontSize: 13.5, fontFamily: config.bodyFont),
         shape: const StadiumBorder(),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: p.ink,
-        contentTextStyle: TextStyle(color: p.bg),
+        contentTextStyle: TextStyle(color: p.bg, fontFamily: config.bodyFont),
         behavior: SnackBarBehavior.floating,
       ),
     );
