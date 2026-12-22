@@ -557,11 +557,11 @@
             "en": "What did he bring?"
           },
           "options": [
-            "Sandalyesini",
             "Radyosunu",
-            "Yatağını"
+            "Yatağını",
+            "Sandalyesini"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",

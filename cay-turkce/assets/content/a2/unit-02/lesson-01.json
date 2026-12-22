@@ -587,7 +587,7 @@
           "audioFile": "media/a2-u02-l01-n1.mp3",
           "script": [
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Alo, Elif? Sesin çok kötü."
             },
             {
@@ -595,7 +595,7 @@
               "tr": "Evet, hastayım. Başım ağrıyor, burnum akıyor. Yüzüm bembeyaz."
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Ateşin var mı?"
             },
             {
@@ -603,7 +603,7 @@
               "tr": "Hayır, ateşim yok."
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "O zaman nezle olabilirsin. Bol bol su iç. Ihlamur yap, içine limon koy."
             },
             {
@@ -611,7 +611,7 @@
               "tr": "İlaç almalı mıyım?"
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Önce doktora sormalısın. Bugün işe gitme, evde dinlen."
             },
             {
@@ -643,11 +643,11 @@
             "en": "What's wrong with Elif?"
           },
           "options": [
-            "Dişi ağrıyor.",
             "Başı ağrıyor, burnu akıyor.",
-            "Ayağı ağrıyor."
+            "Ayağı ağrıyor.",
+            "Dişi ağrıyor."
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "trueFalse",
@@ -660,15 +660,15 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Ayşe ne içmesini söylüyor?",
-            "en": "What does Ayşe tell her to drink?"
+            "tr": "İrem ne içmesini söylüyor?",
+            "en": "What does İrem tell her to drink?"
           },
           "options": [
+            "Ayran",
             "Kahve",
-            "Ihlamur",
-            "Ayran"
+            "Ihlamur"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -685,28 +685,6 @@
         }
       ],
       "starterRevision": 2
-    },
-    {
-      "type": "listening",
-      "title": {
-        "en": "Listen",
-        "tr": "Dinle"
-      },
-      "visibility": "liveOnly",
-      "items": [
-        {
-          "title": {
-            "tr": "Bir şarkı"
-          },
-          "audioFile": "media/a2-u02-l01-t1.mp3"
-        }
-      ],
-      "tutorNote": {
-        "en": "A well-known Turkish pop song about home remedies. Live class only (music rights). Use it for fun: ask the student to catch the names of herbs and spices."
-      },
-      "selfStudyNote": {
-        "en": ""
-      }
     },
     {
       "type": "reading",

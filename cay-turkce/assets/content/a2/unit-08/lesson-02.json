@@ -573,11 +573,11 @@
             "en": "Where was Gül born?"
           },
           "options": [
+            "Adana'da",
             "Sivas'ta",
-            "Bursa'da",
-            "Adana'da"
+            "Bursa'da"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -586,11 +586,11 @@
             "en": "What did she study?"
           },
           "options": [
+            "Hukuk",
             "Aşçılık",
-            "Muhasebe",
-            "Hukuk"
+            "Muhasebe"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -599,11 +599,11 @@
             "en": "How many people work at her bakery?"
           },
           "options": [
-            "Üç",
             "Altı",
-            "On"
+            "On",
+            "Üç"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "trueFalse",

@@ -557,11 +557,11 @@
             "en": "Which appliance works the most?"
           },
           "options": [
-            "Çamaşır makinesi",
             "Fırın",
-            "Süpürge"
+            "Süpürge",
+            "Çamaşır makinesi"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
@@ -578,11 +578,11 @@
             "en": "What broke?"
           },
           "options": [
+            "Çaydanlık",
             "Ütü",
-            "Buzdolabı",
-            "Çaydanlık"
+            "Buzdolabı"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -591,11 +591,11 @@
             "en": "When is the repair service coming?"
           },
           "options": [
+            "Pazar",
             "Pazartesi",
-            "Cuma",
-            "Pazar"
+            "Cuma"
           ],
-          "answer": 1
+          "answer": 2
         }
       ],
       "starterRevision": 2

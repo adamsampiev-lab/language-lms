@@ -529,7 +529,7 @@
           "audioFile": "media/a2-u05-l02-n1.mp3",
           "script": [
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Küçükken bir kumbaram vardı. Harçlığımın hepsini harcamadan yarısını oraya atardım. Bir yıl sonra kumbarayı açıp kendime bir bisiklet aldım. Şimdi maaşımın bir kısmını bankaya koyuyorum. Dışarıda yemeyip evde yemek yapıyorum. Böylece her ay biraz para artıyor."
             }
           ]
@@ -553,8 +553,8 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Can harçlığının ne kadarını biriktirirdi?",
-            "en": "How much of his pocket money did Can save?"
+            "tr": "Burak harçlığının ne kadarını biriktirirdi?",
+            "en": "How much of his pocket money did Burak save?"
           },
           "options": [
             "Hepsini",
@@ -570,17 +570,17 @@
             "en": "What did he buy with it?"
           },
           "options": [
-            "Bir bisiklet",
             "Bir telefon",
-            "Bir kitap"
+            "Bir kitap",
+            "Bir bisiklet"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Can şimdi her gün dışarıda yemek yiyor.",
-            "en": "Can eats out every day now."
+            "tr": "Burak şimdi her gün dışarıda yemek yiyor.",
+            "en": "Burak eats out every day now."
           },
           "answer": false
         },

@@ -489,11 +489,11 @@
             "en": "What does Osman ask?"
           },
           "options": [
+            "Dükkânın kirasını",
             "Robotun veresiye yazıp yazmayacağını",
-            "Robotun fiyatını",
-            "Dükkânın kirasını"
+            "Robotun fiyatını"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -502,11 +502,11 @@
             "en": "What risk was mentioned?"
           },
           "options": [
-            "Kiraların artması",
             "Suyun bitmesi",
-            "Okulların kapanması"
+            "Okulların kapanması",
+            "Kiraların artması"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",

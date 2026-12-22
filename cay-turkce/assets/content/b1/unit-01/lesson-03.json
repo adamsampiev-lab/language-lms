@@ -527,11 +527,11 @@
             "en": "What was in the middle of the garden?"
           },
           "options": [
-            "Nar ağacı",
             "Havuz",
-            "Çeşme"
+            "Çeşme",
+            "Nar ağacı"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",

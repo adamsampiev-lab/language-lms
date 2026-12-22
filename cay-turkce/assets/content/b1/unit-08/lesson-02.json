@@ -506,7 +506,7 @@
               "tr": "Bir radyo programında dinleyicilere başarının sırrını sorduk."
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Bence her gün az da olsa çalışmak lazım. Ben gitarı böyle öğrendim."
             },
             {
@@ -538,15 +538,15 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Can'a göre ne lazım?",
-            "en": "What does Can think is needed?"
+            "tr": "Burak'a göre ne lazım?",
+            "en": "What does Burak think is needed?"
           },
           "options": [
+            "Şans",
             "Her gün çalışmak",
-            "Para",
-            "Şans"
+            "Para"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -555,17 +555,17 @@
             "en": "What should one not fear, says Zeynep?"
           },
           "options": [
-            "Hata yapmaktan",
             "Sınavdan",
-            "İnsanlardan"
+            "İnsanlardan",
+            "Hata yapmaktan"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Can neyi öğrendi?",
-            "en": "What did Can learn?"
+            "tr": "Burak neyi öğrendi?",
+            "en": "What did Burak learn?"
           },
           "options": [
             "Gitarı",

@@ -592,7 +592,7 @@
           "audioFile": "media/a2-u06-l01-n1.mp3",
           "script": [
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Selam Elif! Ankara'ya geldim, yurda yerleştim. Odamdan bütün kampüsü görebiliyorum. Oda arkadaşım Nil çok iyi biri, ama geceleri horluyor, bu yüzden pek uyuyamıyorum. Derslerim güzel. Seni ve Pamuk'u çok özledim. Bayramda gelebilirim. Kendine iyi bak!"
             }
           ]
@@ -616,15 +616,15 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Ayşe şimdi nerede?",
-            "en": "Where is Ayşe now?"
+            "tr": "İrem şimdi nerede?",
+            "en": "Where is İrem now?"
           },
           "options": [
+            "Eskişehir'de",
             "Ankara'da",
-            "İzmir'de",
-            "Eskişehir'de"
+            "İzmir'de"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -633,17 +633,17 @@
             "en": "Why can't she sleep much?"
           },
           "options": [
+            "Çok ders çalışıyor.",
             "Oda çok soğuk.",
-            "Nil horluyor.",
-            "Çok ders çalışıyor."
+            "Nil horluyor."
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Ayşe derslerini sevmiyor.",
-            "en": "Ayşe doesn't like her classes."
+            "tr": "İrem derslerini sevmiyor.",
+            "en": "İrem doesn't like her classes."
           },
           "answer": false
         },
@@ -662,28 +662,6 @@
         }
       ],
       "starterRevision": 2
-    },
-    {
-      "type": "listening",
-      "title": {
-        "en": "Listen",
-        "tr": "Dinle"
-      },
-      "visibility": "liveOnly",
-      "items": [
-        {
-          "title": {
-            "tr": "Bir aşk şarkısı"
-          },
-          "audioFile": "media/a2-u06-l01-t1.mp3"
-        }
-      ],
-      "tutorNote": {
-        "en": "A well-known Turkish love song. Live class only (music rights). Use it for 'Senden başka … -AmAm' patterns and feelings vocabulary."
-      },
-      "selfStudyNote": {
-        "en": ""
-      }
     },
     {
       "type": "reading",

@@ -563,11 +563,11 @@
             "en": "What has the master made for fifty years?"
           },
           "options": [
-            "Çay tepsisi",
             "Halı",
-            "Çömlek"
+            "Çömlek",
+            "Çay tepsisi"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -576,11 +576,11 @@
             "en": "How many days per tray?"
           },
           "options": [
-            "Bir",
             "Üç",
-            "On"
+            "On",
+            "Bir"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "mcq",
@@ -589,11 +589,11 @@
             "en": "Who learns at weekends?"
           },
           "options": [
+            "Oğlu",
             "Torunu",
-            "Komşusu",
-            "Oğlu"
+            "Komşusu"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

@@ -561,7 +561,7 @@
           "script": [
             {
               "speaker": "sofia",
-              "tr": "Bir hafta hiçbir dizi izlememeye karar verdik. Telefonlarımızı bile bir kutuya kaldırttım. İlk akşam herkes birbirine bakıp durdu. Üçüncü gün Can bizi satrançla tanıştırdı. Beşinci gün eski radyoyu tamir ettirdik. Hafta bitince televizyon yine açıldı, ama artık yemekte kapalı. Ne kadar çok şey izletiliyormuş bize!"
+              "tr": "Bir hafta hiçbir dizi izlememeye karar verdik. Telefonlarımızı bile bir kutuya kaldırttım. İlk akşam herkes birbirine bakıp durdu. Üçüncü gün Burak bizi satrançla tanıştırdı. Beşinci gün eski radyoyu tamir ettirdik. Hafta bitince televizyon yine açıldı, ama artık yemekte kapalı. Ne kadar çok şey izletiliyormuş bize!"
             }
           ]
         }
@@ -597,15 +597,15 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Can onları neyle tanıştırdı?",
-            "en": "What did Can introduce them to?"
+            "tr": "Burak onları neyle tanıştırdı?",
+            "en": "What did Burak introduce them to?"
           },
           "options": [
+            "Resimle",
             "Satrançla",
-            "Tavlayla",
-            "Resimle"
+            "Tavlayla"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -614,11 +614,11 @@
             "en": "What did they have repaired?"
           },
           "options": [
-            "Radyoyu",
             "Saati",
-            "Televizyonu"
+            "Televizyonu",
+            "Radyoyu"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",

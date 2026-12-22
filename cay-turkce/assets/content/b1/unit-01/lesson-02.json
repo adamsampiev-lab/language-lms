@@ -629,11 +629,11 @@
             "en": "What got into the pharmacy?"
           },
           "options": [
-            "Bir kedi",
             "Bir martı",
-            "Bir köpek"
+            "Bir köpek",
+            "Bir kedi"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "mcq",
@@ -663,11 +663,11 @@
             "en": "What will the weather be tomorrow?"
           },
           "options": [
+            "Hafif yağmurlu",
             "Karlı",
-            "Güneşli",
-            "Hafif yağmurlu"
+            "Güneşli"
           ],
-          "answer": 2
+          "answer": 0
         }
       ],
       "starterRevision": 2

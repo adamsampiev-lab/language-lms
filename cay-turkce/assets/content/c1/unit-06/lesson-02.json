@@ -484,11 +484,11 @@
             "en": "Where was the meeting first planned?"
           },
           "options": [
+            "İnternette",
             "Altı kişilik bir masada",
-            "Bir üniversitede",
-            "İnternette"
+            "Bir üniversitede"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -497,11 +497,11 @@
             "en": "How many people are present?"
           },
           "options": [
+            "Bin",
             "Yirmiden az",
-            "İki yüzü aşkın",
-            "Bin"
+            "İki yüzü aşkın"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "trueFalse",

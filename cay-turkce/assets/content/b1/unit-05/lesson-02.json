@@ -587,23 +587,23 @@
           "audioFile": "media/b1-u05-l02-n1.mp3",
           "script": [
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Cuma akşamı bahçede film göstereceğiz. Neler yapmamız lazım?"
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Önce belediyeden izin almamız gerekiyor. Ben yarın gidip soracağım."
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Perde için beyaz bir çarşaf yeter mi?"
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Yeter, ama rüzgâr varsa iyi bağlamak şart."
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Ben de battaniye toplayacağım. Murat Bey mısır yapmak zorunda kalacak, çünkü söz verdi."
             }
           ]
@@ -631,11 +631,11 @@
             "en": "When is the film?"
           },
           "options": [
+            "Pazar sabahı",
             "Cuma akşamı",
-            "Cumartesi",
-            "Pazar sabahı"
+            "Cumartesi"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -644,11 +644,11 @@
             "en": "What must they do first?"
           },
           "options": [
-            "İzin almaları",
             "Bilet satmaları",
-            "Sandalye almaları"
+            "Sandalye almaları",
+            "İzin almaları"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",

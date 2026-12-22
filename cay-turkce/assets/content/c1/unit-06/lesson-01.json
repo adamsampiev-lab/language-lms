@@ -516,11 +516,11 @@
             "en": "Which day do the shuttles run?"
           },
           "options": [
-            "Cuma",
             "Cumartesi",
-            "Çarşamba"
+            "Çarşamba",
+            "Cuma"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -542,11 +542,11 @@
             "en": "When does registration open?"
           },
           "options": [
+            "On dörtte",
             "Sekiz buçukta",
-            "Onda",
-            "On dörtte"
+            "Onda"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

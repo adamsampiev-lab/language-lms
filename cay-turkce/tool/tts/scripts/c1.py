@@ -58,7 +58,7 @@ narrator: Mahalle meclisinde 'On yıl sonra burada nasıl yaşayacağız?' sorus
   TF('Toplantı kesin bir kararla bitti.', 'The meeting ended with a firm decision.', False)])
 
 L('c1-u03-l01', t('Babaannenin deyimleri', """
-can: Babaannem düz cümle kurmazdı. Geç kalana 'Ağaç oldun mu beklerken?' değil, 'Ayağını sürüyen yola geç çıkar' derdi. Çocukken sinirlenirdim, çünkü her sözünü çözmek gerekirdi. Bir gün arkadaşıma kızıp kapıyı çarptım. Arkamdan yalnızca 'Öfkeyle kalkan zararla oturur' dedi. O akşam barışmak için arkadaşımın evine giden ben oldum. Şimdi fark ediyorum ki uzun bir nasihati dinlemezdim, ama o kısacık söz aklımda kaldı. Atasözü, insana yanlışını yüzüne vurmadan söylemenin yolu galiba.
+burak: Babaannem düz cümle kurmazdı. Geç kalana 'Ağaç oldun mu beklerken?' değil, 'Ayağını sürüyen yola geç çıkar' derdi. Çocukken sinirlenirdim, çünkü her sözünü çözmek gerekirdi. Bir gün arkadaşıma kızıp kapıyı çarptım. Arkamdan yalnızca 'Öfkeyle kalkan zararla oturur' dedi. O akşam barışmak için arkadaşımın evine giden ben oldum. Şimdi fark ediyorum ki uzun bir nasihati dinlemezdim, ama o kısacık söz aklımda kaldı. Atasözü, insana yanlışını yüzüne vurmadan söylemenin yolu galiba.
 """), q=[
   M('Babaanne nasıl konuşurdu?', 'How did the grandmother speak?', ['Deyim ve atasözleriyle', 'Çok uzun cümlelerle', 'Hiç konuşmazdı'], 0),
   M('Konuşan kişi ne yapıp çıktı?', 'What did the speaker do on leaving?', ['Kapıyı çarptı.', 'Ağladı.', 'Güldü.'], 0),
@@ -74,7 +74,7 @@ narrator: Toros köylerinden birinde yaşayan Durmuş Usta, hem çalan hem söyl
   TF('Derslere on bir çocuk katılıyor.', 'Eleven children attend the lessons.', True)], title={'tr': 'Bir ustanın portresi', 'en': 'Portrait of a master'})
 
 L('c1-u03-l03', t('Gönderilmemiş mektuplar', """
-ayse: Teyzemin ölümünden sonra dolabından bir ayakkabı kutusu çıktı. İçinde hiç gönderilmemiş mektuplar vardı; hepsi aynı kişiye yazılmıştı. Birinde şöyle diyordu: 'Sen gittin, ben sanki evin kapısı gibi kaldım; herkes geçiyor, kimse kalmıyor.' Bir başkasında vapurları sayarmışçasına her akşam iskeleye indiğini anlatıyordu. Okumaya hakkım var mıydı, bilmiyorum. Annem yakmamızı istedi. Ben kıyamadım. Kutuyu bağlayıp yerine koydum. O sessiz kadının içinde meğer bir şair yaşıyormuş.
+irem: Teyzemin ölümünden sonra dolabından bir ayakkabı kutusu çıktı. İçinde hiç gönderilmemiş mektuplar vardı; hepsi aynı kişiye yazılmıştı. Birinde şöyle diyordu: 'Sen gittin, ben sanki evin kapısı gibi kaldım; herkes geçiyor, kimse kalmıyor.' Bir başkasında vapurları sayarmışçasına her akşam iskeleye indiğini anlatıyordu. Okumaya hakkım var mıydı, bilmiyorum. Annem yakmamızı istedi. Ben kıyamadım. Kutuyu bağlayıp yerine koydum. O sessiz kadının içinde meğer bir şair yaşıyormuş.
 """), q=[
   M('Mektuplar neyin içindeydi?', 'What were the letters in?', ['Ayakkabı kutusu', 'Sandık', 'Çanta'], 0),
   M('Her akşam nereye iniyormuş?', 'Where did she go every evening?', ['İskeleye', 'Parka', 'Çarşıya'], 0),
@@ -85,7 +85,7 @@ L('c1-u04-l01', t('Kargaların hafızası', """
 narrator: Şehirde en az ilgi gören komşularımızdan biri kargadır. Oysa araştırmacılar, kargaların kendilerine kötü davranan bir insanın yüzünü yıllarca hatırlayabildiğini, üstelik bunu diğerlerine de öğretebildiğini gözlemlemiştir. Bazı kargaların cevizleri yola bırakıp arabaların kırmasını beklediği de bilinmektedir. İnsanlara kıyasla küçücük bir beyne sahip olmalarına karşın, basit aletler kullanabilmeleri şaşırtıcıdır. Bizim gibi aile hâlinde yaşar, yavrularını uzun süre korurlar. Belki de balkonunuzdaki karga sizi sandığınızdan çok daha iyi tanıyordur.
 """), q=[
   M('Kargalar neyi hatırlayabiliyor?', 'What can crows remember?', ['İnsan yüzünü', 'Telefon sesini', 'Araba rengini'], 0),
-  M('Cevizleri nasıl kırdırıyorlar?', 'How do they get walnuts cracked?', ['Arabalara', 'Köpeklere', 'Suya atarak'], 0),
+  M('Cevizleri nasıl kırdırıyorlar?', 'How do they get walnuts cracked?', ['Arabalara ezdirerek', 'Gagalarıyla vurarak', 'Suya atarak'], 0),
   TF('Kargalar bilgiyi diğerlerine öğretebiliyor.', 'Crows can teach others.', True),
   M('Yavruları için ne yaparlar?', 'What do they do for their young?', ['Uzun süre korurlar.', 'Hemen bırakırlar.', 'Başka yuvaya verirler.'], 0)], title={'tr': 'Akıllı komşular', 'en': 'Clever neighbours'})
 
@@ -127,7 +127,7 @@ murat: Sokağımızın sonunda eski bir çeşme var. Yıllarca önünden geçtim
   M('Yazıyı kim çözdü?', 'Who deciphered the inscription?', ['Nevin Hanım', 'Murat Bey', 'Belediye başkanı'], 0),
   M('Çeşmeyi kim yaptırmış?', 'Who had the fountain built?', ['Dul bir kadın', 'Bir sultan', 'Bir tüccar'], 0),
   TF('Çeşmenin suyu hâlâ akıyor.', 'Water still runs from the fountain.', False),
-  M('Uğraşmak ne kadar sürdü?', 'How long did it take?', ['İki gün', 'İki hafta', 'İki yıl'], 1)], title={'tr': 'Taştaki isim', 'en': 'A name in stone'})
+  M('Yazıyı çözmek ne kadar sürdü?', 'How long did it take?', ['İki gün', 'İki hafta', 'İki yıl'], 1)], title={'tr': 'Taştaki isim', 'en': 'A name in stone'})
 
 L('c1-u06-l01', t('Konuklara duyuru', """
 narrator: Sayın katılımcılar, mahalle kültürü buluşmasına gösterdiğiniz ilgi için teşekkür ederiz. Havalimanından gelecek konuklarımız için cuma günü saat on ve on dörtte iki servis kaldırılacaktır. Servisten yararlanmak isteyenlerin uçuş bilgilerini çarşamba akşamına kadar iletmelerini rica ederiz. Toplu taşımayı tercih edecekler metroyla Kadıköy'e ulaştıktan sonra tabelaları takip edebilir. Kayıt masası sekiz buçukta açılacaktır. Özel beslenme ihtiyacı olanların önceden bildirmesi, ikram planlaması açısından büyük önem taşımaktadır. Sizleri aramızda görmekten memnuniyet duyacağız.
@@ -170,7 +170,7 @@ narrator: Semt vakfımızın burs programına bu yıl başvuru sayısı geçen y
   TF('Burs geri ödenecek.', 'The grant must be repaid.', False)], title={'tr': 'Rakamlarla burs', 'en': 'A scholarship in numbers'})
 
 L('c1-u07-l03', t('Uğurlu kalem', """
-can: Üniversite sınavına hep aynı mavi kalemle girerdim. Onun bana şans getirdiğine inanmıyordum, inanmıyormuş gibi de yapmıyordum; sadece yanımda olmazsa rahat edemiyordum. Bir sabah kalemi evde unuttum. Otobüste fark ettiğimde elim ayağım buz kesti. Yanımda oturan teyze kendi kalemini uzattı: 'Bu kalemle üç çocuk okuttum' dedi. Sınavım gayet iyi geçti. Sonradan öğrendim ki teyzenin hiç çocuğu yokmuş. Demek ki işe yarayan kalem değilmiş, birinin bana güvenmesiymiş. Yine de o kalemi hâlâ saklıyorum, ne olur ne olmaz.
+burak: Üniversite sınavına hep aynı mavi kalemle girerdim. Onun bana şans getirdiğine inanmıyordum, inanmıyormuş gibi de yapmıyordum; sadece yanımda olmazsa rahat edemiyordum. Bir sabah kalemi evde unuttum. Otobüste fark ettiğimde elim ayağım buz kesti. Yanımda oturan teyze kendi kalemini uzattı: 'Bu kalemle üç çocuk okuttum' dedi. Sınavım gayet iyi geçti. Sonradan öğrendim ki teyzenin hiç çocuğu yokmuş. Demek ki işe yarayan kalem değilmiş, birinin bana güvenmesiymiş. Yine de o kalemi hâlâ saklıyorum, ne olur ne olmaz.
 """), q=[
   M('Mavi kalemsiz nasıl hissediyordu?', 'How did he feel without the blue pen?', ['Rahat edemiyordu.', 'Çok mutluydu.', 'Fark etmiyordu.'], 0),
   M('Kalemi kim verdi?', 'Who gave him a pen?', ['Otobüsteki teyze', 'Annesi', 'Gözetmen'], 0),
@@ -194,9 +194,9 @@ murat: Geçen akşam bir müşteri peçetedeki imzama bakıp içine kapanık old
   M('Murat Bey neye karşı uyarıyor?', 'What does he warn against?', ['İşe alımda kullanılmasına', 'Peçeteye yazmaya', 'İmza atmaya'], 0)])
 
 L('c1-u08-l03', t('İlk izlenim', """
-ayse: Yeni komşumuz Tarık Bey için ilk gün kararımı vermiştim: Kaşları çatık, sesi alçak, selamı kısa. Kibirli bir adam olduğu izlenimini veriyordu. Haftalarca ona mesafeli davrandım. Bir gece Pamuk kayboldu. Kapıyı el feneriyle çalan ilk kişi o oldu. Meğer gözleri iyi görmediği için kaşlarını çatıyormuş; alçak sesle konuşması da karısı hasta olduğundan kalma bir alışkanlıkmış. Yüz hatlarına bakılırsa sertti, davranışlarına bakılırsa mahallenin en yumuşak insanı. İlk izlenim büsbütün boş olmamakla birlikte, ona dayanarak hüküm vermek haksızlıkmış.
+irem: Yeni komşumuz Tarık Bey için ilk gün kararımı vermiştim: Kaşları çatık, sesi alçak, selamı kısa. Kibirli bir adam olduğu izlenimini veriyordu. Haftalarca ona mesafeli davrandım. Bir gece Pamuk kayboldu. Kapıyı el feneriyle çalan ilk kişi o oldu. Meğer gözleri iyi görmediği için kaşlarını çatıyormuş; alçak sesle konuşması da karısı hasta olduğundan kalma bir alışkanlıkmış. Yüz hatlarına bakılırsa sertti, davranışlarına bakılırsa mahallenin en yumuşak insanı. İlk izlenim büsbütün boş olmamakla birlikte, ona dayanarak hüküm vermek haksızlıkmış.
 """), q=[
   M('Tarık Bey ilk gün nasıl görünüyordu?', 'How did Tarık seem at first?', ['Kibirli', 'Neşeli', 'Utangaç'], 0),
   M('Pamuk kaybolunca ne yaptı?', 'What did he do when Pamuk was lost?', ['El feneriyle kapıyı çaldı.', 'Şikâyet etti.', 'Uyudu.'], 0),
   M('Kaşlarını neden çatıyormuş?', 'Why did he frown?', ['Gözleri iyi görmediği için', 'Kızgın olduğu için', 'Güneş yüzünden'], 0),
-  TF('Ayşe ilk izlenime dayanarak hüküm vermenin haksız olduğunu düşünüyor.', 'Ayşe thinks judging on first impressions is unfair.', True)])
+  TF('İrem ilk izlenime dayanarak hüküm vermenin haksız olduğunu düşünüyor.', 'İrem thinks judging on first impressions is unfair.', True)])

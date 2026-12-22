@@ -11,16 +11,16 @@ U('b1', 8, 'Hayat yolu', "Life's road")
 
 L('b1-u01-l01', t('Apartmandan dedikodular', """
 zeynep: Duydun mu? Üçüncü kata yeni biri taşınmış.
-ayse: Evet, dün merdivenden çıkarken gördüm. Uzun boylu, gözlüklü, kıvırcık saçlı bir adam.
+irem: Evet, dün merdivenden çıkarken gördüm. Uzun boylu, gözlüklü, kıvırcık saçlı bir adam.
 zeynep: Ne iş yapıyormuş?
-ayse: Bilmiyorum. Ama eşyaları taşınırken kocaman bir piyano vardı.
+irem: Bilmiyorum. Ama eşyaları taşınırken kocaman bir piyano vardı.
 zeynep: Demek müzisyen. Geceleri çalarken uyuyamayız.
-ayse: Belki güzel çalıyordur. Hoş geldine giderken kek götürelim.
+irem: Belki güzel çalıyordur. Hoş geldine giderken kek götürelim.
 """), q=[
   M('Yeni komşu hangi kata taşınmış?', 'Which floor did the new neighbour move to?', ['İkinci', 'Üçüncü', 'Dördüncü'], 1),
   M('Adam nasıl görünüyor?', 'What does he look like?', ['Kısa, sakallı', 'Uzun boylu, gözlüklü', 'Yaşlı, saçsız'], 1),
   M('Eşyalarının arasında ne vardı?', 'What was among his things?', ['Piyano', 'Bisiklet', 'Akvaryum'], 0),
-  TF('Ayşe komşuya kek götürmek istiyor.', 'Ayşe wants to take him a cake.', True)])
+  TF('İrem komşuya kek götürmek istiyor.', 'İrem wants to take him a cake.', True)])
 
 L('b1-u01-l02', t('Akşam bülteni', """
 narrator: İyi akşamlar. Kadıköy'de öğleden sonra ilginç bir olay yaşandı. Bir martı, açık pencereden bir eczaneye girdi. Eczacı o sırada bir müşteriyle konuşuyordu. Martı rafların arasında dolaşırken müşteriler fotoğraf çekiyordu. İtfaiye gelmeden önce martı kendi kendine kapıdan çıkıp gitti. Kimse yaralanmadı. Hava durumuna gelince, yarın hafif yağmur bekleniyor.
@@ -53,16 +53,16 @@ zeynep: Haftada iki gün ders veriyorum. Öğrencilerimle birbirimizden çok şe
 
 L('b1-u02-l02', t('İş görüşmesi', """
 murat: Hoş geldin. Daha önce garsonluk yaptın mı?
-can: İki yaz bir sahil kafesinde çalıştım.
+burak: İki yaz bir sahil kafesinde çalıştım.
 murat: Yoğun günlerde ne yaparsın?
-can: Arkadaşlarımla yardımlaşırım. İşi aramızda paylaşırız.
+burak: Arkadaşlarımla yardımlaşırım. İşi aramızda paylaşırız.
 murat: Müşteriyle tartışırsan?
-can: Tartışmam. Önce dinlerim, sonra anlaşmaya çalışırım.
+burak: Tartışmam. Önce dinlerim, sonra anlaşmaya çalışırım.
 murat: Güzel. Cumartesi dokuzda gel, bir gün deneyelim.
 """), q=[
-  M('Can daha önce nerede çalıştı?', 'Where did Can work before?', ['Sahil kafesinde', 'Otelde', 'Markette'], 0),
+  M('Burak daha önce nerede çalıştı?', 'Where did Burak work before?', ['Sahil kafesinde', 'Otelde', 'Markette'], 0),
   M('Yoğun günlerde ne yapar?', 'What does he do on busy days?', ['Erken çıkar.', 'Arkadaşlarıyla yardımlaşır.', 'Müşteri almaz.'], 1),
-  TF('Can müşteriyle tartışacağını söylüyor.', 'Can says he would argue with a customer.', False),
+  TF('Burak müşteriyle tartışacağını söylüyor.', 'Burak says he would argue with a customer.', False),
   M('Deneme günü ne zaman?', 'When is the trial day?', ['Cuma', 'Cumartesi', 'Pazar'], 1)])
 
 L('b1-u02-l03', t('Kâğıt mı, ekran mı?', """
@@ -79,17 +79,17 @@ sofia: Anlaştık. Bu pazar gazeteyi birlikte okuyalım.
   M('Ne zaman birlikte okuyacaklar?', 'When will they read together?', ['Pazartesi', 'Pazar', 'Cuma'], 1)])
 
 L('b1-u03-l01', t('Keşke daha erken kalksaydım', """
-can: Ehliyet sınavını kaçırdım.
+burak: Ehliyet sınavını kaçırdım.
 elif: Nasıl olur? Haftalardır çalışıyordun.
-can: Alarm çalmadı. Uyandığımda saat ondu. Keşke iki alarm kursaydım.
+burak: Alarm çalmadı. Uyandığımda saat ondu. Keşke iki alarm kursaydım.
 elif: Üzülme. Bir daha ne zaman girebilirsin?
-can: Gelecek ayın on beşinde. Keşke hemen olsa.
+burak: Gelecek ayın on beşinde. Keşke hemen olsa.
 elif: Bir ay daha çalışırsan daha rahat geçersin. O sabah seni ben ararım.
 """), q=[
-  M('Can hangi sınavı kaçırdı?', 'Which exam did Can miss?', ['Üniversite', 'Ehliyet', 'Dil'], 1),
+  M('Burak hangi sınavı kaçırdı?', 'Which exam did Burak miss?', ['Üniversite', 'Ehliyet', 'Dil'], 1),
   M('Neden kaçırdı?', 'Why did he miss it?', ['Alarm çalmadı.', 'Otobüs gelmedi.', 'Hastaydı.'], 0),
   M('Tekrar ne zaman girebilir?', 'When can he retake it?', ['Gelecek hafta', 'Gelecek ayın on beşinde', 'Seneye'], 1),
-  TF('Elif sınav sabahı Can\'ı arayacak.', 'Elif will call him that morning.', True)])
+  TF('Elif sınav sabahı Burak\'ı arayacak.', 'Elif will call him that morning.', True)])
 
 L('b1-u03-l02', t('Veli toplantısı', """
 narrator: Sevgili veliler, okulumuza hoş geldiniz. Dersler dokuzda başlar, üçte biter. Çocuğunuz hasta olursa lütfen sabah sekize kadar haber verin. Hava güzelse öğle arasını bahçede geçireceğiz. Yağmur yağarsa kütüphanede resim yapacağız. İlk hafta ağlayan çocuklar olabilir. Endişelenmeyin, sabırlı olursak herkes alışacaktır.
@@ -147,20 +147,20 @@ zeynep: Yemekler bozulmadan gelsin lütfen.
   M('Teknisyen ne zaman gelecek?', 'When will the technician come?', ['Bugün akşam', 'Yarın öğleden önce', 'Haftaya'], 1),
   TF('Parça için ücret alınacak.', 'The part will be charged.', False)])
 
-L('b1-u05-l01', t('Âşık Veysel', """
-narrator: Âşık Veysel bin sekiz yüz doksan dörtte Sivas'ın bir köyünde dünyaya gelir. Yedi yaşında çiçek hastalığı yüzünden gözlerini kaybeder. Babası oyalansın diye ona bir saz verir. Veysel yıllarca kendi kendine çalışır. Kırk yaşına doğru adını bütün ülke duyar. Toprağı, dostluğu ve yolu anlatır. Bin dokuz yüz yetmiş üçte hayata veda eder.
+L('b1-u05-l01', t('Âşık Dursun', """
+narrator: Âşık Dursun bin dokuz yüz otuz yılında Erzincan'ın bir köyünde dünyaya gelir. Sekiz yaşında bir ateşli hastalık yüzünden sağ kulağı duymaz olur. Dayısı oyalansın diye ona eski bir saz verir. Dursun yıllarca kendi kendine çalışır, koyun güderken türkü söyler. Kırk yaşına doğru radyoda sesi duyulur. Dağları, gurbeti ve dostluğu anlatır. Bin dokuz yüz doksan beşte hayata veda eder.
 """), q=[
-  M('Veysel nerede doğar?', 'Where is Veysel born?', ["Sivas'ta", "Konya'da", "Erzurum'da"], 0),
-  M('Gözlerini neden kaybeder?', 'Why does he lose his sight?', ['Bir kaza yüzünden', 'Çiçek hastalığı yüzünden', 'Yaşlılık yüzünden'], 1),
-  M('Sazı ona kim verir?', 'Who gives him the saz?', ['Babası', 'Öğretmeni', 'Kardeşi'], 0),
+  M('Dursun nerede doğar?', 'Where is Dursun born?', ["Erzincan'da", "Konya'da", "Muğla'da"], 0),
+  M('Sağ kulağı neden duymaz olur?', 'Why does he lose hearing in one ear?', ['Bir kaza yüzünden', 'Ateşli bir hastalık yüzünden', 'Yaşlılık yüzünden'], 1),
+  M('Sazı ona kim verir?', 'Who gives him the saz?', ['Dayısı', 'Öğretmeni', 'Kardeşi'], 0),
   TF('Kırk yaşından sonra çalmayı bırakır.', 'He gives up playing after forty.', False)])
 
 L('b1-u05-l02', t('Film gecesi hazırlığı', """
-ayse: Cuma akşamı bahçede film göstereceğiz. Neler yapmamız lazım?
-can: Önce belediyeden izin almamız gerekiyor. Ben yarın gidip soracağım.
-ayse: Perde için beyaz bir çarşaf yeter mi?
-can: Yeter, ama rüzgâr varsa iyi bağlamak şart.
-ayse: Ben de battaniye toplayacağım. Murat Bey mısır yapmak zorunda kalacak, çünkü söz verdi.
+irem: Cuma akşamı bahçede film göstereceğiz. Neler yapmamız lazım?
+burak: Önce belediyeden izin almamız gerekiyor. Ben yarın gidip soracağım.
+irem: Perde için beyaz bir çarşaf yeter mi?
+burak: Yeter, ama rüzgâr varsa iyi bağlamak şart.
+irem: Ben de battaniye toplayacağım. Murat Bey mısır yapmak zorunda kalacak, çünkü söz verdi.
 """), q=[
   M('Film ne zaman?', 'When is the film?', ['Cuma akşamı', 'Cumartesi', 'Pazar sabahı'], 0),
   M('Önce ne yapmaları gerekiyor?', 'What must they do first?', ['İzin almaları', 'Bilet satmaları', 'Sandalye almaları'], 0),
@@ -208,7 +208,7 @@ emre: Bizim evde yılbaşı akşamı hiç değişmez. Annemin yaptığı iç pil
   TF('Kartları yeğeni hazırlamış.', 'The cards were made by the nephew or niece.', True)])
 
 L('b1-u07-l02', t('Bayram sabahı', """
-ayse: Çocukken bayram sabahlarında en sevdiğim şey yeni ayakkabılarımdı. Onları giydiğim an koşmak isterdim. Dedemin elini öptüğümüz oda hep kolonya kokardı. Anneannemin şekerleri sakladığı yeri herkes bilirdi ama kimse söylemezdi. Şimdi yaşadığım şehirde ailem yok. Yine de bayramda komşularıma baklava götürüyorum ve 'Bayramınız kutlu olsun' diyorum.
+irem: Çocukken bayram sabahlarında en sevdiğim şey yeni ayakkabılarımdı. Onları giydiğim an koşmak isterdim. Dedemin elini öptüğümüz oda hep kolonya kokardı. Anneannemin şekerleri sakladığı yeri herkes bilirdi ama kimse söylemezdi. Şimdi yaşadığım şehirde ailem yok. Yine de bayramda komşularıma baklava götürüyorum ve 'Bayramınız kutlu olsun' diyorum.
 """), q=[
   M('Çocukken en sevdiği şey neydi?', 'What did she love most as a child?', ['Yeni ayakkabıları', 'Harçlık', 'Tatil'], 0),
   M('Oda ne kokardı?', 'What did the room smell of?', ['Kahve', 'Kolonya', 'Çiçek'], 1),
@@ -239,19 +239,19 @@ narrator: Eski zamanlarda bir köyde Yusuf adında genç bir marangoz yaşarmı�
 
 L('b1-u08-l02', t('Başarı nedir?', """
 narrator: Bir radyo programında dinleyicilere başarının sırrını sorduk.
-can: Bence her gün az da olsa çalışmak lazım. Ben gitarı böyle öğrendim.
+burak: Bence her gün az da olsa çalışmak lazım. Ben gitarı böyle öğrendim.
 zeynep: Hata yapmaktan korkmamak gerekiyor. Korksaydım hemşire olamazdım.
 murat: Sabır! Ayrıca iyi bir çay. Dükkânı açtığımdan beri ikisi de hiç eksik olmadı.
 """), q=[
-  M('Can\'a göre ne lazım?', 'What does Can think is needed?', ['Her gün çalışmak', 'Para', 'Şans'], 0),
+  M('Burak\'a göre ne lazım?', 'What does Burak think is needed?', ['Her gün çalışmak', 'Para', 'Şans'], 0),
   M('Zeynep neyden korkmamalı diyor?', 'What should one not fear, says Zeynep?', ['Hata yapmaktan', 'Sınavdan', 'İnsanlardan'], 0),
-  M('Can neyi öğrendi?', 'What did Can learn?', ['Gitarı', 'Fransızcayı', 'Yüzmeyi'], 0),
+  M('Burak neyi öğrendi?', 'What did Burak learn?', ['Gitarı', 'Fransızcayı', 'Yüzmeyi'], 0),
   TF('Murat Bey sabrın önemli olduğunu söylüyor.', 'Murat Bey says patience matters.', True)])
 
 L('b1-u08-l03', t('Murat Bey anlatıyor', """
-murat: Trabzon'da doğdum, fındık toplayarak büyüdüm. On sekizimde İstanbul'a gelen bir kamyona bindim. Beni yanına alan bir fırıncı oldu. Sonra postanede işe girdim. Eşimle mektup gönderirken tanıştık. Bahçeyi açacağım gün çok korkuyordum. Şimdi iki çocuğum, bir torunum ve bir de Pamuk var. Yaptıklarımdan hiç pişman değilim.
+murat: İzmir'de doğdum, zeytin toplayarak büyüdüm. On sekizimde İstanbul'a gelen bir kamyona bindim. Beni yanına alan bir fırıncı oldu. Sonra postanede işe girdim. Eşimle mektup gönderirken tanıştık. Bahçeyi açacağım gün çok korkuyordum. Şimdi iki çocuğum, bir torunum ve bir de Pamuk var. Yaptıklarımdan hiç pişman değilim.
 """), q=[
-  M('Murat Bey nerede doğdu?', 'Where was Murat Bey born?', ["Rize'de", "Trabzon'da", "Ordu'da"], 1),
+  M('Murat Bey nerede doğdu?', 'Where was Murat Bey born?', ["Ankara'da", "İzmir'de", "Bursa'da"], 1),
   M('İstanbul\'a neyle geldi?', 'How did he come to Istanbul?', ['Kamyonla', 'Trenle', 'Uçakla'], 0),
   M('Eşiyle nerede tanıştı?', 'Where did he meet his wife?', ['Postanede', 'Fırında', 'Düğünde'], 0),
   TF('Yaptıklarına pişman.', 'He regrets what he has done.', False)])

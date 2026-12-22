@@ -544,11 +544,11 @@
             "en": "How old is the neighbour?"
           },
           "options": [
+            "Seksen sekiz",
             "Altmış sekiz",
-            "Yetmiş sekiz",
-            "Seksen sekiz"
+            "Yetmiş sekiz"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",

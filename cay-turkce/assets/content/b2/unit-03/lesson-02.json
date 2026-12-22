@@ -572,11 +572,11 @@
               "tr": "Ailem sürekli mezun olunca ne yapacağımı soruyor. Bilmiyorum."
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Ev sahibi kirayı artırıp artırmayacağını bile söylemiyor. Geleceğimi planlayamıyorum."
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Annem arayıp yemek yiyip yemediğimi soruyor. Bundan şikâyetçi değilim, ama derste telefonum çalmasın istiyorum."
             }
           ]
@@ -613,34 +613,34 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Ayşe'nin derdi ne?",
-            "en": "What is Ayşe's worry?"
+            "tr": "İrem'nin derdi ne?",
+            "en": "What is İrem's worry?"
           },
           "options": [
+            "Yalnızlık",
             "Kira",
-            "Sınavlar",
-            "Yalnızlık"
+            "Sınavlar"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Can'ın annesi ne soruyor?",
-            "en": "What does Can's mother ask?"
+            "tr": "Burak'ın annesi ne soruyor?",
+            "en": "What does Burak's mother ask?"
           },
           "options": [
-            "Yemek yiyip yemediğini",
             "Para isteyip istemediğini",
-            "Ders çalışıp çalışmadığını"
+            "Ders çalışıp çalışmadığını",
+            "Yemek yiyip yemediğini"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Can annesinden çok şikâyetçi.",
-            "en": "Can complains a lot about his mother."
+            "tr": "Burak annesinden çok şikâyetçi.",
+            "en": "Burak complains a lot about his mother."
           },
           "answer": false
         }

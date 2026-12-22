@@ -547,11 +547,11 @@
             "en": "What is Derya's job?"
           },
           "options": [
-            "Hemşire",
             "Öğretmen",
-            "Polis"
+            "Polis",
+            "Hemşire"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -573,11 +573,11 @@
             "en": "What is Kerem getting his daughter used to?"
           },
           "options": [
+            "Yeni eve",
             "Kreşe",
-            "Okul servisine",
-            "Yeni eve"
+            "Okul servisine"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

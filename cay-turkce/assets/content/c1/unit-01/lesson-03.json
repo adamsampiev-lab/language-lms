@@ -520,11 +520,11 @@
             "en": "What is she asked most?"
           },
           "options": [
-            "Hangi tozun alınacağı",
             "Kaç saat koşulacağı",
-            "Hangi ayakkabının iyi olduğu"
+            "Hangi ayakkabının iyi olduğu",
+            "Hangi tozun alınacağı"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -546,11 +546,11 @@
             "en": "What helps in the heat?"
           },
           "options": [
+            "Gazoz",
             "Ayran",
-            "Kahve",
-            "Gazoz"
+            "Kahve"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

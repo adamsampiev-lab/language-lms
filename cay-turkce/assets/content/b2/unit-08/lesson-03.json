@@ -502,11 +502,11 @@
             "en": "What did the neighbour ask?"
           },
           "options": [
+            "'Nereye?'",
             "'Bir şey oldu mu?'",
-            "'Saat kaç?'",
-            "'Nereye?'"
+            "'Saat kaç?'"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -515,11 +515,11 @@
             "en": "What does Emre use now?"
           },
           "options": [
-            "Asansör",
             "Baston",
-            "Kask"
+            "Kask",
+            "Asansör"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",

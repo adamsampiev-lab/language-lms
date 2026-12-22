@@ -549,11 +549,11 @@
             "en": "How was it first received in Europe?"
           },
           "options": [
+            "İlgisizce",
             "Kuşkuyla",
-            "Sevinçle",
-            "İlgisizce"
+            "Sevinçle"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -562,11 +562,11 @@
             "en": "What do phones work with?"
           },
           "options": [
-            "Sıfırlar ve birlerle",
             "Harflerle",
-            "Kesirlerle"
+            "Kesirlerle",
+            "Sıfırlar ve birlerle"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",

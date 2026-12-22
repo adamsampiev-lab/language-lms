@@ -545,11 +545,11 @@
             "en": "What did Necla bring?"
           },
           "options": [
+            "Fener",
             "Mum",
-            "Çay",
-            "Fener"
+            "Çay"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

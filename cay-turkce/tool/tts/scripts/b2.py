@@ -43,7 +43,7 @@ sofia: Hafta sonu ilk kez bir Türk düğününe gittim. Salona girdiğim zaman 
   TF('Sofia kendi düğününde davul istemiyor.', "Sofia doesn't want a drum at her wedding.", False)])
 
 L('b2-u02-l02', t('Yıllar süren dostluk', """
-ayse: Babaannemin Eleni adında bir arkadaşı varmış. İkisi aynı avluda büyümüşler. Eleni yirmi yaşında Atina'ya taşınmış. Her ay mektup yazarlarmış. Babaannem anlatırdı: Eleni bir gün mutlaka dönecekmiş. Elli yıl sonra gerçekten dönmüş. Kapıyı açtığı zaman babaannem onu sesinden tanımış. O akşam sabaha kadar gülmüşler. İyi dost eskimezmiş.
+irem: Babaannemin Eleni adında bir arkadaşı varmış. İkisi aynı avluda büyümüşler. Eleni yirmi yaşında Atina'ya taşınmış. Her ay mektup yazarlarmış. Babaannem anlatırdı: Eleni bir gün mutlaka dönecekmiş. Elli yıl sonra gerçekten dönmüş. Kapıyı açtığı zaman babaannem onu sesinden tanımış. O akşam sabaha kadar gülmüşler. İyi dost eskimezmiş.
 """), q=[
   M('Eleni nereye taşınmış?', 'Where did Eleni move?', ['Atina', 'İzmir', 'Roma'], 0),
   M('Nasıl haberleşirlermiş?', 'How did they keep in touch?', ['Mektupla', 'Telefonla', 'Haber almadan'], 0),
@@ -59,7 +59,7 @@ murat: Dün gece bütün sokak karanlıkta kaldı. Üst kattaki Necla Hanım mum
   M('Elektrik gelince ne oldu?', 'What happened when power returned?', ['Kimse dönmek istemedi.', 'Herkes hemen uyudu.', 'Kavga çıktı.'], 0)])
 
 L('b2-u03-l01', t('Adı ne olsun?', """
-can: Ablam bebek bekliyor. Evde herkes başka bir isim söylüyor. Annem dedemin adının verilmesi gerektiğini söylüyor. Eniştem kısa ve modern bir isim istediğini söyledi. Ablam ise bebeğin yüzünü görmeden karar vermeyeceğini açıkladı. Ben 'Deniz' dedim, çünkü kıza da erkeğe de olur. Kimse cevap vermedi, ama ablamın listeye yazdığını gördüm.
+burak: Ablam bebek bekliyor. Evde herkes başka bir isim söylüyor. Annem dedemin adının verilmesi gerektiğini söylüyor. Eniştem kısa ve modern bir isim istediğini söyledi. Ablam ise bebeğin yüzünü görmeden karar vermeyeceğini açıkladı. Ben 'Deniz' dedim, çünkü kıza da erkeğe de olur. Kimse cevap vermedi, ama ablamın listeye yazdığını gördüm.
 """), q=[
   M('Anne ne istiyor?', 'What does the mother want?', ['Dedenin adını', 'Modern bir isim', 'Deniz adını'], 0),
   M('Abla ne zaman karar verecek?', 'When will the sister decide?', ['Bebeğin yüzünü görünce', 'Yarın', 'Hiçbir zaman'], 0),
@@ -69,13 +69,13 @@ can: Ablam bebek bekliyor. Evde herkes başka bir isim söylüyor. Annem dedemin
 L('b2-u03-l02', t('Gençler ne istiyor?', """
 narrator: Üniversite öğrencilerine en çok neyin sıkıntı verdiğini sorduk.
 tom: Ailem sürekli mezun olunca ne yapacağımı soruyor. Bilmiyorum.
-ayse: Ev sahibi kirayı artırıp artırmayacağını bile söylemiyor. Geleceğimi planlayamıyorum.
-can: Annem arayıp yemek yiyip yemediğimi soruyor. Bundan şikâyetçi değilim, ama derste telefonum çalmasın istiyorum.
+irem: Ev sahibi kirayı artırıp artırmayacağını bile söylemiyor. Geleceğimi planlayamıyorum.
+burak: Annem arayıp yemek yiyip yemediğimi soruyor. Bundan şikâyetçi değilim, ama derste telefonum çalmasın istiyorum.
 """), q=[
   M('Tom\'un ailesi ne soruyor?', "What does Tom's family ask?", ['Mezun olunca ne yapacağını', 'Ne zaman evleneceğini', 'Nerede yaşadığını'], 0),
-  M('Ayşe\'nin derdi ne?', "What is Ayşe's worry?", ['Kira', 'Sınavlar', 'Yalnızlık'], 0),
-  M('Can\'ın annesi ne soruyor?', "What does Can's mother ask?", ['Yemek yiyip yemediğini', 'Para isteyip istemediğini', 'Ders çalışıp çalışmadığını'], 0),
-  TF('Can annesinden çok şikâyetçi.', 'Can complains a lot about his mother.', False)])
+  M('İrem\'nin derdi ne?', "What is İrem's worry?", ['Kira', 'Sınavlar', 'Yalnızlık'], 0),
+  M('Burak\'ın annesi ne soruyor?', "What does Burak's mother ask?", ['Yemek yiyip yemediğini', 'Para isteyip istemediğini', 'Ders çalışıp çalışmadığını'], 0),
+  TF('Burak annesinden çok şikâyetçi.', 'Burak complains a lot about his mother.', False)])
 
 L('b2-u03-l03', t('Dedemin sandalyesi', """
 zeynep: Dedem seksen altı yaşında. Geçen kış artık yalnız yaşayamayacağını anladık. Bizimle oturmasını istedik, kabul etmedi. Sonunda bir sandalyeyle geldi: kendi sandalyesiyle. Ondan başka bir şey getirmedi. Şimdi oğlum ona ne istediğini sorunca 'Sofrada yerim olsun, yeter' diyor. Akşamları herkesin telefonu bırakmasını rica etti. İlk hafta zordu, şimdi en güzel saatimiz o.
@@ -148,10 +148,10 @@ murat: Ben bunu dün akşamdan biliyordum. Dizlerim sızladı mı yağmur gelir.
   TF('Murat Bey havayı dizlerinden anlıyor.', 'Murat Bey reads the weather from his knees.', True)])
 
 L('b2-u06-l02', t('Televizyonsuz bir hafta', """
-sofia: Bir hafta hiçbir dizi izlememeye karar verdik. Telefonlarımızı bile bir kutuya kaldırttım. İlk akşam herkes birbirine bakıp durdu. Üçüncü gün Can bizi satrançla tanıştırdı. Beşinci gün eski radyoyu tamir ettirdik. Hafta bitince televizyon yine açıldı, ama artık yemekte kapalı. Ne kadar çok şey izletiliyormuş bize!
+sofia: Bir hafta hiçbir dizi izlememeye karar verdik. Telefonlarımızı bile bir kutuya kaldırttım. İlk akşam herkes birbirine bakıp durdu. Üçüncü gün Burak bizi satrançla tanıştırdı. Beşinci gün eski radyoyu tamir ettirdik. Hafta bitince televizyon yine açıldı, ama artık yemekte kapalı. Ne kadar çok şey izletiliyormuş bize!
 """), q=[
   M('Telefonlar nereye kaldırıldı?', 'Where were the phones put?', ['Bir kutuya', 'Dolaba', 'Arabaya'], 0),
-  M('Can onları neyle tanıştırdı?', 'What did Can introduce them to?', ['Satrançla', 'Tavlayla', 'Resimle'], 0),
+  M('Burak onları neyle tanıştırdı?', 'What did Burak introduce them to?', ['Satrançla', 'Tavlayla', 'Resimle'], 0),
   M('Neyi tamir ettirdiler?', 'What did they have repaired?', ['Radyoyu', 'Saati', 'Televizyonu'], 0),
   TF('Televizyon artık yemekte açık.', 'The TV is now on during meals.', False)])
 
@@ -166,11 +166,11 @@ tom: Kapadokya'ya balona binmek için gitmiştik. Sabah dörtte uyandık. Tam bi
 L('b2-u07-l01', t('Nasıl öğreniyorsun?', """
 narrator: Üç öğrenci kelime ezberleme yöntemini anlatıyor.
 sofia: Ben listeyi okumak yerine resim çizerim. Görmeden aklımda kalmaz.
-can: Ben yazmaktansa yüksek sesle söylerim. Hatta şarkı yaparım.
+burak: Ben yazmaktansa yüksek sesle söylerim. Hatta şarkı yaparım.
 tom: Masada oturacağıma evde dolaşırım. Her eşyaya Türkçe adını yapıştırdım. Buzdolabını her açtığımda tekrar ediyorum.
 """), q=[
   M('Sofia ne yapar?', 'What does Sofia do?', ['Resim çizer.', 'Liste okur.', 'Film izler.'], 0),
-  M('Can ne yapar?', 'What does Can do?', ['Yüksek sesle söyler.', 'Sessizce yazar.', 'Uyumadan önce okur.'], 0),
+  M('Burak ne yapar?', 'What does Burak do?', ['Yüksek sesle söyler.', 'Sessizce yazar.', 'Uyumadan önce okur.'], 0),
   M('Tom eşyalara ne yapıştırdı?', 'What did Tom stick on things?', ['Türkçe adlarını', 'Resimler', 'Fiyatlar'], 0),
   TF('Tom masada oturarak çalışmayı seviyor.', 'Tom likes studying at a desk.', False)], title={'tr': 'Senin yolun hangisi?', 'en': 'Which way is yours?'})
 
@@ -183,7 +183,7 @@ narrator: Sevgili adaylar, sınav saat onda başlayacaktır. Kimliğiniz yanın�
   M('Rahatsızlanan ne yapmalı?', 'What should someone who feels ill do?', ['Elini kaldırmalı.', 'Dışarı çıkmalı.', 'Telefon etmeli.'], 0)], title={'tr': 'Sınava bir hafta', 'en': 'A week before the exam'})
 
 L('b2-u07-l03', t('Kırk yaşında diploma', """
-ayse: Hatice teyze ortaokulu yarıda bırakmış. Otuz sekiz yaşında yeniden kaydolmuş. Akşam evde oturacağı yerde kursa gitmiş. Çocuklarına yardım edeceğine onlardan yardım istemiş: oğlu matematik anlatmış, kızı İngilizce sormuş. Geçen haziran üniversiteyi bitirdi. Sırrını sorunca 'Her gün yirmi dakika, ama her gün' diyor.
+irem: Hatice teyze ortaokulu yarıda bırakmış. Otuz sekiz yaşında yeniden kaydolmuş. Akşam evde oturacağı yerde kursa gitmiş. Çocuklarına yardım edeceğine onlardan yardım istemiş: oğlu matematik anlatmış, kızı İngilizce sormuş. Geçen haziran üniversiteyi bitirdi. Sırrını sorunca 'Her gün yirmi dakika, ama her gün' diyor.
 """), q=[
   M('Kaç yaşında yeniden kaydolmuş?', 'At what age did she enrol again?', ['Yirmi sekiz', 'Otuz sekiz', 'Kırk sekiz'], 1),
   M('Matematiği kim anlatmış?', 'Who taught her maths?', ['Oğlu', 'Kızı', 'Eşi'], 0),

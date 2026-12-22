@@ -11,15 +11,6 @@ MODEL = 'gemini-2.5-flash-tts'
 # acting direction: Gemini takes it in plain words
 BASE = ('Speak natural everyday Turkish, as a native speaker from Istanbul, with lively, realistic intonation. '
         'This is for beginners, so stay clear and a little slower than usual. ')
-WHO = {'elif': 'You are Elif, a cheerful young waitress in a tea garden.',
-       'murat': 'You are Murat Bey, a warm, joking older man who runs a tea garden.',
-       'tom': 'You are Tom, a curious, enthusiastic young foreign student.',
-       'sofia': 'You are Sofia, a friendly young foreign student.',
-       'ayse': 'You are Ayşe, a friendly young woman.',
-       'can': 'You are Can, a relaxed, friendly young man.',
-       'zeynep': 'You are Zeynep, a calm, warm woman of about forty.',
-       'emre': 'You are Emre, a friendly man of about thirty.',
-       'narrator': 'You are a friendly teacher reading to a student.'}
 # single words are said plainly, so that nothing is added to them
 WORD = 'Say this Turkish word or phrase once, clearly and naturally, like a teacher.'
 SLOW = ' Read the letters of the alphabet one by one, slowly, with a short pause after each.'
@@ -73,15 +64,15 @@ made = json.loads(mfile.read_text()) if mfile.exists() else {}
 done, count = set(), [0]
 
 
-def direction(it, speaker):
+def direction(it, who):
     if it['kind'] in ('word', 'dictation'):
         return WORD
-    return BASE + WHO[speaker] + (SLOW if it.get('rate', 1) < 0.9 else '')
+    return BASE + f'You are {who}.' + (SLOW if it.get('rate', 1) < 0.9 else '')
 
 
 def one(it):
     parts = it.get('parts') or [it]
-    jobs = [(p['text'], p['voice'], direction(it, p['speaker'])) for p in parts]
+    jobs = [(p['text'], p['voice'], direction(it, p['who'])) for p in parts]
     stamp = hashlib.sha1(json.dumps([MODEL, jobs]).encode()).hexdigest()
     out = Path('audio') / f"{it['key']}.mp3"
     ok = out.exists() and made.get(it['key']) == stamp

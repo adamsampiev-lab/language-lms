@@ -657,13 +657,13 @@
         },
         {
           "title": {
-            "tr": "Ben Ayşe"
+            "tr": "Ben İrem"
           },
           "audioFile": "media/a1-u01-l02-n2.mp3",
           "script": [
             {
-              "speaker": "ayse",
-              "tr": "Merhaba! Benim adım Ayşe. Soyadım Kaya. Ben Türküm. Ankaralıyım ama şimdi İstanbul'dayım. Öğretmenim. Memnun oldum!"
+              "speaker": "irem",
+              "tr": "Merhaba! Benim adım İrem. Soyadım Kaya. Ben Türküm. Ankaralıyım ama şimdi İstanbul'dayım. Öğretmenim. Memnun oldum!"
             }
           ]
         }

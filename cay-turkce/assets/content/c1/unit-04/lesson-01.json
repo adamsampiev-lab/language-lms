@@ -518,11 +518,11 @@
             "en": "How do they get walnuts cracked?"
           },
           "options": [
-            "Arabalara",
-            "Köpeklere",
-            "Suya atarak"
+            "Suya atarak",
+            "Arabalara ezdirerek",
+            "Gagalarıyla vurarak"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

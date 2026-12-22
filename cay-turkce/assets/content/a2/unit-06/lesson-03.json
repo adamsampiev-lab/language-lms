@@ -582,11 +582,11 @@
             "en": "Where was Pamuk sleeping?"
           },
           "options": [
+            "Bahçede",
             "Koltukta",
-            "Masanın altında",
-            "Bahçede"
+            "Masanın altında"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -595,11 +595,11 @@
             "en": "What was on Pamuk's whiskers?"
           },
           "options": [
+            "Tüy",
             "Süt",
-            "Balık pulu",
-            "Tüy"
+            "Balık pulu"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "trueFalse",

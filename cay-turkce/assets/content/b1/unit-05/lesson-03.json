@@ -505,11 +505,11 @@
             "en": "Until what age could she not swim?"
           },
           "options": [
+            "Yetmiş",
             "Otuz",
-            "Elli",
-            "Yetmiş"
+            "Elli"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -518,11 +518,11 @@
             "en": "How many mornings a week did she go?"
           },
           "options": [
-            "Bir",
             "Üç",
-            "Yedi"
+            "Yedi",
+            "Bir"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "trueFalse",
@@ -539,11 +539,11 @@
             "en": "Where did she swim in the sea last summer?"
           },
           "options": [
-            "Büyükada'da",
             "Bodrum'da",
-            "Sinop'ta"
+            "Sinop'ta",
+            "Büyükada'da"
           ],
-          "answer": 0
+          "answer": 2
         }
       ],
       "starterRevision": 2

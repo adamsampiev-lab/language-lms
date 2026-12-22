@@ -575,7 +575,7 @@
           "audioFile": "media/b2-u02-l02-n1.mp3",
           "script": [
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Babaannemin Eleni adında bir arkadaşı varmış. İkisi aynı avluda büyümüşler. Eleni yirmi yaşında Atina'ya taşınmış. Her ay mektup yazarlarmış. Babaannem anlatırdı: Eleni bir gün mutlaka dönecekmiş. Elli yıl sonra gerçekten dönmüş. Kapıyı açtığı zaman babaannem onu sesinden tanımış. O akşam sabaha kadar gülmüşler. İyi dost eskimezmiş."
             }
           ]
@@ -603,11 +603,11 @@
             "en": "Where did Eleni move?"
           },
           "options": [
-            "Atina",
             "İzmir",
-            "Roma"
+            "Roma",
+            "Atina"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -629,11 +629,11 @@
             "en": "How did the grandmother recognise her?"
           },
           "options": [
+            "Fotoğraftan",
             "Sesinden",
-            "Gözlerinden",
-            "Fotoğraftan"
+            "Gözlerinden"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

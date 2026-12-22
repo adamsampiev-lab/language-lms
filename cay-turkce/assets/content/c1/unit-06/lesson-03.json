@@ -483,11 +483,11 @@
             "en": "What did she compare?"
           },
           "options": [
+            "Kiraları",
             "Selamlaşma alışkanlıklarını",
-            "Yemekleri",
-            "Kiraları"
+            "Yemekleri"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -496,11 +496,11 @@
             "en": "How many people did she interview?"
           },
           "options": [
+            "İki yüz",
             "İki",
-            "Yirmi",
-            "İki yüz"
+            "Yirmi"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",

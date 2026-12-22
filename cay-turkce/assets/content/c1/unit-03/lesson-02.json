@@ -499,11 +499,11 @@
             "en": "How many songs does he know by heart?"
           },
           "options": [
-            "Yüze yakın",
             "Dört yüze yakın",
-            "Bin"
+            "Bin",
+            "Yüze yakın"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "mcq",
@@ -512,11 +512,11 @@
             "en": "Which wood does he use?"
           },
           "options": [
+            "Ceviz",
             "Dut",
-            "Çam",
-            "Ceviz"
+            "Çam"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -525,11 +525,11 @@
             "en": "How long does the wood dry?"
           },
           "options": [
-            "En az üç yıl",
             "Üç ay",
-            "Bir hafta"
+            "Bir hafta",
+            "En az üç yıl"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",

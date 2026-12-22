@@ -487,7 +487,7 @@
           "audioFile": "media/c1-u03-l01-n1.mp3",
           "script": [
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Babaannem düz cümle kurmazdı. Geç kalana 'Ağaç oldun mu beklerken?' değil, 'Ayağını sürüyen yola geç çıkar' derdi. Çocukken sinirlenirdim, çünkü her sözünü çözmek gerekirdi. Bir gün arkadaşıma kızıp kapıyı çarptım. Arkamdan yalnızca 'Öfkeyle kalkan zararla oturur' dedi. O akşam barışmak için arkadaşımın evine giden ben oldum. Şimdi fark ediyorum ki uzun bir nasihati dinlemezdim, ama o kısacık söz aklımda kaldı. Atasözü, insana yanlışını yüzüne vurmadan söylemenin yolu galiba."
             }
           ]
@@ -515,11 +515,11 @@
             "en": "How did the grandmother speak?"
           },
           "options": [
-            "Deyim ve atasözleriyle",
             "Çok uzun cümlelerle",
-            "Hiç konuşmazdı"
+            "Hiç konuşmazdı",
+            "Deyim ve atasözleriyle"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -541,11 +541,11 @@
             "en": "What happened that evening?"
           },
           "options": [
+            "Babaannesi kızdı.",
             "Barışmaya gitti.",
-            "Arkadaşı taşındı.",
-            "Babaannesi kızdı."
+            "Arkadaşı taşındı."
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

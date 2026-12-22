@@ -507,11 +507,11 @@
             "en": "What did the depot become?"
           },
           "options": [
+            "Okula",
             "Tohum kütüphanesine",
-            "Pazara",
-            "Okula"
+            "Pazara"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -520,11 +520,11 @@
             "en": "When are seeds returned?"
           },
           "options": [
-            "Sonbaharda",
             "İlkbaharda",
-            "Kışın"
+            "Kışın",
+            "Sonbaharda"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",

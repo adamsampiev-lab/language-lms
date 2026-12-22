@@ -480,11 +480,11 @@
             "en": "Why was writing probably invented?"
           },
           "options": [
+            "Mektup için",
             "Hesap tutmak için",
-            "Şiir için",
-            "Mektup için"
+            "Şiir için"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -493,11 +493,11 @@
             "en": "What is on the oldest tablets?"
           },
           "options": [
-            "Koyun, arpa ve borç kayıtları",
             "Aşk şiirleri",
-            "Haritalar"
+            "Haritalar",
+            "Koyun, arpa ve borç kayıtları"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",

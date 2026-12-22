@@ -592,11 +592,11 @@
             "en": "What water goes in the pot?"
           },
           "options": [
+            "Kaynar",
             "Soğuk",
-            "Sıcak",
-            "Kaynar"
+            "Sıcak"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -605,11 +605,11 @@
             "en": "When do you ask about sugar?"
           },
           "options": [
-            "Baştan",
             "İçerken",
-            "Sonunda"
+            "Sonunda",
+            "Baştan"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
@@ -626,11 +626,11 @@
             "en": "What is served with it?"
           },
           "options": [
+            "Ayran",
             "Su",
-            "Süt",
-            "Ayran"
+            "Süt"
           ],
-          "answer": 0
+          "answer": 1
         }
       ],
       "starterRevision": 2

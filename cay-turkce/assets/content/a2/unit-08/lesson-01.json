@@ -623,11 +623,11 @@
             "en": "Who is curious?"
           },
           "options": [
+            "Emre",
             "Necla Hanım",
-            "Giriş kattaki çocuk",
-            "Emre"
+            "Giriş kattaki çocuk"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "trueFalse",

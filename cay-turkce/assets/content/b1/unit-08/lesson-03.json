@@ -467,7 +467,7 @@
           "script": [
             {
               "speaker": "murat",
-              "tr": "Trabzon'da doğdum, fındık toplayarak büyüdüm. On sekizimde İstanbul'a gelen bir kamyona bindim. Beni yanına alan bir fırıncı oldu. Sonra postanede işe girdim. Eşimle mektup gönderirken tanıştık. Bahçeyi açacağım gün çok korkuyordum. Şimdi iki çocuğum, bir torunum ve bir de Pamuk var. Yaptıklarımdan hiç pişman değilim."
+              "tr": "İzmir'de doğdum, zeytin toplayarak büyüdüm. On sekizimde İstanbul'a gelen bir kamyona bindim. Beni yanına alan bir fırıncı oldu. Sonra postanede işe girdim. Eşimle mektup gönderirken tanıştık. Bahçeyi açacağım gün çok korkuyordum. Şimdi iki çocuğum, bir torunum ve bir de Pamuk var. Yaptıklarımdan hiç pişman değilim."
             }
           ]
         }
@@ -494,11 +494,11 @@
             "en": "Where was Murat Bey born?"
           },
           "options": [
-            "Rize'de",
-            "Trabzon'da",
-            "Ordu'da"
+            "Bursa'da",
+            "Ankara'da",
+            "İzmir'de"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -520,11 +520,11 @@
             "en": "Where did he meet his wife?"
           },
           "options": [
+            "Düğünde",
             "Postanede",
-            "Fırında",
-            "Düğünde"
+            "Fırında"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

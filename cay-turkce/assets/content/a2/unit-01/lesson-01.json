@@ -702,11 +702,11 @@
             "en": "Where was Zeynep born?"
           },
           "options": [
+            "Van'da",
             "İzmir'de",
-            "Bursa'da",
-            "Van'da"
+            "Bursa'da"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",

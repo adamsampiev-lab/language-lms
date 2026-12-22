@@ -666,11 +666,11 @@
             "en": "What was hard in the first year?"
           },
           "options": [
+            "Boya almak",
             "Lale yapmak",
-            "Atölye bulmak",
-            "Boya almak"
+            "Atölye bulmak"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",
@@ -687,11 +687,11 @@
             "en": "How many days a week does she teach?"
           },
           "options": [
-            "Bir",
             "İki",
-            "Beş"
+            "Beş",
+            "Bir"
           ],
-          "answer": 1
+          "answer": 0
         }
       ],
       "starterRevision": 2

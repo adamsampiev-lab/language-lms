@@ -617,11 +617,11 @@
             "en": "Who makes the pilaf?"
           },
           "options": [
-            "Annesi",
             "Babası",
-            "Yeğeni"
+            "Yeğeni",
+            "Annesi"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -630,11 +630,11 @@
             "en": "Where do they roast chestnuts?"
           },
           "options": [
-            "Fırında",
             "Sobada",
-            "Mangalda"
+            "Mangalda",
+            "Fırında"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "mcq",

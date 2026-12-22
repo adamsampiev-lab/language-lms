@@ -564,11 +564,11 @@
             "en": "What is the deadline?"
           },
           "options": [
-            "On beş Mart",
             "Bir Nisan",
-            "On beş Mayıs"
+            "On beş Mayıs",
+            "On beş Mart"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -577,11 +577,11 @@
             "en": "Which is not required?"
           },
           "options": [
+            "Sağlık raporu",
             "Niyet mektubu",
-            "Referans",
-            "Sağlık raporu"
+            "Referans"
           ],
-          "answer": 2
+          "answer": 0
         },
         {
           "kind": "trueFalse",
@@ -598,11 +598,11 @@
             "en": "What must be approved before leaving?"
           },
           "options": [
-            "Ders seçimini",
             "Uçak biletini",
-            "Ev sözleşmesini"
+            "Ev sözleşmesini",
+            "Ders seçimini"
           ],
-          "answer": 0
+          "answer": 2
         }
       ],
       "starterRevision": 2

@@ -716,7 +716,7 @@
         "en": "Track 1: Murat Bey talks about four friends and their cities. Pause after each and ask 'Hangi şehir?'. Track 2: a bus station announcement. Ask about the time and the platform."
       },
       "selfStudyNote": {
-        "en": "Listen to both tracks, then do the matching below."
+        "en": "Listen to both tracks, then do the two sets of questions below."
       },
       "starterRevision": 2
     },
@@ -750,45 +750,46 @@
     {
       "type": "quiz",
       "title": {
-        "en": "Listening: the station announcement"
+        "en": "Listening: the announcement"
       },
       "check": "automatic",
       "items": [
         {
+          "kind": "mcq",
+          "question": {
+            "tr": "Otobüs saat kaçta kalkacaktı?",
+            "en": "When was the bus due to leave?"
+          },
+          "options": [
+            "On dörtte",
+            "On dört otuzda",
+            "On beşte"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Otobüs kaç dakika gecikecek?",
+            "en": "How late will the bus be?"
+          },
+          "options": [
+            "Otuz",
+            "On",
+            "Yirmi"
+          ],
+          "answer": 2
+        },
+        {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Tren saat on ikide kalkacak.",
-            "en": "The train will leave at twelve o'clock."
+            "tr": "Yolcular üç numaralı perondan binecek.",
+            "en": "Passengers board at platform three."
           },
           "answer": true
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Tren hangi perondan kalkacak?",
-            "en": "Which platform will the train leave from?"
-          },
-          "options": [
-            "Beş",
-            "Sekiz",
-            "On iki"
-          ],
-          "answer": 1
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Tren kaç dakika sonra hareket edecek?",
-            "en": "In how many minutes will the train leave?"
-          },
-          "options": [
-            "5",
-            "15",
-            "50"
-          ],
-          "answer": 1
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

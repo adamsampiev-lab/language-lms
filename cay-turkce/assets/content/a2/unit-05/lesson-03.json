@@ -584,11 +584,11 @@
             "en": "What is Sofia looking for?"
           },
           "options": [
+            "Kazak",
             "Bot",
-            "Mont",
-            "Kazak"
+            "Mont"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -597,11 +597,11 @@
             "en": "Which colour does she try?"
           },
           "options": [
-            "Lacivert",
             "Yeşil",
-            "Siyah"
+            "Siyah",
+            "Lacivert"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "mcq",
@@ -610,11 +610,11 @@
             "en": "Which size does she take?"
           },
           "options": [
+            "Kırk",
             "Otuz altı",
-            "Otuz sekiz",
-            "Kırk"
+            "Otuz sekiz"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

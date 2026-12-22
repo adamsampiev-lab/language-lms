@@ -458,7 +458,7 @@
           "audioFile": "media/c1-u08-l03-n1.mp3",
           "script": [
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Yeni komşumuz Tarık Bey için ilk gün kararımı vermiştim: Kaşları çatık, sesi alçak, selamı kısa. Kibirli bir adam olduğu izlenimini veriyordu. Haftalarca ona mesafeli davrandım. Bir gece Pamuk kayboldu. Kapıyı el feneriyle çalan ilk kişi o oldu. Meğer gözleri iyi görmediği için kaşlarını çatıyormuş; alçak sesle konuşması da karısı hasta olduğundan kalma bir alışkanlıkmış. Yüz hatlarına bakılırsa sertti, davranışlarına bakılırsa mahallenin en yumuşak insanı. İlk izlenim büsbütün boş olmamakla birlikte, ona dayanarak hüküm vermek haksızlıkmış."
             }
           ]
@@ -499,11 +499,11 @@
             "en": "What did he do when Pamuk was lost?"
           },
           "options": [
+            "Uyudu.",
             "El feneriyle kapıyı çaldı.",
-            "Şikâyet etti.",
-            "Uyudu."
+            "Şikâyet etti."
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -512,17 +512,17 @@
             "en": "Why did he frown?"
           },
           "options": [
-            "Gözleri iyi görmediği için",
             "Kızgın olduğu için",
-            "Güneş yüzünden"
+            "Güneş yüzünden",
+            "Gözleri iyi görmediği için"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Ayşe ilk izlenime dayanarak hüküm vermenin haksız olduğunu düşünüyor.",
-            "en": "Ayşe thinks judging on first impressions is unfair."
+            "tr": "İrem ilk izlenime dayanarak hüküm vermenin haksız olduğunu düşünüyor.",
+            "en": "İrem thinks judging on first impressions is unfair."
           },
           "answer": true
         }

@@ -564,7 +564,7 @@
           "audioFile": "media/a2-u04-l03-n1.mp3",
           "script": [
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Bugün sütlaç yapıyoruz. Yarım su bardağı pirinci yıkayın ve suda pişirin. Sonra bir litre süt ekleyin. Kaynayınca bir su bardağı şeker koyun. Karıştırmayı unutmayın. En sonunda kâselere paylaştırın ve soğutun. Üstüne tarçın serpin. Afiyet olsun!"
             }
           ]
@@ -592,11 +592,11 @@
             "en": "What do we do first?"
           },
           "options": [
+            "Tarçın koyuyoruz.",
             "Pirinci pişiriyoruz.",
-            "Sütü soğutuyoruz.",
-            "Tarçın koyuyoruz."
+            "Sütü soğutuyoruz."
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -605,11 +605,11 @@
             "en": "How much milk is needed?"
           },
           "options": [
+            "İki litre",
             "Yarım litre",
-            "Bir litre",
-            "İki litre"
+            "Bir litre"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -618,11 +618,11 @@
             "en": "What do we sprinkle on top?"
           },
           "options": [
-            "Ceviz",
             "Tarçın",
-            "Fıstık"
+            "Fıstık",
+            "Ceviz"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "trueFalse",

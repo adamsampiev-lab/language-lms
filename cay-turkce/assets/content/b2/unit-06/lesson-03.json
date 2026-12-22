@@ -469,11 +469,11 @@
             "en": "Why had they gone?"
           },
           "options": [
+            "Düğün için",
             "Balona binmek için",
-            "Kayak yapmak için",
-            "Düğün için"
+            "Kayak yapmak için"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -482,11 +482,11 @@
             "en": "Why couldn't they fly?"
           },
           "options": [
-            "Rüzgâr çıktı.",
             "Geç kaldılar.",
-            "Bilet yoktu."
+            "Bilet yoktu.",
+            "Rüzgâr çıktı."
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",

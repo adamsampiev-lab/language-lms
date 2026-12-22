@@ -463,11 +463,11 @@
             "en": "Where did they train?"
           },
           "options": [
+            "Stadyumda",
             "İskelenin yanında",
-            "Okul bahçesinde",
-            "Stadyumda"
+            "Okul bahçesinde"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -476,11 +476,11 @@
             "en": "How many matches did they lose the first season?"
           },
           "options": [
+            "On",
             "İki",
-            "Sekiz",
-            "On"
+            "Sekiz"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",

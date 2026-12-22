@@ -532,11 +532,11 @@
             "en": "What does Murat Bey like?"
           },
           "options": [
-            "Sayfaları çevirmeyi",
             "Televizyon izlemeyi",
-            "Radyo dinlemeyi"
+            "Radyo dinlemeyi",
+            "Sayfaları çevirmeyi"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -566,11 +566,11 @@
             "en": "When will they read together?"
           },
           "options": [
+            "Cuma",
             "Pazartesi",
-            "Pazar",
-            "Cuma"
+            "Pazar"
           ],
-          "answer": 1
+          "answer": 2
         }
       ],
       "starterRevision": 2

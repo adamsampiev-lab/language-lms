@@ -502,11 +502,11 @@
             "en": "What did Gülsüm's father ask?"
           },
           "options": [
+            "Şehre gitmesini",
             "Bir ev yapmasını",
-            "Altın vermesini",
-            "Şehre gitmesini"
+            "Altın vermesini"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -515,11 +515,11 @@
             "en": "How many years did he work?"
           },
           "options": [
+            "Yedi",
             "Bir",
-            "Üç",
-            "Yedi"
+            "Üç"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "trueFalse",

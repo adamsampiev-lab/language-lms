@@ -495,11 +495,11 @@
             "en": "Why is the family thought large?"
           },
           "options": [
-            "Büyük ocak ve kâseler",
             "Çok yatak",
-            "Yazılı bir liste"
+            "Yazılı bir liste",
+            "Büyük ocak ve kâseler"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -521,11 +521,11 @@
             "en": "What was the clay animal?"
           },
           "options": [
+            "Kapı süsü",
             "Oyuncak",
-            "Para",
-            "Kapı süsü"
+            "Para"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

@@ -619,11 +619,11 @@
             "en": "When do lessons end?"
           },
           "options": [
+            "Dörtte",
             "İkide",
-            "Üçte",
-            "Dörtte"
+            "Üçte"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",

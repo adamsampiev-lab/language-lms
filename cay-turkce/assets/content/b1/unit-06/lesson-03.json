@@ -587,11 +587,11 @@
             "en": "Who gets the awards?"
           },
           "options": [
+            "Sporculara",
             "Genç öykü yazarlarına",
-            "Aşçılara",
-            "Sporculara"
+            "Aşçılara"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -600,11 +600,11 @@
             "en": "What needs registration?"
           },
           "options": [
+            "Açılış",
             "Konserler",
-            "Atölyeler",
-            "Açılış"
+            "Atölyeler"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "trueFalse",

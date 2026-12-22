@@ -580,11 +580,11 @@
             "en": "What doesn't the restaurant have?"
           },
           "options": [
-            "Menü",
             "Masa",
-            "Aşçı"
+            "Aşçı",
+            "Menü"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -606,11 +606,11 @@
             "en": "Who is the notebook for?"
           },
           "options": [
+            "Komşular",
             "Parası olmayan öğrenciler",
-            "Turistler",
-            "Komşular"
+            "Turistler"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

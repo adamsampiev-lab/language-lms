@@ -665,11 +665,11 @@
             "en": "When was it bought?"
           },
           "options": [
-            "Üç hafta önce",
             "Üç yıl önce",
-            "Dün"
+            "Dün",
+            "Üç hafta önce"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -678,11 +678,11 @@
             "en": "When will the technician come?"
           },
           "options": [
-            "Bugün akşam",
             "Yarın öğleden önce",
-            "Haftaya"
+            "Haftaya",
+            "Bugün akşam"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "trueFalse",

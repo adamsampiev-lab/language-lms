@@ -625,11 +625,11 @@
             "en": "How long has Tom been in Istanbul?"
           },
           "options": [
+            "Üç yıl",
             "Sekiz ay",
-            "On sekiz ay",
-            "Üç yıl"
+            "On sekiz ay"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -651,11 +651,11 @@
             "en": "Why has his speaking improved?"
           },
           "options": [
+            "Film izliyor.",
             "Murat Bey onunla İngilizce konuşmuyor.",
-            "Kursa gidiyor.",
-            "Film izliyor."
+            "Kursa gidiyor."
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

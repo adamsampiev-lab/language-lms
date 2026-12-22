@@ -631,11 +631,11 @@
             "en": "Why did he return to the village?"
           },
           "options": [
-            "Dedesinin bağı boş kaldığı için",
             "İşten çıkarıldığı için",
-            "Evlendiği için"
+            "Evlendiği için",
+            "Dedesinin bağı boş kaldığı için"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",

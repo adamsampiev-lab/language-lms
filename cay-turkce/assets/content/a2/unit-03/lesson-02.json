@@ -633,11 +633,11 @@
             "en": "Where is the film?"
           },
           "options": [
+            "Evde",
             "Sinemada",
-            "Parkta",
-            "Evde"
+            "Parkta"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",

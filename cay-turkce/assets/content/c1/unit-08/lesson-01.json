@@ -576,11 +576,11 @@
             "en": "Where did she do experiments?"
           },
           "options": [
+            "Tarlada",
             "Annesinin mutfağında",
-            "Laboratuvarda",
-            "Tarlada"
+            "Laboratuvarda"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -589,11 +589,11 @@
             "en": "Which field did she choose?"
           },
           "options": [
-            "Toprak bilimi",
             "Gökbilim",
-            "Tıp"
+            "Tıp",
+            "Toprak bilimi"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
@@ -610,11 +610,11 @@
             "en": "What did she have built?"
           },
           "options": [
+            "Bir çeşme",
             "Bir laboratuvar",
-            "Bir kütüphane",
-            "Bir çeşme"
+            "Bir kütüphane"
           ],
-          "answer": 0
+          "answer": 1
         }
       ],
       "starterRevision": 2

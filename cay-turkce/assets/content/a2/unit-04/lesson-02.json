@@ -635,11 +635,11 @@
             "en": "How many nights does Tom want?"
           },
           "options": [
-            "Bir",
             "İki",
-            "Yedi"
+            "Yedi",
+            "Bir"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "mcq",
@@ -669,11 +669,11 @@
             "en": "What does the mother say?"
           },
           "options": [
-            "'Şemsiyeni unutma.'",
             "'Yanına bir hırka al.'",
-            "'Erken dön.'"
+            "'Erken dön.'",
+            "'Şemsiyeni unutma.'"
           ],
-          "answer": 1
+          "answer": 0
         }
       ],
       "starterRevision": 2

@@ -742,7 +742,7 @@
               "tr": "Günaydın! Ne istersiniz?"
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Günaydın! Kahvaltı var mı?"
             },
             {
@@ -750,7 +750,7 @@
               "tr": "Var. Simit, poğaça, tost ve çay var."
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Kahve yok mu?"
             },
             {
@@ -758,7 +758,7 @@
               "tr": "Kahve de var."
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Bir tost ve bir çay, lütfen."
             },
             {
@@ -786,7 +786,7 @@
           "audioFile": "media/a1-u01-l03-n3.mp3",
           "script": [
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Hesap, lütfen. Ne kadar?"
             },
             {
@@ -794,11 +794,11 @@
               "tr": "Toplam seksen lira."
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Buyurun. Teşekkürler!"
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Hoşça kal, Elif!"
             },
             {

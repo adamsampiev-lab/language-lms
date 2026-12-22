@@ -499,11 +499,11 @@
             "en": "What did the customer say about him?"
           },
           "options": [
-            "İçine kapanık olduğunu",
             "Çok neşeli olduğunu",
-            "Yalancı olduğunu"
+            "Yalancı olduğunu",
+            "İçine kapanık olduğunu"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
@@ -520,11 +520,11 @@
             "en": "What can affect handwriting?"
           },
           "options": [
+            "Kan grubu",
             "Yorgunluk ve kalem",
-            "Burç",
-            "Kan grubu"
+            "Burç"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -533,11 +533,11 @@
             "en": "What does he warn against?"
           },
           "options": [
-            "İşe alımda kullanılmasına",
             "Peçeteye yazmaya",
-            "İmza atmaya"
+            "İmza atmaya",
+            "İşe alımda kullanılmasına"
           ],
-          "answer": 0
+          "answer": 2
         }
       ],
       "starterRevision": 2

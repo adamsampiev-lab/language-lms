@@ -624,11 +624,11 @@
             "en": "Where will they meet?"
           },
           "options": [
-            "Parkın girişinde",
             "Okulun önünde",
-            "Sahilde"
+            "Sahilde",
+            "Parkın girişinde"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -637,11 +637,11 @@
             "en": "What should the neighbours bring?"
           },
           "options": [
-            "Eldiven",
             "Su şişesi",
-            "Torba"
+            "Torba",
+            "Eldiven"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "trueFalse",

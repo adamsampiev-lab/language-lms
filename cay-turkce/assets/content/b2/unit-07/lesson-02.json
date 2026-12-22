@@ -561,11 +561,11 @@
             "en": "What happens without ID?"
           },
           "options": [
-            "Salona alınmaz.",
             "Geç girer.",
-            "Ceza öder."
+            "Ceza öder.",
+            "Salona alınmaz."
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
@@ -582,11 +582,11 @@
             "en": "What should someone who feels ill do?"
           },
           "options": [
+            "Telefon etmeli.",
             "Elini kaldırmalı.",
-            "Dışarı çıkmalı.",
-            "Telefon etmeli."
+            "Dışarı çıkmalı."
           ],
-          "answer": 0
+          "answer": 1
         }
       ],
       "starterRevision": 2

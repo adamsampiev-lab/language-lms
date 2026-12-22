@@ -579,7 +579,7 @@
               "tr": "Duydun mu? Üçüncü kata yeni biri taşınmış."
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Evet, dün merdivenden çıkarken gördüm. Uzun boylu, gözlüklü, kıvırcık saçlı bir adam."
             },
             {
@@ -587,7 +587,7 @@
               "tr": "Ne iş yapıyormuş?"
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Bilmiyorum. Ama eşyaları taşınırken kocaman bir piyano vardı."
             },
             {
@@ -595,7 +595,7 @@
               "tr": "Demek müzisyen. Geceleri çalarken uyuyamayız."
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Belki güzel çalıyordur. Hoş geldine giderken kek götürelim."
             }
           ]
@@ -623,11 +623,11 @@
             "en": "Which floor did the new neighbour move to?"
           },
           "options": [
+            "Dördüncü",
             "İkinci",
-            "Üçüncü",
-            "Dördüncü"
+            "Üçüncü"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -636,11 +636,11 @@
             "en": "What does he look like?"
           },
           "options": [
-            "Kısa, sakallı",
             "Uzun boylu, gözlüklü",
-            "Yaşlı, saçsız"
+            "Yaşlı, saçsız",
+            "Kısa, sakallı"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "mcq",
@@ -649,17 +649,17 @@
             "en": "What was among his things?"
           },
           "options": [
+            "Akvaryum",
             "Piyano",
-            "Bisiklet",
-            "Akvaryum"
+            "Bisiklet"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Ayşe komşuya kek götürmek istiyor.",
-            "en": "Ayşe wants to take him a cake."
+            "tr": "İrem komşuya kek götürmek istiyor.",
+            "en": "İrem wants to take him a cake."
           },
           "answer": true
         }

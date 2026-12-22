@@ -484,11 +484,11 @@
             "en": "Who had the fountain built?"
           },
           "options": [
+            "Bir tüccar",
             "Dul bir kadın",
-            "Bir sultan",
-            "Bir tüccar"
+            "Bir sultan"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",
@@ -501,15 +501,15 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Uğraşmak ne kadar sürdü?",
+            "tr": "Yazıyı çözmek ne kadar sürdü?",
             "en": "How long did it take?"
           },
           "options": [
-            "İki gün",
             "İki hafta",
-            "İki yıl"
+            "İki yıl",
+            "İki gün"
           ],
-          "answer": 1
+          "answer": 0
         }
       ],
       "starterRevision": 2

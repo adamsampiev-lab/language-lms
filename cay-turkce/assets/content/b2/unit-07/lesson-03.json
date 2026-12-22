@@ -575,7 +575,7 @@
           "audioFile": "media/b2-u07-l03-n1.mp3",
           "script": [
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Hatice teyze ortaokulu yarıda bırakmış. Otuz sekiz yaşında yeniden kaydolmuş. Akşam evde oturacağı yerde kursa gitmiş. Çocuklarına yardım edeceğine onlardan yardım istemiş: oğlu matematik anlatmış, kızı İngilizce sormuş. Geçen haziran üniversiteyi bitirdi. Sırrını sorunca 'Her gün yirmi dakika, ama her gün' diyor."
             }
           ]
@@ -603,11 +603,11 @@
             "en": "At what age did she enrol again?"
           },
           "options": [
+            "Kırk sekiz",
             "Yirmi sekiz",
-            "Otuz sekiz",
-            "Kırk sekiz"
+            "Otuz sekiz"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -629,11 +629,11 @@
             "en": "What is her secret?"
           },
           "options": [
+            "Özel ders",
             "Her gün yirmi dakika",
-            "Gece boyunca çalışmak",
-            "Özel ders"
+            "Gece boyunca çalışmak"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

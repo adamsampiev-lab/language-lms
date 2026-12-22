@@ -476,11 +476,11 @@
             "en": "How many grants are there?"
           },
           "options": [
-            "Kırk",
             "Elli",
-            "Yüz altmış"
+            "Yüz altmış",
+            "Kırk"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",

@@ -643,11 +643,11 @@
             "en": "Where did the tortoise live?"
           },
           "options": [
+            "Dağda",
             "Sahilde",
-            "Ormanda",
-            "Dağda"
+            "Ormanda"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -656,11 +656,11 @@
             "en": "What happened in the storm?"
           },
           "options": [
-            "Martının yuvası götürülmüş.",
             "Kaplumbağa kaybolmuş.",
-            "Sahil kapanmış."
+            "Sahil kapanmış.",
+            "Martının yuvası götürülmüş."
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -669,11 +669,11 @@
             "en": "What did the tortoise do?"
           },
           "options": [
-            "Gülmüş.",
             "Martıyı korumuş.",
-            "Uyumuş."
+            "Uyumuş.",
+            "Gülmüş."
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "trueFalse",

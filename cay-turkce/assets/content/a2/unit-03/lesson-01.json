@@ -681,11 +681,11 @@
             "en": "What is in her corner?"
           },
           "options": [
-            "Koltuk ve lamba",
             "Masa ve bilgisayar",
-            "Yatak"
+            "Yatak",
+            "Koltuk ve lamba"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -694,11 +694,11 @@
             "en": "What kind of books does she like?"
           },
           "options": [
-            "Şiir",
             "Polisiye",
-            "Tarih"
+            "Tarih",
+            "Şiir"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "trueFalse",

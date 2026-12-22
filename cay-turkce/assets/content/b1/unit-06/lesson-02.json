@@ -523,11 +523,11 @@
             "en": "When was the street closed?"
           },
           "options": [
-            "Altıda",
             "Sekizde",
-            "On ikide"
+            "On ikide",
+            "Altıda"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -549,11 +549,11 @@
             "en": "What was Murat Bey to say?"
           },
           "options": [
+            "'Film bitti'",
             "'Çaylar geliyor'",
-            "'Hoş geldiniz'",
-            "'Film bitti'"
+            "'Hoş geldiniz'"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

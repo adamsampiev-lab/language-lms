@@ -570,27 +570,27 @@
           "audioFile": "media/a1-u01-l01-n1.mp3",
           "script": [
             {
-              "speaker": "can",
-              "tr": "Merhaba! Ben Can. Senin adın ne?"
+              "speaker": "burak",
+              "tr": "Merhaba! Ben Burak. Senin adın ne?"
             },
             {
-              "speaker": "ayse",
-              "tr": "Merhaba! Benim adım Ayşe."
+              "speaker": "irem",
+              "tr": "Merhaba! Benim adım İrem."
             },
             {
-              "speaker": "can",
-              "tr": "Memnun oldum, Ayşe."
+              "speaker": "burak",
+              "tr": "Memnun oldum, İrem."
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Ben de memnun oldum."
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Bu çay. Buyur!"
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Teşekkürler!"
             }
           ]
@@ -602,15 +602,15 @@
           "audioFile": "media/a1-u01-l01-n2.mp3",
           "script": [
             {
-              "speaker": "can",
-              "tr": "Elif, bu Ayşe."
+              "speaker": "burak",
+              "tr": "Elif, bu İrem."
             },
             {
               "speaker": "elif",
-              "tr": "Merhaba Ayşe! Hoş geldin."
+              "tr": "Merhaba İrem! Hoş geldin."
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Hoş bulduk. Memnun oldum."
             },
             {
@@ -618,7 +618,7 @@
               "tr": "Ben de memnun oldum."
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Aa! Bu kedi mi?"
             },
             {
@@ -626,11 +626,11 @@
               "tr": "Evet, bu bir kedi. Onun adı Pamuk."
             },
             {
-              "speaker": "ayse",
+              "speaker": "irem",
               "tr": "Pamuk çok tatlı!"
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Ve çok tembel!"
             }
           ]

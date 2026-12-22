@@ -575,7 +575,7 @@
               "tr": "Hoş geldin. Daha önce garsonluk yaptın mı?"
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "İki yaz bir sahil kafesinde çalıştım."
             },
             {
@@ -583,7 +583,7 @@
               "tr": "Yoğun günlerde ne yaparsın?"
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Arkadaşlarımla yardımlaşırım. İşi aramızda paylaşırız."
             },
             {
@@ -591,7 +591,7 @@
               "tr": "Müşteriyle tartışırsan?"
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Tartışmam. Önce dinlerim, sonra anlaşmaya çalışırım."
             },
             {
@@ -619,15 +619,15 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Can daha önce nerede çalıştı?",
-            "en": "Where did Can work before?"
+            "tr": "Burak daha önce nerede çalıştı?",
+            "en": "Where did Burak work before?"
           },
           "options": [
+            "Markette",
             "Sahil kafesinde",
-            "Otelde",
-            "Markette"
+            "Otelde"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -636,17 +636,17 @@
             "en": "What does he do on busy days?"
           },
           "options": [
+            "Müşteri almaz.",
             "Erken çıkar.",
-            "Arkadaşlarıyla yardımlaşır.",
-            "Müşteri almaz."
+            "Arkadaşlarıyla yardımlaşır."
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Can müşteriyle tartışacağını söylüyor.",
-            "en": "Can says he would argue with a customer."
+            "tr": "Burak müşteriyle tartışacağını söylüyor.",
+            "en": "Burak says he would argue with a customer."
           },
           "answer": false
         },
@@ -665,28 +665,6 @@
         }
       ],
       "starterRevision": 2
-    },
-    {
-      "type": "listening",
-      "title": {
-        "en": "Listen",
-        "tr": "Dinle"
-      },
-      "visibility": "liveOnly",
-      "items": [
-        {
-          "title": {
-            "tr": "Bir şarkı: Rüyalarda buluşuruz"
-          },
-          "audioFile": "media/b1-u02-l02-t1.mp3"
-        }
-      ],
-      "tutorNote": {
-        "en": "A song with the reciprocal verb 'buluşuruz'. Play it at the end of the lesson. Ask the student to catch every -ş verb they hear. Song lyrics are not shown in the app."
-      },
-      "selfStudyNote": {
-        "en": "This song is for live lessons only."
-      }
     },
     {
       "type": "speaking",

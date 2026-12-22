@@ -481,11 +481,11 @@
             "en": "Where did the journey start?"
           },
           "options": [
-            "Ankara",
             "İstanbul",
-            "Kayseri"
+            "Kayseri",
+            "Ankara"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -507,11 +507,11 @@
             "en": "What did the train follow?"
           },
           "options": [
+            "Otoyolu",
             "Bir nehri",
-            "Deniz kıyısını",
-            "Otoyolu"
+            "Deniz kıyısını"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

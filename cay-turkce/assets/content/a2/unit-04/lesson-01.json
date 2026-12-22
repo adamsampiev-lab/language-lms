@@ -610,11 +610,11 @@
             "en": "How old is the theatre?"
           },
           "options": [
+            "On bin",
             "İki yüz",
-            "İki bin",
-            "On bin"
+            "İki bin"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -623,11 +623,11 @@
             "en": "What can you see from the top?"
           },
           "options": [
-            "Dağ",
             "Deniz",
-            "Şehir"
+            "Şehir",
+            "Dağ"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "trueFalse",
@@ -644,11 +644,11 @@
             "en": "How long is the tour?"
           },
           "options": [
+            "İki saat",
             "Yarım saat",
-            "Bir saat",
-            "İki saat"
+            "Bir saat"
           ],
-          "answer": 1
+          "answer": 2
         }
       ],
       "starterRevision": 2

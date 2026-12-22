@@ -494,11 +494,11 @@
             "en": "Where do turtle hatchlings walk?"
           },
           "options": [
-            "Işıklara",
             "Ormana",
-            "Kayalara"
+            "Kayalara",
+            "Işıklara"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -520,11 +520,11 @@
             "en": "When should signs go off?"
           },
           "options": [
+            "Akşam altıda",
             "Gece yarısından sonra",
-            "Öğlen",
-            "Akşam altıda"
+            "Öğlen"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

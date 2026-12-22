@@ -529,7 +529,7 @@
           "audioFile": "media/b2-u03-l01-n1.mp3",
           "script": [
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Ablam bebek bekliyor. Evde herkes başka bir isim söylüyor. Annem dedemin adının verilmesi gerektiğini söylüyor. Eniştem kısa ve modern bir isim istediğini söyledi. Ablam ise bebeğin yüzünü görmeden karar vermeyeceğini açıkladı. Ben 'Deniz' dedim, çünkü kıza da erkeğe de olur. Kimse cevap vermedi, ama ablamın listeye yazdığını gördüm."
             }
           ]
@@ -557,11 +557,11 @@
             "en": "What does the mother want?"
           },
           "options": [
-            "Dedenin adını",
             "Modern bir isim",
-            "Deniz adını"
+            "Deniz adını",
+            "Dedenin adını"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -583,11 +583,11 @@
             "en": "Which name did the speaker suggest?"
           },
           "options": [
+            "Ege",
             "Deniz",
-            "Umut",
-            "Ege"
+            "Umut"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",

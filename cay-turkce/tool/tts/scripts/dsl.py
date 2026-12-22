@@ -18,5 +18,5 @@ def TF(tr, en, answer):
 def U(level, unit, tr, en):
     UNITS[(level, unit)] = {'tr': tr, 'en': en}
 
-def L(lid, *tracks, q=None, pairs=None, title=None, tutor=None, study=None):
-    LESSONS[lid] = {'tracks': list(tracks), 'q': q, 'pairs': pairs, 'title': title, 'tutor': tutor, 'study': study}
+def L(lid, *tracks, q=None, pairs=None, title=None, tutor=None, study=None, also=None):
+    LESSONS[lid] = {'tracks': list(tracks), 'q': q, 'pairs': pairs, 'title': title, 'tutor': tutor, 'study': study, 'also': also}

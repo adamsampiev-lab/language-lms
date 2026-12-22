@@ -629,7 +629,7 @@
           "audioFile": "media/b1-u03-l01-n1.mp3",
           "script": [
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Ehliyet sınavını kaçırdım."
             },
             {
@@ -637,7 +637,7 @@
               "tr": "Nasıl olur? Haftalardır çalışıyordun."
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Alarm çalmadı. Uyandığımda saat ondu. Keşke iki alarm kursaydım."
             },
             {
@@ -645,7 +645,7 @@
               "tr": "Üzülme. Bir daha ne zaman girebilirsin?"
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Gelecek ayın on beşinde. Keşke hemen olsa."
             },
             {
@@ -673,8 +673,8 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Can hangi sınavı kaçırdı?",
-            "en": "Which exam did Can miss?"
+            "tr": "Burak hangi sınavı kaçırdı?",
+            "en": "Which exam did Burak miss?"
           },
           "options": [
             "Üniversite",
@@ -690,11 +690,11 @@
             "en": "Why did he miss it?"
           },
           "options": [
-            "Alarm çalmadı.",
             "Otobüs gelmedi.",
-            "Hastaydı."
+            "Hastaydı.",
+            "Alarm çalmadı."
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -703,16 +703,16 @@
             "en": "When can he retake it?"
           },
           "options": [
-            "Gelecek hafta",
             "Gelecek ayın on beşinde",
-            "Seneye"
+            "Seneye",
+            "Gelecek hafta"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Elif sınav sabahı Can'ı arayacak.",
+            "tr": "Elif sınav sabahı Burak'ı arayacak.",
             "en": "Elif will call him that morning."
           },
           "answer": true

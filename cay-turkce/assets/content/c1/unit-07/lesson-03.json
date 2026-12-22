@@ -448,7 +448,7 @@
           "audioFile": "media/c1-u07-l03-n1.mp3",
           "script": [
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Üniversite sınavına hep aynı mavi kalemle girerdim. Onun bana şans getirdiğine inanmıyordum, inanmıyormuş gibi de yapmıyordum; sadece yanımda olmazsa rahat edemiyordum. Bir sabah kalemi evde unuttum. Otobüste fark ettiğimde elim ayağım buz kesti. Yanımda oturan teyze kendi kalemini uzattı: 'Bu kalemle üç çocuk okuttum' dedi. Sınavım gayet iyi geçti. Sonradan öğrendim ki teyzenin hiç çocuğu yokmuş. Demek ki işe yarayan kalem değilmiş, birinin bana güvenmesiymiş. Yine de o kalemi hâlâ saklıyorum, ne olur ne olmaz."
             }
           ]
@@ -476,11 +476,11 @@
             "en": "How did he feel without the blue pen?"
           },
           "options": [
-            "Rahat edemiyordu.",
             "Çok mutluydu.",
-            "Fark etmiyordu."
+            "Fark etmiyordu.",
+            "Rahat edemiyordu."
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -510,11 +510,11 @@
             "en": "What does he think really helped?"
           },
           "options": [
-            "Birinin güvenmesi",
             "Kalemin rengi",
-            "Şanslı gün"
+            "Şanslı gün",
+            "Birinin güvenmesi"
           ],
-          "answer": 0
+          "answer": 2
         }
       ],
       "starterRevision": 2

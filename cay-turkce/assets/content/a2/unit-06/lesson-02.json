@@ -548,7 +548,7 @@
               "tr": "Benim için dolu bir çay bahçesi. Müşteriler sohbet edince çok seviniyorum."
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "İyi bir uyku! Bazen hafta sonu öğlene kadar uyuyabiliyorum, o gün çok mutlu oluyorum."
             }
           ]
@@ -576,11 +576,11 @@
             "en": "What makes Zeynep happy?"
           },
           "options": [
-            "Kızının gülmesi",
             "Alışveriş",
-            "Uyku"
+            "Uyku",
+            "Kızının gülmesi"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -598,8 +598,8 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Can neyi seviyor?",
-            "en": "What does Can love?"
+            "tr": "Burak neyi seviyor?",
+            "en": "What does Burak love?"
           },
           "options": [
             "Koşmayı",

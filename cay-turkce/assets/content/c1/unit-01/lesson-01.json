@@ -595,11 +595,11 @@
             "en": "How old is Nihat?"
           },
           "options": [
-            "Elli sekiz",
             "Altmış sekiz",
-            "Yetmiş sekiz"
+            "Yetmiş sekiz",
+            "Elli sekiz"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "mcq",
@@ -608,11 +608,11 @@
             "en": "What were the officials doing?"
           },
           "options": [
+            "Su dağıtıyorlardı.",
             "Şeridi topluyorlardı.",
-            "Ödül veriyorlardı.",
-            "Su dağıtıyorlardı."
+            "Ödül veriyorlardı."
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -621,11 +621,11 @@
             "en": "What did the other runners do?"
           },
           "options": [
-            "Ona eşlik etti.",
             "Eve gitti.",
-            "İtiraz etti."
+            "İtiraz etti.",
+            "Ona eşlik etti."
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",

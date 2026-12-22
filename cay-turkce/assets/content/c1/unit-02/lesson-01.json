@@ -509,11 +509,11 @@
             "en": "What was in the bag in the past?"
           },
           "options": [
+            "İlaç",
             "Mektuplar ve kartlar",
-            "Yalnız gazete",
-            "İlaç"
+            "Yalnız gazete"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -522,11 +522,11 @@
             "en": "What increased over time?"
           },
           "options": [
-            "Faturalar",
             "Kartlar",
-            "Telgraflar"
+            "Telgraflar",
+            "Faturalar"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",

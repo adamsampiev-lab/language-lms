@@ -575,11 +575,11 @@
             "en": "What did the neighbour bring?"
           },
           "options": [
-            "Kıyma",
             "Yoğurt",
-            "Ekmek"
+            "Ekmek",
+            "Kıyma"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",

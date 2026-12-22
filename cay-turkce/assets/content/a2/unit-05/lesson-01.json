@@ -610,11 +610,11 @@
             "en": "How much is a kilo of tomatoes?"
           },
           "options": [
-            "Yirmi",
             "Otuz",
-            "Elli"
+            "Elli",
+            "Yirmi"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "mcq",
@@ -644,11 +644,11 @@
             "en": "What's the total?"
           },
           "options": [
-            "Yüz lira",
             "Yüz elli lira",
-            "İki yüz lira"
+            "İki yüz lira",
+            "Yüz lira"
           ],
-          "answer": 1
+          "answer": 0
         }
       ],
       "starterRevision": 2

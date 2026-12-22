@@ -558,11 +558,11 @@
             "en": "How long did he last on the first day?"
           },
           "options": [
+            "Yarım gün",
             "On dakika",
-            "Bir saat",
-            "Yarım gün"
+            "Bir saat"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -571,11 +571,11 @@
             "en": "Where does he sit?"
           },
           "options": [
-            "Nar ağacının altında",
             "Mutfakta",
-            "Sahilde"
+            "Sahilde",
+            "Nar ağacının altında"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",

@@ -30,22 +30,25 @@ murat: Benim dört eski arkadaşım var. Hepsi başka bir şehirde yaşıyor. Ke
 """), t('Otogar anonsu', """
 narrator: Sayın yolcular, dikkat lütfen! Saat on dört otuzda kalkacak olan Eskişehir otobüsü yirmi dakika gecikecek. Yolcularımız üç numaralı perondan binecek. İyi yolculuklar dileriz.
 """), pairs=[['Kemal', 'Antalya'], ['Sevim', 'Trabzon'], ['Orhan', 'Konya'], ['Nermin', 'Gaziantep']],
+  also=[M('Otobüs saat kaçta kalkacaktı?', 'When was the bus due to leave?', ['On dörtte', 'On dört otuzda', 'On beşte'], 1),
+        M('Otobüs kaç dakika gecikecek?', 'How late will the bus be?', ['On', 'Yirmi', 'Otuz'], 1),
+        TF('Yolcular üç numaralı perondan binecek.', 'Passengers board at platform three.', True)],
   tutor="Track 1: Murat Bey talks about four friends and their cities. Pause after each and ask 'Hangi şehir?'. Track 2: a bus station announcement. Ask about the time and the platform.",
-  study='Listen to both tracks, then do the matching below.')
+  study='Listen to both tracks, then do the two sets of questions below.')
 
 L('a2-u02-l01', t('Grip mi, nezle mi?', """
-ayse: Alo, Elif? Sesin çok kötü.
+irem: Alo, Elif? Sesin çok kötü.
 elif: Evet, hastayım. Başım ağrıyor, burnum akıyor. Yüzüm bembeyaz.
-ayse: Ateşin var mı?
+irem: Ateşin var mı?
 elif: Hayır, ateşim yok.
-ayse: O zaman nezle olabilirsin. Bol bol su iç. Ihlamur yap, içine limon koy.
+irem: O zaman nezle olabilirsin. Bol bol su iç. Ihlamur yap, içine limon koy.
 elif: İlaç almalı mıyım?
-ayse: Önce doktora sormalısın. Bugün işe gitme, evde dinlen.
+irem: Önce doktora sormalısın. Bugün işe gitme, evde dinlen.
 elif: Tamam, Murat Bey'e haber vereceğim.
 """), q=[
   M('Elif\'in nesi var?', "What's wrong with Elif?", ['Dişi ağrıyor.', 'Başı ağrıyor, burnu akıyor.', 'Ayağı ağrıyor.'], 1),
   TF('Elif\'in ateşi var.', 'Elif has a temperature.', False),
-  M('Ayşe ne içmesini söylüyor?', 'What does Ayşe tell her to drink?', ['Kahve', 'Ihlamur', 'Ayran'], 1),
+  M('İrem ne içmesini söylüyor?', 'What does İrem tell her to drink?', ['Kahve', 'Ihlamur', 'Ayran'], 1),
   M('Elif kime haber verecek?', 'Who will Elif tell?', ["Murat Bey'e", 'Doktora', "Tom'a"], 0)])
 
 L('a2-u02-l02', t('Mahallede temizlik günü', """
@@ -59,14 +62,14 @@ narrator: Sevgili komşular! Bu pazar mahallemizde temizlik günü var. Saat ond
 L('a2-u02-l03', t('Sabah trafik bülteni', """
 narrator: Günaydın, İstanbul! Köprüden Kadıköy'e kadar trafik çok yoğun. Sahil yolunda bir otobüs bozuldu, lütfen ara sokakları kullanın. Vapurlar ise rahat. Bisiklet gibi küçük araçlarla yola çıkanlar kask takmayı unutmasın.
 """), t('Eczanede', """
-can: Merhaba, bisikletten düştüm. Dizim biraz acıyor.
+burak: Merhaba, bisikletten düştüm. Dizim biraz acıyor.
 zeynep: Geçmiş olsun! Bakayım. Kırık yok, küçük bir yara var. Önce temizleyelim, sonra bant yapıştıralım.
-can: Koşabilir miyim?
+burak: Koşabilir miyim?
 zeynep: Bugün koşma. İki gün dinlen.
 """), q=[
   M('Sahil yolunda ne oldu?', 'What happened on the coast road?', ['Bir otobüs bozuldu.', 'Yol kapandı, çünkü kar yağdı.', 'Bir vapur gecikti.'], 0),
   TF('Vapurlarda da yoğunluk var.', 'The ferries are crowded too.', False),
-  M('Can nereden düştü?', 'What did Can fall off?', ['Merdivenden', 'Bisikletten', 'Otobüsten'], 1),
+  M('Burak nereden düştü?', 'What did Burak fall off?', ['Merdivenden', 'Bisikletten', 'Otobüsten'], 1),
   M('Zeynep kaç gün dinlenmesini söylüyor?', 'How many days should he rest?', ['Bir', 'İki', 'Beş'], 1)])
 
 L('a2-u03-l01', t('Benim okuma köşem', """
@@ -93,8 +96,8 @@ tom: Saat dokuzda başlıyor. Sekiz buçukta burada buluşalım.
 
 L('a2-u03-l03', t('Boş zamanlarımız', """
 zeynep: Ben Gülay'ı anlatayım. Gülay hem yemek kursuna gider hem de bahçeyle uğraşır.
-can: Bizim Barış ise ne spor yapar ne televizyon izler. O satranç oynar ve fotoğraf çeker.
-ayse: Ece de müziği çok sever. Koroda şarkı söyler, hafta sonu da dans eder.
+burak: Bizim Barış ise ne spor yapar ne televizyon izler. O satranç oynar ve fotoğraf çeker.
+irem: Ece de müziği çok sever. Koroda şarkı söyler, hafta sonu da dans eder.
 """), pairs=[['Gülay', 'yemek kursuna gider ve bahçeyle uğraşır'], ['Barış', 'satranç oynar ve fotoğraf çeker'], ['Ece', 'koroda şarkı söyler ve dans eder']],
   tutor="Three friends talk about other people's hobbies. Pause after each one and ask: 'Ne yapar?'",
   study='Listen and match each person with what they do.')
@@ -123,7 +126,7 @@ emre: Yazları Karadeniz serin olur ve sık sık yağmur yağar. Annem her zaman
   M('Anne ne der?', 'What does the mother say?', ["'Şemsiyeni unutma.'", "'Yanına bir hırka al.'", "'Erken dön.'"], 1)])
 
 L('a2-u04-l03', t('Sütlaç tarifi', """
-ayse: Bugün sütlaç yapıyoruz. Yarım su bardağı pirinci yıkayın ve suda pişirin. Sonra bir litre süt ekleyin. Kaynayınca bir su bardağı şeker koyun. Karıştırmayı unutmayın. En sonunda kâselere paylaştırın ve soğutun. Üstüne tarçın serpin. Afiyet olsun!
+irem: Bugün sütlaç yapıyoruz. Yarım su bardağı pirinci yıkayın ve suda pişirin. Sonra bir litre süt ekleyin. Kaynayınca bir su bardağı şeker koyun. Karıştırmayı unutmayın. En sonunda kâselere paylaştırın ve soğutun. Üstüne tarçın serpin. Afiyet olsun!
 """), q=[
   M('Önce ne yapıyoruz?', 'What do we do first?', ['Pirinci pişiriyoruz.', 'Sütü soğutuyoruz.', 'Tarçın koyuyoruz.'], 0),
   M('Ne kadar süt gerekiyor?', 'How much milk is needed?', ['Yarım litre', 'Bir litre', 'İki litre'], 1),
@@ -145,11 +148,11 @@ emre: Yüz elli lira. Maydanoz da benden hediye.
   M('Toplam ne kadar?', "What's the total?", ['Yüz lira', 'Yüz elli lira', 'İki yüz lira'], 1)])
 
 L('a2-u05-l02', t('Kumbara', """
-can: Küçükken bir kumbaram vardı. Harçlığımın hepsini harcamadan yarısını oraya atardım. Bir yıl sonra kumbarayı açıp kendime bir bisiklet aldım. Şimdi maaşımın bir kısmını bankaya koyuyorum. Dışarıda yemeyip evde yemek yapıyorum. Böylece her ay biraz para artıyor.
+burak: Küçükken bir kumbaram vardı. Harçlığımın hepsini harcamadan yarısını oraya atardım. Bir yıl sonra kumbarayı açıp kendime bir bisiklet aldım. Şimdi maaşımın bir kısmını bankaya koyuyorum. Dışarıda yemeyip evde yemek yapıyorum. Böylece her ay biraz para artıyor.
 """), q=[
-  M('Can harçlığının ne kadarını biriktirirdi?', 'How much of his pocket money did Can save?', ['Hepsini', 'Yarısını', 'Hiçbirini'], 1),
+  M('Burak harçlığının ne kadarını biriktirirdi?', 'How much of his pocket money did Burak save?', ['Hepsini', 'Yarısını', 'Hiçbirini'], 1),
   M('Kumbaradaki parayla ne aldı?', 'What did he buy with it?', ['Bir bisiklet', 'Bir telefon', 'Bir kitap'], 0),
-  TF('Can şimdi her gün dışarıda yemek yiyor.', 'Can eats out every day now.', False),
+  TF('Burak şimdi her gün dışarıda yemek yiyor.', 'Burak eats out every day now.', False),
   M('Maaşının bir kısmını nereye koyuyor?', 'Where does he put part of his salary?', ['Kumbaraya', 'Bankaya', 'Cebine'], 1)])
 
 L('a2-u05-l03', t('Mont alışverişi', """
@@ -169,22 +172,22 @@ sofia: Harika, baka baka bunu seçtim. Alıyorum.
   TF('Montta indirim yok.', "There's no discount on the coat.", False)])
 
 L('a2-u06-l01', t('Yeni şehirden sesli mesaj', """
-ayse: Selam Elif! Ankara'ya geldim, yurda yerleştim. Odamdan bütün kampüsü görebiliyorum. Oda arkadaşım Nil çok iyi biri, ama geceleri horluyor, bu yüzden pek uyuyamıyorum. Derslerim güzel. Seni ve Pamuk'u çok özledim. Bayramda gelebilirim. Kendine iyi bak!
+irem: Selam Elif! Ankara'ya geldim, yurda yerleştim. Odamdan bütün kampüsü görebiliyorum. Oda arkadaşım Nil çok iyi biri, ama geceleri horluyor, bu yüzden pek uyuyamıyorum. Derslerim güzel. Seni ve Pamuk'u çok özledim. Bayramda gelebilirim. Kendine iyi bak!
 """), q=[
-  M('Ayşe şimdi nerede?', 'Where is Ayşe now?', ["Ankara'da", "İzmir'de", "Eskişehir'de"], 0),
+  M('İrem şimdi nerede?', 'Where is İrem now?', ["Ankara'da", "İzmir'de", "Eskişehir'de"], 0),
   M('Neden pek uyuyamıyor?', "Why can't she sleep much?", ['Oda çok soğuk.', 'Nil horluyor.', 'Çok ders çalışıyor.'], 1),
-  TF('Ayşe derslerini sevmiyor.', "Ayşe doesn't like her classes.", False),
+  TF('İrem derslerini sevmiyor.', "İrem doesn't like her classes.", False),
   M('Ne zaman gelebilir?', 'When might she come?', ['Yazın', 'Bayramda', 'Yarın'], 1)])
 
 L('a2-u06-l02', t('Seni ne mutlu eder?', """
 narrator: Kadıköy'de insanlara sorduk: Sizi ne mutlu eder?
 zeynep: Sabah kızımın gülmesi. Bundan güzel bir şey olamaz.
 murat: Benim için dolu bir çay bahçesi. Müşteriler sohbet edince çok seviniyorum.
-can: İyi bir uyku! Bazen hafta sonu öğlene kadar uyuyabiliyorum, o gün çok mutlu oluyorum.
+burak: İyi bir uyku! Bazen hafta sonu öğlene kadar uyuyabiliyorum, o gün çok mutlu oluyorum.
 """), q=[
   M('Zeynep\'i ne mutlu eder?', 'What makes Zeynep happy?', ['Kızının gülmesi', 'Alışveriş', 'Uyku'], 0),
   M('Murat Bey ne zaman seviniyor?', 'When is Murat Bey glad?', ['Müşteriler sohbet edince', 'Bahçe boş olunca', 'Tatile çıkınca'], 0),
-  M('Can neyi seviyor?', 'What does Can love?', ['Koşmayı', 'İyi bir uykuyu', 'Yemek yapmayı'], 1),
+  M('Burak neyi seviyor?', 'What does Burak love?', ['Koşmayı', 'İyi bir uykuyu', 'Yemek yapmayı'], 1),
   TF('Bu konuşma Kadıköy\'de yapılıyor.', 'These interviews are in Kadıköy.', True)])
 
 L('a2-u06-l03', t('Pamuk ve balık', """

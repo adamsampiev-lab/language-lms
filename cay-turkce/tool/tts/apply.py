@@ -11,6 +11,18 @@ TUTOR = 'Play the track twice. First time the student just listens; second time 
 STUDY = 'Listen twice, then answer the questions below.'
 
 
+def mix(questions, lid):
+    """Spread the right answers over the three places (the app shows options as written)."""
+    for n, q in enumerate(questions):
+        if q['kind'] != 'mcq':
+            yield q
+            continue
+        opts = q['options']
+        place = (sum(map(ord, lid)) + n) % len(opts)
+        k = (q['answer'] - place) % len(opts)
+        yield {**q, 'options': opts[k:] + opts[:k], 'answer': place}
+
+
 def save(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
 
@@ -45,7 +57,7 @@ for level in sys.argv[1:]:
         sec['selfStudyNote'] = {'en': x['study'] or STUDY}
         new = None
         if x['q']:
-            new = {'type': 'quiz', 'title': {'en': 'Listening questions'}, 'check': 'automatic', 'items': x['q']}
+            new = {'type': 'quiz', 'title': {'en': 'Listening questions'}, 'check': 'automatic', 'items': list(mix(x['q'], d['id']))}
         elif x['pairs']:
             new = {'type': 'matching', 'title': {'en': 'Listening: match them'}, 'check': 'automatic',
                    'style': 'matching', 'pairs': x['pairs']}
@@ -56,6 +68,14 @@ for level in sys.argv[1:]:
                 ss[i + 1] = new
             else:
                 ss.insert(i + 1, new)
+        if x['also']:  # a second set of questions, for lessons with two tracks and a matching task
+            ss.insert(i + 2, {'type': 'quiz', 'title': {'en': 'Listening: the announcement'}, 'check': 'automatic',
+                              'items': list(mix(x['also'], d['id'])), 'starterRevision': rev})
+        # drop what belonged to the old recordings: song and extra tracks, older question sets
+        keep = {i + 1, i + 2} if x['also'] else {i + 1}
+        d['sections'] = [s for k, s in enumerate(ss) if k == i or not (
+            s['type'] == 'listening' or (k not in keep and s['type'] in ('quiz', 'matching')
+                                         and str(s.get('title', {}).get('en', '')).startswith('Listening')))]
         save(p, d)
         done += 1
     print(level, done, 'lessons updated')

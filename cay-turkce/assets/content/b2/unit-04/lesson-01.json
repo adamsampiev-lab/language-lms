@@ -621,11 +621,11 @@
             "en": "How many days should he walk?"
           },
           "options": [
+            "Yedi",
             "İki",
-            "Dört",
-            "Yedi"
+            "Dört"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "trueFalse",
@@ -637,28 +637,6 @@
         }
       ],
       "starterRevision": 2
-    },
-    {
-      "type": "listening",
-      "title": {
-        "en": "Listen",
-        "tr": "Dinle"
-      },
-      "visibility": "liveAndSelfStudy",
-      "items": [
-        {
-          "title": {
-            "tr": "Su hayattır"
-          },
-          "audioFile": "media/b2-u04-l01-t1.mp3"
-        }
-      ],
-      "tutorNote": {
-        "en": "A short talk about water and the body. No transcript is available. Before listening, write four statements on the board and ask the student to guess true or false: how much water we need, how much of the body is water, what happens when we drink too little."
-      },
-      "selfStudyNote": {
-        "en": "Listen to a talk about water and the body. Note two facts about how much water the body contains or needs, and one job water does in the body."
-      }
     },
     {
       "type": "speaking",

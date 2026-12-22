@@ -653,11 +653,11 @@
             "en": "How old was the grandfather when he came to Istanbul?"
           },
           "options": [
-            "On",
             "On beş",
-            "Yirmi"
+            "Yirmi",
+            "On"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "mcq",
@@ -666,11 +666,11 @@
             "en": "Where did he work first?"
           },
           "options": [
+            "Bir bankada",
             "Bir fırında",
-            "Bir okulda",
-            "Bir bankada"
+            "Bir okulda"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",

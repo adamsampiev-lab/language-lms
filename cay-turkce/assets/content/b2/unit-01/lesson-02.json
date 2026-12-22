@@ -580,11 +580,11 @@
             "en": "What happens if you rush?"
           },
           "options": [
-            "Ekmek taş gibi olur.",
             "Fırın bozulur.",
-            "Müşteri gelmez."
+            "Müşteri gelmez.",
+            "Ekmek taş gibi olur."
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
@@ -601,11 +601,11 @@
             "en": "What does he regret?"
           },
           "options": [
+            "Çok sormasına",
             "Tatil yapmamasına",
-            "Fırın açmasına",
-            "Çok sormasına"
+            "Fırın açmasına"
           ],
-          "answer": 0
+          "answer": 1
         }
       ],
       "starterRevision": 2

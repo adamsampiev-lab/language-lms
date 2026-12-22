@@ -529,7 +529,7 @@
               "tr": "Ben listeyi okumak yerine resim çizerim. Görmeden aklımda kalmaz."
             },
             {
-              "speaker": "can",
+              "speaker": "burak",
               "tr": "Ben yazmaktansa yüksek sesle söylerim. Hatta şarkı yaparım."
             },
             {
@@ -570,15 +570,15 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Can ne yapar?",
-            "en": "What does Can do?"
+            "tr": "Burak ne yapar?",
+            "en": "What does Burak do?"
           },
           "options": [
+            "Uyumadan önce okur.",
             "Yüksek sesle söyler.",
-            "Sessizce yazar.",
-            "Uyumadan önce okur."
+            "Sessizce yazar."
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
@@ -587,11 +587,11 @@
             "en": "What did Tom stick on things?"
           },
           "options": [
-            "Türkçe adlarını",
             "Resimler",
-            "Fiyatlar"
+            "Fiyatlar",
+            "Türkçe adlarını"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",

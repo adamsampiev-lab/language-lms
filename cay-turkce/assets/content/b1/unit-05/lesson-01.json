@@ -615,13 +615,13 @@
       "items": [
         {
           "title": {
-            "tr": "Âşık Veysel"
+            "tr": "Âşık Dursun"
           },
           "audioFile": "media/b1-u05-l01-n1.mp3",
           "script": [
             {
               "speaker": "narrator",
-              "tr": "Âşık Veysel bin sekiz yüz doksan dörtte Sivas'ın bir köyünde dünyaya gelir. Yedi yaşında çiçek hastalığı yüzünden gözlerini kaybeder. Babası oyalansın diye ona bir saz verir. Veysel yıllarca kendi kendine çalışır. Kırk yaşına doğru adını bütün ülke duyar. Toprağı, dostluğu ve yolu anlatır. Bin dokuz yüz yetmiş üçte hayata veda eder."
+              "tr": "Âşık Dursun bin dokuz yüz otuz yılında Erzincan'ın bir köyünde dünyaya gelir. Sekiz yaşında bir ateşli hastalık yüzünden sağ kulağı duymaz olur. Dayısı oyalansın diye ona eski bir saz verir. Dursun yıllarca kendi kendine çalışır, koyun güderken türkü söyler. Kırk yaşına doğru radyoda sesi duyulur. Dağları, gurbeti ve dostluğu anlatır. Bin dokuz yüz doksan beşte hayata veda eder."
             }
           ]
         }
@@ -644,25 +644,25 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Veysel nerede doğar?",
-            "en": "Where is Veysel born?"
+            "tr": "Dursun nerede doğar?",
+            "en": "Where is Dursun born?"
           },
           "options": [
-            "Sivas'ta",
+            "Erzincan'da",
             "Konya'da",
-            "Erzurum'da"
+            "Muğla'da"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Gözlerini neden kaybeder?",
-            "en": "Why does he lose his sight?"
+            "tr": "Sağ kulağı neden duymaz olur?",
+            "en": "Why does he lose hearing in one ear?"
           },
           "options": [
             "Bir kaza yüzünden",
-            "Çiçek hastalığı yüzünden",
+            "Ateşli bir hastalık yüzünden",
             "Yaşlılık yüzünden"
           ],
           "answer": 1
@@ -674,11 +674,11 @@
             "en": "Who gives him the saz?"
           },
           "options": [
-            "Babası",
             "Öğretmeni",
-            "Kardeşi"
+            "Kardeşi",
+            "Dayısı"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",

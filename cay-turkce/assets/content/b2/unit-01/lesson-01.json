@@ -645,11 +645,11 @@
             "en": "Who phoned her?"
           },
           "options": [
+            "Bir mimar",
             "Jürideki bir yönetmen",
-            "Eski öğretmeni",
-            "Bir mimar"
+            "Eski öğretmeni"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",
@@ -666,11 +666,11 @@
             "en": "How does she feel now?"
           },
           "options": [
-            "Pişman",
             "Doğru yerde",
-            "Yorgun ve mutsuz"
+            "Yorgun ve mutsuz",
+            "Pişman"
           ],
-          "answer": 1
+          "answer": 0
         }
       ],
       "starterRevision": 2

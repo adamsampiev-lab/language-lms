@@ -638,11 +638,11 @@
             "en": "Which floor is the flat on?"
           },
           "options": [
-            "Giriş",
             "İkinci",
-            "Beşinci"
+            "Beşinci",
+            "Giriş"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
           "kind": "mcq",

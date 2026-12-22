@@ -627,11 +627,11 @@
             "en": "What will tomorrow morning be like?"
           },
           "options": [
-            "Açık",
             "Karlı",
-            "Sisli"
+            "Sisli",
+            "Açık"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
@@ -653,11 +653,11 @@
             "en": "Which wind is expected?"
           },
           "options": [
+            "Meltem",
             "Lodos",
-            "Poyraz",
-            "Meltem"
+            "Poyraz"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",
