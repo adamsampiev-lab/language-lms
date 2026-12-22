@@ -123,7 +123,8 @@ def one(it):
     if ok:
         stamp = made[it['key']].removeprefix('v2:')
     if not ok:
-        clips = [say(*j, slow=slow) for j in jobs]
+        # on its own, a capital I is read as the Roman number: "birinci"
+        clips = [say(t.replace('He. I. İ. Je.', 'He, ı, i, je.'), *j, slow=slow) for t, *j in jobs]
         ok = all(clips)
         if ok:
             out.write_bytes(b''.join(clips))  # a conversation is its turns, one after another
