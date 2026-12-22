@@ -21,7 +21,7 @@ _lock = threading.Lock()
 
 def token():
     with _lock:
-        if time.time() - _tok['at'] > 2400:  # a gcloud token lasts an hour
+        if time.time() - _tok['at'] > 300:  # gcloud gives a new one when the old one runs out
             r = subprocess.run(['gcloud', 'auth', 'print-access-token'], capture_output=True, text=True)
             if r.returncode == 0 and r.stdout.strip():
                 _tok['t'], _tok['at'] = r.stdout.strip(), time.time()
@@ -45,6 +45,11 @@ def say(text, voice, direction):
                 return base64.b64decode(json.load(r)['audioContent'])
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
+            if e.code == 401:  # the sign-in ran out: ask gcloud again
+                with _lock:
+                    _tok['at'] = 0.0
+                time.sleep(20)
+                continue
             if e.code in (429, 500, 503):
                 time.sleep(min(60, 5 * 2 ** attempt))  # also waits out the per-minute limit
                 continue
@@ -119,4 +124,7 @@ with zipfile.ZipFile(z, 'w') as f:
         f.write(Path('audio') / f'{k}.mp3')
     f.writestr('listen.html', '\n'.join(page))
     f.write(Path(sys.argv[1]))
-print(f'OK: {len(done)} of {len(items)} clips. Zip: {z}')
+left = len(items) - len(done)
+print(f'OK: {len(done)} of {len(items)} clips. Zip: {z}' if not left
+      else f'NOT FINISHED: {len(done)} of {len(items)} clips. Run the same command again to make the other {left}.')
+sys.exit(1 if left else 0)
