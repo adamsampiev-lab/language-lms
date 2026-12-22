@@ -12,7 +12,7 @@
     "participle -DIk: what I did / saw / ate"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 2,
+  "starterRevision": 10,
   "sections": [
     {
       "type": "warmup",
@@ -584,17 +584,24 @@
       "items": [
         {
           "title": {
-            "tr": "Dünyada yılbaşı"
+            "tr": "Bizim evde yılbaşı"
           },
-          "audioFile": "media/b1-u07-l01-t1.mp3"
+          "audioFile": "media/b1-u07-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "emre",
+              "tr": "Bizim evde yılbaşı akşamı hiç değişmez. Annemin yaptığı iç pilavı yeriz. Babamın aldığı kestaneleri sobada pişiririz. Gece yarısına kadar uyumayan kazanır ve ilk hediyeyi açar. Geçen yıl en çok sevdiğim şey yeğenimin hazırladığı kartlardı. Her kartta o yıl yaptığımız komik bir şey yazıyordu."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "New Year traditions in three countries. After listening, the student compares them with their own country and with the dialogue (Sofia's grapes, Deniz's pomegranate)."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to New Year traditions from around the world and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -606,51 +613,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Japonya'da yeni yıl kutlamaları kaç gün sürer?",
-            "en": "How many days do New Year celebrations last in Japan?"
+            "tr": "Pilavı kim yapar?",
+            "en": "Who makes the pilaf?"
           },
           "options": [
-            "Bir",
-            "Üç",
-            "Yedi"
+            "Babası",
+            "Yeğeni",
+            "Annesi"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kestaneleri nerede pişirirler?",
+            "en": "Where do they roast chestnuts?"
+          },
+          "options": [
+            "Sobada",
+            "Mangalda",
+            "Fırında"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "İlk hediyeyi kim açar?",
+            "en": "Who opens the first present?"
+          },
+          "options": [
+            "En küçük olan",
+            "Gece yarısına kadar uyumayan",
+            "Misafir"
           ],
           "answer": 1
         },
         {
-          "kind": "mcq",
-          "question": {
-            "tr": "Japonya'da bu üç günde gülen insanlar için neye inanılır?",
-            "en": "In Japan, what is believed about people who laugh during these three days?"
-          },
-          "options": [
-            "Kötülüklerden kurtulacaklarına",
-            "Zengin olacaklarına",
-            "Evleneceklerine"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Hindistan'da çam ağacı yerine neler süslenir?",
-            "en": "What is decorated instead of a pine tree in India?"
-          },
-          "options": [
-            "Muz ve mango ağaçları",
-            "Evler",
-            "Arabalar"
-          ],
-          "answer": 0
-        },
-        {
           "kind": "trueFalse",
           "statement": {
-            "tr": "İspanya'da her üzüm bir ayı simgeler.",
-            "en": "In Spain each grape represents a month."
+            "tr": "Kartları yeğeni hazırlamış.",
+            "en": "The cards were made by the nephew or niece."
           },
           "answer": true
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

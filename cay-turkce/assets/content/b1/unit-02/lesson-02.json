@@ -566,39 +566,105 @@
       "items": [
         {
           "title": {
-            "tr": "Çalışmak istiyoruz"
+            "tr": "İş görüşmesi"
           },
-          "audioFile": "media/b1-u02-l02-t1.mp3"
+          "audioFile": "media/b1-u02-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Hoş geldin. Daha önce garsonluk yaptın mı?"
+            },
+            {
+              "speaker": "burak",
+              "tr": "İki yaz bir sahil kafesinde çalıştım."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Yoğun günlerde ne yaparsın?"
+            },
+            {
+              "speaker": "burak",
+              "tr": "Arkadaşlarımla yardımlaşırım. İşi aramızda paylaşırız."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Müşteriyle tartışırsan?"
+            },
+            {
+              "speaker": "burak",
+              "tr": "Tartışmam. Önce dinlerim, sonra anlaşmaya çalışırım."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Güzel. Cumartesi dokuzda gel, bir gün deneyelim."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Two students about to graduate ask their teacher for advice about a job application. No transcript is available. Play once for gist (who is talking, what they want). Play again and ask the student to note two pieces of advice the teacher gives."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to two students asking a teacher for advice about a job. Note who they are, what job they want and two pieces of advice."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
-      "type": "listening",
+      "type": "quiz",
       "title": {
-        "en": "Listen",
-        "tr": "Dinle"
+        "en": "Listening questions"
       },
-      "visibility": "liveOnly",
+      "check": "automatic",
       "items": [
         {
-          "title": {
-            "tr": "Bir şarkı: Rüyalarda buluşuruz"
+          "kind": "mcq",
+          "question": {
+            "tr": "Burak daha önce nerede çalıştı?",
+            "en": "Where did Burak work before?"
           },
-          "audioFile": "media/b1-u02-l02-t1.mp3"
+          "options": [
+            "Markette",
+            "Sahil kafesinde",
+            "Otelde"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yoğun günlerde ne yapar?",
+            "en": "What does he do on busy days?"
+          },
+          "options": [
+            "Müşteri almaz.",
+            "Erken çıkar.",
+            "Arkadaşlarıyla yardımlaşır."
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Burak müşteriyle tartışacağını söylüyor.",
+            "en": "Burak says he would argue with a customer."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Deneme günü ne zaman?",
+            "en": "When is the trial day?"
+          },
+          "options": [
+            "Cuma",
+            "Cumartesi",
+            "Pazar"
+          ],
+          "answer": 1
         }
       ],
-      "tutorNote": {
-        "en": "A song with the reciprocal verb 'buluşuruz'. Play it at the end of the lesson. Ask the student to catch every -ş verb they hear. Song lyrics are not shown in the app."
-      },
-      "selfStudyNote": {
-        "en": "This song is for live lessons only."
-      }
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -684,5 +750,6 @@
       "fileName": "b1-u02-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

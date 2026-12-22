@@ -4,8 +4,8 @@
   "unit": 5,
   "lesson": 3,
   "title": {
-    "tr": "Asla vazgeçmeyenler",
-    "en": "Those who never give up"
+    "tr": "Yılmayanlar",
+    "en": "Those who don't give up"
   },
   "grammarFocus": [
     "biographies: doğmak, dünyaya gelmek, hayata veda etmek",
@@ -472,17 +472,24 @@
       "items": [
         {
           "title": {
-            "tr": "Bu kim?"
+            "tr": "Elli yaşında yüzmek"
           },
-          "audioFile": "media/b1-u05-l03-t1.mp3"
+          "audioFile": "media/b1-u05-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "zeynep",
+              "tr": "Ben elli yaşıma kadar yüzme bilmiyordum. Sudan çok korkuyordum. Torunum doğunca kendime bir söz verdim. Haftada üç sabah havuza gittim. İlk ay sadece kenarda durabildim. Birkaç kez vazgeçmek istedim. Altıncı ayda havuzu baştan sona geçtim. Geçen yaz Büyükada'da denize girdim. Kendimle gurur duyuyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Three short biographies of real athletes who overcame physical disabilities. After each one, pause and ask: 'Bu kişi hangi engeli aştı? Ne başardı?'."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to three short life stories and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -494,51 +501,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Birinci kişi ne iş yaptı?",
-            "en": "What did the first person do?"
+            "tr": "Ne zamana kadar yüzme bilmiyordu?",
+            "en": "Until what age could she not swim?"
           },
           "options": [
-            "Sirkte akrobat oldu",
-            "Doktor oldu",
-            "Futbolcu oldu"
+            "Yetmiş",
+            "Otuz",
+            "Elli"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "İkinci kişi hangi sporu yapıyordu?",
-            "en": "Which sport did the second person do?"
+            "tr": "Haftada kaç sabah havuza gitti?",
+            "en": "How many mornings a week did she go?"
           },
           "options": [
-            "Beysbol",
-            "Basketbol",
-            "Halter"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Üçüncü kişi hangi sporu yapıyor?",
-            "en": "Which sport does the third person do?"
-          },
-          "options": [
-            "Halter",
-            "Yüzme",
-            "Tenis"
+            "Üç",
+            "Yedi",
+            "Bir"
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Üçüncü kişi Londra'da altın madalya kazandı.",
-            "en": "The third person won a gold medal in London."
+            "tr": "Hiç vazgeçmeyi düşünmedi.",
+            "en": "She never thought of giving up."
           },
-          "answer": true
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Geçen yaz nerede denize girdi?",
+            "en": "Where did she swim in the sea last summer?"
+          },
+          "options": [
+            "Bodrum'da",
+            "Sinop'ta",
+            "Büyükada'da"
+          ],
+          "answer": 2
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -619,5 +627,6 @@
       "fileName": "b1-u05-l03-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

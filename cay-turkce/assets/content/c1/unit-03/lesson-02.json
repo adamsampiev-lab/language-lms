@@ -4,8 +4,8 @@
   "unit": 3,
   "lesson": 2,
   "title": {
-    "tr": "Sazın ve sözün ustaları",
-    "en": "Masters of music and words"
+    "tr": "Bir ustanın portresi",
+    "en": "Portrait of a master"
   },
   "grammarFocus": [
     "complex participle clauses: -(y)An, -DIk, -(y)AcAk",
@@ -466,17 +466,81 @@
       "items": [
         {
           "title": {
-            "tr": "Yaşayan insan değeri"
+            "tr": "Sazını kendi yapan adam"
           },
-          "audioFile": "media/c1-u03-l02-t1.mp3"
+          "audioFile": "media/c1-u03-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Toros köylerinden birinde yaşayan Durmuş Usta, hem çalan hem söyleyen hem de sazını kendi yapan son kişilerden biri olarak tanınıyor. Yetmiş iki yaşındaki ustanın ezberinde dört yüze yakın türkü bulunuyor; bunların bir kısmı hiçbir yere yazılmamış. Dut ağacından oyduğu teknelerin kuruması için en az üç yıl beklediğini anlatan usta, aceleyle yapılan sazın sesinin de aceleci olacağını söylüyor. Geçen yıl köy okulunda başlattığı ücretsiz derslere katılan on bir çocuk var. 'Türkü deftere değil, insana yazılır' diyor."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about a 'living human value' (a master who carries a tradition). No transcript is available. Before listening, ask: 'Sizin kültürünüzde böyle bir usta var mı?'. Listen for the master's craft, how they learned it and who continues it. The original audio concerns a real person: do not add names in our own materials."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about a master of a tradition. Note the craft, how they learned it, and who will carry it on. Write three sentences with -(y)An, -DIk and -(y)AcAk participles."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ustanın ezberinde kaç türkü var?",
+            "en": "How many songs does he know by heart?"
+          },
+          "options": [
+            "Dört yüze yakın",
+            "Bin",
+            "Yüze yakın"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Sazı hangi ağaçtan yapıyor?",
+            "en": "Which wood does he use?"
+          },
+          "options": [
+            "Ceviz",
+            "Dut",
+            "Çam"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Tahtayı ne kadar bekletiyor?",
+            "en": "How long does the wood dry?"
+          },
+          "options": [
+            "Üç ay",
+            "Bir hafta",
+            "En az üç yıl"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Derslere on bir çocuk katılıyor.",
+            "en": "Eleven children attend the lessons."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -557,5 +621,6 @@
       "fileName": "c1-u03-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

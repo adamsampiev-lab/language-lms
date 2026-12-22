@@ -615,17 +615,24 @@
       "items": [
         {
           "title": {
-            "tr": "Büyük bir bestecinin hayatı"
+            "tr": "Âşık Dursun"
           },
-          "audioFile": "media/b1-u05-l01-t1.mp3"
+          "audioFile": "media/b1-u05-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Âşık Dursun bin dokuz yüz otuz yılında Erzincan'ın bir köyünde dünyaya gelir. Sekiz yaşında bir ateşli hastalık yüzünden sağ kulağı duymaz olur. Dayısı oyalansın diye ona eski bir saz verir. Dursun yıllarca kendi kendine çalışır, koyun güderken türkü söyler. Kırk yaşına doğru radyoda sesi duyulur. Dağları, gurbeti ve dostluğu anlatır. Bin dokuz yüz doksan beşte hayata veda eder."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "The life of a famous composer who became deaf. Before listening, ask the student what they know about him. After listening, link it to Can's quote: the biggest barrier is in people's minds."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the life story of a famous composer and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -637,64 +644,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Besteci hangi şehirde doğdu?",
-            "en": "In which city was the composer born?"
+            "tr": "Dursun nerede doğar?",
+            "en": "Where is Dursun born?"
           },
           "options": [
-            "Bonn",
-            "Viyana",
-            "Berlin"
+            "Erzincan'da",
+            "Konya'da",
+            "Muğla'da"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "İlk müzik eğitimini kimden aldı?",
-            "en": "Who did he get his first music lessons from?"
+            "tr": "Sağ kulağı neden duymaz olur?",
+            "en": "Why does he lose hearing in one ear?"
           },
           "options": [
-            "Babasından",
-            "Mozart'tan",
-            "Annesinden"
+            "Bir kaza yüzünden",
+            "Ateşli bir hastalık yüzünden",
+            "Yaşlılık yüzünden"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Mozart'a öğrenci olmak için nereye gitti?",
-            "en": "Where did he go to become Mozart's student?"
+            "tr": "Sazı ona kim verir?",
+            "en": "Who gives him the saz?"
           },
           "options": [
-            "Viyana'ya",
-            "Paris'e",
-            "Londra'ya"
+            "Öğretmeni",
+            "Kardeşi",
+            "Dayısı"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Sağır olduktan sonra hiç beste yapmadı.",
-            "en": "After he became deaf he never composed again."
+            "tr": "Kırk yaşından sonra çalmayı bırakır.",
+            "en": "He gives up playing after forty."
           },
           "answer": false
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Kendini nasıl yetiştirdi?",
-            "en": "How did he educate himself?"
-          },
-          "options": [
-            "Kendi kendine",
-            "Pahalı okullarda",
-            "Hiç çalışmadan"
-          ],
-          "answer": 0
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -775,5 +770,6 @@
       "fileName": "b1-u05-l01-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

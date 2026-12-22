@@ -15,6 +15,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../config/app_config.dart';
 import '../data/auth_service.dart';
 import '../data/content_repository.dart';
+import '../data/voice.dart';
 import '../l10n/app_localizations.dart';
 import '../models/content.dart';
 import '../sections/section_labels.dart';
@@ -46,6 +47,7 @@ class _LessonScreenState extends State<LessonScreen> {
   @override
   void initState() {
     super.initState();
+    context.read<VoiceClips>().load();
     _repo = context.read<ContentRepository>();
     _repo.addListener(_load); // tutor edits show up straight away
     _load();

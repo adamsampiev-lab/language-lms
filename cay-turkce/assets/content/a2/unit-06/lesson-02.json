@@ -531,17 +531,36 @@
       "items": [
         {
           "title": {
-            "tr": "Tuz kadar"
+            "tr": "Seni ne mutlu eder?"
           },
-          "audioFile": "media/a2-u06-l02-t1.mp3"
+          "audioFile": "media/a2-u06-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Kadıköy'de insanlara sorduk: Sizi ne mutlu eder?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Sabah kızımın gülmesi. Bundan güzel bir şey olamaz."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Benim için dolu bir çay bahçesi. Müşteriler sohbet edince çok seviniyorum."
+            },
+            {
+              "speaker": "burak",
+              "tr": "İyi bir uyku! Bazen hafta sonu öğlene kadar uyuyabiliyorum, o gün çok mutlu oluyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A traditional folk tale about a king and his three daughters. Before listening, ask: 'Sevgiyi neyle ölçebiliriz?'"
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the tale and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -553,38 +572,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Kralın kaç kızı var?",
-            "en": "How many daughters does the king have?"
+            "tr": "Zeynep'i ne mutlu eder?",
+            "en": "What makes Zeynep happy?"
           },
           "options": [
-            "İki",
-            "Üç",
-            "Dört"
+            "Alışveriş",
+            "Uyku",
+            "Kızının gülmesi"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Büyük kız babasını ne kadar seviyor?",
-            "en": "How much does the eldest daughter love her father?"
+            "tr": "Murat Bey ne zaman seviniyor?",
+            "en": "When is Murat Bey glad?"
           },
           "options": [
-            "Yıldızlar kadar",
-            "Tuz kadar",
-            "Dünyalar kadar"
+            "Müşteriler sohbet edince",
+            "Bahçe boş olunca",
+            "Tatile çıkınca"
           ],
           "answer": 0
         },
         {
+          "kind": "mcq",
+          "question": {
+            "tr": "Burak neyi seviyor?",
+            "en": "What does Burak love?"
+          },
+          "options": [
+            "Koşmayı",
+            "İyi bir uykuyu",
+            "Yemek yapmayı"
+          ],
+          "answer": 1
+        },
+        {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Küçük kızın cevabı diğerlerinden farklı.",
-            "en": "The youngest daughter's answer is different from the others."
+            "tr": "Bu konuşma Kadıköy'de yapılıyor.",
+            "en": "These interviews are in Kadıköy."
           },
           "answer": true
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -772,5 +805,6 @@
       "fileName": "a2-u06-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

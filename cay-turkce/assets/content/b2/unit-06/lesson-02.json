@@ -555,17 +555,81 @@
       "items": [
         {
           "title": {
-            "tr": "Ne izliyoruz?"
+            "tr": "Televizyonsuz bir hafta"
           },
-          "audioFile": "media/b2-u06-l02-t1.mp3"
+          "audioFile": "media/b2-u06-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "sofia",
+              "tr": "Bir hafta hiçbir dizi izlememeye karar verdik. Telefonlarımızı bile bir kutuya kaldırttım. İlk akşam herkes birbirine bakıp durdu. Üçüncü gün Burak bizi satrançla tanıştırdı. Beşinci gün eski radyoyu tamir ettirdik. Hafta bitince televizyon yine açıldı, ama artık yemekte kapalı. Ne kadar çok şey izletiliyormuş bize!"
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Short clips from four different kinds of TV programmes. No transcript is available. For each clip, the student writes the programme type (news, series, quiz show, documentary…)."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to four short clips. For each one, write what kind of TV programme it is and one word that helped you decide."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Telefonlar nereye kaldırıldı?",
+            "en": "Where were the phones put?"
+          },
+          "options": [
+            "Bir kutuya",
+            "Dolaba",
+            "Arabaya"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Burak onları neyle tanıştırdı?",
+            "en": "What did Burak introduce them to?"
+          },
+          "options": [
+            "Resimle",
+            "Satrançla",
+            "Tavlayla"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Neyi tamir ettirdiler?",
+            "en": "What did they have repaired?"
+          },
+          "options": [
+            "Saati",
+            "Televizyonu",
+            "Radyoyu"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Televizyon artık yemekte açık.",
+            "en": "The TV is now on during meals."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -732,5 +796,6 @@
       "fileName": "b2-u06-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

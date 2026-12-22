@@ -13,7 +13,7 @@
     "success habits"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 2,
+  "starterRevision": 10,
   "sections": [
     {
       "type": "warmup",
@@ -570,17 +570,81 @@
       "items": [
         {
           "title": {
-            "tr": "Nasıl başardıklarını merak ediyorum"
+            "tr": "Kırk yaşında diploma"
           },
-          "audioFile": "media/b2-u07-l03-t1.mp3"
+          "audioFile": "media/b2-u07-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "irem",
+              "tr": "Hatice teyze ortaokulu yarıda bırakmış. Otuz sekiz yaşında yeniden kaydolmuş. Akşam evde oturacağı yerde kursa gitmiş. Çocuklarına yardım edeceğine onlardan yardım istemiş: oğlu matematik anlatmış, kızı İngilizce sormuş. Geçen haziran üniversiteyi bitirdi. Sırrını sorunca 'Her gün yirmi dakika, ama her gün' diyor."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about how the brain works and how to keep it healthy at any age. No transcript is available. The book's true/false list: raisins and walnuts, smoking, blood and oxygen, working in the morning and repeating in the afternoon, new brain cells until age 80, worried people's brains. Use six such statements as a gist task, and remind the student that this talk gives one source's claims."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about the brain and success. Note three habits it recommends. Which one will you try?"
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kaç yaşında yeniden kaydolmuş?",
+            "en": "At what age did she enrol again?"
+          },
+          "options": [
+            "Kırk sekiz",
+            "Yirmi sekiz",
+            "Otuz sekiz"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Matematiği kim anlatmış?",
+            "en": "Who taught her maths?"
+          },
+          "options": [
+            "Oğlu",
+            "Kızı",
+            "Eşi"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Sırrı ne?",
+            "en": "What is her secret?"
+          },
+          "options": [
+            "Özel ders",
+            "Her gün yirmi dakika",
+            "Gece boyunca çalışmak"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Üniversiteyi henüz bitirmedi.",
+            "en": "She has not finished university yet."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

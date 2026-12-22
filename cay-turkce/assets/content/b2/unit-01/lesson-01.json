@@ -599,17 +599,81 @@
       "items": [
         {
           "title": {
-            "tr": "Bir iş başvurusu hikâyesi"
+            "tr": "Planlar ve gerçekler"
           },
-          "audioFile": "media/b2-u01-l01-t1.mp3"
+          "audioFile": "media/b2-u01-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "zeynep",
+              "tr": "Üniversiteyi bitirince mimar olacaktım. Hatta ofisimin adını bile bulmuştum. Ama son sınıfta bir sahne tasarımı yarışmasına katıldım. O güne kadar tiyatroya pek gitmezdim. Kazanamadım, ama jürideki bir yönetmen beni aradı. Üç haftalığına yardım edecektim; on iki yıl oldu. Mimar olsaydım belki daha çok kazanırdım. Yine de her perde açılışında doğru yerde olduğumu hissediyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Someone tells the story of a job application. No transcript is available. Before listening, the student predicts three things that can go wrong in an application. While listening, they note what actually happened and how the story ends."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a job application story. Note what the person was planning to do, what went wrong and how it ended. Then retell it with -acaktı and -mıştı."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Zeynep ne olacaktı?",
+            "en": "What was Zeynep going to be?"
+          },
+          "options": [
+            "Mimar",
+            "Oyuncu",
+            "Yönetmen"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Onu kim aradı?",
+            "en": "Who phoned her?"
+          },
+          "options": [
+            "Bir mimar",
+            "Jürideki bir yönetmen",
+            "Eski öğretmeni"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Yarışmayı kazandı.",
+            "en": "She won the competition."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Şimdi nasıl hissediyor?",
+            "en": "How does she feel now?"
+          },
+          "options": [
+            "Doğru yerde",
+            "Yorgun ve mutsuz",
+            "Pişman"
+          ],
+          "answer": 0
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -690,5 +754,6 @@
       "fileName": "b2-u01-l01-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

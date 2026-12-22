@@ -519,5 +519,7 @@
   "decline": "Reddet",
   "studentsTutor": "Öğretmen",
   "noTutor": "yok",
-  "roleAdmin": "Yönetici"
+  "roleAdmin": "Yönetici",
+  "showText": "Metni göster",
+  "hideText": "Metni gizle"
 }

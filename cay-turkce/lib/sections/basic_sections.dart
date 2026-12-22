@@ -10,6 +10,8 @@ import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/content_repository.dart';
+import '../data/voice.dart';
 import '../config/app_config.dart';
 import '../l10n/app_localizations.dart';
 import '../models/content.dart';
@@ -57,6 +59,7 @@ class VocabularySection extends StatelessWidget {
     final items = section.list('items');
     // The meaning is shown in the interface language when available,
     // otherwise in English.
+    final voice = context.watch<VoiceClips>();
     final meaningLang = lang == target ? 'en' : lang;
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -80,8 +83,8 @@ class VocabularySection extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(border: Border(bottom: BorderSide(color: context.c.line))),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  if (isUsableUrl((w0 as Map)['audioUrl'] as String?)) ...[
-                    PlayButton(url: w0['audioUrl'] as String, id: 'word$i'),
+                  if (voice.word(tx((w0 as Map)[target], target), uploaded: w0['audioUrl']) case final url when isUsableUrl(url)) ...[
+                    PlayButton(url: url, id: 'word$i'),
                     const SizedBox(width: 6),
                   ],
                   Expanded(child: Text(tx(w0[target], target), style: _targetStyle(context))),
@@ -186,7 +189,8 @@ class ListeningSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
-    final lang = context.select<AppState, String>((s) => s.uiLang);
+    final cast = context.read<ContentRepository>().cast;
+    final voice = context.watch<VoiceClips>();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       for (final item in section.list('items'))
         Padding(
@@ -198,17 +202,27 @@ class ListeningSection extends StatelessWidget {
               Text(tx(item['title'], cfg.targetLanguageCode),
                   style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
               const SizedBox(height: 8),
-              AudioPlayerTile(url: (item['audioUrl'] ?? item['audioFile'] ?? '') as String),
+              AudioPlayerTile(url: voice.track(item as Map)),
               if (isUsableUrl(item['imageUrl'] as String?)) ...[
                 const SizedBox(height: 10),
                 ClipRRect(borderRadius: BorderRadius.circular(10), child: smartImage(item['imageUrl'] as String)),
               ],
-              if (tx(item['transcript'], lang).isNotEmpty) _Transcript(text: tx(item['transcript'], cfg.targetLanguageCode)),
+              if (_script(item, cfg.targetLanguageCode, cast) case final text when text.isNotEmpty) _Transcript(text: text),
             ]),
           ),
         ),
     ]);
   }
+}
+
+/// What is said in a track: our script, or a transcript the tutor typed.
+String _script(Map item, String target, Map<String, CastMember> cast) {
+  final lines = item['script'] as List? ?? const [];
+  if (lines.isEmpty) return tx(item['transcript'], target);
+  final one = {for (final ln in lines) ln['speaker']}.length < 2;
+  return [
+    for (final ln in lines) one ? tx(ln[target], target) : '${cast[ln['speaker']]?.name ?? ln['speaker']}: ${tx(ln[target], target)}',
+  ].join('\n');
 }
 
 class _Transcript extends StatefulWidget {
@@ -237,7 +251,7 @@ class _TranscriptState extends State<_Transcript> with LiveSync<_Transcript> {
           setState(() => _open = !_open);
           sendLive(_key, _open);
         },
-        child: Text(_open ? l.hideTranslation : l.showTranslation),
+        child: Text(_open ? l.hideText : l.showText),
       ),
       if (_open) Text(widget.text, style: const TextStyle(height: 1.5)),
     ]);
@@ -549,6 +563,7 @@ class NumbersSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = context.select<AppState, String>((s) => s.uiLang);
     final c = context.c;
+    final voice = context.watch<VoiceClips>();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Wrap(spacing: 10, runSpacing: 10, children: [
         for (final pair in section.list('items'))
@@ -558,7 +573,8 @@ class NumbersSection extends StatelessWidget {
             decoration: BoxDecoration(color: c.surface2, borderRadius: BorderRadius.circular(10)),
             child: Column(children: [
               Text('${(pair as List)[0]}', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: c.accent)),
-              Text('${pair[1]}', style: const TextStyle(fontWeight: FontWeight.w600)),
+              Text('${pair[1]}', textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w600)),
+              if (voice.line('narrator', '${pair[1]}') case final url when url.isNotEmpty) PlayButton(url: url, id: 'n${pair[1]}'),
             ]),
           ),
       ]),

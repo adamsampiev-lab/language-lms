@@ -13,7 +13,7 @@
     "sizes and colours"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 2,
+  "starterRevision": 10,
   "sections": [
     {
       "type": "warmup",
@@ -519,17 +519,56 @@
       "items": [
         {
           "title": {
-            "tr": "Araba almak"
+            "tr": "Mont alışverişi"
           },
-          "audioFile": "media/a2-u05-l03-t1.mp3"
+          "audioFile": "media/a2-u05-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "sofia",
+              "tr": "Merhaba, kışlık bir mont bakıyorum."
+            },
+            {
+              "speaker": "emre",
+              "tr": "Kaç beden giyiyorsunuz?"
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Otuz sekiz."
+            },
+            {
+              "speaker": "emre",
+              "tr": "Lacivert ve yeşil var."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Yeşili deneyebilir miyim?"
+            },
+            {
+              "speaker": "emre",
+              "tr": "Tabii, kabinler sağda."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Biraz büyük. Otuz altısı var mı?"
+            },
+            {
+              "speaker": "emre",
+              "tr": "Var. Bu hafta yüzde yirmi indirimde."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Harika, baka baka bunu seçtim. Alıyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A man talks about his student years and buying a car with his wife. Ask: 'Eşi ne istiyor? O ne istiyor?'"
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -541,54 +580,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Öğrenciyken nasıl ulaşım sağladı?",
-            "en": "How did he get around as a student?"
+            "tr": "Sofia ne arıyor?",
+            "en": "What is Sofia looking for?"
           },
           "options": [
-            "Arabayla",
-            "Dolmuş, otobüs ve metroyla",
-            "Bisikletle"
+            "Kazak",
+            "Bot",
+            "Mont"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Şimdi nerede yaşıyor?",
-            "en": "Where does he live now?"
+            "tr": "Hangi rengi deniyor?",
+            "en": "Which colour does she try?"
           },
           "options": [
-            "Ankara'da",
-            "Antalya'da",
-            "İstanbul'da"
+            "Yeşil",
+            "Siyah",
+            "Lacivert"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Sonunda hangi bedeni alıyor?",
+            "en": "Which size does she take?"
+          },
+          "options": [
+            "Kırk",
+            "Otuz altı",
+            "Otuz sekiz"
           ],
           "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Eşi sıfır kilometre bir araba istiyor.",
-            "en": "His wife wants a brand-new car."
+            "tr": "Montta indirim yok.",
+            "en": "There's no discount on the coat."
           },
-          "answer": false,
-          "feedback": {
-            "en": "His wife says second-hand is fine; he wants a brand-new one."
-          }
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Arkadaşları ne tavsiye ettiler?",
-            "en": "What did their friends recommend?"
-          },
-          "options": [
-            "Az yakıt tüketen bir araba",
-            "Büyük bir araba",
-            "Kırmızı bir araba"
-          ],
-          "answer": 0
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

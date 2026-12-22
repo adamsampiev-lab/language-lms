@@ -13,7 +13,7 @@
     "feelings words"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 2,
+  "starterRevision": 10,
   "sections": [
     {
       "type": "warmup",
@@ -587,17 +587,24 @@
       "items": [
         {
           "title": {
-            "tr": "Yurtta bir sabah"
+            "tr": "Yeni şehirden sesli mesaj"
           },
-          "audioFile": "media/a2-u06-l01-t1.mp3"
+          "audioFile": "media/a2-u06-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "irem",
+              "tr": "Selam Elif! Ankara'ya geldim, yurda yerleştim. Odamdan bütün kampüsü görebiliyorum. Oda arkadaşım Nil çok iyi biri, ama geceleri horluyor, bu yüzden pek uyuyamıyorum. Derslerim güzel. Seni ve Pamuk'u çok özledim. Bayramda gelebilirim. Kendine iyi bak!"
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Two new roommates meet in a student dormitory. Ask the student to note where each girl is from and what she studies."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -609,73 +616,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Helena nereli?",
-            "en": "Where is Helena from?"
+            "tr": "İrem şimdi nerede?",
+            "en": "Where is İrem now?"
           },
           "options": [
-            "Denizli",
-            "Frankfurt",
-            "Ankara"
+            "Eskişehir'de",
+            "Ankara'da",
+            "İzmir'de"
           ],
           "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Begüm'ün yolculuğu kaç saat sürdü?",
-            "en": "How long was Begüm's journey?"
+            "tr": "Neden pek uyuyamıyor?",
+            "en": "Why can't she sleep much?"
           },
           "options": [
-            "Dört saat",
-            "Altı saat",
-            "On saat"
+            "Çok ders çalışıyor.",
+            "Oda çok soğuk.",
+            "Nil horluyor."
           ],
-          "answer": 1
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Helena Türkiye'de ne kadar kalacak?",
-            "en": "How long will Helena stay in Türkiye?"
-          },
-          "options": [
-            "Dört ay",
-            "Bir yıl",
-            "İki hafta"
-          ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Begüm de gelecek yıl Almanya'ya gitmek istiyor.",
-            "en": "Begüm also wants to go to Germany next year."
+            "tr": "İrem derslerini sevmiyor.",
+            "en": "İrem doesn't like her classes."
           },
-          "answer": true
-        }
-      ]
-    },
-    {
-      "type": "listening",
-      "title": {
-        "en": "Listen",
-        "tr": "Dinle"
-      },
-      "visibility": "liveOnly",
-      "items": [
+          "answer": false
+        },
         {
-          "title": {
-            "tr": "Bir aşk şarkısı"
+          "kind": "mcq",
+          "question": {
+            "tr": "Ne zaman gelebilir?",
+            "en": "When might she come?"
           },
-          "audioFile": "media/a2-u06-l01-t1.mp3"
+          "options": [
+            "Yazın",
+            "Bayramda",
+            "Yarın"
+          ],
+          "answer": 1
         }
       ],
-      "tutorNote": {
-        "en": "A well-known Turkish love song. Live class only (music rights). Use it for 'Senden başka … -AmAm' patterns and feelings vocabulary."
-      },
-      "selfStudyNote": {
-        "en": ""
-      }
+      "starterRevision": 2
     },
     {
       "type": "reading",

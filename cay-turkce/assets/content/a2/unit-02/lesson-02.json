@@ -578,17 +578,24 @@
       "items": [
         {
           "title": {
-            "tr": "Sağlıklı çevre"
+            "tr": "Mahallede temizlik günü"
           },
-          "audioFile": "media/a2-u02-l02-t1.mp3"
+          "audioFile": "media/a2-u02-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Sevgili komşular! Bu pazar mahallemizde temizlik günü var. Saat onda parkın girişinde buluşacağız. Eldiven ve büyük torbaları belediye verecek. Siz su şişenizi getirin. Plastik, cam ve kâğıdı ayrı torbalara koyacağız. Temizlikten sonra Nar Çay Bahçesi herkese çay ikram edecek. Parkımız yine pırıl pırıl olsun!"
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A short radio piece about pollution and recycling. Pause after the numbers and ask the student to repeat them."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and pay attention to the numbers. Then answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -600,51 +607,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Plastik toprakta kaç yılda yok oluyor?",
-            "en": "How many years does plastic take to disappear in the soil?"
+            "tr": "Temizlik hangi gün?",
+            "en": "Which day is the clean-up?"
           },
           "options": [
-            "Dört yüz",
-            "Beş bin",
-            "Üç ay"
+            "Cumartesi",
+            "Pazar",
+            "Cuma"
           ],
           "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Kâğıt ne kadar sürede toprağa karışıyor?",
-            "en": "How long does paper take to mix into the soil?"
+            "tr": "Nerede buluşacaklar?",
+            "en": "Where will they meet?"
           },
           "options": [
-            "Üç ayda",
-            "Beş yılda",
-            "Dört yüz yılda"
+            "Okulun önünde",
+            "Sahilde",
+            "Parkın girişinde"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Komşular ne getirmeli?",
+            "en": "What should the neighbours bring?"
+          },
+          "options": [
+            "Su şişesi",
+            "Torba",
+            "Eldiven"
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Sakız doğada beş yılda yok oluyor.",
-            "en": "Chewing gum disappears in nature in five years."
+            "tr": "Temizlikten sonra çay ücretli.",
+            "en": "After the clean-up you pay for tea."
           },
-          "answer": true
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Plastik poşet yerine ne kullanmalıyız?",
-            "en": "What should we use instead of plastic bags?"
-          },
-          "options": [
-            "Kâğıt bardak",
-            "Bez torba",
-            "Cam şişe"
-          ],
-          "answer": 1
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -839,5 +847,6 @@
       "fileName": "a2-u02-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

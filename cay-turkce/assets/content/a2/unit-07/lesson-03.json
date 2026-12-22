@@ -506,17 +506,44 @@
       "items": [
         {
           "title": {
-            "tr": "Bir masal"
+            "tr": "Veterinerde"
           },
-          "audioFile": "media/a2-u07-l03-t1.mp3"
+          "audioFile": "media/a2-u07-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "elif",
+              "tr": "İyi günler. Pamuk dünden beri yemek yemiyor."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Bakalım. Ateşi yok. Dışarıda bir şey yemiş olabilir mi?"
+            },
+            {
+              "speaker": "elif",
+              "tr": "Dün bahçede otların arasındaydı."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Karnı biraz şiş. Bu ilacı vereceğiz. Akşama kadar sadece su içsin."
+            },
+            {
+              "speaker": "elif",
+              "tr": "Teşekkür ederim. Tam ağlamak üzereydim."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Merak etmeyin, iki güne iyi olur."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A well-known European fairy tale told in Turkish with -mış. Ask the student to notice 'götürmek üzere' and 'diye sormuş'."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the tale. Notice -mak üzere and diye sormuş. Then answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -528,38 +555,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Kız ormana neden gitmiş?",
-            "en": "Why did the girl go to the forest?"
+            "tr": "Pamuk ne zamandan beri yemek yemiyor?",
+            "en": "Since when has Pamuk not eaten?"
           },
           "options": [
-            "Büyükannesine yiyecek götürmek için",
-            "Çiçek toplamak için",
-            "Oyun oynamak için"
+            "Sabahtan beri",
+            "Dünden beri",
+            "Bir haftadır"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Pamuk'un ateşi var.",
+            "en": "Pamuk has a temperature."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Akşama kadar ne yapmalı?",
+            "en": "What should she do until evening?"
+          },
+          "options": [
+            "Sadece su içmeli.",
+            "Balık yemeli.",
+            "Koşmalı."
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Kurt kıza ne diye sormuş?",
-            "en": "What did the wolf ask the girl?"
+            "tr": "Doktora göre ne zaman iyi olur?",
+            "en": "When will she be well?"
           },
           "options": [
-            "'Nereye böyle?'",
-            "'Adın ne?'",
-            "'Kaç yaşındasın?'"
+            "Hemen",
+            "İki güne",
+            "Bir aya"
           ],
-          "answer": 0
-        },
-        {
-          "kind": "trueFalse",
-          "statement": {
-            "tr": "Kurt kısa yoldan büyükannenin evine gitmiş.",
-            "en": "The wolf went to the grandmother's house by a shortcut."
-          },
-          "answer": true
+          "answer": 1
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -789,5 +830,6 @@
       "fileName": "a2-u07-l03-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

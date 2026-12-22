@@ -4,8 +4,8 @@
   "unit": 7,
   "lesson": 3,
   "title": {
-    "tr": "Hayatımızdaki sayılar",
-    "en": "Numbers in our lives"
+    "tr": "İnanır mısın, inanmaz mısın?",
+    "en": "Do you believe it or not?"
   },
   "grammarFocus": [
     "belief and doubt: -dIğInA inanmak, -sA da, -mIş gibi",
@@ -443,17 +443,81 @@
       "items": [
         {
           "title": {
-            "tr": "Sayıların uğuruna inanır mısınız?"
+            "tr": "Uğurlu kalem"
           },
-          "audioFile": "media/c1-u07-l03-t1.mp3"
+          "audioFile": "media/c1-u07-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "burak",
+              "tr": "Üniversite sınavına hep aynı mavi kalemle girerdim. Onun bana şans getirdiğine inanmıyordum, inanmıyormuş gibi de yapmıyordum; sadece yanımda olmazsa rahat edemiyordum. Bir sabah kalemi evde unuttum. Otobüste fark ettiğimde elim ayağım buz kesti. Yanımda oturan teyze kendi kalemini uzattı: 'Bu kalemle üç çocuk okuttum' dedi. Sınavım gayet iyi geçti. Sonradan öğrendim ki teyzenin hiç çocuğu yokmuş. Demek ki işe yarayan kalem değilmiş, birinin bana güvenmesiymiş. Yine de o kalemi hâlâ saklıyorum, ne olur ne olmaz."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A recording about the luck of numbers and superstition. No transcript is available. Before listening, ask for the student's own superstitions. After listening, ask the student to separate what is claimed from what is evidenced. Treat claims critically."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about the luck of numbers. Note three numbers and what they supposedly mean. Write two sentences with '-dIğInA inanılmaktadır' and one with '-sA da'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Mavi kalemsiz nasıl hissediyordu?",
+            "en": "How did he feel without the blue pen?"
+          },
+          "options": [
+            "Çok mutluydu.",
+            "Fark etmiyordu.",
+            "Rahat edemiyordu."
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kalemi kim verdi?",
+            "en": "Who gave him a pen?"
+          },
+          "options": [
+            "Otobüsteki teyze",
+            "Annesi",
+            "Gözetmen"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Teyzenin üç çocuğu vardı.",
+            "en": "The woman had three children."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ona göre ne işe yaramış?",
+            "en": "What does he think really helped?"
+          },
+          "options": [
+            "Kalemin rengi",
+            "Şanslı gün",
+            "Birinin güvenmesi"
+          ],
+          "answer": 2
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -534,5 +598,6 @@
       "fileName": "c1-u07-l03-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

@@ -64,8 +64,22 @@ The rules in `firestore.rules` enforce this; the tests are in
 before the groups update have no tutor yet: only the admin sees them until
 they are moved to a tutor or enter an invitation code.
 
-Listening tracks show "Audio not uploaded yet": the MP3s are on your PC and
-are uploaded when the Firebase project is set up (step C below).
+## Turkish recordings
+
+All Turkish (words, numbers, dialogue lines, readings, listening tracks,
+dictation) is our own text with Google voices, made in Cloud Shell:
+
+1. `tool/tts/make_list.py all` lists the texts → `all.json`; `tts.py all.json`
+   records them into `~/cay-tts/audio` (only what is new or changed).
+2. Before a deploy, `python3 add_audio.py` in the unzipped web zip copies them
+   into `build/web/voice`. Without this step the app has no recordings.
+3. The app finds a recording by its text (`lib/data/voice.dart`): change a
+   text and the button goes until the new text is recorded. A file uploaded
+   by the tutor always comes first.
+
+After changing starter lessons: raise `starterRevision` in the lesson file,
+run `python3 tool/make_shipped.py`, deploy, then Tutor area → "Import starter
+lessons". Sections the tutor edited stay as they are.
 
 ## A. Run it on your PC (Windows)
 

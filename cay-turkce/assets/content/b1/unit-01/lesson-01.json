@@ -12,7 +12,7 @@
     "describing people"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 2,
+  "starterRevision": 10,
   "sections": [
     {
       "type": "warmup",
@@ -570,17 +570,44 @@
       "items": [
         {
           "title": {
-            "tr": "Bizim mahalle"
+            "tr": "Apartmandan dedikodular"
           },
-          "audioFile": "media/b1-u01-l01-t1.mp3"
+          "audioFile": "media/b1-u01-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "zeynep",
+              "tr": "Duydun mu? Üçüncü kata yeni biri taşınmış."
+            },
+            {
+              "speaker": "irem",
+              "tr": "Evet, dün merdivenden çıkarken gördüm. Uzun boylu, gözlüklü, kıvırcık saçlı bir adam."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Ne iş yapıyormuş?"
+            },
+            {
+              "speaker": "irem",
+              "tr": "Bilmiyorum. Ama eşyaları taşınırken kocaman bir piyano vardı."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Demek müzisyen. Geceleri çalarken uyuyamayız."
+            },
+            {
+              "speaker": "irem",
+              "tr": "Belki güzel çalıyordur. Hoş geldine giderken kek götürelim."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A narrator introduces the people of their neighbourhood. Pause after each person and ask the student to describe them in one sentence. Then compare with the Nar Çay Bahçesi neighbourhood."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the description of a neighbourhood and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -592,64 +619,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Muhtarın kızı ne olacak?",
-            "en": "What will the head's daughter become?"
+            "tr": "Yeni komşu hangi kata taşınmış?",
+            "en": "Which floor did the new neighbour move to?"
           },
           "options": [
-            "Doktor",
-            "Öğretmen",
-            "Kuaför"
+            "Dördüncü",
+            "İkinci",
+            "Üçüncü"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Adam nasıl görünüyor?",
+            "en": "What does he look like?"
+          },
+          "options": [
+            "Uzun boylu, gözlüklü",
+            "Yaşlı, saçsız",
+            "Kısa, sakallı"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Çaycı Kâzım nereli?",
-            "en": "Where is Kâzım the tea man from?"
+            "tr": "Eşyalarının arasında ne vardı?",
+            "en": "What was among his things?"
           },
           "options": [
-            "Ege'den",
-            "Karadeniz'den",
-            "Ankara'dan"
+            "Akvaryum",
+            "Piyano",
+            "Bisiklet"
           ],
           "answer": 1
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Kâzım çay dağıtırken kuşu nerede durur?",
-            "en": "Where does his bird stay while Kâzım is serving tea?"
-          },
-          "options": [
-            "Omzunda",
-            "Kafesinde",
-            "Masada"
-          ],
-          "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Sema Hanım hamileyken kilo aldı ama hiç dert etmedi.",
-            "en": "Sema Hanım put on weight while she was pregnant but didn't worry about it."
+            "tr": "İrem komşuya kek götürmek istiyor.",
+            "en": "İrem wants to take him a cake."
           },
           "answer": true
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Mahalledekiler Mualla Hanım'a ne diyor?",
-            "en": "What do the neighbours call Mualla Hanım?"
-          },
-          "options": [
-            "Asabi Hanım",
-            "Ayaklı Gazete",
-            "Güler Yüzlü"
-          ],
-          "answer": 1
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

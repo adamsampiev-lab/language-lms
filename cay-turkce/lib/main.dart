@@ -18,6 +18,7 @@ import 'data/firestore_content_repository.dart';
 import 'data/live_service.dart';
 import 'data/local_content_repository.dart';
 import 'data/tutoring_service.dart';
+import 'data/voice.dart';
 import 'firebase_options.dart';
 import 'state/app_state.dart';
 import 'widgets/board.dart';
@@ -51,6 +52,7 @@ Future<void> main() async {
         ChangeNotifierProvider<AuthService>.value(value: auth),
         ChangeNotifierProvider<LiveService>.value(value: live),
         ChangeNotifierProvider<TutoringService>(create: (_) => TutoringService(store, auth, state), lazy: false),
+        ChangeNotifierProvider<VoiceClips>(create: (_) => VoiceClips(config)),
         ChangeNotifierProvider<BoardController>(create: (_) => BoardController()),
       ],
       child: const LmsApp(),

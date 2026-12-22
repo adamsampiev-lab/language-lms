@@ -576,17 +576,48 @@
       "items": [
         {
           "title": {
-            "tr": "Bir film"
+            "tr": "Akşam hangi film?"
           },
-          "audioFile": "media/a2-u03-l02-t1.mp3"
+          "audioFile": "media/a2-u03-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "tom",
+              "tr": "Bu akşam parkta film var. Bence gidelim."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Ne filmi?"
+            },
+            {
+              "speaker": "tom",
+              "tr": "Bir komedi. Adı Kayıp Çaydanlık. Bir adam çaydanlığını arıyor, bütün mahalle ona yardım ediyor."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Komik gibi. Ama hava soğuk, belki yağmur yağar."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Bu yüzden battaniye getireceğim."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Tamam. Sen battaniye getir, ben de ya börek ya kek getiririm."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Saat dokuzda başlıyor. Sekiz buçukta burada buluşalım."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A summary of a classic Turkish romantic film. Ask the student to catch the three main characters and what each of them wants."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the film summary and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -598,51 +629,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Filmde Tarık nasıl bir genç?",
-            "en": "What kind of young man is Tarık in the film?"
+            "tr": "Film nerede?",
+            "en": "Where is the film?"
           },
           "options": [
-            "Zengin",
-            "Fakir",
-            "Ünlü"
+            "Evde",
+            "Sinemada",
+            "Parkta"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Filmde adam ne arıyor?",
+            "en": "What is the man in the film looking for?"
+          },
+          "options": [
+            "Çaydanlığını",
+            "Kedisini",
+            "Arabasını"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Tom ne getirecek?",
+            "en": "What will Tom bring?"
+          },
+          "options": [
+            "Börek",
+            "Battaniye",
+            "Şemsiye"
           ],
           "answer": 1
         },
         {
-          "kind": "mcq",
-          "question": {
-            "tr": "Tarık İstanbul'a neden geliyor?",
-            "en": "Why does Tarık come to Istanbul?"
-          },
-          "options": [
-            "Sevdiği kızı aramak için",
-            "Okumak için",
-            "Tatil için"
-          ],
-          "answer": 0
-        },
-        {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Süreyya Bey ve Tarık aynı kadını seviyor.",
-            "en": "Süreyya Bey and Tarık love the same woman."
+            "tr": "Film saat sekiz buçukta başlıyor.",
+            "en": "The film starts at half past eight."
           },
-          "answer": true
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Filmin sonunda ne oluyor?",
-            "en": "What happens at the end of the film?"
-          },
-          "options": [
-            "Süreyya Bey iki sevgilinin kavuşmasına razı oluyor.",
-            "Tarık köye dönüyor.",
-            "Türkan Süreyya Bey'le evleniyor."
-          ],
-          "answer": 0
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -833,5 +865,6 @@
       "fileName": "a2-u03-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

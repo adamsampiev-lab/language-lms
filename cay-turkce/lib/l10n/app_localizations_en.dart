@@ -1835,4 +1835,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleAdmin => 'Admin';
+
+  @override
+  String get showText => 'Show the text';
+
+  @override
+  String get hideText => 'Hide the text';
 }

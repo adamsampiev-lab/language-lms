@@ -1781,4 +1781,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get roleAdmin => 'Yönetici';
+
+  @override
+  String get showText => 'Metni göster';
+
+  @override
+  String get hideText => 'Metni gizle';
 }

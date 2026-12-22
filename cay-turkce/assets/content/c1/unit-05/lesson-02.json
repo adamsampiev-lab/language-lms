@@ -4,8 +4,8 @@
   "unit": 5,
   "lesson": 2,
   "title": {
-    "tr": "Medeniyetler",
-    "en": "Civilizations"
+    "tr": "Kazıda bir ev",
+    "en": "A house in the dig"
   },
   "grammarFocus": [
     "deduction about the past: -mIş olmalI, anlaşılan, görünüşe göre",
@@ -462,17 +462,81 @@
       "items": [
         {
           "title": {
-            "tr": "Maya medeniyeti"
+            "tr": "Müzede bir köy"
           },
-          "audioFile": "media/c1-u05-l02-t1.mp3"
+          "audioFile": "media/c1-u05-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "emre",
+              "tr": "Arkeolog bir arkadaşım bana yeni kazılan bir yerleşimi gezdirdi. 'Burada kalabalık bir aile yaşamış olmalı' dedi. Nasıl anladığını sordum. Ocak büyükmüş, yerde farklı boyda kâseler varmış. Anlaşılan balık da yiyorlarmış, çünkü köşede yüzlerce kılçık bulunmuş. Duvarın dibindeki küçük kil hayvan büyük olasılıkla bir oyuncakmış. Görünüşe göre ev bir yangınla terk edilmiş. 'Kimdiler?' dedim. 'Adlarını bilmiyoruz' dedi, 'ama sol tarafta yemek yaptıklarını biliyoruz.' Tarih bana ilk kez bu kadar yakın geldi."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about the Maya civilization. No transcript is available. Before listening, ask what the student knows about the Maya. After listening, list claims that are facts and claims that are inferences."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about the Maya. Note three facts and two inferences. Write one inference with '-mIş olmalI' and one with 'anlaşılan'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ailenin kalabalık olduğu neden düşünülüyor?",
+            "en": "Why is the family thought large?"
+          },
+          "options": [
+            "Çok yatak",
+            "Yazılı bir liste",
+            "Büyük ocak ve kâseler"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Balık yedikleri nereden anlaşılıyor?",
+            "en": "How do we know they ate fish?"
+          },
+          "options": [
+            "Kılçıklardan",
+            "Resimlerden",
+            "Ağlardan"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Küçük kil hayvan neymiş?",
+            "en": "What was the clay animal?"
+          },
+          "options": [
+            "Kapı süsü",
+            "Oyuncak",
+            "Para"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Evde yaşayanların adları biliniyor.",
+            "en": "The names of the residents are known."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -553,5 +617,6 @@
       "fileName": "c1-u05-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

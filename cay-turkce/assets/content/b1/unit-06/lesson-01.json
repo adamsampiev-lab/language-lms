@@ -610,23 +610,24 @@
       "items": [
         {
           "title": {
-            "tr": "Ağustos böceği ile karınca"
+            "tr": "Kaplumbağa ile martı"
           },
-          "audioFile": "media/b1-u06-l01-t1.mp3"
-        },
-        {
-          "title": {
-            "tr": "Bir mucidin rüyası"
-          },
-          "audioFile": "media/b1-u06-l01-t2.mp3"
+          "audioFile": "media/b1-u06-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Bir zamanlar sahilde yaşlı bir kaplumbağa varmış. Her gün bir martı gelip onunla alay edilmesine neden olurmuş. 'Senin evin sırtında, hiçbir yere gidilmez seninle' dermiş. Bir gece büyük bir fırtına çıkmış. Martının yuvası rüzgârla götürülmüş. Kaplumbağa ona seslenmiş: 'Gel, kabuğumun arkasında dur.' O günden sonra martı bir daha kimseyle alay etmemiş."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Track 1: the classic fable of the cicada and the ant (compare it with the competition story in the dialogue). Track 2: the story of an inventor who found the answer to his problem in a dream. Ask the student to retell each story in three sentences."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a fable and the story of an inventor's dream, then answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -638,64 +639,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Ağustos böceği yazın ne yaptı?",
-            "en": "What did the cicada do in summer?"
+            "tr": "Kaplumbağa nerede yaşıyormuş?",
+            "en": "Where did the tortoise live?"
           },
           "options": [
-            "Saz çaldı ve şarkı söyledi",
-            "Yiyecek topladı",
-            "Ev yaptı"
+            "Dağda",
+            "Sahilde",
+            "Ormanda"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Ağustos böceği karıncadan ne istedi?",
-            "en": "What did the cicada ask the ant for?"
+            "tr": "Fırtınada ne olmuş?",
+            "en": "What happened in the storm?"
           },
           "options": [
-            "Ödünç yiyecek",
-            "Para",
-            "Bir saz"
+            "Kaplumbağa kaybolmuş.",
+            "Sahil kapanmış.",
+            "Martının yuvası götürülmüş."
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kaplumbağa ne yapmış?",
+            "en": "What did the tortoise do?"
+          },
+          "options": [
+            "Martıyı korumuş.",
+            "Uyumuş.",
+            "Gülmüş."
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Karınca ağustos böceğine yardım etti.",
-            "en": "The ant helped the cicada."
+            "tr": "Martı alay etmeye devam etmiş.",
+            "en": "The gull kept mocking."
           },
           "answer": false
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Mucit neyi icat etmek istiyordu?",
-            "en": "What did the inventor want to invent?"
-          },
-          "options": [
-            "Dikiş makinesi iğnesini",
-            "Telefonu",
-            "Ampulü"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Mucit cevabı nerede buldu?",
-            "en": "Where did the inventor find the answer?"
-          },
-          "options": [
-            "Rüyasında",
-            "Bir kitapta",
-            "Okulda"
-          ],
-          "answer": 0
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -776,5 +765,6 @@
       "fileName": "b1-u06-l01-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

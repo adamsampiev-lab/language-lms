@@ -543,17 +543,81 @@
       "items": [
         {
           "title": {
-            "tr": "Barış Manço - Kazma"
+            "tr": "Meraklı bir bilim insanı"
           },
-          "audioFile": "media/c1-u08-l01-t1.mp3"
+          "audioFile": "media/c1-u08-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Kurgu bu ya, adı Nesrin Aral olsun. Çocukluğunda evdeki saatleri söken, geri takarken hep bir vida artıran meraklı bir kızdı. Küçük bir kasabada büyüdü; lisede laboratuvar yoktu, deneyleri annesinin mutfağında yaptı. Üniversiteyi burslu okuduktan sonra toprak bilimine yöneldi. Çalışkan olduğu kadar inatçıydı: Aynı ölçümü kuşku duyduğu sürece yinelerdi. Yıllar süren araştırması, kuraklığa dayanıklı ekim yöntemlerine katkı sağladı. Ödül töreninde alçakgönüllüce şöyle dedi: 'Ben bir şey keşfetmedim; çiftçilerin bildiğini ölçtüm.' Emekli olduktan sonra kasabasındaki liseye bir laboratuvar kurdurdu."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A recording that may be a song or a musical piece by a real, well-known artist (Barış Manço, 'Kazma'). No transcript is available. This track is marked live-only: use it in class if the tutor wishes, not in self-study. Before listening, ask which songs the student knows from Turkish artists. After listening, ask about the mood and message of the piece."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Not shown in self-study (live-only)."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Deneylerini lisede nerede yaptı?",
+            "en": "Where did she do experiments?"
+          },
+          "options": [
+            "Tarlada",
+            "Annesinin mutfağında",
+            "Laboratuvarda"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Hangi alana yöneldi?",
+            "en": "Which field did she choose?"
+          },
+          "options": [
+            "Gökbilim",
+            "Tıp",
+            "Toprak bilimi"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Ölçümleri bir kez yapıp bırakırdı.",
+            "en": "She measured once and stopped."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Emekli olunca ne yaptırdı?",
+            "en": "What did she have built?"
+          },
+          "options": [
+            "Bir çeşme",
+            "Bir laboratuvar",
+            "Bir kütüphane"
+          ],
+          "answer": 1
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -634,5 +698,6 @@
       "fileName": "c1-u08-l01-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

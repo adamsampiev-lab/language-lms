@@ -13,7 +13,7 @@
     "telling what happened (past tense)"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 2,
+  "starterRevision": 10,
   "sections": [
     {
       "type": "warmup",
@@ -520,23 +520,48 @@
       "items": [
         {
           "title": {
-            "tr": "Trafik haberi"
+            "tr": "Sabah trafik bülteni"
           },
-          "audioFile": "media/a2-u02-l03-t1.mp3"
+          "audioFile": "media/a2-u02-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Günaydın, İstanbul! Köprüden Kadıköy'e kadar trafik çok yoğun. Sahil yolunda bir otobüs bozuldu, lütfen ara sokakları kullanın. Vapurlar ise rahat. Bisiklet gibi küçük araçlarla yola çıkanlar kask takmayı unutmasın."
+            }
+          ]
         },
         {
           "title": {
-            "tr": "Hastane anonsu"
+            "tr": "Eczanede"
           },
-          "audioFile": "media/a2-u02-l03-t2.mp3"
+          "audioFile": "media/a2-u02-l03-n2.mp3",
+          "script": [
+            {
+              "speaker": "burak",
+              "tr": "Merhaba, bisikletten düştüm. Dizim biraz acıyor."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Geçmiş olsun! Bakayım. Kırık yok, küçük bir yara var. Önce temizleyelim, sonra bant yapıştıralım."
+            },
+            {
+              "speaker": "burak",
+              "tr": "Koşabilir miyim?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Bugün koşma. İki gün dinlen."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Track 1: a short traffic news report. Ask: Ne oldu? Kim yaralandı? Track 2: a hospital announcement. Ask what is needed."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to both tracks and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -548,51 +573,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Kazada kaç kişi yaralandı?",
-            "en": "How many people were hurt in the accident?"
+            "tr": "Sahil yolunda ne oldu?",
+            "en": "What happened on the coast road?"
           },
           "options": [
-            "Bir",
-            "Üç",
-            "Hiç"
+            "Yol kapandı, çünkü kar yağdı.",
+            "Bir vapur gecikti.",
+            "Bir otobüs bozuldu."
           ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Tır sürücüsü neden kaza yaptı?",
-            "en": "Why did the lorry driver have an accident?"
-          },
-          "options": [
-            "Telefonla konuşuyordu.",
-            "Araçta uyudu.",
-            "Çok hızlıydı."
-          ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Yaralı sürücüyü ambulansla hastaneye götürdüler.",
-            "en": "They took the injured driver to hospital by ambulance."
+            "tr": "Vapurlarda da yoğunluk var.",
+            "en": "The ferries are crowded too."
           },
-          "answer": true
+          "answer": false
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Hastane anonsunda ne isteniyor?",
-            "en": "What is asked for in the hospital announcement?"
+            "tr": "Burak nereden düştü?",
+            "en": "What did Burak fall off?"
           },
           "options": [
-            "Kan",
-            "Doktor",
-            "Ambulans"
+            "Merdivenden",
+            "Bisikletten",
+            "Otobüsten"
           ],
-          "answer": 0
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Zeynep kaç gün dinlenmesini söylüyor?",
+            "en": "How many days should he rest?"
+          },
+          "options": [
+            "Beş",
+            "Bir",
+            "İki"
+          ],
+          "answer": 2
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

@@ -541,17 +541,24 @@
       "items": [
         {
           "title": {
-            "tr": "Festivaller"
+            "tr": "Festival programı"
           },
-          "audioFile": "media/b1-u06-l03-t1.mp3"
+          "audioFile": "media/b1-u06-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Kadıköy Kitap ve Müzik Günleri yarın başlıyor. Açılış saat on birde meydanda yapılacak. Öğleden sonra çocuklar için masal çadırı kurulacak. Cumartesi akşamı genç öykü yazarlarına ödülleri verilecek. Konserler ücretsiz, ama atölyeler için önceden kayıt yaptırılması gerekiyor. Yağmur durumunda etkinlikler kültür merkezine taşınacak."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Information about two famous film festivals, one in Türkiye and one in France. Ask the student to compare them: when, where, symbol, prize."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to information about two film festivals and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -563,51 +570,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Türkiye'nin en eski film festivali hangi şehirde yapılır?",
-            "en": "In which city is Türkiye's oldest film festival held?"
+            "tr": "Açılış nerede yapılacak?",
+            "en": "Where is the opening?"
           },
           "options": [
-            "Antalya",
-            "İstanbul",
-            "Ankara"
+            "Meydanda",
+            "Sahilde",
+            "Okulda"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Festivalin amblemi için hangi simgeler birleştirildi?",
-            "en": "Which symbols were combined for the festival emblem?"
+            "tr": "Ödüller kime verilecek?",
+            "en": "Who gets the awards?"
           },
           "options": [
-            "Portakal, deniz ve bir heykel",
-            "Nar ve güneş",
-            "Lale ve cami"
+            "Sporculara",
+            "Genç öykü yazarlarına",
+            "Aşçılara"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Fransa'daki festivalin büyük ödülü ne?",
-            "en": "What is the grand prize of the festival in France?"
+            "tr": "Ne için kayıt gerekiyor?",
+            "en": "What needs registration?"
           },
           "options": [
-            "Altın Palmiye",
-            "Altın Portakal",
-            "Altın Ayı"
+            "Açılış",
+            "Konserler",
+            "Atölyeler"
           ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Fransa'daki festival ilk olarak 1946'da düzenlendi.",
-            "en": "The festival in France was first organised in 1946."
+            "tr": "Yağmur yağarsa festival iptal edilecek.",
+            "en": "The festival is cancelled if it rains."
           },
-          "answer": true
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -688,5 +696,6 @@
       "fileName": "b1-u06-l03-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../sections/basic_sections.dart' show PlayButton;
+import '../data/voice.dart';
 import '../config/app_config.dart';
 import '../data/content_repository.dart';
 import '../l10n/app_localizations.dart';
@@ -58,6 +60,7 @@ class _MemorizeScreenState extends State<MemorizeScreen> with LiveSync<MemorizeS
   @override
   void initState() {
     super.initState();
+    context.read<VoiceClips>().load();
     context.read<ContentRepository>().lesson(widget.lessonId).then((l) {
       if (mounted) setState(() => _lesson = l);
     });
@@ -225,6 +228,8 @@ class _CardsGameState extends State<_CardsGame> with LiveSync<_CardsGame> {
     final l = AppLocalizations.of(context);
     final c = context.c;
     final card = _deck[_i];
+    final voice = context.watch<VoiceClips>();
+    final targetBack = card.backLang == context.read<AppConfig>().targetLanguageCode;
     return Column(children: [
       GestureDetector(
         onTap: () => _set(_i, !_flipped),
@@ -251,6 +256,9 @@ class _CardsGameState extends State<_CardsGame> with LiveSync<_CardsGame> {
               const SizedBox(height: 10),
               if (!_flipped) Text(l.tapToFlip, style: TextStyle(color: c.muted, fontSize: 13)),
               if (_flipped) Text(card.front, style: TextStyle(color: c.muted)),
+              // The word can be heard once its Turkish side shows.
+              if (voice.word(targetBack ? card.back : card.front) case final url when url.isNotEmpty && (_flipped || !targetBack))
+                PlayButton(key: ValueKey(url), url: url, id: 'say$url'),
             ]),
           ),
         ),

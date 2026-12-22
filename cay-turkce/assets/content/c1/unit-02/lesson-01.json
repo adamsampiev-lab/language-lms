@@ -4,15 +4,15 @@
   "unit": 2,
   "lesson": 1,
   "title": {
-    "tr": "Dünden bugüne",
-    "en": "From yesterday to today"
+    "tr": "Mektuptan pakete",
+    "en": "From letters to parcels"
   },
   "grammarFocus": [
     "describing change: eskiden, artık, giderek, -dIkçA",
     "contrast: oysa, halbuki, -DIğI hâlde"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 2,
+  "starterRevision": 10,
   "sections": [
     {
       "type": "warmup",
@@ -476,17 +476,81 @@
       "items": [
         {
           "title": {
-            "tr": "Deveyle 22 yıl seyahat"
+            "tr": "Postacının elli yılı"
           },
-          "audioFile": "media/c1-u02-l01-t1.mp3"
+          "audioFile": "media/c1-u02-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Emekli postacı Rıfat Bey mesleğe başladığında çantasının ağırlığı yirmi kiloyu bulurmuş. Askerden gelen mektuplar, bayram kartları, gurbetten havaleler... 'İnsanlar beni pencerede beklerdi' diyor. Oysa giderek mektup azaldı, fatura çoğaldı. Halbuki fatura bekleyen kimse yoktur. Son yıllarında internetten sipariş edilen paketler çoğaldıkça çanta yine ağırlaşmış; ama kapıyı açanlar artık yüzüne bakmadan imza atıyormuş. Rıfat Bey şikâyetçi olduğu hâlde bir şeyi övmeden geçemiyor: Torunu yurt dışında okuyor ve her akşam görüntülü konuşabiliyorlar."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about a very long journey by camel. No transcript is available. Before listening, ask: 'Deveyle seyahat etmek nasıl bir şey olabilir?'. Listen for the traveller's reasons, the route and what changed along the way. This is a real traveller's story in the original audio: do not add names in our own materials."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a story of a very long journey. Note why the traveller set off, three places and one thing that changed in the traveller's life. Retell with 'başlangıçta … giderek …'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Eskiden çantada ne vardı?",
+            "en": "What was in the bag in the past?"
+          },
+          "options": [
+            "İlaç",
+            "Mektuplar ve kartlar",
+            "Yalnız gazete"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Zamanla ne çoğaldı?",
+            "en": "What increased over time?"
+          },
+          "options": [
+            "Kartlar",
+            "Telgraflar",
+            "Faturalar"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Torunu nerede?",
+            "en": "Where is his grandchild?"
+          },
+          "options": [
+            "Yurt dışında",
+            "Aynı apartmanda",
+            "Askerde"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Rıfat Bey teknolojinin her yanından şikâyetçi.",
+            "en": "He complains about all technology."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

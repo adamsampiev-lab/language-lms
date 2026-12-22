@@ -27,6 +27,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import '../config/app_config.dart';
 import '../models/content.dart';
 import 'content_repository.dart';
+import 'starter_merge.dart';
 import 'local_content_repository.dart' show guessContentType;
 
 class FirestoreContentRepository extends ContentRepository {
@@ -245,6 +246,7 @@ class FirestoreContentRepository extends ContentRepository {
     Future<Map<String, dynamic>> read(String path) async =>
         jsonDecode(await rootBundle.loadString('assets/content/$path')) as Map<String, dynamic>;
     final index = jsonDecode(await rootBundle.loadString('assets/content/index.json')) as Map<String, dynamic>;
+    final shipped = await read('shipped.json');
     var n = 0;
     // Saves below skip the grammar index; it is rebuilt once at the end.
     _batchImport = true;
@@ -289,33 +291,21 @@ class FirestoreContentRepository extends ContentRepository {
         }
         g++;
       }
-      // Starter fixes (e.g. tutor feedback on the alphabet lesson): a bundled
-      // lesson with a higher "starterRevision" than the saved one brings its
-      // marked sections over. Each replaces the saved section with the same
-      // type and title, or is added after the section before it.
+      // A bundled lesson with a higher "starterRevision" than the saved one
+      // brings its new texts over; sections the tutor edited stay.
       final newRev = (l.data['starterRevision'] as int?) ?? 1;
       final oldRev = (updated.data['starterRevision'] as int?) ?? 1;
       var revised = false;
       if (newRev > oldRev) {
-        final saved = (updated.data['sections'] as List?) ?? <dynamic>[];
-        updated.data['sections'] = saved;
-        String keyOf(Map s) => '${s['type']}|${jsonEncode(s['title'])}';
-        final bundled = l.data['sections'] as List? ?? const [];
-        for (var i = 0; i < bundled.length; i++) {
-          final b = bundled[i] as Map;
-          if (((b['starterRevision'] as int?) ?? 1) <= oldRev) continue;
-          final at = saved.indexWhere((s) => keyOf(s as Map) == keyOf(b));
-          if (at >= 0) {
-            saved[at] = b;
-          } else {
-            var insertAt = saved.length;
-            if (i > 0) {
-              final before = keyOf(bundled[i - 1] as Map);
-              final prev = saved.indexWhere((s) => keyOf(s as Map) == before);
-              if (prev >= 0) insertAt = prev + 1;
-            }
-            saved.insert(insertAt, b);
-          }
+        final known = shipped['lessons']?[l.id] as Map? ?? const {};
+        updated.data['sections'] = mergeSections(
+          updated.data['sections'] as List? ?? const [],
+          l.data['sections'] as List? ?? const [],
+          {...(known['s'] as List? ?? const []).cast<String>()},
+          savedRevision: oldRev,
+        );
+        if ((known['t'] as List? ?? const []).contains(contentHash(updated.data['title']))) {
+          updated.data['title'] = l.data['title'];
         }
         updated.data['starterRevision'] = newRev;
         revised = true;
@@ -326,20 +316,35 @@ class FirestoreContentRepository extends ContentRepository {
       n++;
     }
     final castPath = index['cast'] as String?;
-    if (castPath != null && !(await _db.doc('settings/cast').get()).exists) {
-      final c = await read(castPath);
-      await _db.doc('settings/cast').set({'json': jsonEncode(c)});
-      c.forEach((id, v) => _cast[id] = CastMember(id, v['name'] as String, v['role']));
-      n++;
+    if (castPath != null) {
+      // New people are added; names the tutor changed stay.
+      final ours = await read(castPath);
+      final saved = (await _db.doc('settings/cast').get()).data();
+      final cast = saved == null ? <String, dynamic>{} : jsonDecode(saved['json'] as String) as Map<String, dynamic>;
+      final added = [for (final id in ours.keys) if (!cast.containsKey(id)) id];
+      if (added.isNotEmpty) {
+        for (final id in added) {
+          cast[id] = ours[id];
+          _cast[id] = CastMember(id, ours[id]['name'] as String, ours[id]['role']);
+        }
+        await _db.doc('settings/cast').set({'json': jsonEncode(cast)});
+        n++;
+      }
     }
     for (final bundled in unitsToMerge) {
       final existing = unitById(bundled.id);
       if (existing == null) continue;
       final have = existing.lessonIds;
+      final newTitle = ((shipped['units'] as Map)[bundled.id] as List? ?? const []).contains(contentHash(existing.data['title'])) &&
+          contentHash(existing.data['title']) != contentHash(bundled.data['title']);
+      if (newTitle) {
+        await saveUnit(Unit(Map<String, dynamic>.from(existing.data)..['title'] = bundled.data['title']));
+        n++;
+      }
       if (bundled.lessonIds.every(have.contains)) continue;
       // Bundled order first, then lessons the tutor added.
       final order = [...bundled.lessonIds, ...have.where((id) => !bundled.lessonIds.contains(id))];
-      final updated = Unit(Map<String, dynamic>.from(existing.data)..['lessons'] = order);
+      final updated = Unit(Map<String, dynamic>.from(unitById(bundled.id)!.data)..['lessons'] = order);
       await saveUnit(updated);
       n++;
       // Number the lessons 1, 2, 3 … in their new order.

@@ -13,7 +13,7 @@
     "job ads and announcements"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 2,
+  "starterRevision": 10,
   "sections": [
     {
       "type": "warmup",
@@ -689,92 +689,107 @@
       "items": [
         {
           "title": {
-            "tr": "Şehirler ve ünlü insanlar"
+            "tr": "Dört şehir, dört kişi"
           },
-          "audioFile": "media/a2-u01-l03-t1.mp3"
+          "audioFile": "media/a2-u01-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Benim dört eski arkadaşım var. Hepsi başka bir şehirde yaşıyor. Kemal Antalya'da yaşıyor, bir otelde aşçı. Sevim Trabzon'da, balık lokantası var. Orhan Konya'da, müzede rehber. Nermin de Gaziantep'te, baklava yapıyor. Seneye hepsini ziyaret edeceğim."
+            }
+          ]
         },
         {
           "title": {
-            "tr": "Gar anonsu"
+            "tr": "Otogar anonsu"
           },
-          "audioFile": "media/a2-u01-l03-t2.mp3"
+          "audioFile": "media/a2-u01-l03-n2.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Sayın yolcular, dikkat lütfen! Saat on dört otuzda kalkacak olan Eskişehir otobüsü yirmi dakika gecikecek. Yolcularımız üç numaralı perondan binecek. İyi yolculuklar dileriz."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Track 1: four famous people from history and their cities. Pause after each person and ask 'Hangi şehir?'. Track 2: a short station announcement. Ask about the time and the platform."
+        "en": "Track 1: Murat Bey talks about four friends and their cities. Pause after each and ask 'Hangi şehir?'. Track 2: a bus station announcement. Ask about the time and the platform."
       },
       "selfStudyNote": {
-        "en": "Listen to both tracks. Then do the matching and the true/false questions below."
-      }
+        "en": "Listen to both tracks, then do the two sets of questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "matching",
       "title": {
-        "en": "Listening: who goes with which city?"
+        "en": "Listening: match them"
       },
       "check": "automatic",
       "style": "matching",
       "pairs": [
         [
-          "Mimar Sinan",
-          "Kayseri"
+          "Kemal",
+          "Antalya"
         ],
         [
-          "Hacı Bektaş-ı Veli",
-          "Nevşehir"
+          "Sevim",
+          "Trabzon"
         ],
         [
-          "Nasreddin Hoca",
-          "Akşehir"
+          "Orhan",
+          "Konya"
         ],
         [
-          "Yunus Emre",
-          "Eskişehir"
+          "Nermin",
+          "Gaziantep"
         ]
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "quiz",
       "title": {
-        "en": "Listening: the station announcement"
+        "en": "Listening: the announcement"
       },
       "check": "automatic",
       "items": [
         {
+          "kind": "mcq",
+          "question": {
+            "tr": "Otobüs saat kaçta kalkacaktı?",
+            "en": "When was the bus due to leave?"
+          },
+          "options": [
+            "On dörtte",
+            "On dört otuzda",
+            "On beşte"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Otobüs kaç dakika gecikecek?",
+            "en": "How late will the bus be?"
+          },
+          "options": [
+            "Otuz",
+            "On",
+            "Yirmi"
+          ],
+          "answer": 2
+        },
+        {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Tren saat on ikide kalkacak.",
-            "en": "The train will leave at twelve o'clock."
+            "tr": "Yolcular üç numaralı perondan binecek.",
+            "en": "Passengers board at platform three."
           },
           "answer": true
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Tren hangi perondan kalkacak?",
-            "en": "Which platform will the train leave from?"
-          },
-          "options": [
-            "Beş",
-            "Sekiz",
-            "On iki"
-          ],
-          "answer": 1
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Tren kaç dakika sonra hareket edecek?",
-            "en": "In how many minutes will the train leave?"
-          },
-          "options": [
-            "5",
-            "15",
-            "50"
-          ],
-          "answer": 1
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

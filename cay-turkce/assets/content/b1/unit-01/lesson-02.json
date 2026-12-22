@@ -12,7 +12,7 @@
     "-(I)yordu with -(y)ken"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 2,
+  "starterRevision": 10,
   "sections": [
     {
       "type": "warmup",
@@ -596,17 +596,81 @@
       "items": [
         {
           "title": {
-            "tr": "Akşam haberleri"
+            "tr": "Akşam bülteni"
           },
-          "audioFile": "media/b1-u01-l02-t1.mp3"
+          "audioFile": "media/b1-u01-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "İyi akşamlar. Kadıköy'de öğleden sonra ilginç bir olay yaşandı. Bir martı, açık pencereden bir eczaneye girdi. Eczacı o sırada bir müşteriyle konuşuyordu. Martı rafların arasında dolaşırken müşteriler fotoğraf çekiyordu. İtfaiye gelmeden önce martı kendi kendine kapıdan çıkıp gitti. Kimse yaralanmadı. Hava durumuna gelince, yarın hafif yağmur bekleniyor."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "An evening news bulletin. No transcript is available, so use it for gist: play once, ask the student how many news items they heard and what each one was about. Play again and collect one detail per item."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the evening news. Write down how many news items there are and one key word for each. Then say one item aloud in Turkish."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Eczaneye ne girdi?",
+            "en": "What got into the pharmacy?"
+          },
+          "options": [
+            "Bir martı",
+            "Bir köpek",
+            "Bir kedi"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Eczacı o sırada ne yapıyordu?",
+            "en": "What was the pharmacist doing then?"
+          },
+          "options": [
+            "Yemek yiyordu.",
+            "Bir müşteriyle konuşuyordu.",
+            "Uyuyordu."
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Martıyı itfaiye çıkardı.",
+            "en": "The fire brigade got the gull out."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yarın hava nasıl olacak?",
+            "en": "What will the weather be tomorrow?"
+          },
+          "options": [
+            "Hafif yağmurlu",
+            "Karlı",
+            "Güneşli"
+          ],
+          "answer": 0
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

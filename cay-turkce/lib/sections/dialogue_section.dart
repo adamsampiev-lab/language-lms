@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../data/voice.dart';
 import '../config/app_config.dart';
 import '../data/content_repository.dart';
 import '../l10n/app_localizations.dart';
@@ -61,6 +62,7 @@ class _DialogueSectionState extends State<DialogueSection> with LiveSync<Dialogu
     final meaningLang = lang == target ? 'en' : lang;
     final d = widget.section.data;
     final lines = widget.section.list('lines');
+    final voice = context.watch<VoiceClips>();
 
     final speakers = <String>[];
     for (final ln in lines) {
@@ -76,8 +78,8 @@ class _DialogueSectionState extends State<DialogueSection> with LiveSync<Dialogu
         Text(tx(d['setting'], lang), style: TextStyle(fontStyle: FontStyle.italic, color: c.muted, height: 1.45)),
         const SizedBox(height: 12),
       ],
-      if (isUsableUrl(d['audioUrl'] as String?)) ...[
-        AudioPlayerTile(url: d['audioUrl'] as String),
+      if (voice.dialogue(lines, target, uploaded: d['audioUrl']) case final url when isUsableUrl(url)) ...[
+        AudioPlayerTile(url: url),
         const SizedBox(height: 12),
       ],
       Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -105,7 +107,7 @@ class _DialogueSectionState extends State<DialogueSection> with LiveSync<Dialogu
           translation: tx(lines[i][meaningLang] ?? lines[i]['en'], meaningLang),
           right: lines[i]['speaker'] == rightSpeaker,
           mine: _role != null && lines[i]['speaker'] == _role,
-          audio: (lines[i]['audioUrl'] ?? '') as String,
+          audio: voice.line('${lines[i]['speaker'] ?? ''}', tx(lines[i][target], target), uploaded: lines[i]['audioUrl']),
         ),
     ]);
   }

@@ -645,25 +645,36 @@
       "items": [
         {
           "title": {
-            "tr": "Milletler"
+            "tr": "Nereli, nereli?"
           },
-          "audioFile": "media/a1-u01-l02-t1.mp3",
-          "image": "media/a1-u01-l02-t1.jpg"
+          "audioFile": "media/a1-u01-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Bu Marco. Marco İtalyan. Bu Emma. Emma İngiliz. Bu Kenji. Kenji Japon. Bu Nadia. Nadia Mısırlı. Bu Hans. Hans Alman. Bu Carmen. Carmen İspanyalı. Bu Liam. Liam Kanadalı. Ben Türküm. Ya sen? Sen nerelisin?"
+            }
+          ]
         },
         {
           "title": {
-            "tr": "Kişisel bilgilerim"
+            "tr": "Ben İrem"
           },
-          "audioFile": "media/a1-u01-l02-t2.mp3",
-          "image": "media/a1-u01-l02-t2.jpg"
+          "audioFile": "media/a1-u01-l02-n2.mp3",
+          "script": [
+            {
+              "speaker": "irem",
+              "tr": "Merhaba! Benim adım İrem. Soyadım Kaya. Ben Türküm. Ankaralıyım ama şimdi İstanbul'dayım. Öğretmenim. Memnun oldum!"
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Play the track and show the picture. Then talk about it together with the words from this lesson."
+        "en": "Play each track. Pause and let the student repeat, then talk about it with the words from this lesson."
       },
       "selfStudyNote": {
-        "en": "Listen as many times as you like. Look at the picture while you listen."
-      }
+        "en": "Listen as many times as you like. Then repeat each sentence aloud."
+      },
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -835,5 +846,6 @@
       "fileName": "a1-u01-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

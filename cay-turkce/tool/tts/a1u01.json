@@ -1,0 +1,1788 @@
+[
+ {
+  "key": "69b30a49c925224e",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "alfabe",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "2182072fe8717581",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "harf",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "3025cd1a2554efdb",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "ses",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "c4cd3550ba3f777b",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "kelime",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "9c259a1bfd3b9e53",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Nasıl yazılır?",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "afdae2ea511ea99b",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Tekrar, lütfen",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "0d59a48c1c449054",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "çay",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "70dc108728b64359",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "şeker",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "eab17972d148e470",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "dağ",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "02650f84a5f90cc5",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "kız",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "eee1e30c969c0199",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "iki",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "1c5fda10ffbdceca",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "göz",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "1356b80dd902ab7a",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "üzüm",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "d0b3e89dc5782615",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "cami",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "1eb359eb4b2e0c0e",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "su",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "a30eb4088fa75da2",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "ev",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "a7b0598f2594fa7b",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "teşekkürler",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "081d8cbde723889f",
+  "lesson": "a1-u01-l00",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "tamam",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "921f8f35dff5097b",
+  "lesson": "a1-u01-l00",
+  "kind": "dialogue",
+  "speaker": "murat",
+  "text": "Elif, \"şeker\" nasıl yazılır?",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "39b7133102f369d5",
+  "lesson": "a1-u01-l00",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Ş-e-k-e-r. Şeker.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "b853ba89fc36dec6",
+  "lesson": "a1-u01-l00",
+  "kind": "dialogue",
+  "speaker": "murat",
+  "text": "Ş… Teşekkürler. Peki \"dağ\"?",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "c9f7c22b00d668e8",
+  "lesson": "a1-u01-l00",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "D-a-ğ. Dağ.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "a74d47241290413c",
+  "lesson": "a1-u01-l00",
+  "kind": "dialogue",
+  "speaker": "murat",
+  "text": "Ğ… Tamam. Son kelime: \"göz\".",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "841855afa4cae9d4",
+  "lesson": "a1-u01-l00",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "G-ö-z. Göz.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "bd36a71c9897a637",
+  "lesson": "a1-u01-l00",
+  "kind": "dialogue",
+  "speaker": "murat",
+  "text": "Bitti! Bir çay, lütfen!",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "a5381697ff0528cb",
+  "lesson": "a1-u01-l00",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Tabii! Ç-a-y: çay!",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "cc9dfd290c239a69",
+  "lesson": "a1-u01-l00",
+  "kind": "dictation",
+  "speaker": "narrator",
+  "text": "İstanbul",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "a1-u01-l00-n1",
+  "lesson": "a1-u01-l00",
+  "kind": "listening",
+  "title": "Harfler",
+  "parts": [
+   {
+    "speaker": "narrator",
+    "text": "Türk alfabesi. A. Be. Ce. Çe. De. E. Fe. Ge. Yumuşak ge. He. I. İ. Je. Ke. Le. Me. Ne. O. Ö. Pe. Re. Se. Şe. Te. U. Ü. Ve. Ye. Ze. Yirmi dokuz harf. Şimdi sıra sende!",
+    "voice": "Aoede",
+    "who": "a friendly teacher reading to a student"
+   }
+  ],
+  "rate": 0.8
+ },
+ {
+  "key": "1c408f0dfb472803",
+  "lesson": "a1-u01-l00",
+  "kind": "reading",
+  "speaker": "narrator",
+  "text": "Çay. Şeker. Su. Simit. Kedi. Kız. Göz. Üzüm. Dağ. İstanbul. Kadıköy. Merhaba! Teşekkürler!",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "34b4f43b7b9d48b5",
+  "lesson": "a1-u01-l00",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "Merhaba! Adın ne?",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "69748eb05e870b98",
+  "lesson": "a1-u01-l00",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "Nasıl yazılır?",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "23ee073768113aca",
+  "lesson": "a1-u01-l00",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "\"Çay\" nasıl yazılır?",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "b3c5806d873d46a8",
+  "lesson": "a1-u01-l00",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "\"Şeker\" nasıl yazılır?",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "a411ced1c188af8f",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "merhaba",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "d3aa8865b7e708df",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "selam",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "13ddb65fbc842742",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Hoş geldiniz!",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "a2bc665cdae313c6",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Hoş bulduk!",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "ed98f20c504f48ea",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Benim adım",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "8e0ed1d36b31ffa7",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Senin adın ne?",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "9bdbab2c968ca032",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Memnun oldum",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "957e33a0a75b7312",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Ben de",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "02367667cd003887",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "evet",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "94c46386c103d4c9",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "hayır",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "b02eb00574558f66",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "bu, şu, o",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "39eccb08b30067b2",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "ne?",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "61186c45fc657eaa",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "kedi",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "97e58bb61d694eb6",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "simit",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "62ecf236dab9b50a",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "poğaça",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "66c54524b5998299",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "lütfen",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "2b88429f341c74be",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Buyurun",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "a062bd808f238007",
+  "lesson": "a1-u01-l01",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Afiyet olsun!",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "a16f5757539d617b",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Merhaba! Hoş geldiniz!",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "e7f3d64432ff8157",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Hoş bulduk! Merhaba.",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "11403f1fcb66d3bf",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Ben Elif. Senin adın ne?",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "84c2dd10b2f4aa1b",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Benim adım Tom.",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "4abdb8ac14fd0706",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Memnun oldum, Tom.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "ba0b39390773d779",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Ben de memnun oldum.",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "4ee5cd8571ca0b17",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Aa! Bu ne? Bu bir kedi mi?",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "3c259e0d66bcb729",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Evet, bu bir kedi. Onun adı Pamuk.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "b47e607fecfe706d",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Pamuk mu? Çok tatlı!",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "c1a5cfef06dcbff7",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Peki, şu ne?",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "d45555ad0e9ad2ad",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Şu bir simit.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "c815d265bd7fc743",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "O da simit mi?",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "be4ef02f02dcb3c6",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Hayır, o simit değil. O poğaça.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "909ed3e13753bd35",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Tamam! Bir çay ve bir simit, lütfen.",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "6322cec7b82c0389",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Buyurun. Afiyet olsun!",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "476552d8d419f92a",
+  "lesson": "a1-u01-l01",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Teşekkürler!",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "a1-u01-l01-n1",
+  "lesson": "a1-u01-l01",
+  "kind": "listening",
+  "title": "İlk selam",
+  "parts": [
+   {
+    "speaker": "burak",
+    "text": "Merhaba! Ben Burak. Senin adın ne?",
+    "voice": "Achird",
+    "who": "Burak, a relaxed, friendly young man"
+   },
+   {
+    "speaker": "irem",
+    "text": "Merhaba! Benim adım İrem.",
+    "voice": "Callirrhoe",
+    "who": "İrem, a friendly young woman"
+   },
+   {
+    "speaker": "burak",
+    "text": "Memnun oldum, İrem.",
+    "voice": "Achird",
+    "who": "Burak, a relaxed, friendly young man"
+   },
+   {
+    "speaker": "irem",
+    "text": "Ben de memnun oldum.",
+    "voice": "Callirrhoe",
+    "who": "İrem, a friendly young woman"
+   },
+   {
+    "speaker": "burak",
+    "text": "Bu çay. Buyur!",
+    "voice": "Achird",
+    "who": "Burak, a relaxed, friendly young man"
+   },
+   {
+    "speaker": "irem",
+    "text": "Teşekkürler!",
+    "voice": "Callirrhoe",
+    "who": "İrem, a friendly young woman"
+   }
+  ]
+ },
+ {
+  "key": "a1-u01-l01-n2",
+  "lesson": "a1-u01-l01",
+  "kind": "listening",
+  "title": "Bu benim arkadaşım",
+  "parts": [
+   {
+    "speaker": "burak",
+    "text": "Elif, bu İrem.",
+    "voice": "Achird",
+    "who": "Burak, a relaxed, friendly young man"
+   },
+   {
+    "speaker": "elif",
+    "text": "Merhaba İrem! Hoş geldin.",
+    "voice": "Kore",
+    "who": "Elif, a cheerful young waitress in a tea garden"
+   },
+   {
+    "speaker": "irem",
+    "text": "Hoş bulduk. Memnun oldum.",
+    "voice": "Callirrhoe",
+    "who": "İrem, a friendly young woman"
+   },
+   {
+    "speaker": "elif",
+    "text": "Ben de memnun oldum.",
+    "voice": "Kore",
+    "who": "Elif, a cheerful young waitress in a tea garden"
+   },
+   {
+    "speaker": "irem",
+    "text": "Aa! Bu kedi mi?",
+    "voice": "Callirrhoe",
+    "who": "İrem, a friendly young woman"
+   },
+   {
+    "speaker": "elif",
+    "text": "Evet, bu bir kedi. Onun adı Pamuk.",
+    "voice": "Kore",
+    "who": "Elif, a cheerful young waitress in a tea garden"
+   },
+   {
+    "speaker": "irem",
+    "text": "Pamuk çok tatlı!",
+    "voice": "Callirrhoe",
+    "who": "İrem, a friendly young woman"
+   },
+   {
+    "speaker": "burak",
+    "text": "Ve çok tembel!",
+    "voice": "Achird",
+    "who": "Burak, a relaxed, friendly young man"
+   }
+  ]
+ },
+ {
+  "key": "a1-u01-l01-n3",
+  "lesson": "a1-u01-l01",
+  "kind": "listening",
+  "title": "Harfler",
+  "parts": [
+   {
+    "speaker": "narrator",
+    "text": "Türk alfabesi. A. Be. Ce. Çe. De. E. Fe. Ge. Yumuşak ge. He. I. İ. Je. Ke. Le. Me. Ne. O. Ö. Pe. Re. Se. Şe. Te. U. Ü. Ve. Ye. Ze. Yirmi dokuz harf. Şimdi sıra sende!",
+    "voice": "Aoede",
+    "who": "a friendly teacher reading to a student"
+   }
+  ],
+  "rate": 0.8
+ },
+ {
+  "key": "60888396f5fc1464",
+  "lesson": "a1-u01-l01",
+  "kind": "reading",
+  "speaker": "narrator",
+  "text": "Bu Elif. Elif garson. Bu Murat Bey. Murat Bey çok komik. O da Pamuk. Pamuk bir kedi. Pamuk siyah değil, beyaz. Pamuk çok tembel! Bu çay. Çay çok sıcak.",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "5f4566cb2144b869",
+  "lesson": "a1-u01-l01",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "Ben de memnun oldum. Bu menü.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "2bd752ae1c1b819d",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Günaydın!",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "4a525b09841008a9",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Nerelisin? Nerelisiniz?",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "903567a8108e4d5e",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Ya sen? Ya siz?",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "3fbf86d1986e30fc",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "öğrenci",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "092aaf22a8bc447d",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "turist",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "60c8a410efb7c06d",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "öğretmen",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "8e084505c09a0012",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "doktor",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "b32898227ab35987",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "fotoğrafçı",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "0451381a89d875ce",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "ama",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "d2d3c9c433ae42da",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "şimdi",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "e600e6101a5d64fc",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Bak!",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "bd8323682dd1053d",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "hemen",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "400ee61b4fc7517d",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Kanada, Kanadalı",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "247caacca4fe3c8a",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "İspanya, İspanyalı",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "559f06aa0a14363c",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Almanya, Alman",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "c6d39b784ef873c5",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "İngiltere, İngiliz",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "3172d1fc406ffdbf",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Japonya, Japon",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "bc16829ecb012b09",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Mısır, Mısırlı",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "af8d17837292f85b",
+  "lesson": "a1-u01-l02",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Türkiye, Türk",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "ff3d95fb64278f51",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "murat",
+  "text": "Günaydın! Hoş geldiniz.",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "540b34f390f5e693",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "sofia",
+  "text": "Günaydın! Bir çay, lütfen.",
+  "voice": "Leda",
+  "who": "Sofia, a friendly young foreign student"
+ },
+ {
+  "key": "900782c5992504b2",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "murat",
+  "text": "Hemen! Siz turist misiniz?",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "e0185308319b1658",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "sofia",
+  "text": "Hayır, turist değilim. Öğrenciyim.",
+  "voice": "Leda",
+  "who": "Sofia, a friendly young foreign student"
+ },
+ {
+  "key": "2c656d6a4850cce2",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "murat",
+  "text": "Nerelisiniz?",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "149c02eee7d417d3",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "sofia",
+  "text": "İspanyalıyım. Madridliyim. Ya siz?",
+  "voice": "Leda",
+  "who": "Sofia, a friendly young foreign student"
+ },
+ {
+  "key": "1c0731d4cba6f340",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "murat",
+  "text": "Ben İzmirliyim. Ama şimdi İstanbul'dayım.",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "67f6de99c92a4595",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Merhaba!",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "8e7fa34d04e541e9",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "murat",
+  "text": "Bak, bu Tom. O da öğrenci.",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "34791d69d6200664",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "sofia",
+  "text": "Merhaba Tom! Sen İngiliz misin?",
+  "voice": "Leda",
+  "who": "Sofia, a friendly young foreign student"
+ },
+ {
+  "key": "b7758038ff245061",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Hayır, İngiliz değilim. Kanadalıyım. Torontoluyum.",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "bb45655365014586",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "sofia",
+  "text": "Ben de öğrenciyim. Memnun oldum!",
+  "voice": "Leda",
+  "who": "Sofia, a friendly young foreign student"
+ },
+ {
+  "key": "479449ff77d57dc6",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Ben de memnun oldum!",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "47859a15fc74b6bf",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "murat",
+  "text": "İki öğrenci, iki çay!",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "e00ebb3231dd0c02",
+  "lesson": "a1-u01-l02",
+  "kind": "dialogue",
+  "speaker": "murat",
+  "text": "Ha ha! Pamuk da öğrenci mi? Hayır, Pamuk İstanbullu bir kedi!",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "a1-u01-l02-n1",
+  "lesson": "a1-u01-l02",
+  "kind": "listening",
+  "title": "Nereli, nereli?",
+  "parts": [
+   {
+    "speaker": "narrator",
+    "text": "Bu Marco. Marco İtalyan. Bu Emma. Emma İngiliz. Bu Kenji. Kenji Japon. Bu Nadia. Nadia Mısırlı. Bu Hans. Hans Alman. Bu Carmen. Carmen İspanyalı. Bu Liam. Liam Kanadalı. Ben Türküm. Ya sen? Sen nerelisin?",
+    "voice": "Aoede",
+    "who": "a friendly teacher reading to a student"
+   }
+  ]
+ },
+ {
+  "key": "a1-u01-l02-n2",
+  "lesson": "a1-u01-l02",
+  "kind": "listening",
+  "title": "Ben İrem",
+  "parts": [
+   {
+    "speaker": "irem",
+    "text": "Merhaba! Benim adım İrem. Soyadım Kaya. Ben Türküm. Ankaralıyım ama şimdi İstanbul'dayım. Öğretmenim. Memnun oldum!",
+    "voice": "Callirrhoe",
+    "who": "İrem, a friendly young woman"
+   }
+  ]
+ },
+ {
+  "key": "5dabced530f2ac87",
+  "lesson": "a1-u01-l02",
+  "kind": "reading",
+  "speaker": "narrator",
+  "text": "Merhaba! Ben Yuki. Japonum. Tokyoluyum. Fotoğrafçıyım. İstanbul çok güzel!\n\nBenim adım Ahmed. Mısırlıyım. Kahireliyim. Doktorum. Çay çok güzel… ama kahve de güzel!\n\nMerhaba! Ben Lena. Almanım. Berlinliyim. Öğretmenim. Türkçe zor ama çok eğlenceli!",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "00e3771014ad2c7f",
+  "lesson": "a1-u01-l02",
+  "kind": "speaking",
+  "speaker": "murat",
+  "text": "Günaydın! Adınız ne?",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "21c2ed543d4a296a",
+  "lesson": "a1-u01-l02",
+  "kind": "speaking",
+  "speaker": "murat",
+  "text": "Turist misiniz?",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "163046de584eb987",
+  "lesson": "a1-u01-l02",
+  "kind": "speaking",
+  "speaker": "murat",
+  "text": "Siz Türk müsünüz?",
+  "voice": "Charon",
+  "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+ },
+ {
+  "key": "a60fc222e66e6cc0",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "menü",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "cf50d2851ce6c4a9",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "kahve",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "b5df2a673d5d7041",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "tost",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "a310c13fce70cf30",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "kek",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "17d8760c4e3ab721",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "baklava",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "bf359a31084dfd84",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "var",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "2d31810cb54e8e06",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "yok",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "99c7cbaf498ea78e",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "var mı?",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "95ddb17e1b6b60c0",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "maalesef",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "cea0424da0e5cd95",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Ne istersiniz?",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "ce206c1d451a4740",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "nerede?",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "7fb7346c92374a29",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "ağaç",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "397e42e6adf66fd6",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "aç",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "c870d8c631ba7afe",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Gerçekten mi?",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "b0a23eb42675415c",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Hesap, lütfen",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "41c5fa11512610cc",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "Ne kadar?",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "7fa7799f4b9e8d3b",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "lira",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "68933e56d4befff3",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "toplam",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "1b039bb0f35231e5",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "burası, şurası, orası",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "19722cf772380d0f",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "masa, sandalye",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "af50d31e78da327b",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "sepet",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "d9f09268e492e495",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "sıfır",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "d28e0a09ae3e4840",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "bir",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "c8597433f20a2abf",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "üç",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "27018565d0ab3e28",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "dört",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "4f79188da2092e91",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "beş",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "07216aec16fc880c",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "altı",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "0d114c7988c7cca9",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "yedi",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "3d2916a21ae552da",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "sekiz",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "e56980b46b028bc8",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "dokuz",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "0cc3d2014fda338a",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "on",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "c8efadcf6396d611",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "yirmi",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "62fe65b73a3512c6",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "otuz",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "7a4be0bf8b68ead2",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "kırk",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "1ca10213480f83b8",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "elli",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "b51f52ec9b287c33",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "altmış",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "5921c645b567346c",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "yetmiş",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "db94a05c094d94c2",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "seksen",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "da511105ebe566bc",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "doksan",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "8f9704ca427c054f",
+  "lesson": "a1-u01-l03",
+  "kind": "word",
+  "speaker": "narrator",
+  "text": "yüz",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "cbeb98eb46bb86c1",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Buyurun, ne istersiniz?",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "9756dc2784a2fa3d",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Menüde neler var?",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "31d515d3e4d93092",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Menüde çay, kahve, simit, poğaça ve tost var.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "bceb3caff4205c7a",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "sofia",
+  "text": "Baklava var mı?",
+  "voice": "Leda",
+  "who": "Sofia, a friendly young foreign student"
+ },
+ {
+  "key": "578c6e81560b0275",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Maalesef baklava yok. Ama kek var. Çok güzel!",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "ddedd4a907ffe904",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "sofia",
+  "text": "Tamam. Bir çay ve bir kek, lütfen.",
+  "voice": "Leda",
+  "who": "Sofia, a friendly young foreign student"
+ },
+ {
+  "key": "8fd90eb2e7a37038",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Bir çay ve iki simit, lütfen.",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "b763c8923940fd81",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "İki simit mi?",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "210079d0a69b3a55",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Evet, iki. Pamuk da aç!",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "fe98c2fdf8677fb1",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "sofia",
+  "text": "Pamuk nerede?",
+  "voice": "Leda",
+  "who": "Sofia, a friendly young foreign student"
+ },
+ {
+  "key": "799181105f67caa6",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Orada! Ağaçta.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "d8b1b04750460579",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Ağaçta mı? Gerçekten mi?",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "1f2ee5c3928f96fb",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Evet! Pamuk her gün ağaçta.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "84ea3e384fa55cad",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "sofia",
+  "text": "Hesap, lütfen. Ne kadar?",
+  "voice": "Leda",
+  "who": "Sofia, a friendly young foreign student"
+ },
+ {
+  "key": "9d9f6531b9f3632b",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "İki çay kırk lira. İki simit kırk lira. Bir kek altmış lira. Toplam yüz kırk lira.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "7641b9cb48b50aff",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "tom",
+  "text": "Buyurun. Teşekkürler!",
+  "voice": "Puck",
+  "who": "Tom, a curious, enthusiastic young foreign student"
+ },
+ {
+  "key": "2078837eae8ebe8c",
+  "lesson": "a1-u01-l03",
+  "kind": "dialogue",
+  "speaker": "elif",
+  "text": "Biz teşekkür ederiz. Yine bekleriz!",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "a1-u01-l03-n1",
+  "lesson": "a1-u01-l03",
+  "kind": "listening",
+  "title": "Sabah siparişi",
+  "parts": [
+   {
+    "speaker": "elif",
+    "text": "Günaydın! Ne istersiniz?",
+    "voice": "Kore",
+    "who": "Elif, a cheerful young waitress in a tea garden"
+   },
+   {
+    "speaker": "burak",
+    "text": "Günaydın! Kahvaltı var mı?",
+    "voice": "Achird",
+    "who": "Burak, a relaxed, friendly young man"
+   },
+   {
+    "speaker": "elif",
+    "text": "Var. Simit, poğaça, tost ve çay var.",
+    "voice": "Kore",
+    "who": "Elif, a cheerful young waitress in a tea garden"
+   },
+   {
+    "speaker": "burak",
+    "text": "Kahve yok mu?",
+    "voice": "Achird",
+    "who": "Burak, a relaxed, friendly young man"
+   },
+   {
+    "speaker": "elif",
+    "text": "Kahve de var.",
+    "voice": "Kore",
+    "who": "Elif, a cheerful young waitress in a tea garden"
+   },
+   {
+    "speaker": "burak",
+    "text": "Bir tost ve bir çay, lütfen.",
+    "voice": "Achird",
+    "who": "Burak, a relaxed, friendly young man"
+   },
+   {
+    "speaker": "elif",
+    "text": "Tabii. Afiyet olsun!",
+    "voice": "Kore",
+    "who": "Elif, a cheerful young waitress in a tea garden"
+   }
+  ]
+ },
+ {
+  "key": "a1-u01-l03-n2",
+  "lesson": "a1-u01-l03",
+  "kind": "listening",
+  "title": "Sayalım",
+  "parts": [
+   {
+    "speaker": "narrator",
+    "text": "Sıfır, bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz, on. Yirmi, otuz, kırk, elli, altmış, yetmiş, seksen, doksan, yüz. Bahçede on masa ve kırk sandalye var. Bir çay yirmi lira.",
+    "voice": "Aoede",
+    "who": "a friendly teacher reading to a student"
+   }
+  ]
+ },
+ {
+  "key": "a1-u01-l03-n3",
+  "lesson": "a1-u01-l03",
+  "kind": "listening",
+  "title": "Güle güle!",
+  "parts": [
+   {
+    "speaker": "burak",
+    "text": "Hesap, lütfen. Ne kadar?",
+    "voice": "Achird",
+    "who": "Burak, a relaxed, friendly young man"
+   },
+   {
+    "speaker": "elif",
+    "text": "Toplam seksen lira.",
+    "voice": "Kore",
+    "who": "Elif, a cheerful young waitress in a tea garden"
+   },
+   {
+    "speaker": "burak",
+    "text": "Buyurun. Teşekkürler!",
+    "voice": "Achird",
+    "who": "Burak, a relaxed, friendly young man"
+   },
+   {
+    "speaker": "irem",
+    "text": "Hoşça kal, Elif!",
+    "voice": "Callirrhoe",
+    "who": "İrem, a friendly young woman"
+   },
+   {
+    "speaker": "elif",
+    "text": "Güle güle! Yine bekleriz.",
+    "voice": "Kore",
+    "who": "Elif, a cheerful young waitress in a tea garden"
+   }
+  ]
+ },
+ {
+  "key": "a1-u01-l03-n4",
+  "lesson": "a1-u01-l03",
+  "kind": "listening",
+  "title": "Selam zamanı",
+  "parts": [
+   {
+    "speaker": "murat",
+    "text": "Sabah: Günaydın! Gündüz: İyi günler! Akşam: İyi akşamlar! Gece: İyi geceler! Gelen: Merhaba! Giden: Hoşça kal! Kalan: Güle güle!",
+    "voice": "Charon",
+    "who": "Murat Bey, a warm, joking man of sixty who runs a tea garden"
+   }
+  ]
+ },
+ {
+  "key": "d9035c9af738b4be",
+  "lesson": "a1-u01-l03",
+  "kind": "reading",
+  "speaker": "narrator",
+  "text": "Burası Nar Çay Bahçesi. Çay bahçesi Kadıköy'de. Burada on masa ve kırk sandalye var. Masalarda kırmızı çaydanlıklar var. Şurası mutfak. Mutfakta Murat Bey var. Orası bahçe. Bahçede büyük bir ağaç var. Ağaçta kim var? Tabii ki Pamuk! Çay bahçesinde internet yok, ama sohbet çok!",
+  "voice": "Aoede",
+  "who": "a friendly teacher reading to a student"
+ },
+ {
+  "key": "07a2b79985a0c16a",
+  "lesson": "a1-u01-l03",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "Çay, kahve, simit ve tost var.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "6621afd684603d49",
+  "lesson": "a1-u01-l03",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "Maalesef yok. Ama kek var.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "2d7f3735b7eee8b1",
+  "lesson": "a1-u01-l03",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "Başka bir şey?",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ },
+ {
+  "key": "6566b8b320a30d37",
+  "lesson": "a1-u01-l03",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "Toplam yüz lira.",
+  "voice": "Kore",
+  "who": "Elif, a cheerful young waitress in a tea garden"
+ }
+]

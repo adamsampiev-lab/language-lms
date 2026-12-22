@@ -4,8 +4,8 @@
   "unit": 7,
   "lesson": 1,
   "title": {
-    "tr": "Herkes farklı öğrenir",
-    "en": "Everyone learns differently"
+    "tr": "Senin yolun hangisi?",
+    "en": "Which way is yours?"
   },
   "grammarFocus": [
     "-mAk yerine / -mAktAnsA: instead of, rather than",
@@ -516,17 +516,93 @@
       "items": [
         {
           "title": {
-            "tr": "Farklı öğrenenler farklı davranırlar"
+            "tr": "Nasıl öğreniyorsun?"
           },
-          "audioFile": "media/b2-u07-l01-t1.mp3"
+          "audioFile": "media/b2-u07-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Üç öğrenci kelime ezberleme yöntemini anlatıyor."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Ben listeyi okumak yerine resim çizerim. Görmeden aklımda kalmaz."
+            },
+            {
+              "speaker": "burak",
+              "tr": "Ben yazmaktansa yüksek sesle söylerim. Hatta şarkı yaparım."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Masada oturacağıma evde dolaşırım. Her eşyaya Türkçe adını yapıştırdım. Buzdolabını her açtığımda tekrar ediyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about visual, auditory and hands-on learners and how each behaves. No transcript is available. The book asks students to tick the sentences that describe each type ('I get bored quickly', 'I speak fast', 'I can't sit still'…). Write six such sentences on the board and ask the student to match them to the three types."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about three kinds of learners. Note one behaviour for each type. Which type are you?"
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Sofia ne yapar?",
+            "en": "What does Sofia do?"
+          },
+          "options": [
+            "Resim çizer.",
+            "Liste okur.",
+            "Film izler."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Burak ne yapar?",
+            "en": "What does Burak do?"
+          },
+          "options": [
+            "Uyumadan önce okur.",
+            "Yüksek sesle söyler.",
+            "Sessizce yazar."
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Tom eşyalara ne yapıştırdı?",
+            "en": "What did Tom stick on things?"
+          },
+          "options": [
+            "Resimler",
+            "Fiyatlar",
+            "Türkçe adlarını"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Tom masada oturarak çalışmayı seviyor.",
+            "en": "Tom likes studying at a desk."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -607,5 +683,6 @@
       "fileName": "b2-u07-l01-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

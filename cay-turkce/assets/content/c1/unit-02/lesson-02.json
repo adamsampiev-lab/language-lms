@@ -448,17 +448,81 @@
       "items": [
         {
           "title": {
-            "tr": "Uçuş sendromu"
+            "tr": "Doğu Ekspresi günlüğü"
           },
-          "audioFile": "media/c1-u02-l02-t1.mp3"
+          "audioFile": "media/c1-u02-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "sofia",
+              "tr": "Ankara Garı'ndan akşamüstü bindim, ertesi günün akşamında Kars'taydım. Yolculuk boyunca telefonu çantaya atıp pencereyi izledim. Gece uyumadan önce Kayseri'nin ışıkları geçti; sabah uyanarak baktığımda her yer bembeyazdı. Kompartımandaki yaşlı çift termoslarını çıkarıp çay ikram etti. Adı bile sorulmadan sofraya davet edilmek tuhaf bir duygu. Erzincan yakınında tren bir nehri izleyerek vadilerin arasından kıvrıldı. İnince ilk işim sıcak bir çorba bulmak oldu. Bir yere varmaktan çok, yolda olmayı özleyeceğim."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about the effects of long flights on the body (jet lag, flight fatigue). No transcript is available. Before listening, ask the student about their longest flight. After listening, ask for practical tips. This is general information, not medical advice."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk on long-flight health problems. Note three symptoms and two tips. Write them in sentences with -(y)ArAk and -mAdAn, e.g. 'Bol su içerek …'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yolculuk nereden başladı?",
+            "en": "Where did the journey start?"
+          },
+          "options": [
+            "İstanbul",
+            "Kayseri",
+            "Ankara"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yaşlı çift ne ikram etti?",
+            "en": "What did the old couple offer?"
+          },
+          "options": [
+            "Çay",
+            "Çorba",
+            "Meyve"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Tren neyi izledi?",
+            "en": "What did the train follow?"
+          },
+          "options": [
+            "Otoyolu",
+            "Bir nehri",
+            "Deniz kıyısını"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "İnince ilk olarak otele gitti.",
+            "en": "She went to the hotel first."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -539,5 +603,6 @@
       "fileName": "c1-u02-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

@@ -4,8 +4,8 @@
   "unit": 3,
   "lesson": 1,
   "title": {
-    "tr": "Adını kim koysun?",
-    "en": "Who gets to name the baby?"
+    "tr": "Bebeğe isim arıyoruz",
+    "en": "Looking for a baby name"
   },
   "grammarFocus": [
     "indirect statements: -DIğInI / -(y)AcAğInI söylemek",
@@ -524,23 +524,81 @@
       "items": [
         {
           "title": {
-            "tr": "Altın top"
+            "tr": "Adı ne olsun?"
           },
-          "audioFile": "media/b2-u03-l01-t1.mp3"
-        },
-        {
-          "title": {
-            "tr": "Adını kim koysun?"
-          },
-          "audioFile": "media/b2-u03-l01-t2.mp3"
+          "audioFile": "media/b2-u03-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "burak",
+              "tr": "Ablam bebek bekliyor. Evde herkes başka bir isim söylüyor. Annem dedemin adının verilmesi gerektiğini söylüyor. Eniştem kısa ve modern bir isim istediğini söyledi. Ablam ise bebeğin yüzünü görmeden karar vermeyeceğini açıkladı. Ben 'Deniz' dedim, çünkü kıza da erkeğe de olur. Kimse cevap vermedi, ama ablamın listeye yazdığını gördüm."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Track 1 is about a newborn baby; track 2 is about a young couple's decision and the family's reaction (the book asks: what did they decide, how did the elders react, what was their second decision?). No transcripts are available. Ask the student to report what each person said using -dığını söyledi."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to two tracks about a new baby and a young couple's decision. Note what the couple decided and how the older family members reacted. Then report it: '… olduğunu söyledi'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Anne ne istiyor?",
+            "en": "What does the mother want?"
+          },
+          "options": [
+            "Modern bir isim",
+            "Deniz adını",
+            "Dedenin adını"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Abla ne zaman karar verecek?",
+            "en": "When will the sister decide?"
+          },
+          "options": [
+            "Bebeğin yüzünü görünce",
+            "Yarın",
+            "Hiçbir zaman"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Konuşan kişi hangi ismi önerdi?",
+            "en": "Which name did the speaker suggest?"
+          },
+          "options": [
+            "Ege",
+            "Deniz",
+            "Umut"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Abla ismi listeye yazdı.",
+            "en": "The sister added it to the list."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -621,5 +679,6 @@
       "fileName": "b2-u03-l01-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

@@ -553,17 +553,48 @@
       "items": [
         {
           "title": {
-            "tr": "Meyveleri nasıl yeriz?"
+            "tr": "Pazarda"
           },
-          "audioFile": "media/a2-u05-l01-t1.mp3"
+          "audioFile": "media/a2-u05-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Gel, gel! Taze domates, kilosu otuz lira!"
+            },
+            {
+              "speaker": "murat",
+              "tr": "Kolay gelsin. İki kilo domates, bir kilo da biber."
+            },
+            {
+              "speaker": "emre",
+              "tr": "Buyurun abi. Çilek de var, mis gibi."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Çileği seçerek alabilir miyim?"
+            },
+            {
+              "speaker": "emre",
+              "tr": "Tabii, seçip alın."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Toplam ne kadar?"
+            },
+            {
+              "speaker": "emre",
+              "tr": "Yüz elli lira. Maydanoz da benden hediye."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A short explanation of how we eat different fruits. Pause and ask: 'Bunu nasıl yeriz? Soyarak mı, kırarak mı?'"
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -575,51 +606,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Hangi meyveleri soymaya gerek yok?",
-            "en": "Which fruits don't need peeling?"
+            "tr": "Domatesin kilosu kaç lira?",
+            "en": "How much is a kilo of tomatoes?"
           },
           "options": [
-            "Elma, kiraz, üzüm",
-            "Portakal, mandalina",
-            "Ceviz, fındık"
+            "Otuz",
+            "Elli",
+            "Yirmi"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Fındık ve cevizi nasıl yeriz?",
-            "en": "How do we eat hazelnuts and walnuts?"
+            "tr": "Murat Bey kaç kilo domates alıyor?",
+            "en": "How many kilos does he buy?"
           },
           "options": [
-            "Kabuklarını kırarak",
-            "Dilimleyerek",
-            "Pişirerek"
+            "Bir",
+            "İki",
+            "Üç"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "İncir ve kayısıyı uzun süre saklamak için kuruturuz.",
-            "en": "We dry figs and apricots to keep them for a long time."
+            "tr": "Satıcı maydanozu ücretsiz veriyor.",
+            "en": "The seller gives the parsley free."
           },
           "answer": true
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Kiraz ve üzümü nasıl yeriz?",
-            "en": "How do we eat cherries and grapes?"
+            "tr": "Toplam ne kadar?",
+            "en": "What's the total?"
           },
           "options": [
-            "Tane tane",
-            "Dilim dilim",
-            "Kırarak"
+            "Yüz elli lira",
+            "İki yüz lira",
+            "Yüz lira"
           ],
           "answer": 0
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -807,5 +839,6 @@
       "fileName": "a2-u05-l01-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

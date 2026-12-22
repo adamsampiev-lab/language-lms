@@ -577,17 +577,24 @@
       "items": [
         {
           "title": {
-            "tr": "Bir anma töreni"
+            "tr": "Müzede rehber"
           },
-          "audioFile": "media/a2-u04-l01-t1.mp3"
+          "audioFile": "media/a2-u04-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Hoş geldiniz. Bu antik tiyatro yaklaşık iki bin yıllık. Burada on bin kişi oturabiliyordu. Önce sahneyi göreceğiz, sonra en üst sıraya çıkacağız. Yukarıdan deniz görünüyor. Lütfen taşlara yazı yazmayın ve yanınızdan su eksik etmeyin. Turumuz bir saat sürecek."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A TV news report about a remembrance ceremony at Gallipoli. Teach 'anma töreni' (remembrance ceremony) before listening."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -599,51 +606,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Tören nerede yapıldı?",
-            "en": "Where was the ceremony held?"
+            "tr": "Tiyatro kaç yıllık?",
+            "en": "How old is the theatre?"
           },
           "options": [
-            "İstanbul'da",
-            "Gelibolu'da",
-            "Ankara'da"
+            "On bin",
+            "İki yüz",
+            "İki bin"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Tören saat kaçta başladı?",
-            "en": "What time did the ceremony start?"
+            "tr": "En üstten ne görünüyor?",
+            "en": "What can you see from the top?"
           },
           "options": [
-            "05.30'da",
-            "09.00'da",
-            "12.00'de"
+            "Deniz",
+            "Şehir",
+            "Dağ"
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "İnsanlar gece uyku tulumlarında beklediler.",
-            "en": "People waited overnight in sleeping bags."
+            "tr": "Taşlara yazı yazmak yasak.",
+            "en": "Writing on the stones is not allowed."
           },
           "answer": true
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Tören sonunda ne yaptılar?",
-            "en": "What did they do at the end of the ceremony?"
+            "tr": "Tur ne kadar sürecek?",
+            "en": "How long is the tour?"
           },
           "options": [
-            "Denize çiçek bıraktılar.",
-            "Şarkı söylediler.",
-            "Yemek yediler."
+            "İki saat",
+            "Yarım saat",
+            "Bir saat"
           ],
-          "answer": 0
+          "answer": 2
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -835,5 +843,6 @@
       "fileName": "a2-u04-l01-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

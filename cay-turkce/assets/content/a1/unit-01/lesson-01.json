@@ -565,32 +565,97 @@
       "items": [
         {
           "title": {
-            "tr": "Merhaba"
+            "tr": "İlk selam"
           },
-          "audioFile": "media/a1-u01-l01-t1.mp3",
-          "image": "media/a1-u01-l01-t1.jpg"
+          "audioFile": "media/a1-u01-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "burak",
+              "tr": "Merhaba! Ben Burak. Senin adın ne?"
+            },
+            {
+              "speaker": "irem",
+              "tr": "Merhaba! Benim adım İrem."
+            },
+            {
+              "speaker": "burak",
+              "tr": "Memnun oldum, İrem."
+            },
+            {
+              "speaker": "irem",
+              "tr": "Ben de memnun oldum."
+            },
+            {
+              "speaker": "burak",
+              "tr": "Bu çay. Buyur!"
+            },
+            {
+              "speaker": "irem",
+              "tr": "Teşekkürler!"
+            }
+          ]
         },
         {
           "title": {
-            "tr": "Tanışalım"
+            "tr": "Bu benim arkadaşım"
           },
-          "audioFile": "media/a1-u01-l01-t2.mp3",
-          "image": "media/a1-u01-l01-t2.jpg"
+          "audioFile": "media/a1-u01-l01-n2.mp3",
+          "script": [
+            {
+              "speaker": "burak",
+              "tr": "Elif, bu İrem."
+            },
+            {
+              "speaker": "elif",
+              "tr": "Merhaba İrem! Hoş geldin."
+            },
+            {
+              "speaker": "irem",
+              "tr": "Hoş bulduk. Memnun oldum."
+            },
+            {
+              "speaker": "elif",
+              "tr": "Ben de memnun oldum."
+            },
+            {
+              "speaker": "irem",
+              "tr": "Aa! Bu kedi mi?"
+            },
+            {
+              "speaker": "elif",
+              "tr": "Evet, bu bir kedi. Onun adı Pamuk."
+            },
+            {
+              "speaker": "irem",
+              "tr": "Pamuk çok tatlı!"
+            },
+            {
+              "speaker": "burak",
+              "tr": "Ve çok tembel!"
+            }
+          ]
         },
         {
           "title": {
-            "tr": "Alfabe öğreniyorum"
+            "tr": "Harfler"
           },
-          "audioFile": "media/a1-u01-l01-t3.mp3",
-          "image": "media/a1-u01-l01-t3.jpg"
+          "audioFile": "media/a1-u01-l01-n3.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Türk alfabesi. A. Be. Ce. Çe. De. E. Fe. Ge. Yumuşak ge. He. I. İ. Je. Ke. Le. Me. Ne. O. Ö. Pe. Re. Se. Şe. Te. U. Ü. Ve. Ye. Ze. Yirmi dokuz harf. Şimdi sıra sende!"
+            }
+          ],
+          "rate": 0.8
         }
       ],
       "tutorNote": {
-        "en": "Play the track and show the picture. Then talk about it together with the words from this lesson."
+        "en": "Play each track. Pause and let the student repeat, then talk about it with the words from this lesson."
       },
       "selfStudyNote": {
-        "en": "Listen as many times as you like. Look at the picture while you listen."
-      }
+        "en": "Listen as many times as you like. Then repeat each sentence aloud."
+      },
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -759,5 +824,6 @@
       "fileName": "a1-u01-l01-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

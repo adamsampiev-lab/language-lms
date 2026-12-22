@@ -4,8 +4,8 @@
   "unit": 6,
   "lesson": 2,
   "title": {
-    "tr": "Sempozyum günleri",
-    "en": "Symposium days"
+    "tr": "Kürsüde ilk söz",
+    "en": "First words at the lectern"
   },
   "grammarFocus": [
     "ceremonial speech: sayın, değerli, … -mAktAn onur duyarım",
@@ -438,17 +438,81 @@
       "items": [
         {
           "title": {
-            "tr": "VI. Dünya Dili Türkçe Sempozyumu açılış konuşması"
+            "tr": "Açılış konuşması"
           },
-          "audioFile": "media/c1-u06-l02-t1.mp3"
+          "audioFile": "media/c1-u06-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "zeynep",
+              "tr": "Sayın konuklar, değerli komşularım. Bu kürsüde bulunmaktan onur duyuyorum, biraz da korkuyorum; çünkü ben konuşmacı değil hemşireyim. Üç yıl önce bu buluşma altı kişilik bir masada tasarlanmıştı. Bugün salonda iki yüzü aşkın kişi görüyorum. Emeği geçen herkese, sandalye taşıyandan afiş asana kadar, içtenlikle teşekkür ederim. İki gün boyunca mahallelerin hafızasını, yalnızlığı ve dayanışmayı konuşacağız. Dileğim, buradan yalnızca notlarla değil, yeni bir komşuyla ayrılmanızdır. Hepinize verimli oturumlar diliyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "An opening speech at a Turkish symposium. No transcript is available. This is a real event; do not add names in our own materials. Before listening, ask what the student expects from an opening speech. After listening, ask them to identify formulas of address, thanks and wishes."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to an opening speech. Note the address formulas, two thanks and one wish. Rewrite two sentences into a short speech of your own."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Konuşmacının mesleği ne?",
+            "en": "What is the speaker's job?"
+          },
+          "options": [
+            "Hemşire",
+            "Profesör",
+            "Belediye başkanı"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Buluşma ilk nerede tasarlandı?",
+            "en": "Where was the meeting first planned?"
+          },
+          "options": [
+            "İnternette",
+            "Altı kişilik bir masada",
+            "Bir üniversitede"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Salonda kaç kişi var?",
+            "en": "How many people are present?"
+          },
+          "options": [
+            "Bin",
+            "Yirmiden az",
+            "İki yüzü aşkın"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Konuşmacı katılımcıların yeni komşular edinmesini diliyor.",
+            "en": "She hopes people leave with a new neighbour."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -529,5 +593,6 @@
       "fileName": "c1-u06-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

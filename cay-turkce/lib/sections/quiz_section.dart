@@ -14,6 +14,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../data/voice.dart';
 import '../config/app_config.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
@@ -259,8 +260,8 @@ class _QuizItemState extends State<_QuizItem> with LiveSync<_QuizItem> {
   Widget _dictation(BuildContext context, Map item, String target) {
     final l = AppLocalizations.of(context);
     final answered = widget.answer != null;
-    final audio = (item['audioUrl'] ?? item['audioFile'] ?? '') as String;
     final word = item['answer'] as String;
+    final audio = context.watch<VoiceClips>().line('narrator', word, uploaded: item['audioUrl'] ?? item['audioFile']);
     void submit() {
       if (answered || _typed.text.trim().isEmpty) return;
       cancelLiveTyping();

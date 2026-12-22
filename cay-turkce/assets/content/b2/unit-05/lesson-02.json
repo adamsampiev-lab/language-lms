@@ -514,17 +514,81 @@
       "items": [
         {
           "title": {
-            "tr": "Çalışkan Karadeniz kadınları"
+            "tr": "Vardiya ve ev"
           },
-          "audioFile": "media/b2-u05-l02-t1.mp3"
+          "audioFile": "media/b2-u05-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Hemşire Derya gece vardiyasında çalışıyor. Eşi Kerem iki yıldır evde çocuklara bakıyor. Kerem, yakında işe döneceği için kızını kreşe alıştırmaya çalışıyor. Derya'ya göre insanlar onlara hâlâ tuhaf sorular soruyor: 'Yemeği kim yapıyor?' Kerem gülüyor: 'Evde kim varsa o.' İkisi de zor olanın iş değil, herkese açıklama yapmak olduğunu söylüyor."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A text about the hard-working women of the Black Sea region. No transcript is available. Use the book-style checklist: personality of Black Sea people, sports, main cities, physical features of the women, mines, crops, fish, reasons for migration. The student ticks the topics mentioned."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a text about women in the Black Sea region. Note which crops are mentioned and why many men left the region."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Derya ne iş yapıyor?",
+            "en": "What is Derya's job?"
+          },
+          "options": [
+            "Öğretmen",
+            "Polis",
+            "Hemşire"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Evde çocuklara kim bakıyor?",
+            "en": "Who looks after the children?"
+          },
+          "options": [
+            "Kerem",
+            "Derya",
+            "Anneanne"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kerem kızını neye alıştırıyor?",
+            "en": "What is Kerem getting his daughter used to?"
+          },
+          "options": [
+            "Yeni eve",
+            "Kreşe",
+            "Okul servisine"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Onlara göre en zor şey yemek yapmak.",
+            "en": "For them cooking is the hardest thing."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -605,5 +669,6 @@
       "fileName": "b2-u05-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

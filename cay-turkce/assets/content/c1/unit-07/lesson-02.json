@@ -4,8 +4,8 @@
   "unit": 7,
   "lesson": 2,
   "title": {
-    "tr": "Sayılar ne söyler?",
-    "en": "What do numbers say?"
+    "tr": "Rakamlarla burs",
+    "en": "A scholarship in numbers"
   },
   "grammarFocus": [
     "describing trends and policy: oranında, … bakımından, … nedeniyle",
@@ -430,17 +430,81 @@
       "items": [
         {
           "title": {
-            "tr": "Türkiye Bursları"
+            "tr": "Burs programı tanıtımı"
           },
-          "audioFile": "media/c1-u07-l02-t1.mp3"
+          "audioFile": "media/c1-u07-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Semt vakfımızın burs programına bu yıl başvuru sayısı geçen yıla oranla yüzde kırk arttı. Artışın başlıca nedeni, kira giderlerindeki yükseliş olarak görülüyor. Kırk burs için yüz altmış öğrenci başvurdu; yani her dört adaydan yalnızca biri destek alabilecek. Seçimde not ortalaması bakımından en yüksek olanlar değil, ihtiyaç durumu öncelikli olanlar belirleniyor. Burs sekiz ay süreyle ödenecek ve geri istenmeyecek. Vakıf, bağışçı sayısı artırılabildiği takdirde kontenjanı gelecek yıl elliye çıkarmayı hedefliyor. Aylık küçük bir katkının bile fark yarattığı vurgulanıyor."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A recording about a scholarship programme and international students. No transcript is available. Before listening, ask about the student's own plans for study abroad. After listening, ask for the key figures and the requirements. This relates to a real programme: our own materials do not name it."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a recording about a scholarship programme. Note two figures, two requirements and one benefit. Write them in sentences with trend and reason expressions."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Başvuru sayısı ne kadar arttı?",
+            "en": "By how much did applications rise?"
+          },
+          "options": [
+            "Yüzde dört",
+            "Yüzde kırk",
+            "Dört kat"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kaç burs var?",
+            "en": "How many grants are there?"
+          },
+          "options": [
+            "Elli",
+            "Yüz altmış",
+            "Kırk"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Seçimde öncelik ne?",
+            "en": "What has priority in selection?"
+          },
+          "options": [
+            "İhtiyaç durumu",
+            "Not ortalaması",
+            "Yaş"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Burs geri ödenecek.",
+            "en": "The grant must be repaid."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -521,5 +585,6 @@
       "fileName": "c1-u07-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

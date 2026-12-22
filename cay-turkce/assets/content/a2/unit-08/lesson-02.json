@@ -540,17 +540,24 @@
       "items": [
         {
           "title": {
-            "tr": "Bir başarı hikâyesi"
+            "tr": "Fırıncı kadın"
           },
-          "audioFile": "media/a2-u08-l02-t1.mp3"
+          "audioFile": "media/a2-u08-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Gül Aksoy bin dokuz yüz seksen beşte Sivas'ta doğdu. Üniversitede muhasebe okudu ve sekiz yıl bir şirkette çalıştı. Ama ekmek yapmayı hep çok seven biriydi. Otuz beş yaşında işinden ayrıldı ve küçük bir fırın açtı. İlk ay çok az müşteri geldi. Vazgeçmedi. Bugün fırınında altı kişi çalışıyor."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A famous football goalkeeper and coach tells his own life story. Ask the student to note the years and what happened in each."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and note the years. Then answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -562,51 +569,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Konuşan kişi hangi yıl doğdu?",
-            "en": "In what year was the speaker born?"
+            "tr": "Gül Hanım nerede doğdu?",
+            "en": "Where was Gül born?"
           },
           "options": [
-            "1952",
-            "1972",
-            "1987"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Takımda kaç yıl kalecilik yaptı?",
-            "en": "For how many years was he the team's goalkeeper?"
-          },
-          "options": [
-            "Beş",
-            "On beş",
-            "Otuz dört"
+            "Adana'da",
+            "Sivas'ta",
+            "Bursa'da"
           ],
           "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Türkiye 2002 Dünya Şampiyonası'nda kaçıncı oldu?",
-            "en": "What place did Türkiye get in the 2002 World Cup?"
+            "tr": "Üniversitede ne okudu?",
+            "en": "What did she study?"
           },
           "options": [
-            "Birinci",
-            "İkinci",
-            "Üçüncü"
+            "Hukuk",
+            "Aşçılık",
+            "Muhasebe"
           ],
           "answer": 2
         },
         {
+          "kind": "mcq",
+          "question": {
+            "tr": "Fırınında kaç kişi çalışıyor?",
+            "en": "How many people work at her bakery?"
+          },
+          "options": [
+            "Altı",
+            "On",
+            "Üç"
+          ],
+          "answer": 0
+        },
+        {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Futbola başlamadan önce bir süre öğretmenlik yaptı.",
-            "en": "He worked as a teacher for a while."
+            "tr": "İlk ay çok müşteri geldi.",
+            "en": "Lots of customers came in the first month."
           },
-          "answer": true
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -793,5 +801,6 @@
       "fileName": "a2-u08-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

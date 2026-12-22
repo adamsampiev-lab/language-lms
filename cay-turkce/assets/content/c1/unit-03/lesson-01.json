@@ -4,15 +4,15 @@
   "unit": 3,
   "lesson": 1,
   "title": {
-    "tr": "Sözlerin gizemi",
-    "en": "The mystery of sayings"
+    "tr": "Kısa söz, uzun iz",
+    "en": "Short words, long traces"
   },
   "grammarFocus": [
     "proverbs and idioms in discourse",
     "conditional / generic structures: -sA … -DIr, -(y)An … -DIr"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 2,
+  "starterRevision": 10,
   "sections": [
     {
       "type": "warmup",
@@ -482,17 +482,81 @@
       "items": [
         {
           "title": {
-            "tr": "Dilin tadı"
+            "tr": "Babaannenin deyimleri"
           },
-          "audioFile": "media/c1-u03-l01-t1.mp3"
+          "audioFile": "media/c1-u03-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "burak",
+              "tr": "Babaannem düz cümle kurmazdı. Geç kalana 'Ağaç oldun mu beklerken?' değil, 'Ayağını sürüyen yola geç çıkar' derdi. Çocukken sinirlenirdim, çünkü her sözünü çözmek gerekirdi. Bir gün arkadaşıma kızıp kapıyı çarptım. Arkamdan yalnızca 'Öfkeyle kalkan zararla oturur' dedi. O akşam barışmak için arkadaşımın evine giden ben oldum. Şimdi fark ediyorum ki uzun bir nasihati dinlemezdim, ama o kısacık söz aklımda kaldı. Atasözü, insana yanlışını yüzüne vurmadan söylemenin yolu galiba."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about the 'taste' of language, with sayings and phrases. No transcript is available. Before listening, ask for the student's favourite phrase in any language. After listening, compare idioms in the student's language with Turkish ones."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about the taste of language. Note three sayings or phrases and explain them in Turkish with 'bu söz … demektir'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Babaanne nasıl konuşurdu?",
+            "en": "How did the grandmother speak?"
+          },
+          "options": [
+            "Çok uzun cümlelerle",
+            "Hiç konuşmazdı",
+            "Deyim ve atasözleriyle"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Konuşan kişi ne yapıp çıktı?",
+            "en": "What did the speaker do on leaving?"
+          },
+          "options": [
+            "Kapıyı çarptı.",
+            "Ağladı.",
+            "Güldü."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "O akşam ne oldu?",
+            "en": "What happened that evening?"
+          },
+          "options": [
+            "Babaannesi kızdı.",
+            "Barışmaya gitti.",
+            "Arkadaşı taşındı."
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Ona göre uzun nasihat daha etkilidir.",
+            "en": "He thinks long advice works better."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

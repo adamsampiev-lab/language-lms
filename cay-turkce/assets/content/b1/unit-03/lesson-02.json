@@ -586,17 +586,24 @@
       "items": [
         {
           "title": {
-            "tr": "Okul öncesi eğitim"
+            "tr": "Veli toplantısı"
           },
-          "audioFile": "media/b1-u03-l02-t1.mp3"
+          "audioFile": "media/b1-u03-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Sevgili veliler, okulumuza hoş geldiniz. Dersler dokuzda başlar, üçte biter. Çocuğunuz hasta olursa lütfen sabah sekize kadar haber verin. Hava güzelse öğle arasını bahçede geçireceğiz. Yağmur yağarsa kütüphanede resim yapacağız. İlk hafta ağlayan çocuklar olabilir. Endişelenmeyin, sabırlı olursak herkes alışacaktır."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A short talk about why pre-school education matters. Before listening, ask the student to guess two benefits. After listening, compare the numbers with the student's country."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about pre-school education and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -608,51 +615,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Okul öncesi eğitimde çocuklar ne öğrenir?",
-            "en": "What do children learn in pre-school education?"
+            "tr": "Dersler kaçta biter?",
+            "en": "When do lessons end?"
           },
           "options": [
-            "Paylaşmayı ve birlikte çalışmayı",
-            "Araba sürmeyi",
-            "Yabancı dil sınavını"
+            "Dörtte",
+            "İkide",
+            "Üçte"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Çocuk hastaysa ne yapmalı?",
+            "en": "What if a child is ill?"
+          },
+          "options": [
+            "Sekize kadar haber vermeli.",
+            "Mektup yazmalı.",
+            "Okula getirmeli."
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Üç yaşına kadar bir çocuğun beyni bir yetişkinden kaç kat fazla çalışır?",
-            "en": "Up to age three, how many times more does a child's brain work than an adult's?"
+            "tr": "Yağmur yağarsa ne yapacaklar?",
+            "en": "What will they do if it rains?"
           },
           "options": [
-            "2,5 kat",
-            "10 kat",
-            "Yarısı kadar"
+            "Eve dönecekler.",
+            "Kütüphanede resim yapacaklar.",
+            "Bahçede oynayacaklar."
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Okul öncesi eğitim alan çocuklar okumayı daha hızlı öğrenir.",
-            "en": "Children who have pre-school education learn to read faster."
+            "tr": "İlk hafta ağlamak yasak.",
+            "en": "Crying is forbidden in the first week."
           },
-          "answer": true
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Konuşmacıya göre eğitim kimlerden oluşan bir platformdur?",
-            "en": "According to the speaker, education is a platform made of whom?"
-          },
-          "options": [
-            "Öğrenci, öğretmen ve veli",
-            "Sadece öğretmen",
-            "Sadece aile"
-          ],
-          "answer": 0
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -733,5 +741,6 @@
       "fileName": "b1-u03-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

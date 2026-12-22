@@ -581,17 +581,105 @@
       "items": [
         {
           "title": {
-            "tr": "Emlakçıda"
+            "tr": "Kiralık daire"
           },
-          "audioFile": "media/b1-u04-l02-t1.mp3"
+          "audioFile": "media/b1-u04-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "emre",
+              "tr": "Daire ikinci katta, iki oda bir salon. Balkonu güneye bakıyor."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Kirası ne kadar?"
+            },
+            {
+              "speaker": "emre",
+              "tr": "On sekiz bin lira. Bir kira da depozito ödemelisiniz."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Eşyalı mı?"
+            },
+            {
+              "speaker": "emre",
+              "tr": "Mutfakta buzdolabı ve ocak var. Yatağı siz almalısınız."
+            },
+            {
+              "speaker": "sofia",
+              "tr": "Kedi getirebilir miyim?"
+            },
+            {
+              "speaker": "emre",
+              "tr": "Ev sahibi izin veriyor, ama koltuklara dikkat etmelisiniz."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A conversation at an estate agent's. No transcript is available. Before listening, the student lists five features of the home the customers might want. While listening, they tick the features they hear and note the price if they catch it."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a conversation at an estate agent's. Note three features of the home the customers want and whether they like what they see."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Daire kaçıncı katta?",
+            "en": "Which floor is the flat on?"
+          },
+          "options": [
+            "İkinci",
+            "Beşinci",
+            "Giriş"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Balkon nereye bakıyor?",
+            "en": "Which way does the balcony face?"
+          },
+          "options": [
+            "Kuzeye",
+            "Güneye",
+            "Denize"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Yatak eve dahil.",
+            "en": "A bed comes with the flat."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ev sahibi neye izin veriyor?",
+            "en": "What does the landlord allow?"
+          },
+          "options": [
+            "Kediye",
+            "Partiye",
+            "Boyaya"
+          ],
+          "answer": 0
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -762,5 +850,6 @@
       "fileName": "b1-u04-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

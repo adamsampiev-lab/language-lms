@@ -4,8 +4,8 @@
   "unit": 1,
   "lesson": 2,
   "title": {
-    "tr": "Zirvedekilerden öğütler",
-    "en": "Advice from the top"
+    "tr": "Ustalardan öğütler",
+    "en": "Advice from old hands"
   },
   "grammarFocus": [
     "-(y)AnA kadar / -(y)IncAyA kadar: until",
@@ -530,17 +530,28 @@
       "items": [
         {
           "title": {
-            "tr": "Zirvedekilerden altın öğütler"
+            "tr": "Fırından çıkan dersler"
           },
-          "audioFile": "media/b2-u01-l02-t1.mp3"
+          "audioFile": "media/b2-u01-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Kırk yıllık fırıncı Hasan Usta'ya gençler için öğüdünü sorduk."
+            },
+            {
+              "speaker": "emre",
+              "tr": "Hamur kabarıncaya kadar bekleyeceksin, acele edersen ekmek taş gibi olur. İş de böyle. Bir şeyi öğrenene kadar sormaktan utanma. Müşteriye yalan söyleme; bayat ekmeğe taze deme. Son olarak, durmaksızın çalışma. Ben yıllarca tatil yapmadım, pişman olduğum tek şey budur."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Three well-known Turkish businesspeople give advice to young people. Ask the student which piece of advice they agree with most and to compare it with the advice in the Nar Postası reading."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to three successful businesspeople giving advice and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -552,51 +563,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Birinci konuşmacı gençlere önce ne yapmalarını öneriyor?",
-            "en": "What does the first speaker recommend young people do first?"
+            "tr": "Hasan Usta kaç yıldır fırıncı?",
+            "en": "How long has he been a baker?"
           },
           "options": [
-            "Aynada kendilerine bakıp kendilerini tanımaya çalışmalarını",
-            "Hemen şirket kurmalarını",
-            "Yurt dışına gitmelerini"
+            "On",
+            "Kırk",
+            "Altmış"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Birinci konuşmacıya göre hatalar konusunda nasıl olmalıyız?",
-            "en": "According to the first speaker, how should we be about our mistakes?"
+            "tr": "Acele edersen ne olur?",
+            "en": "What happens if you rush?"
           },
           "options": [
-            "Gerçekçi olmalı, ne kendimizi ne başkalarını hep suçlamalıyız",
-            "Hep başkalarını suçlamalıyız",
-            "Hiç düşünmemeliyiz"
+            "Fırın bozulur.",
+            "Müşteri gelmez.",
+            "Ekmek taş gibi olur."
           ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "İkinci konuşmacıya göre yeni şirketlerin çoğu neden iflas ediyor?",
-            "en": "According to the second speaker, why do most new companies go bankrupt?"
-          },
-          "options": [
-            "Nakit akışını düzenleyemedikleri için",
-            "Çalışanları olmadığı için",
-            "Reklam yapmadıkları için"
-          ],
-          "answer": 0
+          "answer": 2
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Üçüncü konuşmacıya göre bir günden bir güne zengin olunmaz.",
-            "en": "According to the third speaker, you don't get rich overnight."
+            "tr": "Sormaktan utanmamak gerektiğini söylüyor.",
+            "en": "He says not to be ashamed to ask."
           },
           "answer": true
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Neye pişman?",
+            "en": "What does he regret?"
+          },
+          "options": [
+            "Çok sormasına",
+            "Tatil yapmamasına",
+            "Fırın açmasına"
+          ],
+          "answer": 1
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -677,5 +689,6 @@
       "fileName": "b2-u01-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

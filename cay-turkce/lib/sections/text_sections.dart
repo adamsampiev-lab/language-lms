@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../data/voice.dart';
 import '../config/app_config.dart';
 import '../l10n/app_localizations.dart';
 import '../models/content.dart';
@@ -13,7 +14,7 @@ import '../theme/app_theme.dart';
 import '../utils/localized.dart';
 import '../widgets/letter_text_field.dart';
 import '../widgets/live_sync.dart';
-import 'basic_sections.dart' show AudioPlayerTile, isUsableUrl, smartImage;
+import 'basic_sections.dart' show AudioPlayerTile, PlayButton, isUsableUrl, smartImage;
 import 'quiz_section.dart';
 
 /// Word list used under reading texts and writing tasks.
@@ -78,7 +79,10 @@ class _ReadingSectionState extends State<ReadingSection> with LiveSync<ReadingSe
         ClipRRect(borderRadius: BorderRadius.circular(12), child: smartImage(d['imageUrl'] as String, height: 260, fit: BoxFit.cover)),
         const SizedBox(height: 14),
       ],
-      if (isUsableUrl(d['audioUrl'] as String?)) ...[AudioPlayerTile(url: d['audioUrl'] as String), const SizedBox(height: 10)],
+      if (context.watch<VoiceClips>().line('narrator', '${d['text'] ?? ''}', uploaded: d['audioUrl']) case final url when isUsableUrl(url)) ...[
+        AudioPlayerTile(url: url),
+        const SizedBox(height: 10),
+      ],
       Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(color: c.surface2, borderRadius: BorderRadius.circular(12)),
@@ -140,6 +144,7 @@ class _SpeakingSectionState extends State<SpeakingSection> with LiveSync<Speakin
     final target = cfg.targetLanguageCode;
     final d = widget.section.data;
     final turns = widget.section.list('turns');
+    final voice = context.watch<VoiceClips>();
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text(tx(d['task'], uiLang), style: const TextStyle(fontSize: 16, height: 1.5)),
@@ -162,6 +167,8 @@ class _SpeakingSectionState extends State<SpeakingSection> with LiveSync<Speakin
               child: Text(tx(turns[i][target], target), style: const TextStyle(fontSize: 17)),
             ),
           ),
+          if (voice.line('${turns[i]['speaker'] ?? 'narrator'}', tx(turns[i][target], target)) case final url when url.isNotEmpty)
+            PlayButton(url: url, id: 'turn$i'),
         ]),
         Padding(
           padding: const EdgeInsetsDirectional.only(start: 42, top: 8, bottom: 16),

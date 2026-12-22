@@ -4,8 +4,8 @@
   "unit": 4,
   "lesson": 3,
   "title": {
-    "tr": "Modern hayat ve canlılar âlemi",
-    "en": "Modern life and the living world"
+    "tr": "Karanlığa da yer açmak",
+    "en": "Making room for the dark"
   },
   "grammarFocus": [
     "formal obligation and recommendation: -mAlIdIr, -mAsI gerekmektedir, -mAsI şarttır",
@@ -461,17 +461,81 @@
       "items": [
         {
           "title": {
-            "tr": "İsim bulma sanatı"
+            "tr": "Işık kirliliği üzerine"
           },
-          "audioFile": "media/c1-u04-l03-t1.mp3"
+          "audioFile": "media/c1-u04-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Geceleri şehirlerin aşırı aydınlatılması yalnızca yıldızları görmemizi engellemekle kalmıyor. Göç eden kuşların yönünü şaşırdığı, deniz kaplumbağası yavrularının denize değil ışıklara yürüdüğü, ağaçların ise mevsimi yanlış algıladığı bilinmektedir. İnsan uykusu da bundan payını alıyor. Çözüm aslında zor değildir: Lambalar yalnızca yere bakmalı, gereksiz tabelalar gece yarısından sonra söndürülmeli, sarı ışık tercih edilmelidir. Belediyelerin bu konuda kural koyması gerekmektedir. Karanlık bir kusur değil, korunması şart olan bir kaynaktır. Aksi takdirde çocuklarımız Samanyolu'nu yalnızca ekranda görecek."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about the art of naming (naming things, people or products). No transcript is available. Before listening, ask how the student chose a name for a pet, a child or a business. After listening, ask what makes a name good."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk on naming. Note two criteria for a good name and one example. Use '… -mAlIdIr' to write advice for choosing a name."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kaplumbağa yavruları nereye yürüyor?",
+            "en": "Where do turtle hatchlings walk?"
+          },
+          "options": [
+            "Ormana",
+            "Kayalara",
+            "Işıklara"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Hangi ışık tercih edilmeli?",
+            "en": "Which light is preferable?"
+          },
+          "options": [
+            "Sarı",
+            "Mavi",
+            "Beyaz"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Tabelalar ne zaman söndürülmeli?",
+            "en": "When should signs go off?"
+          },
+          "options": [
+            "Akşam altıda",
+            "Gece yarısından sonra",
+            "Öğlen"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Konuşmacıya göre çözüm imkânsız.",
+            "en": "The speaker says there is no solution."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -552,5 +616,6 @@
       "fileName": "c1-u04-l03-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

@@ -3217,6 +3217,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Admin'**
   String get roleAdmin;
+
+  /// No description provided for @showText.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the text'**
+  String get showText;
+
+  /// No description provided for @hideText.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the text'**
+  String get hideText;
 }
 
 class _AppLocalizationsDelegate

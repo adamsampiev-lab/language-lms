@@ -4,8 +4,8 @@
   "unit": 3,
   "lesson": 3,
   "title": {
-    "tr": "Hayalden mecaza",
-    "en": "From imagination to metaphor"
+    "tr": "Kutudaki mektuplar",
+    "en": "Letters in a box"
   },
   "grammarFocus": [
     "figurative comparison: -cAsInA, -mIşçAsInA, sanki … gibi",
@@ -477,17 +477,81 @@
       "items": [
         {
           "title": {
-            "tr": "Aşk mektupları"
+            "tr": "Gönderilmemiş mektuplar"
           },
-          "audioFile": "media/c1-u03-l03-t1.mp3"
+          "audioFile": "media/c1-u03-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "irem",
+              "tr": "Teyzemin ölümünden sonra dolabından bir ayakkabı kutusu çıktı. İçinde hiç gönderilmemiş mektuplar vardı; hepsi aynı kişiye yazılmıştı. Birinde şöyle diyordu: 'Sen gittin, ben sanki evin kapısı gibi kaldım; herkes geçiyor, kimse kalmıyor.' Bir başkasında vapurları sayarmışçasına her akşam iskeleye indiğini anlatıyordu. Okumaya hakkım var mıydı, bilmiyorum. Annem yakmamızı istedi. Ben kıyamadım. Kutuyu bağlayıp yerine koydum. O sessiz kadının içinde meğer bir şair yaşıyormuş."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A reading or talk about love letters. No transcript is available. Before listening, ask whether the student has ever written or received a love letter. Note the emotional vocabulary and any metaphors. This may involve real writers: do not add names in our own materials."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a piece on love letters. Note three metaphors or similes. Write two of your own in Turkish with 'sanki … gibi' and '-cAsInA'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Mektuplar neyin içindeydi?",
+            "en": "What were the letters in?"
+          },
+          "options": [
+            "Çanta",
+            "Ayakkabı kutusu",
+            "Sandık"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Her akşam nereye iniyormuş?",
+            "en": "Where did she go every evening?"
+          },
+          "options": [
+            "Parka",
+            "Çarşıya",
+            "İskeleye"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Annesi ne istedi?",
+            "en": "What did the mother want?"
+          },
+          "options": [
+            "Yakılmasını",
+            "Yayımlanmasını",
+            "Gönderilmesini"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Konuşan kişi mektupları yaktı.",
+            "en": "The speaker burnt the letters."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -568,5 +632,6 @@
       "fileName": "c1-u03-l03-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

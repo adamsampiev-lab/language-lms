@@ -1023,5 +1023,7 @@
   "decline": "Decline",
   "studentsTutor": "Tutor",
   "noTutor": "none",
-  "roleAdmin": "Admin"
+  "roleAdmin": "Admin",
+  "showText": "Show the text",
+  "hideText": "Hide the text"
 }

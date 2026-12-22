@@ -559,17 +559,24 @@
       "items": [
         {
           "title": {
-            "tr": "Tatlı ikramı"
+            "tr": "Sütlaç tarifi"
           },
-          "audioFile": "media/a2-u04-l03-t1.mp3"
+          "audioFile": "media/a2-u04-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "irem",
+              "tr": "Bugün sütlaç yapıyoruz. Yarım su bardağı pirinci yıkayın ve suda pişirin. Sonra bir litre süt ekleyin. Kaynayınca bir su bardağı şeker koyun. Karıştırmayı unutmayın. En sonunda kâselere paylaştırın ve soğutun. Üstüne tarçın serpin. Afiyet olsun!"
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A hotel owner announces a dessert evening. Ask the student to list the desserts they hear."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and note the names of the desserts. Then answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -581,51 +588,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Bu gece hangi tatlılar ikram edilecek?",
-            "en": "Which desserts will be offered tonight?"
+            "tr": "Önce ne yapıyoruz?",
+            "en": "What do we do first?"
           },
           "options": [
-            "Sütlü tatlılar",
-            "Baklava",
-            "Dondurma"
+            "Tarçın koyuyoruz.",
+            "Pirinci pişiriyoruz.",
+            "Sütü soğutuyoruz."
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Tariflerin yeri neresi?",
-            "en": "Where are the recipes?"
+            "tr": "Ne kadar süt gerekiyor?",
+            "en": "How much milk is needed?"
           },
           "options": [
-            "Tatlıların yanındaki küçük masada",
-            "Odalarda",
-            "Resepsiyonda"
+            "İki litre",
+            "Yarım litre",
+            "Bir litre"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Üstüne ne serpiyoruz?",
+            "en": "What do we sprinkle on top?"
+          },
+          "options": [
+            "Tarçın",
+            "Fıstık",
+            "Ceviz"
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Yarın aşure ve lokum ikram edilecek.",
-            "en": "Tomorrow aşure and Turkish delight will be offered."
+            "tr": "Bu tarifte şeker yok.",
+            "en": "There is no sugar in this recipe."
           },
-          "answer": true
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Misafir çift tarifleri ne yapacak?",
-            "en": "What will the guest couple do with the recipes?"
-          },
-          "options": [
-            "Evde birlikte yapacaklar.",
-            "Arkadaşlarına verecekler.",
-            "Atacaklar."
-          ],
-          "answer": 0
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -859,5 +867,6 @@
       "fileName": "a2-u04-l03-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

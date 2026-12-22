@@ -559,17 +559,93 @@
       "items": [
         {
           "title": {
-            "tr": "Üniversiteli gençlerin sorunları"
+            "tr": "Gençler ne istiyor?"
           },
-          "audioFile": "media/b2-u03-l02-t1.mp3"
+          "audioFile": "media/b2-u03-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Üniversite öğrencilerine en çok neyin sıkıntı verdiğini sorduk."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Ailem sürekli mezun olunca ne yapacağımı soruyor. Bilmiyorum."
+            },
+            {
+              "speaker": "irem",
+              "tr": "Ev sahibi kirayı artırıp artırmayacağını bile söylemiyor. Geleceğimi planlayamıyorum."
+            },
+            {
+              "speaker": "burak",
+              "tr": "Annem arayıp yemek yiyip yemediğimi soruyor. Bundan şikâyetçi değilim, ama derste telefonum çalmasın istiyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about the problems of university students. No transcript is available. Use the book-style checklist: unhealthy eating, shyness, lack of housing, transport, social life, heavy workload, dirty air, crowded classes, quality of teaching, grade anxiety, employment, expensive food. The student ticks the problems mentioned."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about university students' problems. Note at least four problems mentioned and one solution."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Tom'un ailesi ne soruyor?",
+            "en": "What does Tom's family ask?"
+          },
+          "options": [
+            "Mezun olunca ne yapacağını",
+            "Ne zaman evleneceğini",
+            "Nerede yaşadığını"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "İrem'nin derdi ne?",
+            "en": "What is İrem's worry?"
+          },
+          "options": [
+            "Yalnızlık",
+            "Kira",
+            "Sınavlar"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Burak'ın annesi ne soruyor?",
+            "en": "What does Burak's mother ask?"
+          },
+          "options": [
+            "Para isteyip istemediğini",
+            "Ders çalışıp çalışmadığını",
+            "Yemek yiyip yemediğini"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Burak annesinden çok şikâyetçi.",
+            "en": "Burak complains a lot about his mother."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -650,5 +726,6 @@
       "fileName": "b2-u03-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

@@ -564,23 +564,24 @@
       "items": [
         {
           "title": {
-            "tr": "Hoca'dan iki fıkra"
+            "tr": "Komşularım"
           },
-          "audioFile": "media/a2-u08-l01-t1.mp3"
-        },
-        {
-          "title": {
-            "tr": "Renkler ve kişilik"
-          },
-          "audioFile": "media/a2-u08-l01-t2.mp3"
+          "audioFile": "media/a2-u08-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "emre",
+              "tr": "Apartmanımızda ilginç insanlar var. Üst katta oturan Necla Hanım çok cömerttir, her hafta bize börek getirir. Karşı dairede yaşayan Selim Bey sessiz ve sabırlı biridir. Giriş kattaki çocuk ise çok meraklı. Kapıdan giren herkese 'Sen kimsin?' diye soruyor. Ben de her şeyi unutan komşuyum. Anahtarımı hep Selim Bey'e bırakıyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Track 1: two short Nasreddin Hoca stories. Track 2: a colour personality test. Ask the student which colour description fits them."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to both tracks and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -592,43 +593,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Birinci fıkrada adam Hoca'dan ne istiyor?",
-            "en": "In the first story, what does the man want from the Hoca?"
+            "tr": "Börek getiren kim?",
+            "en": "Who brings börek?"
           },
           "options": [
-            "Borcunu",
-            "Yorganını",
-            "Eşeğini"
+            "Necla Hanım",
+            "Selim Bey",
+            "Çocuk"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "İkinci fıkrada kavga edenler ne almış?",
-            "en": "In the second story, what did the people fighting take?"
+            "tr": "Selim Bey nasıl biri?",
+            "en": "What is Selim Bey like?"
           },
           "options": [
-            "Hoca'nın yorganını",
-            "Hoca'nın parasını",
-            "Hoca'nın kavuğunu"
+            "Gürültücü",
+            "Sessiz ve sabırlı",
+            "Meraklı"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Teste göre maviyi seven insanlar ne yapmayı sever?",
-            "en": "According to the test, what do people who like blue like to do?"
+            "tr": "Meraklı olan kim?",
+            "en": "Who is curious?"
           },
           "options": [
-            "Başkalarına yardım etmeyi",
-            "Yalnız yemek yemeyi",
-            "Erken kalkmayı"
+            "Emre",
+            "Necla Hanım",
+            "Giriş kattaki çocuk"
           ],
-          "answer": 0
+          "answer": 2
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Emre anahtarını Selim Bey'e bırakıyor.",
+            "en": "Emre leaves his key with Selim Bey."
+          },
+          "answer": true
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -812,5 +822,6 @@
       "fileName": "a2-u08-l01-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

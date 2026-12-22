@@ -624,17 +624,101 @@
       "items": [
         {
           "title": {
-            "tr": "Sınav sonucu belli oldu"
+            "tr": "Keşke daha erken kalksaydım"
           },
-          "audioFile": "media/b1-u03-l01-t1.mp3"
+          "audioFile": "media/b1-u03-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "burak",
+              "tr": "Ehliyet sınavını kaçırdım."
+            },
+            {
+              "speaker": "elif",
+              "tr": "Nasıl olur? Haftalardır çalışıyordun."
+            },
+            {
+              "speaker": "burak",
+              "tr": "Alarm çalmadı. Uyandığımda saat ondu. Keşke iki alarm kursaydım."
+            },
+            {
+              "speaker": "elif",
+              "tr": "Üzülme. Bir daha ne zaman girebilirsin?"
+            },
+            {
+              "speaker": "burak",
+              "tr": "Gelecek ayın on beşinde. Keşke hemen olsa."
+            },
+            {
+              "speaker": "elif",
+              "tr": "Bir ay daha çalışırsan daha rahat geçersin. O sabah seni ben ararım."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A family waits in front of the computer for a university exam result. No transcript is available. Before listening, teach 'gözünü ayırmamak' and 'sabahı zor etmek'. Ask: who is waiting, how do they feel, what is the result?"
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a family waiting for an exam result. Answer for yourself: Who is waiting? How do they feel? Is the news good or bad?"
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Burak hangi sınavı kaçırdı?",
+            "en": "Which exam did Burak miss?"
+          },
+          "options": [
+            "Üniversite",
+            "Ehliyet",
+            "Dil"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Neden kaçırdı?",
+            "en": "Why did he miss it?"
+          },
+          "options": [
+            "Otobüs gelmedi.",
+            "Hastaydı.",
+            "Alarm çalmadı."
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Tekrar ne zaman girebilir?",
+            "en": "When can he retake it?"
+          },
+          "options": [
+            "Gelecek ayın on beşinde",
+            "Seneye",
+            "Gelecek hafta"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Elif sınav sabahı Burak'ı arayacak.",
+            "en": "Elif will call him that morning."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -715,5 +799,6 @@
       "fileName": "b1-u03-l01-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

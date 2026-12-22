@@ -12,7 +12,7 @@
     "interview questions"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 2,
+  "starterRevision": 10,
   "sections": [
     {
       "type": "warmup",
@@ -600,23 +600,101 @@
       "items": [
         {
           "title": {
-            "tr": "Bir halk ozanının hayatı"
+            "tr": "Bir ebru ustasıyla söyleşi"
           },
-          "audioFile": "media/b1-u02-l01-t1.mp3"
-        },
-        {
-          "title": {
-            "tr": "Bir sanatçıyla sohbet"
-          },
-          "audioFile": "media/b1-u02-l01-t2.mp3"
+          "audioFile": "media/b1-u02-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "tom",
+              "tr": "Nermin Hanım, ebruya nasıl başladınız?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Komşum bir ustaydı. Onunla balkonda karşılaşır, selamlaşırdık. Bir gün beni atölyesine çağırdı."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Öğrenmek zor muydu?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "İlk yıl hiçbir lalem laleye benzemedi. Ustamla çok tartıştık ama hiç küsmedik."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Şimdi neler yapıyorsunuz?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Haftada iki gün ders veriyorum. Öğrencilerimle birbirimizden çok şey öğreniyoruz."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Track 1: the life of a famous folk poet and saz player. Track 2: an interview with a calligraphy master. No transcripts are available. Use the book-style task: before listening, write a list (birth place, family, first job, why famous, what they think about their art) and tick what the student hears."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to both tracks. For each person, note: where they were born, what their art is and one interesting fact. Then tell your tutor or say it aloud."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Nermin Hanım'ı atölyeye kim çağırdı?",
+            "en": "Who invited her to the workshop?"
+          },
+          "options": [
+            "Komşusu",
+            "Annesi",
+            "Öğretmeni"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "İlk yıl ne zordu?",
+            "en": "What was hard in the first year?"
+          },
+          "options": [
+            "Boya almak",
+            "Lale yapmak",
+            "Atölye bulmak"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Ustasıyla küstüler.",
+            "en": "She and her master stopped speaking."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Haftada kaç gün ders veriyor?",
+            "en": "How many days a week does she teach?"
+          },
+          "options": [
+            "İki",
+            "Beş",
+            "Bir"
+          ],
+          "answer": 0
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

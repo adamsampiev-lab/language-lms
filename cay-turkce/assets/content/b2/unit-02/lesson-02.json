@@ -570,17 +570,81 @@
       "items": [
         {
           "title": {
-            "tr": "Kan kardeşliği"
+            "tr": "Yıllar süren dostluk"
           },
-          "audioFile": "media/b2-u02-l02-t1.mp3"
+          "audioFile": "media/b2-u02-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "irem",
+              "tr": "Babaannemin Eleni adında bir arkadaşı varmış. İkisi aynı avluda büyümüşler. Eleni yirmi yaşında Atina'ya taşınmış. Her ay mektup yazarlarmış. Babaannem anlatırdı: Eleni bir gün mutlaka dönecekmiş. Elli yıl sonra gerçekten dönmüş. Kapıyı açtığı zaman babaannem onu sesinden tanımış. O akşam sabaha kadar gülmüşler. İyi dost eskimezmiş."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A conversation about the old tradition of blood brotherhood. No transcript is available. Use the book-style task: before listening, write these points on the board and ask the student to tick the ones mentioned: the meaning of the word, whether men and women can be blood siblings, the rules, whether it still exists today."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a conversation about 'kan kardeşliği' (blood brotherhood). Note what it means, one rule and whether people still do it today."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Eleni nereye taşınmış?",
+            "en": "Where did Eleni move?"
+          },
+          "options": [
+            "İzmir",
+            "Roma",
+            "Atina"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Nasıl haberleşirlermiş?",
+            "en": "How did they keep in touch?"
+          },
+          "options": [
+            "Mektupla",
+            "Telefonla",
+            "Haber almadan"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Babaanne onu nasıl tanımış?",
+            "en": "How did the grandmother recognise her?"
+          },
+          "options": [
+            "Fotoğraftan",
+            "Sesinden",
+            "Gözlerinden"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Eleni hiç dönmemiş.",
+            "en": "Eleni never came back."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -771,5 +835,6 @@
       "fileName": "b2-u02-l02-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

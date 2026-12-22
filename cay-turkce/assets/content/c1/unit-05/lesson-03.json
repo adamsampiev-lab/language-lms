@@ -4,8 +4,8 @@
   "unit": 5,
   "lesson": 3,
   "title": {
-    "tr": "Kilometre taşlarımız",
-    "en": "Our milestones"
+    "tr": "Taştaki isim",
+    "en": "A name in stone"
   },
   "grammarFocus": [
     "time clauses: -dIktAn sonra, -mAdAn önce, -IncAyA kadar, -dIğIndAn beri",
@@ -438,17 +438,81 @@
       "items": [
         {
           "title": {
-            "tr": "Sultan şairler"
+            "tr": "Çeşme başındaki yazı"
           },
-          "audioFile": "media/c1-u05-l03-t1.mp3"
+          "audioFile": "media/c1-u05-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Sokağımızın sonunda eski bir çeşme var. Yıllarca önünden geçtim, üstündeki yazıyı okumadan. Emekli tarih öğretmeni Nevin Hanım mahalleye taşındıktan sonra her şey değişti. Yazıyı çözünceye kadar iki hafta uğraştı. Meğer çeşmeyi bir sultan ya da paşa değil, dul bir kadın yaptırmış; yoldan geçen susuz kalmasın diye. O günden beri suyu akmadığı hâlde herkes ona başka bakıyor. Belediye onarmadan önce biz temizledik. Açılış gününde Nevin Hanım o kadının adını yüksek sesle okudu. Fatma Hatun. Belki üç yüz yıldır kimse söylememişti."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about sultan poets. No transcript is available. Before listening, ask whether the student knows any poems by rulers. This audio concerns real historical figures; our own text uses fictional characters in dialogues only."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about sultans who wrote poetry. Note two examples and when they lived. Retell with time clauses: '-dIktAn sonra', '-mAdAn önce', '-IncAyA kadar'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yazıyı kim çözdü?",
+            "en": "Who deciphered the inscription?"
+          },
+          "options": [
+            "Nevin Hanım",
+            "Murat Bey",
+            "Belediye başkanı"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Çeşmeyi kim yaptırmış?",
+            "en": "Who had the fountain built?"
+          },
+          "options": [
+            "Bir tüccar",
+            "Dul bir kadın",
+            "Bir sultan"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Çeşmenin suyu hâlâ akıyor.",
+            "en": "Water still runs from the fountain."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yazıyı çözmek ne kadar sürdü?",
+            "en": "How long did it take?"
+          },
+          "options": [
+            "İki hafta",
+            "İki yıl",
+            "İki gün"
+          ],
+          "answer": 0
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
@@ -529,5 +593,6 @@
       "fileName": "c1-u05-l03-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }

@@ -4,8 +4,8 @@
   "unit": 5,
   "lesson": 3,
   "title": {
-    "tr": "Yaşama sanatı",
-    "en": "The art of living"
+    "tr": "Yavaş yaşamak",
+    "en": "Living slowly"
   },
   "grammarFocus": [
     "reported necessity: -mAsI gerektiğini, -mAlI olduğunu söylemek",
@@ -512,17 +512,81 @@
       "items": [
         {
           "title": {
-            "tr": "Sanatların en büyüğü: Yaşama sanatı"
+            "tr": "Yavaşlama dersi"
           },
-          "audioFile": "media/b2-u05-l03-t1.mp3"
+          "audioFile": "media/b2-u05-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Geçen ay doktorum yavaşlamam gerektiğini söyledi. Güldüm, çay bahçesinde yavaşlanır mı? Kızım da her gün bir saat hiçbir şey yapmamam gerektiğini söyledi. Denedim. İlk gün on dakika dayanabildim. Şimdi öğleden sonra nar ağacının altında oturuyorum. Ağaçta üç çeşit kuş varmış, yirmi yılda fark etmemişim. Yaşamayı biraz da izlemek lazımmış."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk based on a researcher who collected life advice from hundreds of older people. No transcript is available. The book asks: what new title would you give the text, which piece of advice affected you most, do you agree with it? Ask the student to report each piece of advice with -mamız gerektiğini söylüyor."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about life advice from older people. Note three pieces of advice and report them: '… gerektiğini söylüyor'. Which one do you agree with most?"
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Doktor ne söyledi?",
+            "en": "What did the doctor say?"
+          },
+          "options": [
+            "Yavaşlaması gerektiğini",
+            "Emekli olması gerektiğini",
+            "Çay içmemesi gerektiğini"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "İlk gün ne kadar dayandı?",
+            "en": "How long did he last on the first day?"
+          },
+          "options": [
+            "Yarım gün",
+            "On dakika",
+            "Bir saat"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Nerede oturuyor?",
+            "en": "Where does he sit?"
+          },
+          "options": [
+            "Mutfakta",
+            "Sahilde",
+            "Nar ağacının altında"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Ağaçtaki kuşları yeni fark etti.",
+            "en": "He has only just noticed the birds."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
@@ -693,5 +757,6 @@
       "fileName": "b2-u05-l03-reading.pdf",
       "starter": true
     }
-  ]
+  ],
+  "starterRevision": 10
 }
