@@ -216,6 +216,20 @@
   "voice": "Aoede"
  },
  {
+  "key": "a1-u01-l00-n1",
+  "lesson": "a1-u01-l00",
+  "kind": "listening",
+  "title": "Harfler",
+  "parts": [
+   {
+    "speaker": "narrator",
+    "text": "Türk alfabesi. A. Be. Ce. Çe. De. E. Fe. Ge. Yumuşak ge. He. I. İ. Je. Ke. Le. Me. Ne. O. Ö. Pe. Re. Se. Şe. Te. U. Ü. Ve. Ye. Ze. Yirmi dokuz harf. Şimdi sıra sende!",
+    "voice": "Aoede"
+   }
+  ],
+  "rate": 0.8
+ },
+ {
   "key": "1c408f0dfb472803",
   "lesson": "a1-u01-l00",
   "kind": "reading",
@@ -528,6 +542,106 @@
   "voice": "Puck"
  },
  {
+  "key": "a1-u01-l01-n1",
+  "lesson": "a1-u01-l01",
+  "kind": "listening",
+  "title": "İlk selam",
+  "parts": [
+   {
+    "speaker": "can",
+    "text": "Merhaba! Ben Can. Senin adın ne?",
+    "voice": "Fenrir"
+   },
+   {
+    "speaker": "ayse",
+    "text": "Merhaba! Benim adım Ayşe.",
+    "voice": "Zephyr"
+   },
+   {
+    "speaker": "can",
+    "text": "Memnun oldum, Ayşe.",
+    "voice": "Fenrir"
+   },
+   {
+    "speaker": "ayse",
+    "text": "Ben de memnun oldum.",
+    "voice": "Zephyr"
+   },
+   {
+    "speaker": "can",
+    "text": "Bu çay. Buyur!",
+    "voice": "Fenrir"
+   },
+   {
+    "speaker": "ayse",
+    "text": "Teşekkürler!",
+    "voice": "Zephyr"
+   }
+  ]
+ },
+ {
+  "key": "a1-u01-l01-n2",
+  "lesson": "a1-u01-l01",
+  "kind": "listening",
+  "title": "Bu benim arkadaşım",
+  "parts": [
+   {
+    "speaker": "can",
+    "text": "Elif, bu Ayşe.",
+    "voice": "Fenrir"
+   },
+   {
+    "speaker": "elif",
+    "text": "Merhaba Ayşe! Hoş geldin.",
+    "voice": "Kore"
+   },
+   {
+    "speaker": "ayse",
+    "text": "Hoş bulduk. Memnun oldum.",
+    "voice": "Zephyr"
+   },
+   {
+    "speaker": "elif",
+    "text": "Ben de memnun oldum.",
+    "voice": "Kore"
+   },
+   {
+    "speaker": "ayse",
+    "text": "Aa! Bu kedi mi?",
+    "voice": "Zephyr"
+   },
+   {
+    "speaker": "elif",
+    "text": "Evet, bu bir kedi. Onun adı Pamuk.",
+    "voice": "Kore"
+   },
+   {
+    "speaker": "ayse",
+    "text": "Pamuk çok tatlı!",
+    "voice": "Zephyr"
+   },
+   {
+    "speaker": "can",
+    "text": "Ve çok tembel!",
+    "voice": "Fenrir"
+   }
+  ]
+ },
+ {
+  "key": "a1-u01-l01-n3",
+  "lesson": "a1-u01-l01",
+  "kind": "listening",
+  "title": "Harfler",
+  "parts": [
+   {
+    "speaker": "narrator",
+    "text": "Türk alfabesi. A. Be. Ce. Çe. De. E. Fe. Ge. Yumuşak ge. He. I. İ. Je. Ke. Le. Me. Ne. O. Ö. Pe. Re. Se. Şe. Te. U. Ü. Ve. Ye. Ze. Yirmi dokuz harf. Şimdi sıra sende!",
+    "voice": "Aoede"
+   }
+  ],
+  "rate": 0.8
+ },
+ {
   "key": "60888396f5fc1464",
   "lesson": "a1-u01-l01",
   "kind": "reading",
@@ -814,6 +928,32 @@
   "speaker": "murat",
   "text": "Ha ha! Pamuk da öğrenci mi? Hayır, Pamuk İstanbullu bir kedi!",
   "voice": "Charon"
+ },
+ {
+  "key": "a1-u01-l02-n1",
+  "lesson": "a1-u01-l02",
+  "kind": "listening",
+  "title": "Nereli, nereli?",
+  "parts": [
+   {
+    "speaker": "narrator",
+    "text": "Bu Marco. Marco İtalyan. Bu Emma. Emma İngiliz. Bu Kenji. Kenji Japon. Bu Nadia. Nadia Mısırlı. Bu Hans. Hans Alman. Bu Carmen. Carmen İspanyalı. Bu Liam. Liam Kanadalı. Ben Türküm. Ya sen? Sen nerelisin?",
+    "voice": "Aoede"
+   }
+  ]
+ },
+ {
+  "key": "a1-u01-l02-n2",
+  "lesson": "a1-u01-l02",
+  "kind": "listening",
+  "title": "Ben Ayşe",
+  "parts": [
+   {
+    "speaker": "ayse",
+    "text": "Merhaba! Benim adım Ayşe. Soyadım Kaya. Ben Türküm. Ankaralıyım ama şimdi İstanbul'dayım. Öğretmenim. Memnun oldum!",
+    "voice": "Zephyr"
+   }
+  ]
  },
  {
   "key": "5dabced530f2ac87",
@@ -1304,176 +1444,10 @@
   "voice": "Kore"
  },
  {
-  "key": "d9035c9af738b4be",
-  "lesson": "a1-u01-l03",
-  "kind": "reading",
-  "speaker": "narrator",
-  "text": "Burası Nar Çay Bahçesi. Çay bahçesi Kadıköy'de. Burada on masa ve kırk sandalye var. Masalarda kırmızı çaydanlıklar var. Şurası mutfak. Mutfakta Murat Bey var. Orası bahçe. Bahçede büyük bir ağaç var. Ağaçta kim var? Tabii ki Pamuk! Çay bahçesinde internet yok, ama sohbet çok!",
-  "voice": "Aoede"
- },
- {
-  "key": "07a2b79985a0c16a",
-  "lesson": "a1-u01-l03",
-  "kind": "speaking",
-  "speaker": "elif",
-  "text": "Çay, kahve, simit ve tost var.",
-  "voice": "Kore"
- },
- {
-  "key": "6621afd684603d49",
-  "lesson": "a1-u01-l03",
-  "kind": "speaking",
-  "speaker": "elif",
-  "text": "Maalesef yok. Ama kek var.",
-  "voice": "Kore"
- },
- {
-  "key": "2d7f3735b7eee8b1",
-  "lesson": "a1-u01-l03",
-  "kind": "speaking",
-  "speaker": "elif",
-  "text": "Başka bir şey?",
-  "voice": "Kore"
- },
- {
-  "key": "6566b8b320a30d37",
-  "lesson": "a1-u01-l03",
-  "kind": "speaking",
-  "speaker": "elif",
-  "text": "Toplam yüz lira.",
-  "voice": "Kore"
- },
- {
-  "key": "a1-u01-l01-t3",
-  "lesson": "a1-u01-l01",
-  "kind": "listening",
-  "title": "Alfabe öğreniyorum",
-  "parts": [
-   {
-    "speaker": "narrator",
-    "text": "Türk alfabesi. A. Be. Ce. Çe. De. E. Fe. Ge. Yumuşak ge. He. I. İ. Je. Ke. Le. Me. Ne. O. Ö. Pe. Re. Se. Şe. Te. U. Ü. Ve. Ye. Ze. Yirmi dokuz harf. Şimdi sıra sende!",
-    "voice": "Aoede"
-   }
-  ],
-  "rate": 0.8
- },
- {
-  "key": "a1-u01-l01-t1",
-  "lesson": "a1-u01-l01",
-  "kind": "listening",
-  "title": "Merhaba",
-  "parts": [
-   {
-    "speaker": "can",
-    "text": "Merhaba! Ben Can. Senin adın ne?",
-    "voice": "Fenrir"
-   },
-   {
-    "speaker": "ayse",
-    "text": "Merhaba! Benim adım Ayşe.",
-    "voice": "Zephyr"
-   },
-   {
-    "speaker": "can",
-    "text": "Memnun oldum, Ayşe.",
-    "voice": "Fenrir"
-   },
-   {
-    "speaker": "ayse",
-    "text": "Ben de memnun oldum.",
-    "voice": "Zephyr"
-   },
-   {
-    "speaker": "can",
-    "text": "Bu çay. Buyur!",
-    "voice": "Fenrir"
-   },
-   {
-    "speaker": "ayse",
-    "text": "Teşekkürler!",
-    "voice": "Zephyr"
-   }
-  ]
- },
- {
-  "key": "a1-u01-l01-t2",
-  "lesson": "a1-u01-l01",
-  "kind": "listening",
-  "title": "Tanışalım",
-  "parts": [
-   {
-    "speaker": "can",
-    "text": "Elif, bu Ayşe.",
-    "voice": "Fenrir"
-   },
-   {
-    "speaker": "elif",
-    "text": "Merhaba Ayşe! Hoş geldin.",
-    "voice": "Kore"
-   },
-   {
-    "speaker": "ayse",
-    "text": "Hoş bulduk. Memnun oldum.",
-    "voice": "Zephyr"
-   },
-   {
-    "speaker": "elif",
-    "text": "Ben de memnun oldum.",
-    "voice": "Kore"
-   },
-   {
-    "speaker": "ayse",
-    "text": "Aa! Bu kedi mi?",
-    "voice": "Zephyr"
-   },
-   {
-    "speaker": "elif",
-    "text": "Evet, bu bir kedi. Onun adı Pamuk.",
-    "voice": "Kore"
-   },
-   {
-    "speaker": "ayse",
-    "text": "Pamuk çok tatlı!",
-    "voice": "Zephyr"
-   },
-   {
-    "speaker": "can",
-    "text": "Ve çok tembel!",
-    "voice": "Fenrir"
-   }
-  ]
- },
- {
-  "key": "a1-u01-l02-t1",
-  "lesson": "a1-u01-l02",
-  "kind": "listening",
-  "title": "Milletler",
-  "parts": [
-   {
-    "speaker": "narrator",
-    "text": "Bu Marco. Marco İtalyan. Bu Emma. Emma İngiliz. Bu Kenji. Kenji Japon. Bu Nadia. Nadia Mısırlı. Bu Hans. Hans Alman. Bu Carmen. Carmen İspanyalı. Bu Liam. Liam Kanadalı. Ben Türküm. Ya sen? Sen nerelisin?",
-    "voice": "Aoede"
-   }
-  ]
- },
- {
-  "key": "a1-u01-l02-t2",
-  "lesson": "a1-u01-l02",
-  "kind": "listening",
-  "title": "Kişisel bilgilerim",
-  "parts": [
-   {
-    "speaker": "ayse",
-    "text": "Merhaba! Benim adım Ayşe. Soyadım Kaya. Ben Türküm. Ankaralıyım ama şimdi İstanbul'dayım. Öğretmenim. Memnun oldum!",
-    "voice": "Zephyr"
-   }
-  ]
- },
- {
-  "key": "a1-u01-l03-t1",
+  "key": "a1-u01-l03-n1",
   "lesson": "a1-u01-l03",
   "kind": "listening",
-  "title": "Kahvaltı",
+  "title": "Sabah siparişi",
   "parts": [
    {
     "speaker": "elif",
@@ -1513,10 +1487,10 @@
   ]
  },
  {
-  "key": "a1-u01-l03-t2",
+  "key": "a1-u01-l03-n2",
   "lesson": "a1-u01-l03",
   "kind": "listening",
-  "title": "Sayılar",
+  "title": "Sayalım",
   "parts": [
    {
     "speaker": "narrator",
@@ -1526,7 +1500,7 @@
   ]
  },
  {
-  "key": "a1-u01-l03-t3",
+  "key": "a1-u01-l03-n3",
   "lesson": "a1-u01-l03",
   "kind": "listening",
   "title": "Güle güle!",
@@ -1559,10 +1533,10 @@
   ]
  },
  {
-  "key": "a1-u01-l03-t4",
+  "key": "a1-u01-l03-n4",
   "lesson": "a1-u01-l03",
   "kind": "listening",
-  "title": "İyi günler",
+  "title": "Selam zamanı",
   "parts": [
    {
     "speaker": "murat",
@@ -1570,5 +1544,45 @@
     "voice": "Charon"
    }
   ]
+ },
+ {
+  "key": "d9035c9af738b4be",
+  "lesson": "a1-u01-l03",
+  "kind": "reading",
+  "speaker": "narrator",
+  "text": "Burası Nar Çay Bahçesi. Çay bahçesi Kadıköy'de. Burada on masa ve kırk sandalye var. Masalarda kırmızı çaydanlıklar var. Şurası mutfak. Mutfakta Murat Bey var. Orası bahçe. Bahçede büyük bir ağaç var. Ağaçta kim var? Tabii ki Pamuk! Çay bahçesinde internet yok, ama sohbet çok!",
+  "voice": "Aoede"
+ },
+ {
+  "key": "07a2b79985a0c16a",
+  "lesson": "a1-u01-l03",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "Çay, kahve, simit ve tost var.",
+  "voice": "Kore"
+ },
+ {
+  "key": "6621afd684603d49",
+  "lesson": "a1-u01-l03",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "Maalesef yok. Ama kek var.",
+  "voice": "Kore"
+ },
+ {
+  "key": "2d7f3735b7eee8b1",
+  "lesson": "a1-u01-l03",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "Başka bir şey?",
+  "voice": "Kore"
+ },
+ {
+  "key": "6566b8b320a30d37",
+  "lesson": "a1-u01-l03",
+  "kind": "speaking",
+  "speaker": "elif",
+  "text": "Toplam yüz lira.",
+  "voice": "Kore"
  }
 ]

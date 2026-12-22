@@ -536,17 +536,24 @@
       "items": [
         {
           "title": {
-            "tr": "Bir fıkra"
+            "tr": "Pamuk ve balık"
           },
-          "audioFile": "media/a2-u06-l03-t1.mp3"
+          "audioFile": "media/a2-u06-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Dün akşam eve balık almışım, mutfağa koymuşum. Sonra telefon çalmış, on dakika konuşmuşum. Bir de baktım, tabak boş! Pamuk koltukta uyuyor. 'Pamuk, balığı sen mi yedin?' dedim. Gözünü bile açmadı. Ama bıyığında küçük bir balık pulu vardı. O günden beri balığı dolaba koyuyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A short Nasreddin Hoca story about a letter. Ask the student to explain the punchline in their own words."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the story and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -558,41 +565,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Adam Hoca'dan ne istiyor?",
-            "en": "What does the man want from the Hoca?"
+            "tr": "Murat Bey balığı nereye koymuş?",
+            "en": "Where did Murat Bey put the fish?"
           },
           "options": [
-            "Mektubu okumasını",
-            "Para",
-            "Kazan"
+            "Mutfağa",
+            "Balkona",
+            "Çantaya"
           ],
           "answer": 0
-        },
-        {
-          "kind": "trueFalse",
-          "statement": {
-            "tr": "Hoca mektubu okuyabildi.",
-            "en": "The Hoca was able to read the letter."
-          },
-          "answer": false,
-          "feedback": {
-            "en": "The handwriting was messy and he couldn't read it."
-          }
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Hoca sonunda ne yapıyor?",
-            "en": "What does the Hoca do in the end?"
+            "tr": "Pamuk nerede uyuyordu?",
+            "en": "Where was Pamuk sleeping?"
           },
           "options": [
-            "Kavuğunu adamın başına koyuyor.",
-            "Mektubu yırtıyor.",
-            "Evine gidiyor."
+            "Koltukta",
+            "Masanın altında",
+            "Bahçede"
           ],
           "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Pamuk'un bıyığında ne vardı?",
+            "en": "What was on Pamuk's whiskers?"
+          },
+          "options": [
+            "Süt",
+            "Balık pulu",
+            "Tüy"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Murat Bey artık balığı dolaba koyuyor.",
+            "en": "Murat Bey now puts fish in the fridge."
+          },
+          "answer": true
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

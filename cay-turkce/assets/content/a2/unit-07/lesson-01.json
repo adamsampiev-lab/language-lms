@@ -524,17 +524,24 @@
       "items": [
         {
           "title": {
-            "tr": "Teknoloji ve biz"
+            "tr": "Evdeki yardımcılar"
           },
-          "audioFile": "media/a2-u07-l01-t1.mp3"
+          "audioFile": "media/a2-u07-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "zeynep",
+              "tr": "Benim evimde en çok çalışan alet çamaşır makinesi. Çamaşır yıkamak için haftada dört kez açıyorum. Çay yapmak için elektrikli çaydanlık kullanıyorum. Ama bulaşık makinem yok, bulaşıkları elde yıkıyorum. Geçen hafta ütüm bozuldu. Tamir ettirmek için servisi aradım, cuma günü gelecekler."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A short talk about electrical devices in daily life. Ask the student to note five devices and what each one is for."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen, note five devices and what they are for, then answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -546,38 +553,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Evimizi temizlemek için ne kullanırız?",
-            "en": "What do we use to clean our home?"
+            "tr": "En çok hangi alet çalışıyor?",
+            "en": "Which appliance works the most?"
           },
           "options": [
-            "Elektrik süpürgesi",
-            "Klima",
-            "Ütü"
+            "Çamaşır makinesi",
+            "Fırın",
+            "Süpürge"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Zeynep'in bulaşık makinesi var.",
+            "en": "Zeynep has a dishwasher."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ne bozuldu?",
+            "en": "What broke?"
+          },
+          "options": [
+            "Ütü",
+            "Buzdolabı",
+            "Çaydanlık"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Yiyeceklerimizi korumak için ne kullanırız?",
-            "en": "What do we use to keep our food?"
+            "tr": "Servis ne zaman gelecek?",
+            "en": "When is the repair service coming?"
           },
           "options": [
-            "Fırın",
-            "Buzdolabı",
-            "Bulaşık makinesi"
+            "Pazartesi",
+            "Cuma",
+            "Pazar"
           ],
           "answer": 1
-        },
-        {
-          "kind": "trueFalse",
-          "statement": {
-            "tr": "Konuşmaya göre teknolojik aletlerin çoğu elektrikle çalışıyor.",
-            "en": "According to the talk, most technological devices work with electricity."
-          },
-          "answer": true
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

@@ -582,17 +582,52 @@
       "items": [
         {
           "title": {
-            "tr": "Baharda dikkat!"
+            "tr": "Grip mi, nezle mi?"
           },
-          "audioFile": "media/a2-u02-l01-t1.mp3"
+          "audioFile": "media/a2-u02-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "ayse",
+              "tr": "Alo, Elif? Sesin çok kötü."
+            },
+            {
+              "speaker": "elif",
+              "tr": "Evet, hastayım. Başım ağrıyor, burnum akıyor. Yüzüm bembeyaz."
+            },
+            {
+              "speaker": "ayse",
+              "tr": "Ateşin var mı?"
+            },
+            {
+              "speaker": "elif",
+              "tr": "Hayır, ateşim yok."
+            },
+            {
+              "speaker": "ayse",
+              "tr": "O zaman nezle olabilirsin. Bol bol su iç. Ihlamur yap, içine limon koy."
+            },
+            {
+              "speaker": "elif",
+              "tr": "İlaç almalı mıyım?"
+            },
+            {
+              "speaker": "ayse",
+              "tr": "Önce doktora sormalısın. Bugün işe gitme, evde dinlen."
+            },
+            {
+              "speaker": "elif",
+              "tr": "Tamam, Murat Bey'e haber vereceğim."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A short TV health report about spring illnesses. Ask the student to note the three illnesses and one piece of advice for each."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and note three illnesses and one piece of advice. Then answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -604,51 +639,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Bahar yorgunluğu için ne öneriliyor?",
-            "en": "What is suggested for spring tiredness?"
+            "tr": "Elif'in nesi var?",
+            "en": "What's wrong with Elif?"
           },
           "options": [
-            "Bol su içmek ve yürümek",
-            "Çok uyumak",
-            "Hiç dışarı çıkmamak"
+            "Dişi ağrıyor.",
+            "Başı ağrıyor, burnu akıyor.",
+            "Ayağı ağrıyor."
           ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Astım için evde ne yapmalıyız?",
-            "en": "What should we do at home for asthma?"
-          },
-          "options": [
-            "Odayı havalandırmak",
-            "Pencereleri kapatmak",
-            "Halı almak"
-          ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Bahar nezlesi genellikle çocukları etkiliyor.",
-            "en": "Spring colds usually affect children."
+            "tr": "Elif'in ateşi var.",
+            "en": "Elif has a temperature."
           },
-          "answer": true
+          "answer": false
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Hangi yiyecek iyileşmeyi hızlandırıyor?",
-            "en": "Which food speeds up recovery?"
+            "tr": "Ayşe ne içmesini söylüyor?",
+            "en": "What does Ayşe tell her to drink?"
           },
           "options": [
-            "Çikolata",
-            "Sarımsak",
-            "Ekmek"
+            "Kahve",
+            "Ihlamur",
+            "Ayran"
           ],
           "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Elif kime haber verecek?",
+            "en": "Who will Elif tell?"
+          },
+          "options": [
+            "Murat Bey'e",
+            "Doktora",
+            "Tom'a"
+          ],
+          "answer": 0
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "listening",

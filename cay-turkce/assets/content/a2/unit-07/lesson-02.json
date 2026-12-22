@@ -489,39 +489,59 @@
       "items": [
         {
           "title": {
-            "tr": "Niçin televizyon?"
+            "tr": "Ne izliyorsunuz?"
           },
-          "audioFile": "media/a2-u07-l02-t1.mp3"
+          "audioFile": "media/a2-u07-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Üç kişiye 'Televizyon izliyor musunuz?' diye sorduk."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Ben her akşam yemek programı izlerim, yeni tarifler öğrenmek için."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Benim televizyonum yok. Dizileri hafta sonu bilgisayardan izliyorum."
+            },
+            {
+              "speaker": "emre",
+              "tr": "Sadece belgesel izlerim. Hayvanları çok seviyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Three people explain why and how much they watch TV. Pause after each person and ask: 'Ne izliyor? Neden?'"
+        "en": "Three people answer the question. Pause after each and ask: 'Ne izliyor? Neden?'"
       },
       "selfStudyNote": {
-        "en": "Listen to three people and answer the questions below."
-      }
+        "en": "Listen and match each person with what they watch."
+      },
+      "starterRevision": 2
     },
     {
       "type": "matching",
       "title": {
-        "en": "Listening: who watches what?"
+        "en": "Listening: match them"
       },
       "check": "automatic",
       "style": "matching",
       "pairs": [
         [
-          "Ömer",
-          "dinlenmek için futbol maçlarını izler"
+          "Murat Bey",
+          "yeni tarifler için yemek programı izler"
         ],
         [
-          "Emine",
-          "televizyonu arkadaş gibi görür, diziler izler"
+          "Zeynep",
+          "dizileri bilgisayardan izler"
         ],
         [
-          "Canan",
-          "çok az izler, sadece ekonomi haberlerini takip eder"
+          "Emre",
+          "sadece belgesel izler"
         ]
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

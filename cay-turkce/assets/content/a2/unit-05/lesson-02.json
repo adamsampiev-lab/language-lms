@@ -524,17 +524,24 @@
       "items": [
         {
           "title": {
-            "tr": "Paranın değeri"
+            "tr": "Kumbara"
           },
-          "audioFile": "media/a2-u05-l02-t1.mp3"
+          "audioFile": "media/a2-u05-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "can",
+              "tr": "Küçükken bir kumbaram vardı. Harçlığımın hepsini harcamadan yarısını oraya atardım. Bir yıl sonra kumbarayı açıp kendime bir bisiklet aldım. Şimdi maaşımın bir kısmını bankaya koyuyorum. Dışarıda yemeyip evde yemek yapıyorum. Böylece her ay biraz para artıyor."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A short talk about the history of money and some sayings about it. Ask the student which saying they agree with."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -546,38 +553,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Paradan önce insanlar ne kullanmış?",
-            "en": "What did people use before money?"
+            "tr": "Can harçlığının ne kadarını biriktirirdi?",
+            "en": "How much of his pocket money did Can save?"
           },
           "options": [
-            "Deniz kabukları ve değerli taşlar",
-            "Kredi kartı",
-            "Kâğıt"
+            "Hepsini",
+            "Yarısını",
+            "Hiçbirini"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kumbaradaki parayla ne aldı?",
+            "en": "What did he buy with it?"
+          },
+          "options": [
+            "Bir bisiklet",
+            "Bir telefon",
+            "Bir kitap"
           ],
           "answer": 0
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Konuşmaya göre para olmadan alışveriş yapmak mümkün.",
-            "en": "According to the talk, shopping without money is possible."
+            "tr": "Can şimdi her gün dışarıda yemek yiyor.",
+            "en": "Can eats out every day now."
           },
           "answer": false
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "\"Para iyi bir hizmetçi, kötü bir efendidir.\" sözü ne anlatıyor?",
-            "en": "What does the saying 'Money is a good servant but a bad master' mean?"
+            "tr": "Maaşının bir kısmını nereye koyuyor?",
+            "en": "Where does he put part of his salary?"
           },
           "options": [
-            "Para kullanmak iyi, ama para bizi yönetmemeli.",
-            "Para kötüdür.",
-            "Çok para kazanmalıyız."
+            "Kumbaraya",
+            "Bankaya",
+            "Cebine"
           ],
-          "answer": 0
+          "answer": 1
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

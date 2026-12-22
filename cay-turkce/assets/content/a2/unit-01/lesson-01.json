@@ -669,17 +669,24 @@
       "items": [
         {
           "title": {
-            "tr": "Bir hayat hikâyesi"
+            "tr": "Zeynep kendini anlatıyor"
           },
-          "audioFile": "media/a2-u01-l01-t1.mp3"
+          "audioFile": "media/a2-u01-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "zeynep",
+              "tr": "Merhaba, ben Zeynep. Bursa'da doğdum. Liseden sonra İzmir'e gittim ve orada hemşirelik okudum. Okulu bitirdikten sonra bir yıl Van'da çalıştım. Şimdi Kadıköy'de bir hastanede çalışıyorum. İşe gitmeden önce her sabah çay bahçesine uğruyorum. Bir kızım var, adı Defne. Hafta sonları Defne'yle bisiklete biniyoruz."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Play the track twice. First time: the student just listens. Second time: they answer the questions below."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
         "en": "Listen twice, then answer the questions below."
-      }
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -691,51 +698,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Konuşan kişi nerede doğdu?",
-            "en": "Where was the speaker born?"
+            "tr": "Zeynep nerede doğdu?",
+            "en": "Where was Zeynep born?"
           },
           "options": [
-            "Ankara'da",
-            "Trabzon'da",
-            "İstanbul'da"
+            "İzmir'de",
+            "Bursa'da",
+            "Van'da"
           ],
           "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Üniversiteyi bitirdikten sonra ne yaptı?",
-            "en": "What did he do after finishing university?"
+            "tr": "Okulu bitirdikten sonra nerede çalıştı?",
+            "en": "Where did she work after school?"
           },
           "options": [
-            "İşe başladı.",
-            "Yurt dışına gitti.",
-            "Askere gitti."
+            "Van'da",
+            "Bursa'da",
+            "İzmir'de"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Kaç çocuğu var?",
-            "en": "How many children does he have?"
+            "tr": "İşe gitmeden önce ne yapıyor?",
+            "en": "What does she do before work?"
           },
           "options": [
-            "Bir",
-            "İki",
-            "Üç"
+            "Spor yapıyor.",
+            "Çay bahçesine uğruyor.",
+            "Kızını uyutuyor."
           ],
           "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Hafta sonları ailesiyle sinemaya veya tiyatroya gidiyor.",
-            "en": "At weekends he sometimes goes to the cinema or theatre with his family."
+            "tr": "Zeynep hafta sonları kızıyla yüzüyor.",
+            "en": "At weekends Zeynep swims with her daughter."
           },
-          "answer": true
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

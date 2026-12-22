@@ -857,18 +857,25 @@
       "items": [
         {
           "title": {
-            "tr": "Alfabe öğreniyorum"
+            "tr": "Harfler"
           },
-          "audioFile": "media/a1-u01-l01-t3.mp3",
-          "image": "media/a1-u01-l01-t3.jpg"
+          "audioFile": "media/a1-u01-l00-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Türk alfabesi. A. Be. Ce. Çe. De. E. Fe. Ge. Yumuşak ge. He. I. İ. Je. Ke. Le. Me. Ne. O. Ö. Pe. Re. Se. Şe. Te. U. Ü. Ve. Ye. Ze. Yirmi dokuz harf. Şimdi sıra sende!"
+            }
+          ],
+          "rate": 0.8
         }
       ],
       "tutorNote": {
-        "en": "Play the track. The student points to each letter in the alphabet table as they hear it, then reads the table aloud."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and follow the letters in the alphabet table. Then read the table aloud yourself."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "reading",

@@ -635,17 +635,24 @@
       "items": [
         {
           "title": {
-            "tr": "Kitap saati"
+            "tr": "Benim okuma köşem"
           },
-          "audioFile": "media/a2-u03-l01-t1.mp3"
+          "audioFile": "media/a2-u03-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "sofia",
+              "tr": "Ben akşamları kitap okurum. Pencerenin yanında küçük bir köşem var. Orada eski bir koltuk ve bir lamba duruyor. Genellikle yemekten sonra yarım saat okurum. Polisiye romanları çok severim. Telefonumu başka odaya bırakırım. Cumartesi günleri de arkadaşlarımla buluşurum, okuduklarımızı konuşuruz."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A girl talks about her family's evening reading hour. Before listening, ask: 'Senin ailende kitap okunur mu?'"
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -657,51 +664,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Aile her akşam kaç saat kitap okur?",
-            "en": "How long does the family read every evening?"
+            "tr": "Sofia ne zaman okur?",
+            "en": "When does Sofia read?"
           },
           "options": [
-            "Yarım saat",
-            "Bir saat",
-            "İki saat"
+            "Sabahları",
+            "Akşamları",
+            "Öğle arasında"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Köşesinde ne var?",
+            "en": "What is in her corner?"
+          },
+          "options": [
+            "Koltuk ve lamba",
+            "Masa ve bilgisayar",
+            "Yatak"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ne tür kitaplar sever?",
+            "en": "What kind of books does she like?"
+          },
+          "options": [
+            "Şiir",
+            "Polisiye",
+            "Tarih"
           ],
           "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Kitap saatinde herkes gürültü yapar.",
-            "en": "Everyone makes noise during reading hour."
+            "tr": "Okurken telefonu yanındadır.",
+            "en": "Her phone is next to her while she reads."
           },
           "answer": false
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Okuduktan sonra ne yaparlar?",
-            "en": "What do they do after reading?"
-          },
-          "options": [
-            "Televizyon izlerler.",
-            "Kitaplar hakkında konuşurlar.",
-            "Uyurlar."
-          ],
-          "answer": 1
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Konuşan kişiye göre insanın en iyi dostu nedir?",
-            "en": "According to the speaker, what is a person's best friend?"
-          },
-          "options": [
-            "Köpek",
-            "Kitap",
-            "Televizyon"
-          ],
-          "answer": 1
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

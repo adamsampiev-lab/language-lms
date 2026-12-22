@@ -733,39 +733,100 @@
       "items": [
         {
           "title": {
-            "tr": "Kahvaltı"
+            "tr": "Sabah siparişi"
           },
-          "audioFile": "media/a1-u01-l03-t1.mp3",
-          "image": "media/a1-u01-l03-t1.jpg"
+          "audioFile": "media/a1-u01-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "elif",
+              "tr": "Günaydın! Ne istersiniz?"
+            },
+            {
+              "speaker": "can",
+              "tr": "Günaydın! Kahvaltı var mı?"
+            },
+            {
+              "speaker": "elif",
+              "tr": "Var. Simit, poğaça, tost ve çay var."
+            },
+            {
+              "speaker": "can",
+              "tr": "Kahve yok mu?"
+            },
+            {
+              "speaker": "elif",
+              "tr": "Kahve de var."
+            },
+            {
+              "speaker": "can",
+              "tr": "Bir tost ve bir çay, lütfen."
+            },
+            {
+              "speaker": "elif",
+              "tr": "Tabii. Afiyet olsun!"
+            }
+          ]
         },
         {
           "title": {
-            "tr": "Sayılar"
+            "tr": "Sayalım"
           },
-          "audioFile": "media/a1-u01-l03-t2.mp3",
-          "image": "media/a1-u01-l03-t2.jpg"
+          "audioFile": "media/a1-u01-l03-n2.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Sıfır, bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz, on. Yirmi, otuz, kırk, elli, altmış, yetmiş, seksen, doksan, yüz. Bahçede on masa ve kırk sandalye var. Bir çay yirmi lira."
+            }
+          ]
         },
         {
           "title": {
-            "tr": "Güle güle sana"
+            "tr": "Güle güle!"
           },
-          "audioFile": "media/a1-u01-l03-t3.mp3",
-          "image": "media/a1-u01-l03-t3.jpg"
+          "audioFile": "media/a1-u01-l03-n3.mp3",
+          "script": [
+            {
+              "speaker": "can",
+              "tr": "Hesap, lütfen. Ne kadar?"
+            },
+            {
+              "speaker": "elif",
+              "tr": "Toplam seksen lira."
+            },
+            {
+              "speaker": "can",
+              "tr": "Buyurun. Teşekkürler!"
+            },
+            {
+              "speaker": "ayse",
+              "tr": "Hoşça kal, Elif!"
+            },
+            {
+              "speaker": "elif",
+              "tr": "Güle güle! Yine bekleriz."
+            }
+          ]
         },
         {
           "title": {
-            "tr": "İyi günler"
+            "tr": "Selam zamanı"
           },
-          "audioFile": "media/a1-u01-l03-t4.mp3",
-          "image": "media/a1-u01-l03-t4.jpg"
+          "audioFile": "media/a1-u01-l03-n4.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Sabah: Günaydın! Gündüz: İyi günler! Akşam: İyi akşamlar! Gece: İyi geceler! Gelen: Merhaba! Giden: Hoşça kal! Kalan: Güle güle!"
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Play the track and show the picture. Then talk about it together with the words from this lesson."
+        "en": "Play each track. Pause and let the student repeat, then talk about it with the words from this lesson."
       },
       "selfStudyNote": {
-        "en": "Listen as many times as you like. Look at the picture while you listen."
-      }
+        "en": "Listen as many times as you like. Then repeat each sentence aloud."
+      },
+      "starterRevision": 2
     },
     {
       "type": "reading",

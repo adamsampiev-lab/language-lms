@@ -511,17 +511,24 @@
       "items": [
         {
           "title": {
-            "tr": "Yaşlılığa hazır mısınız?"
+            "tr": "Bir günlüğüne yerinde olsam"
           },
-          "audioFile": "media/a2-u08-l03-t1.mp3"
+          "audioFile": "media/a2-u08-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "sofia",
+              "tr": "Geçen hafta elimde iki ağır torbayla merdiven çıktım ve alt komşumu düşündüm. O yetmiş sekiz yaşında ve her gün bu merdivenleri çıkıyor. Ona yardım edebilirim dedim. Şimdi salı günleri onun alışverişini yapıyorum. O da bana Türkçe hikâyeler anlatıyor. Bence insan önce dinlemeli, sonra yardım etmeli."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A radio talk about old age and how to prepare for it. Ask the student which advice they find most useful."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -533,38 +540,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Konuşmaya göre insanlar ne ister?",
-            "en": "According to the talk, what do people want?"
+            "tr": "Komşu kaç yaşında?",
+            "en": "How old is the neighbour?"
           },
           "options": [
-            "Uzun yaşamak ama yaşlanmamak",
-            "Erken emekli olmak",
-            "Çok çalışmak"
+            "Altmış sekiz",
+            "Yetmiş sekiz",
+            "Seksen sekiz"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Sofia hangi gün alışveriş yapıyor?",
+            "en": "Which day does Sofia shop?"
+          },
+          "options": [
+            "Salı",
+            "Perşembe",
+            "Cumartesi"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Dünya Sağlık Örgütü'ne göre yaşlılık kaç yaşında başlar?",
-            "en": "According to the WHO, at what age does old age begin?"
+            "tr": "Komşu Sofia'ya ne veriyor?",
+            "en": "What does the neighbour give Sofia?"
           },
           "options": [
-            "55",
-            "65",
-            "75"
+            "Para",
+            "Türkçe hikâyeler",
+            "Yemek"
           ],
           "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Unutkanlık yaşlılıkta yaşanabilen bir sorun.",
-            "en": "Forgetfulness is a problem that can happen in old age."
+            "tr": "Sofia'ya göre önce dinlemek gerekir.",
+            "en": "Sofia thinks you should listen first."
           },
           "answer": true
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

@@ -523,39 +523,55 @@
       "items": [
         {
           "title": {
-            "tr": "Kim ne yapıyor?"
+            "tr": "Boş zamanlarımız"
           },
-          "audioFile": "media/a2-u03-l03-t1.mp3"
+          "audioFile": "media/a2-u03-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "zeynep",
+              "tr": "Ben Gülay'ı anlatayım. Gülay hem yemek kursuna gider hem de bahçeyle uğraşır."
+            },
+            {
+              "speaker": "can",
+              "tr": "Bizim Barış ise ne spor yapar ne televizyon izler. O satranç oynar ve fotoğraf çeker."
+            },
+            {
+              "speaker": "ayse",
+              "tr": "Ece de müziği çok sever. Koroda şarkı söyler, hafta sonu da dans eder."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Three people talk about their hobbies. Pause after each person and ask: 'Mesleği ne? Hobisi ne?'"
+        "en": "Three friends talk about other people's hobbies. Pause after each one and ask: 'Ne yapar?'"
       },
       "selfStudyNote": {
-        "en": "Listen to three people and match each person with their hobby below."
-      }
+        "en": "Listen and match each person with what they do."
+      },
+      "starterRevision": 2
     },
     {
       "type": "matching",
       "title": {
-        "en": "Listening: who does what?"
+        "en": "Listening: match them"
       },
       "check": "automatic",
       "style": "matching",
       "pairs": [
         [
-          "Funda",
-          "örgü örer ve ahşap boyama kursuna gider"
+          "Gülay",
+          "yemek kursuna gider ve bahçeyle uğraşır"
         ],
         [
-          "Yusuf",
-          "ebru kursuna gider ve yürüyüş yapar"
+          "Barış",
+          "satranç oynar ve fotoğraf çeker"
         ],
         [
-          "Deniz",
-          "gitar çalar ve yüzer"
+          "Ece",
+          "koroda şarkı söyler ve dans eder"
         ]
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

@@ -620,17 +620,24 @@
       "items": [
         {
           "title": {
-            "tr": "Bir aile"
+            "tr": "Dedemin dükkânı"
           },
-          "audioFile": "media/a2-u01-l02-t1.mp3"
+          "audioFile": "media/a2-u01-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "emre",
+              "tr": "Dedem eskiden küçük bir köyde yaşarmış. On beş yaşında İstanbul'a gelmiş. Cebinde hiç parası yokmuş. Önce bir fırında çalışmış. Sabahları simit satmış, akşamları okula gitmiş. Yıllar sonra Kadıköy'de küçük bir dükkân açmış. Babaannemle o dükkânda tanışmış. Babaannem her gün gelip aynı poğaçayı alırmış. Şimdi o dükkânda ben çalışıyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Play the track. Before listening, ask: 'Ailede kaç kişi var?' After listening, do the questions below together."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen once for the general idea, then again for the details. Answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -642,62 +649,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Yaren gelecekte ne olmak istiyor?",
-            "en": "What does Yaren want to be in the future?"
+            "tr": "Dede İstanbul'a kaç yaşında gelmiş?",
+            "en": "How old was the grandfather when he came to Istanbul?"
           },
           "options": [
-            "Doktor",
-            "Uçak mühendisi",
-            "Öğretmen"
+            "On",
+            "On beş",
+            "Yirmi"
           ],
           "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Sedat'ın hayali ne?",
-            "en": "What is Sedat's dream?"
+            "tr": "Önce nerede çalışmış?",
+            "en": "Where did he work first?"
           },
           "options": [
-            "Mimar olmak",
-            "Ressam olmak",
-            "Aşçı olmak"
+            "Bir fırında",
+            "Bir okulda",
+            "Bir bankada"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Anne ne iş yapıyor?",
-            "en": "What does the mother do?"
+            "tr": "Babaanneyle nerede tanışmış?",
+            "en": "Where did he meet the grandmother?"
           },
           "options": [
-            "Bankacı",
-            "Müzik öğretmeni",
-            "Mühendis"
+            "Okulda",
+            "Köyde",
+            "Dükkânda"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Baba şu anda mutfakta yemek yapıyor.",
-            "en": "The father is cooking in the kitchen right now."
+            "tr": "Şimdi dükkânda konuşan kişi çalışıyor.",
+            "en": "The speaker works in the shop now."
           },
           "answer": true
-        },
-        {
-          "kind": "trueFalse",
-          "statement": {
-            "tr": "Aile öğleden sonra kış tatili için plan yapacak.",
-            "en": "The family will make a plan for the winter holiday in the afternoon."
-          },
-          "answer": false,
-          "feedback": {
-            "en": "They are planning the summer holiday."
-          }
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

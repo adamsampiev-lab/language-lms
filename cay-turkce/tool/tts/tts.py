@@ -17,6 +17,8 @@ WHO = {'elif': 'You are Elif, a cheerful young waitress in a tea garden.',
        'sofia': 'You are Sofia, a friendly young foreign student.',
        'ayse': 'You are Ayşe, a friendly young woman.',
        'can': 'You are Can, a relaxed, friendly young man.',
+       'zeynep': 'You are Zeynep, a calm, warm woman of about forty.',
+       'emre': 'You are Emre, a friendly man of about thirty.',
        'narrator': 'You are a friendly teacher reading to a student.'}
 # single words are said plainly, so that nothing is added to them
 WORD = 'Say this Turkish word or phrase once, clearly and naturally, like a teacher.'

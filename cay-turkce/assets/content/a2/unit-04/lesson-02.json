@@ -570,23 +570,56 @@
       "items": [
         {
           "title": {
-            "tr": "Pansiyon rezervasyonu"
+            "tr": "Pansiyona telefon"
           },
-          "audioFile": "media/a2-u04-l02-t1.mp3"
+          "audioFile": "media/a2-u04-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "tom",
+              "tr": "İyi günler. Ağustosta iki gece için bir oda istiyorum."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Tabii. Kaç kişisiniz?"
+            },
+            {
+              "speaker": "tom",
+              "tr": "İki kişiyiz. Deniz gören oda var mı?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Deniz görmüyor ama bahçeye bakan sakin bir oda var. Kahvaltı fiyata dahil."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Güzel. Girişte bir şey yapmamız gerekiyor mu?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Kimliklerinizi getirmenizi rica ediyorum. Bir de saat ikiden sonra gelmenizi söylüyoruz."
+            }
+          ]
         },
         {
           "title": {
-            "tr": "Yayla şenliği"
+            "tr": "Kastamonu'da yaz"
           },
-          "audioFile": "media/a2-u04-l02-t2.mp3"
+          "audioFile": "media/a2-u04-l02-n2.mp3",
+          "script": [
+            {
+              "speaker": "emre",
+              "tr": "Yazları Karadeniz serin olur ve sık sık yağmur yağar. Annem her zaman 'Yanına bir hırka al' der. Köyde sabahları sis olur, öğleden sonra güneş açar. Herkes bahçede mısır pişirir."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Track 1: a couple books a weekend at a riverside guesthouse. Track 2: a radio piece about a highland festival. Ask what each place offers."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to both tracks and answer the questions below."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -598,51 +631,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Çift neden bir yere gitmek istiyor?",
-            "en": "Why does the couple want to go somewhere?"
+            "tr": "Tom kaç gece kalmak istiyor?",
+            "en": "How many nights does Tom want?"
           },
           "options": [
-            "Şehrin gürültüsünden bıktılar.",
-            "Düğüne gidiyorlar.",
-            "Ev arıyorlar."
+            "Bir",
+            "İki",
+            "Yedi"
           ],
-          "answer": 0
+          "answer": 1
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Pansiyon nerede?",
-            "en": "Where is the guesthouse?"
+            "tr": "Oda nereye bakıyor?",
+            "en": "What does the room look onto?"
           },
           "options": [
-            "Nehir kenarında",
-            "Şehir merkezinde",
-            "Havalimanında"
-          ],
-          "answer": 0
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Şenlik hangi bölgede?",
-            "en": "Which region is the festival in?"
-          },
-          "options": [
-            "Ege",
-            "Karadeniz",
-            "Akdeniz"
+            "Denize",
+            "Bahçeye",
+            "Yola"
           ],
           "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Şenlik genellikle iki gün sürer.",
-            "en": "The festival usually lasts two days."
+            "tr": "Kahvaltı için ayrıca para ödenecek.",
+            "en": "Breakfast costs extra."
           },
-          "answer": true
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Anne ne der?",
+            "en": "What does the mother say?"
+          },
+          "options": [
+            "'Şemsiyeni unutma.'",
+            "'Yanına bir hırka al.'",
+            "'Erken dön.'"
+          ],
+          "answer": 1
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",
