@@ -4,8 +4,8 @@
   "unit": 8,
   "lesson": 2,
   "title": {
-    "tr": "Telkâri ustası",
-    "en": "The filigree master"
+    "tr": "Bakır ustası",
+    "en": "The coppersmith"
   },
   "grammarFocus": [
     "-(y)Ip kal-: freeze, be left in a state",
@@ -530,17 +530,81 @@
       "items": [
         {
           "title": {
-            "tr": "Atölye ziyareti"
+            "tr": "Bakır ustasının atölyesi"
           },
-          "audioFile": "media/b2-u08-l02-t1.mp3"
+          "audioFile": "media/b2-u08-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "sofia",
+              "tr": "Dar bir sokakta bakır ustası Halil'in atölyesine girdim. Çekiç sesini duyunca kapıda kalakaldım. Usta elli yıldır çay tepsileri yapıyor. Bir ara elimi sıcak bakıra değdireyazdım. 'Dikkat!' dedi. Bir tepsi üç günde bitiyormuş. Çırağı yokmuş; torunu hafta sonları gelip öğreniyormuş. Giderken bana küçük bir kaşık hediye etti."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "An interview with a filigree master and a Spanish TV crew in Mardin. No transcript is available. The book's task: what is the main theme of the interview? Write four statements on the board (the master works more with silver than gold, great effort goes into keeping the art alive, he promotes the art in Europe, Spanish TV came to promote Mardin food) and ask the student to mark each true or false."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to an interview with a craftsman. Note what the craft is, what the main problem is and one thing being done about it."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Usta elli yıldır ne yapıyor?",
+            "en": "What has the master made for fifty years?"
+          },
+          "options": [
+            "Çay tepsisi",
+            "Halı",
+            "Çömlek"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Bir tepsi kaç günde bitiyor?",
+            "en": "How many days per tray?"
+          },
+          "options": [
+            "Bir",
+            "Üç",
+            "On"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Hafta sonu kim öğreniyor?",
+            "en": "Who learns at weekends?"
+          },
+          "options": [
+            "Torunu",
+            "Komşusu",
+            "Oğlu"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Usta Sofia'ya bir kaşık verdi.",
+            "en": "He gave Sofia a spoon."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

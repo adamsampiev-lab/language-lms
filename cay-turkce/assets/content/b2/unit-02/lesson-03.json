@@ -499,23 +499,81 @@
       "items": [
         {
           "title": {
-            "tr": "Yüzük nerede?"
+            "tr": "Elektrikler kesilince"
           },
-          "audioFile": "media/b2-u02-l03-t1.mp3"
-        },
-        {
-          "title": {
-            "tr": "Kazan doğurdu"
-          },
-          "audioFile": "media/b2-u02-l03-t2.mp3"
+          "audioFile": "media/b2-u02-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Dün gece bütün sokak karanlıkta kaldı. Üst kattaki Necla Hanım mum getirdi, giriştekiler pişmiş kestane. Merdivende oturduk. Yaşlılar anlattı: eskiden komşular birbirinden tuz, soğan, hatta sandalye istermiş; kapılar kilitlenmezmiş. Unutulmuş hikâyeler ortaya çıktı. Elektrik geldiği zaman kimse evine dönmek istemedi."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Track 1: two people during a power cut talk about how evenings used to be (no transcript). Ask the student to note the old habits they mention. Track 2: the Nasreddin Hoca story 'Kazan doğurdu' (also mentioned in the dialogue). Ask the student to retell it with -mış."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a conversation during a power cut and a Nasreddin Hoca story. Note two old habits from the first track. Then retell the Hoca story in your own words."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Dün gece ne oldu?",
+            "en": "What happened last night?"
+          },
+          "options": [
+            "Elektrik kesildi.",
+            "Su kesildi.",
+            "Yangın çıktı."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Necla Hanım ne getirdi?",
+            "en": "What did Necla bring?"
+          },
+          "options": [
+            "Mum",
+            "Çay",
+            "Fener"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Eskiden kapılar kilitlenmezmiş.",
+            "en": "Doors used not to be locked."
+          },
+          "answer": true
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Elektrik gelince ne oldu?",
+            "en": "What happened when power returned?"
+          },
+          "options": [
+            "Kimse dönmek istemedi.",
+            "Herkes hemen uyudu.",
+            "Kavga çıktı."
+          ],
+          "answer": 0
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

@@ -4,8 +4,8 @@
   "unit": 6,
   "lesson": 3,
   "title": {
-    "tr": "Peri bacalarının sırrı",
-    "en": "The secret of the fairy chimneys"
+    "tr": "Kapadokya gezisi",
+    "en": "A trip to Cappadocia"
   },
   "grammarFocus": [
     "-(y)AcAğI hâlde: although … was going to",
@@ -436,17 +436,81 @@
       "items": [
         {
           "title": {
-            "tr": "Yirmi üç yıllık bekleyiş"
+            "tr": "Balonlar kalkmayınca"
           },
-          "audioFile": "media/b2-u06-l03-t1.mp3"
+          "audioFile": "media/b2-u06-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "tom",
+              "tr": "Kapadokya'ya balona binmek için gitmiştik. Sabah dörtte uyandık. Tam bineceğimiz sırada rüzgâr çıktı; uçacağımız hâlde yerde kaldık. Çok üzüldüm. Rehberimiz bizi vadiye yürüttü. Taşların nasıl oluştuğunu anlattı: yanardağ külü, sonra binlerce yıl yağmur. Bir mağara evde bize çay ikram edildi. Balona binemememe rağmen en güzel günümdü."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A news-style text about a man who could not communicate for 23 years and was wrongly thought to be unconscious. No transcript is available. The book's checklist asks whether he was aware of his surroundings, whether he could control his body, where he lives, whether he can now communicate without help, what he wants now. Use it as a gist task, and handle the topic sensitively."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to an unusual news story about a man who waited 23 years. Note what happened to him and how his life changed."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Neden gitmişlerdi?",
+            "en": "Why had they gone?"
+          },
+          "options": [
+            "Balona binmek için",
+            "Kayak yapmak için",
+            "Düğün için"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Neden uçamadılar?",
+            "en": "Why couldn't they fly?"
+          },
+          "options": [
+            "Rüzgâr çıktı.",
+            "Geç kaldılar.",
+            "Bilet yoktu."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Rehbere göre taşlar neyden oluştu?",
+            "en": "What are the rocks made from?"
+          },
+          "options": [
+            "Yanardağ külünden",
+            "Kumdan",
+            "Mermerden"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Tom o günü çok kötü hatırlıyor.",
+            "en": "Tom remembers the day as very bad."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

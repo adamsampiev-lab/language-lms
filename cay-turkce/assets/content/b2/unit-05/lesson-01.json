@@ -585,17 +585,81 @@
       "items": [
         {
           "title": {
-            "tr": "Köyde hayat"
+            "tr": "Köye dönen mühendis"
           },
-          "audioFile": "media/b2-u05-l01-t1.mp3"
+          "audioFile": "media/b2-u05-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "emre",
+              "tr": "Sekiz yıl İstanbul'da yazılım mühendisi olarak çalıştım. Her gün üç saatim yolda geçtiği için yorgundum. Dedemin bağı boş kaldığından köye dönmeye karar verdim. Kolay olmadı. İnternet yavaş olduğu için ilk ay işimi zor yaptım. Kışın yollar kapanabiliyor. Ama sabah horoz sesiyle uyanıyorum. Şehri özlemiyor değilim; yine de geri dönmeyi düşünmüyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk comparing life in villages and cities. No transcript is available. The book asks students to choose a title (Sports and Life / Villages and Cities / Istanbul's beauty / Istanbul's social structure / Life in the village) and to mark statements about village and city life. Write a few statements on the board and ask the student to mark them true or false while listening."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about village and city life. Choose a title for it and note two differences between life in a village and in a city."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kaç yıl İstanbul'da çalıştı?",
+            "en": "How long did he work in Istanbul?"
+          },
+          "options": [
+            "Üç",
+            "Sekiz",
+            "On iki"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Neden köye döndü?",
+            "en": "Why did he return to the village?"
+          },
+          "options": [
+            "Dedesinin bağı boş kaldığı için",
+            "İşten çıkarıldığı için",
+            "Evlendiği için"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "İlk ay ne sorun oldu?",
+            "en": "What was the problem in the first month?"
+          },
+          "options": [
+            "İnternet yavaştı.",
+            "Su yoktu.",
+            "Komşular gürültülüydü."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Şehre dönmeyi planlıyor.",
+            "en": "He plans to go back to the city."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

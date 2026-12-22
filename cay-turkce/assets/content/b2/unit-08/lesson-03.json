@@ -4,8 +4,8 @@
   "unit": 8,
   "lesson": 3,
   "title": {
-    "tr": "Damdan düştüm",
-    "en": "I fell off the roof"
+    "tr": "Gülmenin tadı",
+    "en": "The taste of laughter"
   },
   "grammarFocus": [
     "-(y)A gel-: for a long time",
@@ -452,23 +452,85 @@
       "items": [
         {
           "title": {
-            "tr": "Avrupalı öğrenciler Türk kültürünü öğreniyor"
+            "tr": "Üç kısa gülüş"
           },
-          "audioFile": "media/b2-u08-l03-t1.mp3"
-        },
-        {
-          "title": {
-            "tr": "Damdan düştüm"
-          },
-          "audioFile": "media/b2-u08-l03-t2.mp3"
+          "audioFile": "media/b2-u08-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Büyüklerimiz öteden beri zor günde gülmeyi öğütlegelmiştir. İşte mahalleden bir örnek."
+            },
+            {
+              "speaker": "emre",
+              "tr": "Geçen gün merdivenden yuvarlandım. Komşum koştu, 'Bir şey oldu mu?' dedi. 'Olmadı, ineyazdım sadece, biraz hızlı indim' dedim. O da 'İyi, yukarıda unuttuğun şapkayı da öyle al' dedi. O günden beri asansör kullanıyorum."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Track 1: a report about European students on a project about Turkish culture and village hospitality (the book asks about the project's aim and who came). Track 2: the story of 'Damdan düştüm'. No transcripts are available. Ask the student to summarise the first in three sentences and retell the second with the aspect verbs from this unit."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a report about European students learning about Turkish culture and to the story 'Damdan düştüm'. Note the aim of the project and the lesson of the story."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Emre nereden yuvarlandı?",
+            "en": "What did Emre fall down?"
+          },
+          "options": [
+            "Merdivenden",
+            "Ağaçtan",
+            "Damdan"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Komşu ne sordu?",
+            "en": "What did the neighbour ask?"
+          },
+          "options": [
+            "'Bir şey oldu mu?'",
+            "'Saat kaç?'",
+            "'Nereye?'"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Emre şimdi ne kullanıyor?",
+            "en": "What does Emre use now?"
+          },
+          "options": [
+            "Asansör",
+            "Baston",
+            "Kask"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Büyükler zor günde gülmeyi öğütlemiş.",
+            "en": "Elders advise laughing in hard times."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

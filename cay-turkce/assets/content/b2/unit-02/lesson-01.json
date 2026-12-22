@@ -618,17 +618,81 @@
       "items": [
         {
           "title": {
-            "tr": "Dünyada farklı düğünler"
+            "tr": "Bir düğün, iki aile"
           },
-          "audioFile": "media/b2-u02-l01-t1.mp3"
+          "audioFile": "media/b2-u02-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "sofia",
+              "tr": "Hafta sonu ilk kez bir Türk düğününe gittim. Salona girdiğim zaman davul çalıyordu. Gelinle damat dans ederken herkes onların etrafında dönüyordu. Takı töreni sırasında insanlar sıraya girip altın taktılar. Ben ne yapacağımı bilemedim. Yanımdaki teyze elime küçük bir zarf tutuşturdu. İspanya'da evlendiğim zaman ben de davul isteyeceğim."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Wedding traditions in different countries. No transcript is available. Before listening, show the student a list of countries and ask them to guess one tradition for each. While listening, they match what they hear to the country."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to wedding traditions from different countries. Note at least three traditions and which country they come from."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Sofia salona girdiğinde ne oluyordu?",
+            "en": "What was happening when she entered?"
+          },
+          "options": [
+            "Davul çalıyordu.",
+            "Yemek dağıtılıyordu.",
+            "Fotoğraf çekiliyordu."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Takı töreninde insanlar ne yaptı?",
+            "en": "What did people do at the gift ceremony?"
+          },
+          "options": [
+            "Altın taktılar.",
+            "Şiir okudular.",
+            "Pasta kestiler."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Sofia'ya kim yardım etti?",
+            "en": "Who helped Sofia?"
+          },
+          "options": [
+            "Yanındaki teyze",
+            "Gelin",
+            "Garson"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Sofia kendi düğününde davul istemiyor.",
+            "en": "Sofia doesn't want a drum at her wedding."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

@@ -542,17 +542,44 @@
       "items": [
         {
           "title": {
-            "tr": "Kan grubu ve beslenme"
+            "tr": "Diyetisyende"
           },
-          "audioFile": "media/b2-u04-l01-t1.mp3"
+          "audioFile": "media/b2-u04-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "tom",
+              "tr": "İnternette okudum, iki hafta boyunca sadece lahana çorbası içersem on kilo verirmişim."
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Böyle listelere güvenmeyin. Aç kaldığınız sürece vücudunuz enerjiyi saklar."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Ne yapmalıyım?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Üç öğün yiyin. Gün boyunca su için. Sofraya sebze koyun. Haftada dört gün, yarım saat yürüyün. Yavaş yediğiniz sürece daha az yersiniz."
+            },
+            {
+              "speaker": "tom",
+              "tr": "Peki baklava?"
+            },
+            {
+              "speaker": "zeynep",
+              "tr": "Haftada bir dilim. Keyfini çıkararak."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A text that claims your blood type should decide what you eat. Make it clear that this is one author's claim, not scientific consensus. After listening, discuss critically: what does the text claim, and what evidence would we need?"
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a text about blood type and nutrition and answer the questions below. Remember: it presents one author's opinion."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
     },
     {
       "type": "quiz",
@@ -564,51 +591,52 @@
         {
           "kind": "mcq",
           "question": {
-            "tr": "Konuşmacıya göre dünyada aynı olan iki insan var mı?",
-            "en": "According to the speaker, are there two identical people in the world?"
+            "tr": "Tom ne okumuş?",
+            "en": "What had Tom read?"
           },
           "options": [
-            "Hayır, yok",
-            "Evet, çok var",
-            "Sadece ikizler"
+            "Lahana çorbasıyla kilo verildiğini",
+            "Koşunun zararlı olduğunu",
+            "Suyun kilo aldırdığını"
           ],
           "answer": 0
         },
         {
           "kind": "mcq",
           "question": {
-            "tr": "Konuşmacıya göre ne yiyeceğimizi ne belirler?",
-            "en": "According to the speaker, what decides what we should eat?"
+            "tr": "Diyetisyen kaç öğün öneriyor?",
+            "en": "How many meals does she advise?"
           },
           "options": [
-            "Kan grubumuz",
-            "Yaşımız",
-            "Mevsim"
+            "Bir",
+            "Üç",
+            "Altı"
           ],
-          "answer": 0
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Haftada kaç gün yürümeli?",
+            "en": "How many days should he walk?"
+          },
+          "options": [
+            "İki",
+            "Dört",
+            "Yedi"
+          ],
+          "answer": 1
         },
         {
           "kind": "trueFalse",
           "statement": {
-            "tr": "Konuşmacı doğru ya da yanlış beslenme biçimi diye bir şey olmadığını söylüyor.",
-            "en": "The speaker says there is no such thing as a right or wrong way of eating."
+            "tr": "Baklava tamamen yasak.",
+            "en": "Baklava is completely forbidden."
           },
-          "answer": true
-        },
-        {
-          "kind": "mcq",
-          "question": {
-            "tr": "Bu metin nasıl bir metin?",
-            "en": "What kind of text is this?"
-          },
-          "options": [
-            "Bir yazarın iddiası",
-            "Bilimsel bir rapor",
-            "Bir yemek tarifi"
-          ],
-          "answer": 0
+          "answer": false
         }
-      ]
+      ],
+      "starterRevision": 2
     },
     {
       "type": "listening",

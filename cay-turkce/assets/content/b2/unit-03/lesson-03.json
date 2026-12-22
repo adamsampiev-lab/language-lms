@@ -4,8 +4,8 @@
   "unit": 3,
   "lesson": 3,
   "title": {
-    "tr": "Tahta çanaklar",
-    "en": "The wooden bowls"
+    "tr": "Dedelerin sofrası",
+    "en": "Grandfather's place at the table"
   },
   "grammarFocus": [
     "reported wishes: -mAsInI dilemek",
@@ -511,23 +511,81 @@
       "items": [
         {
           "title": {
-            "tr": "Tahta çanaklar"
+            "tr": "Dedemin sandalyesi"
           },
-          "audioFile": "media/b2-u03-l03-t1.mp3"
-        },
-        {
-          "title": {
-            "tr": "Yaşlılığa hazır mısınız?"
-          },
-          "audioFile": "media/b2-u03-l03-t2.mp3"
+          "audioFile": "media/b2-u03-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "zeynep",
+              "tr": "Dedem seksen altı yaşında. Geçen kış artık yalnız yaşayamayacağını anladık. Bizimle oturmasını istedik, kabul etmedi. Sonunda bir sandalyeyle geldi: kendi sandalyesiyle. Ondan başka bir şey getirmedi. Şimdi oğlum ona ne istediğini sorunca 'Sofrada yerim olsun, yeter' diyor. Akşamları herkesin telefonu bırakmasını rica etti. İlk hafta zordu, şimdi en güzel saatimiz o."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "Track 1 is the folk tale of the wooden bowls (the book asks students to put pictures in order; ask the student to retell the events in order instead). Track 2 is a talk about how the body changes with age (sight, hearing, memory). No transcripts are available."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the folk tale of the wooden bowls and a talk about ageing. Retell the tale in five sentences, and note two changes in the body that come with age."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Dede kaç yaşında?",
+            "en": "How old is the grandfather?"
+          },
+          "options": [
+            "Yetmiş altı",
+            "Seksen altı",
+            "Doksan altı"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yanında ne getirdi?",
+            "en": "What did he bring?"
+          },
+          "options": [
+            "Sandalyesini",
+            "Radyosunu",
+            "Yatağını"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ne rica etti?",
+            "en": "What did he ask for?"
+          },
+          "options": [
+            "Telefonların bırakılmasını",
+            "Televizyonun açılmasını",
+            "Erken yatılmasını"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Başta hemen kabul etti.",
+            "en": "He agreed at once."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

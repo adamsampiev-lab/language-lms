@@ -529,17 +529,81 @@
       "items": [
         {
           "title": {
-            "tr": "Telaşla başlayan bir gün"
+            "tr": "Misafirler yolda"
           },
-          "audioFile": "media/b2-u04-l02-t1.mp3"
+          "audioFile": "media/b2-u04-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "elif",
+              "tr": "Telefon çalar çalmaz anladım: teyzemler yoldaymış, altı kişi. Evde yalnız yoğurt ve un vardı. Markete koşacağım sırada komşum kapıyı çaldı. Durumu duyunca kıymasını getirdi. Birlikte mantı açtık. Son mantıyı kapatır kapatmaz zil çaldı. Teyzem tabağına bakıp 'Bu kadar küçük mantıyı ancak ben yaparım sanıyordum' dedi."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A woman's day starts with one disaster after another and ends sweetly. No transcript is available. The book asks: what does she see as soon as she opens the bathroom door, what happens just as the repairman is about to lay the pipes, what happens as soon as she enters the kitchen? Ask the student to answer with -ar -maz and -acağı sırada."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to the story of a hectic day. Retell three moments using 'açar açmaz', '… -acağı sırada' and '-ince'."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kaç misafir geliyordu?",
+            "en": "How many guests were coming?"
+          },
+          "options": [
+            "Üç",
+            "Altı",
+            "On"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Komşu ne getirdi?",
+            "en": "What did the neighbour bring?"
+          },
+          "options": [
+            "Kıyma",
+            "Yoğurt",
+            "Ekmek"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ne pişirdiler?",
+            "en": "What did they make?"
+          },
+          "options": [
+            "Mantı",
+            "Pilav",
+            "Börek"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Zil mantılar bitmeden çaldı.",
+            "en": "The bell rang before they had finished."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

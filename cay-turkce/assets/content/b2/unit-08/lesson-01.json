@@ -559,17 +559,81 @@
       "items": [
         {
           "title": {
-            "tr": "Türk kahvesi"
+            "tr": "Kahve nasıl yapılır?"
           },
-          "audioFile": "media/b2-u08-l01-t1.mp3"
+          "audioFile": "media/b2-u08-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "murat",
+              "tr": "Misafir gelince hemen bir kahve yapıvereyim dersin, ama kahve aceleyi sevmez. Cezveye soğuk su koy. Bir fincana iki kaşık kahve. Şekerini baştan sor. Kısık ateşte bekle; karıştırıp durma. Köpük yükselince al, fincanlara paylaştır, sonra bir kez daha kaynat. Yanına bir bardak su koymayı unutma. Bir de lokum oldu mu tamam."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about the history and preparation of Turkish coffee. No transcript is available. The book gives statements to tick (Europeans got to know coffee thanks to the Arabs, Turkish coffee has its own way of being brewed, it's served in glasses (false: in cups), no foam (false), a spoon before drinking (?)). Use six such statements as a true/false task and correct the false ones."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about Turkish coffee. Note two steps of how it is made and one custom around drinking it."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Cezveye nasıl su konur?",
+            "en": "What water goes in the pot?"
+          },
+          "options": [
+            "Soğuk",
+            "Sıcak",
+            "Kaynar"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Şeker ne zaman sorulur?",
+            "en": "When do you ask about sugar?"
+          },
+          "options": [
+            "Baştan",
+            "İçerken",
+            "Sonunda"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Kahveyi sürekli karıştırmak gerekir.",
+            "en": "You must keep stirring."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yanına ne konur?",
+            "en": "What is served with it?"
+          },
+          "options": [
+            "Su",
+            "Süt",
+            "Ayran"
+          ],
+          "answer": 0
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

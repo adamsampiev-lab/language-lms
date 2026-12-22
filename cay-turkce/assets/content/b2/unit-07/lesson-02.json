@@ -4,8 +4,8 @@
   "unit": 7,
   "lesson": 2,
   "title": {
-    "tr": "Verimli çalışma",
-    "en": "Studying efficiently"
+    "tr": "Sınava bir hafta",
+    "en": "A week before the exam"
   },
   "grammarFocus": [
     "-DIğI takdirde / -mAsI durumunda / -mAsI hâlinde: in case, if (formal)",
@@ -515,17 +515,81 @@
       "items": [
         {
           "title": {
-            "tr": "Neler yapılmamalı?"
+            "tr": "Sınav salonu kuralları"
           },
-          "audioFile": "media/b2-u07-l02-t1.mp3"
+          "audioFile": "media/b2-u07-l02-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Sevgili adaylar, sınav saat onda başlayacaktır. Kimliğiniz yanınızda olmadığı takdirde salona alınmayacaksınız. Telefonlar kapıdaki görevliye teslim edilmelidir. Telefonunuzun çalması durumunda sınavınız geçersiz sayılır. İlk otuz dakika dışarı çıkmak yasaktır. Rahatsızlanmanız hâlinde elinizi kaldırın. Hepinize başarılar."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk about what NOT to do when studying. No transcript is available. The book gives statements to tick (studying at the desk helps concentration, noisy places lower efficiency, music while studying, TV on, soundproof walls…). Use six such statements as a true/false task while listening."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about studying. Note three things you should NOT do when studying."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Sınav kaçta başlayacak?",
+            "en": "When does the exam start?"
+          },
+          "options": [
+            "Dokuzda",
+            "Onda",
+            "On birde"
+          ],
+          "answer": 1
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Kimliği olmayan ne olur?",
+            "en": "What happens without ID?"
+          },
+          "options": [
+            "Salona alınmaz.",
+            "Geç girer.",
+            "Ceza öder."
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Telefon çalarsa sınav geçersiz sayılır.",
+            "en": "A ringing phone voids the exam."
+          },
+          "answer": true
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Rahatsızlanan ne yapmalı?",
+            "en": "What should someone who feels ill do?"
+          },
+          "options": [
+            "Elini kaldırmalı.",
+            "Dışarı çıkmalı.",
+            "Telefon etmeli."
+          ],
+          "answer": 0
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

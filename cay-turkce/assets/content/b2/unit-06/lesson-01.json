@@ -590,17 +590,85 @@
       "items": [
         {
           "title": {
-            "tr": "Hava durumu"
+            "tr": "Hava raporu ve diz"
           },
-          "audioFile": "media/b2-u06-l01-t1.mp3"
+          "audioFile": "media/b2-u06-l01-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Yarın Marmara'da hava sabah açık olmasına rağmen öğleden sonra kapanacak. Kuvvetli lodos bekleniyor; bazı vapur seferleri iptal edilebilir. Sıcaklık yüksek olduğu hâlde rüzgâr yüzünden serin hissedilecek."
+            },
+            {
+              "speaker": "murat",
+              "tr": "Ben bunu dün akşamdan biliyordum. Dizlerim sızladı mı yağmur gelir."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A text about people who can predict the weather and how weather forecasting works. No transcript is available. Before listening, ask the student whether they believe in folk forecasting. After listening, ask what the text says about it."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a text about predicting the weather. Note one folk way of predicting the weather and one thing about scientific forecasts."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yarın sabah hava nasıl olacak?",
+            "en": "What will tomorrow morning be like?"
+          },
+          "options": [
+            "Açık",
+            "Karlı",
+            "Sisli"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Ne iptal edilebilir?",
+            "en": "What might be cancelled?"
+          },
+          "options": [
+            "Vapur seferleri",
+            "Uçuşlar",
+            "Okullar"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Hangi rüzgâr bekleniyor?",
+            "en": "Which wind is expected?"
+          },
+          "options": [
+            "Lodos",
+            "Poyraz",
+            "Meltem"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Murat Bey havayı dizlerinden anlıyor.",
+            "en": "Murat Bey reads the weather from his knees."
+          },
+          "answer": true
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",

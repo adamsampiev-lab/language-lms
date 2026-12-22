@@ -4,8 +4,8 @@
   "unit": 1,
   "lesson": 3,
   "title": {
-    "tr": "Değişim programı",
-    "en": "The exchange programme"
+    "tr": "Bir yıl yurt dışında",
+    "en": "A year abroad"
   },
   "grammarFocus": [
     "participles -(A)r / -(I)r, -mAz, -(y)AsI",
@@ -531,17 +531,81 @@
       "items": [
         {
           "title": {
-            "tr": "Değişim toplantısı"
+            "tr": "Değişim bilgilendirme toplantısı"
           },
-          "audioFile": "media/b2-u01-l03-t1.mp3"
+          "audioFile": "media/b2-u01-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Arkadaşlar, gelecek yılın değişim programı için başvurular on beş Mart'a kadar açık. İstenen belgeler şunlar: not dökümü, niyet mektubu ve bir öğretim üyesinden referans. Dil sınavından geçer not almayan aday görüşmeye çağrılmayacak. Burs, kira masrafının yaklaşık yarısını karşılıyor. Gideceğiniz üniversitede okunası çok ders, gezilesi çok yer var, ama ders seçiminizi gitmeden onaylatmayı unutmayın."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "An information meeting about an international exchange programme. No transcript is available. Before listening, the student writes four questions they would ask at such a meeting. While listening, they tick the questions that are answered."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to an information meeting about an exchange programme. Note who can apply, what documents are needed and one piece of advice."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Son başvuru tarihi ne?",
+            "en": "What is the deadline?"
+          },
+          "options": [
+            "On beş Mart",
+            "Bir Nisan",
+            "On beş Mayıs"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Aşağıdakilerden hangisi istenmiyor?",
+            "en": "Which is not required?"
+          },
+          "options": [
+            "Niyet mektubu",
+            "Referans",
+            "Sağlık raporu"
+          ],
+          "answer": 2
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Burs kiranın tamamını karşılıyor.",
+            "en": "The grant covers the whole rent."
+          },
+          "answer": false
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Gitmeden önce neyi onaylatmalı?",
+            "en": "What must be approved before leaving?"
+          },
+          "options": [
+            "Ders seçimini",
+            "Uçak biletini",
+            "Ev sözleşmesini"
+          ],
+          "answer": 0
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "reading",

@@ -4,8 +4,8 @@
   "unit": 4,
   "lesson": 3,
   "title": {
-    "tr": "Can boğazdan gelir",
-    "en": "Life comes through the throat"
+    "tr": "Tencerede ne var?",
+    "en": "What's in the pot?"
   },
   "grammarFocus": [
     "-DIkçA: the more …, the more / whenever",
@@ -547,17 +547,81 @@
       "items": [
         {
           "title": {
-            "tr": "Can boğazdan gelir"
+            "tr": "Bir lokanta, tek tencere"
           },
-          "audioFile": "media/b2-u04-l03-t1.mp3"
+          "audioFile": "media/b2-u04-l03-n1.mp3",
+          "script": [
+            {
+              "speaker": "narrator",
+              "tr": "Moda'da küçük bir lokantada menü yok. Aşçı Sevim Hanım sabah pazarda ne bulursa onu pişiriyor. Mevsim değiştikçe tencerenin rengi de değişiyor: kışın mercimek, yazın taze fasulye. Sevim Hanım'a göre yemek paylaşıldıkça güzelleşiyor. Parası olmayan öğrenciler için duvarda bir defter duruyor. Ödeyebildikçe öderler, diyor. Deftere yazılan borcun çoğu geri gelmiş."
+            }
+          ]
         }
       ],
       "tutorNote": {
-        "en": "A talk with surprising numbers about how much and how often people eat in a lifetime. No transcript is available. Ask the student to note the numbers they hear and say what they mean."
+        "en": "Play the track twice. First time the student just listens; second time they answer the questions below."
       },
       "selfStudyNote": {
-        "en": "Listen to a talk about eating habits. Note at least two numbers you hear and what they refer to."
-      }
+        "en": "Listen twice, then answer the questions below."
+      },
+      "starterRevision": 2
+    },
+    {
+      "type": "quiz",
+      "title": {
+        "en": "Listening questions"
+      },
+      "check": "automatic",
+      "items": [
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Lokantada ne yok?",
+            "en": "What doesn't the restaurant have?"
+          },
+          "options": [
+            "Menü",
+            "Masa",
+            "Aşçı"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Yazın ne pişiyor?",
+            "en": "What is cooked in summer?"
+          },
+          "options": [
+            "Taze fasulye",
+            "Mercimek",
+            "Balık"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "mcq",
+          "question": {
+            "tr": "Defter kimler için?",
+            "en": "Who is the notebook for?"
+          },
+          "options": [
+            "Parası olmayan öğrenciler",
+            "Turistler",
+            "Komşular"
+          ],
+          "answer": 0
+        },
+        {
+          "kind": "trueFalse",
+          "statement": {
+            "tr": "Borçların çoğu ödenmemiş.",
+            "en": "Most debts were never paid."
+          },
+          "answer": false
+        }
+      ],
+      "starterRevision": 2
     },
     {
       "type": "speaking",
