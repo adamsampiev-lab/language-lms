@@ -34,35 +34,29 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
             <AppName />
           </a>
           <span className="spacer" />
-          {([['/words', 'openbook', t('words'), 'words'], ['/grammar', 'grammar', t('grammar'), 'grammar'], ['/forms', 'forms', t('forms'), 'forms']] as const).map(
-            ([href, icon, label, r]) => (
-              <button key={href} className={`icon-btn accent top-link wide-only ${parts[0] === r ? 'on' : ''}`} onClick={() => go(href)} aria-label={label} title={label}>
+          {/* phones: every icon has a small name under it (owner 2026-12-23) */}
+          {([['/words', 'openbook', t('words'), t('words'), 'words'], ['/grammar', 'grammar', t('grammar'), t('grammar'), 'grammar'], ['/forms', 'forms', t('forms'), t('formsShort'), 'forms']] as const).map(
+            ([href, icon, label, short, r]) => (
+              <button key={href} className={`icon-btn accent top-link ${parts[0] === r ? 'on' : ''}`} onClick={() => go(href)} aria-label={label} title={label}>
                 <Icon name={icon} />
+                <span className="ib-l">{short}</span>
               </button>
             ),
           )}
           <button className="icon-btn accent top-link" onClick={() => openHereBoard(t('boardFree'))} aria-label={t('board')} title={t('board')}>
             <Icon name="board" />
+            <span className="ib-l">{t('board')}</span>
           </button>
           <span className="appbar-sep wide-only" />
           <button className="icon-btn" onClick={() => setSheet(true)} aria-label={t('settingsSheet')} title={t('settingsSheet')}>
             <Icon name="tune" />
+            <span className="ib-l">{t('navSettings')}</span>
           </button>
-          <button className="icon-btn" onClick={() => go('/account')} aria-label={t('profile')} title={t('profile')}>
+          <button className={`icon-btn ${parts[0] === 'account' ? 'on' : ''}`} onClick={() => go('/account')} aria-label={t('navProfile')} title={t('navProfile')}>
             <Icon name="account" />
+            <span className="ib-l">{t('navProfile')}</span>
           </button>
         </div>
-        {/* phones: Words, Grammar and Word forms with their names, under the top bar (no bottom bar) */}
-        <nav className="topnav">
-          {([['/words', 'openbook', t('words'), 'words'], ['/grammar', 'grammar', t('grammar'), 'grammar'], ['/forms', 'forms', t('forms'), 'forms']] as const).map(
-            ([href, icon, label, r]) => (
-              <a key={href} href={'#' + href} className={parts[0] === r ? 'on' : ''} aria-current={parts[0] === r ? 'page' : undefined}>
-                <Icon name={icon} />
-                <span>{label}</span>
-              </a>
-            ),
-          )}
-        </nav>
       </header>
       {banner && !liveOn && (
         <div className="modebar">

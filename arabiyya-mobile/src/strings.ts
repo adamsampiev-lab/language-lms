@@ -176,6 +176,8 @@ const S = {
   lessonsDone: { ar: 'دروس مكتملة', en: 'lessons done', ru: 'уроков пройдено' },
   showText: { ar: 'أظهر النص', en: 'Show the text', ru: 'Показать текст' },
   test: { ar: 'اختبر نفسك', en: 'Test yourself', ru: 'Проверь себя' },
+  navSettings: { ar: 'الإعدادات', en: 'Settings', ru: 'Настройки' },
+  navProfile: { ar: 'الحساب', en: 'Profile', ru: 'Профиль' },
   board: { ar: 'السبورة', en: 'Whiteboard', ru: 'Доска' },
   boardHint: { ar: 'اكتب أو ارسم بإصبعك أو بالقلم', en: 'Write or draw with your finger, stylus or mouse', ru: 'Пишите или рисуйте пальцем, стилусом или мышью' },
   boardSaved: { ar: 'حُفظت السبورة', en: 'Board saved', ru: 'Доска сохранена' },
