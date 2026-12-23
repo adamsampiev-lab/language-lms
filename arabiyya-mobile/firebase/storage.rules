@@ -1,0 +1,18 @@
+rules_version = '2';
+// Lesson videos uploaded by tutors (owner 2026-12-23): videos/<tutor uid>/<file>.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function staff(uid) {
+      return firestore.exists(/databases/(default)/documents/tutors/$(uid))
+        || firestore.exists(/databases/(default)/documents/admins/$(uid));
+    }
+    match /videos/{uid}/{file} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid && staff(uid)
+        && request.resource.size < 500 * 1024 * 1024
+        && request.resource.contentType.matches('video/.*');
+      allow delete: if request.auth != null && (request.auth.uid == uid
+        || firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid)));
+    }
+  }
+}

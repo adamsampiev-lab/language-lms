@@ -192,6 +192,29 @@ service cloud.firestore {
       allow delete: if isAdmin() || (signedIn() && (resource.data.tutorUid == request.auth.uid || resource.data.studentUid == request.auth.uid));
     }
 
+    // videos/{id}: a video a tutor added to a lesson; seen by the tutor, the tutor's students,
+    // the admin, and everyone when all == true (only the admin sets that)
+    match /videos/{id} {
+      function okVideo() {
+        let d = request.resource.data;
+        return d.tutorUid is string
+          && d.keys().hasOnly(['tutorUid', 'tutorName', 'unit', 'lesson', 'title', 'kind', 'url', 'path', 'thumb', 'questions', 'all', 'at'])
+          && d.unit is string && d.unit.size() <= 40 && d.lesson is number
+          && d.title is string && d.title.size() <= 200
+          && d.kind in ['link', 'file']
+          && d.url is string && d.url.size() <= 2000 && d.path is string && d.path.size() <= 300
+          && d.thumb is string && d.thumb.size() <= 200000
+          && d.questions is list && d.questions.size() <= 20
+          && d.all is bool && (d.all == false || isAdmin());
+      }
+      allow get, list: if resource.data.all == true || isAdmin()
+        || (signedIn() && (resource.data.tutorUid == request.auth.uid
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '') == resource.data.tutorUid));
+      allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid && okVideo();
+      allow update: if (isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid)) && request.resource.data.tutorUid == resource.data.tutorUid && okVideo();
+      allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
+    }
+
     // classes/{id}: a lesson planned in the calendar. Its tutor writes it; its members (students) read it.
     match /classes/{id} {
       function okClass() {

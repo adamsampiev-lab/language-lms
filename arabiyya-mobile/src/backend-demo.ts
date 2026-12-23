@@ -1,6 +1,7 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
-import type { Assignment, ClassPlan, Group, Impl, Invite, LessonFile, LiveDoc, Profile, Submission, TutorCard } from './backend';
+import type { Assignment, ClassPlan, Group, Impl, Invite, LessonFile, LessonVideo, LiveDoc, Profile, Submission, TutorCard } from './backend';
+import { idbDel, idbPut } from './video';
 import { newCode } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
@@ -21,6 +22,7 @@ interface DB {
   groups?: Record<string, Group>;
   subs?: Record<string, Submission>;
   classes?: Record<string, ClassPlan>;
+  videos?: Record<string, LessonVideo>;
   me: string | null;
 }
 const KEY = 'yusr.demo';
@@ -226,6 +228,46 @@ export function create(): Impl {
       if (db.classes?.[id]) db.classes[id].live = code;
       write(db);
       dispatchEvent(new Event('yusr-classes'));
+    },
+    async lessonVideos(unit, lesson) {
+      const db = read();
+      const uid = me();
+      const r = uid ? role(db, uid) : 'student';
+      const tu = uid ? db.users[uid]?.tutorUid ?? '' : '';
+      return Object.values(db.videos ?? {})
+        .filter((v) => v.unit === unit && v.lesson === lesson && (v.all || r === 'admin' || v.tutorUid === uid || (tu && v.tutorUid === tu)))
+        .sort((a, b) => a.at - b.at);
+    },
+    async myVideos() {
+      const db = read();
+      const uid = me()!;
+      return Object.values(db.videos ?? {})
+        .filter((v) => role(db, uid) === 'admin' || v.tutorUid === uid)
+        .sort((a, b) => b.at - a.at);
+    },
+    async saveVideo(v) {
+      const db = read();
+      const id = v.id || 'v' + Math.random().toString(36).slice(2, 10);
+      db.videos = { ...db.videos, [id]: { ...(db.videos?.[id] ?? { at: Date.now() }), ...v, id } as LessonVideo };
+      write(db);
+      return id;
+    },
+    async deleteVideo(v) {
+      const db = read();
+      delete db.videos?.[v.id];
+      write(db);
+      if (v.path) await idbDel(v.path).catch(() => {});
+    },
+    async deleteVideoFile(path) {
+      await idbDel(path).catch(() => {});
+    },
+    async uploadVideo(file, onProgress) {
+      // the demo keeps the file in this browser (IndexedDB)
+      const path = 'f' + Math.random().toString(36).slice(2, 10);
+      onProgress(30);
+      await idbPut(path, file);
+      onProgress(100);
+      return { url: 'idb:' + path, path };
     },
     async sendSubmission(x) {
       const db = read();

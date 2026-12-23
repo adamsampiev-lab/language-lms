@@ -237,6 +237,7 @@ export const KIND: Record<string, Record<Lang, string>> = {
 export const STEP: Record<string, Record<Lang, string>> = {
   dialogues: { ar: 'الحوارات', en: 'Dialogues', ru: 'Диалоги' },
   files: { ar: 'مواد إضافية', en: 'Extra materials', ru: 'Доп. материалы' },
+  video: { ar: 'فيديو', en: 'Video', ru: 'Видео' },
   dialogue: { ar: 'حوار', en: 'Dialogue', ru: 'Диалог' },
   vocab: { ar: 'مفردات', en: 'Words', ru: 'Слова' },
   choice: { ar: 'اختر', en: 'Choose', ru: 'Выбор' },

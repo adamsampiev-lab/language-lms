@@ -5,6 +5,7 @@
 //   /studio/<level>/<unit>/<lesson>   the lesson: its blocks
 // Saving is automatic (a moment after each change). Pictures are made smaller in the browser
 // (at most 100 KB) and stored separately.
+import { Videos, VideosLink } from './Videos';
 import { Files, filesTitle } from '../components/Files';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { backend, useAccount, type Profile } from '../backend';
@@ -222,6 +223,7 @@ export function Studio({ parts }: { parts: string[] }) {
         </Panel>
       </Shell>
     );
+  if (parts[0] === 'videos') return <Videos user={user} />;
   if (parts[0] === 'core') return user.role === 'admin' ? <Core parts={parts.slice(1)} /> : <LevelList user={user} levels={levels ?? []} />;
   if (!levels) return <Shell>{<div className="loading" />}</Shell>;
   const [lid, ukey, lkey] = parts;
@@ -272,6 +274,7 @@ function LevelList({ user, levels }: { user: Profile; levels: CLevel[] }) {
       <Crumbs items={[[t('home'), '/'], [s('studio')]]} />
       <h1 className="display page-title">{s('studio')}</h1>
       <p className="muted">{s('intro')}</p>
+      <VideosLink />
       {user.role === 'admin' && <CoreLevels />}
       <h2 className="h2 studio-h2">{s('myLevels')}</h2>
       <button className="btn block" onClick={create} disabled={busy}>

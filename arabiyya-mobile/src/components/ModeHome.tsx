@@ -220,7 +220,7 @@ function TutorPrep() {
   return (
     <>
       <Card icon="pen" title={t('studio')} text={t('studioCardText')} onClick={() => go('/studio')} />
-      <Card icon="video" title={a('mVideos')} text={a('mVideosText')} onClick={() => go('/studio')} />
+      <Card icon="video" title={a('mVideos')} text={a('mVideosText')} onClick={() => go('/studio/videos')} />
     </>
   );
 }

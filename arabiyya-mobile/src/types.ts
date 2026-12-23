@@ -56,6 +56,8 @@ export type Step =
   | (StepBase & { t: 'dialogues'; items: (StepBase & { t: 'dialogue'; img?: Img; lines: { s: string; ar: string; tr?: L }[] })[] })
   // view only: the lesson's extra files (PDF, Word) that tutors upload
   | (StepBase & { t: 'files' })
+  // view only: a video a tutor added to the lesson
+  | (StepBase & { t: 'video'; vid: import('./backend').LessonVideo })
   // text or extra material made by a tutor: Arabic text, translation, picture, link
   | (StepBase & { t: 'text'; ar?: string; tr?: L; img?: Img; link?: string; linkLabel?: string });
 

@@ -44,6 +44,23 @@ export interface Group {
   invite: string;
   live: string;
 }
+/** A video a tutor added to a lesson (owner 2026-12-23): a link (YouTube, VK, Rutube, Drive…) or an
+ *  uploaded file; thumb = picture URL or small data URL; all = shown to everyone (admin only). */
+export interface LessonVideo {
+  id: string;
+  tutorUid: string;
+  tutorName: string;
+  unit: string;
+  lesson: number;
+  title: string;
+  kind: 'link' | 'file';
+  url: string;
+  path: string; // storage path of an uploaded file ('' for links)
+  thumb: string;
+  questions: string[];
+  all: boolean;
+  at: number;
+}
 /** A planned lesson in the calendar. start = first time (ms, UTC); weekly lessons repeat every 7 days
  *  until "until" (0 = no end); "skip" = starts of single cancelled times. members = students who see it. */
 export interface ClassPlan {
@@ -179,6 +196,15 @@ export interface Impl {
   watchClasses(cb: (c: ClassPlan[]) => void): () => void;
   saveClass(c: Omit<ClassPlan, 'id'> & { id?: string }): Promise<string>;
   deleteClass(id: string): Promise<void>;
+  /** videos of a lesson that I may see (mine, my tutor's, the ones for everyone) */
+  lessonVideos(unit: string, lesson: number): Promise<LessonVideo[]>;
+  /** videos I added (admin: all) */
+  myVideos(): Promise<LessonVideo[]>;
+  saveVideo(v: Omit<LessonVideo, 'id' | 'at'> & { id?: string }): Promise<string>;
+  deleteVideo(v: LessonVideo): Promise<void>;
+  deleteVideoFile(path: string): Promise<void>;
+  /** upload a video file; returns its URL and storage path */
+  uploadVideo(file: File, onProgress: (pct: number) => void): Promise<{ url: string; path: string }>;
   setClassLive(id: string, code: string): Promise<void>;
   sendSubmission(s: Omit<Submission, 'id' | 'at' | 'status' | 'comment' | 'grade' | 'checkedAt'>): Promise<void>;
   listSubmissions(asTutor: boolean): Promise<Submission[]>;

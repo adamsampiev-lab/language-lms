@@ -13,6 +13,8 @@ import { play, sourceFor, stopAudio, type AudioSource } from '../audio';
 import { stripMarks } from '../script';
 import { go } from '../router';
 import { Files } from '../components/Files';
+import { VideoStep } from '../components/VideoBlock';
+import { useLessonVideos, useWatched, WATCHED_OK } from '../video';
 import { WordModes } from '../pages/Words';
 import { say, useSynced, useSyncedEvent } from '../livesync';
 
@@ -628,7 +630,7 @@ function Media({ step }: P<'media'>) {
 // ---------------- Homework ----------------
 // Ticks are kept with the progress (so they follow the account to every device).
 // A student sends the result to their tutor; a tutor sends the task with a lesson link to a student.
-export type LessonCtx = { dialogues: number; dlgStep: number; vocabStep: number };
+export type LessonCtx = { dialogues: number; dlgStep: number; vocabStep: number; videoStep?: Record<string, number> };
 const hwKind = (it: L & { do?: HwDo }): HwDo | 'voice' | undefined => {
   if (it.do) return it.do;
   const x = `${it.ru} ${it.en}`;
@@ -660,6 +662,10 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
   const unit = where.slice(0, where.lastIndexOf('/'));
   const lessonN = Number(where.slice(where.lastIndexOf('/') + 1));
   const items = step.items.map((it, i) => ({ it, i, kind: hwKind(it) })).filter((x) => x.kind !== 'voice');
+  // videos the tutor added to the lesson: ticked by themselves at 90% watched
+  const videos = useLessonVideos(where.slice(0, where.lastIndexOf('/')), Number(where.slice(where.lastIndexOf('/') + 1))) ?? [];
+  const watched = useWatched();
+  const vw = (id: string) => watched[id] ?? 0;
   const D = ctx?.dialogues ?? 0;
   const heard = (k: number) => prog.listen?.[`${where}#${k}`] ?? 0;
   const ws = { ...prog.words?.[`unit:${unit}`] };
@@ -718,7 +724,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
           ...(kind === 'listen' && D > 0 ? { note: Array.from({ length: D }, (_, k) => `${t('dlgN')} ${k + 1}: ${Math.min(heard(k), LISTEN_TIMES)}/${LISTEN_TIMES}`).join(', ') } : {}),
           ...(kind === 'words' ? { note: `${t('wSpeed')} ${ws.speed ?? 0}%, ${t('wType')} ${ws.type ?? 0}%` } : {}),
           ...(text(i).trim() ? { written: text(i).trim().slice(0, 3000) } : {}),
-        })),
+        })).concat(videos.map((v) => ({ text: a('vWatch').replace('{t}', v.title), done: vw(v.id) >= WATCHED_OK, note: `${vw(v.id)}%` }))),
       });
       setSentOk(true);
     } catch {
@@ -731,7 +737,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
   const lines = items.map(({ it, i }) => {
     const w = text(i).trim();
     return `${staff ? `${i + 1}.` : done.includes(i) ? '✓' : '○'} ${tx(it)}${!staff && w ? `\n   ✎ ${w.replace(/\n/g, '\n     ')}` : ''}`;
-  });
+  }).concat(videos.map((v, k) => `${staff ? `${items.length + k + 1}.` : vw(v.id) >= WATCHED_OK ? '✓' : '○'} ${a('vWatch').replace('{t}', v.title)}${staff ? '' : ` (${vw(v.id)}%)`}`));
   const msg = staff
     ? `${head}\n${lines.join('\n')}\n\n${t('hwOpen')}:`
     : `${head}\n${lines.join('\n')}\n${t('hwDone')}: ${items.filter((x) => done.includes(x.i)).length}/${items.length}${user ? `\n${user.name}` : ''}`;
@@ -777,6 +783,30 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
                   )}
                   {kind === 'write' && text(i).trim() && <span className="hw-written">✎ {text(i).trim()}</span>}
                   {a !== null && <span className="hw-go">{kind === 'write' ? t('hwWrite') : t('hwOpenIt')} →</span>}
+                </button>
+              </div>
+            </li>
+          );
+        })}
+        {videos.map((v) => {
+          const on = vw(v.id) >= WATCHED_OK;
+          const to = ctx?.videoStep?.[v.id] ?? -1;
+          return (
+            <li key={v.id} className="hw-li">
+              <div className={`hw-item auto ${on && !staff ? 'on' : ''}`}>
+                <button className="hw-box" onClick={() => toStep(to)} aria-label={t('hwAutoTick')} title={t('hwAutoTick')}>
+                  {on && !staff ? <Icon name="check" /> : <Icon name="lock" />}
+                </button>
+                <button className="hw-text" onClick={() => toStep(to)}>
+                  <span>{a('vWatch').replace('{t}', v.title)}</span>
+                  {!staff && (
+                    <span className="hw-meter">
+                      <span className={on ? 'ok' : ''}>
+                        {a('vWatchedPct')} {vw(v.id)}% / {WATCHED_OK}%
+                      </span>
+                    </span>
+                  )}
+                  <span className="hw-go">{t('hwOpenIt')} →</span>
                 </button>
               </div>
             </li>
@@ -848,6 +878,8 @@ export function StepView({ step, unit, lesson, title = '', ctx }: { step: Step; 
       );
     case 'files':
       return <Files unit={unit} lesson={lesson ?? 0} />;
+    case 'video':
+      return <VideoStep v={step.vid} unit={unit} lesson={lesson ?? 0} />;
     case 'vocab':
       return <Vocab step={step} unit={unit} lesson={lesson ?? 0} />;
     case 'choice':

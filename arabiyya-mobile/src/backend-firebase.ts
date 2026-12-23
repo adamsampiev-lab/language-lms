@@ -31,7 +31,7 @@ import {
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
 import { newCode as newInviteCode } from './backend';
-import type { Assignment, ClassPlan, Group, Impl, LessonFile, LiveDoc, Profile, Role, Submission, TutorCard } from './backend';
+import type { Assignment, ClassPlan, Group, Impl, LessonFile, LessonVideo, LiveDoc, Profile, Role, Submission, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
 
@@ -248,6 +248,63 @@ export function create(): Impl {
     },
     async setClassLive(id, code) {
       await updateDoc(doc(db, 'classes', id), { live: code, updatedAt: serverTimestamp() });
+    },
+    async lessonVideos(unit, lesson) {
+      const me = auth.currentUser?.uid;
+      const col = collection(db, 'videos');
+      const toV = (id: string, x: Record<string, unknown>) => ({ ...(x as unknown as LessonVideo), id, at: ms(x.at) ?? 0 });
+      const qs = [query(col, where('unit', '==', unit), where('lesson', '==', lesson), where('all', '==', true))];
+      if (me) {
+        const r = await roleOf(me);
+        if (r === 'admin') qs.splice(0, 1, query(col, where('unit', '==', unit), where('lesson', '==', lesson)));
+        else {
+          qs.push(query(col, where('unit', '==', unit), where('lesson', '==', lesson), where('tutorUid', '==', me)));
+          const u = await getDoc(doc(db, 'users', me));
+          const tu = String(u.data()?.tutorUid ?? '');
+          if (tu) qs.push(query(col, where('unit', '==', unit), where('lesson', '==', lesson), where('tutorUid', '==', tu)));
+        }
+      }
+      const seen = new Map<string, LessonVideo>();
+      for (const q of qs) {
+        const r = await getDocs(q).catch(() => null);
+        r?.docs.forEach((d) => seen.set(d.id, toV(d.id, d.data())));
+      }
+      return [...seen.values()].sort((a, b) => a.at - b.at);
+    },
+    async myVideos() {
+      const me = auth.currentUser!.uid;
+      const col = collection(db, 'videos');
+      const r = await getDocs((await roleOf(me)) === 'admin' ? col : query(col, where('tutorUid', '==', me)));
+      return r.docs.map((d) => ({ ...(d.data() as LessonVideo), id: d.id, at: ms(d.data().at) ?? 0 })).sort((a, b) => b.at - a.at);
+    },
+    async saveVideo(v) {
+      const { id, ...data } = v;
+      if (id) {
+        await updateDoc(doc(db, 'videos', id), { ...data });
+        return id;
+      }
+      return (await addDoc(collection(db, 'videos'), { ...data, at: serverTimestamp() })).id;
+    },
+    async deleteVideo(v) {
+      await deleteDoc(doc(db, 'videos', v.id));
+      if (v.path) {
+        const st = await import('firebase/storage');
+        await st.deleteObject(st.ref(st.getStorage(app), v.path)).catch(() => {});
+      }
+    },
+    async deleteVideoFile(path) {
+      const st = await import('firebase/storage');
+      await st.deleteObject(st.ref(st.getStorage(app), path)).catch(() => {});
+    },
+    async uploadVideo(file, onProgress) {
+      const st = await import('firebase/storage');
+      const me = auth.currentUser!.uid;
+      const ext = (file.name.match(/\.(\w{2,5})$/)?.[1] ?? 'mp4').toLowerCase();
+      const path = `videos/${me}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.${ext}`;
+      const r = st.ref(st.getStorage(app), path);
+      const task = st.uploadBytesResumable(r, file, { contentType: file.type || 'video/mp4' });
+      await new Promise<void>((ok, no) => task.on('state_changed', (s) => onProgress(Math.round((s.bytesTransferred / s.totalBytes) * 100)), no, () => ok()));
+      return { url: await st.getDownloadURL(r), path };
     },
     async sendSubmission(x) {
       await addDoc(collection(db, 'submissions'), { ...x, at: serverTimestamp(), status: 'new', comment: '', grade: '', checkedAt: null });

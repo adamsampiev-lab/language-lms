@@ -1,6 +1,8 @@
 // A lesson, in the Çay & Türkçe layout: breadcrumbs, title and tags, a strip of
 // numbered step chips, the current step in a white panel, then "Mark done",
 // "← Back" and "Next →" under it. Swipe left/right also moves between steps.
+import { useLessonVideos } from '../video';
+import type { LessonVideo } from '../backend';
 import { useEffect, useRef } from 'react';
 import { loadIndex, loadUnit, useLoad } from '../content';
 import { useI18n } from '../i18n';
@@ -74,7 +76,8 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
   const lesson = content?.lessons.find((l) => l.n === n);
   const files = useLessonFiles(unit, n);
   const { user: me } = useAccount();
-  const steps = lesson ? viewSteps(lesson.steps, (files?.length ?? 0) > 0 || (!!me && me.role !== 'student')) : [];
+  const videos = useLessonVideos(unit, n);
+  const steps = lesson ? viewSteps(lesson.steps, (files?.length ?? 0) > 0 || (!!me && me.role !== 'student'), videos ?? []) : [];
   const total = steps.length;
   const finished = step >= total && total > 0;
 
@@ -99,6 +102,7 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
     dialogues: lesson.steps.filter((x) => x.t === 'dialogue').length,
     dlgStep: steps.findIndex((x) => x.t === 'dialogues' || x.t === 'dialogue'),
     vocabStep: steps.findIndex((x) => x.t === 'vocab'),
+    videoStep: Object.fromEntries(steps.flatMap((x, i) => (x.t === 'video' ? [[x.vid.id, i]] : []))) as Record<string, number>,
   };
   const seen = prog.steps[`${unit}/${n}`] ?? 0;
   const lessonDone = !!prog.done[`${unit}/${n}`];
@@ -220,13 +224,18 @@ function RedirectPages({ unit, n }: { unit: string; n: number }) {
 
 /** What the student pages through: all dialogues on one page (where the first one was), and
  * the extra-materials page last. */
-export function viewSteps(src: Step[], withFiles: boolean): Step[] {
+export function viewSteps(src: Step[], withFiles: boolean, videos: LessonVideo[] = []): Step[] {
   const dl = src.filter((x): x is Extract<Step, { t: 'dialogue' }> => x.t === 'dialogue');
   const out: Step[] = [];
   for (const x of src) {
     if (x.t !== 'dialogue') out.push(x);
     else if (dl.length < 2) out.push(x);
     else if (x === dl[0]) out.push({ t: 'dialogues', title: { ar: '', ru: '', en: '' }, items: dl });
+  }
+  if (videos.length) {
+    const hw = out.findIndex((x) => x.t === 'homework');
+    const vs: Step[] = videos.map((v) => ({ t: 'video', vid: v, title: { ar: 'فيديو', ru: `Видео: ${v.title}`, en: `Video: ${v.title}` } }));
+    out.splice(hw >= 0 ? hw : out.length, 0, ...vs);
   }
   if (withFiles) out.push({ t: 'files', title: { ar: 'مَوادُّ إِضافِيَّةٌ', ru: 'Дополнительные материалы', en: 'Extra materials' } });
   return out;
