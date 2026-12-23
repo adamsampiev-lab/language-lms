@@ -6,6 +6,7 @@ import { useProgress, useSettings } from '../store';
 import { go } from '../router';
 import { Icon } from '../components/ui';
 import { GateHero, StarNum } from '../components/Gate';
+import { ArcadeHero, MosaicHero } from '../components/Looks';
 import { Footer, Panel, Shell } from '../components/shell';
 import { backend, useAccount } from '../backend';
 import { useEffect, useState } from 'react';
@@ -19,16 +20,19 @@ export function Home() {
   const { t, tx } = useI18n();
   const idx = useLoad(loadIndex, []);
   const prog = useProgress();
-  const { mode, lessonLink } = useSettings();
+  const { mode, lessonLink, look = 'star' } = useSettings();
   const { user } = useAccount();
   const a = useA();
   const tasks = useMyTasks();
   const openTasks = (tasks ?? []).filter((x) => !taskState(x, prog.hw[`${x.unit}/${x.lesson}`] ?? []).done).length;
   if (!idx) return <Shell>{<Skeleton />}</Shell>;
+  const Hero = look === 'mosaic' ? MosaicHero : look === 'arcade' ? ArcadeHero : GateHero;
   return (
     <Shell>
-      <GateHero units={idx.units.filter((u) => u.ready)} />
+      <div className="home">
+      <Hero units={idx.units.filter((u) => u.ready)} />
 
+      <div className="home-notes">
       {mode === 'tutor' && (
         <Panel className="feature live-feature" onClick={() => go('/live')}>
           <span className="feature-icon live-dot">
@@ -46,6 +50,9 @@ export function Home() {
 
       {user && <CalendarCard staff={user.role !== 'student'} />}
 
+      </div>
+
+      <section className="home-levels">
       <div className="h2-row">
         <h2>{t('chooseBook')}</h2>
         <span className="muted">{t('levels')}</span>
@@ -90,6 +97,9 @@ export function Home() {
         })}
       </div>
 
+      </section>
+
+      <section className="home-tools">
       {user?.role === 'admin' && <TutorRequests />}
       {user && user.role !== 'student' && <InboxCard />}
       {user && user.role === 'student' && (tasks?.length ?? 0) > 0 && (
@@ -174,6 +184,8 @@ export function Home() {
           <Icon name="arrow" />
         </span>
       </Panel>
+      </section>
+      </div>
       <Footer />
     </Shell>
   );

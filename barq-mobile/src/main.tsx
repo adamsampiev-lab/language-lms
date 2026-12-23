@@ -21,6 +21,7 @@ import '@fontsource/forum/cyrillic-400.css';
 import '@fontsource/rakkas/arabic-400.css';
 import './styles.css';
 import './gates.css';
+import './looks.css';
 import { App } from './App';
 import { startSync } from './sync';
 

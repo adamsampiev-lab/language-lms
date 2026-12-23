@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Lang } from './types';
 
+export type Look = 'star' | 'mosaic' | 'arcade';
 export interface Settings {
   lang: Lang;
   harakat: boolean;
@@ -9,6 +10,7 @@ export interface Settings {
   arSize: number; // 1 = normal
   uiSize?: number; // interface text size (zoom of the page), 1 = normal
   font?: 'plain' | 'art'; // plain = easy to read (default), art = the decorative fonts of the Gates
+  look?: Look; // colours and the layout of the home screen; star = default
   theme: 'light' | 'dark' | 'system';
   mode: 'self' | 'tutor';
   role: 'student' | 'tutor';

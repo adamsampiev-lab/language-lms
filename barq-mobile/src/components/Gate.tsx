@@ -18,7 +18,7 @@ const star = (c: number, r: number, turn = 0) =>
 const S = { wall: star(240, 236, Math.PI / 8), a: star(240, 212, Math.PI / 8), b: star(240, 196), c: star(240, 178, Math.PI / 8), win: star(240, 160, Math.PI / 8) };
 
 /** Pictures of the ready-made units; a unit added in the Tutor area shows its number instead. */
-const hasPic = (id: string) => /^b1u\d\d$/.test(id);
+export const hasPic = (id: string) => /^b1u\d\d$/.test(id);
 
 export function StarNum({ n, done }: { n: number; done?: boolean }) {
   return <span className={`star-num ${done ? 'done' : ''}`}>{done ? <Icon name="check" /> : <span>{n}</span>}</span>;
@@ -54,12 +54,45 @@ function Gate({ unit, state }: { unit: UnitMeta; state: string }) {
   );
 }
 
-export function GateHero({ units }: { units: UnitMeta[] }) {
+/** The unit shown on the home screen: starts with the one the student is in. */
+export function useUnitPick(units: UnitMeta[]) {
+  const prog = useProgress();
+  const [at, setAt] = useState(() => Math.max(0, units.findIndex((u) => u.id === prog.last?.unit)));
+  const done = (x: UnitMeta) => x.lessons.filter((l) => prog.done[`${x.id}/${l.n}`]).length;
+  return { at, setAt, done };
+}
+
+/** Title of the chosen unit with "Continue" and "Lessons". */
+export function UnitBody({ unit: u }: { unit: UnitMeta }) {
   const { t, tx, lang } = useI18n();
   const prog = useProgress();
   const last = prog.last;
-  const start = Math.max(0, units.findIndex((u) => u.id === last?.unit));
-  const [at, setAt] = useState(start);
+  const done = u.lessons.filter((l) => prog.done[`${u.id}/${l.n}`]).length;
+  const here = last?.unit === u.id;
+  // continue where the student stopped, else the first lesson not done yet
+  const lesson = (here && u.lessons.find((l) => l.n === last!.lesson)) || u.lessons.find((l) => !prog.done[`${u.id}/${l.n}`]) || u.lessons[0];
+  return (
+    <div className="hero-body">
+      <div className="eyebrow">
+        {t('unit')} {u.n} · {done}/{u.lessons.length}
+      </div>
+      <Ar className="gate-ar">{u.title.ar ?? ''}</Ar>
+      {lang !== 'ar' && <h1 className="display">{tx(u.title)}</h1>}
+      <div className="btn-row">
+        <button className="btn" onClick={() => go(`/lesson/${u.id}/${lesson.n}?s=${here && lesson.n === last!.lesson ? last!.step : 0}`)}>
+          {here ? t('continue') : t('open')}: {t('lesson')} {lesson.n} · {KIND[lesson.kind][lang]}
+        </button>
+        <button className="btn ghost" onClick={() => go(`/unit/${u.id}`)}>
+          {t('lessons')}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function GateHero({ units }: { units: UnitMeta[] }) {
+  const { t, tx, lang } = useI18n();
+  const { at, setAt, done } = useUnitPick(units);
   const [from, setFrom] = useState<number | null>(null); // the gate we are leaving
   const row = useRef<HTMLDivElement>(null);
   const x0 = useRef<number | null>(null);
@@ -82,10 +115,6 @@ export function GateHero({ units }: { units: UnitMeta[] }) {
     setFrom(at);
     setAt(i);
   };
-  const done = (x: UnitMeta) => x.lessons.filter((l) => prog.done[`${x.id}/${l.n}`]).length;
-  const here = last?.unit === u.id;
-  // continue where the student stopped, else the first lesson not done yet
-  const lesson = (here && u.lessons.find((l) => l.n === last!.lesson)) || u.lessons.find((l) => !prog.done[`${u.id}/${l.n}`]) || u.lessons[0];
   const forward = from === null || at > from;
   return (
     <div className="hero panel gate-hero">
@@ -107,21 +136,7 @@ export function GateHero({ units }: { units: UnitMeta[] }) {
           <Icon name="arrow" />
         </button>
       </div>
-      <div className="hero-body">
-        <div className="eyebrow">
-          {t('unit')} {u.n} · {done(u)}/{u.lessons.length}
-        </div>
-        <Ar className="gate-ar">{u.title.ar ?? ''}</Ar>
-        {lang !== 'ar' && <h1 className="display">{tx(u.title)}</h1>}
-        <div className="btn-row">
-          <button className="btn" onClick={() => go(`/lesson/${u.id}/${lesson.n}?s=${here && lesson.n === last!.lesson ? last!.step : 0}`)}>
-            {here ? t('continue') : t('open')}: {t('lesson')} {lesson.n} · {KIND[lesson.kind][lang]}
-          </button>
-          <button className="btn ghost" onClick={() => go(`/unit/${u.id}`)}>
-            {t('lessons')}
-          </button>
-        </div>
-      </div>
+      <UnitBody unit={u} />
       <div className="star-row" ref={row}>
         {units.map((x, i) => (
           <button key={x.id} className={i === at ? 'on' : ''} onClick={() => to(i)} aria-label={`${t('unit')} ${x.n}: ${tx(x.title)}`} aria-current={i === at}>

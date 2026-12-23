@@ -4,13 +4,14 @@
 import { BoardHost, openHereBoard, setBoardHere } from './Board';
 import { LiveBanner } from './LiveCode';
 import { useLive } from '../backend';
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { APP } from '../config';
 import { useI18n } from '../i18n';
 import { go, goBack, useRoute } from '../router';
 import { setSetting, useSettings } from '../store';
 import { Icon } from './ui';
 import type { Lang } from '../types';
+import type { Look } from '../store';
 
 export function Shell({ children, banner = true }: { children: ReactNode; banner?: boolean }) {
   const { t } = useI18n();
@@ -22,6 +23,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
   const liveOn = !!(live.hosting || live.following); // during a live lesson the banner replaces the mode switch
   return (
     <div className="shell">
+      {parts.length === 0 && import.meta.env.VITE_DEMO && <LookBar />}
       <header className="appbar">
         <div className="appbar-in">
           {parts.length > 0 && (
@@ -80,6 +82,28 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
       </main>
       {sheet && <DisplaySheet onClose={() => setSheet(false)} />}
       <BoardHost />
+    </div>
+  );
+}
+
+const LOOKS: [Look, 'lookStar' | 'lookMosaic' | 'lookArcade'][] = [
+  ['star', 'lookStar'],
+  ['mosaic', 'lookMosaic'],
+  ['arcade', 'lookArcade'],
+];
+const BAR_COLOR: Record<Look, string> = { star: '#3A1726', mosaic: '#1E3550', arcade: '#FCFDF9' };
+
+/** Demo only: lets a client compare the designs from one link. */
+function LookBar() {
+  const { t } = useI18n();
+  const { look = 'star' } = useSettings();
+  return (
+    <div className="lookbar" role="group" aria-label={t('look')}>
+      {LOOKS.map(([id, name], i) => (
+        <button key={id} className={id === look ? 'on' : ''} aria-pressed={id === look} onClick={() => setSetting('look', id)}>
+          <b>{i + 1}</b> {t(name)}
+        </button>
+      ))}
     </div>
   );
 }
@@ -208,14 +232,17 @@ export function useIsDark() {
 /** Keeps <html data-theme> in step with the setting. */
 export function useTheme() {
   const dark = useIsDark();
-  const { font } = useSettings();
+  const { font, look = 'star' } = useSettings();
   useEffect(() => {
     document.documentElement.dataset.font = font ?? 'plain';
   }, [font]);
+  useLayoutEffect(() => {
+    document.documentElement.dataset.look = look;
+  }, [look]);
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#3A1726');
-  }, [dark]);
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', look === 'arcade' && dark ? '#1F261D' : BAR_COLOR[look]);
+  }, [dark, look]);
 }
 
 export function PillToggle<T>({
