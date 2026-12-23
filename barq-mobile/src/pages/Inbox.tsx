@@ -1,0 +1,143 @@
+// The tutor's inbox: homework students sent from the app. Open one, read the ticks and what the
+// student wrote, leave a comment and a mark: the student sees it in "My homework".
+import { useEffect, useState } from 'react';
+import { backend, useAccount, type Submission } from '../backend';
+import { fmtDate, useA } from '../acc-strings';
+import { useI18n } from '../i18n';
+import { go } from '../router';
+import { Icon } from '../components/ui';
+import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
+
+// new works for the badge on Home (tutors)
+export function useInboxCount() {
+  const { user } = useAccount();
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!user || user.role === 'student') return setN(0);
+    backend()
+      .then((b) => b.listSubmissions(true))
+      .then((l) => setN(l.filter((x) => x.status === 'new').length), () => setN(0));
+  }, [user?.uid, user?.role]); // eslint-disable-line react-hooks/exhaustive-deps
+  return n;
+}
+
+export function SubItems({ s }: { s: Submission }) {
+  return (
+    <ul className="sub-items">
+      {s.items.map((it, i) => (
+        <li key={i} className={it.done ? 'ok' : ''}>
+          <span className="sub-tick">{it.done ? '✓' : '○'}</span>
+          <span>
+            {it.text}
+            {it.note && <small className="muted"> · {it.note}</small>}
+            {it.written && <span className="sub-written" dir="auto">{it.written}</span>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Inbox() {
+  const a = useA();
+  const { t, lang } = useI18n();
+  const { ready, user } = useAccount();
+  const [list, setList] = useState<Submission[] | null>(null);
+  const [f, setF] = useState<'new' | 'checked'>('new');
+  const [openId, setOpenId] = useState('');
+  const [comment, setComment] = useState('');
+  const [grade, setGrade] = useState('');
+  const staff = !!user && user.role !== 'student';
+  const reload = () =>
+    backend()
+      .then((b) => b.listSubmissions(true))
+      .then(setList, () => setList([]));
+  useEffect(() => {
+    if (staff) reload();
+  }, [staff]);
+  if (!ready) return <Shell><div className="loading" /></Shell>;
+  if (!staff)
+    return (
+      <Shell>
+        <p className="muted">{a('onlyStaff')}</p>
+      </Shell>
+    );
+  const nNew = (list ?? []).filter((x) => x.status === 'new').length;
+  const shown = (list ?? []).filter((x) => x.status === f);
+  return (
+    <Shell>
+      <Crumbs items={[[t('home'), '/'], [a('inbox')]]} />
+      <h1 className="display page-title">{a('inbox')}</h1>
+      <PillToggle
+        dense
+        options={[
+          ['new', <>{a('inboxNew')} {nNew > 0 && <span className="count-badge">{nNew}</span>}</>],
+          ['checked', a('inboxChecked')],
+        ]}
+        value={f}
+        onChange={(v) => setF(v as 'new' | 'checked')}
+      />
+      {list === null ? (
+        <div className="loading" />
+      ) : shown.length === 0 ? (
+        <p className="muted">{a('inboxEmpty')}</p>
+      ) : (
+        <div className="cards-col">
+          {shown.map((s) => {
+            const on = openId === s.id;
+            const done = s.items.filter((x) => x.done).length;
+            return (
+              <Panel key={s.id} className={`stack sub-card ${s.status}`}>
+                <button
+                  className="group-head"
+                  onClick={() => {
+                    setOpenId(on ? '' : s.id);
+                    setComment(s.comment);
+                    setGrade(s.grade);
+                  }}
+                  aria-expanded={on}
+                >
+                  <span className="avatar small">{(s.studentName || '?').slice(0, 1).toUpperCase()}</span>
+                  <span className="sub-t">
+                    <b>{s.studentName}</b>
+                    <small className="muted">
+                      {s.title} · {fmtDate(s.at, lang)} · {done}/{s.items.length}
+                    </small>
+                  </span>
+                  {s.status === 'checked' && <span className="ok-text">✓</span>}
+                  <Icon name="arrow" />
+                </button>
+                {on && (
+                  <>
+                    <SubItems s={s} />
+                    <button className="btn small ghost" onClick={() => go(`/lesson/${s.unit}/${s.lesson}`)}>
+                      <Icon name="book" /> {a('openLesson')}
+                    </button>
+                    <label className="fld">
+                      <span>{a('comment')}</span>
+                      <textarea rows={3} value={comment} onChange={(e) => setComment(e.target.value)} dir="auto" />
+                    </label>
+                    <label className="fld">
+                      <span>{a('grade')}</span>
+                      <input value={grade} onChange={(e) => setGrade(e.target.value)} placeholder="5 / отлично" />
+                    </label>
+                    <button
+                      className="btn block"
+                      onClick={async () => {
+                        await (await backend()).checkSubmission(s.id, comment.trim(), grade.trim());
+                        setOpenId('');
+                        reload();
+                      }}
+                    >
+                      <Icon name="check" /> {s.status === 'checked' ? a('saveCheck') : a('markChecked')}
+                    </button>
+                  </>
+                )}
+              </Panel>
+            );
+          })}
+        </div>
+      )}
+    </Shell>
+  );
+}

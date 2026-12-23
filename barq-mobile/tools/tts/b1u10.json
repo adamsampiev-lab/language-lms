@@ -1,0 +1,3437 @@
+[
+ {
+  "key": "1cdbdzx",
+  "text": "كَيْفَ الجَوُّ في الخارِجِ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1rk7olc",
+  "text": "السَّماءُ تُمْطِرُ الآنَ؛ هَذا فَصْلُ الخَريفِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "19p0twl",
+  "text": "ثَوْبُكَ مُبْتَلٌّ. أَيْنَ المِعْطَفُ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "alnx2g",
+  "text": "تَرَكْتُهُ في الشَّرِكَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "abrep4",
+  "text": "وَأَيْنَ المِظَلَّةُ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "bporqc",
+  "text": "تَرَكْتُها في السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1uz7wj4",
+  "text": "اِشْرَبْ هَذا الشّايَ الدّافِئَ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "gmqitk",
+  "text": "بارَكَ اللّٰهُ فيكِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "144xkmo",
+  "text": "هَلْ نَخْرُجُ إِلى السّوقِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1ye42fp",
+  "text": "الماءُ كَثيرٌ جِدًّا في الخارِجِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ly5u7y",
+  "text": "ماذا نَفْعَلُ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "17804g3",
+  "text": "نَبْقى اللَّيْلَةَ في البَيْتِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "wrg5n1",
+  "text": "وَنَذْهَبُ غَدًا إِلى السّوقِ، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "j5xbba",
+  "text": "هَذِهِ فِكْرَةٌ طَيِّبَةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1emshwe",
+  "text": "تُمْطِرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "uldqqy",
+  "text": "السَّماءُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yzzi9h",
+  "text": "فَصْلُ الخَريفِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "zc6mx4",
+  "text": "دافِئٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "xgckdi",
+  "text": "مُبْتَلٌّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ty5z0g",
+  "text": "يَخْرُجُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "49s8in",
+  "text": "في الخارِجِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1s6aax",
+  "text": "السّوقُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "3uddj0",
+  "text": "الجَوُّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "j9b3fo",
+  "text": "غَدًا",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "lybc5a",
+  "text": "يَبْقى",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1rfkgi2",
+  "text": "مِظَلَّةٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9aba5z",
+  "text": "تَرَكَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "yay0cw",
+  "text": "في أَيِّ فَصْلٍ هَذا الحِوارُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "kb4wqv",
+  "text": "في فَصْلِ الخَريفِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "16g1r4b",
+  "text": "كَيْفَ عَرَفْتَ ذٰلِكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "11uwipt",
+  "text": "السَّماءُ تُمْطِرُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1prsw55",
+  "text": "أَيْنَ تَرَكَ المِعْطَفَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "8qgq6x",
+  "text": "تَرَكَهُ في الشَّرِكَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "fbhuas",
+  "text": "أَيْنَ تَرَكَ المِظَلَّةَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1n1t9ev",
+  "text": "تَرَكَها في السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1blemmr",
+  "text": "ماذا شَرِبَ في البَيْتِ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1dhjqxw",
+  "text": "شَرِبَ الشّايَ الدّافِئَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1rod01",
+  "text": "هَلْ يَذْهَبُ الزَّوْجُ وَالزَّوْجَةُ إِلى السّوقِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "5s4wyk",
+  "text": "لا.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "hrm511",
+  "text": "ماذا يَفْعَلُ الزَّوْجُ اللَّيْلَةَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "fnzv3w",
+  "text": "يَبْقى في البَيْتِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "9q2czh",
+  "text": "مَتى سَتَذْهَبُ الزَّوْجَةُ إِلى السّوقِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1axdyxr",
+  "text": "غَدًا، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1v4rj6h",
+  "text": "السَّلامُ عَلَيْكُمْ يا بَدْرُ. أَنا حَسّانُ، أَتَكَلَّمُ مِنْ لَنْدَنَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "v4azft",
+  "text": "وَعَلَيْكُمُ السَّلامُ يا حَسّانُ. كَيْفَ الجَوُّ في لَنْدَنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "olv72y",
+  "text": "الجَوُّ بارِدٌ في لَنْدَنَ. هَذا فَصْلُ الشِّتاءِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1tx3uyd",
+  "text": "كَمْ دَرَجَةُ الحَرارَةِ في لَنْدَنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "1m7nfpp",
+  "text": "تَحْتَ الصِّفْرِ. كَيْفَ الجَوُّ في الرِّياضِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1lnni29",
+  "text": "كانَ الجَوُّ حارًّا، وَهُوَ الآنَ مُعْتَدِلٌ.",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "nloyoe",
+  "text": "كَمْ دَرَجَةُ الحَرارَةِ في الرِّياضِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1fvxxgb",
+  "text": "دَرَجَةُ الحَرارَةِ عِشْرونَ.",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "8pa34u",
+  "text": "هَلْ سَتَقْضي العُطْلَةَ في لَنْدَنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1czbwh7",
+  "text": "لا، سَأَقْضيها في تونِسَ، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "q1sg57",
+  "text": "حارٌّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1wcbt6",
+  "text": "بارِدٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "16gpsmd",
+  "text": "مُعْتَدِلٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1osnr04",
+  "text": "فَصْلُ الشِّتاءِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "19y8i49",
+  "text": "يَتَكَلَّمُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1d0jnsx",
+  "text": "دَرَجَةُ الحَرارَةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1pnbcb1",
+  "text": "تَحْتَ الصِّفْرِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1apcfx1",
+  "text": "يَقْضي",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "hbrsqn",
+  "text": "أَيْنَ حَسّانُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9ogc75",
+  "text": "في لَنْدَنَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "xr2nmm",
+  "text": "أَيْنَ بَدْرٌ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1jeyz8e",
+  "text": "في الرِّياضِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "c6g7tw",
+  "text": "كَمْ دَرَجَةُ الحَرارَةِ في الرِّياضِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "e2iy6n",
+  "text": "عِشْرونَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "14215yf",
+  "text": "كَمْ دَرَجَةُ الحَرارَةِ في لَنْدَنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "6cnfk2",
+  "text": "كَيْفَ الجَوُّ في لَنْدَنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "5y5rbv",
+  "text": "كَيْفَ الجَوُّ في الرِّياضِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "g7i8ae",
+  "text": "مَنْ سَيَقْضي العُطْلَةَ في تونِسَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1368qmv",
+  "text": "بَدْرٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "148lr9h",
+  "text": "الجَوُّ مُعْتَدِلٌ هَذِهِ الأَيّامَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "3mez6r",
+  "text": "هَذا فَصْلُ الرَّبيعِ.",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "fvqo40",
+  "text": "الحَمْدُ لِلّٰهِ، ذَهَبَ الصَّيْفُ، وَذَهَبَ الحَرُّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "roz6cv",
+  "text": "وَذَهَبَ الشِّتاءُ، وَذَهَبَ البَرْدُ.",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "j0cq55",
+  "text": "أَيْنَ نَقْضي عُطْلَةَ الأُسْبوعِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "15r7vae",
+  "text": "نَذْهَبُ إِلى الشّاطِئِ.",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "10qja0z",
+  "text": "الشّاطِئُ بَعيدٌ، نَذْهَبُ إِلى البَرِّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "qi5uuk",
+  "text": "هَذِهِ فِكْرَةٌ طَيِّبَةٌ، نَذْهَبُ إِلى البَرِّ.",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "20ry4h",
+  "text": "سَأُحْضِرُ الخَيْمَةَ وَالسَّجّادَةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "bh5wg0",
+  "text": "سَأُحْضِرُ الطَّعامَ وَالشَّرابَ.",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "suz1vm",
+  "text": "أُسْرَتي سَتَحْضُرُ مَعي.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "d1ffe6",
+  "text": "وَأُسْرَتي سَتَحْضُرُ مَعي أَيْضًا.",
+  "voice": "ar-XA-Chirp3-HD-Puck"
+ },
+ {
+  "key": "1bmbli",
+  "text": "فَصْلُ الصَّيْفِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "12ofvtp",
+  "text": "يَحْضُرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "v6gsaf",
+  "text": "يُحْضِرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1441btr",
+  "text": "خَيْمَةٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1x0k63t",
+  "text": "شاطِئٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "jcyhm3",
+  "text": "البَرُّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "104x5qo",
+  "text": "فَصْلُ الرَّبيعِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1hhcht3",
+  "text": "بَرْدٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "pny0ui",
+  "text": "حَرٌّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "6sdycy",
+  "text": "في فَصْلِ الرَّبيعِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "aj7con",
+  "text": "كَيْفَ الجَوُّ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "e2m01m",
+  "text": "إِلى أَيْنَ سَيَذْهَبُ حازِمٌ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yxhqwk",
+  "text": "إِلى البَرِّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1l83tax",
+  "text": "إِلى أَيْنَ سَيَذْهَبُ خالِدٌ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ktbjrg",
+  "text": "إِلى أَيْنَ سَيَذْهَبُ حازِمٌ وَخالِدٌ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "13v7cjx",
+  "text": "ماذا سَيُحْضِرُ خالِدٌ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1qjp7lx",
+  "text": "الخَيْمَةَ وَالسَّجّادَةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "3zxvli",
+  "text": "ماذا سَيُحْضِرُ حازِمٌ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9wwfyl",
+  "text": "الطَّعامَ وَالشَّرابَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1bdgs5l",
+  "text": "مَنْ سَيُحْضِرُ أُسْرَتَهُ مَعَهُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1sx0qp6",
+  "text": "خالِدٌ وَحازِمٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9zuhhm",
+  "text": "يَوْمٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "qdptj3",
+  "text": "أُسْبوعٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "8g99sr",
+  "text": "شَهْرٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "pbxzel",
+  "text": "سَنَةٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "c5gq78",
+  "text": "الحَمْدُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "v5xw15",
+  "text": "لِلّٰهِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1jizvtc",
+  "text": "فَصْلُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "146gykz",
+  "text": "الشِّتاءِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1oje255",
+  "text": "دَرَجَةُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1odd1c3",
+  "text": "الحَرارَةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "hmiugq",
+  "text": "تَحْتَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "dibur0",
+  "text": "الصِّفْرِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1samkhe",
+  "text": "شاي",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "4nnsox",
+  "text": "قَهْوَة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ozvh3p",
+  "text": "قَميص",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9gu83a",
+  "text": "ثَوْب",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "15tahkv",
+  "text": "حارّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1k6cq9u",
+  "text": "بارِد",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "fibjoi",
+  "text": "السَّيّارَة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ah8k8w",
+  "text": "الحافِلَة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1f4nxrz",
+  "text": "يَسْمَعُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yaeb80",
+  "text": "الآنَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "8uroxe",
+  "text": "في",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "wcz27k",
+  "text": "فَوْقَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "7a3ehr",
+  "text": "أَمامَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1l09zz4",
+  "text": "خَلْفَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "n9aahq",
+  "text": "يَمينَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ykoqqz",
+  "text": "شِمالَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1b35bz4",
+  "text": "الكُرَةُ … الصُّنْدوقِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "b554tp",
+  "text": "الأَبُ … السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "19t7w53",
+  "text": "الاِبْنُ … السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1g4ikqq",
+  "text": "الاِبْنَةُ … السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "3gq8te",
+  "text": "الأُمُّ … السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "afgyz9",
+  "text": "الشَّجَرَةُ … السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "j9tjj6",
+  "text": "البَيْتُ … السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "q9ydfh",
+  "text": "سَأُحْضِرُ الخَيْمَةَ وَالسَّجّادَةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1l4anu7",
+  "text": "الكِتابُ – المُعْجَمُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "l1yatj",
+  "text": "سَأُحْضِرُ الكِتابَ وَالمُعْجَمَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "y0bqiv",
+  "text": "الطَّعامُ – الشَّرابُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "baqd6t",
+  "text": "سَأُحْضِرُ الطَّعامَ وَالشَّرابَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "kp05m3",
+  "text": "التِّلْفازُ – الحاسوبُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1by517z",
+  "text": "سَأُحْضِرُ التِّلْفازَ وَالحاسوبَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "15ckjih",
+  "text": "التَّمْرُ – العِنَبُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "17klxi9",
+  "text": "سَأُحْضِرُ التَّمْرَ وَالعِنَبَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "14ufki3",
+  "text": "الشّايُ – القَهْوَةُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "vni5pv",
+  "text": "سَأُحْضِرُ الشّايَ وَالقَهْوَةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1x8yfte",
+  "text": "السَّمَكُ – الدَّجاجُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "nxfp5c",
+  "text": "سَأُحْضِرُ السَّمَكَ وَالدَّجاجَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "bgqc0l",
+  "text": "ط١: هَلْ نَذْهَبُ إِلى السّوقِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "270kkk",
+  "text": "ط٢: نَذْهَبُ غَدًا، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1u234i0",
+  "text": "الجامِعَةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "35ecvc",
+  "text": "هَلْ نَذْهَبُ إِلى الجامِعَةِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "156zl8r",
+  "text": "نَذْهَبُ غَدًا، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "10yjyd5",
+  "text": "المُخْتَبَرِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1y8jei9",
+  "text": "هَلْ نَذْهَبُ إِلى المُخْتَبَرِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1jjvvgz",
+  "text": "المَكْتَبَةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9vfp1j",
+  "text": "هَلْ نَذْهَبُ إِلى المَكْتَبَةِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1j8nt2u",
+  "text": "الشَّرِكَةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "fjjgbk",
+  "text": "هَلْ نَذْهَبُ إِلى الشَّرِكَةِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1qvbzwb",
+  "text": "المَدْرَسَةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "x61bqv",
+  "text": "هَلْ نَذْهَبُ إِلى المَدْرَسَةِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1x691fr",
+  "text": "الكُلِّيَّةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1y4qta3",
+  "text": "هَلْ نَذْهَبُ إِلى الكُلِّيَّةِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1cb3nl5",
+  "text": "ط١: أَيْنَ المِعْطَفُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "bi27jp",
+  "text": "ط٢: تَرَكْتُهُ في الشَّرِكَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1bwy4mi",
+  "text": "الكِتابُ – المَدْرَسَةُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1fsghza",
+  "text": "أَيْنَ الكِتابُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "e8fv3l",
+  "text": "تَرَكْتُهُ في المَدْرَسَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "vjx3c1",
+  "text": "المُنَبِّهُ – الغُرْفَةُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1jv1xjg",
+  "text": "أَيْنَ المُنَبِّهُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "13rqdrq",
+  "text": "تَرَكْتُهُ في الغُرْفَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1dupe23",
+  "text": "المُعْجَمُ – الصَّفُّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "16nhj9i",
+  "text": "أَيْنَ المُعْجَمُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "19x8j2m",
+  "text": "تَرَكْتُهُ في الصَّفِّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "4cd2kd",
+  "text": "القَلَمُ – المُخْتَبَرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "d1f9bt",
+  "text": "أَيْنَ القَلَمُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "abj7i7",
+  "text": "تَرَكْتُهُ في المُخْتَبَرِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "18aozqg",
+  "text": "الدَّفْتَرُ – المَدْرَسَةُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "73mzv2",
+  "text": "أَيْنَ الدَّفْتَرُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "n6ys8w",
+  "text": "الثَّوْبُ – الشَّقَّةُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1jyquyu",
+  "text": "أَيْنَ الثَّوْبُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "xo1mql",
+  "text": "تَرَكْتُهُ في الشَّقَّةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "71e38y",
+  "text": "ط١: أَيْنَ المِظَلَّةُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1693ldn",
+  "text": "ط٢: تَرَكْتُها في السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "w9brbw",
+  "text": "الصَّحيفَةُ – الغُرْفَةُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "he2zrr",
+  "text": "أَيْنَ الصَّحيفَةُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yu9ewe",
+  "text": "تَرَكْتُها في الغُرْفَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "gb9cz",
+  "text": "السّاعَةُ – الكُلِّيَّةُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "t45xtz",
+  "text": "أَيْنَ السّاعَةُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "dohkwd",
+  "text": "تَرَكْتُها في الكُلِّيَّةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "19h2uaz",
+  "text": "الصّورَةُ – البَيْتُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "m2jqvc",
+  "text": "أَيْنَ الصّورَةُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1aizkwo",
+  "text": "تَرَكْتُها في البَيْتِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "3w5uvn",
+  "text": "السَّجّادَةُ – البَرُّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "12t719i",
+  "text": "أَيْنَ السَّجّادَةُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "gsi6zu",
+  "text": "تَرَكْتُها في البَرِّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1d6t0np",
+  "text": "الفاكِهَةُ – الثَّلّاجَةُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "31xghl",
+  "text": "أَيْنَ الفاكِهَةُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "15l0znj",
+  "text": "تَرَكْتُها في الثَّلّاجَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "6nzivr",
+  "text": "القَهْوَةُ – المَطْبَخُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "du36ck",
+  "text": "أَيْنَ القَهْوَةُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ebo99m",
+  "text": "تَرَكْتُها في المَطْبَخِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1i1m7c9",
+  "text": "ط١: كَمْ دَرَجَةُ الحَرارَةِ في الرِّياضِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "y8dkii",
+  "text": "ط٢: دَرَجَةُ الحَرارَةِ عِشْرونَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1esvqqd",
+  "text": "مَكَّةَ – ٣٠",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1g67piy",
+  "text": "كَمْ دَرَجَةُ الحَرارَةِ في مَكَّةَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1y31nxc",
+  "text": "دَرَجَةُ الحَرارَةِ ثَلاثونَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "68u575",
+  "text": "المَدينَةِ – ١٠",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "q42zwg",
+  "text": "كَمْ دَرَجَةُ الحَرارَةِ في المَدينَةِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1u721mv",
+  "text": "دَرَجَةُ الحَرارَةِ عَشْرٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "164i5i3",
+  "text": "دِمَشْقَ – ٥",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9krraq",
+  "text": "كَمْ دَرَجَةُ الحَرارَةِ في دِمَشْقَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "km8hcn",
+  "text": "دَرَجَةُ الحَرارَةِ خَمْسٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "c42902",
+  "text": "لَنْدَنَ – تَحْتَ الصِّفْرِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "3scclb",
+  "text": "دَرَجَةُ الحَرارَةِ تَحْتَ الصِّفْرِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1fosdlq",
+  "text": "ط١: السَّماءُ تُمْطِرُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1cgloko",
+  "text": "ط٢: هَذا فَصْلُ الخَريفِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "8le90f",
+  "text": "الجَوُّ حارٌّ – فَصْلُ الصَّيْفِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1aqwm88",
+  "text": "الجَوُّ حارٌّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "7s3vx0",
+  "text": "هَذا فَصْلُ الصَّيْفِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1bjvy8d",
+  "text": "الجَوُّ مُعْتَدِلٌ – فَصْلُ الرَّبيعِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1dobj8s",
+  "text": "الجَوُّ مُعْتَدِلٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1s3tcrm",
+  "text": "هَذا فَصْلُ الرَّبيعِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "vifn1c",
+  "text": "الجَوُّ بارِدٌ – فَصْلُ الشِّتاءِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1fwnb63",
+  "text": "الجَوُّ بارِدٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "rkalry",
+  "text": "هَذا فَصْلُ الشِّتاءِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "19ptq97",
+  "text": "السَّماءُ تُمْطِرُ – فَصْلُ الخَريفِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "vt1eqf",
+  "text": "هَذا فَصْلُ الخَريفِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "h7cdv0",
+  "text": "سَـ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "z8txnm",
+  "text": "أُحْضِرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1qy0rme",
+  "text": "الخَيْمَةَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "67fz5o",
+  "text": "الكِتابَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ki44dt",
+  "text": "الطَّعامَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1rvbwv",
+  "text": "الحاسوبَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "16sdiwp",
+  "text": "التَّمْرَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "74pf8e",
+  "text": "الشّايَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "yxudyz",
+  "text": "وَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1eu37v0",
+  "text": "السَّجّادَةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "17ietpw",
+  "text": "المُعْجَمَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "11cuhid",
+  "text": "الشَّرابَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1xx1sm9",
+  "text": "التِّلْفازَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "uv2znt",
+  "text": "العِنَبَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "yq49na",
+  "text": "القَهْوَةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "17o5dhu",
+  "text": "هَلْ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1flrs1n",
+  "text": "نَذْهَبُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "fzre27",
+  "text": "إِلى",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yvd4f8",
+  "text": "السّوقِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ymaw3e",
+  "text": "تَرَكْتُهُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "k6hle0",
+  "text": "الغُرْفَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1roiwjw",
+  "text": "الصَّفِّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "niqsci",
+  "text": "تَرَكْتُها",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "d8ei0m",
+  "text": "السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "14ns17u",
+  "text": "البَيْتِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "yxry5o",
+  "text": "البَرِّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "59wmrg",
+  "text": "أَرْبَعونَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "5l1fk2",
+  "text": "ثَلاثونَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1wq0f49",
+  "text": "عَشْرٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1g39yrl",
+  "text": "خَمْسٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "3pqmw3",
+  "text": "كَمْ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "bj5i1n",
+  "text": "الرِّياضِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "orfuel",
+  "text": "هَذا",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1pfvayw",
+  "text": "الخَريفِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "j09co9",
+  "text": "الصَّيْفِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1btm8qv",
+  "text": "الرَّبيعِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "3mscdi",
+  "text": "فَضْل",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "iqf5lt",
+  "text": "ظَهير",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1a2mxub",
+  "text": "رِياض",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1iao44i",
+  "text": "نَظير",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "7avi55",
+  "text": "نَقْضي",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "db42ov",
+  "text": "سَأُحْضِرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "e5smtl",
+  "text": "ض",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "gxonrb",
+  "text": "ظ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1fr1f4c",
+  "text": "ضَنَّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ujb85a",
+  "text": "ظَنَّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1fggd0d",
+  "text": "ضَنين",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "149irub",
+  "text": "ظَنين",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "4p3uki",
+  "text": "ضَلَّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "g1w0so",
+  "text": "ظَلَّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1j5bhk1",
+  "text": "ضَفَرَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ieh753",
+  "text": "ظَفَرَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yjbysq",
+  "text": "ضال",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "byy1d8",
+  "text": "ظال",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1azihd",
+  "text": "ـضـ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "fpi0an",
+  "text": "ـظـ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1t3p54m",
+  "text": "ناضِرَة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1u3npqc",
+  "text": "ناظِرَة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "10z7mvc",
+  "text": "نَضير",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1emgaej",
+  "text": "حَنْضَلَة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "r4ezj9",
+  "text": "حَنْظَلَة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "m39w2u",
+  "text": "نَضَرَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1pb8a5s",
+  "text": "نَظَرَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1emesyr",
+  "text": "مَضَرَّة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "c83j8p",
+  "text": "مَظَرَّة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "15lb3uz",
+  "text": "ـض",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "151bwh1",
+  "text": "ـظ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "p13l94",
+  "text": "غاض",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "oh4dv6",
+  "text": "غاظ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1miigk4",
+  "text": "قَرَض",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1jqmfme",
+  "text": "قَرَظ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "zg589t",
+  "text": "حاض",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "xs7m3z",
+  "text": "حاظ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "t6d1dj",
+  "text": "حَضّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "uanqbx",
+  "text": "حَظّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "382a0j",
+  "text": "أَرْض",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "73wpq5",
+  "text": "أَرْظ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1k3hzp8",
+  "text": "﴿وُجُوهٌ يَوْمَئِذٍ نَاضِرَةٌ ۝ إِلَىٰ رَبِّهَا نَاظِرَةٌ﴾",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "117r3yt",
+  "text": "القيامة: ٢٢–٢٣",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "z5p5mu",
+  "text": "﴿إِنَّ بَعْضَ الظَّنِّ إِثْمٌ﴾",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1bdd2hb",
+  "text": "الحجرات: ١٢",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "jh8qe",
+  "text": "﴿إِنْ نَشَأْ نُنَزِّلْ عَلَيْهِمْ مِنَ السَّمَاءِ آيَةً فَظَلَّتْ أَعْنَاقُهُمْ لَهَا خَاضِعِينَ﴾",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "19fku88",
+  "text": "الشعراء: ٤",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "43n1bh",
+  "text": "﴿هَٰذَا خَلْقُ اللَّهِ فَأَرُونِي مَاذَا خَلَقَ الَّذِينَ مِنْ دُونِهِ ۚ بَلِ الظَّالِمُونَ فِي ضَلَالٍ مُبِينٍ﴾",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1e6gfvv",
+  "text": "لقمان: ١١",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "8g7q2w",
+  "text": "﴿فَأَعْرِضْ عَنْهُمْ وَانْتَظِرْ إِنَّهُمْ مُنْتَظِرُونَ﴾",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "rp8u29",
+  "text": "السجدة: ٣٠",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "kvcrrr",
+  "text": "﴿إِنْ يَعِدُ الظَّالِمُونَ بَعْضُهُمْ بَعْضًا إِلَّا غُرُورًا﴾",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "4usmd5",
+  "text": "فاطر: ٤٠",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "mfabgj",
+  "text": "﴿وَاللَّهُ ذُو الْفَضْلِ الْعَظِيمِ﴾",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1icbd59",
+  "text": "الحديد: ٢١",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ny43yy",
+  "text": "﴿وَلَوْ كَانَ بَعْضُهُمْ لِبَعْضٍ ظَهِيرًا﴾",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1oxbr99",
+  "text": "الإسراء: ٨٨",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1pjek6o",
+  "text": "هارون: السَّلامُ عَلَيْكُمْ. — مَحْمود: وَعَلَيْكُمُ السَّلامُ. مَنْ يَتَكَلَّمُ؟ — هارون: أَنا هارونُ، أَتَكَلَّمُ مِنْ دِمَشْقَ. — مَحْمود: أَهْلًا يا هارونُ. — هارون: الوَقْتُ صَباحٌ هُنا. — مَحْمود: كَيْفَ الجَوُّ في دِمَشْقَ؟ — هارون: الجَوُّ دافِئٌ اليَوْمَ. دَرَجَةُ الحَرارَةِ عِشْرونَ. — مَحْمود: أَيْنَ سَتَقْضي العُطْلَةَ؟ — هارون: سَأَقْضيها في مَكَّةَ، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1jno87g",
+  "text": "هارونُ يَتَكَلَّمُ مِنْ …",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1mvrzpe",
+  "text": "لَنْدَنَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ppewu0",
+  "text": "الوَقْتُ في دِمَشْقَ …",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1t6canm",
+  "text": "صَباحٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "mha1cp",
+  "text": "مَساءٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "j12ilz",
+  "text": "لَيْلٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "bj370z",
+  "text": "الجَوُّ في دِمَشْقَ …",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "11sjc75",
+  "text": "هارونُ يَقْضي العُطْلَةَ في …",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1irsfzc",
+  "text": "تونِسَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "jqplmn",
+  "text": "مُصْطَفى: صَباحُ الخَيْرِ يا صَلاحُ. — صَلاح: صَباحُ النّورِ يا مُصْطَفى. — مُصْطَفى: أَيْنَ تُريدُ أَنْ تَقْضِيَ عُطْلَةَ الأُسْبوعِ؟ — صَلاح: الجَوُّ مُعْتَدِلٌ هَذِهِ الأَيّامَ، سَأَذْهَبُ إِلى البَرِّ. — مُصْطَفى: هَلْ سَيَحْضُرُ الأَوْلادُ مَعَكَ؟ — صَلاح: لا، زَوْجَتي مَريضَةٌ. — مُصْطَفى: أَنا لَنْ أَذْهَبَ إِلى البَرِّ، سَأَذْهَبُ إِلى الشّاطِئِ. — صَلاح: سَأَذْهَبُ العاشِرَةَ صَباحًا. مَتى تَذْهَبُ أَنْتَ؟ — مُصْطَفى: سَأَذْهَبُ السّاعَةَ العاشِرَةَ صَباحًا أَيْضًا.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1jcn69r",
+  "text": "أَيْنَ سَيَقْضي صَلاحٌ العُطْلَةَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "f1w3dt",
+  "text": "في البَيْتِ",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1qy0kdd",
+  "text": "في البَرِّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "12t45lu",
+  "text": "في الشّاطِئِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1lddmnm",
+  "text": "أَيْنَ سَيَقْضي مُصْطَفى العُطْلَةَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1u958uc",
+  "text": "كَيْفَ الجَوُّ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "2namvb",
+  "text": "هَلْ هَذا فَصْلُ الشِّتاءِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "49f6x5",
+  "text": "نَعَمْ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "p4lm6n",
+  "text": "هَلْ سَيَحْضُرُ أَوْلادُ صَلاحٍ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1qeeu4m",
+  "text": "لا، زَوْجَتُهُ مَريضَةٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1sdee43",
+  "text": "مَتى سَيَذْهَبُ مُصْطَفى وَصَلاحٌ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "3gha9a",
+  "text": "السّاعَةَ الثّامِنَةَ مَساءً",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "aintpd",
+  "text": "السّاعَةَ العاشِرَةَ صَباحًا",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ivk8ac",
+  "text": "أَحْمَدُ يَسْكُنُ مَعَ أُسْرَتِهِ في شَقَّةٍ صَغيرَةٍ في لَنْدَنَ. أَحْمَدُ يَدْرُسُ في جامِعَةِ لَنْدَنَ. وَهُوَ لا يُحِبُّ فَصْلَ الشِّتاءِ. فَصْلُ الشِّتاءِ بارِدٌ جِدًّا في لَنْدَنَ. دَرَجَةُ الحَرارَةِ في اللَّيْلِ تَحْتَ الصِّفْرِ. يَذْهَبُ أَحْمَدُ في فَصْلِ الصَّيْفِ مَعَ أُسْرَتِهِ إِلى مِصْرَ، الجَوُّ دافِئٌ هُناكَ. يَقْضي أَحْمَدُ عُطْلَةَ الصَّيْفِ في مِصْرَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "13spb17",
+  "text": "في أَيِّ مَدينَةٍ يَسْكُنُ أَحْمَدُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1616ulv",
+  "text": "في القاهِرَةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "16h3bu8",
+  "text": "هَلْ يَسْكُنُ في بَيْتٍ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1p6ftxe",
+  "text": "لا، في شَقَّةٍ صَغيرَةٍ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1iqqfh4",
+  "text": "هَلْ يَعْمَلُ أَحْمَدُ في لَنْدَنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "4q2qr",
+  "text": "لا، يَدْرُسُ في الجامِعَةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "47btka",
+  "text": "هَلْ يُحِبُّ فَصْلَ الشِّتاءِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "5i9dq0",
+  "text": "كَمْ دَرَجَةُ الحَرارَةِ في اللَّيْلِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "149af8e",
+  "text": "أَيْنَ يَقْضي عُطْلَةَ الصَّيْفِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "16kx373",
+  "text": "في مِصْرَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1b3dhjb",
+  "text": "في تونِسَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "how5s5",
+  "text": "لِماذا يَذْهَبُ إِلى مِصْرَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "iyi6ye",
+  "text": "يَدْرُسُ هُناكَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1s4xhxn",
+  "text": "الجَوُّ دافِئٌ هُناكَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "bbvspu",
+  "text": "مَحْمودٌ ذَهَبَ إِلى الشَّرِكَةِ في الصَّباحِ. تَرَكَ مَحْمودٌ المِعْطَفَ وَالمِظَلَّةَ في البَيْتِ. مَحْمودٌ يَذْهَبُ إِلى البَيْتِ. السَّماءُ تُمْطِرُ الآنَ، وَثَوْبُ مَحْمودٍ مُبْتَلٌّ بِالماءِ. هُوَ مَريضٌ، لا يَذْهَبُ إِلى العَمَلِ. يَذْهَبُ مَحْمودٌ إِلى الطَّبيبِ، وَيَقْضي أُسْبوعًا في البَيْتِ. مَحْمودٌ الآنَ بِخَيْرٍ، وَسَيَذْهَبُ غَدًا إِلى الشَّرِكَةِ، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1l5abzk",
+  "text": "إِلى أَيْنَ يَذْهَبُ مَحْمودٌ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ajozqa",
+  "text": "إِلى البَيْتِ",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "a33jw",
+  "text": "إِلى السّوقِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1dxho4f",
+  "text": "إِلى الشّاطِئِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "xilgev",
+  "text": "مَتى ذَهَبَ إِلى الشَّرِكَةِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "7oxde5",
+  "text": "في المَساءِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "2x60fl",
+  "text": "في الصَّباحِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "14qisj0",
+  "text": "ماذا تَرَكَ في البَيْتِ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1m9xgxu",
+  "text": "المِعْطَفَ وَالمِظَلَّةَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ugtvnw",
+  "text": "الكِتابَ وَالقَلَمَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "biobj6",
+  "text": "هَلْ ذَهَبَ مَحْمودٌ إِلى العَمَلِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1pgv3we",
+  "text": "لا، هُوَ مَريضٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ehxpjn",
+  "text": "لِماذا يَذْهَبُ إِلى الطَّبيبِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1rga84w",
+  "text": "يَعْمَلُ هُناكَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1wnz9q9",
+  "text": "هُوَ مَريضٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1edes1y",
+  "text": "كَمْ يَوْمًا بَقِيَ في البَيْتِ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1r136qs",
+  "text": "يَوْمًا",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "uxu4o7",
+  "text": "شَهْرًا",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "5rtbsj",
+  "text": "أُسْبوعًا",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1llm3jl",
+  "text": "مَتى سَيَذْهَبُ إِلى الشَّرِكَةِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1lgyfvq",
+  "text": "بَعْدَ شَهْرٍ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1vd9cad",
+  "text": "ط١: كَيْفَ الجَوُّ في لَنْدَنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "16xnid0",
+  "text": "ط٢: الجَوُّ بارِدٌ جِدًّا في لَنْدَنَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ing599",
+  "text": "ط١: كَمْ دَرَجَةُ الحَرارَةِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "4ronxp",
+  "text": "ط٢: دَرَجَةُ الحَرارَةِ الآنَ خَمْسٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1lwibpz",
+  "text": "الجَزائِرُ – مُعْتَدِلٌ – ١٠",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "cz13u4",
+  "text": "كَيْفَ الجَوُّ في الجَزائِرِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "zhudsi",
+  "text": "الجَوُّ مُعْتَدِلٌ جِدًّا في الجَزائِرِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1mut966",
+  "text": "كَمْ دَرَجَةُ الحَرارَةِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ruudqa",
+  "text": "دَرَجَةُ الحَرارَةِ الآنَ عَشْرٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "hgeguf",
+  "text": "الرِّياضُ – دافِئٌ – ٢٠",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1iwtcec",
+  "text": "الجَوُّ دافِئٌ جِدًّا في الرِّياضِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "16clicc",
+  "text": "دَرَجَةُ الحَرارَةِ الآنَ عِشْرونَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "199skve",
+  "text": "مَكَّةُ – حارٌّ – ٤٠",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ag6gwl",
+  "text": "كَيْفَ الجَوُّ في مَكَّةَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1g8w627",
+  "text": "الجَوُّ حارٌّ جِدًّا في مَكَّةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "5t2fi7",
+  "text": "دَرَجَةُ الحَرارَةِ الآنَ أَرْبَعونَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "185zr75",
+  "text": "تونِسُ – مُعْتَدِلٌ – ١٠",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "122aqy0",
+  "text": "كَيْفَ الجَوُّ في تونِسَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1etsz62",
+  "text": "الجَوُّ مُعْتَدِلٌ جِدًّا في تونِسَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "14c7z1v",
+  "text": "ط١: هَلْ سَتَقْضي العُطْلَةَ في لَنْدَنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "11lhmj7",
+  "text": "ط٢: لا، سَأَقْضيها في تونِسَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1szxw1n",
+  "text": "ط١: لِماذا؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1tzwl1w",
+  "text": "ط٢: الجَوُّ بارِدٌ في لَنْدَنَ، وَمُعْتَدِلٌ في تونِسَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "7lb5gl",
+  "text": "الرِّياضِ – المَدينَةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1hbnq91",
+  "text": "هَلْ سَتَقْضي العُطْلَةَ في الرِّياضِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ky3wqj",
+  "text": "لا، سَأَقْضيها في المَدينَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "165l5f8",
+  "text": "لِماذا؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1k4m7y6",
+  "text": "الجَوُّ حارٌّ في الرِّياضِ، وَمُعْتَدِلٌ في المَدينَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1s6gl7j",
+  "text": "النَّيْجَرِ – مِصْرَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "c2z21w",
+  "text": "هَلْ سَتَقْضي العُطْلَةَ في النَّيْجَرِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "18etpmm",
+  "text": "لا، سَأَقْضيها في مِصْرَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1s3pjg8",
+  "text": "الجَوُّ حارٌّ في النَّيْجَرِ، وَمُعْتَدِلٌ في مِصْرَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "agekd6",
+  "text": "الخُرْطومِ – مَكَّةَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1vcb81e",
+  "text": "هَلْ سَتَقْضي العُطْلَةَ في الخُرْطومِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1gqgyg3",
+  "text": "لا، سَأَقْضيها في مَكَّةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1x9ih3w",
+  "text": "الجَوُّ حارٌّ في الخُرْطومِ، وَدافِئٌ في مَكَّةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1a8b0db",
+  "text": "باكِسْتانَ – السُّعودِيَّةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "unv887",
+  "text": "هَلْ سَتَقْضي العُطْلَةَ في باكِسْتانَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9qw077",
+  "text": "لا، سَأَقْضيها في السُّعودِيَّةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1u5exmw",
+  "text": "الجَوُّ بارِدٌ في باكِسْتانَ، وَدافِئٌ في السُّعودِيَّةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "6hinbh",
+  "text": "ط١: أَيْنَ سَنَقْضي عُطْلَةَ الأُسْبوعِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "hvjef8",
+  "text": "ط٢: نَذْهَبُ إِلى عَمّانَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "8wle42",
+  "text": "ط١: عَمّانُ بَعيدَةٌ. نَذْهَبُ إِلى مَكَّةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "r460zz",
+  "text": "ط٢: فِكْرَةٌ طَيِّبَةٌ. نَذْهَبُ إِلى مَكَّةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "lqjb3b",
+  "text": "عُطْلَةَ الرَّبيعِ – الرِّياضِ – المَدينَةِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "d55w27",
+  "text": "أَيْنَ سَنَقْضي عُطْلَةَ الرَّبيعِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1m0z39b",
+  "text": "نَذْهَبُ إِلى الرِّياضِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1io80pk",
+  "text": "الرِّياضِ بَعيدَةٌ. نَذْهَبُ إِلى المَدينَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "8we8pi",
+  "text": "فِكْرَةٌ طَيِّبَةٌ. نَذْهَبُ إِلى المَدينَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "fchpo7",
+  "text": "عُطْلَةَ الصَّيْفِ – النَّيْجَرِ – الأُرْدُنِّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "r2ioq9",
+  "text": "أَيْنَ سَنَقْضي عُطْلَةَ الصَّيْفِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "spfwk6",
+  "text": "نَذْهَبُ إِلى النَّيْجَرِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "8gcikm",
+  "text": "النَّيْجَرِ بَعيدَةٌ. نَذْهَبُ إِلى الأُرْدُنِّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1rn8zjn",
+  "text": "فِكْرَةٌ طَيِّبَةٌ. نَذْهَبُ إِلى الأُرْدُنِّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ylcqt4",
+  "text": "عُطْلَةَ الرَّبيعِ – باكِسْتانَ – مِصْرَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1hvggvx",
+  "text": "نَذْهَبُ إِلى باكِسْتانَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "18bfvfz",
+  "text": "باكِسْتانَ بَعيدَةٌ. نَذْهَبُ إِلى مِصْرَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "n1jpvz",
+  "text": "فِكْرَةٌ طَيِّبَةٌ. نَذْهَبُ إِلى مِصْرَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "7j27pf",
+  "text": "عُطْلَةَ الصَّيْفِ – لَنْدَنَ – تونِسَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ay17hy",
+  "text": "نَذْهَبُ إِلى لَنْدَنَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "mk9cxo",
+  "text": "لَنْدَنَ بَعيدَةٌ. نَذْهَبُ إِلى تونِسَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "10a5mnb",
+  "text": "فِكْرَةٌ طَيِّبَةٌ. نَذْهَبُ إِلى تونِسَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "osq3wc",
+  "text": "ط١: ماذا نَفْعَلُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1sbvbcm",
+  "text": "ط٢: نَبْقى اللَّيْلَةَ في البَيْتِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "od5v3l",
+  "text": "ط١: وَنَذْهَبُ غَدًا إِلى السّوقِ، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1w78o5z",
+  "text": "الشّاطِئِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1s6fekx",
+  "text": "هَلْ نَذْهَبُ إِلى الشّاطِئِ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "i9s7d9",
+  "text": "ماذا نَفْعَلُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "2hn7rl",
+  "text": "نَبْقى اللَّيْلَةَ في البَيْتِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "2javrj",
+  "text": "وَنَذْهَبُ غَدًا إِلى الشّاطِئِ، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1s4p8wm",
+  "text": "هَلْ نَذْهَبُ إِلى البَرِّ الآنَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "18gezgk",
+  "text": "وَنَذْهَبُ غَدًا إِلى البَرِّ، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yayha1",
+  "text": "وَنَذْهَبُ غَدًا إِلى المَدْرَسَةِ، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1a089qq",
+  "text": "وَنَذْهَبُ غَدًا إِلى الجامِعَةِ، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1wayb97",
+  "text": "ط١: سَأُحْضِرُ الخَيْمَةَ. ماذا سَتُحْضِرُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1dpso4p",
+  "text": "ط٢: سَأُحْضِرُ السَّجّادَةَ. ماذا سَتُحْضِرُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ihw3s5",
+  "text": "سَأُحْضِرُ الطَّعامَ. ماذا سَتُحْضِرُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1pzgv8y",
+  "text": "سَأُحْضِرُ الشّايَ. ماذا سَتُحْضِرُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "10488ql",
+  "text": "الماءَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1492t5t",
+  "text": "سَأُحْضِرُ الماءَ. ماذا سَتُحْضِرُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "a0y9tm",
+  "text": "سَأُحْضِرُ القَهْوَةَ. ماذا سَتُحْضِرُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "klhnrz",
+  "text": "الفاكِهَةَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "gyxd3z",
+  "text": "سَأُحْضِرُ الفاكِهَةَ. ماذا سَتُحْضِرُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1fahz0t",
+  "text": "المِظَلَّةَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "15hkskh",
+  "text": "سَأُحْضِرُ المِظَلَّةَ. ماذا سَتُحْضِرُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "17dm8la",
+  "text": "ط١: أُسْرَتي سَتَحْضُرُ مَعي. مَنْ سَيَحْضُرُ مَعَكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "snjbcl",
+  "text": "ط٢: أَخي سَيَحْضُرُ مَعي. مَنْ سَيَحْضُرُ مَعَكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "zbhbrr",
+  "text": "صَديقي",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1xyt51l",
+  "text": "صَديقي سَيَحْضُرُ مَعي. مَنْ سَيَحْضُرُ مَعَكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1m1rscx",
+  "text": "جَدَّتي",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "y7elmr",
+  "text": "جَدَّتي سَتَحْضُرُ مَعي. مَنْ سَيَحْضُرُ مَعَكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1k2kfno",
+  "text": "اِبْني",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ac16iw",
+  "text": "اِبْني سَيَحْضُرُ مَعي. مَنْ سَيَحْضُرُ مَعَكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "irfrdg",
+  "text": "اِبْنَتي",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "tph4ag",
+  "text": "اِبْنَتي سَتَحْضُرُ مَعي. مَنْ سَيَحْضُرُ مَعَكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "16o0za3",
+  "text": "جَدّي",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ououx9",
+  "text": "جَدّي سَيَحْضُرُ مَعي. مَنْ سَيَحْضُرُ مَعَكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "15rtuyp",
+  "text": "زَوْجَتي",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "lx7l6b",
+  "text": "زَوْجَتي سَتَحْضُرُ مَعي. مَنْ سَيَحْضُرُ مَعَكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "qwminj",
+  "text": "الجَوُّ مُعْتَدِلٌ الآنَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1e8zrjh",
+  "text": "كَمْ دَرَجَةُ الحَرارَةِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "5fh4qh",
+  "text": "دَرَجَةُ الحَرارَةِ عِشْرونَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1g20i2z",
+  "text": "مَتى تُمْطِرُ السَّماءُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "rxpvv0",
+  "text": "تُمْطِرُ في فَصْلِ الخَريفِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1qlt4px",
+  "text": "كَيْفَ الجَوُّ في فَصْلِ الشِّتاءِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "wbjbih",
+  "text": "كَيْفَ الجَوُّ في فَصْلِ الرَّبيعِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "xldbkf",
+  "text": "كَيْفَ الجَوُّ في فَصْلِ الصَّيْفِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1487wn6",
+  "text": "أَيْنَ تَقْضي عُطْلَةَ الأُسْبوعِ؟ لِماذا؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "4uxtcv",
+  "text": "أَقْضيها في البَرِّ، الجَوُّ مُعْتَدِلٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "wywfw1",
+  "text": "أَيْنَ تَقْضي عُطْلَةَ الرَّبيعِ؟ لِماذا؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1j0pzbj",
+  "text": "أَقْضيها في البَرِّ، البَرُّ جَميلٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "vv9gib",
+  "text": "أَيْنَ تَقْضي عُطْلَةَ الصَّيْفِ؟ لِماذا؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "jsa8wx",
+  "text": "أَقْضيها عَلى الشّاطِئِ، الجَوُّ حارٌّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1xya7n",
+  "text": "مَتى تَذْهَبُ إِلى الشّاطِئِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "l3e2g4",
+  "text": "في فَصْلِ الصَّيْفِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1e16c28",
+  "text": "مَتى تَذْهَبُ إِلى البَرِّ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "mjisuj",
+  "text": "هَذا فَصْلُ الرَّبيعِ. الجَوُّ مُعْتَدِلٌ هَذِهِ الأَيّامَ. دَرَجَةُ الحَرارَةِ الآنَ عِشْرونَ. أُسْرَةُ حازِمٍ تَقْضي العُطْلَةَ في البَرِّ. حازِمٌ أَحْضَرَ الخَيْمَةَ وَالسَّجّادَةَ، وَأَحْضَرَ القَهْوَةَ وَالشّايَ وَالتَّمْرَ. حازِمٌ يَقْرَأُ كِتابًا في الخَيْمَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1wz6g3v",
+  "text": "أَيُّ فَصْلٍ هَذا؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1fqvqkn",
+  "text": "أَيْنَ تَقْضي أُسْرَةُ حازِمٍ العُطْلَةَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1nhuuhs",
+  "text": "ماذا أَحْضَرَ حازِمٌ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "sbdbdl",
+  "text": "الخَيْمَةَ وَالسَّجّادَةَ، وَالقَهْوَةَ وَالشّايَ وَالتَّمْرَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1vf2ijw",
+  "text": "ماذا يَفْعَلُ حازِمٌ في الخَيْمَةِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "5f0eqi",
+  "text": "يَقْرَأُ كِتابًا.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "18a9gcc",
+  "text": "هَذا فَصْلُ الخَريفِ. السَّماءُ تُمْطِرُ الآنَ. أُسْرَةُ إِبْراهيمَ في البَيْتِ. إِبْراهيمُ لا يَذْهَبُ إِلى العَمَلِ. المَطَرُ كَثيرٌ في الخارِجِ. إِبْراهيمُ يَقْضي اليَوْمَ في البَيْتِ، يَقْرَأُ كِتابًا أَوْ صَحيفَةً. غَدًا في الصَّباحِ سَيَذْهَبُ إِبْراهيمُ إِلى العَمَلِ، إِنْ شاءَ اللّٰهُ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "vuxpxa",
+  "text": "أَيْنَ إِبْراهيمُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "100in4v",
+  "text": "هَلْ يَذْهَبُ الآنَ إِلى العَمَلِ؟ لِماذا؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "5wz5su",
+  "text": "لا، المَطَرُ كَثيرٌ في الخارِجِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "cnhl1w",
+  "text": "أَيْنَ يَقْضي إِبْراهيمُ اليَوْمَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "8wwq9w",
+  "text": "هَلْ هُوَ مَريضٌ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1n6ixu3",
+  "text": "ماذا يَفْعَلُ في البَيْتِ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "t24fs",
+  "text": "يَقْرَأُ كِتابًا أَوْ صَحيفَةً.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "180jagv",
+  "text": "مَتى سَيَذْهَبُ إِلى العَمَلِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "kfd3r0",
+  "text": "غَدًا في الصَّباحِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1lvh8fy",
+  "text": "هَذا فَصْلُ الصَّيْفِ. الجَوُّ حارٌّ في الرِّياضِ هَذِهِ الأَيّامَ. دَرَجَةُ الحَرارَةِ أَرْبَعونَ. مالِكٌ لا يُحِبُّ الحَرَّ، يَذْهَبُ مَعَ أُسْرَتِهِ إِلى باكِسْتانَ. تَذْهَبُ الأُسْرَةُ بِالطّائِرَةِ. يَقْضي مالِكٌ مَعَ أُسْرَتِهِ شَهْرًا في باكِسْتانَ. الجَوُّ مُعْتَدِلٌ هُناكَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ily6vt",
+  "text": "هَلْ يُحِبُّ مالِكٌ الحَرَّ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "de8jl0",
+  "text": "أَيْنَ يَذْهَبُ مالِكٌ مَعَ أُسْرَتِهِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1eq053t",
+  "text": "إِلى باكِسْتانَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "rngc35",
+  "text": "كَيْفَ يَذْهَبُ إِلى باكِسْتانَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "qz2chr",
+  "text": "بِالطّائِرَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "sy6x2p",
+  "text": "كَمْ شَهْرًا يَقْضي مَعَ أُسْرَتِهِ في باكِسْتانَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "130hhjk",
+  "text": "كَيْفَ الجَوُّ هُناكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "6gmryr",
+  "text": "هَذا فَصْلُ الشِّتاءِ. تُرْكِيا بارِدَةٌ جِدًّا في هَذا الفَصْلِ. صالِحٌ لا يُحِبُّ البَرْدَ. دَرَجَةُ الحَرارَةِ تَحْتَ الصِّفْرِ في اللَّيْلِ. العُطْلَةُ بَعْدَ أُسْبوعٍ، سَيَذْهَبُ صالِحٌ إِلى مَكَّةَ لِلْعُمْرَةِ وَالصَّلاةِ في المَسْجِدِ الحَرامِ. الجَوُّ دافِئٌ في مَكَّةَ هَذِهِ الأَيّامَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1httzd5",
+  "text": "كَيْفَ الجَوُّ في تُرْكِيا؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1c9mqjc",
+  "text": "بارِدٌ جِدًّا.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yubaoy",
+  "text": "هَلْ يُحِبُّ صالِحٌ فَصْلَ الشِّتاءِ؟ لِماذا؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "s8evku",
+  "text": "لا، لا يُحِبُّ البَرْدَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9gldzo",
+  "text": "مَتى عُطْلَةُ صالِحٍ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "b0357q",
+  "text": "بَعْدَ أُسْبوعٍ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1s1ey37",
+  "text": "أَيْنَ سَيَذْهَبُ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1k749y5",
+  "text": "إِلى مَكَّةَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1p3vb90",
+  "text": "ماذا سَيَفْعَلُ هُناكَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ysk8qm",
+  "text": "العُمْرَةَ وَالصَّلاةَ في المَسْجِدِ الحَرامِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "8a4hkg",
+  "text": "الجَوُّ مُعْتَدِلٌ اليَوْمَ. سَأَذْهَبُ الآنَ إِلى البَرِّ، وَأَقْضي فيهِ وَقْتًا جَميلًا. صَديقي عُمَرُ سَيَحْضُرُ إِلى البَرِّ أَيْضًا. تَرَكْتُ المِعْطَفَ وَالمِظَلَّةَ في البَيْتِ. لا تُمْطِرُ السَّماءُ هَذِهِ الأَيّامَ. البَرُّ بَعيدٌ عَنْ بَيْتي. سَأَذْهَبُ بِالحافِلَةِ. وَسَيَحْضُرُ صَديقي عُمَرُ بِسَيّارَتِهِ. اِنْتَظَرْتُ الحافِلَةَ إِلى السّاعَةِ العاشِرَةِ صَباحًا، وَبَعْدَ ساعَةٍ كُنْتُ في البَرِّ. البَرُّ جَميلٌ، وَالجَوُّ مُعْتَدِلٌ. اِنْتَظَرْتُ صَديقي تَحْتَ شَجَرَةٍ كَبيرَةٍ. بَعْدَ قَليلٍ أَمْطَرَتِ السَّماءُ. ماذا أَفْعَلُ؟! إِلى أَيْنَ أَذْهَبُ؟! أَيْنَ مِظَلَّتي وَمِعْطَفي؟! الماءُ كَثيرٌ جِدًّا. لِماذا تَرَكْتُ مِعْطَفي وَمِظَلَّتي في البَيْتِ؟! في هَذا الوَقْتِ حَضَرَ صَديقي عُمَرُ، وَكانَتْ مَعَهُ مِظَلَّةٌ كَبيرَةٌ. اِنْتَظَرْنا تَحْتَ المِظَلَّةِ قَليلًا، وَذَهَبْنا بِسَيّارَتِهِ إِلى بَيْتي. في بَيْتي شَرِبْنا الشّايَ، وَبَعْدَ ساعَةٍ ذَهَبَ عُمَرُ إِلى بَيْتِهِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "cmhxhe",
+  "text": "تَرَكْتُ … وَالمِظَلَّةَ في البَيْتِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "8p00su",
+  "text": "المِعْطَفَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "482hdm",
+  "text": "شَجَرَةً",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1cmnjuc",
+  "text": "البَرُّ … عَنْ بَيْتي.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "12cw6g7",
+  "text": "بَعيدٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "13yfx80",
+  "text": "كَثيرٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "2u4gwr",
+  "text": "شَجَرَةٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1tw097x",
+  "text": "اِنْتَظَرْتُ صَديقي تَحْتَ … كَبيرَةٍ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "2l8rjg",
+  "text": "المِعْطَفِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9wlg64",
+  "text": "الشّايِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "2k4v7s",
+  "text": "شَجَرَةٍ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ryp6g",
+  "text": "الماءُ … جِدًّا.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ywpn5a",
+  "text": "في بَيْتي شَرِبْنا … .",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1d1xror",
+  "text": "بَعيدًا",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "10q7ad2",
+  "text": "كَيْفَ كانَ الجَوُّ اليَوْمَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1u9598l",
+  "text": "مُعْتَدِلًا.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "yz34le",
+  "text": "كَيْفَ ذَهَبَ المُتَكَلِّمُ إِلى البَرِّ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "l33gq8",
+  "text": "بِالحافِلَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "dae004",
+  "text": "كَيْفَ ذَهَبَ صَديقُهُ إِلى البَرِّ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1y86wmo",
+  "text": "بِسَيّارَتِهِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "mf9ecl",
+  "text": "مَتى ذَهَبَ إِلى البَرِّ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9vg6lb",
+  "text": "بَعْدَ السّاعَةِ العاشِرَةِ صَباحًا.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1w1tmzx",
+  "text": "أَيْنَ تَرَكَ المِعْطَفَ وَالمِظَلَّةَ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "n7k451",
+  "text": "كَيْفَ ذَهَبَ إِلى بَيْتِهِ؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "13y4qil",
+  "text": "بِسَيّارَةِ صَديقِهِ عُمَرَ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "flbiyv",
+  "text": "ف ص ل",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1oh3u5",
+  "text": "فصل",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "19ikmim",
+  "text": "فضل",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1qxv6m4",
+  "text": "قصل",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "a0wpal",
+  "text": "ر ب ي ع",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1l4t03u",
+  "text": "زبيع",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "y9hebs",
+  "text": "ربيغ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "z3g7ep",
+  "text": "ربيع",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "3bq3yk",
+  "text": "ب ا ر د",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "12f08gt",
+  "text": "باذد",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1bahtqs",
+  "text": "بارد",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1gzc6me",
+  "text": "تارد",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1bxj3wn",
+  "text": "خ ي م ة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1t25grk",
+  "text": "حيمة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "dsy3q7",
+  "text": "خيمة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "e2xpf6",
+  "text": "خيمت",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "8nl7oi",
+  "text": "ح ر ا ر ة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "11b2ro2",
+  "text": "حرارة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1s1qor3",
+  "text": "خرارة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "z30975",
+  "text": "حرازة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1aqsg8b",
+  "text": "خ ر ي ف",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ov1h2s",
+  "text": "خريق",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "bgb186",
+  "text": "حريف",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1pp0a5p",
+  "text": "خريف",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "18h3pa2",
+  "text": "ة د ج ر",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1hzcdem",
+  "text": "درجة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "4wvhym",
+  "text": "جردة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1pis3po",
+  "text": "رجدة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "25pywc",
+  "text": "ر ت ط م",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ssb5h0",
+  "text": "تمطر",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1euroj6",
+  "text": "مطرت",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "cmegrs",
+  "text": "طرتم",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "m39dcg",
+  "text": "م ت ع د ل",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "yzzccg",
+  "text": "معتدل",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1lcmqq6",
+  "text": "متعدل",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1a9n3xa",
+  "text": "عدلتم",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1k1uk6z",
+  "text": "ر ج ف",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "ymhb2b",
+  "text": "فجر",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "105lzh9",
+  "text": "جرف",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "19981zl",
+  "text": "رفج",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1bwtcfg",
+  "text": "ة ج ع م",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1sr82o",
+  "text": "جمعة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1d69cze",
+  "text": "عجمة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "19yxhxw",
+  "text": "معجة",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1x5oyeb",
+  "text": "ب ز خ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "nxznkb",
+  "text": "خبز",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "lklnvv",
+  "text": "زخب",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "800aej",
+  "text": "بخز",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ffzfav",
+  "text": "قَهْوَةٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "jn96qi",
+  "text": "شايٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "14pnm4g",
+  "text": "سَمَكٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "gb2kp",
+  "text": "دَجاجٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "n7fnnb",
+  "text": "حافِلَةٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1gwtt9k",
+  "text": "سَيّارَةٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1wsqeg6",
+  "text": "عُطْلَةُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "2fkaao",
+  "text": "الأُسْبوعِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1w6ld0w",
+  "text": "شاطِئُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1hmoooy",
+  "text": "البَحْرِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "xd67df",
+  "text": "فِكْرَةٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "oq5tg2",
+  "text": "طَيِّبَةٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "bk8xdf",
+  "text": "جِدًّا",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1t75ft7",
+  "text": "مَتى",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yjou2f",
+  "text": "تَذْهَبُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1xgv2uy",
+  "text": "هَيّا نَذْهَبُ إِلى … .",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1rtajcv",
+  "text": "التِّلْفازِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1etcpdr",
+  "text": "هَذا … الصَّيْفِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "68a8vd",
+  "text": "حَرارَةُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "b17yst",
+  "text": "الأُسْبوعُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1xogycz",
+  "text": "اليَوْمَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "a2gja8",
+  "text": "ذَهَبَ الشِّتاءُ وَذَهَبَ … .",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "9wkyj4",
+  "text": "الحَرُّ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "oaue2l",
+  "text": "البَرْدُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "pjtkij",
+  "text": "الجَوُّ … في الشِّتاءِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1s9tdv9",
+  "text": "أخضر",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "p4se6j",
+  "text": "خمسون",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "40a7ke",
+  "text": "السماء",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yzqq6s",
+  "text": "مُبْتَلٌّ – مُعْتَدِلٌ – فِضْلٌ – بَصَلٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "vncld8",
+  "text": "فِضْلٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1h34kv0",
+  "text": "بَصَلٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "13p0ape",
+  "text": "حارٌّ – حَرٌّ – أَخْضَرُ – أَحْ مَرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "z05frg",
+  "text": "أَخْضَرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "3fgwf2",
+  "text": "أَحْ مَرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "14ku44t",
+  "text": "أَصْ فَرُ – أَبْيَضُ – أَزْرَقُ – أَسْوَدُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "pt2ar6",
+  "text": "أَصْ فَرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "t73ewp",
+  "text": "أَبْيَضُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "6zha2o",
+  "text": "أَزْرَقُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "887ix",
+  "text": "أَسْوَدُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1feeu0o",
+  "text": "يَحْضُرُ – يُمْطِرُ – يَتَكَلَّمُ – يَ تْرُكُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1wqez0e",
+  "text": "يُمْطِرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "14n2yfp",
+  "text": "يَ تْرُكُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1f5jnag",
+  "text": "خارِجٌ – خَيْمَةٌ – خَريفٌ – أَخْ ضَرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yj916j",
+  "text": "خارِجٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1jbzyhj",
+  "text": "خَريفٌ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "i4syz8",
+  "text": "أَخْ ضَرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "yshg4a",
+  "text": "أُريدُ الثَّوْبَ الـ… .",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "sx3t7q",
+  "text": "أَبْيَضَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1yzcnt2",
+  "text": "أَسْوَدَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "f1o91y",
+  "text": "بِكَمِ القَميصُ الـ…؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "t00vx4",
+  "text": "أَحْمَرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1tvot37",
+  "text": "المِعْطَفُ الـ… طَويلٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "hfvwu4",
+  "text": "أَصْفَرُ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "33onoa",
+  "text": "أُريدُ الخِيارَ الـ… .",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "za51gf",
+  "text": "أَخْضَرَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "79gvrn",
+  "text": "أَزْرَقَ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "19wcmc9",
+  "text": "بِكَمِ البَصَلُ الـ…؟",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "vpormq",
+  "text": "يَسْكُنُ في البَيْتِ الـ… .",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "exzhld",
+  "text": "أَصْفَرِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "75y9v8",
+  "text": "أَسْوَدِ",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1q5m197",
+  "text": "هَذا الفَصْلُ رَبيعٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1rmadrx",
+  "text": "هَذا فَصْلُ رَبيعٍ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "oucuo8",
+  "text": "هَذا الفَصْلُ الرَّبيعُ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "qm8kjf",
+  "text": "نَذْهَبُ إِلى الشّاطِئِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1nagzdb",
+  "text": "تَذْهَبُ إِلى الشّاطِئِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1ahwuyy",
+  "text": "نَذْهَبُ إِلى شاطِئٍ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "m980rz",
+  "text": "يَذْهَبُ إِلى الشّاطِئِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "jjirvc",
+  "text": "تَرَكْتُها في السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1nfa8r1",
+  "text": "تَرَكْتُها في سَيّارَةٍ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "o8qhhc",
+  "text": "تَرَكْتُهُ في السَّيّارَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "5ll7dw",
+  "text": "فَصْلُ … حارٌّ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "w9hanc",
+  "text": "فَصْلُ … مُعْتَدِلٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1nhi3nv",
+  "text": "فَصْلُ … بارِدٌ جِدًّا.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "1lm0kj1",
+  "text": "فَصْلُ … دافِئٌ.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ }
+]

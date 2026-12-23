@@ -1,0 +1,98 @@
+"""Voice a list of Arabic texts with Google Cloud Text-to-Speech (Chirp 3 HD). Runs in Cloud Shell:
+   python3 tts.py b1u01-l1.json
+Uses your gcloud sign-in (no keys). Writes audio/<key>.mp3, audio/new-keys.json and voice samples
+in samples/, then packs everything into yusr-audio-<list name>.zip for download."""
+import base64, json, subprocess, sys, threading, time, urllib.request, urllib.error, zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+PROJECT = 'yusr-arabic'
+RATE = 0.9  # a little slower than normal, for learners
+SAMPLE_VOICES = ['Charon', 'Puck', 'Fenrir', 'Orus', 'Kore', 'Aoede', 'Leda', 'Zephyr']
+SAMPLE_TEXTS = ['السَّلامُ عَلَيْكُمْ. كَيْفَ حالُكَ؟', 'اِسْمي خالِد. بِخَيْرٍ، وَالحَمْدُ لِلّهِ.']
+
+_tok = {'t': '', 'at': 0.0}
+_lock = threading.Lock()
+
+
+def token():
+    # a gcloud token lasts an hour: fetch a fresh one every 40 minutes for long runs
+    with _lock:
+        if time.time() - _tok['at'] > 2400:
+            for attempt in range(10):
+                r = subprocess.run(['gcloud', 'auth', 'print-access-token'], capture_output=True, text=True)
+                if r.returncode == 0 and r.stdout.strip():
+                    _tok['t'], _tok['at'] = r.stdout.strip(), time.time()
+                    break
+                if not _tok['t']:
+                    sys.exit('gcloud sign-in needed: run  gcloud auth login  and then this command again.')
+                time.sleep(15)  # keep the old token (valid for up to an hour) and try again
+        return _tok['t']
+
+
+def say(text, voice, path):
+    body = json.dumps({
+        'input': {'text': text},
+        'voice': {'languageCode': 'ar-XA', 'name': voice},
+        'audioConfig': {'audioEncoding': 'MP3', 'speakingRate': RATE},
+    }).encode()
+    for attempt in range(8):
+        req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', body, {
+            'Authorization': f'Bearer {token()}', 'x-goog-user-project': PROJECT, 'Content-Type': 'application/json'})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                path.write_bytes(base64.b64decode(json.load(r)['audioContent']))
+                return True
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode()[:300]
+            if e.code in (429, 500, 503):
+                time.sleep(min(60, 2 ** attempt))
+                continue
+            print(f'\nERROR {e.code} for "{text}" ({voice}): {msg}')
+            return False
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            time.sleep(min(60, 2 ** attempt))
+    return False
+
+
+name = Path(sys.argv[1]).stem
+items = json.loads(Path(sys.argv[1]).read_text())
+Path('audio').mkdir(exist_ok=True)
+Path('samples').mkdir(exist_ok=True)
+# which voice made each file: a file is made again when its voice changes
+vfile = Path('audio/voices.json')
+made = json.loads(vfile.read_text()) if vfile.exists() else {}
+done = []
+count = [0]
+
+
+def one(it):
+    out = Path('audio') / f"{it['key']}.mp3"
+    ok = (out.exists() and made.get(it['key']) == it['voice']) or say(it['text'], it['voice'], out)
+    with _lock:
+        if ok:
+            made[it['key']] = it['voice']
+            done.append(it['key'])
+        count[0] += 1
+        if count[0] % 50 == 0 or count[0] == len(items):
+            vfile.write_text(json.dumps(made))  # progress is kept: a stopped run continues where it ended
+        print(f'\r{count[0]}/{len(items)}', end='', flush=True)
+
+
+with ThreadPoolExecutor(6) as ex:
+    list(ex.map(one, items))
+vfile.write_text(json.dumps(made))
+print()
+for v in SAMPLE_VOICES:
+    for k, t in enumerate(SAMPLE_TEXTS, 1):
+        p = Path('samples') / f'{v}-{k}.mp3'
+        if not p.exists():
+            say(t, f'ar-XA-Chirp3-HD-{v}', p)
+Path('audio/new-keys.json').write_text(json.dumps(done))
+z = f'yusr-audio-{name}.zip'
+with zipfile.ZipFile(z, 'w') as f:
+    for k in sorted(set(done)):
+        f.write(Path('audio') / f'{k}.mp3')
+    for p in [vfile, Path('audio/new-keys.json')]:
+        f.write(p)
+print(f'OK: {len(done)} of {len(items)} files, voice samples in samples/. Zip: {z}')

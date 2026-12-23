@@ -1,0 +1,163 @@
+import { cleanAnswer } from './script';
+// Loads the content index and unit files (cached in memory; the service worker caches them offline).
+import { useEffect, useState } from 'react';
+import type { ContentIndex, L, Lesson, LessonMeta, UnitContent, UnitMeta } from './types';
+import { isCustomUnit, toIndex, toUnit, type CLevel } from './custom';
+
+let staticP: Promise<ContentIndex> | null = null;
+let indexP: Promise<ContentIndex> | null = null;
+let customP: Promise<CLevel[]> | null = null;
+// Book page scans are not shown in the app (owner, 2026-12-17: nothing should look like it comes from a book),
+// so units that only have scans count as "coming soon".
+export const loadStatic = () =>
+  (staticP ??= fetch('content/index.json')
+    .then((r) => r.json() as Promise<ContentIndex>)
+    .then((ix) => ({ ...ix, units: ix.units.map((u) => ({ ...u, pages: undefined })) })));
+/** Tutor-made levels this person may see: tutors see drafts too, students only published ones. */
+export const loadCustom = () =>
+  (customP ??= import('./backend').then(async ({ accountReady, backend }) => {
+    const u = await accountReady();
+    try {
+      return await (await backend()).listLevels(!!u && u.role !== 'student');
+    } catch {
+      return [];
+    }
+  }));
+export const loadIndex = (): Promise<ContentIndex> =>
+  (indexP ??= Promise.all([loadStatic(), loadCustom()]).then(async ([ix0, cl]) => {
+    const ix = await withExtras(ix0);
+    const c = toIndex(cl, Math.max(...ix.books.map((b) => b.n)) + 1);
+    return { books: [...ix.books, ...c.books], units: [...ix.units, ...c.units] };
+  }));
+
+// ---- The admin's additions to a ready-made level (Tutor area): overrides/_b<n> ----
+/** New units (ids b1x01…) with their lessons, and the lesson lists of changed built-in units. */
+export interface BookExtra {
+  units: { id: string; title: L; lessons: Lesson[] }[];
+  meta: Record<string, LessonMeta[]>;
+}
+const extras = new Map<number, Promise<BookExtra>>();
+export const isExtraUnit = (id: string) => /^b\d+x/.test(id);
+export const loadExtra = (book: number): Promise<BookExtra> => {
+  if (!extras.has(book))
+    extras.set(
+      book,
+      import('./backend').then(async ({ backend }) => {
+        try {
+          const x = await (await backend()).getOverride<BookExtra>('_b' + book);
+          return { units: x?.units ?? [], meta: x?.meta ?? {} };
+        } catch {
+          return { units: [], meta: {} };
+        }
+      }),
+    );
+  return extras.get(book)!;
+};
+export const lessonMeta = (ls: Lesson[]): LessonMeta[] =>
+  ls.map((l) => ({ n: l.n, kind: l.kind, title: l.title, pages: [], steps: l.steps.length, mins: l.mins ?? null }));
+async function withExtras(ix: ContentIndex): Promise<ContentIndex> {
+  const units: UnitMeta[] = [];
+  for (const b of ix.books) {
+    const x = await loadExtra(b.n);
+    const own = ix.units.filter((u) => u.book === b.n).map((u) => (x.meta[u.id] ? { ...u, lessons: x.meta[u.id] } : u));
+    const last = Math.max(0, ...own.map((u) => u.n));
+    const added = x.units.map((u, i) => ({ id: u.id, book: b.n, n: last + i + 1, title: u.title, part: '', ready: true, lessons: lessonMeta(u.lessons) }));
+    units.push(...own, ...added);
+  }
+  return { ...ix, units };
+}
+/** After the admin changes a ready-made level. */
+export function refreshExtras() {
+  extras.clear();
+  indexP = null;
+  [...units.keys()].filter((k) => !isCustomUnit(k)).forEach((k) => units.delete(k));
+}
+/** After a tutor saves, or someone signs in or out. */
+export function refreshCustom() {
+  customP = null;
+  indexP = null;
+  [...units.keys()].filter(isCustomUnit).forEach((k) => units.delete(k));
+}
+
+const units = new Map<string, Promise<UnitContent>>();
+export function loadUnit(id: string): Promise<UnitContent> {
+  if (isCustomUnit(id)) {
+    if (!units.has(id)) units.set(id, loadCustom().then((cl) => toUnit(cl, id) ?? { id, part: '', lessons: [] }));
+    return units.get(id)!;
+  }
+  if (isExtraUnit(id)) {
+    if (!units.has(id))
+      units.set(
+        id,
+        loadExtra(Number(id.slice(1, id.indexOf('x')))).then((x) => {
+          const u = x.units.find((y) => y.id === id);
+          return { id, part: '', lessons: u?.lessons ?? [] };
+        }),
+      );
+    return units.get(id)!;
+  }
+  if (!units.has(id))
+    units.set(
+      id,
+      Promise.all([loadBuiltIn(id), loadOverride(id)]).then(([u, o]) => (o ? { ...u, lessons: o } : u)),
+    );
+  return units.get(id)!;
+}
+/** The ready-made unit as shipped, without the admin's corrections. */
+export const loadBuiltIn = (id: string) =>
+  fetch(`content/${id.slice(0, id.indexOf('u'))}/${id}.json`).then((r) => r.json() as Promise<UnitContent>);
+/** The admin's corrections to a ready-made unit (Tutor area), if any. */
+const loadOverride = (id: string) =>
+  import('./backend').then(async ({ backend }) => {
+    try {
+      return await (await backend()).getOverride(id);
+    } catch {
+      return null;
+    }
+  });
+/** After the admin saves a correction: the next visit loads the unit again. */
+export const forgetUnit = (id: string) => void units.delete(id);
+
+export interface WordEntry {
+  ar: string;
+  tr?: { en?: string; ru?: string };
+  img?: string;
+  unit: string;
+}
+let wordsP: Promise<WordEntry[]> | null = null;
+export const loadWords = (): Promise<WordEntry[]> => (wordsP ??= fetch('content/words.json').then((r) => r.json()));
+
+export function useLoad<T>(f: () => Promise<T>, deps: unknown[]): T | undefined {
+  const [v, setV] = useState<T>();
+  useEffect(() => {
+    let live = true;
+    setV(undefined);
+    f().then((x) => live && setV(x));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  return v;
+}
+
+/** Unit folder that holds a picture: ids like u9_c_white live in b1u09 even when another unit reuses them. */
+export const picUnit = (unit: string, img: string) => {
+  const m = /^u(\d+)_/.exec(img);
+  return m ? `${unit.slice(0, unit.indexOf('u'))}u${m[1].padStart(2, '0')}` : unit;
+};
+export const imgUrl = (unit: string, img: string) => {
+  const u = picUnit(unit, img);
+  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}.webp?v=3`;
+};
+export const pageUrl = (part: string, page: number) => `pages/${part}/${String(page).padStart(3, '0')}.webp`;
+
+/** Word forms (content/forms.json, built by content-src/morph.py). */
+export interface FormRef { id: string; keys: string[] }
+let formsP: Promise<FormRef[]> | undefined;
+export const loadForms = (): Promise<FormRef[]> => (formsP ??= fetch('content/forms.json').then((r) => r.json()).then((d) => d.items));
+/** Key used to find a vocabulary word in the forms list (no harakat, folded hamza, no ال / tanween). */
+export const formKey = (ar: string) => {
+  const k = cleanAnswer(ar).replace(/[ٌٍ]/g, '');
+  return k.startsWith('ال') ? k.slice(2) : k;
+};

@@ -1,0 +1,66 @@
+// Routes: / (home), /book/1, /unit/b1u01, /lesson/b1u01/3?s=0, /pages/b1u01/3, /words, /settings
+// Every screen sits in the same Shell (top bar + mode strip), as in Çay & Türkçe.
+import { lazy, Suspense, useEffect } from 'react';
+import { useRoute } from './router';
+import { useDocumentLang } from './i18n';
+import { useTheme } from './components/shell';
+import { Home } from './pages/Home';
+const BookPage = lazy(() => import('./pages/Course').then((m) => ({ default: m.BookPage })));
+const UnitPage = lazy(() => import('./pages/UnitPage').then((m) => ({ default: m.UnitPage })));
+const LessonPage = lazy(() => import('./pages/LessonPage').then((m) => ({ default: m.LessonPage })));
+const PagesView = lazy(() => import('./pages/PagesView').then((m) => ({ default: m.PagesView })));
+const Words = lazy(() => import('./pages/Words').then((m) => ({ default: m.Words })));
+const Grammar = lazy(() => import('./pages/Grammar').then((m) => ({ default: m.Grammar })));
+const Forms = lazy(() => import('./pages/Forms').then((m) => ({ default: m.Forms })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+
+const Account = lazy(() => import('./pages/Account').then((m) => ({ default: m.Account })));
+const Pricing = lazy(() => import('./pages/Pricing').then((m) => ({ default: m.Pricing })));
+const Users = lazy(() => import('./pages/Users').then((m) => ({ default: m.Users })));
+const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })));
+const Join = lazy(() => import('./pages/Join').then((m) => ({ default: m.Join })));
+const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Studio })));
+const Tasks = lazy(() => import('./pages/Tasks').then((m) => ({ default: m.Tasks })));
+const Invite = lazy(() => import('./pages/Invite').then((m) => ({ default: m.Invite })));
+const Calendar = lazy(() => import('./pages/Calendar').then((m) => ({ default: m.Calendar })));
+const Inbox = lazy(() => import('./pages/Inbox').then((m) => ({ default: m.Inbox })));
+const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })));
+
+export function App() {
+  return (
+    <Suspense fallback={<div className="loading" />}>
+      <Routes />
+    </Suspense>
+  );
+}
+
+function Routes() {
+  useDocumentLang();
+  useTheme();
+  const { parts, query } = useRoute();
+  const [r, a, b] = parts;
+  const path = parts.join('/');
+  useEffect(() => {
+    if (r !== 'lesson') window.scrollTo(0, 0);
+  }, [path, r]);
+  if (r === 'course' || r === 'book') return <BookPage n={Number(a) || Number(sessionStorage.getItem('book')) || 1} />;
+  if (r === 'unit' && a) return <UnitPage id={a} />;
+  if (r === 'lesson' && a) return <LessonPage unit={a} n={Number(b) || 1} step={Number(query.get('s')) || 0} />;
+  if (r === 'pages' && a) return <PagesView unit={a} lesson={Number(b) || 0} at={Number(query.get('p')) || 0} />;
+  if (r === 'words') return <Words />;
+  if (r === 'grammar') return <Grammar />;
+  if (r === 'forms') return <Forms id={a} />;
+  if (r === 'settings') return <SettingsPage />;
+  if (r === 'live') return <Live />;
+  if (r === 'account') return <Account />;
+  if (r === 'pricing') return <Pricing />;
+  if (r === 'users') return <Users />;
+  if (r === 'terms') return <Terms />;
+  if (r === 'studio') return <Studio parts={parts.slice(1)} />;
+  if (r === 'tasks') return <Tasks />;
+  if (r === 'join') return <Join code={a ?? ''} />;
+  if (r === 'invite') return <Invite code={a ?? ''} />;
+  if (r === 'inbox') return <Inbox />;
+  if (r === 'calendar') return <Calendar />;
+  return <Home />;
+}

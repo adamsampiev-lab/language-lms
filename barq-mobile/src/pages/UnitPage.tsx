@@ -1,0 +1,69 @@
+// One unit: header, then numbered lesson cards with tags and "Open →".
+import { loadIndex, useLoad } from '../content';
+import { useI18n } from '../i18n';
+import { useProgress } from '../store';
+import { go } from '../router';
+import { Ar, Icon, KIND_ICON } from '../components/ui';
+import { Crumbs, Eyebrow, Footer, Panel, Shell, Tag } from '../components/shell';
+import { KIND } from '../strings';
+
+export function UnitPage({ id }: { id: string }) {
+  const { t, tx, lang } = useI18n();
+  const idx = useLoad(loadIndex, []);
+  const prog = useProgress();
+  if (!idx) return <Shell>{null}</Shell>;
+  const u = idx.units.find((x) => x.id === id);
+  if (!u) return <Shell>?</Shell>;
+  return (
+    <Shell>
+      <Crumbs items={[[t('home'), '/'], [`${t('book')} ${u.book}`, `/book/${u.book}`], [`${t('unit')} ${u.n}`]]} />
+      <Eyebrow>
+        {t('book')} {u.book} · {t('unit')} {u.n}
+      </Eyebrow>
+      <Ar className="unit-title">{u.title.ar ?? ''}</Ar>
+      {lang !== 'ar' && <div className="subtitle">{tx(u.title)}</div>}
+      {!u.ready && u.pages && <p className="lead">{t('pagesOnly')}</p>}
+
+      {u.lessons.length > 0 ? (
+        <>
+          <h2 className="h2">{t('lessons')}</h2>
+          <div className="cards-col">
+            {u.lessons.map((l) => {
+              const done = prog.done[`${u.id}/${l.n}`];
+              const interactive = l.steps > 0;
+              return (
+                <Panel
+                  key={l.n}
+                  className={`lesson-card ${done ? 'is-done' : ''}`}
+                  onClick={() => interactive && go(`/lesson/${u.id}/${l.n}`)}
+                >
+                  <span className="lesson-num">{done ? <Icon name="check" /> : l.n}</span>
+                  <span className="lesson-main">
+                    <span className="lesson-title">{tx(l.title) || KIND[l.kind][lang]}</span>
+                    <span className="tags">
+                      <Tag>
+                        <Icon name={KIND_ICON[l.kind]} /> {KIND[l.kind][lang]}
+                      </Tag>
+                      {interactive && (
+                        <Tag>
+                          {l.steps} {t('steps')}
+                          {l.mins ? ` · ≈ ${l.mins} ${t('min')}` : ''}
+                        </Tag>
+                      )}
+                    </span>
+                    <span className="card-go">
+                      {interactive ? (<>{t('open')} <Icon name="arrow" /></>) : <span className="muted">{t('soon')}</span>}
+                    </span>
+                  </span>
+                </Panel>
+              );
+            })}
+          </div>
+        </>
+      ) : (
+<p className="lead">{t('soon')}</p>
+      )}
+      <Footer />
+    </Shell>
+  );
+}

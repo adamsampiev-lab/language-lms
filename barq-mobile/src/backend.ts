@@ -1,0 +1,470 @@
+// Accounts, roles, payments and live lessons.
+//
+// Roles: admin (the app owner), tutor (approved by the admin), student (anyone who signs up).
+//   Firebase: users/{uid} profile, tutors/{uid} and admins/{uid} mark the roles (see firestore.rules).
+//   Demo (no Firebase config): everything lives in this browser's localStorage; the first account
+//   created becomes the admin, so the owner can try every screen.
+// Live lesson: the tutor starts a lesson and gets a 6-letter code; students type the code and their
+//   screen follows the tutor's (the tutor's page address is shared through liveSessions/{code}).
+import { setSetting } from './store';
+import { useSyncExternalStore } from 'react';
+import { USES_FIREBASE } from './firebase-config';
+import { PRICING, TUTOR } from './config';
+import type { Progress } from './store';
+import type { Lesson } from './types';
+import type { CLevel } from './custom';
+import type { L } from './types';
+
+export type Role = 'student' | 'tutor' | 'admin';
+export interface Profile {
+  uid: string;
+  name: string;
+  email: string;
+  role: Role;
+  tutorRequest: boolean; // asked to be a tutor at sign-up, waiting for the admin
+  createdAt: number; // ms
+  accessUntil: number | null; // ms; paid access switched on by a tutor / the admin
+  paid: { at: number; note: string } | null; // the student's "I've paid" notice
+  tutorUid: string | null; // the student's tutor: set by the tutor's invitation link (or a lesson by code)
+  groups: string[]; // ids of the tutor's groups the student is in
+}
+/** A tutor's invitation: a student who opens #/invite/<code> is tied to this tutor (and the group). */
+export interface Invite {
+  code: string;
+  tutorUid: string;
+  tutorName: string;
+  groupId: string; // '' = personal invitation
+  groupName: string;
+}
+/** A tutor's group of students; live = code of its running lesson ('' when none). */
+export interface Group {
+  id: string;
+  tutorUid: string;
+  name: string;
+  invite: string;
+  live: string;
+}
+/** A planned lesson in the calendar. start = first time (ms, UTC); weekly lessons repeat every 7 days
+ *  until "until" (0 = no end); "skip" = starts of single cancelled times. members = students who see it. */
+export interface ClassPlan {
+  id: string;
+  tutorUid: string;
+  tutorName: string;
+  title: string; // e.g. "Мадина" or group name
+  members: string[];
+  groupId: string;
+  start: number;
+  minutes: number;
+  weekly: boolean; // repeats (kept for old plans: weekly without every = 7 days)
+  every?: number; // repeat step in days: 1–6, 7, 14; 0 = once
+  until: number;
+  skip: number[];
+  route: string; // course lesson to open, e.g. "/lesson/b1u03/2" ('' = none)
+  note: string;
+  live: string; // live-lesson code while it runs
+}
+/** Homework a student sent to own tutor (the tutor's inbox). */
+export interface Submission {
+  id: string;
+  tutorUid: string;
+  studentUid: string;
+  studentName: string;
+  unit: string;
+  lesson: number;
+  title: string;
+  items: { text: string; done: boolean; note?: string; written?: string }[];
+  at: number;
+  status: 'new' | 'checked';
+  comment: string;
+  grade: string;
+  checkedAt: number | null;
+}
+/** How students reach a tutor. The tutor fills it in at sign-up or on the Account page; empty = hidden. */
+export interface TutorCard {
+  name: string;
+  telegram: string; // user name, without @
+  whatsapp: string; // phone, digits only
+  email: string;
+  room?: string; // the tutor's standing video-call link (Zoom personal room, Telemost, Telegram…)
+}
+/** Homework a tutor gave one student: a lesson's homework step, with a due date. The ticks are the
+ *  student's own homework ticks (progress.hw), so the tutor sees them without anything being sent. */
+export interface Assignment {
+  id: string;
+  tutorUid: string;
+  tutorName: string;
+  studentUid: string;
+  studentName: string;
+  unit: string;
+  lesson: number;
+  step: number; // the homework step in that lesson
+  title: string; // "Level 1 · Unit 2 · Lesson 3"
+  items: L[]; // the tasks, copied so "My homework" shows them without loading the lesson
+  due: number | null; // ms, end of the due day
+  note: string;
+  createdAt: number;
+}
+export interface LiveDoc {
+  code: string;
+  tutorUid: string;
+  tutorName: string;
+  route: string;
+  meetingUrl: string;
+  active: boolean;
+  groupId?: string; // a group's lesson: its members get "Join" without the code
+  act?: LiveActs; // the latest actions inside lesson blocks (play, flip, pick…)
+}
+/** One action inside a block: k = route-scoped key, v = JSON value. */
+export interface LiveAct {
+  id: string;
+  k: string;
+  v: string;
+}
+/** Who sent the actions (uid, device, from the tutor's side) and the sender's last few. */
+export interface LiveActs {
+  by: string;
+  d: string;
+  t: boolean;
+  l: LiveAct[];
+}
+
+export interface Impl {
+  watchAuth(cb: (p: Profile | null) => void): void;
+  signUp(name: string, email: string, password: string, tutor: boolean): Promise<void>;
+  signIn(email: string, password: string): Promise<void>;
+  signOut(): Promise<void>;
+  resetPassword(email: string): Promise<void>;
+  refresh(): Promise<void>;
+  sendPaid(note: string): Promise<void>;
+  listUsers(): Promise<Profile[]>;
+  setAccess(uid: string, until: number | null): Promise<void>;
+  setTutor(uid: string, yes: boolean): Promise<void>;
+  liveCreate(doc: LiveDoc): Promise<void>;
+  liveUpdate(code: string, data: Partial<LiveDoc>): Promise<void>;
+  liveWatch(code: string, cb: (d: LiveDoc | null) => void): () => void;
+  liveGet(code: string): Promise<LiveDoc | null>;
+  getTutorCard(uid: string): Promise<TutorCard | null>;
+  setTutorCard(card: TutorCard): Promise<void>; // the signed-in tutor's own card
+  setMyTutor(tutorUid: string): Promise<void>; // the signed-in student's tutor
+  requestTutor(): Promise<void>; // the signed-in student asks the admin for the tutor role
+  loadProgress(): Promise<Partial<Progress> | null>; // the signed-in user's progress on the server
+  saveProgress(p: Progress): Promise<void>;
+  // Tutor area: levels made by tutors (students get published ones only) and their pictures
+  listLevels(all: boolean): Promise<CLevel[]>;
+  saveLevel(lv: CLevel): Promise<string>; // returns the id (new level: lv.id === '')
+  deleteLevel(id: string): Promise<void>;
+  // Admin's corrections to the ready-made course: the whole edited lessons list of one unit (null = none)
+  // ("_b1" = the level's own additions: new units and the lesson lists of changed units)
+  getOverride<T = Lesson[]>(id: string): Promise<T | null>;
+  saveOverride(id: string, data: unknown): Promise<void>; // null deletes
+  saveImage(dataUrl: string): Promise<string>; // returns "cimg:<id>"
+  getImage(id: string): Promise<string | null>; // data URL
+  // Homework given to a student
+  createAssignment(a: Omit<Assignment, 'id' | 'createdAt'>): Promise<void>;
+  listAssignments(studentUid: string): Promise<Assignment[]>;
+  deleteAssignment(id: string): Promise<void>;
+  progressOf(uid: string): Promise<Partial<Progress> | null>; // tutors: a student's progress
+  // Invitations, groups, the tutor's inbox
+  setStudentTutor(uid: string, tutorUid: string | null): Promise<void>; // the admin moves a student
+  myInvite(): Promise<string>; // the signed-in tutor's personal invitation code (made once)
+  getInvite(code: string): Promise<Invite | null>;
+  acceptInvite(inv: Invite): Promise<void>; // the signed-in student: this tutor (and group)
+  listGroups(): Promise<Group[]>; // own groups (the admin: all)
+  saveGroup(g: { id?: string; name: string }): Promise<string>;
+  deleteGroup(id: string): Promise<void>;
+  setInGroup(studentUid: string, groupId: string, inside: boolean): Promise<void>;
+  setGroupLive(groupId: string, code: string): Promise<void>;
+  watchGroups(ids: string[], cb: (g: Group[]) => void): () => void;
+  // Calendar: a tutor's own plans (admin: all); a student's = where he is a member
+  watchClasses(cb: (c: ClassPlan[]) => void): () => void;
+  saveClass(c: Omit<ClassPlan, 'id'> & { id?: string }): Promise<string>;
+  deleteClass(id: string): Promise<void>;
+  setClassLive(id: string, code: string): Promise<void>;
+  sendSubmission(s: Omit<Submission, 'id' | 'at' | 'status' | 'comment' | 'grade' | 'checkedAt'>): Promise<void>;
+  listSubmissions(asTutor: boolean): Promise<Submission[]>;
+  checkSubmission(id: string, comment: string, grade: string): Promise<void>;
+  // Extra materials of a lesson (PDF, Word) that tutors upload; "lesson" = "b1u01~3"
+  listFiles(lesson: string): Promise<LessonFile[]>;
+  uploadFile(lesson: string, name: string, type: string, data: string, onPart?: (done: number, all: number) => void): Promise<void>; // data = base64
+  fileData(f: LessonFile): Promise<string>; // base64
+  deleteFile(f: LessonFile): Promise<void>;
+}
+
+export interface LessonFile {
+  id: string;
+  lesson: string;
+  name: string;
+  type: string; // MIME type
+  size: number; // bytes
+  parts: number;
+  by: string;
+  at: number;
+}
+
+// ---- account state -------------------------------------------------------------------------
+let impl: Promise<Impl> | null = null;
+export const backend = () =>
+  (impl ??= (USES_FIREBASE ? import('./backend-firebase') : import('./backend-demo')).then((m) => {
+    const i = m.create();
+    i.watchAuth((p) => setAcc({ ready: true, user: p }));
+    return i;
+  }));
+
+interface Acc {
+  ready: boolean;
+  user: Profile | null;
+}
+let acc: Acc = { ready: false, user: null };
+const subs = new Set<() => void>();
+const setAcc = (a: Acc) => {
+  acc = a;
+  subs.forEach((l) => l());
+};
+const sub = (l: () => void) => {
+  subs.add(l);
+  backend();
+  return () => subs.delete(l);
+};
+export const useAccount = () => useSyncExternalStore(sub, () => acc);
+/** The account once it is known (null = signed out). */
+export const accountReady = () =>
+  new Promise<Profile | null>((res) => {
+    if (acc.ready) return res(acc.user);
+    const l = () => {
+      if (!acc.ready) return;
+      subs.delete(l);
+      res(acc.user);
+    };
+    subs.add(l);
+    backend();
+  });
+/** Account changes outside React (progress sync). */
+export function onAccount(f: (p: Profile | null) => void) {
+  const l = () => f(acc.user);
+  subs.add(l);
+  backend();
+  l();
+  return () => subs.delete(l);
+}
+
+// ---- tutor contacts ---------------------------------------------------------------------------
+export const cleanCard = (c: TutorCard): TutorCard => ({
+  name: c.name.trim().slice(0, 80),
+  telegram: c.telegram.trim().replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)?@?/i, '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 40),
+  whatsapp: c.whatsapp.replace(/\D/g, '').slice(0, 20),
+  email: c.email.trim().slice(0, 100),
+  room: (c.room ?? '').trim().slice(0, 300),
+});
+/** Built-in contacts from config.ts: used when a student has no tutor yet, or the tutor left no card. */
+export const DEFAULT_CARD: TutorCard = { name: TUTOR.name, telegram: TUTOR.telegram, whatsapp: TUTOR.whatsapp, email: TUTOR.email };
+const cards = new Map<string, Promise<TutorCard | null>>();
+export function tutorCard(uid: string, fresh = false) {
+  if (fresh || !cards.has(uid)) cards.set(uid, backend().then((b) => b.getTutorCard(uid)).catch(() => null));
+  return cards.get(uid)!;
+}
+export const hasContacts = (c: TutorCard | null) => !!c && !!(c.telegram || c.whatsapp || c.email);
+
+export const DAY = 86400000;
+export function accessInfo(p: Profile | null) {
+  if (!p) return { has: false, trial: false, until: 0 };
+  if (p.role !== 'student') return { has: true, trial: false, until: Infinity };
+  const now = Date.now();
+  if (p.accessUntil && p.accessUntil > now) return { has: true, trial: false, until: p.accessUntil };
+  const trialEnd = p.createdAt + PRICING.trialDays * DAY;
+  if (trialEnd > now) return { has: true, trial: true, until: trialEnd };
+  return { has: false, trial: false, until: Math.max(p.accessUntil ?? 0, trialEnd) };
+}
+
+/** Error code (auth/...) to a short key for the interface. */
+export function errKey(e: unknown): string {
+  const c = String((e as { code?: string })?.code ?? (e as Error)?.message ?? '');
+  if (/email-already|exists/.test(c)) return 'errExists';
+  if (/invalid-email/.test(c)) return 'errEmail';
+  if (/weak-password/.test(c)) return 'errWeak';
+  if (/wrong-password|invalid-credential|user-not-found|invalid-login/.test(c)) return 'errLogin';
+  if (/too-many/.test(c)) return 'errTooMany';
+  if (/network/.test(c)) return 'errNetwork';
+  return 'errUnknown';
+}
+
+// ---- live lesson -----------------------------------------------------------------------------
+export const newCode = () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const r = crypto.getRandomValues(new Uint32Array(6));
+  return Array.from(r, (n) => chars[n % chars.length]).join('');
+};
+export const normCode = (c: string) => c.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+
+interface LiveState {
+  hosting: LiveDoc | null; // this device leads
+  following: LiveDoc | null; // this device follows
+  ended: boolean; // the followed lesson was ended by the tutor
+}
+let live: LiveState = { hosting: null, following: null, ended: false };
+const lsubs = new Set<() => void>();
+export const subscribeLive = (l: () => void) => (lsubs.add(l), () => lsubs.delete(l));
+export const liveNow = () => live;
+const setLive = (s: Partial<LiveState>) => {
+  live = { ...live, ...s };
+  sessionStorage.setItem('barq.live', JSON.stringify({ h: live.hosting?.code, f: live.following?.code }));
+  lsubs.forEach((l) => l());
+};
+export const useLive = () =>
+  useSyncExternalStore(
+    (l) => (lsubs.add(l), () => lsubs.delete(l)),
+    () => live,
+  );
+
+const route = () => location.hash.replace(/^#/, '') || '/';
+let unwatch: (() => void) | null = null;
+let hostUnwatch: (() => void) | null = null;
+
+// ---- actions inside lesson blocks, both ways (tutor ↔ students) ----
+const DEV = Math.random().toString(36).slice(2, 10); // this tab
+let actN = 0;
+let sent: LiveAct[] = [];
+const seen = new Set<string>();
+const actSubs = new Map<string, Set<(v: unknown) => void>>();
+const recent = new Map<string, { v: unknown; at: number }>();
+const liveCode = () => live.hosting?.code ?? live.following?.code ?? '';
+/** Remember the actions already in a lesson doc, so joining does not replay them. */
+const seedActs = (d: LiveDoc | null) => d?.act?.l?.forEach((a) => seen.add(a.id));
+/** Sends an action to the others in the live lesson (does nothing outside one). */
+export function sendAct(k: string, v: unknown) {
+  const code = liveCode();
+  const u = acc.user;
+  if (!code || !u) return;
+  const a: LiveAct = { id: `${DEV}${++actN}`, k, v: JSON.stringify(v ?? null) };
+  seen.add(a.id);
+  sent = [...sent, a].slice(-6);
+  const act: LiveActs = { by: u.uid, d: DEV, t: !!live.hosting, l: sent };
+  backend().then((b) => b.liveUpdate(code, { act }).catch(() => {}));
+}
+function onActs(d: LiveDoc) {
+  const a = d.act;
+  if (!a || a.d === DEV) return;
+  // a group lesson: a student's actions reach the tutor only, not the other students
+  if (d.groupId && !a.t && !live.hosting) return;
+  for (const x of a.l ?? []) {
+    if (seen.has(x.id)) continue;
+    seen.add(x.id);
+    let v: unknown;
+    try {
+      v = JSON.parse(x.v);
+    } catch {
+      continue;
+    }
+    recent.set(x.k, { v, at: Date.now() });
+    actSubs.get(x.k)?.forEach((f) => f(v));
+  }
+}
+/** Listens for the others' actions on key k. replay: also take one that came in the last 3 s
+ *  (it may arrive just before this block opens on the new page). */
+export function onAct(k: string, f: (v: unknown) => void, replay = true) {
+  if (!actSubs.has(k)) actSubs.set(k, new Set());
+  actSubs.get(k)!.add(f);
+  const r = recent.get(k);
+  if (replay && r && Date.now() - r.at < 3000) queueMicrotask(() => f(r.v));
+  return () => {
+    actSubs.get(k)?.delete(f);
+  };
+}
+function watchHost(b: Impl, code: string) {
+  hostUnwatch?.();
+  hostUnwatch = b.liveWatch(code, (doc) => doc && onActs(doc));
+}
+
+function onHash() {
+  if (live.hosting) {
+    const r = route();
+    if (r !== live.hosting.route) {
+      live.hosting = { ...live.hosting, route: r };
+      backend().then((b) => b.liveUpdate(live.hosting!.code, { route: r }));
+    }
+  }
+}
+window.addEventListener('hashchange', onHash);
+
+let liveClass = ''; // the calendar lesson that is running (its "live" code is cleared at the end)
+export async function startLive(meetingUrl: string, groupId = '', opts: { route?: string; classId?: string } = {}) {
+  const b = await backend();
+  const u = acc.user;
+  if (!u) throw new Error('not-signed-in');
+  if (opts.route && opts.route !== route()) location.hash = opts.route;
+  const doc: LiveDoc = { code: newCode(), tutorUid: u.uid, tutorName: u.name, route: opts.route || route(), meetingUrl, active: true, groupId };
+  await b.liveCreate(doc);
+  if (groupId) await b.setGroupLive(groupId, doc.code).catch(() => {});
+  liveClass = opts.classId ?? '';
+  if (liveClass) await b.setClassLive(liveClass, doc.code).catch(() => {});
+  setLive({ hosting: doc, following: null });
+  watchHost(b, doc.code);
+  setSetting('mode', 'tutor');
+  return doc.code;
+}
+export async function setLiveMeeting(meetingUrl: string) {
+  if (!live.hosting) return;
+  setLive({ hosting: { ...live.hosting, meetingUrl } });
+  (await backend()).liveUpdate(live.hosting.code, { meetingUrl });
+}
+export async function endLive() {
+  if (!live.hosting) return;
+  const { code, groupId } = live.hosting;
+  setLive({ hosting: null });
+  hostUnwatch?.();
+  hostUnwatch = null;
+  const b = await backend();
+  b.liveUpdate(code, { active: false });
+  if (groupId) b.setGroupLive(groupId, '').catch(() => {});
+  if (liveClass) b.setClassLive(liveClass, '').catch(() => {});
+  liveClass = '';
+}
+export async function joinLive(raw: string): Promise<boolean> {
+  const code = normCode(raw);
+  const b = await backend();
+  const d = await b.liveGet(code);
+  if (!d || !d.active) return false;
+  unwatch?.();
+  seedActs(d);
+  setLive({ following: d, hosting: null, ended: false });
+  setSetting('mode', 'tutor');
+  unwatch = b.liveWatch(code, (doc) => {
+    if (!doc || !doc.active) {
+      unwatch?.();
+      unwatch = null;
+      setLive({ following: null, ended: true });
+      return;
+    }
+    setLive({ following: doc });
+    onActs(doc);
+    if (doc.route && doc.route !== route()) location.hash = doc.route;
+  });
+  if (d.route !== route()) location.hash = d.route;
+  // remember who teaches this student, so homework goes to this tutor's contacts
+  const u = acc.user;
+  if (u && u.role === 'student' && u.tutorUid !== d.tutorUid)
+    b.setMyTutor(d.tutorUid).then(() => b.refresh()).catch(() => {});
+  return true;
+}
+export function leaveLive() {
+  unwatch?.();
+  unwatch = null;
+  setLive({ following: null });
+}
+export const clearEnded = () => setLive({ ended: false });
+
+// Re-attach after a page reload in the same tab.
+try {
+  const s = JSON.parse(sessionStorage.getItem('barq.live') || '{}');
+  if (s.f) joinLive(s.f);
+  if (s.h)
+    backend().then(async (b) => {
+      const d = await b.liveGet(s.h);
+      if (d?.active) {
+        seedActs(d);
+        setLive({ hosting: d });
+        watchHost(b, d.code);
+      }
+    });
+} catch {
+  /* nothing to restore */
+}

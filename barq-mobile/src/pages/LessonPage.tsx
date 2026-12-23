@@ -1,0 +1,233 @@
+// A lesson, in the Çay & Türkçe layout: breadcrumbs, title and tags, a strip of
+// numbered step chips, the current step in a white panel, then "Mark done",
+// "← Back" and "Next →" under it. Swipe left/right also moves between steps.
+import { useEffect, useRef } from 'react';
+import { loadIndex, loadUnit, useLoad } from '../content';
+import { useI18n } from '../i18n';
+import { markDone, markStep, useProgress, useSettings } from '../store';
+import { go } from '../router';
+import { Ar, Icon, KIND_ICON } from '../components/ui';
+import { Crumbs, Eyebrow, InstructionBox, Panel, Shell, Tag } from '../components/shell';
+import { openBoard, setBoardHere } from '../components/Board';
+import { StepView } from '../steps/Steps';
+import { stopAudio } from '../audio';
+import { KIND, STEP } from '../strings';
+import type { Step } from '../types';
+import { useLessonFiles } from '../components/Files';
+import { accessInfo, useAccount, useLive } from '../backend';
+import { PRICING } from '../config';
+import { USES_FIREBASE } from '../firebase-config';
+import { useA } from '../acc-strings';
+
+/** Lessons outside the free units need an account with access (trial or paid), unless the student
+ *  is following a tutor's live lesson. Only with Firebase: the demo never locks. */
+export function LessonPage(props: { unit: string; n: number; step: number }) {
+  const { ready, user } = useAccount();
+  const live = useLive();
+  const locked = USES_FIREBASE && PRICING.paywall && !PRICING.freeUnits.includes(props.unit) && !live.following && !accessInfo(user).has;
+  if (USES_FIREBASE && !ready) return <Shell>{null}</Shell>;
+  if (locked) return <Locked />;
+  return <LessonInner {...props} />;
+}
+
+function Locked() {
+  const a = useA();
+  const { user } = useAccount();
+  return (
+    <Shell>
+      <Panel className="finish locked">
+        <div className="finish-star">
+          <Icon name="lock" />
+        </div>
+        <h2 className="display">{a('locked')}</h2>
+        <p className="muted">{a('lockedText')}</p>
+        <div className="btn-row center">
+          {!user && (
+            <button
+              className="btn"
+              onClick={() => {
+                sessionStorage.setItem('authMode', 'up');
+                sessionStorage.setItem('afterAuth', location.hash.slice(1));
+                go('/account');
+              }}
+            >
+              {a('signUp')}
+            </button>
+          )}
+          <button className="btn ghost" onClick={() => go('/pricing')}>
+            {a('pricing')}
+          </button>
+        </div>
+      </Panel>
+    </Shell>
+  );
+}
+
+function LessonInner({ unit, n, step }: { unit: string; n: number; step: number }) {
+  const { t, tr, tx, lang } = useI18n();
+  const { translation } = useSettings();
+  const prog = useProgress();
+  const content = useLoad(() => loadUnit(unit), [unit]);
+  const idx = useLoad(loadIndex, []);
+  const strip = useRef<HTMLDivElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const lesson = content?.lessons.find((l) => l.n === n);
+  const files = useLessonFiles(unit, n);
+  const { user: me } = useAccount();
+  const steps = lesson ? viewSteps(lesson.steps, (files?.length ?? 0) > 0 || (!!me && me.role !== 'student')) : [];
+  const total = steps.length;
+  const finished = step >= total && total > 0;
+
+  useEffect(() => {
+    if (!lesson) return;
+    if (step < total) markStep(unit, n, step);
+    else markDone(unit, n);
+    strip.current?.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    return stopAudio;
+  }, [unit, n, step, lesson, total]);
+
+  if (!content || !idx) return <Shell>{null}</Shell>;
+  if (!lesson) return <RedirectPages unit={unit} n={n} />;
+  const to = (s: number) => {
+    go(`/lesson/${unit}/${n}?s=${Math.max(0, Math.min(total, s))}`, true);
+    document.querySelector('.lesson-strip')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
+  const meta = idx.units.find((u) => u.id === unit)!;
+  const nextLesson = meta.lessons.find((l) => l.n === n + 1);
+  const cur = steps[Math.min(step, total - 1)];
+  const ctx = {
+    dialogues: lesson.steps.filter((x) => x.t === 'dialogue').length,
+    dlgStep: steps.findIndex((x) => x.t === 'dialogues' || x.t === 'dialogue'),
+    vocabStep: steps.findIndex((x) => x.t === 'vocab'),
+  };
+  const seen = prog.steps[`${unit}/${n}`] ?? 0;
+  const lessonDone = !!prog.done[`${unit}/${n}`];
+
+  const boardScope = `${unit}/${n}`;
+  const boardTitle = `${t('book')} ${meta.book} · ${t('unit')} ${meta.n} · ${t('lesson')} ${n}`;
+  setBoardHere({ scope: boardScope, title: boardTitle });
+  const rtl = lang === 'ar';
+  const onTouchStart = (e: React.TouchEvent) => {
+    if ((e.target as HTMLElement).closest('canvas, .lesson-strip')) return;
+    touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (!touch.current) return;
+    const dx = e.changedTouches[0].clientX - touch.current.x;
+    const dy = e.changedTouches[0].clientY - touch.current.y;
+    touch.current = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 50) return;
+    const forward = rtl ? dx > 0 : dx < 0;
+    to(step + (forward ? 1 : -1));
+  };
+
+  return (
+    <Shell>
+      <Crumbs
+        items={[
+          [t('home'), '/'],
+          [`${t('book')} ${meta.book} · ${t('unit')} ${meta.n}`, `/unit/${unit}`],
+          [`${t('lesson')} ${n}`],
+        ]}
+      />
+      <h1 className="display page-title">{tx(lesson.title) || KIND[lesson.kind][lang]}</h1>
+      <div className="tags">
+        <Tag>
+          <Icon name={KIND_ICON[lesson.kind]} /> {KIND[lesson.kind][lang]}
+        </Tag>
+        <Tag>
+          {total} {t('steps')}
+        </Tag>
+        {lesson.mins && (
+          <Tag>
+            <Icon name="clock" /> ≈ {lesson.mins} {t('min')}
+          </Tag>
+        )}
+        {lessonDone && <Tag>✓ {t('doneShort')}</Tag>}
+        <button className="ctag tag-btn" onClick={() => openBoard(boardScope, boardTitle)}>
+          <Icon name="board" /> {t('board')}
+        </button>
+      </div>
+
+      <div className="lesson-grid">
+      <div className="lesson-strip" ref={strip}>
+        {steps.map((s, i) => {
+          const on = i === step;
+          const ok = !on && (lessonDone || i < seen);
+          return (
+            <button key={i} className={`sc ${on ? 'on' : ''}`} onClick={() => to(i)}>
+              <span className={`sc-n ${on ? 'cur' : ok ? 'ok' : ''}`}>{ok ? <Icon name="check" /> : i + 1}</span>
+              <span className="sc-l">{STEP[s.t]?.[lang] ?? s.t}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        {finished ? (
+          <Panel className="finish">
+            <div className="finish-star">
+              <Icon name="star" />
+            </div>
+            <h2 className="display">{t('lessonDone')}</h2>
+            <div className="btn-row center">
+              {nextLesson && (
+                <button className="btn" onClick={() => go(`/lesson/${unit}/${nextLesson.n}`)}>
+                  {t('nextLesson')}: {KIND[nextLesson.kind][lang]} <Icon name="arrow" />
+                </button>
+              )}
+              <button className="btn ghost" onClick={() => go(`/unit/${unit}`)}>
+                {t('unit')} {meta.n}
+              </button>
+            </div>
+          </Panel>
+        ) : (
+          <>
+            <Panel className="step-panel">
+              <Eyebrow>
+                {STEP[cur.t]?.[lang] ?? cur.t} · {step + 1}/{total}
+              </Eyebrow>
+              {cur.title?.ar && <Ar className="step-title">{cur.title.ar}</Ar>}
+              {translation && tr(cur.title) && <div className="subtitle">{tr(cur.title)}</div>}
+              {cur.note && lang !== 'ar' && tr(cur.note) && <InstructionBox text={tr(cur.note)} />}
+              <div className="step-body">
+                <StepView key={`${unit}/${n}/${step}`} step={cur} unit={unit} lesson={n} title={boardTitle} ctx={ctx} />
+              </div>
+            </Panel>
+            <div className="lesson-nav">
+              <span className="spacer" />
+              {step > 0 && (
+                <button className="btn text" onClick={() => to(step - 1)}>
+                  <span className="flip">←</span> {t('back')}
+                </button>
+              )}
+              <button className="btn" onClick={() => to(step + 1)}>
+                {step === total - 1 ? t('finish') : t('next')} <span className="flip">→</span>
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+      </div>
+    </Shell>
+  );
+}
+
+function RedirectPages({ unit, n }: { unit: string; n: number }) {
+  useEffect(() => go(`/pages/${unit}/${n}`, true), [unit, n]);
+  return null;
+}
+
+/** What the student pages through: all dialogues on one page (where the first one was), and
+ * the extra-materials page last. */
+export function viewSteps(src: Step[], withFiles: boolean): Step[] {
+  const dl = src.filter((x): x is Extract<Step, { t: 'dialogue' }> => x.t === 'dialogue');
+  const out: Step[] = [];
+  for (const x of src) {
+    if (x.t !== 'dialogue') out.push(x);
+    else if (dl.length < 2) out.push(x);
+    else if (x === dl[0]) out.push({ t: 'dialogues', title: { ar: '', ru: '', en: '' }, items: dl });
+  }
+  if (withFiles) out.push({ t: 'files', title: { ar: 'مَوادُّ إِضافِيَّةٌ', ru: 'Дополнительные материалы', en: 'Extra materials' } });
+  return out;
+}
