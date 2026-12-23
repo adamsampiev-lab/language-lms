@@ -55,7 +55,8 @@ export interface ClassPlan {
   groupId: string;
   start: number;
   minutes: number;
-  weekly: boolean;
+  weekly: boolean; // repeats (kept for old plans: weekly without every = 7 days)
+  every?: number; // repeat step in days: 1–6, 7, 14; 0 = once
   until: number;
   skip: number[];
   route: string; // course lesson to open, e.g. "/lesson/b1u03/2" ('' = none)

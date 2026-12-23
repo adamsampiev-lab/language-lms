@@ -196,7 +196,7 @@ service cloud.firestore {
     match /classes/{id} {
       function okClass() {
         return request.resource.data.tutorUid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'title', 'members', 'groupId', 'start', 'minutes', 'weekly', 'until', 'skip', 'route', 'note', 'live', 'updatedAt'])
+          && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'title', 'members', 'groupId', 'start', 'minutes', 'weekly', 'every', 'until', 'skip', 'route', 'note', 'live', 'updatedAt'])
           && request.resource.data.members is list && request.resource.data.members.size() <= 60
           && request.resource.data.skip is list && request.resource.data.skip.size() <= 200
           && request.resource.data.title is string && request.resource.data.title.size() <= 200

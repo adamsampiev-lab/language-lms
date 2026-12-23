@@ -86,6 +86,7 @@ export function create(): Impl {
     start: Number(d.start ?? 0),
     minutes: Number(d.minutes ?? 60),
     weekly: !!d.weekly,
+    every: Number(d.every ?? (d.weekly ? 7 : 0)),
     until: Number(d.until ?? 0),
     skip: Array.isArray(d.skip) ? d.skip.map(Number) : [],
     route: String(d.route ?? ''),

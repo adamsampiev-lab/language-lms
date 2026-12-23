@@ -11,6 +11,14 @@ import { Icon } from '../components/ui';
 import { Crumbs, Panel, Shell } from '../components/shell';
 
 const DAY = 86400000;
+/** Repeat step in days (0 = one lesson). */
+export const stepOf = (c: ClassPlan) => (c.weekly ? c.every || 7 : 0);
+const REPEATS = [0, 1, 2, 3, 4, 5, 6, 7, 14];
+const rrule = (c: ClassPlan) => {
+  const n = stepOf(c);
+  const base = n % 7 === 0 ? `FREQ=WEEKLY${n > 7 ? `;INTERVAL=${n / 7}` : ''}` : `FREQ=DAILY${n > 1 ? `;INTERVAL=${n}` : ''}`;
+  return `RRULE:${base}${c.until ? `;UNTIL=${z(c.until + DAY - 1000)}` : ''}`;
+};
 const openUrl = (u: string) => window.open(u, '_blank', 'noopener');
 const appLink = () => `${location.origin}${location.pathname}#/calendar`;
 
@@ -18,12 +26,12 @@ const appLink = () => `${location.origin}${location.pathname}#/calendar`;
 export function times(c: ClassPlan, from: number, to: number): number[] {
   const out: number[] = [];
   const d = new Date(c.start);
-  for (let k = 0; k < 400; k++) {
+  for (let k = 0; k < 800; k++) {
     const t = d.getTime();
     if (t > to || (c.until && t > c.until + DAY)) break;
     if (t + c.minutes * 60000 >= from && !c.skip.includes(t)) out.push(t);
-    if (!c.weekly) break;
-    d.setDate(d.getDate() + 7);
+    if (!stepOf(c)) break;
+    d.setDate(d.getDate() + stepOf(c));
   }
   return out;
 }
@@ -64,7 +72,7 @@ function icsFile(c: ClassPlan, title: string) {
     `DTSTAMP:${z(Date.now())}`,
     `DTSTART:${z(c.start)}`,
     `DURATION:PT${c.minutes}M`,
-    ...(c.weekly ? [`RRULE:FREQ=WEEKLY${c.until ? `;UNTIL=${z(c.until + DAY - 1000)}` : ''}`] : []),
+    ...(c.weekly ? [rrule(c)] : []),
     ...(c.skip.length ? [`EXDATE:${c.skip.map(z).join(',')}`] : []),
     `SUMMARY:${esc(title)}`,
     `DESCRIPTION:${esc((c.note ? c.note + '\n' : '') + appLink())}`,
@@ -91,7 +99,7 @@ function googleLink(c: ClassPlan, title: string) {
     dates: `${z(c.start)}/${z(c.start + c.minutes * 60000)}`,
     details: (c.note ? c.note + '\n' : '') + appLink(),
   });
-  if (c.weekly) q.set('recur', `RRULE:FREQ=WEEKLY${c.until ? `;UNTIL=${z(c.until + DAY - 1000)}` : ''}`);
+  if (c.weekly) q.set('recur', rrule(c));
   return `https://calendar.google.com/calendar/render?${q}`;
 }
 
@@ -276,7 +284,12 @@ export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean
         <span className="occ-t">
           <b>{title}</b>
           {lesson && <small className="muted">{lesson}</small>}
-          {c.weekly && <small className="muted">↻ {a('calWeekly')}</small>}
+          {c.weekly && (
+            <small className="muted">
+              ↻ {repeatLabel(a, stepOf(c))}
+              {c.until ? ` · ${a('calTo').toLowerCase()} ${new Date(c.until).toLocaleDateString(loc, { day: 'numeric', month: 'short' })}` : ''}
+            </small>
+          )}
           {c.note && <small className="occ-note">{c.note}</small>}
         </span>
         {c.live && <span className="occ-live">● {a('calLiveNow')}</span>}
@@ -344,7 +357,8 @@ function Editor({ plan, day, onClose }: { plan: ClassPlan | null; day: number; o
   const [date, setDate] = useState(toDateInput(plan?.start ?? day + 18 * 3600000));
   const [time, setTime] = useState(plan ? toTimeInput(plan.start) : '18:00');
   const [minutes, setMinutes] = useState(plan?.minutes ?? 60);
-  const [weekly, setWeekly] = useState(plan?.weekly ?? false);
+  const [every, setEvery] = useState(plan ? stepOf(plan) : 0);
+  const weekly = every > 0;
   const [until, setUntil] = useState(plan?.until ? toDateInput(plan.until) : '');
   const m = /^\/lesson\/(\w+)\/(\d+)/.exec(plan?.route ?? '');
   const [unit, setUnit] = useState(m?.[1] ?? '');
@@ -381,6 +395,7 @@ function Editor({ plan, day, onClose }: { plan: ClassPlan | null; day: number; o
         start,
         minutes,
         weekly,
+        every,
         until: weekly && until ? new Date(`${until}T00:00`).getTime() : 0,
         skip: plan && plan.start === start ? plan.skip : [],
         route: unit ? `/lesson/${unit}/${lesson}` : '',
@@ -420,10 +435,12 @@ function Editor({ plan, day, onClose }: { plan: ClassPlan | null; day: number; o
         </select>
       </label>
       <div className="cal-row">
-        <label className="fld">
-          <span>{a('calDate')}</span>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-        </label>
+        {!weekly && (
+          <label className="fld">
+            <span>{a('calDate')}</span>
+            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          </label>
+        )}
         <label className="fld">
           <span>{a('calTime')}</span>
           <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
@@ -439,15 +456,27 @@ function Editor({ plan, day, onClose }: { plan: ClassPlan | null; day: number; o
           ))}
         </div>
       </label>
-      <label className="chk">
-        <input type="checkbox" checked={weekly} onChange={(e) => setWeekly(e.target.checked)} />
-        <span>{a('calWeekly')}</span>
+      <label className="fld">
+        <span>{a('calRepeat')}</span>
+        <select value={every} onChange={(e) => setEvery(Number(e.target.value))}>
+          {REPEATS.map((n) => (
+            <option key={n} value={n}>
+              {repeatLabel(a, n)}
+            </option>
+          ))}
+        </select>
       </label>
       {weekly && (
-        <label className="fld">
-          <span>{a('calUntil')}</span>
-          <input type="date" value={until} onChange={(e) => setUntil(e.target.value)} />
-        </label>
+        <div className="cal-row">
+          <label className="fld">
+            <span>{a('calFrom')}</span>
+            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          </label>
+          <label className="fld">
+            <span>{a('calTo')}</span>
+            <input type="date" value={until} min={date} onChange={(e) => setUntil(e.target.value)} />
+          </label>
+        </div>
       )}
       <div className="cal-row">
         <label className="fld">
@@ -525,4 +554,14 @@ export function CalendarCard({ staff, always }: { staff: boolean; always?: boole
       {next && <OccCard o={next} staff={staff} showDate />}
     </div>
   );
+}
+
+function repeatLabel(a: (k: never) => string, n: number) {
+  const t = a as unknown as (k: string) => string;
+  if (!n) return t('calOnce');
+  if (n === 1) return t('calDaily');
+  if (n === 2) return t('calEvery2');
+  if (n === 7) return t('calWeekly');
+  if (n === 14) return t('calEvery2w');
+  return t(n >= 5 ? 'calEveryN5' : 'calEveryN').replace('{n}', String(n));
 }
