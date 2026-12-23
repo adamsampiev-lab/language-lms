@@ -2,6 +2,7 @@
 // lesson) and starts them from here at any time; a student sees own lessons and joins with one tap
 // when the tutor has started. Every lesson can be added to the phone's calendar (Google / .ics).
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { backend, joinLive, startLive, tutorCard, useAccount, type ClassPlan, type Group, type Profile } from '../backend';
 import { useA } from '../acc-strings';
 import { useI18n } from '../i18n';
@@ -125,6 +126,8 @@ export function Calendar() {
   });
   const [day, setDay] = useState(() => startOfDay(Date.now()));
   const [editing, setEditing] = useState<ClassPlan | 'new' | null>(null);
+  const [sheet, setSheet] = useState(false); // the day's lessons, opened by a tap on a day (owner 2026-12-23)
+  const edit = (c: ClassPlan | 'new') => (setSheet(false), setEditing(c), scrollTo({ top: 0, behavior: 'smooth' }));
   const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
 
   if (!user)
@@ -166,7 +169,7 @@ export function Calendar() {
       <Crumbs items={[[t('home'), '/'], [a('calendar')]]} />
       <h1 className="display page-title">{a('calendar')}</h1>
       {staff && !editing && (
-        <button className="btn block cal-new" onClick={() => setEditing('new')}>
+        <button className="btn block cal-new" onClick={() => edit('new')}>
           <Icon name="plus" /> {a('calNew')}
         </button>
       )}
@@ -193,34 +196,50 @@ export function Calendar() {
             return (
               <button
                 key={c}
-                className={`cal-day ${out ? 'out' : ''} ${dayKey(c) === dayKey(Date.now()) ? 'today' : ''} ${dayKey(c) === dayKey(day) ? 'sel' : ''}`}
-                onClick={() => setDay(startOfDay(c))}
+                className={`cal-day ${out ? 'out' : ''} ${n ? 'has' : ''} ${dayKey(c) === dayKey(Date.now()) ? 'today' : ''} ${dayKey(c) === dayKey(day) ? 'sel' : ''}`}
+                onClick={() => (setDay(startOfDay(c)), setSheet(true))}
               >
                 <span>{new Date(c).getDate()}</span>
-                {n > 0 && <i className="cal-dots">{n > 3 ? '•••' : '•'.repeat(n)}</i>}
+                {n > 1 && <i className="cal-n">{n}</i>}
               </button>
             );
           })}
         </div>
         <p className="muted small">{a('calTz')}</p>
       </Panel>
-      <h2 className="section-title">{new Date(day).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
-      {list === null ? (
-        <div className="loading" />
-      ) : dayList.length ? (
-        <div className="stack">
-          {dayList.map((o) => (
-            <OccCard key={o.c.id + o.at} o={o} staff={staff} onEdit={() => setEditing(o.c)} />
-          ))}
-        </div>
-      ) : (
-        <p className="muted">{a('calDayEmpty')}</p>
-      )}
+      {sheet &&
+        createPortal(
+          <div className="fm-sheet-bg" onClick={() => setSheet(false)}>
+            <div className="fm-sheet cal-sheet" onClick={(e) => e.stopPropagation()} role="dialog">
+              <div className="fm-sheet-top">
+                <b className="cal-sheet-t">{new Date(day).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' })}</b>
+                <button className="icon-btn" onClick={() => setSheet(false)} aria-label="×">
+                  <Icon name="close" />
+                </button>
+              </div>
+              {dayList.length ? (
+                <div className="stack">
+                  {dayList.map((o) => (
+                    <OccCard key={o.c.id + o.at} o={o} staff={staff} onEdit={() => edit(o.c)} />
+                  ))}
+                </div>
+              ) : (
+                <p className="muted">{a('calDayEmpty')}</p>
+              )}
+              {staff && (
+                <button className="btn ghost block" style={{ marginTop: 12 }} onClick={() => edit('new')}>
+                  <Icon name="plus" /> {a('calNew')}
+                </button>
+              )}
+            </div>
+          </div>,
+          document.body,
+        )}
       <h2 className="section-title">{a('calUpcoming')}</h2>
       {next.length ? (
         <div className="stack">
           {next.map((o) => (
-            <OccCard key={o.c.id + o.at} o={o} staff={staff} onEdit={() => setEditing(o.c)} showDate />
+            <OccCard key={o.c.id + o.at} o={o} staff={staff} onEdit={() => edit(o.c)} showDate />
           ))}
         </div>
       ) : (

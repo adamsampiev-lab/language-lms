@@ -2,29 +2,22 @@
 import { openBoard } from '../components/Board';
 import { loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
-import { useProgress, useSettings } from '../store';
+import { useProgress } from '../store';
 import { go } from '../router';
 import { Icon } from '../components/ui';
 import { Eyebrow, Footer, Panel, Shell } from '../components/shell';
 import { KIND } from '../strings';
 import { imgUrl } from '../content';
-import { backend, useAccount } from '../backend';
+import { backend } from '../backend';
 import { useEffect, useState } from 'react';
-import { useMyTasks } from './Tasks';
 import { useInboxCount } from './Inbox';
-import { CalendarCard } from './Calendar';
+import { ModeMiddle } from '../components/ModeHome';
 import { useA } from '../acc-strings';
-import { taskState } from '../components/Assign';
 
 export function Home() {
   const { t, tx, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
   const prog = useProgress();
-  const { mode, lessonLink } = useSettings();
-  const { user } = useAccount();
-  const a = useA();
-  const tasks = useMyTasks();
-  const openTasks = (tasks ?? []).filter((x) => !taskState(x, prog.hw[`${x.unit}/${x.lesson}`] ?? []).done).length;
   if (!idx) return <Shell>{<Skeleton />}</Shell>;
   const last = prog.last;
   const unit = idx.units.find((u) => u.id === (last?.unit ?? 'b1u01')) ?? idx.units[0];
@@ -50,22 +43,8 @@ export function Home() {
         </div>
       </div>
 
-      {mode === 'tutor' && (
-        <Panel className="feature live-feature" onClick={() => go('/live')}>
-          <span className="feature-icon live-dot">
-            <Icon name="video" />
-          </span>
-          <span className="feature-t">
-            <span className="feature-title">{t('live')}</span>
-            <span className="muted">{lessonLink ? lessonLink.replace(/^https?:\/\//, '').slice(0, 40) : t('liveCardText')}</span>
-          </span>
-          <span className="accent flip">
-            <Icon name="arrow" />
-          </span>
-        </Panel>
-      )}
+      <ModeMiddle />
 
-      {user && <CalendarCard staff={user.role !== 'student'} />}
 
       <div className="h2-row">
         <h2>{t('chooseBook')}</h2>
@@ -106,39 +85,6 @@ export function Home() {
         })}
       </div>
 
-      {user?.role === 'admin' && <TutorRequests />}
-      {user && user.role !== 'student' && <InboxCard />}
-      {user && user.role === 'student' && (tasks?.length ?? 0) > 0 && (
-        <Panel className="feature" onClick={() => go('/tasks')}>
-          <span className="feature-icon">
-            <Icon name="pen" />
-          </span>
-          <span className="feature-t">
-            <span className="feature-title">
-              {a('myTasks')}
-              {openTasks > 0 && <span className="count-badge">{openTasks}</span>}
-            </span>
-            <span className="muted">{a('myTasksText')}</span>
-          </span>
-          <span className="accent flip">
-            <Icon name="arrow" />
-          </span>
-        </Panel>
-      )}
-      {user && user.role !== 'student' && (
-        <Panel className="feature" onClick={() => go('/studio')}>
-          <span className="feature-icon">
-            <Icon name="pen" />
-          </span>
-          <span className="feature-t">
-            <span className="feature-title">{t('studio')}</span>
-            <span className="muted">{t('studioCardText')}</span>
-          </span>
-          <span className="accent flip">
-            <Icon name="arrow" />
-          </span>
-        </Panel>
-      )}
       <Panel className="feature" onClick={() => go('/words')}>
         <span className="feature-icon">
           <Icon name="openbook" />
@@ -228,7 +174,7 @@ function Skeleton() {
 }
 
 /** Admin only: students who asked for the tutor role. */
-function TutorRequests() {
+export function TutorRequests() {
   const a = useA();
   const [n, setN] = useState(0);
   useEffect(() => {
@@ -256,7 +202,7 @@ function TutorRequests() {
 }
 
 /** Tutors: the inbox of homework sent by students, with the number of new ones. */
-function InboxCard() {
+export function InboxCard() {
   const a = useA();
   const n = useInboxCount();
   return (

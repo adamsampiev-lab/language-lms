@@ -3,7 +3,8 @@
 // Plus the small shared pieces: page width, breadcrumbs, eyebrow, tag, panel, pill toggle.
 import { BoardHost, openHereBoard, setBoardHere } from './Board';
 import { LiveBanner } from './LiveCode';
-import { useLive } from '../backend';
+import { useAccount, useLive } from '../backend';
+import { useA } from '../acc-strings';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { APP } from '../config';
 import { useI18n } from '../i18n';
@@ -19,7 +20,10 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
   const { parts } = useRoute();
   if (parts[0] !== 'lesson') setBoardHere(null);
   const live = useLive();
-  const liveOn = !!(live.hosting || live.following); // during a live lesson the banner replaces the mode switch
+  const liveOn = !!(live.hosting || live.following);
+  const a = useA();
+  const { user } = useAccount();
+  const staff = !!user && user.role !== 'student'; // during a live lesson the banner replaces the mode switch
   return (
     <div className="shell">
       <header className="appbar">
@@ -58,19 +62,19 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
           </button>
         </div>
       </header>
-      {banner && !liveOn && (
+      {banner && !liveOn && parts.length === 0 && (
         <div className="modebar" style={uiZoom(s.uiSize)}>
           <div className="page-w modebar-in">
             <div className="seg" role="tablist">
               <span className={`seg-thumb ${s.mode === 'tutor' ? 'end' : ''}`} />
               <button role="tab" aria-selected={s.mode === 'self'} className={s.mode === 'self' ? 'on' : ''} onClick={() => setSetting('mode', 'self')}>
-                {t('modeSelf')}
+                {staff ? a('mPrep') : t('modeSelf')}
               </button>
               <button role="tab" aria-selected={s.mode === 'tutor'} className={s.mode === 'tutor' ? 'on' : ''} onClick={() => setSetting('mode', 'tutor')}>
-                {t('modeTutor')}
+                {staff ? a('mLessons') : t('modeTutor')}
               </button>
             </div>
-            <span className="modebar-text wide-only">{s.mode === 'tutor' ? t('bannerTutor') : t('bannerSelf')}</span>
+            <span className="modebar-text wide-only">{staff ? (s.mode === 'tutor' ? a('mLessonsHint') : a('mPrepHint')) : s.mode === 'tutor' ? t('bannerTutor') : t('bannerSelf')}</span>
           </div>
         </div>
       )}

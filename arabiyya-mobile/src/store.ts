@@ -76,9 +76,28 @@ export const setSetting = <K extends keyof Settings>(k: K, v: Settings[K]) => {
   set({ ...state, settings: { ...state.settings, [k]: v } });
 };
 
+/** Steps done per day on this device, for the streak and the daily goal on Home (self-study). */
+const DAYS = 'yusr.days';
+export const dayStamp = (t = Date.now()) => {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+export function readDays(): Record<string, number> {
+  try {
+    return JSON.parse(localStorage.getItem(DAYS) || '{}');
+  } catch {
+    return {};
+  }
+}
 export function markStep(unit: string, lesson: number, step: number) {
   const key = `${unit}/${lesson}`;
   const p = state.progress;
+  if (step > (p.steps[key] ?? -1)) {
+    const d = readDays();
+    d[dayStamp()] = (d[dayStamp()] ?? 0) + 1;
+    const keep = Object.keys(d).sort().reverse().slice(0, 60);
+    localStorage.setItem(DAYS, JSON.stringify(Object.fromEntries(keep.map((k) => [k, d[k]]))));
+  }
   set({
     ...state,
     progress: { ...p, steps: { ...p.steps, [key]: Math.max(step, p.steps[key] ?? 0) }, last: { unit, lesson, step, at: Date.now() } },
