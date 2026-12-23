@@ -31,15 +31,20 @@ const defaultLang = (): Lang => {
   const n = (navigator.language || 'en').toLowerCase();
   return n.startsWith('ru') ? 'ru' : n.startsWith('ar') ? 'ar' : 'en';
 };
+const THEME_PICKED = 'yusr.themePicked';
 function load(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '');
     return {
-      settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'dark', mode: 'self', role: 'student', lessonLink: '', ...s.settings },
+      settings: {
+        lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'light', mode: 'self', role: 'student', lessonLink: '', ...s.settings,
+        // light is the default (owner 2026-12-23): a saved theme counts only if the person picked it
+        ...(localStorage.getItem(THEME_PICKED) ? {} : { theme: 'light' as const }),
+      },
       progress: { done: {}, steps: {}, hw: legacyHw(), ...s.progress },
     };
   } catch {
-    return { settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'dark', mode: 'self', role: 'student', lessonLink: '' }, progress: { done: {}, steps: {}, hw: {} } };
+    return { settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'light', mode: 'self', role: 'student', lessonLink: '' }, progress: { done: {}, steps: {}, hw: {} } };
   }
 }
 function legacyHw(): Record<string, number[]> {
@@ -65,8 +70,10 @@ const subscribe = (l: () => void) => {
 export const useSettings = () => useSyncExternalStore(subscribe, () => state.settings);
 export const useProgress = () => useSyncExternalStore(subscribe, () => state.progress);
 
-export const setSetting = <K extends keyof Settings>(k: K, v: Settings[K]) =>
+export const setSetting = <K extends keyof Settings>(k: K, v: Settings[K]) => {
+  if (k === 'theme') localStorage.setItem(THEME_PICKED, '1');
   set({ ...state, settings: { ...state.settings, [k]: v } });
+};
 
 export function markStep(unit: string, lesson: number, step: number) {
   const key = `${unit}/${lesson}`;
