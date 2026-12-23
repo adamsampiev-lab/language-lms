@@ -1,5 +1,6 @@
 // Account: sign in / sign up (student, or tutor waiting for approval), then the profile:
 // role, access status, links to Pricing, Users (tutors/admin) and Settings, sign out.
+import { CalendarCard } from './Calendar';
 import { useEffect, useState } from 'react';
 import { accessInfo, backend, cleanCard, errKey, hasContacts, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
@@ -499,7 +500,12 @@ function ProfileView({ p }: { p: Profile }) {
         {!staff && <TutorCodeEntry />}
       </Panel>
       {(staff || p.tutorRequest) && <MyContacts p={p} />}
+      <CalendarCard staff={staff} always />
       <div className="acc-links reveal">
+        <Panel className="mini-card" onClick={() => go('/calendar')}>
+          <Icon name="calendar" />
+          <span className="mini-title">{a('calendar')}</span>
+        </Panel>
         {!staff && (
           <Panel className="mini-card" onClick={() => go('/tasks')}>
             <Icon name="pen" />

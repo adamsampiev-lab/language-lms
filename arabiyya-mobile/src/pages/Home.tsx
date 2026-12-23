@@ -12,7 +12,7 @@ import { backend, useAccount } from '../backend';
 import { useEffect, useState } from 'react';
 import { useMyTasks } from './Tasks';
 import { useInboxCount } from './Inbox';
-import { OccCard, upcoming, useClasses } from './Calendar';
+import { CalendarCard } from './Calendar';
 import { useA } from '../acc-strings';
 import { taskState } from '../components/Assign';
 
@@ -277,27 +277,3 @@ function InboxCard() {
   );
 }
 
-// next planned lesson (or the one going on), with Start / Join; the whole calendar is one tap away
-function CalendarCard({ staff }: { staff: boolean }) {
-  const a = useA();
-  const list = useClasses();
-  const now = Date.now();
-  const live = (list ?? []).find((c) => c.live);
-  const next = live
-    ? { c: live, at: upcoming([live], now - 3 * 3600000, now + 7 * 86400000)[0]?.at ?? live.start }
-    : list && upcoming(list, now - 30 * 60000, now + 60 * 86400000)[0];
-  if (!list || (!next && !staff)) return null;
-  return (
-    <div className="cal-home">
-      <button className="cal-home-h" onClick={() => go('/calendar')}>
-        <Icon name="calendar" />
-        <b>{next ? a('calNext') : a('calendar')}</b>
-        <span className="muted">{next ? '' : a('calNone')}</span>
-        <span className="accent flip">
-          <Icon name="arrow" />
-        </span>
-      </button>
-      {next && <OccCard o={next} staff={staff} showDate />}
-    </div>
-  );
-}
