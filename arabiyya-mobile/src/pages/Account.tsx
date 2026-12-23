@@ -8,6 +8,7 @@ import { go } from '../router';
 import { USES_FIREBASE, FIREBASE } from '../firebase-config';
 import { Icon } from '../components/ui';
 import { Crumbs, Eyebrow, Panel, PillToggle, Shell } from '../components/shell';
+import { Stepper } from '../components/Stepper';
 
 export function Account() {
   const a = useA();
@@ -18,7 +19,7 @@ export function Account() {
       <Crumbs items={[[t('home'), '/'], [a('account')]]} />
       <h1 className="display page-title">{a('account')}</h1>
       {!USES_FIREBASE && <p className="muted small demo-note">{a('demoNote')}</p>}
-      {!ready ? <div className="loading" /> : user ? <ProfileView p={user} /> : <AuthForm />}
+      {!ready ? <div className="loading" /> : user ? sessionStorage.getItem(ONBOARD) && user.role === 'student' ? <Onboard p={user} /> : <ProfileView p={user} /> : <AuthForm />}
     </Shell>
   );
 }
@@ -32,12 +33,8 @@ function AuthForm() {
   });
   const [showPw, setShowPw] = useState(false);
   const [noAcc, setNoAcc] = useState(false); // sign-in failed: offer to register with the same email
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
-  const [tutor, setTutor] = useState(false);
-  const [card, setCard] = useState<TutorCard>({ name: '', telegram: '', whatsapp: '', email: '' });
-  const [agree, setAgree] = useState(false);
   const [err, setErr] = useState('');
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
@@ -47,16 +44,10 @@ function AuthForm() {
     setErr('');
     setMsg('');
     setNoAcc(false);
-    if (mode === 'up' && !name.trim()) return setErr(a('errName'));
-    if (mode === 'up' && !agree) return setErr(a('errConsent'));
     setBusy(true);
     try {
       const b = await backend();
-      if (mode === 'up') {
-        await b.signUp(name.trim(), email.trim(), pw, tutor);
-        if (tutor) await b.setTutorCard(cleanCard({ ...card, name: name.trim() })).catch(() => {});
-      }
-      else await b.signIn(email.trim(), pw);
+      await b.signIn(email.trim(), pw);
       localStorage.setItem('yusr.hadAccount', '1');
       const back = sessionStorage.getItem('afterAuth');
       sessionStorage.removeItem('afterAuth');
@@ -64,7 +55,7 @@ function AuthForm() {
     } catch (x) {
       const k = errKey(x);
       // Firebase does not say whether the email exists: say both and offer sign-up
-      if (mode === 'in' && k === 'errLogin') {
+      if (k === 'errLogin') {
         setErr(a('errLoginOrNew'));
         setNoAcc(true);
       } else setErr(a(k));
@@ -83,24 +74,28 @@ function AuthForm() {
     }
   };
 
+  const toggle = (
+    <PillToggle
+      options={[
+        ['in', a('signIn')],
+        ['up', a('signUp')],
+      ]}
+      value={mode}
+      onChange={(v) => (setMode(v as 'in' | 'up'), setErr(''), setNoAcc(false))}
+    />
+  );
+  if (mode === 'up')
+    return (
+      <Panel className="auth-card reveal">
+        {toggle}
+        <SignUp email0={email} pw0={pw} />
+      </Panel>
+    );
   return (
     <Panel className="auth-card reveal">
-      <PillToggle
-        options={[
-          ['in', a('signIn')],
-          ['up', a('signUp')],
-        ]}
-        value={mode}
-        onChange={(v) => (setMode(v as 'in' | 'up'), setErr(''), setNoAcc(false))}
-      />
+      {toggle}
       <p className="muted">{a('accIntro')}</p>
       <form className="auth-form" onSubmit={submit}>
-        {mode === 'up' && (
-          <label className="fld">
-            <span>{a('name')}</span>
-            <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80} />
-          </label>
-        )}
         <label className="fld">
           <span>{a('email')}</span>
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" inputMode="email" dir="ltr" />
@@ -112,7 +107,7 @@ function AuthForm() {
               type={showPw ? 'text' : 'password'}
               value={pw}
               onChange={(e) => setPw(e.target.value)}
-              autoComplete={mode === 'up' ? 'new-password' : 'current-password'}
+              autoComplete="current-password"
               autoCapitalize="off"
               spellCheck={false}
               dir="ltr"
@@ -128,27 +123,7 @@ function AuthForm() {
               <Icon name={showPw ? 'eyeoff' : 'eye'} />
             </button>
           </span>
-          {mode === 'up' && <small className="muted">{a('pwHint')}</small>}
         </label>
-        {mode === 'up' && (
-          <>
-            <label className="chk">
-              <input type="checkbox" checked={tutor} onChange={(e) => setTutor(e.target.checked)} />
-              <span>{a('iTeach')}</span>
-            </label>
-            {tutor && <ContactFields card={card} onChange={setCard} />}
-            <label className="chk">
-              <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-              <span>
-                {a('consent')} (
-                <a href="#/terms" target="_blank">
-                  {a('terms')}
-                </a>
-                )
-              </span>
-            </label>
-          </>
-        )}
         {err && <p className="form-err">{err}</p>}
         {noAcc && (
           <button type="button" className="btn ghost block" onClick={() => (setMode('up'), setErr(''), setNoAcc(false))}>
@@ -157,16 +132,243 @@ function AuthForm() {
         )}
         {msg && <p className="form-ok">{msg}</p>}
         <button className="btn block" disabled={busy}>
-          {mode === 'up' ? a('signUp') : a('signIn')}
+          {a('signIn')}
         </button>
-        {mode === 'in' && (
-          <button type="button" className="btn text" onClick={reset}>
-            {a('forgot')}
-          </button>
-        )}
+        <button type="button" className="btn text" onClick={reset}>
+          {a('forgot')}
+        </button>
       </form>
     </Panel>
   );
+}
+
+const ONBOARD = 'yusr.onboard'; // a new student's remaining sign-up steps (3: tutor code, 4: done)
+const R_STEPS = ['sAccount', 'sConsent', 'sTutor', 'sDone'] as const;
+const T_STEPS = ['sAccount', 'sContacts', 'sReview', 'sBegin'] as const;
+const okEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
+
+/** Sign-up in steps (owner 2026-12-23): student = account → consent → tutor code → done;
+ *  tutor = account → contacts → admin's review → first lesson. */
+function SignUp({ email0, pw0 }: { email0: string; pw0: string }) {
+  const a = useA();
+  const [stage, setStage] = useState(0);
+  const [tutor, setTutor] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState(email0);
+  const [pw, setPw] = useState(pw0);
+  const [showPw, setShowPw] = useState(false);
+  const [agree, setAgree] = useState(false);
+  const [card, setCard] = useState<TutorCard>({ name: '', telegram: '', whatsapp: '', email: '' });
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const names = (tutor ? T_STEPS : R_STEPS).map((k) => a(k));
+  const next = (e: React.FormEvent) => {
+    e.preventDefault();
+    setErr('');
+    if (!name.trim()) return setErr(a('errName'));
+    if (!okEmail(email)) return setErr(a('errEmail'));
+    if (pw.length < 6) return setErr(a('errPwShort'));
+    setStage(1);
+  };
+  const create = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErr('');
+    if (!agree) return setErr(a('errConsent'));
+    setBusy(true);
+    const back = sessionStorage.getItem('afterAuth') ?? '';
+    // links that already tie the student to a tutor go straight back there
+    const direct = /^\/(invite|join)\//.test(back);
+    if (!tutor && !direct) sessionStorage.setItem(ONBOARD, '2');
+    try {
+      const b = await backend();
+      await b.signUp(name.trim(), email.trim(), pw, tutor);
+      if (tutor) await b.setTutorCard(cleanCard({ ...card, name: name.trim() })).catch(() => {});
+      localStorage.setItem('yusr.hadAccount', '1');
+      if (direct) {
+        sessionStorage.removeItem('afterAuth');
+        go(back, true);
+      }
+    } catch (x) {
+      sessionStorage.removeItem(ONBOARD);
+      const k = errKey(x);
+      setErr(a(k));
+      if (k === 'errExists' || k === 'errEmail' || k === 'errWeak') setStage(0);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="stack signup">
+      <Stepper names={names} cur={stage} hint={a(stage === 0 ? 'hAccount' : tutor ? 'hContacts' : 'hConsent')} />
+      {stage === 0 ? (
+        <form className="auth-form" onSubmit={next}>
+          <div className="pick-cards two">
+            <button type="button" className={`pick-card ${!tutor ? 'on' : ''}`} onClick={() => setTutor(false)}>
+              <span className="pk-dot" /> {a('iamStudent')}
+            </button>
+            <button type="button" className={`pick-card ${tutor ? 'on' : ''}`} onClick={() => setTutor(true)}>
+              <span className="pk-dot" /> {a('iamTutor')}
+            </button>
+          </div>
+          {tutor && <small className="muted">{a('iTeach')}</small>}
+          <label className="fld">
+            <span>{a('name')}</span>
+            <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80} />
+          </label>
+          <label className="fld">
+            <span>{a('email')}</span>
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" inputMode="email" dir="ltr" />
+          </label>
+          <label className="fld">
+            <span>{a('password')}</span>
+            <span className="pw-wrap">
+              <input type={showPw ? 'text' : 'password'} value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" autoCapitalize="off" spellCheck={false} dir="ltr" />
+              <button type="button" className={`pw-eye ${showPw ? 'on' : ''}`} onClick={() => setShowPw(!showPw)} aria-pressed={showPw} aria-label={a(showPw ? 'hidePw' : 'showPw')} title={a(showPw ? 'hidePw' : 'showPw')}>
+                <Icon name={showPw ? 'eyeoff' : 'eye'} />
+              </button>
+            </span>
+            <small className="muted">{a('pwHint')}</small>
+          </label>
+          {err && <p className="form-err">{err}</p>}
+          <button className="btn block">{a('next')}</button>
+        </form>
+      ) : (
+        <form className="auth-form" onSubmit={create}>
+          {tutor && <ContactFields card={card} onChange={setCard} />}
+          <label className="chk">
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+            <span>
+              {a('consent')} (
+              <a href="#/terms" target="_blank">
+                {a('terms')}
+              </a>
+              )
+            </span>
+          </label>
+          {err && <p className="form-err">{err}</p>}
+          <div className="step-btns">
+            <button type="button" className="btn ghost" onClick={() => (setStage(0), setErr(''))}>
+              {a('backStep')}
+            </button>
+            <button className="btn" disabled={busy}>
+              {a(tutor ? 'sendRequest' : 'createAcc')}
+            </button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}
+
+/** A new student's last sign-up steps: tutor code (can be skipped), then "done". */
+function Onboard({ p }: { p: Profile }) {
+  const a = useA();
+  const stage = sessionStorage.getItem(ONBOARD) === '3' ? 3 : 2;
+  const [, redraw] = useState(0);
+  const [code, setCode] = useState('');
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [tName, setTName] = useState('');
+  useEffect(() => {
+    if (p.tutorUid) tutorCard(p.tutorUid).then((c) => setTName(c?.name ?? ''));
+  }, [p.tutorUid]);
+  const to = (n: number) => (sessionStorage.setItem(ONBOARD, String(n)), redraw((x) => x + 1));
+  const finish = () => {
+    sessionStorage.removeItem(ONBOARD);
+    const back = sessionStorage.getItem('afterAuth');
+    sessionStorage.removeItem('afterAuth');
+    go(back || '/lesson/b1u01/1');
+  };
+  const names = R_STEPS.map((k) => a(k));
+  if (stage === 3)
+    return (
+      <Panel className="auth-card reveal">
+        <h2 className="display">{a('welcome')}</h2>
+        <Stepper names={names} cur={4} />
+        <p className="form-ok">
+          ✓ {a('accCreated')} {p.tutorUid && tName && `${a('yourTutor')} ${tName}`}
+        </p>
+        <button className="btn block glow big-start" onClick={finish}>
+          {a('firstLesson')}
+        </button>
+        <button className="btn text small" onClick={() => (sessionStorage.removeItem(ONBOARD), redraw((x) => x + 1), go('/account', true))}>
+          {a('account')}
+        </button>
+      </Panel>
+    );
+  return (
+    <Panel className="auth-card reveal">
+      <Stepper names={names} cur={2} hint={a('hTutor')} />
+      <form
+        className="auth-form"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setErr('');
+          setBusy(true);
+          try {
+            const b = await backend();
+            const inv = await b.getInvite(code);
+            if (!inv) return setErr(a('badInvite'));
+            await b.acceptInvite(inv);
+            await b.refresh();
+            to(3);
+          } catch {
+            setErr(a('errUnknown'));
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        <label className="fld">
+          <span>{a('tutorCodeOpt')}</span>
+          <input className="code-input" dir="ltr" autoCapitalize="characters" autoComplete="off" placeholder="AB12CD" value={code} onChange={(e) => setCode(normCode(e.target.value))} />
+        </label>
+        {err && <p className="form-err">{err}</p>}
+        <div className="step-btns">
+          <button type="button" className="btn ghost" onClick={() => to(3)}>
+            {a('skip')}
+          </button>
+          <button className="btn" disabled={busy || code.length !== 6}>
+            {a('next')}
+          </button>
+        </div>
+      </form>
+    </Panel>
+  );
+}
+
+/** A tutor's sign-up steps 3–4 on the profile: waiting for the admin, then the first lesson. */
+function TutorSteps({ p }: { p: Profile }) {
+  const a = useA();
+  const [room, setRoom] = useState<string | null>(null);
+  useEffect(() => {
+    if (p.role === 'tutor') tutorCard(p.uid, true).then((c) => setRoom(c?.room ?? ''));
+  }, [p.uid, p.role]);
+  const names = T_STEPS.map((k) => a(k));
+  if (p.role === 'student' && p.tutorRequest)
+    return (
+      <div className="stack tutor-steps">
+        <Stepper names={names} cur={2} wait={2} hint={a('hReview')} />
+        <p className="pend-box">{a('reqWaitText')}</p>
+        <button className="btn ghost block" onClick={() => go('/')}>
+          {a('openLessons')}
+        </button>
+      </div>
+    );
+  if (p.role === 'tutor' && room === '')
+    return (
+      <div className="stack tutor-steps">
+        <h3 className="display">{a('youAreTutor')}</h3>
+        <Stepper names={names} cur={3} hint={a('hBegin')} />
+        <button className="btn block" onClick={() => go('/live')}>
+          {a('saveMyRoom')}
+        </button>
+        <button className="btn ghost block" onClick={() => go('/users')}>
+          {a('inviteStudents')}
+        </button>
+      </div>
+    );
+  return null;
 }
 
 function ContactFields({ card, onChange }: { card: TutorCard; onChange: (c: TutorCard) => void }) {
@@ -278,7 +480,7 @@ function ProfileView({ p }: { p: Profile }) {
           </div>
           <RoleTag p={p} />
         </div>
-        {p.tutorRequest && p.role === 'student' && <p className="form-ok">{a('tutorPending')}</p>}
+        <TutorSteps p={p} />
         {!p.tutorRequest && p.role === 'student' && (
           <div className="stack ask-tutor">
             <button className="btn ghost block" onClick={async () => { const b = await backend(); await b.requestTutor(); await b.refresh(); }}>
