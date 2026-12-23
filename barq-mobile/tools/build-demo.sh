@@ -1,10 +1,10 @@
 #!/bin/sh
-# Demo build for the Claude artifact: no server, pictures of units 2+ packed per unit, and only the
+# Demo build for the Claude artifact: no server, pictures packed per unit, and only the
 # recordings listed in tools/tts/b1u01*.json (unit 1). AUDIO = folder with the mp3 files.
 set -e
 cd "$(dirname "$0")/.."
 AUDIO=${AUDIO:-../arabiyya-mobile/public/audio}
-UNITS=$(ls public/img/b1 | grep -v '^b1u01$' | tr '\n' ',' | sed 's/,$//')
+UNITS=$(ls public/img/b1 | tr '\n' ',' | sed 's/,$//')
 VITE_DEMO=1 VITE_AUDIO_PACK=1 VITE_IMG_PACK=$UNITS npm run build
 python3 - "$UNITS" "$AUDIO" <<'PY'
 import base64, glob, json, os, shutil, sys
