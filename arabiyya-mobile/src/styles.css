@@ -1208,7 +1208,8 @@ body.no-scroll { overflow: hidden; }
 .cal-day.today:not(.sel) { box-shadow: inset 0 0 0 2px var(--gold, #d4a437); }
 .cal-n { position: absolute; top: 3px; inset-inline-end: 4px; font-style: normal; font-size: 10px; font-weight: 800; min-width: 15px; height: 15px; line-height: 15px; border-radius: 8px; background: #17130B; color: #F5E7C2; }
 .cal-sheet { padding-top: 4px; }
-.cal-sheet-t { text-transform: capitalize; font-size: 1.1rem; }
+.cal-sheet-t { font-size: 1.1rem; display: inline-block; }
+.cal-sheet-t::first-letter { text-transform: uppercase; }
 
 /* Home middle block by mode (owner 2026-12-23) */
 .mode-mid { display: flex; flex-direction: column; gap: 0; animation: up .3s both; }
