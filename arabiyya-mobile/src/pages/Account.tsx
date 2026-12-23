@@ -25,7 +25,13 @@ export function Account() {
 
 function AuthForm() {
   const a = useA();
-  const [mode, setMode] = useState<'in' | 'up'>(() => (sessionStorage.getItem('authMode') === 'up' ? 'up' : 'in'));
+  // a device that never signed in opens on «Регистрация» (new people took «Вход» for sign-up)
+  const [mode, setMode] = useState<'in' | 'up'>(() => {
+    const m = sessionStorage.getItem('authMode');
+    return m === 'up' || m === 'in' ? m : localStorage.getItem('yusr.hadAccount') ? 'in' : 'up';
+  });
+  const [showPw, setShowPw] = useState(false);
+  const [noAcc, setNoAcc] = useState(false); // sign-in failed: offer to register with the same email
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
@@ -40,6 +46,7 @@ function AuthForm() {
     e.preventDefault();
     setErr('');
     setMsg('');
+    setNoAcc(false);
     if (mode === 'up' && !name.trim()) return setErr(a('errName'));
     if (mode === 'up' && !agree) return setErr(a('errConsent'));
     setBusy(true);
@@ -50,11 +57,17 @@ function AuthForm() {
         if (tutor) await b.setTutorCard(cleanCard({ ...card, name: name.trim() })).catch(() => {});
       }
       else await b.signIn(email.trim(), pw);
+      localStorage.setItem('yusr.hadAccount', '1');
       const back = sessionStorage.getItem('afterAuth');
       sessionStorage.removeItem('afterAuth');
       if (back) go(back, true);
     } catch (x) {
-      setErr(a(errKey(x)));
+      const k = errKey(x);
+      // Firebase does not say whether the email exists: say both and offer sign-up
+      if (mode === 'in' && k === 'errLogin') {
+        setErr(a('errLoginOrNew'));
+        setNoAcc(true);
+      } else setErr(a(k));
     } finally {
       setBusy(false);
     }
@@ -78,7 +91,7 @@ function AuthForm() {
           ['up', a('signUp')],
         ]}
         value={mode}
-        onChange={(v) => setMode(v as 'in' | 'up')}
+        onChange={(v) => (setMode(v as 'in' | 'up'), setErr(''), setNoAcc(false))}
       />
       <p className="muted">{a('accIntro')}</p>
       <form className="auth-form" onSubmit={submit}>
@@ -94,7 +107,27 @@ function AuthForm() {
         </label>
         <label className="fld">
           <span>{a('password')}</span>
-          <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete={mode === 'up' ? 'new-password' : 'current-password'} dir="ltr" />
+          <span className="pw-wrap">
+            <input
+              type={showPw ? 'text' : 'password'}
+              value={pw}
+              onChange={(e) => setPw(e.target.value)}
+              autoComplete={mode === 'up' ? 'new-password' : 'current-password'}
+              autoCapitalize="off"
+              spellCheck={false}
+              dir="ltr"
+            />
+            <button
+              type="button"
+              className={`pw-eye ${showPw ? 'on' : ''}`}
+              onClick={() => setShowPw(!showPw)}
+              aria-pressed={showPw}
+              aria-label={a(showPw ? 'hidePw' : 'showPw')}
+              title={a(showPw ? 'hidePw' : 'showPw')}
+            >
+              <Icon name={showPw ? 'eyeoff' : 'eye'} />
+            </button>
+          </span>
           {mode === 'up' && <small className="muted">{a('pwHint')}</small>}
         </label>
         {mode === 'up' && (
@@ -117,6 +150,11 @@ function AuthForm() {
           </>
         )}
         {err && <p className="form-err">{err}</p>}
+        {noAcc && (
+          <button type="button" className="btn ghost block" onClick={() => (setMode('up'), setErr(''), setNoAcc(false))}>
+            {a('toSignUp')}
+          </button>
+        )}
         {msg && <p className="form-ok">{msg}</p>}
         <button className="btn block" disabled={busy}>
           {mode === 'up' ? a('signUp') : a('signIn')}

@@ -1,7 +1,7 @@
 // Small shared pieces: Arabic text, play button, pictures, top bar.
 import { useEffect, useState, type ReactNode } from 'react';
 import { useSettings } from '../store';
-import { stripMarks } from '../script';
+import { fullVowels, stripMarks } from '../script';
 import { useI18n } from '../i18n';
 import { play, sourceFor, type AudioSource } from '../audio';
 import { imgUrl, picUnit } from '../content';
@@ -17,7 +17,7 @@ export function Ar({ children, big, className = '' }: { children: string; big?: 
       lang="ar"
       style={{ fontSize: `${(big ? 1.6 : 1.25) * arSize}rem` }}
     >
-      {harakat ? children : stripMarks(children)}
+      {harakat ? fullVowels(children) : stripMarks(children)}
     </span>
   );
 }
@@ -129,6 +129,7 @@ export function Icon({ name }: { name: string }) {
     back: 'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z',
     page: 'M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
     check: 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z',
+    eyeoff: 'M2.1 3.5 3.5 2.1l18.4 18.4-1.4 1.4-3.3-3.3A11.6 11.6 0 0 1 12 19.5c-5 0-9.3-3.1-11-7.5a12.4 12.4 0 0 1 3.6-4.9L2.1 3.5zM12 4.5c5 0 9.3 3.1 11 7.5a12.3 12.3 0 0 1-3.2 4.6l-3.3-3.3A5 5 0 0 0 10.7 7.6L8.4 5.3A11.7 11.7 0 0 1 12 4.5zM7.3 9.5A5 5 0 0 0 14.5 16.7l-1.6-1.6A3 3 0 0 1 8.9 11.1L7.3 9.5z',
     eye: 'M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
     mic: 'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3c0 3-2.5 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.4 2.7 6.2 6 6.7V21h2v-3.3c3.3-.5 6-3.3 6-6.7h-1.7z',
     pen: 'M3 17.2V21h3.8l11-11-3.8-3.8-11 11zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.8 3.8L20.7 7z',

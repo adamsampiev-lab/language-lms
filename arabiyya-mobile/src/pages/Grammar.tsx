@@ -1,6 +1,7 @@
 // Grammar: every unit's grammar lesson, book by book. Ready units open the lesson;
 // units with scans open the book pages; the rest say "coming soon".
 import { loadIndex, useLoad } from '../content';
+import { fullVowels } from '../script';
 import { useI18n } from '../i18n';
 import { go } from '../router';
 import { useProgress } from '../store';
@@ -16,7 +17,7 @@ function Mixed({ text }: { text: string }) {
       {text.split(AR_RUN).map((part, i) =>
         i % 2 ? (
           <bdi key={i} dir="rtl" className="ar-in">
-            {part}
+            {fullVowels(part)}
           </bdi>
         ) : (
           part

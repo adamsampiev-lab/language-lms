@@ -1072,3 +1072,30 @@ body.no-scroll { overflow: hidden; }
 .wiz.on { border-color: #D4A437; box-shadow: 0 0 0 3px rgba(212,164,55,.15); }
 .wiz.done { opacity: .75; }
 .paste-row { display: flex; gap: 8px; } .paste-row input { flex: 1; min-width: 0; }
+
+/* password field with show/hide eye */
+.pw-wrap { position: relative; display: block; }
+.pw-wrap input { width: 100%; padding-right: 48px; }
+.pw-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px;
+  display: grid; place-items: center; border: 0; background: transparent; color: var(--muted, #888); border-radius: 10px; cursor: pointer; }
+.pw-eye.on { color: var(--gold, #D4A437); }
+.pw-eye svg { width: 22px; height: 22px; }
+
+/* phones (owner 2026-12-23): no bottom bar; Words / Grammar / Word forms with names in the top bar */
+.tabbar { display: none !important; }
+.topnav { display: none; }
+@media (max-width: 767px) {
+  .page { padding-bottom: calc(env(safe-area-inset-bottom) + 24px); }
+  .topnav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 8px 8px; max-width: 1120px; margin: 0 auto; }
+  .topnav a { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; height: 38px; padding: 0 6px;
+    border-radius: 12px; text-decoration: none; color: var(--gold-2); font-size: 13px; font-weight: 600;
+    background: rgba(212, 164, 55, .08); box-shadow: inset 0 0 0 1px rgba(212, 164, 55, .22); transition: background .2s, transform .15s; }
+  .topnav a:active { transform: scale(.95); }
+  .topnav a.on { background: rgba(212, 164, 55, .24); color: #F3D98B; }
+  .topnav .icon { width: 19px; height: 19px; flex: none; }
+  .topnav span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 430px) {
+  .topnav a { flex-direction: column; gap: 1px; height: 46px; font-size: 12px; padding: 0 2px; }
+  .topnav .icon { width: 18px; height: 18px; }
+}

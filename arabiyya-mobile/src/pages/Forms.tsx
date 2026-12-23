@@ -8,7 +8,7 @@ import { useI18n } from '../i18n';
 import { useSettings } from '../store';
 import { go } from '../router';
 import { play } from '../audio';
-import { stripMarks, cleanAnswer } from '../script';
+import { stripMarks, cleanAnswer, fullVowels, fullVowelsParts } from '../script';
 import { Icon } from '../components/ui';
 import { Crumbs, PillToggle, Shell } from '../components/shell';
 import { formKey, loadForms } from '../content';
@@ -49,9 +49,9 @@ const cellText = (c: Cell) => c.map(([, s]) => s).join('').trim();
 export function Word({ cell, marks }: { cell: Cell; marks: boolean }) {
   return (
     <span className="fm-word" dir="rtl">
-      {cell.map(([t, s], i) => (
-        <span key={i} className={`fm fm-${t}`}>
-          {marks ? s : stripMarks(s)}
+      {(marks ? fullVowelsParts(cell.map(([, s]) => s)) : cell.map(([, s]) => stripMarks(s))).map((s, i) => (
+        <span key={i} className={`fm fm-${cell[i][0]}`}>
+          {s}
         </span>
       ))}
     </span>
@@ -96,7 +96,7 @@ function FormList({ items }: { items: FormItem[] }) {
       <div className="fm-list">
         {list.map((x) => (
           <button key={x.id} className="panel tap fm-row" onClick={() => go('/forms/' + x.id)}>
-            <span className="fm-row-ar" dir="rtl">{x.ar}</span>
+            <span className="fm-row-ar" dir="rtl">{fullVowels(x.ar)}</span>
             <span className="fm-row-t">
               <b>{lang === 'ar' ? x.en : x[lang]}</b>
               <span className="muted">
@@ -133,7 +133,7 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
   return (
     <>
       <div className="fm-head panel">
-        <button className="fm-big" dir="rtl" onClick={() => say(item.ar)}>{harakat ? item.ar : stripMarks(item.ar)}</button>
+        <button className="fm-big" dir="rtl" onClick={() => say(item.ar)}>{harakat ? fullVowels(item.ar) : stripMarks(item.ar)}</button>
         <div className="fm-head-t">
           <b>{lang === 'ar' ? item.en : item[lang]}</b>
           <span className="muted">{tx(item.pos === 'verb' ? L.verb : L.noun, lang)}{item.past ? ` · ${item.past}` : ''}</span>
@@ -168,7 +168,7 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
           <div className="fm-family">
             {fam.map((f) => (
               <button key={f.id} className="fm-chip" onClick={() => onOpen(f.id)}>
-                <span dir="rtl">{f.ar}</span> <span className="muted">{lang === 'ar' ? f.en : f[lang]}</span>
+                <span dir="rtl">{fullVowels(f.ar)}</span> <span className="muted">{lang === 'ar' ? f.en : f[lang]}</span>
               </button>
             ))}
           </div>
@@ -228,7 +228,7 @@ function TableView({ table, marks, lang }: { table: Table; marks: boolean; lang:
       {table.rows.map((r, i) => (
         <div key={i} className="fm-tr" style={{ gridTemplateColumns: `minmax(92px, .8fr) repeat(${r.cells.length}, 1fr)` }}>
           <span className="fm-lab">
-            {r.label.ar && <span className="fm-lab-ar" dir="rtl">{r.label.ar}</span>}
+            {r.label.ar && <span className="fm-lab-ar" dir="rtl">{fullVowels(r.label.ar)}</span>}
             <span className="muted">{tx(r.label, lang)}</span>
           </span>
           {r.cells.map((c, j) => (
@@ -270,7 +270,7 @@ function Quiz({ table, marks, lang }: { table: Table; marks: boolean; lang: Lang
         <span className="ctag">{tx(L.score, lang)}: {score.ok} / {score.n}</span>
       </div>
       <div className="fm-quiz-q">
-        {row.label.ar && <span className="fm-big-s" dir="rtl">{row.label.ar}</span>}
+        {row.label.ar && <span className="fm-big-s" dir="rtl">{fullVowels(row.label.ar)}</span>}
         <b>{tx(row.label, lang)}</b>
         {col && <span className="muted">{tx(col, lang)}</span>}
       </div>

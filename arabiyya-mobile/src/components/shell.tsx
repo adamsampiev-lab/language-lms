@@ -36,7 +36,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
           <span className="spacer" />
           {([['/words', 'openbook', t('words'), 'words'], ['/grammar', 'grammar', t('grammar'), 'grammar'], ['/forms', 'forms', t('forms'), 'forms']] as const).map(
             ([href, icon, label, r]) => (
-              <button key={href} className={`icon-btn accent top-link ${r !== 'words' ? 'wide-only' : ''} ${parts[0] === r ? 'on' : ''}`} onClick={() => go(href)} aria-label={label} title={label}>
+              <button key={href} className={`icon-btn accent top-link wide-only ${parts[0] === r ? 'on' : ''}`} onClick={() => go(href)} aria-label={label} title={label}>
                 <Icon name={icon} />
               </button>
             ),
@@ -52,6 +52,17 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
             <Icon name="account" />
           </button>
         </div>
+        {/* phones: Words, Grammar and Word forms with their names, under the top bar (no bottom bar) */}
+        <nav className="topnav">
+          {([['/words', 'openbook', t('words'), 'words'], ['/grammar', 'grammar', t('grammar'), 'grammar'], ['/forms', 'forms', t('forms'), 'forms']] as const).map(
+            ([href, icon, label, r]) => (
+              <a key={href} href={'#' + href} className={parts[0] === r ? 'on' : ''} aria-current={parts[0] === r ? 'page' : undefined}>
+                <Icon name={icon} />
+                <span>{label}</span>
+              </a>
+            ),
+          )}
+        </nav>
       </header>
       {banner && !liveOn && (
         <div className="modebar">
@@ -73,37 +84,9 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
       <main key={parts.join('/')} className="page-w page enter">
         {children}
       </main>
-      <TabBar route={parts[0] ?? ''} />
       {sheet && <DisplaySheet onClose={() => setSheet(false)} />}
       <BoardHost />
     </div>
-  );
-}
-
-/** Phone-style bottom tabs (hidden on wide screens, where the top bar has the links). */
-function TabBar({ route }: { route: string }) {
-  const { t } = useI18n();
-  // owner 2026-12-18: no Course and no Live here (both are on Home)
-  const tabs: [string, string, string, string[]][] = [
-    ['/', 'home', t('home'), ['', 'course', 'book', 'unit', 'lesson']],
-    ['/words', 'cards', t('words'), ['words']],
-    ['/grammar', 'grammar', t('grammar'), ['grammar']],
-    ['/forms', 'forms', t('formsShort'), ['forms']],
-  ];
-  return (
-    <nav className="tabbar">
-      {tabs.map(([href, icon, label, routes]) => {
-        const on = routes.includes(route);
-        return (
-          <a key={href} href={'#' + href} className={on ? 'on' : ''} aria-current={on ? 'page' : undefined}>
-            <span className="tab-ico">
-              <Icon name={icon} />
-            </span>
-            <span className="tab-label">{label}</span>
-          </a>
-        );
-      })}
-    </nav>
   );
 }
 
