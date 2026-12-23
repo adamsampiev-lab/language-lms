@@ -983,7 +983,7 @@ fieldset.block-body { border: 0; padding: 0; margin: 0; min-width: 0; }
 body.no-scroll { overflow: hidden; }
 .fm-sheet-bg { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   display: flex; align-items: flex-end; justify-content: center; animation: fmFade .18s ease; }
-.fm-sheet { width: min(760px, 100%); max-height: 88dvh; overflow: auto; background: var(--bg); color: var(--text);
+.fm-sheet { width: min(760px, 100%); max-height: calc(88dvh / var(--ui, 1)); overflow: auto; background: var(--bg); color: var(--text);
   border-radius: 18px 18px 0 0; border: 1px solid var(--line, rgba(212,164,55,.25)); border-bottom: 0;
   padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); animation: fmUp .22s ease; overscroll-behavior: contain; }
 .fm-sheet-top { position: sticky; top: -10px; z-index: 1; display: flex; align-items: center; justify-content: space-between;
@@ -1159,3 +1159,43 @@ body.no-scroll { overflow: hidden; }
 .pend-box { margin: 0; padding: 12px; border-radius: 12px; background: color-mix(in srgb, var(--gold) 14%, var(--surface, #fff)); color: var(--ink); font-size: 14px; line-height: 1.4; }
 .tutor-steps { margin: 6px 0 10px; }
 .signup .stepper-box { margin-top: 10px; }
+
+/* ---- calendar (2026-12-23) ---- */
+.cal-new { margin: 0 0 14px; }
+.cal-month { padding: 14px; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cal-head b { text-transform: capitalize; font-size: 1.05rem; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-wd { text-align: center; font-size: .72rem; opacity: .6; text-transform: capitalize; padding-bottom: 2px; }
+.cal-day { position: relative; aspect-ratio: 1 / .9; border: 1px solid transparent; border-radius: 10px; background: transparent; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; }
+.cal-day span { font-size: .95rem; }
+.cal-day.out { opacity: .35; }
+.cal-day.today span { color: var(--gold, #b8862b); font-weight: 800; }
+.cal-day.sel { background: var(--gold, #d4a437); color: #111; }
+.cal-day.sel span { color: #111; }
+.cal-day:hover:not(.sel) { border-color: rgba(212, 164, 55, .5); }
+.cal-dots { font-style: normal; line-height: .6; color: var(--gold, #b8862b); font-size: 1rem; letter-spacing: 1px; }
+.cal-day.sel .cal-dots { color: #111; }
+.occ { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.occ.soon, .occ.on { border-color: var(--gold, #d4a437); box-shadow: 0 0 0 1px var(--gold, #d4a437) inset; }
+.occ-top { display: flex; gap: 12px; align-items: flex-start; }
+.occ-time { display: flex; flex-direction: column; min-width: 92px; }
+.occ-time small { opacity: .7; text-transform: capitalize; }
+.occ-t { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.occ-note { white-space: pre-wrap; opacity: .85; }
+.occ-live { color: #1f9d55; font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.occ-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.occ-menu { display: flex; gap: 8px; flex-wrap: wrap; }
+.occ-skip { align-self: flex-start; opacity: .75; }
+.cal-edit { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.cal-edit .fld { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.cal-edit .fld > span { font-size: .85rem; opacity: .75; }
+.cal-edit select, .cal-edit input[type=date], .cal-edit input[type=time], .cal-edit textarea { font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(128, 128, 128, .35); background: var(--surface, #fff); color: inherit; width: 100%; box-sizing: border-box; }
+.cal-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.cal-edit .chk { display: flex; gap: 8px; align-items: center; }
+.cal-edit .danger { color: #c0392b; align-self: flex-start; }
+.cal-home { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+.cal-home-h { display: flex; align-items: center; gap: 8px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0 2px; text-align: start; }
+.cal-home-h .accent { margin-inline-start: auto; }
+.occ-edit { display: flex; flex-wrap: wrap; gap: 4px; margin: -4px 0 -6px; }
+.occ-edit .btn { padding-inline: 4px; opacity: .8; }

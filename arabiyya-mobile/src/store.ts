@@ -7,6 +7,7 @@ export interface Settings {
   harakat: boolean;
   translation: boolean;
   arSize: number; // 1 = normal
+  uiSize?: number; // interface text size (zoom of the page), 1 = normal
   theme: 'light' | 'dark' | 'system';
   mode: 'self' | 'tutor';
   role: 'student' | 'tutor';

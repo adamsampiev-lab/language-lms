@@ -1,6 +1,6 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
-import type { Assignment, Group, Impl, Invite, LessonFile, LiveDoc, Profile, Submission, TutorCard } from './backend';
+import type { Assignment, ClassPlan, Group, Impl, Invite, LessonFile, LiveDoc, Profile, Submission, TutorCard } from './backend';
 import { newCode } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
@@ -20,6 +20,7 @@ interface DB {
   invites?: Record<string, Invite>;
   groups?: Record<string, Group>;
   subs?: Record<string, Submission>;
+  classes?: Record<string, ClassPlan>;
   me: string | null;
 }
 const KEY = 'yusr.demo';
@@ -188,8 +189,43 @@ export function create(): Impl {
       send();
       const on = (e: StorageEvent) => e.key === KEY && send();
       window.addEventListener('storage', on);
+      window.addEventListener('yusr-classes', send);
+      const t = setInterval(send, 3000);
+      return () => (window.removeEventListener('storage', on), window.removeEventListener('yusr-classes', send), clearInterval(t));
+    },
+    watchClasses(f) {
+      const send = () => {
+        const db = read();
+        const uid = me();
+        if (!uid) return f([]);
+        const r = role(db, uid);
+        f(Object.values(db.classes ?? {}).filter((c) => r === 'admin' || c.tutorUid === uid || c.members.includes(uid)));
+      };
+      send();
+      const on = (e: StorageEvent) => e.key === KEY && send();
+      window.addEventListener('storage', on);
       const t = setInterval(send, 3000);
       return () => (window.removeEventListener('storage', on), clearInterval(t));
+    },
+    async saveClass(c) {
+      const db = read();
+      const id = c.id || 'c' + Math.random().toString(36).slice(2, 10);
+      db.classes = { ...db.classes, [id]: { ...c, id } };
+      write(db);
+      dispatchEvent(new Event('yusr-classes'));
+      return id;
+    },
+    async deleteClass(id) {
+      const db = read();
+      delete db.classes?.[id];
+      write(db);
+      dispatchEvent(new Event('yusr-classes'));
+    },
+    async setClassLive(id, code) {
+      const db = read();
+      if (db.classes?.[id]) db.classes[id].live = code;
+      write(db);
+      dispatchEvent(new Event('yusr-classes'));
     },
     async sendSubmission(x) {
       const db = read();

@@ -109,6 +109,7 @@ const S = {
   lang: { ar: 'لغة الواجهة', en: 'Interface language', ru: 'Язык интерфейса' },
   harakat: { ar: 'الحركات', en: 'Vowel marks (harakat)', ru: 'Огласовки (харакаты)' },
   translation: { ar: 'الترجمة', en: 'Translation', ru: 'Перевод' },
+  uiSize: { ar: 'حجم خط الواجهة', en: 'Interface text size', ru: 'Размер шрифта интерфейса' },
   textSize: { ar: 'حجم الخط العربي', en: 'Arabic text size', ru: 'Размер арабского текста' },
   resetProgress: { ar: 'مسح التقدم', en: 'Reset progress', ru: 'Сбросить прогресс' },
   resetConfirm: { ar: 'هل تريد مسح التقدم؟', en: 'Reset all progress?', ru: 'Сбросить весь прогресс?' },

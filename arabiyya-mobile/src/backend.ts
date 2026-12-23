@@ -44,6 +44,24 @@ export interface Group {
   invite: string;
   live: string;
 }
+/** A planned lesson in the calendar. start = first time (ms, UTC); weekly lessons repeat every 7 days
+ *  until "until" (0 = no end); "skip" = starts of single cancelled times. members = students who see it. */
+export interface ClassPlan {
+  id: string;
+  tutorUid: string;
+  tutorName: string;
+  title: string; // e.g. "Мадина" or group name
+  members: string[];
+  groupId: string;
+  start: number;
+  minutes: number;
+  weekly: boolean;
+  until: number;
+  skip: number[];
+  route: string; // course lesson to open, e.g. "/lesson/b1u03/2" ('' = none)
+  note: string;
+  live: string; // live-lesson code while it runs
+}
 /** Homework a student sent to own tutor (the tutor's inbox). */
 export interface Submission {
   id: string;
@@ -156,6 +174,11 @@ export interface Impl {
   setInGroup(studentUid: string, groupId: string, inside: boolean): Promise<void>;
   setGroupLive(groupId: string, code: string): Promise<void>;
   watchGroups(ids: string[], cb: (g: Group[]) => void): () => void;
+  // Calendar: a tutor's own plans (admin: all); a student's = where he is a member
+  watchClasses(cb: (c: ClassPlan[]) => void): () => void;
+  saveClass(c: Omit<ClassPlan, 'id'> & { id?: string }): Promise<string>;
+  deleteClass(id: string): Promise<void>;
+  setClassLive(id: string, code: string): Promise<void>;
   sendSubmission(s: Omit<Submission, 'id' | 'at' | 'status' | 'comment' | 'grade' | 'checkedAt'>): Promise<void>;
   listSubmissions(asTutor: boolean): Promise<Submission[]>;
   checkSubmission(id: string, comment: string, grade: string): Promise<void>;
@@ -361,13 +384,17 @@ function onHash() {
 }
 window.addEventListener('hashchange', onHash);
 
-export async function startLive(meetingUrl: string, groupId = '') {
+let liveClass = ''; // the calendar lesson that is running (its "live" code is cleared at the end)
+export async function startLive(meetingUrl: string, groupId = '', opts: { route?: string; classId?: string } = {}) {
   const b = await backend();
   const u = acc.user;
   if (!u) throw new Error('not-signed-in');
-  const doc: LiveDoc = { code: newCode(), tutorUid: u.uid, tutorName: u.name, route: route(), meetingUrl, active: true, groupId };
+  if (opts.route && opts.route !== route()) location.hash = opts.route;
+  const doc: LiveDoc = { code: newCode(), tutorUid: u.uid, tutorName: u.name, route: opts.route || route(), meetingUrl, active: true, groupId };
   await b.liveCreate(doc);
   if (groupId) await b.setGroupLive(groupId, doc.code).catch(() => {});
+  liveClass = opts.classId ?? '';
+  if (liveClass) await b.setClassLive(liveClass, doc.code).catch(() => {});
   setLive({ hosting: doc, following: null });
   watchHost(b, doc.code);
   setSetting('mode', 'tutor');
@@ -387,6 +414,8 @@ export async function endLive() {
   const b = await backend();
   b.liveUpdate(code, { active: false });
   if (groupId) b.setGroupLive(groupId, '').catch(() => {});
+  if (liveClass) b.setClassLive(liveClass, '').catch(() => {});
+  liveClass = '';
 }
 export async function joinLive(raw: string): Promise<boolean> {
   const code = normCode(raw);

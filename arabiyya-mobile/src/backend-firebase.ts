@@ -31,7 +31,7 @@ import {
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
 import { newCode as newInviteCode } from './backend';
-import type { Assignment, Group, Impl, LessonFile, LiveDoc, Profile, Role, Submission, TutorCard } from './backend';
+import type { Assignment, ClassPlan, Group, Impl, LessonFile, LiveDoc, Profile, Role, Submission, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
 
@@ -76,6 +76,22 @@ export function create(): Impl {
 
   const toGroup = (id: string, d: Record<string, unknown>): Group => ({ id, tutorUid: String(d.tutorUid ?? ''), name: String(d.name ?? ''), invite: String(d.invite ?? ''), live: String(d.live ?? '') });
   const live = (code: string) => doc(db, 'liveSessions', code);
+  const toClass = (id: string, d: Record<string, unknown>): ClassPlan => ({
+    id,
+    tutorUid: String(d.tutorUid ?? ''),
+    tutorName: String(d.tutorName ?? ''),
+    title: String(d.title ?? ''),
+    members: Array.isArray(d.members) ? d.members.map(String) : [],
+    groupId: String(d.groupId ?? ''),
+    start: Number(d.start ?? 0),
+    minutes: Number(d.minutes ?? 60),
+    weekly: !!d.weekly,
+    until: Number(d.until ?? 0),
+    skip: Array.isArray(d.skip) ? d.skip.map(Number) : [],
+    route: String(d.route ?? ''),
+    note: String(d.note ?? ''),
+    live: String(d.live ?? ''),
+  });
   const toLive = (code: string, d: Record<string, unknown>): LiveDoc => ({
     code,
     tutorUid: String(d.tutorUid ?? ''),
@@ -196,6 +212,41 @@ export function create(): Impl {
         ),
       );
       return () => offs.forEach((o) => o());
+    },
+    watchClasses(f) {
+      const me = auth.currentUser?.uid;
+      if (!me) {
+        f([]);
+        return () => {};
+      }
+      let off = () => {};
+      let stop = false;
+      roleOf(me).then((r) => {
+        if (stop) return;
+        const col = collection(db, 'classes');
+        const q = r === 'admin' ? col : r === 'tutor' ? query(col, where('tutorUid', '==', me)) : query(col, where('members', 'array-contains', me));
+        off = onSnapshot(
+          q,
+          (s) => f(s.docs.map((d) => toClass(d.id, d.data()))),
+          () => f([]),
+        );
+      });
+      return () => ((stop = true), off());
+    },
+    async saveClass(c) {
+      const { id, ...data } = c;
+      if (id) {
+        await setDoc(doc(db, 'classes', id), { ...data, updatedAt: serverTimestamp() });
+        return id;
+      }
+      const r = await addDoc(collection(db, 'classes'), { ...data, updatedAt: serverTimestamp() });
+      return r.id;
+    },
+    async deleteClass(id) {
+      await deleteDoc(doc(db, 'classes', id));
+    },
+    async setClassLive(id, code) {
+      await updateDoc(doc(db, 'classes', id), { live: code, updatedAt: serverTimestamp() });
     },
     async sendSubmission(x) {
       await addDoc(collection(db, 'submissions'), { ...x, at: serverTimestamp(), status: 'new', comment: '', grade: '', checkedAt: null });

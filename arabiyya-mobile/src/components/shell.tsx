@@ -4,7 +4,7 @@
 import { BoardHost, openHereBoard, setBoardHere } from './Board';
 import { LiveBanner } from './LiveCode';
 import { useLive } from '../backend';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { APP } from '../config';
 import { useI18n } from '../i18n';
 import { go, goBack, useRoute } from '../router';
@@ -59,7 +59,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
         </div>
       </header>
       {banner && !liveOn && (
-        <div className="modebar">
+        <div className="modebar" style={uiZoom(s.uiSize)}>
           <div className="page-w modebar-in">
             <div className="seg" role="tablist">
               <span className={`seg-thumb ${s.mode === 'tutor' ? 'end' : ''}`} />
@@ -75,7 +75,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
         </div>
       )}
       <LiveBanner />
-      <main key={parts.join('/')} className="page-w page enter">
+      <main key={parts.join('/')} className="page-w page enter" style={uiZoom(s.uiSize)}>
         {children}
       </main>
       {sheet && <DisplaySheet onClose={() => setSheet(false)} />}
@@ -83,6 +83,9 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
     </div>
   );
 }
+
+/** Interface size (owner 2026-12-23): the page content is zoomed; the top bar and the board stay as they are. */
+const uiZoom = (z = 1) => (z === 1 ? undefined : ({ zoom: z, '--ui': z } as CSSProperties));
 
 export function BrandMark({ size = 32 }: { size?: number }) {
   return (
@@ -157,6 +160,12 @@ function DisplaySheet({ onClose }: { onClose: () => void }) {
             value={dark ? 'dark' : 'light'}
             onChange={(v) => setSetting('theme', v as 'light' | 'dark')}
           />
+        </Row>
+        <Row label={t('textSize')}>
+          <PillToggle dense options={[0.9, 1, 1.2, 1.4].map((v) => [v, <span key={v} className="ar" style={{ fontSize: `${v}rem`, lineHeight: 1 }}>أ</span>])} value={s.arSize} onChange={(v) => setSetting('arSize', v)} />
+        </Row>
+        <Row label={t('uiSize')}>
+          <PillToggle dense options={[0.9, 1, 1.1, 1.25].map((v) => [v, <span key={v} style={{ fontSize: `${v * 13}px` }}>Aa</span>])} value={s.uiSize ?? 1} onChange={(v) => setSetting('uiSize', v)} />
         </Row>
       </div>
     </div>

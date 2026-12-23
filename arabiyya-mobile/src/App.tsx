@@ -22,6 +22,7 @@ const Join = lazy(() => import('./pages/Join').then((m) => ({ default: m.Join })
 const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Studio })));
 const Tasks = lazy(() => import('./pages/Tasks').then((m) => ({ default: m.Tasks })));
 const Invite = lazy(() => import('./pages/Invite').then((m) => ({ default: m.Invite })));
+const Calendar = lazy(() => import('./pages/Calendar').then((m) => ({ default: m.Calendar })));
 const Inbox = lazy(() => import('./pages/Inbox').then((m) => ({ default: m.Inbox })));
 const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })));
 
@@ -60,5 +61,6 @@ function Routes() {
   if (r === 'join') return <Join code={a ?? ''} />;
   if (r === 'invite') return <Invite code={a ?? ''} />;
   if (r === 'inbox') return <Inbox />;
+  if (r === 'calendar') return <Calendar />;
   return <Home />;
 }

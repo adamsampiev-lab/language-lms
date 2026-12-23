@@ -65,6 +65,16 @@ export function SettingsPage() {
         </div>
       </section>
       <section className="setting">
+        <h4>{t('uiSize')}</h4>
+        <div className="seg">
+          {[0.9, 1, 1.1, 1.25].map((v) => (
+            <button key={v} className={(s.uiSize ?? 1) === v ? 'on' : ''} onClick={() => setSetting('uiSize', v)}>
+              <span style={{ fontSize: `${v * 14}px` }}>Aa</span>
+            </button>
+          ))}
+        </div>
+      </section>
+      <section className="setting">
         <h4>{t('install')}</h4>
         <p className="muted">{t('installHint')}</p>
       </section>
