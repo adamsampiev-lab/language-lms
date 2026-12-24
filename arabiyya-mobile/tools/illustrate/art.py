@@ -10,6 +10,7 @@ W, H = 640, 480
 # shake, heads nod while talking, eyes blink, bubbles pop in, the addressee glows). SMIL works in the
 # app's inline SVG and keeps local coordinates. ANIM = False gives the old still pictures.
 ANIM = True
+LOOK = 1  # 2 = people drawn by people2.py (owner's sample look)
 HEADS = "a"  # hair / head-wear look, see heads.py
 _seq = [0]
 def _t(x: float) -> float:
@@ -96,6 +97,9 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
     """One person, front view, from the hips up. (x, base) is the bottom centre.
     pose: stand, wave, point, shake, self, hold (book), talk.  face: 1 looks right, -1 left (arm side).
     turn: 0 front view; 1 / -1 head in three-quarter view looking right / left."""
+    if LOOK == 2:
+        import people2
+        return people2.person(p, x, base, s * 0.9, pose, face, badge, turn)
     if isinstance(p, str):
         p = CAST[p]
     skin = SKIN[p["skin"]]
