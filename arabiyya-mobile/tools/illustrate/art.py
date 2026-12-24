@@ -566,6 +566,9 @@ def two(a: str, b: str, kind: str = "shake", bg: str = "living", icon: str | Non
 
 def this(pointer: str, target: str, third: str | None = None, bg: str = "living", badge: str | None = None) -> str:
     """'this is ...': the speaker stands beside a listener and points to a third person further away."""
+    if third and LOOK == 3:      # room for the pointing hand
+        return svg(room(bg) + glow(348, 330, 84, 160) + person(third, 348, 500, 0.8, "stand", 1, turn=-1)
+                   + person(target, 542, 490, 0.92, "stand", -1, badge=badge, turn=-1) + person(pointer, 102, 490, 0.82, "point", 1, turn=1))
     body = glow(290, 330, 80, 150) if third else glow(510, 300, 92, 170)
     body += person(pointer, 120, 490, 0.95, "point", 1, turn=1)
     if third:
