@@ -5,6 +5,7 @@ import { Ar, Icon, Pic, Play } from '../components/ui';
 import { useI18n } from '../i18n';
 import { countListen, setHw, setText, useProgress, useSettings, type Progress } from '../store';
 import { WriteSheet } from '../components/WriteSheet';
+import { writeMissing, writeRule } from './writeCheck';
 import { backend, DEFAULT_CARD, hasContacts, tutorCard, useAccount, type TutorCard } from '../backend';
 import { useA } from '../acc-strings';
 import { ShareMenu } from '../components/ShareMenu';
@@ -690,7 +691,7 @@ function Media({ step }: P<'media'>) {
 // ---------------- Homework ----------------
 // Ticks are kept with the progress (so they follow the account to every device).
 // A student sends the result to their tutor; a tutor sends the task with a lesson link to a student.
-export type LessonCtx = { dialogues: number; dlgStep: number; vocabStep: number; videoStep?: Record<string, number> };
+export type LessonCtx = { dialogues: number; dlgStep: number; vocabStep: number; videoStep?: Record<string, number>; words?: string[] };
 const hwKind = (it: L & { do?: HwDo }): HwDo | 'voice' | undefined => {
   if (it.do) return it.do;
   const x = `${it.ru} ${it.en}`;
@@ -711,6 +712,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
   const staff = user ? user.role !== 'student' : role === 'tutor';
   const [card, setCard] = useState<TutorCard | null>(DEFAULT_CARD);
   const [writing, setWriting] = useState<number | null>(null);
+  const edited = useRef(new Set<number>());
   useEffect(() => {
     let off = false;
     if (staff || !user?.tutorUid) setCard(DEFAULT_CARD);
@@ -731,6 +733,11 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
   const ws = { ...prog.words?.[`unit:${unit}`] };
   for (const m of ['speed', 'type'] as const) ws[m] = Math.max(ws[m] ?? 0, prog.words?.[where]?.[m] ?? 0) || undefined;
   const text = (i: number) => prog.texts?.[`${where}#${i}`] ?? '';
+  // what a written answer still lacks ('' = accepted)
+  const missing = (i: number, v = text(i)) => {
+    const m = writeMissing(v, writeRule(step.items[i]), ctx?.words ?? []);
+    return m.map((x) => t(`wNeed_${x.need}` as 'wNeed_arabic').replace('{n}', String(x.n ?? ''))).join(' ');
+  };
   // items the app checks itself: null = an ordinary tick
   const auto = (kind: string | undefined, i: number): boolean | null =>
     kind === 'listen' && D > 0
@@ -738,7 +745,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
       : kind === 'words'
         ? (ws.speed ?? 0) >= 80 || (ws.type ?? 0) >= 60
         : kind === 'write'
-          ? text(i).trim().length > 0
+          ? text(i).trim().length > 0 && !missing(i)
           : null;
   const autoKey = items.map(({ kind, i }) => `${i}:${auto(kind, i)}`).join();
   useEffect(() => {
@@ -747,7 +754,8 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
     for (const { kind, i } of items) {
       const a = auto(kind, i);
       if (a === true && !next.includes(i)) next.push(i);
-      if (a === false && next.includes(i)) next = next.filter((x) => x !== i);
+      // a text written before this check stays ticked until the student edits it (old homework is kept)
+      if (a === false && next.includes(i) && !(kind === 'write' && text(i).trim() && !edited.current.has(i))) next = next.filter((x) => x !== i);
     }
     if (next.length !== done.length || next.some((x) => !done.includes(x))) setHw(where, next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -842,6 +850,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
                     </span>
                   )}
                   {kind === 'write' && text(i).trim() && <span className="hw-written">✎ {text(i).trim()}</span>}
+                  {kind === 'write' && !staff && text(i).trim() && missing(i) && <span className="hw-miss">{missing(i)}</span>}
                   {a !== null && <span className="hw-go">{kind === 'write' ? t('hwWrite') : t('hwOpenIt')} →</span>}
                 </button>
               </div>
@@ -874,7 +883,13 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
         })}
       </ul>
       {writing !== null && (
-        <WriteSheet title={tx(step.items[writing])} value={text(writing)} onChange={(v) => setText(`${where}#${writing}`, v)} onClose={() => setWriting(null)} />
+        <WriteSheet
+          title={tx(step.items[writing])}
+          value={text(writing)}
+          onChange={(v) => (edited.current.add(writing), setText(`${where}#${writing}`, v))}
+          onClose={() => setWriting(null)}
+          check={staff ? undefined : (v) => missing(writing, v)}
+        />
       )}
       <div className="hw-send">
         {staff ? (

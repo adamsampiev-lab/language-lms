@@ -320,14 +320,23 @@ function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (
   const [passPct, setPassPct] = useState<number | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const w = order[i % order.length];
+  // only the first try at a word counts; after the right answer was shown it is practice
+  const [first, setFirst] = useState<boolean | null>(null);
+  const [empty, setEmpty] = useState(false);
   const check = () => {
     if (res !== null) return next();
+    if (!text.trim()) return setEmpty(true);
     const r = checkTyped(text, w, toArabic, lang);
     setRes(r);
-    if (r) (setOk(ok + 1), setPassOk(passOk + 1));
+    if (first === null) {
+      setFirst(r);
+      if (r) (setOk(ok + 1), setPassOk(passOk + 1));
+    }
   };
   const next = () => {
     setRes(null);
+    setFirst(null);
+    setEmpty(false);
     setText('');
     if (i + 1 >= order.length) {
       const pct = Math.round((passOk / order.length) * 100);
@@ -371,7 +380,7 @@ function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (
           dir={toArabic ? 'rtl' : 'auto'}
           lang={toArabic ? 'ar' : lang}
           value={text}
-          onChange={(e) => (setText(e.target.value), setRes(null))}
+          onChange={(e) => (setText(e.target.value), setRes(null), setEmpty(false))}
           placeholder={t('typeHere')}
           autoComplete="off"
           autoCapitalize="off"
@@ -382,9 +391,10 @@ function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (
           {res === null ? t('check') : t('next')}
         </button>
       </form>
+      {empty && res === null && <div className="type-res no">{t('typeHere')}</div>}
       {res !== null && (
         <div className={`type-res ${res ? 'ok' : 'no'}`}>
-          {res ? `✓ ${t('correct')}` : `${t('rightAnswer')}:`} {!res && <Side w={w} arabic={toArabic} />}
+          {res ? `✓ ${t('correct')}${first === false ? ` · ${t('practiceOnly')}` : ''}` : `${t('rightAnswer')}:`} {!res && <Side w={w} arabic={toArabic} />}
           {res && <Side w={w} arabic={toArabic} />}
         </div>
       )}
@@ -398,7 +408,7 @@ function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (
           {KEYS.map((row, r) => (
             <div key={r} className="akrow">
               {row.split(' ').map((k) => (
-                <button key={k} type="button" className="akey" onClick={() => (setText(text + k), setRes(null))}>
+                <button key={k} type="button" className="akey" onClick={() => (setText(text + k), setRes(null), setEmpty(false))}>
                   {k}
                 </button>
               ))}

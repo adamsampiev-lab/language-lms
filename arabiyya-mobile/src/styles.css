@@ -1286,3 +1286,8 @@ body.no-scroll { overflow: hidden; }
 .todo-list .btn { justify-content: flex-start; gap: 10px; text-align: start; flex-wrap: wrap; }
 .todo-list .sc-n { width: 26px; height: 26px; font-size: 13px; }
 .todo-why { margin-inline-start: auto; font-weight: 500; font-size: 13px; color: var(--muted); }
+
+.hw-miss { display: block; font-size: 13px; color: var(--danger, #b3261e); margin-top: 4px; }
+.write-check { margin: 6px 0 0; font-size: 14px; }
+.write-check.no { color: var(--danger, #b3261e); }
+.write-check.ok { color: var(--ok, #2e7d32); }

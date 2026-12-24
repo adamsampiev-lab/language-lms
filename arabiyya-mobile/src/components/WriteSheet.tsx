@@ -8,7 +8,7 @@ import { Icon } from './ui';
 const KEYS = ['ض ص ث ق ف غ ع ه خ ح ج د', 'ش س ي ب ل ا ت ن م ك ط', 'ء ئ ؤ ر ى ة و ز ظ ذ أ إ آ'];
 const MARKS = ['َ', 'ِ', 'ُ', 'ْ', 'ّ', 'ً', 'ٍ', 'ٌ'];
 
-export function WriteSheet({ title, value, onChange, onClose }: { title: string; value: string; onChange: (v: string) => void; onClose: () => void }) {
+export function WriteSheet({ title, value, onChange, onClose, check }: { title: string; value: string; onChange: (v: string) => void; onClose: () => void; check?: (text: string) => string }) {
   const { t } = useI18n();
   const [ar, setAr] = useState(() => localStorage.getItem('yusr.arkeys') !== '0');
   const [text, setText] = useState(value);
@@ -88,6 +88,10 @@ export function WriteSheet({ title, value, onChange, onClose }: { title: string;
           </button>
           <span className="muted small">{text.trim() ? `✓ ${t('saved')}` : ''}</span>
         </div>
+        {check && text.trim() && (() => {
+          const miss = check(text);
+          return <p className={`write-check ${miss ? 'no' : 'ok'}`}>{miss || `✓ ${t('writeOk')}`}</p>;
+        })()}
         {ar && (
           <div className="akeys" dir="rtl">
             {KEYS.map((row, r) => (

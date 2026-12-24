@@ -112,6 +112,7 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
     dialogues: lesson.steps.filter((x) => x.t === 'dialogue').length,
     dlgStep: steps.findIndex((x) => x.t === 'dialogues' || x.t === 'dialogue'),
     vocabStep: steps.findIndex((x) => x.t === 'vocab'),
+    words: lesson.steps.flatMap((x) => (x.t === 'vocab' ? x.items.map((w) => w.ar) : [])),
     videoStep: Object.fromEntries(steps.flatMap((x, i) => (x.t === 'video' ? [[x.vid.id, i]] : []))) as Record<string, number>,
   };
   const lessonDone = !!prog.done[`${unit}/${n}`];
