@@ -851,7 +851,7 @@ body::before { content: ''; position: fixed; inset: -10%; z-index: -1; pointer-e
 .price { font-family: var(--display); font-weight: 700; font-size: 28px; color: var(--ink); }
 .pay-card { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
 .pay-details { white-space: pre-line; background: var(--surface2); border-radius: 12px; padding: 12px 14px; margin: 0; }
-.h2 { font-size: 22px; margin: 0; }
+.pay-card .h2 { font-size: 22px; margin: 0; }
 .search { margin: 12px 0; }
 .user-list { display: flex; flex-direction: column; gap: 12px; }
 .user-card { display: flex; flex-direction: column; gap: 10px; }
@@ -1355,3 +1355,11 @@ body.no-scroll { overflow: hidden; }
 .inv-row { display: grid; gap: 2px; min-width: 0; }
 .inv-val { overflow-wrap: anywhere; font-size: 14px; }
 .inv-code { font-size: 22px; letter-spacing: .18em; }
+
+/* breathing room between blocks of a page (owner 2026-12-24: cards and headings stuck together on
+   Live, Account, Users, Unit). :where() keeps it weaker than any block's own margin. */
+:where(main.page) > :where(.panel, .pills, .cards-col, .search, .user-list, .stack, details, form) + :where(*) { margin-top: 14px; }
+:where(main.page) > :where(h1, .page-title, .lead, .subtitle, .demo-note) + :where(.panel, .pills, .cards-col, .stack) { margin-top: 14px; }
+main.page > .pills { display: flex; width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+main.page > .pills::-webkit-scrollbar { display: none; }
+main.page > .pills button { flex: none; }
