@@ -21,7 +21,7 @@ import { App } from './App';
 import { startSync } from './sync';
 
 // Offline support. Skipped where service workers are not allowed (e.g. inside a preview frame).
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true })).catch(() => {});
 }
 
