@@ -99,7 +99,7 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
     turn: 0 front view; 1 / -1 head in three-quarter view looking right / left."""
     if LOOK == 2:
         import people2
-        return people2.person(p, x, base, s * 0.9, pose, face, badge, turn)
+        return people2.person(p, x, base + 8 * s, s * 0.88, pose, face, badge, turn)
     if isinstance(p, str):
         p = CAST[p]
     skin = SKIN[p["skin"]]
@@ -392,6 +392,11 @@ ARNAME = {"eg": "مِصْر", "tr": "تُرْكِيا", "sy": "سورِيا", "p
 # ---------------------------------------------------------------- backgrounds
 def room(kind: str = "living") -> str:
     """Modern interiors: living room, office, classroom, clinic, site, street."""
+    if LOOK == 2:
+        import people2
+        r2 = people2.room(kind)
+        if r2:
+            return r2
     if kind == "living":
         return (
             f'<rect width="{W}" height="{H}" fill="#EFE6D4"/><rect y="390" width="640" height="90" fill="#C9B18A"/>'
