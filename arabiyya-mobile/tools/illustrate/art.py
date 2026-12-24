@@ -29,6 +29,9 @@ def pop(inner: str, delay: float = 0.4) -> str:
             f'<animateTransform attributeName="transform" type="translate" from="0 14" to="0 0" dur=".45s" begin="{delay}s" fill="freeze"/>{inner}</g>')
 def glow(x: float, y: float, rx: float, ry: float) -> str:
     """A soft pulsing light behind the person spoken to."""
+    if LOOK == 2:
+        import people2
+        return people2.glow(x, y, rx, ry)
     a = (f'<animate attributeName="opacity" values=".35;.75;.35" dur="2.2s" repeatCount="indefinite"/>' if ANIM else '')
     return (f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="#F3D27A" opacity=".45">{a}</ellipse>'
             f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="none" stroke="{GOLD}" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>')
@@ -451,7 +454,8 @@ def room(kind: str = "living") -> str:
 def defs() -> str:
     return (
         '<defs><pattern id="check" width="10" height="10" patternUnits="userSpaceOnUse">'
-        '<rect width="10" height="10" fill="#FFFFFF"/><path d="M0,0 L10,10 M10,0 L0,10" stroke="#C8323C" stroke-width="2.2"/></pattern></defs>'
+        '<rect width="10" height="10" fill="#FFFFFF"/><path d="M0,0 L10,10 M10,0 L0,10" stroke="#C8323C" stroke-width="2.2"/></pattern>'
+        + __import__("people2").defs() + '</defs>'
     )
 
 
@@ -536,19 +540,21 @@ def two(a: str, b: str, kind: str = "shake", bg: str = "living", icon: str | Non
     if kind == "shake":
         body = person(a, 170, 490, 1.05, "shake", 1, turn=1) + person(b, 470, 490, 1.05, "shake", -1, turn=-1)
     elif kind == "talk":
-        body = person(a, 190, 490, 1.05, "talk", 1, turn=1) + person(b, 450, 490, 1.05, "stand", -1, badge=badge, turn=-1)
+        xa, xb = (162, 478) if LOOK == 2 else (190, 450)
+        body = person(a, xa, 490, 1.05, "talk", 1, turn=1) + person(b, xb, 490, 1.05, "stand", -1, badge=badge, turn=-1)
     elif kind == "point":
         body = person(a, 170, 490, 1.0, "point", 1, turn=1) + person(b, 470, 490, 1.0, "stand", -1, badge=badge, turn=-1)
     elif kind == "near":
         body = person(a, 230, 490, 1.05, "stand", 1, turn=1) + person(b, 410, 490, 1.05, "stand", -1, turn=-1)
     elif kind == "wave":
-        body = person(a, 190, 490, 1.05, "wave", -1, turn=1) + person(b, 450, 490, 1.05, "wave", 1, turn=-1)
+        xa, xb = (200, 440) if LOOK == 2 else (190, 450)
+        body = person(a, xa, 490, 1.05, "wave", -1, turn=1) + person(b, xb, 490, 1.05, "wave", 1, turn=-1)
     else:
         raise ValueError(kind)
     # the person spoken to: a soft light and ♀/♂ (كَ / كِ) when a is asking or pointing at b
     hint = ""
     if kind in ("talk", "point"):
-        bx = 450 if kind == "talk" else 470
+        bx = (478 if LOOK == 2 else 450) if kind == "talk" else 470
         hint = glow(bx, 300, 96, 176)
         body += gender(CAST[b]["g"] if isinstance(b, str) else b["g"], bx + 78, 110)
     return svg(room(bg) + hint + body + (icon_bubble(70, 26, icon) if icon else ""))
