@@ -105,7 +105,12 @@ export function loadUnit(id: string): Promise<UnitContent> {
 }
 /** The ready-made unit as shipped, without the admin's corrections. */
 export const loadBuiltIn = (id: string) =>
-  fetch(`content/${id.slice(0, id.indexOf('u'))}/${id}.json`).then((r) => r.json() as Promise<UnitContent>);
+  fetch(`content/${id.slice(0, id.indexOf('u'))}/${id}.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<UnitContent>) : Promise.reject(new Error(`unit ${id}: ${r.status}`))))
+    .catch((): UnitContent => {
+      units.delete(id); // try again next time (it may have been a network error)
+      return { id, part: '', lessons: [] } as unknown as UnitContent;
+    });
 /** The admin's corrections to a ready-made unit (Tutor area), if any. */
 const loadOverride = (id: string) =>
   import('./backend').then(async ({ backend }) => {

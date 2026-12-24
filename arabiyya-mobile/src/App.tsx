@@ -5,6 +5,7 @@ import { useRoute } from './router';
 import { useDocumentLang } from './i18n';
 import { useTheme } from './components/shell';
 import { Home } from './pages/Home';
+import { ErrorBoundary, NotFound } from './components/NotFound';
 const BookPage = lazy(() => import('./pages/Course').then((m) => ({ default: m.BookPage })));
 const UnitPage = lazy(() => import('./pages/UnitPage').then((m) => ({ default: m.UnitPage })));
 const LessonPage = lazy(() => import('./pages/LessonPage').then((m) => ({ default: m.LessonPage })));
@@ -28,9 +29,18 @@ const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })
 
 export function App() {
   return (
-    <Suspense fallback={<div className="loading" />}>
-      <Routes />
-    </Suspense>
+    <Guarded />
+  );
+}
+
+function Guarded() {
+  const { parts } = useRoute();
+  return (
+    <ErrorBoundary reset={parts.join('/')}>
+      <Suspense fallback={<div className="loading" />}>
+        <Routes />
+      </Suspense>
+    </ErrorBoundary>
   );
 }
 
@@ -62,5 +72,6 @@ function Routes() {
   if (r === 'invite') return <Invite code={a ?? ''} />;
   if (r === 'inbox') return <Inbox />;
   if (r === 'calendar') return <Calendar />;
-  return <Home />;
+  if (!r) return <Home />;
+  return <NotFound />;
 }

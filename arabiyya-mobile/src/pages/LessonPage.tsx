@@ -20,12 +20,17 @@ import { accessInfo, useAccount, useLive } from '../backend';
 import { PRICING } from '../config';
 import { USES_FIREBASE } from '../firebase-config';
 import { useA } from '../acc-strings';
+import { NotFound } from '../components/NotFound';
 
 /** Lessons outside the free units need an account with access (trial or paid), unless the student
  *  is following a tutor's live lesson. Only with Firebase: the demo never locks. */
 export function LessonPage(props: { unit: string; n: number; step: number }) {
   const { ready, user } = useAccount();
   const live = useLive();
+  const idx = useLoad(loadIndex, []);
+  if (!idx) return <Shell>{null}</Shell>;
+  const meta = idx.units.find((u) => u.id === props.unit);
+  if (!meta || !meta.lessons.some((l) => l.n === props.n)) return <NotFound what="lesson" />;
   const locked = USES_FIREBASE && PRICING.paywall && !PRICING.freeUnits.includes(props.unit) && !live.following && !accessInfo(user).has;
   if (USES_FIREBASE && !ready) return <Shell>{null}</Shell>;
   if (locked) return <Locked />;
@@ -100,7 +105,7 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
   }, [lesson, complete, reachedEnd, prog.done, where, unit, n]);
 
   if (!content || !idx) return <Shell>{null}</Shell>;
-  if (!lesson) return <RedirectPages unit={unit} n={n} />;
+  if (!lesson) return <NotFound what="lesson" />;
   const to = (s: number) => {
     go(`/lesson/${unit}/${n}?s=${Math.max(0, Math.min(total, s))}`, true);
     document.querySelector('.lesson-strip')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -247,10 +252,6 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
   );
 }
 
-function RedirectPages({ unit, n }: { unit: string; n: number }) {
-  useEffect(() => go(`/pages/${unit}/${n}`, true), [unit, n]);
-  return null;
-}
 
 /** What the student pages through: all dialogues on one page (where the first one was), and
  * the extra-materials page last. */

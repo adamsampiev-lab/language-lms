@@ -6,6 +6,7 @@ import { go } from '../router';
 import { Ar, Icon, KIND_ICON } from '../components/ui';
 import { Crumbs, Eyebrow, Footer, Panel, Shell, Tag } from '../components/shell';
 import { KIND } from '../strings';
+import { NotFound } from '../components/NotFound';
 
 export function UnitPage({ id }: { id: string }) {
   const { t, tx, lang } = useI18n();
@@ -13,7 +14,7 @@ export function UnitPage({ id }: { id: string }) {
   const prog = useProgress();
   if (!idx) return <Shell>{null}</Shell>;
   const u = idx.units.find((x) => x.id === id);
-  if (!u) return <Shell>?</Shell>;
+  if (!u) return <NotFound what="unit" />;
   return (
     <Shell>
       <Crumbs items={[[t('home'), '/'], [`${t('book')} ${u.book}`, `/book/${u.book}`], [`${t('unit')} ${u.n}`]]} />
