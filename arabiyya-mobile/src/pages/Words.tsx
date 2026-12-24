@@ -15,7 +15,7 @@ import { scoped, wordScore } from '../store';
 import { useSynced } from '../livesync';
 import { liveNow } from '../backend';
 
-type Mode = 'flash' | 'speed' | 'type';
+type Mode = 'flash' | 'list' | 'speed' | 'type';
 type Dir = 'ar' | 'tr'; // which side is shown as the prompt
 
 const meaningOf = (w: WordEntry, lang: Lang) => (lang === 'ar' ? w.tr?.en : w.tr?.[lang] || w.tr?.en) || '';
@@ -89,6 +89,7 @@ export function WordModes({ list, scoreKey, inLesson }: { list: WordEntry[]; sco
         <PillToggle
           options={[
             ['flash', t('wFlash')],
+            ...(inLesson ? [] : ([['list', t('wList')]] as [Mode, string][])),
             ['speed', t('wSpeed')],
             ['type', t('wType')],
           ]}
@@ -96,7 +97,7 @@ export function WordModes({ list, scoreKey, inLesson }: { list: WordEntry[]; sco
           onChange={pick}
         />
       </div>
-      <div className="filters">
+      {mode !== 'list' && <div className="filters">
         <PillToggle
           dense
           options={[
@@ -106,15 +107,58 @@ export function WordModes({ list, scoreKey, inLesson }: { list: WordEntry[]; sco
           value={dir}
           onChange={pickDir}
         />
-      </div>
+      </div>}
       {!list.length ? (
         <p className="muted center">{t('wordsEmpty')}</p>
-      ) : mode === 'flash' ? (
+      ) : mode === 'list' && !inLesson ? (
+        <WordList list={list} />
+      ) : mode === 'flash' || mode === 'list' ? (
         <Flash key={key} list={list} dir={dir} />
       ) : mode === 'speed' ? (
         <Speed key={key} list={list} dir={dir} onEnd={(pct) => scoreKey && wordScore(scoreKey, 'speed', pct)} />
       ) : (
         <TypeIt key={key} list={list} dir={dir} onPass={(pct) => scoreKey && wordScore(scoreKey, 'type', pct)} />
+      )}
+    </div>
+  );
+}
+
+/** All the words as a list, with search by Arabic (vowel marks don't matter) or by meaning. */
+function WordList({ list }: { list: WordEntry[] }) {
+  const { t, lang } = useI18n();
+  const [q, setQ] = useState('');
+  const [more, setMore] = useState(1);
+  const found = useMemo(() => {
+    const qa = cleanAnswer(q);
+    const qt = normTr(q);
+    if (!qa && !qt) return list;
+    return list.filter((w) => (qa && cleanAnswer(w.ar).includes(qa)) || (qt && normTr(meaningOf(w, lang)).includes(qt)));
+  }, [list, q, lang]);
+  const shown = found.slice(0, 150 * more);
+  return (
+    <div className="wlist">
+      <label className="wlist-search">
+        <Icon name="search" />
+        <input type="search" value={q} onChange={(e) => (setQ(e.target.value), setMore(1))} placeholder={t('wSearch')} dir="auto" aria-label={t('wSearch')} />
+      </label>
+      <p className="muted small">
+        {found.length} {t('wCount')}
+      </p>
+      <ul className="wlist-rows">
+        {shown.map((w, i) => (
+          <li key={i} className="wlist-row">
+            <Play text={w.ar} small />
+            <Ar className="wlist-ar">{w.ar}</Ar>
+            <span className="wlist-tr">{meaningOf(w, lang)}</span>
+          </li>
+        ))}
+      </ul>
+      {found.length > shown.length && (
+        <div className="row-center">
+          <button className="btn ghost" onClick={() => setMore(more + 1)}>
+            {t('showMore')}
+          </button>
+        </div>
       )}
     </div>
   );

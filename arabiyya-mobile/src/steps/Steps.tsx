@@ -6,7 +6,7 @@ import { useI18n } from '../i18n';
 import { countListen, setHw, setText, useProgress, useSettings, type Progress } from '../store';
 import { WriteSheet } from '../components/WriteSheet';
 import { writeMissing, writeRule } from './writeCheck';
-import { backend, DEFAULT_CARD, hasContacts, tutorCard, useAccount, type TutorCard } from '../backend';
+import { backend, DEFAULT_CARD, hasContacts, tutorCard, useAccount, type Submission, type TutorCard } from '../backend';
 import { useA } from '../acc-strings';
 import { ShareMenu } from '../components/ShareMenu';
 import { AssignBox } from '../components/Assign';
@@ -786,13 +786,16 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
         unit,
         lesson: lessonN,
         title: title.slice(0, 200),
-        items: items.map(({ it, i, kind }) => ({
+        items: items.map(({ it, i, kind }): Submission['items'][number] => ({
           text: tx(it),
+          i,
           done: done.includes(i),
+          ...(kind === 'listen' && D > 0 ? { heard: Array.from({ length: D }, (_, k) => Math.min(heard(k), LISTEN_TIMES)) } : {}),
+          ...(kind === 'words' ? { ws: { speed: ws.speed ?? 0, type: ws.type ?? 0 } } : {}),
           ...(kind === 'listen' && D > 0 ? { note: Array.from({ length: D }, (_, k) => `${t('dlgN')} ${k + 1}: ${Math.min(heard(k), LISTEN_TIMES)}/${LISTEN_TIMES}`).join(', ') } : {}),
           ...(kind === 'words' ? { note: `${t('wSpeed')} ${ws.speed ?? 0}%, ${t('wType')} ${ws.type ?? 0}%` } : {}),
           ...(text(i).trim() ? { written: text(i).trim().slice(0, 3000) } : {}),
-        })).concat(videos.map((v) => ({ text: a('vWatch').replace('{t}', v.title), done: vw(v.id) >= WATCHED_OK, note: `${vw(v.id)}%` }))),
+        })).concat(videos.map((v) => ({ text: a('vWatch').replace('{t}', v.title), done: vw(v.id) >= WATCHED_OK, note: `${vw(v.id)}%`, vt: v.title, pct: vw(v.id) }))),
       });
       setSentOk(true);
     } catch {

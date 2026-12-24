@@ -16,9 +16,15 @@ export function ShareLink({ code, label }: { code: string; label: string }) {
   const msg = `${a('inviteMsg')}\n${link}`;
   return (
     <div className="stack">
-      <div className="invite-link" dir="ltr">
-        <span>{link.replace(/^https?:\/\//, '')}</span>
-        <b>{code}</b>
+      <div className="invite-link">
+        <span className="inv-row">
+          <small className="muted">{a('invLink')}</small>
+          <span className="inv-val" dir="ltr">{link.replace(/^https?:\/\//, '')}</span>
+        </span>
+        <span className="inv-row">
+          <small className="muted">{a('invCode')}</small>
+          <b className="inv-code" dir="ltr">{code}</b>
+        </span>
       </div>
       <div className="share-row">
         <button className="btn" onClick={() => open(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(a('inviteMsg'))}`)}>

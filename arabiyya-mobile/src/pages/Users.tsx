@@ -1,8 +1,9 @@
 // Users (admin) / Students (tutor): payment notices, access on/off, tutor requests and approval.
 import { useEffect, useState, type ReactNode } from 'react';
-import { accessInfo, backend, DAY, useAccount, type Assignment, type Profile } from '../backend';
+import { accessInfo, backend, DAY, useAccount, type Assignment, type Profile, type Submission } from '../backend';
 import type { Progress } from '../store';
 import { TaskCard } from '../components/Assign';
+import { SubTitle } from './Inbox';
 import { loadIndex, useLoad } from '../content';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
@@ -130,7 +131,7 @@ export function Users() {
                   )}
                   {admin && u.role === 'student' && (
                     <select className="tutor-pick" value={u.tutorUid ?? ''} onChange={(e) => act((b) => b.setStudentTutor(u.uid, e.target.value || null))} aria-label={a('myTutor')}>
-                      <option value="">{a('noTutorYet')}</option>
+                      <option value="">{a('noTutorSet')}</option>
                       {(list ?? [])
                         .filter((x) => x.role !== 'student')
                         .map((x) => (
@@ -165,11 +166,13 @@ function StudentProgress({ uid }: { uid: string }) {
   const [open, setOpen] = useState(false);
   const [p, setP] = useState<Partial<Progress> | null | undefined>(undefined);
   const [tasks, setTasks] = useState<Assignment[] | null>(null);
+  const [subs, setSubs] = useState<Submission[]>([]);
   const load = async () => {
     const b = await backend();
-    const [pp, tt] = await Promise.all([b.progressOf(uid).catch(() => null), b.listAssignments(uid).catch(() => [])]);
+    const [pp, tt, ss] = await Promise.all([b.progressOf(uid).catch(() => null), b.listAssignments(uid).catch(() => []), b.submissionsOf(uid).catch(() => [])]);
     setP(pp);
     setTasks(tt.sort((x, y) => y.createdAt - x.createdAt));
+    setSubs(ss);
   };
   useEffect(() => {
     if (open) load();
@@ -202,6 +205,27 @@ function StudentProgress({ uid }: { uid: string }) {
             </>
           )}
         </span>
+      )}
+      {subs.length > 0 && (
+        <div className="st-subs">
+          <span className="eyebrow">{a('sentWorks')}</span>
+          <ul className="st-sub-list">
+            {subs.map((x) => (
+              <li key={x.id} className="st-sub">
+                <span className="st-sub-t">
+                  <SubTitle s={x} />
+                  <small className="muted">
+                    {fmtDate(x.at, lang)} · {x.items.filter((i) => i.done).length}/{x.items.length} ✓
+                  </small>
+                </span>
+                <span className={`st-tag ${x.status === 'checked' ? 'on' : ''}`}>{a(x.status === 'checked' ? 'inboxChecked' : 'inboxNew')}</span>
+                <a className="btn small ghost" href={`#/inbox?open=${x.id}&f=${x.status}`}>
+                  {a('openWork')}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {(tasks ?? []).map((x) => (
         <TaskCard

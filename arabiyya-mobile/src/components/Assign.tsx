@@ -5,6 +5,7 @@ import { backend, useAccount, type Assignment, type Group, type Profile } from '
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import type { L } from '../types';
+import { useLessonLabel } from '../content';
 import { Icon } from './ui';
 
 export function AssignBox({ unit, lesson, step, title, items }: { unit: string; lesson: number; step: number; title: string; items: L[] }) {
@@ -134,10 +135,11 @@ export function TaskCard({ t, ticks, onOpen, onRemove, showStudent }: { t: Assig
   const a = useA();
   const { lang, tx } = useI18n();
   const s = taskState(t, ticks);
+  const label = useLessonLabel(t.unit, t.lesson, t.title);
   return (
     <div className={`task-card ${s.done ? 'done' : s.late ? 'late' : ''}`}>
       <div className="task-top">
-        <strong>{t.title}</strong>
+        <strong>{label}</strong>
         <span className={`st-tag ${s.done ? 'on' : ''} ${s.late ? 'late' : ''}`}>{a(s.done ? 'stDone' : s.late ? 'stLate' : 'stOpen')}</span>
       </div>
       <span className="muted small">

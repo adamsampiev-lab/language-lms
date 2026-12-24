@@ -428,6 +428,7 @@ const A = {
   save: { ar: 'حفظ', en: 'Save', ru: 'Сохранить' },
   saved: { ar: 'تم الحفظ', en: 'Saved', ru: 'Сохранено' },
   myTutor: { ar: 'معلّمي', en: 'My tutor', ru: 'Мой репетитор' },
+  noTutorSet: { ar: 'لَمْ يُعَيَّنْ مُعَلِّمٌ', en: 'No tutor assigned', ru: 'Репетитор не назначен' },
   noTutorYet: {
     ar: 'سيظهر هنا معلّمك بعد أول درس بالرمز.',
     en: 'Your tutor appears here after your first lesson by code.',
@@ -451,6 +452,11 @@ const A = {
   errUnknown: { ar: 'حدث خطأ. حاول مرة أخرى.', en: 'Something went wrong. Try again.', ru: 'Что-то пошло не так. Попробуйте ещё раз.' },
   errConsent: { ar: 'يجب الموافقة على الشروط.', en: 'Please accept the terms.', ru: 'Нужно согласие с условиями.' },
   errName: { ar: 'اكتب اسمك.', en: 'Type your name.', ru: 'Укажите имя.' },
+  selfAsk: { ar: 'اُكْتُبْ لَنا', en: 'Contact us', ru: 'Написать нам' },
+  selfAskText: { ar: 'مَرْحَبًا! أُرِيدُ الِاشْتِراكَ في التَّعَلُّمِ الذّاتِيِّ في يُسْر.', en: 'Hello! I would like the self-study plan in Yusr.', ru: 'Здравствуйте! Хочу подключить самообучение в Yusr.' },
+  openWork: { ar: 'فَتْحُ الْعَمَلِ', en: 'Open the work', ru: 'Открыть работу' },
+  invLink: { ar: 'الرّابِطُ', en: 'Link', ru: 'Ссылка' },
+  invCode: { ar: 'الرَّمْزُ (يُكْتَبُ في التَّطْبِيقِ)', en: 'Code (typed in the app)', ru: 'Код (вводится в приложении)' },
   adoptTitle: { ar: 'هل تنقل التقدّم من هذا الجهاز؟', en: 'Move the progress from this device?', ru: 'Перенести прогресс с этого устройства?' },
   adoptText: {
     ar: 'على هذا الجهاز تقدّم حُفظ بدون حساب (دروس وإجابات). يمكن إضافته إلى حسابك. إن لم يكن تقدّمك فاختر «لا».',

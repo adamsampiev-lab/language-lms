@@ -309,6 +309,20 @@ export function create(): Impl {
     async sendSubmission(x) {
       await addDoc(collection(db, 'submissions'), { ...x, at: serverTimestamp(), status: 'new', comment: '', grade: '', checkedAt: null });
     },
+    async submissionsOf(studentUid) {
+      const me = auth.currentUser!.uid;
+      const admin = (await roleOf(me)) === 'admin';
+      const q = admin
+        ? query(collection(db, 'submissions'), where('studentUid', '==', studentUid))
+        : query(collection(db, 'submissions'), where('studentUid', '==', studentUid), where('tutorUid', '==', me));
+      const r = await getDocs(q);
+      return r.docs
+        .map((d) => {
+          const x = d.data();
+          return { ...(x as Submission), id: d.id, at: ms(x.at) ?? Date.now(), checkedAt: ms(x.checkedAt) } as Submission;
+        })
+        .sort((a, b) => b.at - a.at);
+    },
     async listSubmissions(asTutor) {
       const me = auth.currentUser!.uid;
       const r = await getDocs(query(collection(db, 'submissions'), where(asTutor ? 'tutorUid' : 'studentUid', '==', me)));

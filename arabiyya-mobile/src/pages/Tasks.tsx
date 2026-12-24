@@ -2,7 +2,7 @@
 // homework ticks (they sync through the account), so the tutor sees them on the Students page.
 import { useEffect, useState } from 'react';
 import { backend, useAccount, type Assignment, type Submission } from '../backend';
-import { SubItems } from './Inbox';
+import { SubItems, SubTitle } from './Inbox';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
@@ -74,7 +74,9 @@ export function Tasks() {
             {sent.map((s) => (
               <Panel key={s.id} className={`stack sub-card ${s.status}`}>
                 <div className="sub-t">
-                  <b>{s.title}</b>
+                  <b>
+                    <SubTitle s={s} />
+                  </b>
                   <small className={s.status === 'checked' ? 'ok-text' : 'muted'}>
                     {s.status === 'checked' ? `✓ ${a('checkedBy')}` : a('waitCheck')} · {fmtDate(s.at, lang)}
                   </small>

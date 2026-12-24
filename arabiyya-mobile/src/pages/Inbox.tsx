@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { backend, useAccount, type Submission } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
-import { go } from '../router';
+import { go, useRoute } from '../router';
+import { useHwItems, useLessonLabel } from '../content';
 import { Icon } from '../components/ui';
 import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
 
@@ -21,15 +22,32 @@ export function useInboxCount() {
   return n;
 }
 
+export function SubTitle({ s }: { s: Submission }) {
+  return <>{useLessonLabel(s.unit, s.lesson, s.title)}</>;
+}
+
 export function SubItems({ s }: { s: Submission }) {
+  const { t, tx } = useI18n();
+  const a = useA();
+  const hw = useHwItems(s.unit, s.lesson);
+  const text = (it: Submission['items'][number]) =>
+    it.vt !== undefined ? a('vWatch').replace('{t}', it.vt) : it.i !== undefined && hw?.[it.i] ? tx(hw[it.i]) : it.text;
+  const note = (it: Submission['items'][number]) =>
+    it.heard
+      ? it.heard.map((h, k) => `${t('dlgN')} ${k + 1}: ${h}/3`).join(', ')
+      : it.ws
+        ? `${t('wSpeed')} ${it.ws.speed ?? 0}%, ${t('wType')} ${it.ws.type ?? 0}%`
+        : it.pct !== undefined
+          ? `${it.pct}%`
+          : it.note;
   return (
     <ul className="sub-items">
       {s.items.map((it, i) => (
         <li key={i} className={it.done ? 'ok' : ''}>
-          <span className="sub-tick">{it.done ? '✓' : '○'}</span>
-          <span>
-            {it.text}
-            {it.note && <small className="muted"> · {it.note}</small>}
+          <span className="sub-tick" aria-hidden>{it.done ? '✓' : '○'}</span>
+          <span className="sub-body">
+            {text(it)}
+            {note(it) && <small className="muted"> · {note(it)}</small>}
             {it.written && <span className="sub-written" dir="auto">{it.written}</span>}
           </span>
         </li>
@@ -43,8 +61,9 @@ export function Inbox() {
   const { t, lang } = useI18n();
   const { ready, user } = useAccount();
   const [list, setList] = useState<Submission[] | null>(null);
-  const [f, setF] = useState<'new' | 'checked'>('new');
-  const [openId, setOpenId] = useState('');
+  const { query } = useRoute();
+  const [f, setF] = useState<'new' | 'checked'>(query.get('f') === 'checked' ? 'checked' : 'new');
+  const [openId, setOpenId] = useState(query.get('open') ?? '');
   const [comment, setComment] = useState('');
   const [grade, setGrade] = useState('');
   const staff = !!user && user.role !== 'student';
@@ -101,7 +120,7 @@ export function Inbox() {
                   <span className="sub-t">
                     <b>{s.studentName}</b>
                     <small className="muted">
-                      {s.title} · {fmtDate(s.at, lang)} · {done}/{s.items.length}
+                      <SubTitle s={s} /> · {fmtDate(s.at, lang)} · {done}/{s.items.length}
                     </small>
                   </span>
                   {s.status === 'checked' && <span className="ok-text">✓</span>}

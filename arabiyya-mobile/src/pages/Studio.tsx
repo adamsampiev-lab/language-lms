@@ -5,6 +5,7 @@
 //   /studio/<level>/<unit>/<lesson>   the lesson: its blocks
 // Saving is automatic (a moment after each change). Pictures are made smaller in the browser
 // (at most 100 KB) and stored separately.
+import { count } from '../plural';
 import { Videos, VideosLink } from './Videos';
 import { Files, filesTitle } from '../components/Files';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -252,7 +253,7 @@ function SaveState() {
 
 function LevelList({ user, levels }: { user: Profile; levels: CLevel[] }) {
   const s = useS();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [busy, setBusy] = useState(false);
   const create = async () => {
     setBusy(true);
@@ -291,7 +292,7 @@ function LevelList({ user, levels }: { user: Profile; levels: CLevel[] }) {
             <span className="studio-title">{lv.title}</span>
             {lv.sub && <span className="card-sub">{lv.sub}</span>}
             <span className="card-go">
-              {lv.units.length} {s('units')} <Icon name="arrow" />
+              {count(lv.units.length, 'unit', lang)} <Icon name="arrow" />
             </span>
           </Panel>
         ))}

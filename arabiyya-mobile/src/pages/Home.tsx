@@ -20,8 +20,17 @@ export function Home() {
   const prog = useProgress();
   if (!idx) return <Shell>{<Skeleton />}</Shell>;
   const last = prog.last;
-  const unit = idx.units.find((u) => u.id === (last?.unit ?? 'b1u01')) ?? idx.units[0];
-  const lesson = unit.lessons.find((l) => l.n === (last?.lesson ?? 1)) ?? unit.lessons[0];
+  // "Continue": the last lesson while it is not passed; then the first lesson not passed after it
+  // (or, when all after it are passed, the first one not passed from the start)
+  const all = idx.units.filter((u) => u.ready).flatMap((u) => u.lessons.filter((l) => l.steps > 0).map((l) => ({ u, l })));
+  const at = Math.max(0, all.findIndex((x) => x.u.id === last?.unit && x.l.n === last?.lesson));
+  const open = (k: number) => !prog.done[`${all[k].u.id}/${all[k].l.n}`];
+  let k = all.findIndex((_, i) => i >= at && open(i));
+  if (k < 0) k = all.findIndex((_, i) => open(i));
+  if (k < 0) k = at;
+  const unit = all[k]?.u ?? idx.units[0];
+  const lesson = all[k]?.l ?? unit.lessons[0];
+  const resume = last && last.unit === unit.id && last.lesson === lesson.n ? last.step : 0;
   return (
     <Shell>
       <div className="hero panel">
@@ -33,7 +42,7 @@ export function Home() {
           <h1 className="display">{t('heroTitle')}</h1>
           <p className="lead">{t('heroText')}</p>
           <div className="btn-row">
-            <button className="btn" onClick={() => go(`/lesson/${unit.id}/${lesson.n}?s=${last?.step ?? 0}`)}>
+            <button className="btn" onClick={() => go(`/lesson/${unit.id}/${lesson.n}?s=${resume}`)}>
               {t('continue')}: {t('unit')} {unit.n} · {t('lesson')} {lesson.n} · {KIND[lesson.kind][lang]}
             </button>
             <button className="btn ghost" onClick={() => go('/words')}>

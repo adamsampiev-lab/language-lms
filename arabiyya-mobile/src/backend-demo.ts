@@ -281,6 +281,13 @@ export function create(): Impl {
         .filter((x) => (asTutor ? x.tutorUid === m : x.studentUid === m))
         .sort((a, b) => b.at - a.at);
     },
+    async submissionsOf(studentUid) {
+      const m = me()!;
+      const db = read();
+      return Object.values(db.subs ?? {})
+        .filter((x) => x.studentUid === studentUid && (db.admins.includes(m) || x.tutorUid === m))
+        .sort((a, b) => b.at - a.at);
+    },
     async checkSubmission(id, comment, grade) {
       const db = read();
       const x = db.subs?.[id];

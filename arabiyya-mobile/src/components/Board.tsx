@@ -20,9 +20,33 @@ const SIZES = [3, 7, 16];
 // ---------------------------------------------------------------- open/close from anywhere
 let req: { scope: string; title: string } | null = null;
 const subs = new Set<() => void>();
+// The phone's Back button closes the board (an extra history entry while it is open), and so does
+// going to another address. An unsaved drawing stays as a draft for this visit and comes back
+// when the same board is opened again.
+let pushed = false;
+type Draft = { strokes: Stroke[]; bg: Bg; paper: Paper; savedId: string | null; dirty: boolean };
+const drafts = new Map<string, Draft>();
 export function openBoard(scope: string, title: string) {
   req = { scope, title };
+  if (!pushed) {
+    history.pushState({ ...(history.state ?? {}), yusrBoard: true }, '');
+    pushed = true;
+  }
   subs.forEach((f) => f());
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', () => {
+    if (!req) return;
+    pushed = false;
+    req = null;
+    subs.forEach((f) => f());
+  });
+  window.addEventListener('hashchange', () => {
+    pushed = false;
+    if (!req) return;
+    req = null;
+    subs.forEach((f) => f());
+  });
 }
 /** The page's own board (a lesson sets it); the top-bar button opens it, else the free board. */
 let here: { scope: string; title: string } | null = null;
@@ -35,6 +59,11 @@ export function openHereBoard(freeTitle: string) {
 function closeBoard() {
   req = null;
   subs.forEach((f) => f());
+  if (pushed && history.state?.yusrBoard) {
+    pushed = false;
+    history.back();
+  }
+  pushed = false;
 }
 const useBoardReq = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => req);
 
@@ -145,12 +174,25 @@ function Board({ scope, title }: { scope: string; title: string }) {
     setTyping(null);
   };
 
-  // open the latest board saved for this lesson, if any
+  // the unsaved drawing of this visit, else the latest board saved for this lesson, if any
   useEffect(() => {
+    const d = drafts.get(scope);
+    if (d) {
+      setStrokes(d.strokes);
+      setBg(d.bg);
+      setPaper(d.paper);
+      setSavedId(d.savedId);
+      setDirty(d.dirty);
+      return;
+    }
     const last = listBoards().filter((b) => b.scope === scope).sort((a, b) => b.at - a.at)[0];
     if (last) load(last);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scope]);
+  useEffect(() => {
+    if (strokes.length || dirty) drafts.set(scope, { strokes, bg, paper, savedId, dirty });
+    else drafts.delete(scope);
+  }, [scope, strokes, bg, paper, savedId, dirty]);
 
   useEffect(() => {
     const el = wrap.current!;

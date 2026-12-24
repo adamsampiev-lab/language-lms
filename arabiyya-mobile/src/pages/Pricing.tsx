@@ -76,6 +76,13 @@ export function Pricing() {
           <Eyebrow>{a('planSelf')}</Eyebrow>
           <div className="plan-price">{price(PRICING.selfStudyMonth, 'perMonth')}</div>
           <p className="muted">{a('planSelfText')}</p>
+          <div className="contact-row">
+            {TUTOR.telegram && (
+              <a className="btn small" href={`https://t.me/${TUTOR.telegram}?text=${encodeURIComponent(a('selfAskText'))}`} target="_blank" rel="noopener">
+                <Icon name="send" /> {a('selfAsk')}
+              </a>
+            )}
+          </div>
         </Panel>
         <Panel className="plan">
           <span className="plan-ico">

@@ -1,6 +1,7 @@
 import { cleanAnswer } from './script';
 // Loads the content index and unit files (cached in memory; the service worker caches them offline).
 import { useEffect, useState } from 'react';
+import { useI18n } from './i18n';
 import type { ContentIndex, L, Lesson, LessonMeta, UnitContent, UnitMeta } from './types';
 import { isCustomUnit, toIndex, toUnit, type CLevel } from './custom';
 
@@ -166,3 +167,17 @@ export const formKey = (ar: string) => {
   const k = cleanAnswer(ar).replace(/[ٌٍ]/g, '');
   return k.startsWith('ال') ? k.slice(2) : k;
 };
+
+/** "Level 1 · Unit 2 · Lesson 3" in the reader's language (stored titles keep the sender's language). */
+export function useLessonLabel(unit: string, lesson: number, fallback = ''): string {
+  const idx = useLoad(loadIndex, []);
+  const { t } = useI18n();
+  const u = idx?.units.find((x) => x.id === unit);
+  return u ? `${t('book')} ${u.book} · ${t('unit')} ${u.n} · ${t('lesson')} ${lesson}` : fallback;
+}
+/** The homework items of a lesson (to show a sent work in the reader's language). */
+export function useHwItems(unit: string, lesson: number): L[] | undefined {
+  const u = useLoad(() => loadUnit(unit), [unit]);
+  const hw = u?.lessons.find((l) => l.n === lesson)?.steps.find((x) => x.t === 'homework');
+  return hw && hw.t === 'homework' ? hw.items : undefined;
+}

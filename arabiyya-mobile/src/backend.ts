@@ -89,7 +89,8 @@ export interface Submission {
   unit: string;
   lesson: number;
   title: string;
-  items: { text: string; done: boolean; note?: string; written?: string }[];
+  // text and note are as the student saw them; i/heard/ws/vt/pct let every reader see them in their own language
+  items: { text: string; done: boolean; note?: string; written?: string; i?: number; heard?: number[]; ws?: { speed?: number; type?: number }; vt?: string; pct?: number }[];
   at: number;
   status: 'new' | 'checked';
   comment: string;
@@ -208,6 +209,8 @@ export interface Impl {
   setClassLive(id: string, code: string): Promise<void>;
   sendSubmission(s: Omit<Submission, 'id' | 'at' | 'status' | 'comment' | 'grade' | 'checkedAt'>): Promise<void>;
   listSubmissions(asTutor: boolean): Promise<Submission[]>;
+  /** works one student sent (admin: all of them; tutor: those sent to this tutor) */
+  submissionsOf(studentUid: string): Promise<Submission[]>;
   checkSubmission(id: string, comment: string, grade: string): Promise<void>;
   // Extra materials of a lesson (PDF, Word) that tutors upload; "lesson" = "b1u01~3"
   listFiles(lesson: string): Promise<LessonFile[]>;

@@ -3,6 +3,10 @@ import { loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
 import { go } from '../router';
+import { count } from '../plural';
+import { accessInfo, useAccount } from '../backend';
+import { PRICING } from '../config';
+import { USES_FIREBASE } from '../firebase-config';
 import { Ar, Icon } from '../components/ui';
 import { Crumbs, Eyebrow, Footer, Panel, PillToggle, Shell } from '../components/shell';
 
@@ -10,7 +14,10 @@ export function BookPage({ n }: { n: number }) {
   const { t, tx, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
   const prog = useProgress();
+  const { user } = useAccount();
   if (!idx) return <Shell>{null}</Shell>;
+  // units that need access (trial or paid): a lock, and the free unit says so
+  const paywall = USES_FIREBASE && PRICING.paywall && !accessInfo(user).has;
   const b = idx.books.find((x) => x.n === n) ?? idx.books[0];
   sessionStorage.setItem('book', String(b.n));
   const units = idx.units.filter((u) => u.book === b.n);
@@ -31,13 +38,14 @@ export function BookPage({ n }: { n: number }) {
             <Panel key={u.id} className={`unit-card ${open ? '' : 'dim'}`} onClick={() => go(`/unit/${u.id}`)}>
               <Eyebrow>
                 {t('book')} {u.book} · {t('unit')} {u.n}
+                {paywall && u.ready && (PRICING.freeUnits.includes(u.id) ? <span className="free-tag">{t('unitFree')}</span> : <span className="lock-tag" title={t('unitPaid')} aria-label={t('unitPaid')}><Icon name="lock" /></span>)}
               </Eyebrow>
               <Ar className="card-ar">{u.title.ar ?? ''}</Ar>
               {lang !== 'ar' && <span className="card-sub">{tx(u.title)}</span>}
               <span className="card-go">
                 {u.ready ? (
                   <>
-                    {nLessons(u.lessons.length, lang)}
+                    {count(u.lessons.length, 'lesson', lang)}
                     {done > 0 && ` · ${done}/${u.lessons.length} ${t('doneShort').toLowerCase()}`} <Icon name="arrow" />
                   </>
                 ) : u.pages ? (
@@ -57,12 +65,3 @@ export function BookPage({ n }: { n: number }) {
   );
 }
 
-function nLessons(n: number, lang: string) {
-  if (lang === 'ru') {
-    const a = n % 10, b = n % 100;
-    const w = a === 1 && b !== 11 ? 'урок' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'урока' : 'уроков';
-    return `${n} ${w}`;
-  }
-  if (lang === 'ar') return `${n} الدروس`;
-  return `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
-}

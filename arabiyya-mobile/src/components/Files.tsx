@@ -123,7 +123,7 @@ export function Files({ unit, lesson, manage }: { unit: string; lesson: number; 
   return (
     <div className="files stack">
       {files === null ? (
-        <div className="loading" />
+        <div className="file-skel" aria-busy="true" />
       ) : files.length === 0 ? (
         <p className="muted">{can ? t('emptyStaff') : t('empty')}</p>
       ) : (
