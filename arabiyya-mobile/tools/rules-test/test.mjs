@@ -67,7 +67,8 @@ await no('tutor creates level for other', setDoc(doc(tut, 'clevels/LV3'), { ...L
 await no('student reads draft', getDoc(doc(st, 'clevels/LV1')));
 await ok('admin edits tutor level', setDoc(doc(adm, 'clevels/LV1'), { ...LV, published: true }));
 await ok('student reads published', getDoc(doc(st, 'clevels/LV1')));
-await ok('student lists published', getDocs(query(collection(st, 'clevels'), where('published', '==', true))));
+await ok('student lists own tutor published', getDocs(query(collection(st, 'clevels'), where('published', '==', true), where('ownerUid', '==', 'TUT'))));
+await no('student lists all published', getDocs(query(collection(st, 'clevels'), where('published', '==', true))));
 await no('student lists all levels', getDocs(collection(st, 'clevels')));
 await no('student edits level', setDoc(doc(st, 'clevels/LV1'), { ...LV, ownerUid: 'TUT', title: 'x' }));
 await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), 'tutors/TU2'), { since: 1 }); });

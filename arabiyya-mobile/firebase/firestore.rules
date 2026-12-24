@@ -130,14 +130,19 @@ service cloud.firestore {
 
     match /clevels/{id} {
       // published tutor levels are paid content: a student needs the trial or paid access (owner, 2026-12-24)
-      allow get, list: if isTutor() || (signedIn() && resource.data.published == true && hasAccess());
+      // a student sees only the admin's levels (common) and own tutor's (owner, 2026-12-24)
+      allow get, list: if isTutor() || (signedIn() && resource.data.published == true && hasAccess()
+        && (resource.data.get('common', false) == true
+          || resource.data.ownerUid == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '')));
       allow create: if isTutor() && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['ownerUid', 'ownerName', 'title', 'sub', 'published', 'order', 'data', 'updatedAt'])
-        && request.resource.data.data is string && request.resource.data.published is bool;
+        && request.resource.data.keys().hasOnly(['ownerUid', 'ownerName', 'title', 'sub', 'published', 'common', 'order', 'data', 'updatedAt'])
+        && request.resource.data.data is string && request.resource.data.published is bool
+        && (request.resource.data.get('common', false) == false || isAdmin());
       allow update: if isTutor() && (resource.data.ownerUid == request.auth.uid || isAdmin())
         && request.resource.data.ownerUid == resource.data.ownerUid
-        && request.resource.data.keys().hasOnly(['ownerUid', 'ownerName', 'title', 'sub', 'published', 'order', 'data', 'updatedAt'])
-        && request.resource.data.data is string && request.resource.data.published is bool;
+        && request.resource.data.keys().hasOnly(['ownerUid', 'ownerName', 'title', 'sub', 'published', 'common', 'order', 'data', 'updatedAt'])
+        && request.resource.data.data is string && request.resource.data.published is bool
+        && (request.resource.data.get('common', false) == false || isAdmin());
       allow delete: if isTutor() && (resource.data.ownerUid == request.auth.uid || isAdmin());
     }
 

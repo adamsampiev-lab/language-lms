@@ -403,10 +403,19 @@ export function create(): Impl {
         last: d.last ?? undefined,
       } as Partial<Progress>;
     },
-    async listLevels(all) {
-      const q = all ? collection(db, 'clevels') : query(collection(db, 'clevels'), where('published', '==', true));
-      const r = await getDocs(q);
-      return r.docs.map((d) => {
+    async listLevels(p) {
+      if (!p) return [];
+      const col = collection(db, 'clevels');
+      const pub = where('published', '==', true);
+      const docs =
+        p.role !== 'student'
+          ? (await getDocs(col)).docs
+          : [
+              ...(await getDocs(query(col, pub, where('common', '==', true))).then((r) => r.docs, () => [])),
+              ...(p.tutorUid ? await getDocs(query(col, pub, where('ownerUid', '==', p.tutorUid))).then((r) => r.docs, () => []) : []),
+            ];
+      const seen = new Set<string>();
+      return docs.filter((d) => !seen.has(d.id) && !!seen.add(d.id)).map((d) => {
         const x = d.data();
         let units = [];
         try {
@@ -414,11 +423,11 @@ export function create(): Impl {
         } catch {
           /* broken level: show it empty */
         }
-        return { id: d.id, ownerUid: String(x.ownerUid ?? ''), ownerName: String(x.ownerName ?? ''), title: String(x.title ?? ''), sub: String(x.sub ?? ''), published: !!x.published, order: Number(x.order ?? 0), units } as CLevel;
-      });
+        return { id: d.id, ownerUid: String(x.ownerUid ?? ''), ownerName: String(x.ownerName ?? ''), title: String(x.title ?? ''), sub: String(x.sub ?? ''), published: !!x.published, common: !!x.common, order: Number(x.order ?? 0), units } as CLevel;
+      }).filter((l) => p.role !== 'tutor' || l.ownerUid === p.uid || (l.common && l.published));
     },
     async saveLevel(lv) {
-      const body = { ownerUid: lv.ownerUid, ownerName: lv.ownerName, title: lv.title, sub: lv.sub, published: lv.published, order: lv.order, data: JSON.stringify(lv.units), updatedAt: serverTimestamp() };
+      const body = { ownerUid: lv.ownerUid, ownerName: lv.ownerName, title: lv.title, sub: lv.sub, published: lv.published, common: !!lv.common, order: lv.order, data: JSON.stringify(lv.units), updatedAt: serverTimestamp() };
       if (lv.id) {
         await setDoc(doc(db, 'clevels', lv.id), body);
         return lv.id;

@@ -23,6 +23,7 @@ export interface CLevel {
   title: string;
   sub: string; // short description
   published: boolean;
+  common?: boolean; // made by the admin: every student with access sees it; others only their own tutor's
   order: number; // ms when created: older levels first
   units: CUnit[];
 }

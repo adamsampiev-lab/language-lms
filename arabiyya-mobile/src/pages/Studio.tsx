@@ -139,6 +139,7 @@ interface St {
   status: '' | 'saving' | 'saved' | 'err';
 }
 let st: St = { levels: null, status: '' };
+let me: Profile | null = null;
 const subs = new Set<() => void>();
 const setSt = (x: Partial<St>) => {
   st = { ...st, ...x };
@@ -157,6 +158,7 @@ async function saveNow(id: string) {
   if (!lv) return;
   setSt({ status: 'saving' });
   try {
+    if (me?.role === 'admin' && lv.ownerUid === me.uid) lv.common = true; // the admin's levels are for everyone
     await (await backend()).saveLevel(lv);
     refreshCustom();
     setSt({ status: timers.size ? 'saving' : 'saved' });
@@ -182,9 +184,11 @@ function edit(id: string, f: (lv: CLevel) => void) {
     setTimeout(() => saveNow(id), 900),
   );
 }
-async function loadLevels() {
+async function loadLevels(u: Profile) {
+  me = u;
   try {
-    setSt({ levels: await (await backend()).listLevels(true) });
+    // a tutor edits only own levels; the admin sees and edits all
+    setSt({ levels: (await (await backend()).listLevels(u)).filter((l) => canEdit(u, l)) });
   } catch {
     setSt({ levels: [], status: 'err' });
   }
@@ -204,7 +208,7 @@ export function Studio({ parts }: { parts: string[] }) {
   const { ready, user } = useAccount();
   const { levels } = useSt();
   useEffect(() => {
-    if (user && user.role !== 'student') loadLevels();
+    if (user && user.role !== 'student') loadLevels(user);
   }, [user?.uid, user?.role]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => void flush(), [parts.join('/')]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -258,7 +262,7 @@ function LevelList({ user, levels }: { user: Profile; levels: CLevel[] }) {
   const create = async () => {
     setBusy(true);
     try {
-      const lv: CLevel = { id: '', ownerUid: user.uid, ownerName: user.name, title: s('newLevel'), sub: '', published: false, order: Date.now(), units: [] };
+      const lv: CLevel = { id: '', ownerUid: user.uid, ownerName: user.name, title: s('newLevel'), sub: '', published: false, common: user.role === 'admin', order: Date.now(), units: [] };
       const id = await (await backend()).saveLevel(lv);
       setSt({ levels: [...(st.levels ?? []), { ...lv, id }] });
       refreshCustom();

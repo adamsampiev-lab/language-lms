@@ -81,13 +81,20 @@ await ok('anonymous opens a file of the free unit', getDoc(doc(ANON, 'mfiles/F0/
 await no('anonymous reads file content', getDoc(doc(ANON, 'mfiles/F1/parts/0')));
 await env.withSecurityRulesDisabled(async (c) => setDoc(doc(c.firestore(), 'clevels/PL'), { ownerUid: 'T1', ownerName: 'T1', title: 'L', sub: '', published: true, order: 1, data: '[]', updatedAt: NOW }));
 await no('student without access (trial over) reads paid lesson file', getDoc(doc(as('S4').firestore(), 'mfiles/F1/parts/0')));
-await no('student without access lists tutor levels', getDocs(query(collection(as('S4').firestore(), 'clevels'), where('published', '==', true))));
+await env.withSecurityRulesDisabled(async (c) => setDoc(doc(c.firestore(), 'clevels/CL'), { ownerUid: 'ADM', ownerName: 'A', title: 'C', sub: '', published: true, common: true, order: 2, data: '[]', updatedAt: NOW }));
+await no('student without access lists common levels', getDocs(query(collection(as('S4').firestore(), 'clevels'), where('published', '==', true), where('common', '==', true))));
 await no('student without access opens a tutor level', getDoc(doc(as('S4').firestore(), 'clevels/PL')));
-await ok('student in the trial lists tutor levels', getDocs(query(collection(S1, 'clevels'), where('published', '==', true))));
+await ok('student in the trial lists own tutor levels', getDocs(query(collection(S1, 'clevels'), where('published', '==', true), where('ownerUid', '==', 'T1'))));
+await ok('student in the trial lists common levels', getDocs(query(collection(S1, 'clevels'), where('published', '==', true), where('common', '==', true))));
+await no('student lists another tutor levels', getDocs(query(collection(as('S2').firestore(), 'clevels'), where('published', '==', true), where('ownerUid', '==', 'T1'))));
+await no('student opens another tutor level', getDoc(doc(as('S2').firestore(), 'clevels/PL')));
+await no('tutor marks own level common', setDoc(doc(T1, 'clevels/PL'), { ownerUid: 'T1', ownerName: 'T1', title: 'L', sub: '', published: true, common: true, order: 1, data: '[]', updatedAt: NOW }));
+await ok('admin marks own level common', setDoc(doc(ADM, 'clevels/CL2'), { ownerUid: 'ADM', ownerName: 'A', title: 'C', sub: '', published: true, common: true, order: 3, data: '[]', updatedAt: NOW }));
 await ok('student in the trial reads paid lesson file', getDoc(doc(S1, 'mfiles/F1/parts/0')));
 await env.withSecurityRulesDisabled(async (c) => updateDoc(doc(c.firestore(), 'users/S4'), { accessUntil: Timestamp.fromMillis(Date.now() + 864e5) }));
 await ok('student with paid access reads paid lesson file', getDoc(doc(as('S4').firestore(), 'mfiles/F1/parts/0')));
-await ok('student with paid access opens a tutor level', getDoc(doc(as('S4').firestore(), 'clevels/PL')));
+await no('student with access but no tutor opens a tutor level', getDoc(doc(as('S4').firestore(), 'clevels/PL')));
+await ok('student with paid access opens a common level', getDoc(doc(as('S4').firestore(), 'clevels/CL')));
 let anonVideo = 'blocked';
 try { await getBytes(ref(env.unauthenticatedContext().storage(), 'videos/T1/v.mp4')); anonVideo = 'ALLOWED'; } catch {}
 R.push((anonVideo === 'blocked' ? 'OK   ' : 'FAIL ') + 'anonymous downloads a tutor video file' + (anonVideo === 'blocked' ? '' : ' — ALLOWED (hole)'));

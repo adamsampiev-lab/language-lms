@@ -19,7 +19,7 @@ export const loadCustom = () =>
   (customP ??= import('./backend').then(async ({ accountReady, backend }) => {
     const u = await accountReady();
     try {
-      return await (await backend()).listLevels(!!u && u.role !== 'student');
+      return await (await backend()).listLevels(u);
     } catch {
       return [];
     }

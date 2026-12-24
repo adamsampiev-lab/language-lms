@@ -351,8 +351,12 @@ export function create(): Impl {
       const uid = me();
       return uid ? (read().progress[uid] ?? null) : null;
     },
-    async listLevels(all) {
-      return Object.values(read().levels).filter((l) => all || l.published);
+    async listLevels(p) {
+      if (!p) return [];
+      return Object.values(read().levels).filter((l) =>
+        p.role === 'admin' ? true
+        : p.role === 'tutor' ? l.ownerUid === p.uid || (!!l.common && l.published)
+        : l.published && (!!l.common || l.ownerUid === p.tutorUid));
     },
     async saveLevel(lv) {
       const db = read();

@@ -168,7 +168,8 @@ export interface Impl {
   loadProgress(): Promise<Partial<Progress> | null>; // the signed-in user's progress on the server
   saveProgress(p: Progress): Promise<void>;
   // Tutor area: levels made by tutors (students get published ones only) and their pictures
-  listLevels(all: boolean): Promise<CLevel[]>;
+  /** Tutor-made levels this person may see: admin all; tutor own + the admin's published; student (with access) the admin's and own tutor's published. */
+  listLevels(p: Profile | null): Promise<CLevel[]>;
   saveLevel(lv: CLevel): Promise<string>; // returns the id (new level: lv.id === '')
   deleteLevel(id: string): Promise<void>;
   // Admin's corrections to the ready-made course: the whole edited lessons list of one unit (null = none)
