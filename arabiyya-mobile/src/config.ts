@@ -25,7 +25,7 @@ export const TUTOR = {
  *  e.g. '1 000 ₽', '20 USD'. Empty = "price on request". Payment is a manual transfer: the student
  *  taps "I've paid", a tutor or the admin sees it on the Users page and switches access on. */
 export const PRICING = {
-  selfStudyMonth: '', // self-study, per month
+  selfStudyMonth: '450 ₽', // self-study, per month
   liveHour: '', // lesson with a tutor, per hour
   trialDays: 7, // free days after sign-up
   freeUnits: ['b1u01'], // always open, even without an account
