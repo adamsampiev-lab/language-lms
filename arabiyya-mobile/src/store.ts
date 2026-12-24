@@ -21,6 +21,7 @@ export interface Progress {
   listen?: Record<string, number>; // "b1u01/3#0" -> times dialogue 0 of the lesson was played to the end
   words?: Record<string, { speed?: number; type?: number }>; // "b1u01/3" -> best % in the speed game / typing
   texts?: Record<string, string>; // "b1u01/3#2" -> what the student wrote for homework item 2
+  solved?: Record<string, string[]>; // "b1u01/3" -> exercises solved in the lesson ("s4" = step 4 of the lesson, "d1" = dialogue 1 read without a recording)
 }
 interface State {
   settings: Settings;
@@ -140,7 +141,7 @@ export function switchOwner(who: string) {
 /** The guest's progress on this device (to offer moving it into an account). */
 export const guestProgress = () => (owner === GUEST ? state.progress : readBucket(GUEST));
 export const hasAny = (p: Partial<Progress>) =>
-  ['done', 'steps', 'hw', 'texts', 'listen', 'words'].some((k) => Object.keys((p as Record<string, object>)[k] ?? {}).length > 0);
+  ['done', 'steps', 'hw', 'texts', 'listen', 'words', 'solved'].some((k) => Object.keys((p as Record<string, object>)[k] ?? {}).length > 0);
 /** Move the guest's data of this device into the account now on the screen, then clear the guest. */
 export function adoptGuest() {
   if (owner === GUEST) return;
@@ -221,6 +222,13 @@ export function wordScore(key: string, mode: 'speed' | 'type', pct: number) {
   if ((cur[mode] ?? -1) >= pct) return;
   set({ ...state, progress: { ...p, words: { ...p.words, [key]: { ...cur, [mode]: pct } } } });
 }
+/** An exercise of a lesson was solved (a viewed step and a solved one are not the same). */
+export function markSolved(where: string, key: string) {
+  const p = state.progress;
+  const cur = p.solved?.[where] ?? [];
+  if (cur.includes(key)) return;
+  set({ ...state, progress: { ...p, solved: { ...p.solved, [where]: [...cur, key] } } });
+}
 export function setText(key: string, text: string) {
   const p = state.progress;
   set({ ...state, progress: { ...p, texts: { ...p.texts, [key]: text } } });
@@ -242,7 +250,9 @@ export function mergeProgress(a: Progress, b: Partial<Progress>): Progress {
   for (const w of Object.values(words)) for (const m of ['speed', 'type'] as const) if (w[m] === undefined) delete w[m];
   const texts = { ...b.texts, ...a.texts };
   for (const [k, v] of Object.entries(b.texts ?? {})) if (!texts[k]) texts[k] = v;
-  return { done: { ...a.done, ...b.done }, steps, hw, last, listen, words, texts };
+  const solved = { ...a.solved };
+  for (const [k, v] of Object.entries(b.solved ?? {})) solved[k] = [...new Set([...(solved[k] ?? []), ...v])];
+  return { done: { ...a.done, ...b.done }, steps, hw, last, listen, words, texts, solved };
 }
 export function replaceProgress(p: Progress) {
   set({ ...state, progress: p });

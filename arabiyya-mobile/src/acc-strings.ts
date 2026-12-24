@@ -86,12 +86,6 @@ const A = {
   joined: { ar: 'سجّل في', en: 'Joined', ru: 'Регистрация' },
   nobody: { ar: 'لا أحد هنا بعد.', en: 'Nobody here yet.', ru: 'Пока никого.' },
   onlyStaff: { ar: 'هذه الصفحة للمعلّمين والمدير.', en: 'This page is for tutors and the admin.', ru: 'Эта страница для репетиторов и администратора.' },
-  ownerTitle: { ar: 'لمالك التطبيق', en: 'For the app owner', ru: 'Для владельца приложения' },
-  ownerText: {
-    ar: 'لتصبح مديرًا، شغّل هذا السطر في Cloud Shell لمشروعك على Firebase، ثم أعد فتح التطبيق:',
-    en: 'To become the admin, run this line in Cloud Shell for your Firebase project, then reopen the app:',
-    ru: 'Чтобы стать администратором, выполните эту строку в Cloud Shell вашего проекта Firebase и откройте приложение заново:',
-  },
   demoNote: {
     ar: 'وضع تجريبي: الحسابات محفوظة في هذا المتصفح فقط. أول حساب يصبح المدير.',
     en: 'Demo mode: accounts live in this browser only. The first account becomes the admin.',

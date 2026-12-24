@@ -384,6 +384,7 @@ export function create(): Impl {
         listen: dec<number>(d.listen),
         words: dec<{ speed?: number; type?: number }>(d.words),
         texts: dec<string>(d.texts),
+        solved: dec<string[]>(d.solved),
         last: d.last ?? undefined,
       } as Partial<Progress>;
     },
@@ -495,6 +496,7 @@ export function create(): Impl {
         listen: enc(p.listen ?? {}),
         words: enc(p.words ?? {}),
         texts: enc(p.texts ?? {}),
+        solved: enc(p.solved ?? {}),
         last: p.last ? { unit: p.last.unit, lesson: p.last.lesson, step: p.last.step, at: p.last.at ?? 0 } : null,
         updatedAt: serverTimestamp(),
       });

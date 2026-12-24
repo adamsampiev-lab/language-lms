@@ -1277,3 +1277,12 @@ body.no-scroll { overflow: hidden; }
 .sheet.adopt p { margin: 0 0 16px; line-height: 1.5; }
 .sheet.adopt .row-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 .sheet.adopt .row-btns .btn { flex: 1 1 140px; }
+
+/* lesson steps: viewed but not done yet (exercise not solved, dialogue not heard, homework not finished) */
+.sc-n.seen { background: transparent; border: 2px dashed var(--accent); color: var(--accent); }
+.finish.left-todo { text-align: start; }
+.finish.left-todo h2 { margin: 0 0 6px; }
+.todo-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+.todo-list .btn { justify-content: flex-start; gap: 10px; text-align: start; flex-wrap: wrap; }
+.todo-list .sc-n { width: 26px; height: 26px; font-size: 13px; }
+.todo-why { margin-inline-start: auto; font-weight: 500; font-size: 13px; color: var(--muted); }

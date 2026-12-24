@@ -82,7 +82,7 @@ service cloud.firestore {
       allow get: if isSelf(uid) || isAdmin() || ownStudent(uid);
       allow list: if isAdmin();
       allow write: if isSelf(uid)
-        && request.resource.data.keys().hasOnly(['done', 'steps', 'hw', 'last', 'updatedAt', 'listen', 'words', 'texts'])
+        && request.resource.data.keys().hasOnly(['done', 'steps', 'hw', 'last', 'updatedAt', 'listen', 'words', 'texts', 'solved'])
         && request.resource.data.done is map && request.resource.data.steps is map && request.resource.data.hw is map;
     }
 

@@ -1,9 +1,9 @@
 // One renderer per step type. Every step is usable alone (self-study) and on a shared screen (live class).
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ChoiceItem, HwDo, L, Step } from '../types';
 import { Ar, Icon, Pic, Play } from '../components/ui';
 import { useI18n } from '../i18n';
-import { countListen, setHw, setText, useProgress, useSettings } from '../store';
+import { countListen, setHw, setText, useProgress, useSettings, type Progress } from '../store';
 import { WriteSheet } from '../components/WriteSheet';
 import { backend, DEFAULT_CARD, hasContacts, tutorCard, useAccount, type TutorCard } from '../backend';
 import { useA } from '../acc-strings';
@@ -19,6 +19,53 @@ import { WordModes } from '../pages/Words';
 import { say, useSynced, useSyncedEvent } from '../livesync';
 
 type P<T extends Step['t']> = { step: Extract<Step, { t: T }>; unit: string };
+
+/** The lesson page tells the step on the screen how to report "solved" (not only viewed). */
+export const SolveCtx = createContext<((part?: string) => void) | null>(null);
+/** Report once when the exercise is solved. */
+function useSolvedWhen(done: boolean) {
+  const solve = useContext(SolveCtx);
+  useEffect(() => {
+    if (done) solve?.();
+  }, [done, solve]);
+}
+
+/** Exercises: the step counts only when solved. Other steps count once viewed. */
+const EXERCISE = new Set<Step['t']>(['choice', 'match', 'order', 'pick']);
+export type StepState = 'done' | 'seen' | 'todo';
+/** What each step of a lesson stands at, and whether the lesson can count as passed:
+ *  exercises solved, every dialogue heard to the end (or read, when it has no recording),
+ *  every homework item done, other steps viewed. */
+export function stepStates(
+  view: Step[],
+  src: Step[],
+  where: string,
+  p: Progress,
+  watched: Record<string, number>,
+): { states: StepState[]; complete: boolean } {
+  const seen = p.steps[where] ?? -1;
+  const solved = p.solved?.[where] ?? [];
+  const legacy = !!p.done[where]; // passed before this check existed: stays passed
+  const heard = (k: number) => (p.listen?.[`${where}#${k}`] ?? 0) > 0 || solved.includes(`d${k}`);
+  let dlg = 0;
+  const states = view.map((s, i): StepState => {
+    const visited = i <= seen;
+    if (legacy) return 'done';
+    let ok: boolean;
+    if (EXERCISE.has(s.t)) ok = solved.includes(`s${src.indexOf(s)}`);
+    else if (s.t === 'dialogue') ok = heard(dlg++);
+    else if (s.t === 'dialogues') ok = s.items.map(() => heard(dlg++)).every(Boolean);
+    else if (s.t === 'homework') {
+      const items = s.items.map((it, k) => ({ k, kind: hwKind(it) })).filter((x) => x.kind !== 'voice');
+      const ticks = p.hw[where] ?? [];
+      const vids = view.filter((x): x is Extract<Step, { t: 'video' }> => x.t === 'video');
+      ok = items.every((x) => ticks.includes(x.k)) && vids.every((v) => (watched[v.vid.id] ?? 0) >= WATCHED_OK);
+    } else ok = visited;
+    return ok ? 'done' : visited ? 'seen' : 'todo';
+  });
+  const required = (s: Step) => !['files', 'video'].includes(s.t);
+  return { states, complete: legacy || view.every((s, i) => !required(s) || states[i] === 'done') };
+}
 
 /** Stable shuffle (same order every time for the same content). */
 function shuffled<T>(xs: T[], seed: string): T[] {
@@ -73,6 +120,10 @@ function Dialogue({ step, unit, hk }: P<'dialogue'> & { hk?: string }) {
     if (hk && i === step.lines.length && !stop.current && run === dlgRun) countListen(hk);
   }
   const heard = useProgress().listen?.[hk ?? ''] ?? 0;
+  const solve = useContext(SolveCtx);
+  useEffect(() => {
+    if (src === 'none' && hk) solve?.(`d${hk.slice(hk.lastIndexOf('#') + 1)}`);
+  }, [src, hk, solve]);
   return (
     <div className="dialogue">
       <Pic unit={unit} img={step.img} className="hero" />
@@ -116,11 +167,14 @@ function Vocab({ step, unit, lesson }: P<'vocab'> & { lesson: number }) {
 }
 
 // ---------------- Multiple choice (text, pictures or audio prompt) ----------------
-function ChoiceOne({ item, unit, n }: { item: ChoiceItem; unit: string; n: number }) {
+function ChoiceOne({ item, unit, n, onSolved }: { item: ChoiceItem; unit: string; n: number; onSolved: (n: number) => void }) {
   const { t } = useI18n();
   const [picked, setPicked] = useSynced<number | null>(`ch${n}`, null);
   const [reveal, setReveal] = useSynced(`chr${n}`, false);
   const solved = picked === item.a;
+  useEffect(() => {
+    if (solved) onSolved(n);
+  }, [solved, n, onSolved]);
   const audio = item.say ?? (item.hideText ? item.q : undefined);
   const imgs = item.opts.some((o) => o.img);
   return (
@@ -158,6 +212,9 @@ function ChoiceOne({ item, unit, n }: { item: ChoiceItem; unit: string; n: numbe
   );
 }
 function Choice({ step, unit }: P<'choice'>) {
+  const [ok, setOk] = useState<number[]>([]);
+  const onSolved = useMemo(() => (n: number) => setOk((o) => (o.includes(n) ? o : [...o, n])), []);
+  useSolvedWhen(ok.length >= step.items.length);
   return (
     <div className="stack">
       {step.img && <Pic unit={unit} img={step.img} className="q-pic" />}
@@ -168,7 +225,7 @@ function Choice({ step, unit }: P<'choice'>) {
         </div>
       )}
       {step.items.map((it, i) => (
-        <ChoiceOne key={i} item={it} unit={unit} n={i + 1} />
+        <ChoiceOne key={i} item={it} unit={unit} n={i + 1} onSolved={onSolved} />
       ))}
     </div>
   );
@@ -183,6 +240,7 @@ function Match({ step, unit }: P<'match'>) {
   const [sel, setSel] = useSynced<number | null>('msel', null);
   const [done, setDone] = useState<number[]>([]);
   const [bad, setBad] = useState<number | null>(null);
+  useSolvedWhen(done.length === step.pairs.length);
   // a right-side tap runs on every screen of a live lesson (with the left pick it was made with)
   const fireRight = useSyncedEvent<[number | null, number]>('mpick', ([s0, i]) => pickRight(s0, i));
   function pickRight(sel: number | null, i: number) {
@@ -244,6 +302,7 @@ function Order({ step, unit }: P<'order'>) {
   const pool = useMemo(() => step.start ?? shuffled(step.items, step.items.join()), [step]);
   const [got, setGot] = useState<number[]>([]);
   const [bad, setBad] = useState<number | null>(null);
+  useSolvedWhen(got.length === step.items.length);
   const fireTap = useSyncedEvent<number>('otap', (i) => tap(i));
   function tap(i: number) {
     if (got.includes(i)) return;
@@ -546,11 +605,12 @@ function Trace({ step }: P<'trace'>) {
 function Pick({ step }: P<'pick'>) {
   const { t } = useI18n();
   const [picked, setPicked] = useSynced<Record<number, number[]>>('pick', {});
+  useSolvedWhen(step.items.every((g, i) => g.a.every((a) => (picked[i] ?? []).includes(a)) && (picked[i] ?? []).every((j) => g.a.includes(j))));
   return (
     <div className="stack">
       {step.items.map((g, i) => {
         const mine = picked[i] ?? [];
-        const ok = g.a.every((a) => mine.includes(a));
+        const ok = g.a.every((a) => mine.includes(a)) && mine.every((j) => g.a.includes(j));
         return (
           <div key={i} className={`pick ${ok ? 'solved' : ''}`}>
             <span className="num">{i + 1}</span>
@@ -578,7 +638,7 @@ function Pick({ step }: P<'pick'>) {
         );
       })}
       {Object.keys(picked).length === step.items.length &&
-        step.items.every((g, i) => g.a.every((a) => (picked[i] ?? []).includes(a))) && (
+        step.items.every((g, i) => g.a.every((a) => (picked[i] ?? []).includes(a)) && (picked[i] ?? []).every((j) => g.a.includes(j))) && (
           <div className="feedback ok">{t('done')}</div>
         )}
     </div>

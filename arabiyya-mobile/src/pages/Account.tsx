@@ -7,7 +7,7 @@ import { accessInfo, backend, cleanCard, errKey, hasContacts, normCode, tutorCar
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go } from '../router';
-import { USES_FIREBASE, FIREBASE } from '../firebase-config';
+import { USES_FIREBASE } from '../firebase-config';
 import { Icon } from '../components/ui';
 import { Crumbs, Eyebrow, Panel, PillToggle, Shell } from '../components/shell';
 import { Stepper } from '../components/Stepper';
@@ -467,10 +467,6 @@ function ProfileView({ p }: { p: Profile }) {
   const { lang } = useI18n();
   const acc = accessInfo(p);
   const staff = p.role !== 'student';
-  const cmd =
-    `curl -s -X PATCH -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: ${FIREBASE.projectId}" ` +
-    `-H "Content-Type: application/json" -d '{"fields":{"since":{"stringValue":"owner"}}}' ` +
-    `"https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents/admins/${p.uid}"`;
   return (
     <>
       <Panel className="profile-card reveal">
@@ -545,18 +541,6 @@ function ProfileView({ p }: { p: Profile }) {
       <button className="btn ghost wide" onClick={async () => (await flushBeforeSignOut(), (await backend()).signOut())}>
         {a('signOut')}
       </button>
-      {USES_FIREBASE && p.role !== 'admin' && (
-        <details className="owner-box">
-          <summary>{a('ownerTitle')}</summary>
-          <p className="muted small">{a('ownerText')}</p>
-          <pre className="cmd" dir="ltr">
-            {cmd}
-          </pre>
-          <button className="btn small ghost" onClick={() => navigator.clipboard?.writeText(cmd)}>
-            <Icon name="copy" /> Copy
-          </button>
-        </details>
-      )}
     </>
   );
 }

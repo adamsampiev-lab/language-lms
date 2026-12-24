@@ -1,17 +1,17 @@
 // A lesson, in the Çay & Türkçe layout: breadcrumbs, title and tags, a strip of
 // numbered step chips, the current step in a white panel, then "Mark done",
 // "← Back" and "Next →" under it. Swipe left/right also moves between steps.
-import { useLessonVideos } from '../video';
+import { useLessonVideos, useWatched } from '../video';
 import type { LessonVideo } from '../backend';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { loadIndex, loadUnit, useLoad } from '../content';
 import { useI18n } from '../i18n';
-import { markDone, markStep, useProgress, useSettings } from '../store';
+import { markDone, markSolved, markStep, useProgress, useSettings } from '../store';
 import { go } from '../router';
 import { Ar, Icon, KIND_ICON } from '../components/ui';
 import { Crumbs, Eyebrow, InstructionBox, Panel, Shell, Tag } from '../components/shell';
 import { openBoard, setBoardHere } from '../components/Board';
-import { StepView } from '../steps/Steps';
+import { SolveCtx, StepView, stepStates } from '../steps/Steps';
 import { stopAudio } from '../audio';
 import { KIND, STEP } from '../strings';
 import type { Step } from '../types';
@@ -80,14 +80,24 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
   const steps = lesson ? viewSteps(lesson.steps, (files?.length ?? 0) > 0 || (!!me && me.role !== 'student'), videos ?? []) : [];
   const total = steps.length;
   const finished = step >= total && total > 0;
+  const where = `${unit}/${n}`;
+  const watched = useWatched();
+  const { states, complete } = lesson ? stepStates(steps, lesson.steps, where, prog, watched) : { states: [], complete: false };
+  const cur0 = steps[Math.min(step, total - 1)];
+  const srcIdx = lesson && cur0 ? lesson.steps.indexOf(cur0) : -1;
+  const solve = useCallback((part?: string) => markSolved(where, part ?? `s${srcIdx}`), [where, srcIdx]);
 
   useEffect(() => {
     if (!lesson) return;
     if (step < total) markStep(unit, n, step);
-    else markDone(unit, n);
     strip.current?.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     return stopAudio;
   }, [unit, n, step, lesson, total]);
+  // "Lesson passed" only once every required step is done and the student reached the end
+  const reachedEnd = finished || (prog.steps[where] ?? -1) >= total - 1;
+  useEffect(() => {
+    if (lesson && complete && reachedEnd && !prog.done[where]) markDone(unit, n);
+  }, [lesson, complete, reachedEnd, prog.done, where, unit, n]);
 
   if (!content || !idx) return <Shell>{null}</Shell>;
   if (!lesson) return <RedirectPages unit={unit} n={n} />;
@@ -104,7 +114,6 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
     vocabStep: steps.findIndex((x) => x.t === 'vocab'),
     videoStep: Object.fromEntries(steps.flatMap((x, i) => (x.t === 'video' ? [[x.vid.id, i]] : []))) as Record<string, number>,
   };
-  const seen = prog.steps[`${unit}/${n}`] ?? 0;
   const lessonDone = !!prog.done[`${unit}/${n}`];
 
   const boardScope = `${unit}/${n}`;
@@ -157,10 +166,11 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
       <div className="lesson-strip" ref={strip}>
         {steps.map((s, i) => {
           const on = i === step;
-          const ok = !on && (lessonDone || i < seen);
+          const st = states[i];
+          const ok = !on && st === 'done';
           return (
-            <button key={i} className={`sc ${on ? 'on' : ''}`} onClick={() => to(i)}>
-              <span className={`sc-n ${on ? 'cur' : ok ? 'ok' : ''}`}>{ok ? <Icon name="check" /> : i + 1}</span>
+            <button key={i} className={`sc ${on ? 'on' : ''}`} onClick={() => to(i)} title={st === 'seen' ? t('stepSeen') : st === 'done' ? t('stepDone') : undefined}>
+              <span className={`sc-n ${on ? 'cur' : ok ? 'ok' : st === 'seen' ? 'seen' : ''}`}>{ok ? <Icon name="check" /> : i + 1}</span>
               <span className="sc-l">{STEP[s.t]?.[lang] ?? s.t}</span>
             </button>
           );
@@ -168,7 +178,24 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
       </div>
 
       <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        {finished ? (
+        {finished && !complete ? (
+          <Panel className="finish left-todo">
+            <h2 className="display">{t('lessonLeft')}</h2>
+            <p className="muted">{t('lessonLeftHint')}</p>
+            <ul className="todo-list">
+              {steps.map((s, i) =>
+                states[i] === 'done' || s.t === 'files' || s.t === 'video' ? null : (
+                  <li key={i}>
+                    <button className="btn ghost block" onClick={() => to(i)}>
+                      <span className="sc-n">{i + 1}</span> {STEP[s.t]?.[lang] ?? s.t}
+                      <span className="todo-why">{t(s.t === 'homework' ? 'leftHw' : s.t === 'dialogue' || s.t === 'dialogues' ? 'leftDlg' : 'leftEx')}</span>
+                    </button>
+                  </li>
+                ),
+              )}
+            </ul>
+          </Panel>
+        ) : finished ? (
           <Panel className="finish">
             <div className="finish-star">
               <Icon name="star" />
@@ -195,7 +222,9 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
               {translation && tr(cur.title) && <div className="subtitle">{tr(cur.title)}</div>}
               {cur.note && lang !== 'ar' && tr(cur.note) && <InstructionBox text={tr(cur.note)} />}
               <div className="step-body">
-                <StepView key={`${unit}/${n}/${step}`} step={cur} unit={unit} lesson={n} title={boardTitle} ctx={ctx} />
+                <SolveCtx.Provider value={solve}>
+                  <StepView key={`${unit}/${n}/${step}`} step={cur} unit={unit} lesson={n} title={boardTitle} ctx={ctx} />
+                </SolveCtx.Provider>
               </div>
             </Panel>
             <div className="lesson-nav">
