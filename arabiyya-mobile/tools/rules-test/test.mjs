@@ -107,7 +107,7 @@ await ok('tutor creates file', setDoc(doc(tut, 'mfiles/F1'), MF));
 await no('student creates file', setDoc(doc(st, 'mfiles/F2'), { ...MF, by: 'STU' }));
 await no('tutor creates file as other', setDoc(doc(tut, 'mfiles/F3'), { ...MF, by: 'ADM' }));
 await ok('anon lists files of lesson', getDocs(query(collection(env.unauthenticatedContext().firestore(), 'mfiles'), where('lesson', '==', 'b1u01~1'))));
-await ok('anon reads part', getDoc(doc(env.unauthenticatedContext().firestore(), 'mfiles/F1/parts/0')));
+await no('anon reads a tutor file part', getDoc(doc(env.unauthenticatedContext().firestore(), 'mfiles/F1/parts/0')));
 await no('student deletes file', deleteDoc(doc(st, 'mfiles/F1')));
 await ok('admin deletes file', deleteDoc(doc(adm, 'mfiles/F1')));
 

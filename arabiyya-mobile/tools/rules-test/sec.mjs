@@ -16,7 +16,11 @@ await env.withSecurityRulesDisabled(async (c) => {
   await setDoc(doc(d, 'tutors/T2'), { since: NOW });
   for (const [u, t] of [['ADM', ''], ['T1', ''], ['T2', ''], ['S1', 'T1'], ['S2', 'T2'], ['S3', ''], ['S4', '']])
     await setDoc(doc(d, 'users/' + u), { name: u, email: u.toLowerCase() + '@x.ru', createdAt: u === 'S4' ? Timestamp.fromMillis(Date.now() - 30 * 864e5) : NOW, tutorRequest: false, ...(t ? { tutorUid: t } : {}) });
-  await setDoc(doc(d, 'mfiles/F0'), { lesson: 'b1u01~1', name: 'free.pdf', type: 'application/pdf', size: 10, parts: 1, by: 'T1', at: NOW });
+  await setDoc(doc(d, 'mfiles/F0'), { lesson: 'b1u01~1', name: 'free.pdf', type: 'application/pdf', size: 10, parts: 1, by: 'ADM', common: true, at: NOW });
+  await setDoc(doc(d, 'mfiles/FT'), { lesson: 'b1u01~1', name: 't1.pdf', type: 'application/pdf', size: 10, parts: 1, by: 'T1', at: NOW });
+  await setDoc(doc(d, 'mfiles/FT/parts/0'), { d: 'AAAA', by: 'T1' });
+  await setDoc(doc(d, 'mfiles/FC'), { lesson: 'b1u05~1', name: 'common.pdf', type: 'application/pdf', size: 10, parts: 1, by: 'ADM', common: true, at: NOW });
+  await setDoc(doc(d, 'mfiles/FC/parts/0'), { d: 'AAAA', by: 'ADM' });
   await setDoc(doc(d, 'mfiles/F0/parts/0'), { d: 'AAAA', by: 'T1' });
   for (const u of ['S1', 'S2']) await setDoc(doc(d, 'progress/' + u), { done: {}, steps: {}, hw: {} });
   await setDoc(doc(d, 'submissions/W1'), { tutorUid: 'T1', studentUid: 'S1', studentName: 'S1', unit: 'b1u01', lesson: 1, title: 'x', items: [], at: NOW, status: 'new', comment: '', grade: '', checkedAt: null });
@@ -92,7 +96,13 @@ await no('tutor marks own level common', setDoc(doc(T1, 'clevels/PL'), { ownerUi
 await ok('admin marks own level common', setDoc(doc(ADM, 'clevels/CL2'), { ownerUid: 'ADM', ownerName: 'A', title: 'C', sub: '', published: true, common: true, order: 3, data: '[]', updatedAt: NOW }));
 await ok('student in the trial reads paid lesson file', getDoc(doc(S1, 'mfiles/F1/parts/0')));
 await env.withSecurityRulesDisabled(async (c) => updateDoc(doc(c.firestore(), 'users/S4'), { accessUntil: Timestamp.fromMillis(Date.now() + 864e5) }));
-await ok('student with paid access reads paid lesson file', getDoc(doc(as('S4').firestore(), 'mfiles/F1/parts/0')));
+await ok('student with paid access reads the admin paid lesson file', getDoc(doc(as('S4').firestore(), 'mfiles/FC/parts/0')));
+await no('student with access but another tutor reads a tutor file', getDoc(doc(as('S4').firestore(), 'mfiles/F1/parts/0')));
+await no('student of another tutor reads a tutor file', getDoc(doc(as('S2').firestore(), 'mfiles/F1/parts/0')));
+await no('anonymous opens a tutor file of the free unit', getDoc(doc(ANON, 'mfiles/FT/parts/0')));
+await ok('own student opens a tutor file of the free unit', getDoc(doc(S1, 'mfiles/FT/parts/0')));
+await no('tutor marks own file common', setDoc(doc(T1, 'mfiles/FX'), { lesson: 'b1u01~1', name: 'x.pdf', type: 'application/pdf', size: 10, parts: 1, by: 'T1', common: true, at: serverTimestamp() }));
+await ok('admin uploads a common file', setDoc(doc(ADM, 'mfiles/FY'), { lesson: 'b1u01~1', name: 'y.pdf', type: 'application/pdf', size: 10, parts: 1, by: 'ADM', common: true, at: serverTimestamp() }));
 await no('student with access but no tutor opens a tutor level', getDoc(doc(as('S4').firestore(), 'clevels/PL')));
 await ok('student with paid access opens a common level', getDoc(doc(as('S4').firestore(), 'clevels/CL')));
 let anonVideo = 'blocked';

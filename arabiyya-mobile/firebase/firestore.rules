@@ -42,6 +42,7 @@ service cloud.firestore {
           || u.createdAt + duration.value(7, 'd') > request.time));
     }
     // free lessons (config.ts PRICING.freeUnits): mfiles lesson ids look like "b1u01~3"
+    function fileMeta(id) { return get(/databases/$(database)/documents/mfiles/$(id)).data; }
     function freeLesson(lesson) { return lesson.matches('^b1u01~.*'); }
 
     // a tutor sees only own students (users.tutorUid); the admin sees everyone
@@ -110,7 +111,8 @@ service cloud.firestore {
     match /mfiles/{id} {
       allow get, list: if true;
       allow create: if isTutor()
-        && request.resource.data.keys().hasOnly(['lesson', 'name', 'type', 'size', 'parts', 'by', 'at'])
+        && request.resource.data.keys().hasOnly(['lesson', 'name', 'type', 'size', 'parts', 'by', 'common', 'at'])
+        && (request.resource.data.get('common', false) == false || isAdmin())
         && request.resource.data.by == request.auth.uid
         && request.resource.data.lesson is string && request.resource.data.lesson.size() <= 80
         && request.resource.data.name is string && request.resource.data.name.size() <= 200
@@ -120,7 +122,10 @@ service cloud.firestore {
       allow delete: if isTutor() && (resource.data.by == request.auth.uid || isAdmin());
       match /parts/{i} {
         // the file itself: free lessons for everyone, the rest with access (trial, paid, staff)
-        allow get: if freeLesson(get(/databases/$(database)/documents/mfiles/$(id)).data.lesson) || hasAccess();
+        // and only the admin's files (common) or the student's own tutor's (owner, 2026-12-24)
+        allow get: if isTutor() || ((freeLesson(fileMeta(id).lesson) || hasAccess())
+          && (fileMeta(id).get('common', false) == true
+            || (signedIn() && fileMeta(id).by == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', ''))));
         allow list: if false;
         allow create: if isTutor() && request.resource.data.keys().hasOnly(['d', 'by']) && request.resource.data.by == request.auth.uid
           && request.resource.data.d is string && request.resource.data.d.size() <= 700000;

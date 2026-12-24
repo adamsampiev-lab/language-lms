@@ -215,7 +215,7 @@ export interface Impl {
   checkSubmission(id: string, comment: string, grade: string): Promise<void>;
   // Extra materials of a lesson (PDF, Word) that tutors upload; "lesson" = "b1u01~3"
   listFiles(lesson: string): Promise<LessonFile[]>;
-  uploadFile(lesson: string, name: string, type: string, data: string, onPart?: (done: number, all: number) => void): Promise<void>; // data = base64
+  uploadFile(lesson: string, name: string, type: string, data: string, onPart?: (done: number, all: number) => void, common?: boolean): Promise<void>; // data = base64
   fileData(f: LessonFile): Promise<string>; // base64
   deleteFile(f: LessonFile): Promise<void>;
 }
@@ -229,6 +229,7 @@ export interface LessonFile {
   parts: number;
   by: string;
   at: number;
+  common?: boolean; // uploaded by the admin: every student sees it; otherwise only the uploader's students
 }
 
 // ---- account state -------------------------------------------------------------------------

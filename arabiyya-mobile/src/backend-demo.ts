@@ -419,11 +419,11 @@ export function create(): Impl {
         .map(({ data: _d, ...f }) => (void _d, f))
         .sort((a, b) => a.at - b.at);
     },
-    async uploadFile(lesson, name, type, data, onPart) {
+    async uploadFile(lesson, name, type, data, onPart, common) {
       if (data.length > 3_000_000) throw fail('demo/too-big');
       const db = read();
       const id = Math.random().toString(36).slice(2, 10);
-      db.files = { ...db.files, [id]: { id, lesson, name, type, size: Math.round((data.length * 3) / 4), parts: 1, by: me()!, at: Date.now(), data } };
+      db.files = { ...db.files, [id]: { id, lesson, name, type, size: Math.round((data.length * 3) / 4), parts: 1, by: me()!, common: !!common, at: Date.now(), data } };
       write(db);
       onPart?.(1, 1);
     },

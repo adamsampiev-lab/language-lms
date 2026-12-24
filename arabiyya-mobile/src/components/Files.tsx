@@ -48,7 +48,10 @@ export function useLessonFiles(unit: string, n: number): LessonFile[] | null {
     () => ver,
   );
   useEffect(() => fetchFiles(k), [k]);
-  return cache.get(k) ?? null;
+  const { user } = useAccount();
+  const l = cache.get(k) ?? null;
+  // the admin's files are for everyone; a tutor's only for that tutor and their students (owner, 2026-12-24)
+  return l && l.filter((f) => user?.role === 'admin' || f.common || f.by === (user?.role === 'tutor' ? user.uid : user?.tutorUid));
 }
 
 const isDoc = (name: string, type: string) => /\.(pdf|docx?|odt|rtf)$/i.test(name) || /pdf|word|officedocument/.test(type);
@@ -105,7 +108,7 @@ export function Files({ unit, lesson, manage }: { unit: string; lesson: number; 
       try {
         setBusy(`${t('loading')} ${file.name}…`);
         const data = await b64(file);
-        await (await backend()).uploadFile(k, file.name, file.type, data, (d, a) => setBusy(`${t('loading')} ${file.name}… ${Math.round((d / a) * 100)}%`));
+        await (await backend()).uploadFile(k, file.name, file.type, data, (d, a) => setBusy(`${t('loading')} ${file.name}… ${Math.round((d / a) * 100)}%`), user?.role === 'admin');
       } catch {
         setErr(t('err'));
       }

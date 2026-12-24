@@ -456,11 +456,11 @@ export function create(): Impl {
       return r.docs
         .map((d) => {
           const x = d.data();
-          return { id: d.id, lesson: x.lesson, name: x.name, type: x.type, size: x.size, parts: x.parts, by: x.by, at: x.at?.toMillis?.() ?? 0 } as LessonFile;
+          return { id: d.id, lesson: x.lesson, name: x.name, type: x.type, size: x.size, parts: x.parts, by: x.by, common: !!x.common, at: x.at?.toMillis?.() ?? 0 } as LessonFile;
         })
         .sort((a, b) => a.at - b.at);
     },
-    async uploadFile(lesson, name, type, data, onPart) {
+    async uploadFile(lesson, name, type, data, onPart, common) {
       const P = 700000;
       const parts = Math.max(1, Math.ceil(data.length / P));
       const ref = doc(collection(db, 'mfiles'));
@@ -470,7 +470,7 @@ export function create(): Impl {
         onPart?.(i + 1, parts);
       }
       // the file shows up only once every part is there
-      await setDoc(ref, { lesson, name: name.slice(0, 200), type: type.slice(0, 120), size: Math.round((data.length * 3) / 4), parts, by, at: serverTimestamp() });
+      await setDoc(ref, { lesson, name: name.slice(0, 200), type: type.slice(0, 120), size: Math.round((data.length * 3) / 4), parts, by, ...(common ? { common: true } : {}), at: serverTimestamp() });
     },
     async fileData(f) {
       const ps = await Promise.all(Array.from({ length: f.parts }, (_, i) => getDoc(doc(db, 'mfiles', f.id, 'parts', String(i)))));
