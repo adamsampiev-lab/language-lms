@@ -5,7 +5,7 @@
 //  - "... with the new words": at least one word of the lesson's word list;
 //  - "each letter in all its forms": every letter of the lesson as many times as it has forms;
 //  - "the lesson's words 3 times each": every word of the lesson's copying exercises 3 times;
-//  - "copy the table": most of the table's words; "2 sentences for each row": 2 × rows sentences;
+//  - "copy the table": most of the table's words; "2 sentences for each row": 6 sentences;
 //  - answers to the lesson's questions: one sentence per question.
 import { stripMarks } from '../script';
 import type { L, Step } from '../types';
@@ -75,7 +75,8 @@ export function writeRule(item: L, info?: LessonInfo): WriteRule {
     return words.length ? { each: { n: Number(times[1]), words } } : { words: 1 };
   }
   if (/copy .*table/.test(en) && info?.tableWords.length) return { copy: info.tableWords };
-  if (/for each row/.test(en) && info?.rows) return { sentences: Math.max(1, n) * info.rows };
+  // "2 sentences for each row": the tables have 6–11 rows, so not literally (owner 2026-12-24: too many): 6 sentences
+  if (/for each row/.test(en) && info?.rows) return { sentences: Math.min(6, Math.max(1, n) * info.rows) };
   if (/questions about yourself/.test(en)) return { sentences: Math.max(1, info?.ownQuestions ?? 1) };
   if (/questions about the texts?/.test(en)) return { sentences: Math.max(1, info?.textQuestions || 3) };
   return {
