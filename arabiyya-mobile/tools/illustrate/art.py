@@ -442,7 +442,7 @@ def room(kind: str = "living") -> str:
             '<rect x="380" y="90" width="160" height="310" fill="#C9C2B4"/>'
             + "".join(f'<rect x="{x}" y="{y}" width="34" height="34" fill="#9FB7C4"/>' for x in (395, 445, 495) for y in (110, 170, 230, 290))
             + '<line x1="120" y1="40" x2="120" y2="400" stroke="#E0AE1E" stroke-width="12"/><line x1="60" y1="60" x2="340" y2="60" stroke="#E0AE1E" stroke-width="12"/>'
-            '<line x1="300" y1="60" x2="300" y2="150" stroke="#555" stroke-width="3"/>'
+            '<line x1="72" y1="60" x2="72" y2="120" stroke="#555" stroke-width="3"/><rect x="62" y="120" width="20" height="16" rx="3" fill="#777"/>'
         )
     if kind == "street":
         return (

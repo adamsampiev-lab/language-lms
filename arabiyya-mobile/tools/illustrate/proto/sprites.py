@@ -35,7 +35,7 @@ def reach(am, n=29):
     return cv2.dilate(am, np.ones((n, n), np.uint8))
 
 
-def head(name, rect, origin, skin_pts, hair_pts, eye_pt, mouth_pt, shadow_pt, beard_y=None, hair_tol=12, pre=None):
+def head(name, rect, origin, skin_pts, hair_pts, eye_pt, mouth_pt, shadow_pt, beard_y=None, hair_tol=12, pre=None, neck_y=None):
     hair = mask(rect, hair_pts, hair_tol)
     skin = mask(rect, skin_pts, 9)
     sh = mask(rect, [shadow_pt], 6)
@@ -44,7 +44,11 @@ def head(name, rect, origin, skin_pts, hair_pts, eye_pt, mouth_pt, shadow_pt, be
     base = biggest(fill_holes(cv2.morphologyEx(hair | skin | eyes | mouth | sh, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))))
     if pre:
         pre(base)
-    add(name, 'skin', base, rect, origin, grow=10)
+    if neck_y:
+        add(name, 'neck', base & below(rect, neck_y - 6), rect, origin, grow=10)
+        add(name, 'skin', base & ~below(rect, neck_y), rect, origin, grow=10)
+    else:
+        add(name, 'skin', base, rect, origin, grow=10)
     add(name, 'skin_dk', sh & base, rect, origin)
     if beard_y:
         add(name, 'beard', hair & base & below(rect, beard_y), rect, origin, grow=8)
@@ -99,7 +103,7 @@ def body(name, rect, origin, cloth_pt, tol=16, more=(), hand=None, white_pts=Non
 head('h_plain', (270, 520, 450, 712), (355, 700), [(385, 640), (320, 637), (352, 698)], [(350, 565)], (372, 622), (387, 657), (370, 686))
 wt = body('b_talk', (215, 680, 640, 906), (355, 700), (300, 790), hand=((515, 700, 630, 800), [(575, 750)]),
      arm=[(452, 906), (452, 770), (470, 720), (560, 735), (640, 690), (640, 830), (560, 840), (505, 906)])
-head('h_brown', (735, 535, 880, 722), (805, 712), [(775, 640), (845, 640), (805, 705)], [(805, 565)], (767, 628), (780, 660), (800, 700), beard_y=None)
+head('h_brown', (735, 535, 880, 722), (805, 712), [(775, 640), (845, 640), (805, 705)], [(805, 565)], (767, 628), (780, 660), (800, 700), beard_y=None, neck_y=690)
 add('h_brown', 'beard', mask((735, 535, 880, 722), [(790, 682)], 10), (735, 535, 880, 722), (805, 712), grow=8)
 OUT['h_brown'] = [p for p in OUT['h_brown'] if p[0] not in ('mouth', 'eye')] + [p for p in OUT['h_brown'] if p[0] in ('mouth', 'eye')]
 body('b_jacket', (672, 690, 960, 906), (805, 712), (740, 815), white_pts=[(805, 790)])
@@ -127,7 +131,7 @@ add('b_kurta', 'fold', fs & sym, R, (355, 700), eps=1.2)
 row = np.where(sym[-30:-12].max(axis=0) > 0)[0]
 OUT['b_kurta'].append(['cloth_ext', [float(row[0] + R[0] - 355), float(row[-1] + R[0] - 355), float(R[3] - 14 - 700)]])
 # ---- panel 1: the handshake
-head('h_beard', (720, 30, 860, 218), (785, 215), [(790, 120), (843, 135), (805, 192)], [(790, 60)], (748, 133), (772, 171), (795, 208), beard_y=118)
+head('h_beard', (720, 30, 860, 218), (785, 215), [(790, 120), (843, 135), (805, 192)], [(790, 60)], (748, 133), (772, 171), (795, 208), beard_y=118, neck_y=192)
 body('b_shakeR', (545, 200, 965, 468), (785, 215), (860, 300), button_pt=(784, 265))
 GR = (190, 25, 470, 450)
 GP = [(300, 30), (380, 30), (445, 75), (456, 112), (440, 126), (420, 98), (330, 95), (300, 180), (330, 200), (300, 228), (240, 238), (215, 300), (215, 445), (190, 445), (195, 330), (215, 250), (270, 120), (280, 60)]
@@ -136,7 +140,13 @@ gh = biggest(fill_holes(cv2.morphologyEx(red, cv2.MORPH_CLOSE, np.ones((23, 23),
 HR = (290, 60, 450, 230)
 face = mask(HR, [(400, 150), (318, 168), (350, 198), (385, 112)], 9)
 dark = mask(HR, [(350, 67), (380, 185)], 14)
-add('h_ghutra', 'ghutra', gh, GR, (350, 215), grow=6)
+fg = np.zeros_like(gh)
+oy, ox = HR[1] - GR[1], HR[0] - GR[0]
+fg[oy:oy + face.shape[0], ox:ox + face.shape[1]] = (face | dark)[:, :fg.shape[1] - ox]
+EL = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+gh = biggest(fill_holes(cv2.morphologyEx(gh | fg, cv2.MORPH_CLOSE, EL(31))))
+gh = biggest(cv2.morphologyEx(gh, cv2.MORPH_OPEN, EL(15)))
+add('h_ghutra', 'ghutra', gh, GR, (350, 215), grow=6, eps=2.6)
 add('h_ghutra', 'skin', biggest(fill_holes(face | (dark & below(HR, 100)))), HR, (350, 215), grow=8)
 add('h_ghutra', 'skin_dk', mask(HR, [(352, 206)], 6), HR, (350, 215))
 add('h_ghutra', 'beard', dark & below(HR, 100), HR, (350, 215), grow=6)
@@ -173,6 +183,8 @@ def woman(name, rect, origin, hij_pts, skin_pt, mouth_pt, dress_pts, htol=9, han
     if limit:
         hij &= poly_mask(rect, limit)
     hall = biggest(fill_holes(cv2.morphologyEx(hij | face, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))))
+    EL = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+    hall = biggest(cv2.morphologyEx(cv2.morphologyEx(hall, cv2.MORPH_CLOSE, EL(25)), cv2.MORPH_OPEN, EL(25))) | face
     dress = mask(rect, dress_pts, 12) & ~hall
     dress = fill_holes(cv2.morphologyEx(dress, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)))
     n, lb, st, _ = cv2.connectedComponentsWithStats(dress)
@@ -199,7 +211,7 @@ def woman(name, rect, origin, hij_pts, skin_pt, mouth_pt, dress_pts, htol=9, han
         add(name + '_arm', 'skin', biggest(hm), hand[0], origin, grow=6)
         add(name + '_arm', 'skin_dk', darker(hand[0], fill_holes(biggest(hm)), hand[1], 4.0), hand[0], origin, eps=1.0)
     h = name + '_h'
-    add(h, 'hijab', hall, rect, origin, grow=8)
+    add(h, 'hijab', hall, rect, origin, grow=8, eps=2.4)
     add(h, 'hijab_dk', darker(rect, hall & ~face, hij_pts[0], 5.0), rect, origin, eps=1.2)
     add(h, 'skin', face, rect, origin, grow=8)
     A = extract.lab[y0:y1, x0:x1, 1]

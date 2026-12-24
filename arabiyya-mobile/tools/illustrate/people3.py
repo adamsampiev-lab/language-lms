@@ -4,7 +4,7 @@ four heads (plain, bearded, brown-bearded, ghutra) and bodies in the prototype's
 shaking hands, standing in a jacket) plus a standing body made from the waving one. Here they are put
 together, recoloured (cloth, hair, skin) and moved (head nods, eyes blink, the waving / talking arm turns
 around its shoulder). Women are not in the prototype: they get the same face with a hijab drawn in the same manner."""
-import json, os
+import json, os, re
 import art
 from art import _shade, GOLD
 
@@ -30,6 +30,17 @@ def _paint(name, col, skip=()):
         if fill:
             out.append(f'<path d="{d}" fill="{fill}" fill-rule="evenodd"/>')
     return "".join(out)
+
+
+def _box(name, role):
+    """Bounds of one role of a sprite: x0, y0, x1, y1."""
+    xs, ys = [], []
+    for r, d in P.get(name, []):
+        if r == role and isinstance(d, str):
+            n = [float(v) for v in re.findall(r"-?\d+\.?\d*", d)]
+            xs += n[0::2]
+            ys += n[1::2]
+    return (min(xs), min(ys), max(xs), max(ys)) if xs else None
 
 
 def _rot(inner, angles, px, py, dur, begin=0.0):
@@ -60,6 +71,7 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
            "mouth": "#8E3A3A", "eye": "#1F1614", "cloth": ccol, "fold": "#D8D3DA" if white else _shade(ccol, 0.84),
            "white": p.get("inner", "#F7F4F2"), "button": _shade(ccol, 1.45), "ghutra": "url(#check2)" if p.get("ghutra") == "red" else "#FBFAF8",
            "agal": "#211C1C"}
+    col["neck"] = None
     t0 = art._t(x)
     k = K * s
     o = []
@@ -121,18 +133,39 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
         head_svg = flip(_paint(hname, col), hdir)
     else:
         skip = ("hair",) if p.get("head") in ("cap", "police") or p.get("helmet") else ()
+        native = (hname == "h_beard" and pose == "shake") or (hname == "h_brown" and bname == "b_jacket")
+        if native:
+            col["neck"] = col["skin"]
         head_svg = flip(_paint(hname, col, skip=skip), hdir)
         if p.get("head") == "cap":
             hat = f'<path d="M-66,{hy+22} C-70,{hy-40} -36,{hy-64} 2,{hy-64} C40,{hy-64} 72,{hy-40} 68,{hy+22} C30,{hy+6} -30,{hy+6} -66,{hy+22} Z" fill="#FBF7EE"/><path d="M-62,{hy+12} C-30,{hy-4} 30,{hy-4} 64,{hy+12}" fill="none" stroke="#E2D9C6" stroke-width="4"/>'
         elif p.get("head") == "police":
             hat = (f'<path d="M-76,{hy+16} C-80,{hy-66} -40,{hy-84} 2,{hy-84} C44,{hy-84} 82,{hy-66} 78,{hy+16} Z" fill="#1F2E4A"/>'
                    f'<path d="M-70,{hy+18} C-30,{hy+40} 30,{hy+40} 72,{hy+18} L66,{hy+2} L-64,{hy+2} Z" fill="#0B0B0B"/><circle cx="2" cy="{hy-36}" r="12" fill="{GOLD}"/>')
+    # where the face really is in this sprite (as drawn: after the flip)
+    sprite = wh if woman else hname
+    fd = wd if woman else hdir
+    eb = _box(sprite, "eye")
+    sb = _box(sprite, "skin")
+    ecx = (eb[0] + eb[2]) / 2 * fd
+    ey = eb[3] - 9
+    top = (_box(sprite, "hijab") or _box(sprite, "ghutra") or _box(sprite, "hair") or sb)[1]
+    fcx = (sb[0] + sb[2]) / 2 * fd
     if p.get("helmet"):
-        hat = f'<path d="M-76,{hy+24} C-78,{hy-70} -40,{hy-90} 2,{hy-90} C44,{hy-90} 80,{hy-70} 78,{hy+24} Z" fill="#F2C230"/><rect x="-84" y="{hy+16}" width="172" height="16" rx="8" fill="#E0AE1E"/>'
+        hy = (sb[1] - 30) if woman else (top + 62)
+        hw = 1.12 if woman else 1.0
+        hat = (f'<g transform="translate({fcx - 2 * hw:.1f},0) scale({hw},1)"><path d="M-76,{hy+24} C-78,{hy-70} -40,{hy-90} 2,{hy-90} C44,{hy-90} 80,{hy-70} 78,{hy+24} Z" fill="#F2C230"/>'
+               f'<rect x="-84" y="{hy+16}" width="172" height="16" rx="8" fill="#E0AE1E"/></g>')
+    elif hat:
+        hat = f'<g transform="translate({fcx - 2:.1f},{top + 62 - hy:.1f})">{hat}</g>'
     if p.get("glasses"):
-        gx = 6 * hdir * HEADS[hname][0]
-        hat += f'<g fill="none" stroke="#3A2A22" stroke-width="4"><circle cx="{gx-22}" cy="{ey}" r="19"/><circle cx="{gx+24}" cy="{ey}" r="19"/><line x1="{gx-3}" y1="{ey}" x2="{gx+5}" y2="{ey}"/></g>'
+        hat += f'<g fill="none" stroke="#3A2A22" stroke-width="4"><circle cx="{ecx-20:.1f}" cy="{ey+3:.1f}" r="17"/><circle cx="{ecx+20:.1f}" cy="{ey+3:.1f}" r="17"/><line x1="{ecx-3:.1f}" y1="{ey+3:.1f}" x2="{ecx+3:.1f}" y2="{ey+3:.1f}"/></g>'
     head_svg += hat
+    hdx = 0.0
+    cb = {"b_talk": 14, "b_kurta": 14, "b_wave": -10}.get(bname, 0) * bdir     # the middle of the collar
+    if not woman and hname != "h_ghutra" and not native and pose != "shake":
+        hdx = cb + 22 * (look or 1) - ecx
+        head_svg = f'<g transform="translate({hdx:.1f},-4)">{head_svg}</g>'
     if art.ANIM and pose in ("talk", "shake", "wave"):
         amp = 5 if pose == "talk" else 3
         head_svg = (f'<g>{head_svg}<animateTransform attributeName="transform" type="translate" values="0 0;0 {amp};0 0" '
@@ -143,10 +176,10 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
     if hname == "h_brown":
         head_svg = f'<g transform="scale(1.12)">{head_svg}</g>'
     under = ""
-    if bname == "b_jacket":      # the neck between the head and the shirt
-        under = f'<path d="M-26,-70 L26,-70 L30,40 L-30,40 Z" fill="{col["skin_dk"]}"/>'
-    elif hname == "h_ghutra":
-        under = f'<path d="M-52,-80 L24,-80 L24,14 L-52,14 Z" fill="{col["skin_dk"]}"/>'
+    if not woman:      # the neck between the head and the collar
+        under = f'<path d="M{cb-24},-74 L{cb+24},-74 L{cb+28},36 L{cb-28},36 Z" fill="{col["skin_dk"]}"/>'
+        if bname == "b_jacket":
+            under = f'<g transform="scale(1.12)">{under}</g>'
     arm_svg = ""
     if bname in ARMS:
         side, (px, py) = ARMS[bname]
@@ -170,12 +203,13 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
         extras += f'<g transform="translate(56,72) scale(.56)">{art.flag(badge, 0, 0, 80)}</g>'
     if hname == "h_ghutra" or woman:
         # cloth of the head lies over the shoulders
-        o.append((flip(under, hdir) if not woman else "") + flip(arm_svg + body_svg, bdir) + extras + head_svg + flip(clasp, bdir))
+        o.append(under + flip(arm_svg + body_svg, bdir) + extras + head_svg + flip(clasp, bdir))
     else:
         over = ""
         if hname in ("h_beard", "h_brown") and bname != "b_jacket":
             # the beard lies over the collar, not under it
             over = flip("".join(f'<path d="{d}" fill="{col[r]}" fill-rule="evenodd"/>' for r, d in P[hname] if r in ("beard", "mouth")), hdir)
+            over = f'<g transform="translate({hdx:.1f},{-4 if hdx else 0})">{over}</g>'
             if hname == "h_brown":
                 over = f'<g transform="scale(1.12)">{over}</g>'
             if art.ANIM and pose in ("talk", "shake", "wave"):
