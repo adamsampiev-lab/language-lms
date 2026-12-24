@@ -13,7 +13,7 @@ import { KIND, STEP } from '../strings';
 import type { L, Lesson, LessonKind, Step } from '../types';
 import { Icon } from '../components/ui';
 import { Crumbs, Eyebrow, Panel, Shell } from '../components/shell';
-import { BLOCKS, ImagePick, newStep, RowTools, LessonFilesPanel, type BlockType } from './Studio';
+import { BLOCKS, ImagePick, newStep, RowTools, LessonFilesPanel, VideoBlockForm, type BlockType } from './Studio';
 
 const T = {
   core: { ru: 'Готовые уровни', en: 'Ready-made levels' },
@@ -580,7 +580,11 @@ function CoreBlock({ step, i, n, unit, startOpen, onSet, onMove, onDel }: { step
       </div>
       {open && (
         <div className="stack block-body core-form">
-          <Node value={step} k="" unit={unit} onSet={(v) => onSet(v as Step)} top />
+          {step.t === 'vblock' ? (
+            <VideoBlockForm vid={step.vid} onVid={(id) => onSet({ ...step, vid: id })} />
+          ) : (
+            <Node value={step} k="" unit={unit} onSet={(v) => onSet(v as Step)} top />
+          )}
         </div>
       )}
     </Panel>

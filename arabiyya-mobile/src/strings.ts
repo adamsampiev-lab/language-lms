@@ -259,6 +259,7 @@ export const KIND: Record<string, Record<Lang, string>> = {
   speaking: { ar: 'الكلام', en: 'Speaking', ru: 'Говорение' },
   reading: { ar: 'القراءة', en: 'Reading', ru: 'Чтение' },
   writing: { ar: 'الكتابة', en: 'Writing', ru: 'Письмо' },
+  video: { ar: 'فيديو', en: 'Video', ru: 'Видео' },
   test: { ar: 'اختبار', en: 'Test', ru: 'Тест' },
 };
 
@@ -266,6 +267,7 @@ export const STEP: Record<string, Record<Lang, string>> = {
   dialogues: { ar: 'الحوارات', en: 'Dialogues', ru: 'Диалоги' },
   files: { ar: 'مواد إضافية', en: 'Extra materials', ru: 'Доп. материалы' },
   video: { ar: 'فيديو', en: 'Video', ru: 'Видео' },
+  vblock: { ar: 'فيديو', en: 'Video', ru: 'Видео' },
   dialogue: { ar: 'حوار', en: 'Dialogue', ru: 'Диалог' },
   vocab: { ar: 'مفردات', en: 'Words', ru: 'Слова' },
   choice: { ar: 'اختر', en: 'Choose', ru: 'Выбор' },

@@ -15,7 +15,7 @@ import { stripMarks } from '../script';
 import { go } from '../router';
 import { Files } from '../components/Files';
 import { VideoStep } from '../components/VideoBlock';
-import { useLessonVideos, useWatched, WATCHED_OK } from '../video';
+import { useLessonVideos, useVideo, useWatched, WATCHED_OK } from '../video';
 import { WordModes } from '../pages/Words';
 import { say, useSynced, useSyncedEvent } from '../livesync';
 
@@ -64,7 +64,7 @@ export function stepStates(
     } else ok = visited;
     return ok ? 'done' : visited ? 'seen' : 'todo';
   });
-  const required = (s: Step) => !['files', 'video'].includes(s.t);
+  const required = (s: Step) => !['files', 'video', 'vblock'].includes(s.t);
   return { states, complete: legacy || view.every((s, i) => !required(s) || states[i] === 'done') };
 }
 
@@ -958,6 +958,8 @@ export function StepView({ step, unit, lesson, title = '', ctx }: { step: Step; 
       return <Files unit={unit} lesson={lesson ?? 0} />;
     case 'video':
       return <VideoStep v={step.vid} unit={unit} lesson={lesson ?? 0} />;
+    case 'vblock':
+      return <VideoRef id={step.vid} unit={unit} lesson={lesson ?? 0} />;
     case 'vocab':
       return <Vocab step={step} unit={unit} lesson={lesson ?? 0} />;
     case 'choice':
@@ -989,4 +991,13 @@ export function StepView({ step, unit, lesson, title = '', ctx }: { step: Step; 
     default:
       return null;
   }
+}
+
+/** A «Видео» block placed in the lesson: the video is kept in videos/{id} (who may see it is checked there). */
+function VideoRef({ id, unit, lesson }: { id: string; unit: string; lesson: number }) {
+  const v = useVideo(id);
+  const a = useA();
+  if (v === undefined) return <div className="loading" />;
+  if (!v) return <p className="muted">{a('vGone')}</p>;
+  return <VideoStep v={v} unit={unit} lesson={lesson} />;
 }

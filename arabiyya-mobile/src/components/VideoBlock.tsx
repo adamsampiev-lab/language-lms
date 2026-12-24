@@ -1,17 +1,17 @@
 // The «Видео» block of a lesson (owner 2026-12-23): the player, how much was watched (90% ticks the
-// homework), questions (aloud in a live lesson, written in self-study and sent to the tutor's inbox).
+// homework), questions with the student's written answers (seen by the tutor in a live lesson).
 // In a live lesson the tutor's play / pause / seek happen on the students' screens too.
 import { useEffect, useRef, useState } from 'react';
-import { backend, useAccount, useLive, type LessonVideo } from '../backend';
+import { useAccount, useLive, type LessonVideo } from '../backend';
 import { useA } from '../acc-strings';
-import { useSyncedEvent } from '../livesync';
+import { useSynced, useSyncedEvent } from '../livesync';
 import { setText, useProgress } from '../store';
 import { parseLink, playUrl, setWatched, useWatched, WATCHED_OK } from '../video';
 import { Icon } from './ui';
 
 type Cmd = { a: 'play' | 'pause'; t: number };
 
-export function VideoPlayer({ v, tutorSync = true }: { v: LessonVideo; tutorSync?: boolean }) {
+export function VideoPlayer({ v, tutorSync = true, auto = false }: { v: LessonVideo; tutorSync?: boolean; auto?: boolean }) {
   const live = useLive();
   const hosting = !!live.hosting;
   const p = parseLink(v.url);
@@ -87,6 +87,7 @@ export function VideoPlayer({ v, tutorSync = true }: { v: LessonVideo; tutorSync
             src={src}
             controls
             playsInline
+            autoPlay={auto}
             preload="metadata"
             poster={v.thumb || undefined}
             onTimeUpdate={(e) => {
@@ -108,7 +109,7 @@ export function VideoPlayer({ v, tutorSync = true }: { v: LessonVideo; tutorSync
       <div className="vb-player">
         <iframe
           ref={frame}
-          src={p.embed}
+          src={auto ? p.embed + (p.embed.includes('?') ? '&' : '?') + 'autoplay=1' : p.embed}
           title={v.title}
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           allowFullScreen
@@ -131,38 +132,25 @@ export function VideoStep({ v, unit, lesson }: { v: LessonVideo; unit: string; l
   const a = useA();
   const { user } = useAccount();
   const live = useLive();
-  const prog = useProgress();
   const w = useWatched()[v.id] ?? 0;
   const staff = !!user && user.role !== 'student';
   const inLive = !!(live.hosting || live.following);
-  const key = (i: number) => `${unit}/${lesson}#v:${v.id}:${i}`;
-  const ans = (i: number) => prog.texts?.[key(i)] ?? '';
-  const [sent, setSent] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const sendAnswers = async () => {
-    if (!user?.tutorUid) return;
-    setBusy(true);
-    try {
-      await (await backend()).sendSubmission({
-        tutorUid: user.tutorUid,
-        studentUid: user.uid,
-        studentName: user.name,
-        unit,
-        lesson,
-        title: `${a('vVideo')}: ${v.title}`.slice(0, 200),
-        items: [
-          { text: a('vWatch').replace('{t}', v.title), done: w >= WATCHED_OK, note: `${w}%` },
-          ...v.questions.map((q, i) => ({ text: q, done: !!ans(i).trim(), ...(ans(i).trim() ? { written: ans(i).trim().slice(0, 3000) } : {}) })),
-        ],
-      });
-      setSent(true);
-    } finally {
-      setBusy(false);
-    }
-  };
+  // a big preview with ▶ first (owner 2026-12-24); in a live lesson the player is there at once,
+  // so that the tutor's play / pause reach it
+  const [play, setPlay] = useState(false);
   return (
     <div className="stack vb">
-      <VideoPlayer v={v} />
+      {play || inLive ? (
+        <VideoPlayer v={v} auto={play && !inLive} />
+      ) : (
+        <button className="vb-cover" onClick={() => setPlay(true)} aria-label={`${a('vPlay')}: ${v.title}`}>
+          {v.thumb ? <img src={v.thumb} alt="" /> : <span className="vb-cover-ph" />}
+          <span className="vb-play">
+            <Icon name="play" />
+          </span>
+          <span className="vb-cap">{v.title}</span>
+        </button>
+      )}
       {!staff && (
         <div className={`vb-watch ${w >= WATCHED_OK ? 'ok' : ''}`}>
           <span className="vb-bar">
@@ -180,37 +168,51 @@ export function VideoStep({ v, unit, lesson }: { v: LessonVideo; unit: string; l
       {v.questions.length > 0 && (
         <section className="vb-q">
           <h3>{a('vQuestions')}</h3>
-          {inLive || staff ? (
-            <>
-              {inLive && <p className="hint">{a('vAloud')}</p>}
-              <ol>
-                {v.questions.map((q, i) => (
-                  <li key={i}>{q}</li>
-                ))}
-              </ol>
-            </>
-          ) : (
-            <>
-              <p className="hint">{a('vWriteHint')}</p>
-              {v.questions.map((q, i) => (
-                <label key={i} className="vb-qa">
-                  <span>
-                    {i + 1}. {q}
-                  </span>
-                  <textarea rows={2} value={ans(i)} onChange={(e) => (setText(key(i), e.target.value), setSent(false))} />
-                </label>
-              ))}
-              {user?.tutorUid ? (
-                <button className="btn" disabled={busy || sent || !v.questions.some((_, i) => ans(i).trim())} onClick={sendAnswers}>
-                  <Icon name="send" /> {sent ? a('vSent') : a('vSend')}
-                </button>
-              ) : (
-                <p className="muted small">{a('vNoTutor')}</p>
-              )}
-            </>
-          )}
+          {!staff && <p className="hint">{inLive ? a('vLiveSeen') : a('vWriteHint')}</p>}
+          {v.questions.map((q, i) => (
+            <Answer key={i} q={q} i={i} k={`${unit}/${lesson}#v:${v.id}:${i}`} staff={staff} />
+          ))}
         </section>
       )}
     </div>
+  );
+}
+
+/** One question with the student's answer: kept in the student's progress; in a live lesson what
+ *  the student types shows on the tutor's screen (no «send» here: only homework goes to the tutor). */
+function Answer({ q, i, k, staff }: { q: string; i: number; k: string; staff: boolean }) {
+  const a = useA();
+  const prog = useProgress();
+  const live = useLive();
+  const saved = prog.texts?.[k] ?? '';
+  const [shared, setShared] = useSynced<string>(`vq:${k}`, staff ? '' : saved);
+  // on joining a live lesson, what was already written shows on the tutor's screen too
+  const following = !!live.following;
+  useEffect(() => {
+    if (!staff && following && saved) setShared(saved);
+  }, [following]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (staff)
+    return (
+      <div className="vb-qa">
+        <span>
+          {i + 1}. {q}
+        </span>
+        {live.hosting && <div className={`vb-their ${shared ? '' : 'muted'}`}>{shared || `${a('vStudentAns')}…`}</div>}
+      </div>
+    );
+  return (
+    <label className="vb-qa">
+      <span>
+        {i + 1}. {q}
+      </span>
+      <textarea
+        rows={2}
+        value={saved}
+        onChange={(e) => {
+          setText(k, e.target.value);
+          if (live.following) setShared(e.target.value);
+        }}
+      />
+    </label>
   );
 }

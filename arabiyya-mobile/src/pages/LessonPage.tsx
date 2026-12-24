@@ -9,6 +9,7 @@ import { useI18n } from '../i18n';
 import { markDone, markSolved, markStep, useProgress, useSettings } from '../store';
 import { go } from '../router';
 import { Ar, Icon, KIND_ICON } from '../components/ui';
+import { count } from '../plural';
 import { Crumbs, Eyebrow, InstructionBox, Panel, Shell, Tag } from '../components/shell';
 import { openBoard, setBoardHere } from '../components/Board';
 import { SolveCtx, StepView, stepStates } from '../steps/Steps';
@@ -155,7 +156,7 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
           <Icon name={KIND_ICON[lesson.kind]} /> {KIND[lesson.kind][lang]}
         </Tag>
         <Tag>
-          {total} {t('steps')}
+          {count(total, 'step', lang)}
         </Tag>
         {lesson.mins && (
           <Tag>

@@ -58,6 +58,8 @@ export type Step =
   | (StepBase & { t: 'files' })
   // view only: a video a tutor added to the lesson
   | (StepBase & { t: 'video'; vid: import('./backend').LessonVideo })
+  // a video placed by a tutor as a lesson block (owner 2026-12-24): the id of videos/{id}
+  | (StepBase & { t: 'vblock'; vid: string })
   // text or extra material made by a tutor: Arabic text, translation, picture, link
   | (StepBase & { t: 'text'; ar?: string; tr?: L; img?: Img; link?: string; linkLabel?: string });
 
@@ -70,6 +72,7 @@ export type LessonKind =
   | 'speaking'
   | 'reading'
   | 'writing'
+  | 'video'
   | 'test';
 
 export interface Lesson {

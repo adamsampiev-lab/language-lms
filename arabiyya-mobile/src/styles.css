@@ -1363,3 +1363,15 @@ body.no-scroll { overflow: hidden; }
 main.page > .pills { display: flex; width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 main.page > .pills::-webkit-scrollbar { display: none; }
 main.page > .pills button { flex: none; }
+
+/* «Видео» block: a big preview with ▶ before the player (owner 2026-12-24) */
+.vb-cover { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 16px; overflow: hidden; background: #111; cursor: pointer; color: #fff; }
+.vb-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vb-cover-ph { position: absolute; inset: 0; background: linear-gradient(135deg, #1b1b1b, #3a2f12); }
+.vb-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .65), rgba(0, 0, 0, 0) 55%); }
+.vb-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; display: grid; place-items: center; width: clamp(56px, 12vw, 84px); aspect-ratio: 1; border-radius: 50%; background: rgba(212, 164, 55, .92); color: #0B0B0B; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); transition: transform .15s; }
+.vb-play svg { width: 46%; height: 46%; margin-inline-start: 6%; }
+.vb-cover:hover .vb-play { transform: translate(-50%, -50%) scale(1.07); }
+.vb-cap { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; text-align: start; font-weight: 700; font-size: clamp(15px, 2.2vw, 19px); text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.vb-their { padding: 10px 12px; border-radius: 12px; border: 1px dashed rgba(212, 164, 55, .6); font-weight: 400; white-space: pre-wrap; min-height: 44px; }
+.vid-card-in { cursor: default; padding: 0; }

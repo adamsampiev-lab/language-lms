@@ -146,3 +146,29 @@ export function imageToThumb(file: File): Promise<string> {
     img.src = URL.createObjectURL(file);
   });
 }
+
+// ---- one video by id (a «Видео» block placed in a lesson) ----
+const one = new Map<string, LessonVideo | null>();
+onOwnerChange(() => one.clear());
+export function forgetVideo(id: string) {
+  one.delete(id);
+  ver++;
+  lsubs.forEach((f) => f());
+}
+/** undefined = loading, null = gone or not for me */
+export function useVideo(id: string): LessonVideo | null | undefined {
+  useSyncExternalStore(
+    (f) => (lsubs.add(f), () => lsubs.delete(f)),
+    () => ver,
+  );
+  useEffect(() => {
+    if (!id || one.has(id)) return;
+    backend()
+      .then((b) => b.getVideo(id))
+      .then(
+        (v) => (one.set(id, v), ver++, lsubs.forEach((f) => f())),
+        () => (one.set(id, null), ver++, lsubs.forEach((f) => f())),
+      );
+  }, [id]);
+  return id ? one.get(id) : null;
+}

@@ -1,6 +1,7 @@
 // Counted words in three languages: 1 юнит, 2 юнита, 5 юнитов · 1 unit, 2 units · وَحْدَةٌ واحِدَةٌ, وَحْدَتانِ, ٣ وَحَداتٍ, ١١ وَحْدَةً
 type Forms = { ru: [string, string, string]; en: [string, string]; ar: [string, string, string, string] };
-const W: Record<'unit' | 'lesson', Forms> = {
+const W: Record<'unit' | 'lesson' | 'step', Forms> = {
+  step: { ru: ['шаг', 'шага', 'шагов'], en: ['step', 'steps'], ar: ['خُطْوَةٌ', 'خُطْوَتانِ', 'خُطُواتٍ', 'خُطْوَةً'] },
   unit: { ru: ['юнит', 'юнита', 'юнитов'], en: ['unit', 'units'], ar: ['وَحْدَةٌ', 'وَحْدَتانِ', 'وَحَداتٍ', 'وَحْدَةً'] },
   lesson: { ru: ['урок', 'урока', 'уроков'], en: ['lesson', 'lessons'], ar: ['دَرْسٌ', 'دَرْسانِ', 'دُرُوسٍ', 'دَرْسًا'] },
 };

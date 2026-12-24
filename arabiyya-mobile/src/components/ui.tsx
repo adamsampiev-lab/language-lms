@@ -181,6 +181,7 @@ export const KIND_ICON: Record<string, string> = {
   speaking: 'mic',
   reading: 'eye',
   writing: 'pen',
+  video: 'video',
   test: 'star',
 };
 

@@ -9,9 +9,11 @@ import { go } from '../router';
 import { loadIndex, useLoad } from '../content';
 import { Icon } from '../components/ui';
 import { Crumbs, Panel, Shell } from '../components/shell';
-import { imageToThumb, parseLink, PROVIDER_NAME, refreshVideos, shrinkCanvas } from '../video';
+import { forgetVideo, imageToThumb, parseLink, PROVIDER_NAME, refreshVideos, shrinkCanvas } from '../video';
 
 const DEMO = import.meta.env.VITE_DEMO === '1';
+/** videos placed as a lesson block keep unit 'block', lesson 0 (the lesson finds them by id) */
+export const BLOCK = 'block';
 const MAX_MB = DEMO ? 60 : 500;
 
 export function Videos({ user }: { user: Profile }) {
@@ -54,6 +56,7 @@ export function Videos({ user }: { user: Profile }) {
 }
 
 function lessonLabel(a: ReturnType<typeof useA>, unit: string, lesson: number) {
+  if (unit === BLOCK) return a('vInBlock');
   const m = /^b(\d+)u(\d+)$/.exec(unit);
   return m ? `${a('calUnit')} ${Number(m[2])} · ${a('calLessonN')} ${lesson}` : `${unit} · ${lesson}`;
 }
@@ -73,7 +76,7 @@ function VideoCard({ v, onClick }: { v: LessonVideo; onClick: () => void }) {
         <span className="muted small">
           {v.kind === 'file' ? a('vFile') : PROVIDER_NAME[p.provider]} · {a('vQn').replace('{n}', String(v.questions.length))} · {v.all ? a('vWhoAll') : a('vWhoMine')}
         </span>
-        <button
+        {v.unit !== BLOCK && <button
           className="link-btn"
           onClick={(e) => {
             e.stopPropagation();
@@ -81,19 +84,20 @@ function VideoCard({ v, onClick }: { v: LessonVideo; onClick: () => void }) {
           }}
         >
           {a('vOpen')} →
-        </button>
+        </button>}
       </span>
     </Panel>
   );
 }
 
-function VideoEditor({ user, v, onDone }: { user: Profile; v: LessonVideo | null; onDone: () => void }) {
+export function VideoEditor({ user, v, onDone, onSaved }: { user: Profile; v: LessonVideo | null; onDone: () => void; onSaved?: (id: string) => void }) {
+  const place = !!onSaved; // a «Видео» block of a lesson: no lesson picker, the admin's are for everyone
   const a = useA();
   const { lang } = useI18n();
   const index = useLoad(loadIndex, []);
   const units = useMemo(() => (index?.units ?? []).filter((u) => u.ready || u.lessons.length), [index]);
-  const [unit, setUnit] = useState(v?.unit ?? 'b1u01');
-  const [lesson, setLesson] = useState(v?.lesson ?? 1);
+  const [unit, setUnit] = useState(place ? BLOCK : v?.unit ?? 'b1u01');
+  const [lesson, setLesson] = useState(place ? 0 : v?.lesson ?? 1);
   const [title, setTitle] = useState(v?.title ?? '');
   const [kind, setKind] = useState<'link' | 'file'>(v?.kind ?? 'link');
   const [url, setUrl] = useState(v?.kind === 'link' ? v.url : '');
@@ -102,7 +106,7 @@ function VideoEditor({ user, v, onDone }: { user: Profile; v: LessonVideo | null
   const [thumb, setThumb] = useState(v?.thumb ?? '');
   const [ownThumb, setOwnThumb] = useState(!!v?.thumb?.startsWith('data:'));
   const [qs, setQs] = useState<string[]>(v?.questions.length ? v.questions : ['']);
-  const [all, setAll] = useState(v?.all ?? false);
+  const [all, setAll] = useState(v?.all ?? (place && user.role === 'admin'));
   const [busy, setBusy] = useState(false);
   const [pct, setPct] = useState(-1);
   const [err, setErr] = useState('');
@@ -161,7 +165,7 @@ function VideoEditor({ user, v, onDone }: { user: Profile; v: LessonVideo | null
         if (v?.path && v.path !== src.path) await b.deleteVideoFile(v.path).catch(() => {});
       }
       if (kind === 'link' && v?.path) await b.deleteVideoFile(v.path).catch(() => {});
-      await b.saveVideo({
+      const id = await b.saveVideo({
         ...(v ? { id: v.id } : {}),
         tutorUid: v?.tutorUid ?? user.uid,
         tutorName: v?.tutorName ?? user.name,
@@ -177,6 +181,8 @@ function VideoEditor({ user, v, onDone }: { user: Profile; v: LessonVideo | null
       });
       refreshVideos(unit, lesson);
       if (v && (v.unit !== unit || v.lesson !== lesson)) refreshVideos(v.unit, v.lesson);
+      forgetVideo(id);
+      onSaved?.(id);
       onDone();
     } catch (e) {
       setErr((e as Error).message === 'upload' ? a('vErrUpload') : a('errUnknown'));
@@ -188,8 +194,8 @@ function VideoEditor({ user, v, onDone }: { user: Profile; v: LessonVideo | null
 
   return (
     <Panel className="cal-edit vid-edit reveal">
-      <h3 className="display">{v ? a('vEdit') : a('vAdd')}</h3>
-      <div className="cal-row">
+      {!place && <h3 className="display">{v ? a('vEdit') : a('vAdd')}</h3>}
+      {!place && <div className="cal-row">
         <label className="fld">
           <span>{a('vWhere')}</span>
           <select value={unit} onChange={(e) => (setUnit(e.target.value), setLesson(1))}>
@@ -210,7 +216,7 @@ function VideoEditor({ user, v, onDone }: { user: Profile; v: LessonVideo | null
             ))}
           </select>
         </label>
-      </div>
+      </div>}
       <label className="fld">
         <span>{a('vTitle')}</span>
         <input value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} />
@@ -343,6 +349,8 @@ function VideoEditor({ user, v, onDone }: { user: Profile; v: LessonVideo | null
           onClick={async () => {
             await (await backend()).deleteVideo(v);
             refreshVideos(v.unit, v.lesson);
+            forgetVideo(v.id);
+            onSaved?.('');
             onDone();
           }}
         >

@@ -68,6 +68,8 @@ export function cleanStep(st: Step): Step | null {
       const items = st.items.filter((x) => has(x.ru));
       return items.length ? { ...st, items } : null;
     }
+    case 'vblock':
+      return st.vid ? st : null;
     case 'text':
       return has(st.ar) || has(st.tr?.ru) || st.img || has(st.link) ? st : null;
     default:

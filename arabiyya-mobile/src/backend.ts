@@ -202,6 +202,7 @@ export interface Impl {
   lessonVideos(unit: string, lesson: number): Promise<LessonVideo[]>;
   /** videos I added (admin: all) */
   myVideos(): Promise<LessonVideo[]>;
+  getVideo(id: string): Promise<LessonVideo | null>; // null = gone or not for me
   saveVideo(v: Omit<LessonVideo, 'id' | 'at'> & { id?: string }): Promise<string>;
   deleteVideo(v: LessonVideo): Promise<void>;
   deleteVideoFile(path: string): Promise<void>;

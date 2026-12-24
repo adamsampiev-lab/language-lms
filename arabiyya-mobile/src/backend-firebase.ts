@@ -272,6 +272,14 @@ export function create(): Impl {
       }
       return [...seen.values()].sort((a, b) => a.at - b.at);
     },
+    async getVideo(id) {
+      try {
+        const d = await getDoc(doc(db, 'videos', id));
+        return d.exists() ? ({ ...(d.data() as LessonVideo), id: d.id, at: ms(d.data().at) ?? 0 }) : null;
+      } catch {
+        return null;
+      }
+    },
     async myVideos() {
       const me = auth.currentUser!.uid;
       const col = collection(db, 'videos');

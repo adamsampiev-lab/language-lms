@@ -6,7 +6,9 @@
 // Saving is automatic (a moment after each change). Pictures are made smaller in the browser
 // (at most 100 KB) and stored separately.
 import { count } from '../plural';
-import { Videos, VideosLink } from './Videos';
+import { VideoEditor, Videos, VideosLink } from './Videos';
+import { useVideo } from '../video';
+import { useA } from '../acc-strings';
 import { Files, filesTitle } from '../components/Files';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { backend, useAccount, type Profile } from '../backend';
@@ -99,13 +101,14 @@ function useS() {
 }
 
 // Blocks the tutor can add
-export type BlockType = 'text' | 'vocab' | 'dialogue' | 'match' | 'choice' | 'homework' | 'material';
+export type BlockType = 'text' | 'vocab' | 'dialogue' | 'match' | 'choice' | 'video' | 'homework' | 'material';
 export const BLOCKS: { id: BlockType; icon: string; ru: [string, string]; en: [string, string] }[] = [
   { id: 'text', icon: 'page', ru: ['Текст', 'Арабский текст с переводом и картинкой'], en: ['Text', 'Arabic text with a translation and a picture'] },
   { id: 'vocab', icon: 'cards', ru: ['Слова', 'Карточки: слово, перевод, картинка'], en: ['Words', 'Cards: word, translation, picture'] },
   { id: 'dialogue', icon: 'chat', ru: ['Диалог', 'Реплики с переводом и озвучкой'], en: ['Dialogue', 'Lines with translation and audio'] },
   { id: 'match', icon: 'grid', ru: ['Пары', 'Соединить слово с переводом или картинкой'], en: ['Pairs', 'Match a word with its translation or picture'] },
   { id: 'choice', icon: 'checkcircle', ru: ['Вопрос с вариантами', 'Выбрать правильный ответ'], en: ['Multiple choice', 'Pick the right answer'] },
+  { id: 'video', icon: 'video', ru: ['Видео', 'Ссылка или файл, превью и вопросы к видео'], en: ['Video', 'A link or a file, a preview and questions'] },
   { id: 'homework', icon: 'pen', ru: ['Домашнее задание', 'Список заданий с галочками'], en: ['Homework', 'Tasks to tick off'] },
   { id: 'material', icon: 'link', ru: ['Доп. материал', 'Ссылка на видео, файл или сайт с пояснением'], en: ['Extra material', 'A link to a video, file or site, with a note'] },
 ];
@@ -126,11 +129,13 @@ export function newStep(t: BlockType, lang: string): Step {
       return { t: 'match', title: { ar: 'صِلْ', ...both(lang === 'ru' ? 'Соедините пары' : 'Match the pairs') }, pairs: [{ ar: '', bt: both('') }, { ar: '', bt: both('') }] };
     case 'choice':
       return { t: 'choice', title: { ar: 'اِخْتَرِ الْجَوابَ الصَّحيحَ', ...both(lang === 'ru' ? 'Выберите правильный ответ' : 'Choose the right answer') }, items: [{ q: '', opts: [{ ar: '' }, { ar: '' }], a: 0 }] };
+    case 'video':
+      return { t: 'vblock', title: { ar: 'فيديو', ...both(title.ru!) }, vid: '' };
     case 'homework':
       return { t: 'homework', title: { ar: 'الواجِب', ...both(title.ru!) }, items: [both('')] };
   }
 }
-const blockOf = (st: Step): BlockType => (st.t === 'text' ? (st.link !== undefined ? 'material' : 'text') : (st.t as BlockType));
+const blockOf = (st: Step): BlockType => (st.t === 'text' ? (st.link !== undefined ? 'material' : 'text') : st.t === 'vblock' ? 'video' : (st.t as BlockType));
 
 // ---------------------------------------------------------------------------------------------
 // Levels, kept here while the tutor works; each change is saved a moment later
@@ -566,6 +571,7 @@ function BlockEditor({ step, i, n, ro, onChange, onMove, onDel }: { step: Step; 
           {step.t === 'match' && <MatchForm step={step} onChange={onChange} />}
           {step.t === 'choice' && <ChoiceForm step={step} onChange={onChange} />}
           {step.t === 'homework' && <HomeworkForm step={step} onChange={onChange} />}
+          {step.t === 'vblock' && <VideoBlockForm vid={step.vid} onVid={(id) => onChange((x) => void ((x as Extract<Step, { t: 'vblock' }>).vid = id))} />}
         </fieldset>
       )}
       {!ro && open && <BlockHiddenNote step={step} />}
@@ -947,5 +953,38 @@ export function LessonFilesPanel({ unit, n }: { unit: string; n: number }) {
         <p className="muted small">{lang === 'ru' ? 'Сначала добавьте в урок хотя бы один блок.' : 'Add at least one block to the lesson first.'}</p>
       )}
     </Panel>
+  );
+}
+
+/** The «Видео» block's form (owner 2026-12-24): the same editor as «Видео к урокам», kept in
+ *  videos/{id}; the block only holds the id. Also used for the admin's ready-made lessons. */
+export function VideoBlockForm({ vid, onVid }: { vid: string; onVid: (id: string) => void }) {
+  const a = useA();
+  const { user } = useAccount();
+  const v = useVideo(vid);
+  const [edit, setEdit] = useState(!vid);
+  if (!user) return null;
+  if (vid && v === undefined) return <div className="loading small" />;
+  if (edit || !vid || !v)
+    return (
+      <div className="stack">
+        {!vid && <p className="muted small">{a('vBlockHint')}</p>}
+        <VideoEditor user={user} v={vid && v ? v : null} onDone={() => setEdit(false)} onSaved={onVid} />
+      </div>
+    );
+  return (
+    <div className="vid-card vid-card-in">
+      <span className="vid-thumb">
+        {v.thumb ? <img src={v.thumb} alt="" /> : null}
+        <Icon name="video" />
+      </span>
+      <span className="vid-t">
+        <b>{v.title}</b>
+        <span className="muted small">{a('vQn').replace('{n}', String(v.questions.length))}</span>
+        <button className="btn small ghost" style={{ alignSelf: 'flex-start' }} onClick={() => setEdit(true)}>
+          <Icon name="pen" /> {a('vEdit')}
+        </button>
+      </span>
+    </div>
   );
 }

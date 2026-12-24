@@ -238,6 +238,14 @@ export function create(): Impl {
         .filter((v) => v.unit === unit && v.lesson === lesson && (v.all || r === 'admin' || v.tutorUid === uid || (tu && v.tutorUid === tu)))
         .sort((a, b) => a.at - b.at);
     },
+    async getVideo(id) {
+      const db = read();
+      const v = db.videos?.[id];
+      const uid = me();
+      const r = uid ? role(db, uid) : 'student';
+      const tu = uid ? db.users[uid]?.tutorUid ?? '' : '';
+      return v && (v.all || r === 'admin' || v.tutorUid === uid || (tu && v.tutorUid === tu)) ? v : null;
+    },
     async myVideos() {
       const db = read();
       const uid = me()!;
