@@ -1375,3 +1375,8 @@ main.page > .pills button { flex: none; }
 .vb-cap { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; text-align: start; font-weight: 700; font-size: clamp(15px, 2.2vw, 19px); text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
 .vb-their { padding: 10px 12px; border-radius: 12px; border: 1px dashed rgba(212, 164, 55, .6); font-weight: 400; white-space: pre-wrap; min-height: 44px; }
 .vid-card-in { cursor: default; padding: 0; }
+/* the floating home picture must not show a strip of the dark background under it (seen at 1920 px) */
+.hero-img { overflow: hidden; }
+.hero-img img { animation-name: heroFloat; }
+@keyframes heroFloat { 0%, 100% { transform: scale(1.03) translateY(0); } 50% { transform: scale(1.03) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .hero-img img { transform: none; } }

@@ -198,9 +198,12 @@ export function markStep(unit: string, lesson: number, step: number) {
     const keep = Object.keys(d).sort().reverse().slice(0, 60);
     localStorage.setItem(daysKey(), JSON.stringify(Object.fromEntries(keep.map((k) => [k, d[k]]))));
   }
+  // which steps were really opened ("v3"): jumping ahead doesn't count the steps in between
+  const sv = p.solved?.[key] ?? [];
+  const solved = sv.includes(`v${step}`) ? p.solved : { ...p.solved, [key]: [...sv, `v${step}`] };
   set({
     ...state,
-    progress: { ...p, steps: { ...p.steps, [key]: Math.max(step, p.steps[key] ?? 0) }, last: { unit, lesson, step, at: Date.now() } },
+    progress: { ...p, solved, steps: { ...p.steps, [key]: Math.max(step, p.steps[key] ?? 0) }, last: { unit, lesson, step, at: Date.now() } },
   });
 }
 export function markDone(unit: string, lesson: number) {

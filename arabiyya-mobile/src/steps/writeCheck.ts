@@ -2,9 +2,13 @@
 //  - every task: Arabic text;
 //  - "N sentences": N different Arabic sentences (two words or more each);
 //  - "N words": N different Arabic words;
-//  - "... with the new words": at least one word of the lesson's word list.
+//  - "... with the new words": at least one word of the lesson's word list;
+//  - "each letter in all its forms": every letter of the lesson as many times as it has forms;
+//  - "the lesson's words 3 times each": every word of the lesson's copying exercises 3 times;
+//  - "copy the table": most of the table's words; "2 sentences for each row": 2 × rows sentences;
+//  - answers to the lesson's questions: one sentence per question.
 import { stripMarks } from '../script';
-import type { L } from '../types';
+import type { L, Step } from '../types';
 
 const AR = /[\u0621-\u064A]/;
 const norm = (s: string) =>
@@ -19,26 +23,90 @@ const norm = (s: string) =>
 const arWords = (s: string) => norm(s).split(' ').filter((w) => w && AR.test(w));
 const bare = (w: string) => w.replace(/^(و|ف|ب|ك|ل)?(ال)/, '').replace(/^(و|ف)(?=..)/, '');
 
-export type WriteNeed = 'arabic' | 'sentences' | 'distinct' | 'words' | 'newWord';
+export type WriteNeed = 'arabic' | 'sentences' | 'distinct' | 'words' | 'newWord' | 'letters' | 'each' | 'copy';
 export interface WriteRule {
   sentences?: number;
   words?: number;
   newWord?: boolean;
+  letters?: { letter: string; forms: number }[]; // "each letter in all its forms": every letter as often as it has forms
+  each?: { n: number; words: string[] }; // "the lesson's words N times each"
+  copy?: string[]; // "copy the table": its Arabic words
 }
-/** The rule from the task text (English version of the homework item). */
-export function writeRule(item: L): WriteRule {
+/** What the lesson itself offers the checks: its words, letters, table and questions. */
+export interface LessonInfo {
+  vocab: string[];
+  letters: { letter: string; forms: number }[];
+  practised: string[]; // words of the copying (trace) exercises
+  rows: number;
+  tableWords: string[];
+  ownQuestions: number; // questions about yourself (answer steps)
+  textQuestions: number; // questions about the texts (pick steps)
+}
+export function lessonInfo(steps: Step[]): LessonInfo {
+  const info: LessonInfo = { vocab: [], letters: [], practised: [], rows: 0, tableWords: [], ownQuestions: 0, textQuestions: 0 };
+  for (const s of steps) {
+    if (s.t === 'vocab') info.vocab.push(...s.items.map((w) => w.ar));
+    if (s.t === 'letters') info.letters.push(...s.groups.map((g) => ({ letter: g.letter, forms: Math.max(1, g.forms.length) })));
+    if (s.t === 'trace') for (const x of s.items) if (!/\u0640/.test(x)) for (const w of x.split(/\s+/)) if (arWords(w).join('').length >= 2) info.practised.push(w);
+    if (s.t === 'table') {
+      info.rows += s.rows.length;
+      info.tableWords.push(...s.rows.flat(2).flatMap((c) => arWords(c)));
+    }
+    if (s.t === 'answer') info.ownQuestions += s.items.length;
+    if (s.t === 'pick') info.textQuestions += s.items.filter((x) => x.q).length;
+  }
+  info.practised = info.practised.filter((w, i, all) => all.findIndex((x) => bare(norm(x)) === bare(norm(w))) === i);
+  info.tableWords = [...new Set(info.tableWords.map(bare))];
+  return info;
+}
+/** The rule from the task text (English version of the homework item) and the lesson. */
+export function writeRule(item: L, info?: LessonInfo): WriteRule {
   const en = (item.en ?? '').toLowerCase();
   const n = Number(/(\d+)/.exec(en)?.[1] ?? 0);
+  if (/each letter.*forms/.test(en) && info) {
+    if (info.letters.length) return { letters: info.letters };
+    // no letter table in this lesson: the letters of its copying words, each at least twice
+    const ls = [...new Set(info.practised.flatMap((w) => [...norm(w).replace(/\s/g, '')]))];
+    if (ls.length) return { letters: ls.map((letter) => ({ letter, forms: 2 })) };
+  }
+  const times = /(\d+) times each/.exec(en);
+  if (times) {
+    const words = info?.practised.length ? info.practised : info?.vocab ?? [];
+    return words.length ? { each: { n: Number(times[1]), words } } : { words: 1 };
+  }
+  if (/copy .*table/.test(en) && info?.tableWords.length) return { copy: info.tableWords };
+  if (/for each row/.test(en) && info?.rows) return { sentences: Math.max(1, n) * info.rows };
+  if (/questions about yourself/.test(en)) return { sentences: Math.max(1, info?.ownQuestions ?? 1) };
+  if (/questions about the texts?/.test(en)) return { sentences: Math.max(1, info?.textQuestions || 3) };
   return {
     sentences: /sentence/.test(en) ? Math.max(1, n) : undefined,
     words: !/sentence/.test(en) && /\bwords?\b/.test(en) && n ? n : undefined,
     newWord: /new words/.test(en),
   };
 }
-/** What is still missing ([] = accepted). */
-export function writeMissing(text: string, rule: WriteRule, lessonWords: string[]): { need: WriteNeed; n?: number }[] {
-  const out: { need: WriteNeed; n?: number }[] = [];
+/** What is still missing ([] = accepted); x = what exactly (letters, words). */
+export function writeMissing(text: string, rule: WriteRule, lessonWords: string[]): { need: WriteNeed; n?: number; x?: string }[] {
+  const out: { need: WriteNeed; n?: number; x?: string }[] = [];
   if (arWords(text).length === 0) return [{ need: 'arabic' }];
+  if (rule.letters) {
+    const flat = norm(text).replace(/\s/g, '');
+    const short = rule.letters.filter(({ letter, forms }) => {
+      const l = norm(letter);
+      return [...flat].filter((c) => c === l).length < forms;
+    });
+    if (short.length) out.push({ need: 'letters', x: short.map((l) => l.letter).join(' ') });
+  }
+  if (rule.each) {
+    const mine = arWords(text).map(bare);
+    const short = rule.each.words.filter((w) => mine.filter((m) => m === bare(norm(w))).length < rule.each!.n);
+    if (short.length) out.push({ need: 'each', n: rule.each.n, x: short.join('، ') });
+  }
+  if (rule.copy) {
+    const mine = new Set(arWords(text).map(bare));
+    const lack = rule.copy.filter((w) => !mine.has(w)).length;
+    // most of the table: small slips are fine
+    if (lack > Math.floor(rule.copy.length * 0.2)) out.push({ need: 'copy', n: lack });
+  }
   if (rule.sentences) {
     const parts = text.split(/[.!?؟\n؛;]+/).map((x) => arWords(x)).filter((w) => w.length >= 2);
     const uniq = new Set(parts.map((w) => w.join(' ')));

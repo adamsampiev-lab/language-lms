@@ -20,12 +20,14 @@ export function Home() {
   const prog = useProgress();
   if (!idx) return <Shell>{<Skeleton />}</Shell>;
   const last = prog.last;
-  // "Continue": the last lesson while it is not passed; then the first lesson not passed after it
-  // (or, when all after it are passed, the first one not passed from the start)
+  // "Continue": the last lesson while it is not passed; then the first lesson not passed in that unit,
+  // then after it (or, when all after it are passed, the first one not passed from the start)
   const all = idx.units.filter((u) => u.ready).flatMap((u) => u.lessons.filter((l) => l.steps > 0).map((l) => ({ u, l })));
   const at = Math.max(0, all.findIndex((x) => x.u.id === last?.unit && x.l.n === last?.lesson));
   const open = (k: number) => !prog.done[`${all[k].u.id}/${all[k].l.n}`];
-  let k = all.findIndex((_, i) => i >= at && open(i));
+  // the last lesson; else the first one not passed in its unit (from the unit's start); else onward
+  let k = open(at) ? at : all.findIndex((x, i) => x.u.id === all[at]?.u.id && open(i));
+  if (k < 0) k = all.findIndex((_, i) => i >= at && open(i));
   if (k < 0) k = all.findIndex((_, i) => open(i));
   if (k < 0) k = at;
   const unit = all[k]?.u ?? idx.units[0];

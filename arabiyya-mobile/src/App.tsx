@@ -1,7 +1,7 @@
-// Routes: / (home), /book/1, /unit/b1u01, /lesson/b1u01/3?s=0, /pages/b1u01/3, /words, /settings
+// Routes: / (home), /book/1, /unit/b1u01, /lesson/b1u01/3?s=0, /words, /settings
 // Every screen sits in the same Shell (top bar + mode strip), as in Çay & Türkçe.
 import { lazy, Suspense, useEffect } from 'react';
-import { useRoute } from './router';
+import { go, useRoute } from './router';
 import { useDocumentLang } from './i18n';
 import { useTheme } from './components/shell';
 import { Home } from './pages/Home';
@@ -9,7 +9,6 @@ import { ErrorBoundary, NotFound } from './components/NotFound';
 const BookPage = lazy(() => import('./pages/Course').then((m) => ({ default: m.BookPage })));
 const UnitPage = lazy(() => import('./pages/UnitPage').then((m) => ({ default: m.UnitPage })));
 const LessonPage = lazy(() => import('./pages/LessonPage').then((m) => ({ default: m.LessonPage })));
-const PagesView = lazy(() => import('./pages/PagesView').then((m) => ({ default: m.PagesView })));
 const Words = lazy(() => import('./pages/Words').then((m) => ({ default: m.Words })));
 const Grammar = lazy(() => import('./pages/Grammar').then((m) => ({ default: m.Grammar })));
 const Forms = lazy(() => import('./pages/Forms').then((m) => ({ default: m.Forms })));
@@ -56,7 +55,9 @@ function Routes() {
   if (r === 'course' || r === 'book') return <BookPage n={Number(a) || Number(sessionStorage.getItem('book')) || 1} />;
   if (r === 'unit' && a) return <UnitPage id={a} />;
   if (r === 'lesson' && a) return <LessonPage unit={a} n={Number(b) || 1} step={Number(query.get('s')) || 0} />;
-  if (r === 'pages' && a) return <PagesView unit={a} lesson={Number(b) || 0} at={Number(query.get('p')) || 0} />;
+  // book page scans are not part of the app (owner 2026-12-17: nothing may look like it comes from the book):
+  // an old /pages/... address opens the lesson (or the unit) instead
+  if (r === 'pages') return <Redirect to={a && Number(b) ? `/lesson/${a}/${Number(b)}` : a ? `/unit/${a}` : '/'} />;
   if (r === 'words') return <Words />;
   if (r === 'grammar') return <Grammar />;
   if (r === 'forms') return <Forms id={a} />;
@@ -74,4 +75,9 @@ function Routes() {
   if (r === 'calendar') return <Calendar />;
   if (!r) return <Home />;
   return <NotFound />;
+}
+
+function Redirect({ to }: { to: string }) {
+  useEffect(() => go(to, true), [to]);
+  return null;
 }

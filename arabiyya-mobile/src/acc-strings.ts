@@ -233,7 +233,7 @@ const A = {
   errPwShort: { ar: 'كلمة المرور قصيرة: ٦ أحرف على الأقل.', en: 'Password too short: at least 6 characters.', ru: 'Пароль слишком короткий: минимум 6 символов.' },
   calendar: { ar: 'التقويم', en: 'Calendar', ru: 'Календарь' },
   calText: { ar: 'الدروس المخططة', en: 'Planned lessons', ru: 'Запланированные занятия' },
-  calNext: { ar: 'الدرس القادم:', en: 'Next lesson:', ru: 'Следующее занятие:' },
+  calNext: { ar: 'الدَّرْسُ الْقادِمُ', en: 'Next lesson', ru: 'Следующее занятие' },
   calNone: { ar: 'لا توجد دروس مخططة', en: 'No lessons planned', ru: 'Занятий пока нет' },
   calNew: { ar: 'درس جديد', en: 'New lesson', ru: 'Новое занятие' },
   calEdit: { ar: 'تعديل الدرس', en: 'Edit lesson', ru: 'Изменить занятие' },

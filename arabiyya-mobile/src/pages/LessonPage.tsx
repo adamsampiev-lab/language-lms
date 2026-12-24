@@ -13,6 +13,7 @@ import { count } from '../plural';
 import { Crumbs, Eyebrow, InstructionBox, Panel, Shell, Tag } from '../components/shell';
 import { openBoard, setBoardHere } from '../components/Board';
 import { SolveCtx, StepView, stepStates } from '../steps/Steps';
+import { lessonInfo } from '../steps/writeCheck';
 import { stopAudio } from '../audio';
 import { KIND, STEP } from '../strings';
 import type { Step } from '../types';
@@ -119,6 +120,7 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
     dlgStep: steps.findIndex((x) => x.t === 'dialogues' || x.t === 'dialogue'),
     vocabStep: steps.findIndex((x) => x.t === 'vocab'),
     words: lesson.steps.flatMap((x) => (x.t === 'vocab' ? x.items.map((w) => w.ar) : [])),
+    info: lessonInfo(lesson.steps),
     videoStep: Object.fromEntries(steps.flatMap((x, i) => (x.t === 'video' ? [[x.vid.id, i]] : []))) as Record<string, number>,
   };
   const lessonDone = !!prog.done[`${unit}/${n}`];
@@ -195,7 +197,7 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
                   <li key={i}>
                     <button className="btn ghost block" onClick={() => to(i)}>
                       <span className="sc-n">{i + 1}</span> {STEP[s.t]?.[lang] ?? s.t}
-                      <span className="todo-why">{t(s.t === 'homework' ? 'leftHw' : s.t === 'dialogue' || s.t === 'dialogues' ? 'leftDlg' : 'leftEx')}</span>
+                      <span className="todo-why">{t(s.t === 'homework' ? 'leftHw' : s.t === 'dialogue' || s.t === 'dialogues' ? 'leftDlg' : ['choice', 'match', 'order', 'pick'].includes(s.t) ? 'leftEx' : 'leftView')}</span>
                     </button>
                   </li>
                 ),

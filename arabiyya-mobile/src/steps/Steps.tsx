@@ -5,7 +5,8 @@ import { Ar, Icon, Pic, Play } from '../components/ui';
 import { useI18n } from '../i18n';
 import { countListen, setHw, setText, useProgress, useSettings, type Progress } from '../store';
 import { WriteSheet } from '../components/WriteSheet';
-import { writeMissing, writeRule } from './writeCheck';
+import { writeMissing, writeRule, type LessonInfo } from './writeCheck';
+
 import { backend, DEFAULT_CARD, hasContacts, tutorCard, useAccount, type Submission, type TutorCard } from '../backend';
 import { useA } from '../acc-strings';
 import { ShareMenu } from '../components/ShareMenu';
@@ -46,11 +47,13 @@ export function stepStates(
 ): { states: StepState[]; complete: boolean } {
   const seen = p.steps[where] ?? -1;
   const solved = p.solved?.[where] ?? [];
-  const legacy = !!p.done[where]; // passed before this check existed: stays passed
+  const legacy = !!p.done[where];
+  const opened = solved.some((x) => x.startsWith('v')); // passed before this check existed: stays passed
   const heard = (k: number) => (p.listen?.[`${where}#${k}`] ?? 0) > 0 || solved.includes(`d${k}`);
   let dlg = 0;
   const states = view.map((s, i): StepState => {
-    const visited = i <= seen;
+    // opened steps are listed as "v<i>"; progress from before that list existed: every step up to the furthest
+    const visited = opened ? solved.includes(`v${i}`) : i <= seen;
     if (legacy) return 'done';
     let ok: boolean;
     if (EXERCISE.has(s.t)) ok = solved.includes(`s${src.indexOf(s)}`);
@@ -691,7 +694,7 @@ function Media({ step }: P<'media'>) {
 // ---------------- Homework ----------------
 // Ticks are kept with the progress (so they follow the account to every device).
 // A student sends the result to their tutor; a tutor sends the task with a lesson link to a student.
-export type LessonCtx = { dialogues: number; dlgStep: number; vocabStep: number; videoStep?: Record<string, number>; words?: string[] };
+export type LessonCtx = { dialogues: number; dlgStep: number; vocabStep: number; videoStep?: Record<string, number>; words?: string[]; info?: LessonInfo };
 const hwKind = (it: L & { do?: HwDo }): HwDo | 'voice' | undefined => {
   if (it.do) return it.do;
   const x = `${it.ru} ${it.en}`;
@@ -735,8 +738,8 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
   const text = (i: number) => prog.texts?.[`${where}#${i}`] ?? '';
   // what a written answer still lacks ('' = accepted)
   const missing = (i: number, v = text(i)) => {
-    const m = writeMissing(v, writeRule(step.items[i]), ctx?.words ?? []);
-    return m.map((x) => t(`wNeed_${x.need}` as 'wNeed_arabic').replace('{n}', String(x.n ?? ''))).join(' ');
+    const m = writeMissing(v, writeRule(step.items[i], ctx?.info), ctx?.words ?? []);
+    return m.map((x) => t(`wNeed_${x.need}` as 'wNeed_arabic').replace('{n}', String(x.n ?? '')).replace('{x}', x.x ?? '')).join(' ');
   };
   // items the app checks itself: null = an ordinary tick
   const auto = (kind: string | undefined, i: number): boolean | null =>
