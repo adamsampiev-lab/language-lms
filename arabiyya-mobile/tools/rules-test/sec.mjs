@@ -68,7 +68,7 @@ await no('tutor lists all progress', getDocs(collection(T1, 'progress')));
 await no('tutor gives homework to other tutor student', addDoc(collection(T1, 'assignments'), { tutorUid: 'T1', tutorName: 'T1', studentUid: 'S2', studentName: 'S2', unit: 'b1u01', lesson: 1, step: 5, title: 'x', items: [], due: null, note: '', createdAt: NOW }));
 await no('tutor takes another tutor student', updateDoc(doc(T1, 'users/S2'), { tutorUid: 'T1' }));
 await no('tutor makes a student tutor', setDoc(doc(T1, 'tutors/S1'), { since: NOW }));
-await no('tutor changes own student access (only admin may)', updateDoc(doc(T1, 'users/S1'), { accessUntil: Timestamp.fromMillis(Date.now() + 9e10) }));
+await ok('tutor changes own student access (owner 2026-12-24)', updateDoc(doc(T1, 'users/S1'), { accessUntil: Timestamp.fromMillis(Date.now() + 9e10) }));
 R.push('--- roles and access: only the admin; admins closed');
 await ok('admin sets access', updateDoc(doc(ADM, 'users/S3'), { accessUntil: NOW }));
 await ok('admin assigns a tutor', updateDoc(doc(ADM, 'users/S3'), { tutorUid: 'T1' }));

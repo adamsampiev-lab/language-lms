@@ -57,7 +57,8 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && request.resource.data.tutorRequest is bool;
       // a student changes name, the "I've paid" notice and the tutor request; the tutor and groups
-      // only through a tutor's invitation (inviteCode = the invite used); never access or role
+      // only through a tutor's invitation (inviteCode = the invite used); never access or role.
+      // A tutor may set access (accessUntil) of their OWN students only (owner, 2026-12-24).
       allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'paid', 'tutorRequest'])
           && request.resource.data.get('tutorRequest', false) is bool
           && (!('paid' in request.resource.data) || request.resource.data.paid == null
@@ -65,7 +66,7 @@ service cloud.firestore {
         || (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tutorUid', 'groups', 'inviteCode'])
           && byInvite(request.resource.data.get('inviteCode', ''), resource.data, request.resource.data))
         || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'groups'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'groups', 'accessUntil'])
             && request.resource.data.get('groups', []) is list && request.resource.data.get('groups', []).size() <= 20)
         || isAdmin();
       allow delete: if isAdmin();

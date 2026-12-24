@@ -28,7 +28,7 @@ await no('tutor lists admins', getDocs(collection(tut, 'admins')));
 await ok('admin lists tutors', getDocs(collection(adm, 'tutors')));
 await no('tutor sets access of not own student', updateDoc(doc(tut, 'users/STU'), { accessUntil: Timestamp.now(), paid: null }));
 await env.withSecurityRulesDisabled(async (c) => { await updateDoc(doc(c.firestore(), 'users/STU'), { tutorUid: 'TUT' }); });
-await no('tutor sets access of own student (owner 2026-12-24: only the admin)', updateDoc(doc(tut, 'users/STU'), { accessUntil: Timestamp.now(), paid: null }));
+await ok('tutor sets access of own student (owner 2026-12-24)', updateDoc(doc(tut, 'users/STU'), { accessUntil: Timestamp.now(), paid: null }));
 await ok('tutor reads own student', getDoc(doc(tut, 'users/STU')));
 await no('tutor approves tutor', setDoc(doc(tut, 'tutors/STU'), {}));
 await ok('tutor starts live', setDoc(doc(tut, 'liveSessions/ABC123'), { code: 'ABC123', tutorUid: 'TUT', tutorName: 'T', route: '/', meetingUrl: '', active: true, updatedAt: serverTimestamp() }));
