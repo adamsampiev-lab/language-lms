@@ -1,6 +1,7 @@
 // Lesson videos (owner 2026-12-23): link providers, demo file store, "watched" tracking, cached lists.
 import { useEffect, useSyncExternalStore } from 'react';
 import { backend, type LessonVideo } from './backend';
+import { onOwnerChange, scoped } from './store';
 
 export type Provider = 'youtube' | 'rutube' | 'vk' | 'drive' | 'vimeo' | 'file' | 'other';
 export interface Parsed {
@@ -72,19 +73,24 @@ export async function playUrl(url: string): Promise<string> {
 
 // ---- how much of each video I watched (this device), for the homework tick ----
 const WKEY = 'yusr.vwatch';
-let watched: Record<string, number> = (() => {
+const readWatched = (): Record<string, number> => {
   try {
-    return JSON.parse(localStorage.getItem(WKEY) || '{}');
+    return JSON.parse(localStorage.getItem(scoped(WKEY)) || '{}');
   } catch {
     return {};
   }
-})();
+};
+let watched = readWatched();
 const wsubs = new Set<() => void>();
+onOwnerChange(() => {
+  watched = readWatched();
+  wsubs.forEach((f) => f());
+});
 export function setWatched(id: string, pct: number) {
   const p = Math.min(100, Math.round(pct));
   if (p <= (watched[id] ?? 0)) return;
   watched = { ...watched, [id]: p };
-  localStorage.setItem(WKEY, JSON.stringify(watched));
+  localStorage.setItem(scoped(WKEY), JSON.stringify(watched));
   wsubs.forEach((f) => f());
 }
 export const useWatched = () =>

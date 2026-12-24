@@ -457,6 +457,14 @@ const A = {
   errUnknown: { ar: 'حدث خطأ. حاول مرة أخرى.', en: 'Something went wrong. Try again.', ru: 'Что-то пошло не так. Попробуйте ещё раз.' },
   errConsent: { ar: 'يجب الموافقة على الشروط.', en: 'Please accept the terms.', ru: 'Нужно согласие с условиями.' },
   errName: { ar: 'اكتب اسمك.', en: 'Type your name.', ru: 'Укажите имя.' },
+  adoptTitle: { ar: 'هل تنقل التقدّم من هذا الجهاز؟', en: 'Move the progress from this device?', ru: 'Перенести прогресс с этого устройства?' },
+  adoptText: {
+    ar: 'على هذا الجهاز تقدّم حُفظ بدون حساب (دروس وإجابات). يمكن إضافته إلى حسابك. إن لم يكن تقدّمك فاختر «لا».',
+    en: 'This device has progress saved without an account (lessons, answers). It can be added to your account. If it is not yours, choose "No".',
+    ru: 'На этом устройстве есть прогресс, сохранённый без входа (уроки, ответы). Его можно добавить в ваш аккаунт. Если это не ваш прогресс, выберите «Нет».',
+  },
+  adoptYes: { ar: 'نعم، انقله', en: 'Yes, move it', ru: 'Да, перенести' },
+  adoptNo: { ar: 'لا', en: 'No', ru: 'Нет' },
 };
 export type AKey = keyof typeof A;
 

@@ -27,46 +27,144 @@ interface State {
   progress: Progress;
 }
 
-const KEY = 'yusr.v1';
+const KEY = 'yusr.v1'; // settings of this device (language, theme, sizes): shared by everyone on it
+const THEME_PICKED = 'yusr.themePicked';
+const EMPTY = (): Progress => ({ done: {}, steps: {}, hw: {} });
+
+// ---- whose data is on the screen --------------------------------------------------------------
+// Progress, answers, scores, counters, watched videos and saved boards belong to one person:
+// they are kept per account ('yusr.p.<uid>', 'yusr.days@<uid>' …) and per guest ('…guest').
+// The owner of the last session is remembered so that a reload (also offline) shows their data
+// before the account check answers.
+const WHO = 'yusr.who';
+export const GUEST = 'guest';
+let owner = localStorage.getItem(WHO) || GUEST;
+export const currentOwner = () => owner;
+/** A per-person storage key: scoped('yusr.days') = 'yusr.days@<uid>' or '…@guest'. */
+export const scoped = (key: string, who = owner) => `${key}@${who}`;
+const pkey = (who: string) => `yusr.p.${who}`;
+const ownerSubs = new Set<() => void>();
+export const onOwnerChange = (f: () => void) => (ownerSubs.add(f), () => ownerSubs.delete(f));
+
 const defaultLang = (): Lang => {
   const n = (navigator.language || 'en').toLowerCase();
   return n.startsWith('ru') ? 'ru' : n.startsWith('ar') ? 'ar' : 'en';
 };
-const THEME_PICKED = 'yusr.themePicked';
-function load(): State {
+const SET0: Settings = { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'light', mode: 'self', role: 'student', lessonLink: '' };
+
+/** Before this version everything sat under one key for everyone on the device. Those old data
+ *  are not given to whoever signs in first: they become the guest's data of this device, and on
+ *  sign-in the app asks whether to move them into the account. */
+function migrateShared() {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) || '');
-    return {
-      settings: {
-        lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'light', mode: 'self', role: 'student', lessonLink: '', ...s.settings,
-        // light is the default (owner 2026-12-23): a saved theme counts only if the person picked it
-        ...(localStorage.getItem(THEME_PICKED) ? {} : { theme: 'light' as const }),
-      },
-      progress: { done: {}, steps: {}, hw: legacyHw(), ...s.progress },
-    };
+    const raw = localStorage.getItem(KEY);
+    const s = raw ? JSON.parse(raw) : null;
+    const legacy = localStorage.getItem('yusr.hw');
+    if ((s && s.progress) || legacy) {
+      const old: Progress = { ...EMPTY(), hw: legacy ? JSON.parse(legacy) : {}, ...(s?.progress ?? {}) };
+      const g = readBucket(GUEST);
+      localStorage.setItem(pkey(GUEST), JSON.stringify(mergeProgress(g, old)));
+      if (s) {
+        delete s.progress;
+        localStorage.setItem(KEY, JSON.stringify(s));
+      }
+      localStorage.removeItem('yusr.hw');
+    }
+    for (const k of ['yusr.days', 'yusr.vwatch', 'yusr.boards']) {
+      const v = localStorage.getItem(k);
+      if (v === null) continue;
+      if (localStorage.getItem(scoped(k, GUEST)) === null) localStorage.setItem(scoped(k, GUEST), v);
+      localStorage.removeItem(k);
+    }
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i)!;
+      if (k.startsWith('yusr.best.') && !k.includes('@')) {
+        if (localStorage.getItem(`${k}@${GUEST}`) === null) localStorage.setItem(`${k}@${GUEST}`, localStorage.getItem(k)!);
+        localStorage.removeItem(k);
+      }
+    }
   } catch {
-    return { settings: { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'light', mode: 'self', role: 'student', lessonLink: '' }, progress: { done: {}, steps: {}, hw: {} } };
+    /* a broken old record: leave it */
   }
 }
-function legacyHw(): Record<string, number[]> {
+function readBucket(who: string): Progress {
   try {
-    return JSON.parse(localStorage.getItem('yusr.hw') || '{}');
+    const p = JSON.parse(localStorage.getItem(pkey(who)) || 'null');
+    return p ? { ...EMPTY(), ...p } : EMPTY();
   } catch {
-    return {};
+    return EMPTY();
   }
+}
+function load(): State {
+  migrateShared();
+  let saved: Partial<Settings> = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(KEY) || '{}').settings ?? {};
+  } catch {
+    /* defaults */
+  }
+  return {
+    settings: {
+      ...SET0,
+      ...saved,
+      // light is the default (owner 2026-12-23): a saved theme counts only if the person picked it
+      ...(localStorage.getItem(THEME_PICKED) ? {} : { theme: 'light' as const }),
+    },
+    progress: readBucket(owner),
+  };
 }
 
 let state = load();
 const listeners = new Set<() => void>();
 function set(next: State) {
   state = next;
-  localStorage.setItem(KEY, JSON.stringify(state));
+  localStorage.setItem(KEY, JSON.stringify({ settings: state.settings }));
+  localStorage.setItem(pkey(owner), JSON.stringify(state.progress));
   listeners.forEach((l) => l());
 }
 const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
+
+/** Show another person's data: the previous one's stay saved in their own place on the device. */
+export function switchOwner(who: string) {
+  if (who === owner) return;
+  localStorage.setItem(pkey(owner), JSON.stringify(state.progress));
+  owner = who;
+  localStorage.setItem(WHO, who);
+  state = { ...state, progress: readBucket(who) };
+  ownerSubs.forEach((f) => f());
+  listeners.forEach((l) => l());
+}
+/** The guest's progress on this device (to offer moving it into an account). */
+export const guestProgress = () => (owner === GUEST ? state.progress : readBucket(GUEST));
+export const hasAny = (p: Partial<Progress>) =>
+  ['done', 'steps', 'hw', 'texts', 'listen', 'words'].some((k) => Object.keys((p as Record<string, object>)[k] ?? {}).length > 0);
+/** Move the guest's data of this device into the account now on the screen, then clear the guest. */
+export function adoptGuest() {
+  if (owner === GUEST) return;
+  const g = readBucket(GUEST);
+  set({ ...state, progress: mergeProgress(state.progress, g) });
+  for (const k of ['yusr.days', 'yusr.vwatch']) {
+    const gv = JSON.parse(localStorage.getItem(scoped(k, GUEST)) || '{}');
+    const mv = JSON.parse(localStorage.getItem(scoped(k)) || '{}');
+    for (const [d, n] of Object.entries(gv as Record<string, number>)) mv[d] = k === 'yusr.days' ? (mv[d] ?? 0) + n : Math.max(mv[d] ?? 0, n);
+    localStorage.setItem(scoped(k), JSON.stringify(mv));
+  }
+  const gb = JSON.parse(localStorage.getItem(scoped('yusr.boards', GUEST)) || '[]');
+  if (gb.length) localStorage.setItem(scoped('yusr.boards'), JSON.stringify([...gb, ...JSON.parse(localStorage.getItem(scoped('yusr.boards')) || '[]')]));
+  dropGuest();
+  ownerSubs.forEach((f) => f());
+}
+/** Forget the guest's data on this device (after it was moved into an account). */
+export function dropGuest() {
+  localStorage.removeItem(pkey(GUEST));
+  for (let i = localStorage.length - 1; i >= 0; i--) {
+    const k = localStorage.key(i)!;
+    if (k.endsWith(`@${GUEST}`)) localStorage.removeItem(k);
+  }
+}
 
 export const useSettings = () => useSyncExternalStore(subscribe, () => state.settings);
 export const useProgress = () => useSyncExternalStore(subscribe, () => state.progress);
@@ -78,13 +176,14 @@ export const setSetting = <K extends keyof Settings>(k: K, v: Settings[K]) => {
 
 /** Steps done per day on this device, for the streak and the daily goal on Home (self-study). */
 const DAYS = 'yusr.days';
+const daysKey = () => scoped(DAYS);
 export const dayStamp = (t = Date.now()) => {
   const d = new Date(t);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 export function readDays(): Record<string, number> {
   try {
-    return JSON.parse(localStorage.getItem(DAYS) || '{}');
+    return JSON.parse(localStorage.getItem(daysKey()) || '{}');
   } catch {
     return {};
   }
@@ -96,7 +195,7 @@ export function markStep(unit: string, lesson: number, step: number) {
     const d = readDays();
     d[dayStamp()] = (d[dayStamp()] ?? 0) + 1;
     const keep = Object.keys(d).sort().reverse().slice(0, 60);
-    localStorage.setItem(DAYS, JSON.stringify(Object.fromEntries(keep.map((k) => [k, d[k]]))));
+    localStorage.setItem(daysKey(), JSON.stringify(Object.fromEntries(keep.map((k) => [k, d[k]]))));
   }
   set({
     ...state,
@@ -107,7 +206,7 @@ export function markDone(unit: string, lesson: number) {
   const p = state.progress;
   set({ ...state, progress: { ...p, done: { ...p.done, [`${unit}/${lesson}`]: true } } });
 }
-export const resetProgress = () => set({ ...state, progress: { done: {}, steps: {}, hw: {} } });
+export const resetProgress = () => set({ ...state, progress: EMPTY() });
 export function setHw(where: string, items: number[]) {
   const p = state.progress;
   set({ ...state, progress: { ...p, hw: { ...p.hw, [where]: items } } });

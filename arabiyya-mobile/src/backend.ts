@@ -264,9 +264,9 @@ export const accountReady = () =>
     subs.add(l);
     backend();
   });
-/** Account changes outside React (progress sync). */
-export function onAccount(f: (p: Profile | null) => void) {
-  const l = () => f(acc.user);
+/** Account changes outside React (progress sync). ready = false until the account check answered. */
+export function onAccount(f: (p: Profile | null, ready: boolean) => void) {
+  const l = () => f(acc.user, acc.ready);
   subs.add(l);
   backend();
   l();

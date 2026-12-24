@@ -1271,3 +1271,9 @@ body.no-scroll { overflow: hidden; }
 .vid-up { display: flex; gap: 10px; align-items: center; font-size: 14px; }
 .vid-t .link-btn { align-self: flex-start; background: none; border: 0; padding: 2px 0 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--accent-ink, #8a6414); cursor: pointer; }
 .vid-card .vid-t b { white-space: normal; }
+
+/* "Move the progress from this device?" */
+.sheet.adopt h3 { margin: 4px 0 8px; font-size: 18px; }
+.sheet.adopt p { margin: 0 0 16px; line-height: 1.5; }
+.sheet.adopt .row-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.sheet.adopt .row-btns .btn { flex: 1 1 140px; }

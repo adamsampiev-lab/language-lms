@@ -4,7 +4,7 @@
 // "Save", and the board goes to localStorage ('yusr.boards') with a small preview.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useI18n } from '../i18n';
-import { useSettings } from '../store';
+import { scoped, useSettings } from '../store';
 import { Icon } from './ui';
 
 type Stroke = { c: string; w: number; e?: 1; p: number[]; tx?: string }; // tx: typed text at p[0], p[1]
@@ -40,13 +40,13 @@ const useBoardReq = () => useSyncExternalStore((f) => (subs.add(f), () => subs.d
 
 export function listBoards(): SavedBoard[] {
   try {
-    return JSON.parse(localStorage.getItem(KEY) || '[]');
+    return JSON.parse(localStorage.getItem(scoped(KEY)) || '[]');
   } catch {
     return [];
   }
 }
 function writeBoards(b: SavedBoard[]) {
-  localStorage.setItem(KEY, JSON.stringify(b));
+  localStorage.setItem(scoped(KEY), JSON.stringify(b));
 }
 
 /** Mounted once in the Shell; shows the board when someone calls openBoard(). */

@@ -11,7 +11,7 @@ import { Crumbs, PillToggle, Shell } from '../components/shell';
 import { cleanAnswer } from '../script';
 import { FormsSheet, useFormId } from './Forms';
 import type { Lang } from '../types';
-import { wordScore } from '../store';
+import { scoped, wordScore } from '../store';
 import { useSynced } from '../livesync';
 import { liveNow } from '../backend';
 
@@ -191,7 +191,7 @@ const ROUND = 60;
 function Speed({ list, dir, onEnd }: { list: WordEntry[]; dir: Dir; onEnd?: (pct: number) => void }) {
   const { t, lang } = useI18n();
   const label = (w: WordEntry) => (dir === 'ar' ? meaningOf(w, lang) : w.ar);
-  const bestKey = `yusr.best.${dir}`;
+  const bestKey = scoped(`yusr.best.${dir}`);
   const [state, setState] = useState<'intro' | 'play' | 'end'>('intro');
   const [left, setLeft] = useState(ROUND);
   const [score, setScore] = useState(0);

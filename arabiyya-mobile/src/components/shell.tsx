@@ -5,11 +5,12 @@ import { BoardHost, openHereBoard, setBoardHere } from './Board';
 import { LiveBanner } from './LiveCode';
 import { useAccount, useLive } from '../backend';
 import { useA } from '../acc-strings';
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { APP } from '../config';
 import { useI18n } from '../i18n';
 import { go, goBack, useRoute } from '../router';
-import { setSetting, useSettings } from '../store';
+import { currentOwner, onOwnerChange, setSetting, useSettings } from '../store';
+import { answerAdopt, useAdoptAsk } from '../sync';
 import { Icon } from './ui';
 import type { Lang } from '../types';
 
@@ -18,6 +19,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
   const s = useSettings();
   const [sheet, setSheet] = useState(false);
   const { parts } = useRoute();
+  const who = useSyncExternalStore(onOwnerChange, currentOwner);
   if (parts[0] !== 'lesson') setBoardHere(null);
   const live = useLive();
   const liveOn = !!(live.hosting || live.following);
@@ -79,11 +81,32 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
         </div>
       )}
       <LiveBanner />
-      <main key={parts.join('/')} className="page-w page enter" style={uiZoom(s.uiSize)}>
+      <main key={parts.join('/') + '|' + who} className="page-w page enter" style={uiZoom(s.uiSize)}>
         {children}
       </main>
       {sheet && <DisplaySheet onClose={() => setSheet(false)} />}
       <BoardHost />
+      <AdoptAsk />
+    </div>
+  );
+}
+
+/** "Move the progress from this device?" after signing in to an account (sync.ts). */
+function AdoptAsk() {
+  const ask = useAdoptAsk();
+  const a = useA();
+  if (!ask) return null;
+  return (
+    <div className="sheet-bg">
+      <div className="sheet adopt" role="dialog" aria-modal="true" aria-labelledby="adopt-t">
+        <span className="sheet-handle" />
+        <h3 id="adopt-t">{a('adoptTitle')}</h3>
+        <p className="muted">{a('adoptText')}</p>
+        <div className="row-btns">
+          <button className="btn" onClick={() => answerAdopt(true)}>{a('adoptYes')}</button>
+          <button className="btn ghost" onClick={() => answerAdopt(false)}>{a('adoptNo')}</button>
+        </div>
+      </div>
     </div>
   );
 }

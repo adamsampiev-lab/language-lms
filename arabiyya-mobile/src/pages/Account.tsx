@@ -1,5 +1,6 @@
 // Account: sign in / sign up (student, or tutor waiting for approval), then the profile:
 // role, access status, links to Pricing, Users (tutors/admin) and Settings, sign out.
+import { flushBeforeSignOut, markNewAccount } from '../sync';
 import { CalendarCard } from './Calendar';
 import { useEffect, useState } from 'react';
 import { accessInfo, backend, cleanCard, errKey, hasContacts, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
@@ -182,6 +183,7 @@ function SignUp({ email0, pw0 }: { email0: string; pw0: string }) {
     if (!tutor && !direct) sessionStorage.setItem(ONBOARD, '2');
     try {
       const b = await backend();
+      markNewAccount();
       await b.signUp(name.trim(), email.trim(), pw, tutor);
       if (tutor) await b.setTutorCard(cleanCard({ ...card, name: name.trim() })).catch(() => {});
       localStorage.setItem('yusr.hadAccount', '1');
@@ -191,6 +193,7 @@ function SignUp({ email0, pw0 }: { email0: string; pw0: string }) {
       }
     } catch (x) {
       sessionStorage.removeItem(ONBOARD);
+      sessionStorage.removeItem('yusr.newAccount');
       const k = errKey(x);
       setErr(a(k));
       if (k === 'errExists' || k === 'errEmail' || k === 'errWeak') setStage(0);
@@ -539,7 +542,7 @@ function ProfileView({ p }: { p: Profile }) {
           <span className="mini-title">{a('settings')}</span>
         </Panel>
       </div>
-      <button className="btn ghost wide" onClick={() => backend().then((b) => b.signOut())}>
+      <button className="btn ghost wide" onClick={async () => (await flushBeforeSignOut(), (await backend()).signOut())}>
         {a('signOut')}
       </button>
       {USES_FIREBASE && p.role !== 'admin' && (
