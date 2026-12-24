@@ -157,9 +157,9 @@ HANDS = "M484,862 C510,866 525,852 544,851 C562,852 577,866 586,880 C594,898 591
 
 def _spin(inner, angles, pivot, dur, begin):
     if not art.ANIM:
-        return inner
+        return f'<g transform="rotate({angles[0]} {pivot[0]} {pivot[1]})">{inner}</g>'
     vals = ";".join(f"{a} {pivot[0]} {pivot[1]}" for a in angles)
-    return (f'<g>{inner}<animateTransform attributeName="transform" type="rotate" values="{vals}" dur="{dur}s" begin="{begin}s" '
+    return (f'<g transform="rotate({vals.split(";")[0]})">{inner}<animateTransform attributeName="transform" type="rotate" values="{vals}" dur="{dur}s" begin="{begin}s" '
             f'calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></g>')
 
 
@@ -251,7 +251,7 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
     elif wave:
         arm = (_fill("M196,698 C206,690 240,694 248,707 C240,720 206,718 196,698 Z", deep) + _fill(HAND_WAVE, skin)
                + _line("M238,625 L230,650 M251,619 L241,650 M263,621 L253,652", skd, 2.6) + _fill(ARM_WAVE, c) + _line("M238,751 C237,778 231,798 224,812", fold, 3.4))
-        arm = _spin(arm, (-20, -9, -20) if woman else (-6, 6, -6), SH_B, 1.2, t0)      # wider beside a scarf
+        arm = _spin(arm, (-31, -24, -31) if woman else (-6, 6, -6), SH_B, 1.2, t0)      # wider beside a scarf
         arm_under = arm if not front_wave else f'<g transform="translate(713,0) scale(-1,1)">{arm}</g>'
     elif cross:
         arm = (_fill(HANDS, skin) + _line("M527,858 C515,868 512,881 519,884 C528,887 535,876 546,870 C560,878 575,892 584,905", skd, 3)
