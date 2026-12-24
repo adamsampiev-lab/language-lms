@@ -290,8 +290,7 @@ def noise():
     g = sky("#E9C9A8", "#F6E6D2") + city_skyline(0.7, 300) + '<rect y="300" width="640" height="180" fill="#8A8478"/>'
     g += car(130, 440, 0.4, "#C8323C") + car(520, 450, 0.4, "#2E5E8C")
     g += "".join(f'<path d="M{x},{y} q{d*14},-20 0,-40" stroke="#C8323C" stroke-width="6" fill="none" stroke-linecap="round"/>' for x, y, d in ((220, 380, 1), (236, 390, 1.6), (430, 380, -1), (414, 390, -1.6)))
-    g += P('harith', 320, 520, 0.95, 'stand', 1)
-    g += '<ellipse cx="262" cy="270" rx="18" ry="30" fill="#F1C7A0"/><ellipse cx="378" cy="270" rx="18" ry="30" fill="#F1C7A0"/>'
+    g += P('harith', 320, 520, 0.95, 'ears', 1)
     g += T_(320, 80, "!!", 60, "#C8323C")
     return svg(g)
 
@@ -308,7 +307,7 @@ def problem():
     g = sky("#C9DCEB") + PAVE + car(250, 450, 0.8, "#B9C2CA")
     g += "".join(f'<circle cx="{110 + i*20}" cy="{300 - i*36}" r="{22 + i*6}" fill="#7A7470" opacity="{0.8 - i*0.15:.2f}"/>' for i in range(4))
     g += '<path d="M60,330 L120,330 L120,300" stroke="#1E1A17" stroke-width="0"/>'
-    g += P('khalid10', 500, 520, 0.95, 'self', -1, turn=-1) + T_(540, 120, "؟!", 64, "#C8323C")
+    g += P('khalid10', 500, 520, 0.95, 'head', -1, turn=-1) + T_(540, 120, "؟!", 64, "#C8323C")
     return svg(g)
 
 
@@ -376,8 +375,8 @@ def wedding():
 def visits():
     g = SKY + PAVE + '<rect x="330" y="120" width="300" height="280" fill="#E8D7B4"/><polygon points="320,124 480,50 640,124" fill="#A0523C"/>'
     g += '<rect x="380" y="230" width="90" height="170" fill="#5A3A24"/><rect x="390" y="240" width="70" height="160" fill="#2A2620"/>'
-    g += P('thamir', 430, 520, 0.85, 'wave', -1, turn=-1) + P('layth', 200, 520, 1.0, 'hold', 1, turn=1)
-    g += '<rect x="240" y="320" width="70" height="56" fill="#C8323C"/><rect x="270" y="320" width="10" height="56" fill="' + GOLD + '"/><rect x="240" y="342" width="70" height="10" fill="' + GOLD + '"/>'
+    g += P('thamir', 430, 520, 0.85, 'wave', -1, turn=-1) + P('layth', 200, 520, 1.0, 'carry', 1, turn=1)
+    g += '<rect x="160" y="398" width="80" height="62" fill="#C8323C"/><rect x="195" y="398" width="10" height="62" fill="' + GOLD + '"/><rect x="160" y="424" width="80" height="10" fill="' + GOLD + '"/>'
     return svg(g)
 
 
@@ -509,7 +508,7 @@ def thabit_read():
 
 
 def abdulaziz():
-    return svg(classroom("اللُّغَةُ العَرَبِيَّةُ") + P('abdulaziz', 320, 520, 1.0, 'hold', 1) + '<rect x="160" y="420" width="320" height="20" fill="#B8873A"/>' + book(320, 405, 0.5, "#2E5E8C"))
+    return svg(classroom("اللُّغَةُ العَرَبِيَّةُ") + P('abdulaziz', 320, 520, 1.0, 'carry', 1) + '<rect x="160" y="420" width="320" height="20" fill="#B8873A"/>' + book(320, 405, 0.5, "#2E5E8C"))
 
 
 def abdurrahman():

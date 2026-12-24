@@ -18,8 +18,8 @@ M['u6_d3'] = svg(living() + P('sadiq', 250, 470, 0.9, 'stand', 1, turn=1) + P('s
 # words, dialogue 1
 for k in ('dhuhr', 'asr', 'maghrib', 'isha'):
     M[f'u6_w_{k}'] = svg(prayer_sky(k))
-M['u6_w_put'] = svg(bedroom_bg() + P('qusay', 230, 490, 1.0, 'shake', 1, turn=1) + '<rect x="330" y="380" width="200" height="20" rx="6" fill="#7A5534"/><rect x="340" y="400" width="14" height="80" fill="#5E3F25"/><rect x="506" y="400" width="14" height="80" fill="#5E3F25"/>'
-                    + clock(400, 330, 46, 5, bells=True))
+M['u6_w_put'] = svg(bedroom_bg() + '<rect x="330" y="380" width="200" height="20" rx="6" fill="#7A5534"/><rect x="340" y="400" width="14" height="80" fill="#5E3F25"/><rect x="506" y="400" width="14" height="80" fill="#5E3F25"/>'
+                    + clock(430, 330, 46, 5, bells=True) + P('qusay', 210, 480, 1.0, 'shake', 1, turn=1))
 M['u6_w_hears'] = svg(room('living') + P('boy', 300, 490, 1.05, 'wave', -1, turn=-1) + ear_waves(200, 210, -1))
 M['u6_w_works'] = svg('<rect width="640" height="480" fill="#1F2A3D"/><rect x="420" y="50" width="160" height="130" fill="#0F1626" stroke="#5A6475" stroke-width="6"/>'
                       '<path d="M520,80 A26,26 0 1 0 540,120 A20,20 0 1 1 520,80 Z" fill="#F3EBD8"/>' + P('qusay', 220, 470, 0.95, 'shake', 1, turn=1)
@@ -48,8 +48,8 @@ M['u6_w_near'] = svg(mosque_v(0) + P('boy', 140, 500, 0.9, 'point', 1, turn=1))
 _mq = mosque_v(0)
 M['u6_w_far'] = svg('<rect width="640" height="480" fill="#CFE6F2"/>' + PAVE + '<g transform="translate(420,215) scale(.33)">' + _mq[_mq.find('<rect x="170"'):] + '</g>'
                     + '<path d="M120,440 Q320,400 520,370" stroke="#B9AE9C" stroke-width="20" fill="none"/>' + P('boy', 120, 500, 0.75, 'point', 1, turn=1))
-M['u6_w_ill'] = svg(room('living') + P('sick', 320, 490, 1.05, 'self', 1) + thermometer(345, 235) + '<path d="M300,180 Q296,190 300,196" stroke="#6FA8DC" stroke-width="5" fill="none"/>')
-M['u6_w_lazy'] = svg(living() + P('sadiq', 260, 460, 0.95, 'stand', 1) + '<rect x="120" y="400" width="300" height="40" rx="14" fill="#4D5B6A"/>'
+M['u6_w_ill'] = svg(room('living') + P('sick', 320, 490, 1.05, 'self', 1) + thermometer(358, 272) + '<path d="M300,180 Q296,190 300,196" stroke="#6FA8DC" stroke-width="5" fill="none"/>')
+M['u6_w_lazy'] = svg(living() + P('sadiq', 260, 430, 0.85, 'stand', 1) + '<rect x="120" y="396" width="300" height="40" rx="14" fill="#4D5B6A"/>'
                      + '<text x="420" y="160" font-family="Figtree" font-weight="700" font-size="44" fill="#8A7A66">z z z</text>')
 M['u6_w_going'] = unit4.M['u4_w_goes']
 M['u6_w_sorry'] = svg(room('living') + P('khalil', 320, 490, 1.05, 'self', 1, turn=0))

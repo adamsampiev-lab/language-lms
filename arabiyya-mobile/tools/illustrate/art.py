@@ -324,6 +324,14 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
     return "".join(out)
 
 
+def on_head(x, base, s=1.0, turn=1):
+    """Transform for something worn on the head (caps, bandage, headset), drawn around the first look's head
+    (centre 0,-270, radius 38 x 42): the look-3 head is bigger, lower and a little to the side it looks to."""
+    if LOOK != 3:
+        return f"translate({x},{base}) scale({s})"
+    return f"translate({x},{base}) scale({s}) translate({7 * (turn or 1)},-238) scale(1.36) translate(0,277)"
+
+
 # ---------------------------------------------------------------- flags & places
 def flag(c: str, x: float, y: float, w: float) -> str:
     h = w * 2 / 3
@@ -462,8 +470,24 @@ def defs() -> str:
     )
 
 
+def _spread(inner: str) -> str:
+    """Two people, one of them speaking with an open hand: stand them far enough apart for the hand to be seen."""
+    import re
+    marks = list(re.finditer(r"<!--P (\S+) (\S+) (\w+) (-?1)--><g transform=\"translate\(([-\d.]+),", inner))
+    if len(marks) == 2 and sum(m[3] in ("talk", "point") for m in marks) == 1:
+        a, b = sorted(marks, key=lambda m: float(m[1]))
+        xa, xb, sa, sb = float(a[1]), float(b[1]), float(a[2]), float(b[2])
+        speaker = a if a[3] in ("talk", "point") else b
+        gap = 200 * float(speaker[2]) + 98 * (sb if speaker is a else sa)
+        if int(speaker[4]) == (1 if speaker is a else -1) and 0 < gap - (xb - xa) < 170:
+            mid = min(max((xa + xb) / 2, 104 * sa + gap / 2), 640 - 104 * sb - gap / 2)
+            for m, x in sorted(((a, mid - gap / 2), (b, mid + gap / 2)), key=lambda q: -q[0].start()):
+                inner = inner[:m.start(5)] + f"{x:.1f}" + inner[m.end(5):]
+    return re.sub(r"<!--P [^>]*-->", "", inner)
+
+
 def svg(body: str) -> str:
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{defs()}{body}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{defs()}{_spread(body)}</svg>'
 
 
 def _bubble(x: float, y: float, text: str, w: float = 170, tail: int = -1) -> str:
@@ -542,7 +566,8 @@ def two(a: str, b: str, kind: str = "shake", bg: str = "living", icon: str | Non
     """Two people. kind: shake, talk (a speaks to b), point (a points at b: 'you'), near (side by side)."""
     if kind == "shake":
         xa, xb = (137, 503) if LOOK == 3 else (170, 470)
-        body = person(a, xa, 490, 1.05, "shake", 1, turn=1) + person(b, xb, 490, 1.05, "shake", -1, turn=-1)
+        pose = "handshake" if LOOK == 3 else "shake"
+        body = person(a, xa, 490, 1.05, pose, 1, turn=1) + person(b, xb, 490, 1.05, pose, -1, turn=-1)
     elif kind == "talk":
         xa, xb = (162, 478) if LOOK >= 2 else (190, 450)
         body = person(a, xa, 490, 1.05, "talk", 1, turn=1) + person(b, xb, 490, 1.05, "stand", -1, badge=badge, turn=-1)

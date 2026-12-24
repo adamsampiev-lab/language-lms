@@ -2,6 +2,7 @@
 
 Objects are drawn on a soft card background so a single word reads clearly at small size.
 """
+import art
 from art import *  # noqa: F401,F403
 from art import CAST, person, svg, room, GOLD, GOLD2, CREAM, BLACK, W, H, _shade
 
@@ -113,6 +114,10 @@ def bathroom(sink: bool = True) -> str:
 
 def sink_scene(p: str, flip: int = 1) -> str:
     """A person at a sink doing wudu (water drops)."""
+    if art.LOOK == 3:      # the hand under the tap, over the basin
+        return (bathroom(False) + '<path d="M190,372 L470,372 L450,430 Q330,456 210,430 Z" fill="#FFFFFF" stroke="#C9D3D6" stroke-width="4"/>'
+                + person(p, 350 - 192 * flip, 490, 1.08, "shake", flip, turn=flip)
+                + "".join(f'<ellipse cx="{x}" cy="{y}" rx="5" ry="8" fill="#7FB3D5"/>' for x, y in ((356, 300), (368, 318), (358, 336), (366, 352))))
     return (bathroom(False) + person(p, 320 - 40 * flip, 480, 1.0, "shake", flip, turn=flip)
             + '<path d="M170,330 L470,330 L450,390 Q320,420 190,390 Z" fill="#FFFFFF" stroke="#C9D3D6" stroke-width="4"/>'
             + "".join(f'<ellipse cx="{x}" cy="{y}" rx="5" ry="8" fill="#7FB3D5"/>' for x, y in ((350, 250), (365, 280), (340, 300), (372, 310))))

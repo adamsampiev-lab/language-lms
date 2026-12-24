@@ -29,9 +29,10 @@ export default defineConfig({
       workbox: {
         // App shell only; content, pictures, page scans and audio are cached the first time they are opened.
         globPatterns: ['**/*.{js,css,html,woff2,svg}', 'icons/*.png'],
+        globIgnores: ['**/node_modules/**/*', 'img/**'],
         runtimeCaching: [
           { urlPattern: /\/content\/.*\.json$/, handler: 'StaleWhileRevalidate', options: { cacheName: 'content' } },
-          { urlPattern: /\/(img|pages)\/.*\.webp$/, handler: 'CacheFirst', options: { cacheName: 'images' } },
+          { urlPattern: /\/(img|pages)\/.*\.(webp|svg)(\?.*)?$/, handler: 'CacheFirst', options: { cacheName: 'images' } },
           {
             urlPattern: /\/(audio|video)\/.*\.(mp3|m4a|mp4)$/,
             handler: 'CacheFirst',

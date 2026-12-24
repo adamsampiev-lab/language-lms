@@ -102,15 +102,15 @@ def w_kidney():
 
 def w_throat():
     g = card("#E9E4D8") + person("masud", 320, 690, 1.8, "stand", 1)
-    return svg(g + glow(320, 690 - 211 * 1.8, 58))
+    return svg(g + glow(334, 690 - 163 * 1.8, 58))
 
 
 def w_chest():
     g = card("#E9E4D8") + person("husband15", 320, 560, 1.3, "stand", 1)
-    return svg(g + glow(320, 560 - 140 * 1.3, 95))
+    return svg(g + glow(326, 560 - 96 * 1.3, 95))
 
 
-PARTS = {"head": (-270, 0, 52), "ear": (-266, 38, 22), "nose": (-262, 0, 16), "heart": (-150, 24, 26), "chest": (-150, 0, 58)}
+PARTS = {"head": (-238, 8, 78), "ear": (-220, -28, 22), "nose": (-216, 29, 16), "heart": (-92, 38, 26), "chest": (-92, 6, 58)}
 
 
 def body_spot(part):
@@ -148,13 +148,13 @@ def w_dentist():
     return svg(g)
 
 
-def head_mirror(x, base, s):
-    return f'<g transform="translate({x},{base}) scale({s})"><path d="M-38,-300 Q0,-318 38,-300" stroke="#2A2620" stroke-width="6" fill="none"/><circle cx="0" cy="-312" r="16" fill="#E8EEF2" stroke="#9AA3AD" stroke-width="4"/></g>'
+def head_mirror(x, base, s, turn=1):
+    return f'<g transform="{on_head(x, base, s, turn)}"><path d="M-38,-300 Q0,-318 38,-300" stroke="#2A2620" stroke-width="6" fill="none"/><circle cx="0" cy="-312" r="16" fill="#E8EEF2" stroke="#9AA3AD" stroke-width="4"/></g>'
 
 
 def w_ent():
     g = clinic_bg() + '<g transform="translate(470,145) scale(.35)">' + ear_big(0, 0, 1) + '</g>'
-    g += P("masud", 180, 500, 1.0, "stand", 1, turn=1) + P("doctor_m", 430, 500, 1.0, "point", -1, turn=-1) + head_mirror(430, 500, 1.0)
+    g += P("masud", 150, 500, 1.0, "stand", 1, turn=1) + P("doctor_m", 450, 500, 1.0, "point", -1, turn=-1) + head_mirror(450, 500, 1.0, -1)
     return svg(g)
 
 
@@ -173,8 +173,8 @@ def w_appointment():
 
 
 def ouch(p, x=320, base=520, s=1.15, spot="cheek", bg="living", extra=""):
-    g = room(bg) + person(p, x, base, s, "self", 1)
-    hy = base - 270 * s
+    g = room(bg) + person(p, x, base, s, {"cheek": "cheek", "head": "head", "ear": "ear"}.get(spot, "self"), 1)
+    hy = base - 226 * s
     if spot == "cheek":
         g += pain_marks(x + 30 * s, hy, 70 * s)
     elif spot == "head":
@@ -182,7 +182,7 @@ def ouch(p, x=320, base=520, s=1.15, spot="cheek", bg="living", extra=""):
     elif spot == "chest":
         g += pain_marks(x, base - 150 * s, 80 * s)
     elif spot == "ear":
-        g += pain_marks(x + 40 * s, hy, 60 * s)
+        g += pain_marks(x - 50 * s, hy, 60 * s)
     return svg(g + extra)
 
 
@@ -191,15 +191,15 @@ def hand_on(x, y, skin):
 
 
 def w_severe():
-    return ouch("masud", spot="ear", extra=hand_on(320 + 40 * 1.15, 520 - 266 * 1.15, SKIN["m"]))
+    return ouch("masud", spot="ear")
 
 
 def w_pain():
-    return ouch("mahmud15", spot="cheek", extra=hand_on(320 + 26 * 1.15, 520 - 250 * 1.15, SKIN["l"]))
+    return ouch("mahmud15", spot="cheek")
 
 
 def w_headache():
-    return ouch("husband15", spot="head", extra=hand_on(320, 520 - 300 * 1.15, SKIN["l"]))
+    return ouch("husband15", spot="head")
 
 
 def tissue(x, y, s=1.0):
@@ -207,7 +207,7 @@ def tissue(x, y, s=1.0):
 
 
 def w_cold():
-    g = room("living") + person("mahmud15", 300, 520, 1.15, "drink", 1)
+    g = room("living") + person(dict(CAST["mahmud15"], in_hand="tissue"), 300, 520, 1.15, "drink", 1)
     g = g.replace('fill="#CFE3EE" stroke="#FFFFFF"', 'fill="#FFFFFF" stroke="#D8D6D0"')
     g += "".join(f'<circle cx="{380 + i*18}" cy="{180 + (i % 3) * 14}" r="5" fill="#9FC3D8"/>' for i in range(8))
     return svg(g)
@@ -242,11 +242,11 @@ def w_taking():
 
 def bandage_head(x, base, s):
     hy = -270
-    return f'<g transform="translate({x},{base}) scale({s})"><path d="M-40,{hy-22} Q0,{hy-40} 40,{hy-22} L40,{hy-6} Q0,{hy-24} -40,{hy-6} Z" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="2"/><rect x="10" y="{hy-30}" width="16" height="16" fill="{RED}" opacity=".7"/></g>'
+    return f'<g transform="{on_head(x, base, s)}"><path d="M-40,{hy-22} Q0,{hy-40} 40,{hy-22} L40,{hy-6} Q0,{hy-24} -40,{hy-6} Z" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="2"/><rect x="10" y="{hy-30}" width="16" height="16" fill="{RED}" opacity=".7"/></g>'
 
 
 def w_injured():
-    g = room("clinic") + person("omar15", 320, 520, 1.15, "hold", 1) + bandage_head(320, 520, 1.15)
+    g = room("clinic") + person("omar15", 320, 520, 1.15, "stand", 1) + bandage_head(320, 520, 1.15)
     g = g.replace(f'fill="{GOLD}"/><rect x="4" y="4" width="28" height="42" fill="#F3EBD8"/><rect x="36" y="4" width="28" height="42" fill="#F3EBD8"/>', f'fill="#FFFFFF"/>')
     g += f'<path d="M{320-50},{520-200} L{320+40},{520-90}" stroke="#FFFFFF" stroke-width="16" opacity=".9"/>'
     return svg(g)
@@ -450,11 +450,11 @@ def d3():
 
 def badr(k):
     if k == 1:
-        g = room("living") + person("badr15", 300, 520, 1.15, "drink", 1)
+        g = room("living") + person(dict(CAST["badr15"], in_hand="lolly"), 300, 520, 1.15, "drink", 1)
         g = g.replace('<path d="M-11,-30 L11,-30 L8,14 L-8,14 Z" fill="#CFE3EE" stroke="#FFFFFF" stroke-width="2.5" opacity=".95"/>', '<circle r="22" fill="#C8323C"/><line x1="0" y1="20" x2="0" y2="60" stroke="#F3EBD8" stroke-width="6"/>')
         return svg(g + candy(500, 400, "#E2B85A", 10))
     if k == 2:
-        return ouch("badr15", spot="cheek", extra=hand_on(320 + 26 * 1.15, 520 - 250 * 1.15, SKIN["m"]))
+        return ouch("badr15", spot="cheek")
     if k == 3:
         return svg(waiting_bg() + person("badr15", 300, 520, 1.1, "self", 1) + clock(560, 70, 50, 10))
     if k == 4:

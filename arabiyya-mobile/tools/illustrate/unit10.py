@@ -121,7 +121,7 @@ M['u10_r_malik'] = svg(sky("#9FD2F0") + sun(110, 90, 40) + '<rect y="390" width=
                        + P('malik', 160, 520, 0.8, 'wave', 1, turn=1) + P('mother', 280, 520, 0.75, 'stand', 1, turn=1) + suitcase(380, 470, 0.9))
 M['u10_r_salih'] = svg(season('winter')[season('winter').find('>') + 1:season('winter').rfind('</svg>')] + P('salih', 320, 540, 1.0, 'stand', 1))
 M['u10_r_umar'] = svg(sky("#9AA7B4", "#C6CFD7") + '<rect y="400" width="640" height="80" fill="#C9B18A"/>' + leafy_tree(200, 420, 0.95) + rain(50, 6)
-                      + P('friend', 200, 520, 0.8, 'stand', 1, turn=1) + P('umar', 420, 520, 0.85, 'hold', -1, turn=-1) + umbrella(380, 230, 0.9, "#2E5E8C"))
+                      + P('friend', 200, 520, 0.8, 'stand', 1, turn=1) + umbrella(382, 225, 0.9, "#2E5E8C") + P('umar', 460, 520, 0.85, 'grip', -1, turn=-1))
 
 if __name__ == '__main__':
     import os, re

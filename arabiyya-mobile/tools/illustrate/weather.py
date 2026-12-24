@@ -266,7 +266,7 @@ def car_scene(who):
 # ---------------------------------------------------------------- vocabulary scenes
 def rains():
     return svg(sky("#9AA7B4", "#C6CFD7") + cloud(140, 70, 1.2, "#7C8794") + cloud(470, 60, 1.1, "#8A95A1") + '<rect y="400" width="640" height="80" fill="#7FA36B"/>'
-               + rain(70) + P('boy10', 320, 540, 1.1, 'hold', 1) + umbrella(320, 190, 1.1, "#3E7EC0"))
+               + rain(70) + umbrella(401, 200, 1.1, "#3E7EC0") + P('boy10', 300, 540, 1.1, 'grip', 1))
 
 
 def umbrella(x, y, s=1.0, c="#1E1A17", pattern=False):
@@ -287,13 +287,14 @@ def warm():
 def wet():
     drops = "".join(f'<path d="M{x},{y} q-8,14 0,20 q8,-6 0,-20 Z" fill="#7FA9CC"/>' for x, y in ((230, 200), (420, 230), (260, 330), (390, 360), (330, 260), (200, 420), (440, 430)))
     return svg('<rect width="640" height="480" fill="#D6E2EA"/><rect y="420" width="640" height="60" fill="#5B8DB0"/>' + P('boy10', 320, 560, 1.25, 'stand', 1)
-               + '<path d="M230,230 L410,230 L420,480 L220,480 Z" fill="#5B8DB0" opacity=".25"/>' + drops)
+               + drops)
 
 
-def door_scene(out=True):
+def door_scene(out=True, who='friend'):
     g = WALL + floor("#C9B18A") + '<rect x="360" y="110" width="160" height="290" fill="#CFE6F2"/><rect x="360" y="110" width="160" height="290" fill="none" stroke="#7A5534" stroke-width="10"/>'
     g += '<path d="M520,110 L600,90 L600,420 L520,400 Z" fill="#8E5A32"/>'
-    g += P('friend', 440 if out else 200, 520, 1.0, 'stand', 1, turn=1)
+    if who:
+        g += P(who, 440 if out else 200, 520, 1.0, 'stand', 1, turn=1)
     return g
 
 
@@ -334,7 +335,7 @@ def timeline():
 
 def stays():
     from home import sofa
-    return svg(room('living') + sofa(320, 420, 1.1) + P('father', 320, 470, 0.95, 'stand', 1) + '<rect x="200" y="380" width="240" height="40" fill="#4D5B6A"/>')
+    return svg(room('living') + sofa(320, 420, 1.1) + P('father', 320, 420, 0.8, 'stand', 1) + '<rect x="200" y="380" width="240" height="40" fill="#4D5B6A"/>')
 
 
 def left_behind():
@@ -359,9 +360,8 @@ def mild():
 
 
 def speaks(who="hassan"):
-    phone = '<rect x="360" y="230" width="44" height="80" rx="8" fill="#2A2620" transform="rotate(-20 382 270)"/>'
-    return svg('<rect width="640" height="480" fill="#E6EEF0"/>' + P(who, 320, 640, 1.55, 'stand', 1, turn=1) + phone
-               + f'<path d="M430,180 q20,20 0,40 M450,165 q34,35 0,70" stroke="{GOLD}" stroke-width="6" fill="none" stroke-linecap="round"/>')
+    return svg('<rect width="640" height="480" fill="#E6EEF0"/>' + P(who, 320, 580, 1.4, 'phone', 1, turn=1)
+               + f'<path d="M206,250 q-20,-20 0,-40 M186,265 q-34,-35 0,-70" stroke="{GOLD}" stroke-width="6" fill="none" stroke-linecap="round"/>')
 
 
 def temp():
@@ -383,7 +383,7 @@ def spends():
 
 
 def comes():
-    return svg(door_scene(False) + P('khalid10', 450, 520, 0.95, 'wave', -1, turn=-1) + P('hazim', 200, 520, 0.95, 'wave', 1, turn=1))
+    return svg(door_scene(False, None) + P('khalid10', 450, 520, 0.95, 'wave', -1, turn=-1) + P('hazim', 200, 520, 0.95, 'wave', 1, turn=1))
 
 
 def brings():
@@ -412,7 +412,7 @@ def desert():
 
 
 def coldn():
-    scarf = '<path d="M262,336 L378,336 L378,362 L262,362 Z" fill="#C8323C"/><rect x="340" y="350" width="26" height="80" fill="#C8323C"/>'
+    scarf = '<path d="M270,376 Q322,404 374,372 L380,400 Q324,432 266,404 Z" fill="#C8323C"/><path d="M340,398 L368,392 L374,474 L344,476 Z" fill="#A9262F"/><path d="M346,464 L374,462" stroke="#F3D0D2" stroke-width="5"/>'
     return svg(sky("#C9DCEB", "#EEF4F8") + '<rect y="400" width="640" height="80" fill="#FFFFFF"/>' + snow(60, 9) + P('salih', 320, 560, 1.1, 'stand', 1) + scarf)
 
 

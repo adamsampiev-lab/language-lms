@@ -75,12 +75,14 @@ def _man(p, x, t0):
         sh = "#8E1F2A" if p.get("ghutra") == "red" else "#8C8794"
         back = (_fill(DRAPE, g) + _fill("M330,640 C322,690 290,706 262,760 L262,1200 L240,1200 L240,770 C256,730 296,700 306,650 Z", sh).replace("/>", ' opacity=".28"/>')
                 + _fill(DRAPE_F, g) + _fill(DRAPE_F, sh).replace("/>", ' opacity=".28"/>'))
+    if p.get("hair") == "shaved":
+        h += _fill("M312,640 C296,575 316,531 366,531 C412,531 430,566 422,610 Z", _shade(skin, 0.97))
     h += _fill(EAR, skin) + _fill(FACE, skin)
     if beard:
         h += _fill(BEARD, "#2B2222" if kind == "ghutra" else hair)
     brow = hair if p.get("hair") != "grey" else "#8B847D"
     h += _line("M358,604 C364,598 372,597 380,600 M400,598 C407,595 414,597 419,601", brow, 5)
-    h += _eyes([(373.5, 624), (408.5, 622)], 5.4, 7.6, t0) + _line("M372,651 C381,661 395,661 404,651", "#8E3A3A", 4.4)
+    h += _eyes([(373.5, 624), (408.5, 622)], 5.4, 7.6, t0) + _line("M374,658 C382,650 395,650 403,658" if p.get("sad") else "M372,651 C381,661 395,661 404,651", "#8E3A3A", 4.4)
     if kind == "ghutra":
         h += _fill(GHUTRA, g)
         if p.get("ghutra") != "red":
@@ -95,7 +97,8 @@ def _man(p, x, t0):
         h += _fill(HAIR["side"], hair) + _helmet(366, 588, 76)
     else:
         style = ("d" if p.get("hair") in ("brown", "grey") else "c") if beard else ("a" if int(x) % 2 == 0 and x < 320 else "b")
-        h += _fill(HAIR[style], hair)
+        if p.get("hair") != "shaved":
+            h += _fill(HAIR[style], hair)
     if p.get("glasses"):
         h += _glasses((373.5, 625), (408.5, 624), 14.5)
     return back, h
@@ -170,6 +173,90 @@ def _nod(inner, amp, dur, begin):
             f'calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></g>')
 
 
+_clip = [0]
+
+
+def _sleeve(pts, c, fold, w=58):
+    """A bent sleeve: shoulder, elbow, wrist; the fold line marks its lower edge."""
+    (x0, y0), (x1, y1), (x2, y2) = pts
+    path = f"M{x0},{y0} L{x1},{y1} L{x2},{y2}"
+    return _line(path, fold, w + 5) + _line(path, c, w)
+
+
+# a loose fist or a flat palm, the wrist at (0, 0), the fingers upwards
+FIST = "M-17,4 C-24,-10 -24,-30 -14,-38 C-4,-45 14,-44 20,-34 C26,-24 24,-8 17,4 Z"
+PALM = "M-15,4 C-21,-12 -20,-30 -17,-44 C-14,-54 -5,-54 -4,-47 C-2,-57 7,-57 8,-47 C11,-54 18,-51 18,-42 C19,-28 19,-12 15,4 Z"
+
+
+def _hand(d, x, y, a, skin, skd, lines=""):
+    return f'<g transform="translate({x},{y}) rotate({a})">{_fill(d, skin)}{_line(lines, skd, 2.4) if lines else ""}</g>'
+
+
+FIST_L = "M-12,-26 L-2,-26 M-12,-16 L-2,-16"
+PALM_L = "M-4,-46 L-4,-28 M8,-46 L7,-28"
+
+
+def _bent(pose, p, c, fold, skin, skd, t0, bare=""):
+    """(sleeves over the body, hands over the head and the scarf) for the poses with bent arms. The shoulder stays round.
+    bare: the arm without a sleeve ("B" or "F"), for a pilgrim."""
+    B = lambda pts, w=58: _sleeve(pts, skin, skd, 46) if bare == "B" else _sleeve(pts, c, fold, w)
+    F = lambda pts, w=58: _sleeve(pts, skin, skd, 46) if bare == "F" else _sleeve(pts, c, fold, w)
+    sb, sf = SH_B, (SH_F[0] + 6, SH_F[1] + 4)
+    turn = lambda sleeve, hand, amp, at, dur=2.4: tuple(_spin(q, (0, amp, 0), at, dur, t0) for q in (sleeve, hand))
+    if pose == "grip":             # a fist round a pole (umbrella) at (470, 740)
+        return F([sf, (506, 852), (474, 762)], 54), _hand(FIST, 471, 754, -8, skin, skd, FIST_L)
+    if pose in ("hold", "carry"):  # "carry": the scene lays its own book, paper or box into the hands
+        low = 18 if p["g"] == "f" else 0
+        book = (f'<g transform="translate(0,{low - 30})"><path d="M296,764 Q328,752 357,766 Q386,752 418,764 L422,842 Q386,830 357,844 Q328,830 292,842 Z" fill="{p.get("book", "#2E5E8C")}"/>'
+                '<path d="M303,760 Q330,750 357,763 L357,834 Q330,822 300,832 Z M411,760 Q384,750 357,763 L357,834 Q384,822 414,832 Z" fill="#FFFDF6"/>'
+                + _line("M357,763 L357,834", "#D8CFB8", 3) + _line("M314,776 L346,778 M313,790 L346,792 M312,804 L346,806 M368,778 L400,776 M368,792 L401,790 M368,806 L402,804", "#CFC6B4", 3) + "</g>")
+        if pose == "carry":
+            book = ""
+        y = 822 + low
+        return (B([sb, (246, y + 38), (290, y)]) + F([sf, (470, y + 38), (426, y)]),
+                book + _hand(FIST, 288, y, 24, skin, skd, FIST_L) + _hand(FIST, 429, y, -24, skin, skd, FIST_L))
+    if pose == "pray":             # standing in prayer: the right hand over the left, on the chest
+        return (F([sf, (470, 852), (392, 816)]) + _hand(PALM, 398, 816, -76, skin, skd) + B([sb, (246, 852), (322, 812)]),
+                _hand(PALM, 318, 812, 80, skin, skd, PALM_L))
+    if pose == "self":
+        return turn(F([sf, (474, 856), (400, 812)]), _hand(PALM, 405, 815, -66, skin, skd, PALM_L), 1.6, SH_F)
+    if pose == "drink":
+        cup = (f'<g transform="translate(424,664) rotate(-24)"><path d="M-19,-34 L19,-34 L15,24 L-15,24 Z" fill="#FFFFFF" stroke="#C9D3DB" stroke-width="2"/>'
+               f'<path d="M-16.5,-20 L16.5,-20 L13,20 L-13,20 Z" fill="{p.get("cup", "#CFE3EE")}"/></g>')
+        if p.get("in_hand") == "tissue":
+            cup = _fill("M398,640 L440,632 L452,676 L430,690 L404,682 Z", "#FFFFFF") + _line("M398,640 L440,632 L452,676 L430,690 L404,682 Z M412,650 L424,676", "#D8D6D0", 2.4)
+        elif p.get("in_hand") == "lolly":
+            cup = _line("M440,690 L424,664", "#F3EBD8", 6) + '<circle cx="418" cy="656" r="17" fill="#C8323C"/>' + _line("M410,656 A8,8 0 1 1 420,663", "#F2A0A6", 3)
+        return turn(F([sf, (500, 836), (462, 704)], 54), cup + _hand(FIST, 456, 696, -38, skin, skd, FIST_L), 3, SH_F, 2.6)
+    if pose == "cheek":
+        return turn(F([sf, (498, 836), (452, 706)], 54), _hand(PALM, 446, 694, -26, skin, skd, PALM_L), 1.5, SH_F)
+    if pose == "head":
+        return turn(F([sf, (518, 772), (462, 630)], 54), _hand(PALM, 452, 616, -44, skin, skd, PALM_L), 1.5, SH_F)
+    if pose == "phone":
+        return (B([sb, (212, 830), (272, 688)], 54), '<rect x="-13" y="-34" width="26" height="66" rx="6" fill="#2A2620" transform="translate(300,634) rotate(12)"/>'
+                + _hand(FIST, 280, 676, 22, skin, skd, FIST_L))
+    sleeve, hand = B([sb, (212, 826), (262, 686)], 54), _hand(PALM, 268, 672, 18, skin, skd, PALM_L)
+    if pose == "ear":
+        return turn(sleeve, hand, 1.5, SH_B)
+    return sleeve + F([sf, (506, 826), (462, 686)], 54), hand + _hand(PALM, 456, 672, -18, skin, skd, PALM_L)      # "ears": both hands over the ears
+
+
+def _ihram(torso, skin, skd, look, no_arm):
+    """The pilgrim's two white cloths: the left shoulder is covered, the person's right shoulder is bare."""
+    _clip[0] += 1
+    i = f"wrap{_clip[0]}"
+    white, line = "#FBF9F6", "#D8D3DA"
+    wrap = "M392,690 L520,690 L520,1200 L200,1200 L200,872 C262,846 322,792 392,690 Z"
+    folds = "M404,712 C346,800 286,852 214,884 M424,730 C372,816 306,872 232,908 M440,770 C404,836 350,884 290,918"
+    if look < 0:                   # seen from the other side the right shoulder is the near one
+        flip = f'transform="translate({2 * CX},0) scale(-1,1)"'
+    else:
+        flip = ""
+    body = (_fill(torso, skin) + ("" if no_arm else _line("M299,770 C300,790 300,810 298,826", skd, 3.4)) + f'<clipPath id="{i}"><path d="{torso}"/></clipPath><g clip-path="url(#{i})"><g {flip}>'
+            + _fill(wrap, white) + _line(folds, line, 3.4) + "</g></g>")
+    return body, "", ""
+
+
 def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
     if isinstance(p, str):
         p = art.CAST[p]
@@ -182,29 +269,39 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
     c = "#F7F4F2" if white else p["cloth"]
     fold = "#D8D3DA" if white else _shade(c, 0.82)
     deep = "#BDB7C2" if white else _shade(c, 0.62)
+    if top == "ihram":
+        c, fold, deep = "#FBF9F6", "#D8D3DA", "#BDB7C2"
     t0 = art._t(x)
     k = K * s
-    if pose == "shake":            # the two stand so that the hands meet in the middle of the picture
+    pair = pose == "handshake"
+    if pair:                       # the two stand so that the hands meet in the middle of the picture
         look = face
         x = 320 - face * SHAKE * k
         t0 = 0
-    cy = base - (212 if pose == "shake" else 162) * s
+    cy = base - (212 if pair else 162) * s
 
     talk, wave = pose in ("talk", "point"), pose == "wave"
-    cross, near = pose == "shake" and face == 1, pose == "shake" and face == -1
+    cross, near = pair and face == 1, pair and face == -1
     front_wave = wave and face == look
-    arm_front = talk or near or front_wave
-    arm_back = wave and not front_wave
+    # one hand forward (to give, wash, put): "shake" of a person alone; raised or folded arms: see _bent
+    reach = pose == "shake"
+    bent = {"self": "F", "drink": "F", "cheek": "F", "head": "F", "ear": "B", "phone": "B", "hold": "FB", "carry": "FB", "grip": "F", "pray": "FB", "ears": "FB"}.get(pose, "")
+    arm_front = talk or near or front_wave or reach or "F" in bent
+    arm_back = (wave and not front_wave) or "B" in bent
+    ihram = top == "ihram"
     torso = TOP + (F_NONE if arm_front else F_DOWN) + (B_NONE if arm_back else B_DOWN)
 
     # --- folds of the torso and the sleeves that hang
     d = ""
-    if arm_back:
+    if arm_back and not bent:
         d += _fill("M268,814 C284,806 296,792 301,776 C301,860 294,980 290,1200 L268,1200 Z", fold) + _line("M276,722 C300,733 309,772 292,800 C287,808 280,812 274,815", fold, 3.4)
-    else:
+    elif not bent:
         if not cross:
             d += _line("M263,733 C286,735 299,766 299,802", fold, 3.4) + _fill("M297.5,798 C299,860 293,960 284,1200 L306,1200 C303,1040 301,900 300.7,798 Z", fold)
-    if arm_front:
+    if bent:
+        if not arm_back:
+            d += _line("M263,733 C286,735 299,766 299,802", fold, 3.4) + _fill("M297.5,798 C299,860 293,960 284,1200 L306,1200 C303,1040 301,900 300.7,798 Z", fold)
+    elif arm_front:
         d += _fill("M441,765 C446,785 446,790 445,810 L445,1200 L436,1200 C440,1000 441,860 441,765 Z", fold)
     else:
         d += _fill("M441,768 C446,860 456,960 468,1200 L444,1200 C442,1040 441,900 441,768 Z", fold)
@@ -238,16 +335,19 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
         d2 = _line("M318,722 C322,775 342,806 368,812 M400,722 C404,770 396,804 384,812", "#3A3F4A", 5.5) + '<circle cx="376" cy="820" r="12" fill="#8D97A2"/><circle cx="376" cy="820" r="6" fill="#D5DAE0"/>'
     else:
         d2 = ""
-    if p.get("bag"):
+    if p.get("bag") and pose not in ("hold", "carry"):
         d2 += _line("M284,718 C330,790 380,880 436,1000", "#4A382E", 12)
 
     # --- arms that move
+    cloth = (c, fold, deep)
+    if ihram and ((arm_back and look > 0) or (arm_front and look < 0)):
+        c, fold, deep = skin, skd, skin
     arm_under = arm_over = ""
     dur = 1.6
-    if talk:
+    if talk or reach:
         arm = (_fill(HAND_TALK, skin) + _line("M577,748 L608,738 M579,757 L613,748 M581,766 L607,757", skd, 2.6)
                + _fill("M536,806 L546,789 C551,796 555,806 553,814 Z", deep) + _fill(ARM_TALK, c) + _line("M480,803 C466,814 458,826 455,840", fold, 3.4))
-        arm_under = _spin(arm, (0, -5, 0), SH_F, dur, t0)
+        arm_under = _spin(arm, (0, -5, 0) if talk else (0, 2, 0), SH_F, dur if talk else 2.2, t0)
     elif wave:
         arm = (_fill("M196,698 C206,690 240,694 248,707 C240,720 206,718 196,698 Z", deep) + _fill(HAND_WAVE, skin)
                + _line("M238,625 L230,650 M251,619 L241,650 M263,621 L253,652", skd, 2.6) + _fill(ARM_WAVE, c) + _line("M238,751 C237,778 231,798 224,812", fold, 3.4))
@@ -263,13 +363,30 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
         arm = (_fill("M588,856 C574,874 566,905 573,929 C584,922 596,880 588,856 Z", deep) + _fill(ARM_NEAR, c) + _line("M509,830 C496,832 486,840 480,850", fold, 3.4))
         arm_under = _spin(arm, (0, 1.9, 0), SH_F, 1.3, 0)
 
-    amp = {"talk": 4, "point": 4, "shake": 2.5, "wave": 2.5}.get(pose, 0)
+    amp = {"talk": 4, "point": 4, "handshake": 2.5, "wave": 2.5}.get(pose, 0)
+    if pose in ("cheek", "head", "ear", "ears"):
+        p = dict(p, sad=True)
     back, head = _woman(p, t0) if woman else _man(p, x, t0)
     head = _nod(head, amp, 1.6 if talk else 2.6, t0)
     neck = "" if woman else _fill(NECK, skin) + _fill(CHIN, skd)
-    g = back + neck + arm_under + _fill(torso, c) + d + over_neck + d2 + arm_over + head
+    arm_top = ""
+    c, fold, deep = cloth
+    if bent:
+        arm_over, arm_top = _bent(pose, p, c, fold, skin, skd, t0, ("B" if look > 0 else "F") if ihram else "")
+    if ihram:
+        torso_fill, d, over_neck = _ihram(torso, skin, skd, look, bool(bent) or arm_back)
+    else:
+        torso_fill = _fill(torso, c)
+    if p.get("wide"):              # broad or thin people: the body is stretched, the head stays
+        w = 1 + p["wide"] / 120
+        wide = lambda q: f'<g transform="translate({CX},0) scale({w:.3f},1) translate({-CX},0)">{q}</g>' if q else ""
+        back, neck, arm_under, torso_fill, d, over_neck, d2, arm_over = back, wide(neck), wide(arm_under), wide(torso_fill), wide(d), wide(over_neck), wide(d2), wide(arm_over)
+    g = back + neck + arm_under + torso_fill + d + over_neck + d2 + arm_over + head + arm_top
     if look < 0:
         g = f'<g transform="translate({2 * CX},0) scale(-1,1)">{g}</g>'
     if badge:
         g += f'<g transform="translate({CX + 54},{CY + 82}) scale(.56)">{art.flag(badge, 0, 0, 80)}</g>'
-    return f'<g transform="translate({x:.1f},{cy:.1f}) scale({k:.3f}) translate({-CX},{-CY})">{g}</g>'
+    if not pair and base <= 465:   # someone behind a table, on a sofa, on a horse: the body ends at `base`
+        _clip[0] += 1
+        g = (f'<clipPath id="cut{_clip[0]}"><rect x="-200" y="0" width="1200" height="{CY + 162 / K:.0f}"/></clipPath><g clip-path="url(#cut{_clip[0]})">{g}</g>')
+    return f'<!--P {x:.1f} {s:.3f} {pose} {look}--><g transform="translate({x:.1f},{cy:.1f}) scale({k:.3f}) translate({-CX},{-CY})">{g}</g>'

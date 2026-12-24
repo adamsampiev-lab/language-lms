@@ -245,16 +245,16 @@ def travel():
 
 
 def reader(who="boy", bg="living", hold=True):
-    g = room(bg) + armchair(320, 470, 1.1, "#8C3B2E") + P(who, 320, 440, 0.8, 'hold', 1) + book(330, 360, 0.35, "#2E5E8C")
+    g = room(bg) + armchair(320, 470, 1.1, "#8C3B2E") + P(who, 320, 440, 0.8, 'carry', 1) + book(330, 360, 0.35, "#2E5E8C")
     return svg(g)
 
 
 def old_reader():
-    return svg('<rect width="640" height="480" fill="#D8CFC0"/>' + shelves("", 40, 4).replace('fill="#EFE6D4"', 'fill="#D8CFC0"', 1) + armchair(320, 480, 1.2, "#4D5B6A") + P('old_man', 320, 460, 0.85, 'hold', 1) + book(330, 370, 0.35, "#7B2D3B"))
+    return svg('<rect width="640" height="480" fill="#D8CFC0"/>' + shelves("", 40, 4).replace('fill="#EFE6D4"', 'fill="#D8CFC0"', 1) + armchair(320, 480, 1.2, "#4D5B6A") + P('old_man', 320, 460, 0.85, 'carry', 1) + book(330, 370, 0.35, "#7B2D3B"))
 
 
 def in_library():
-    return svg(shelves(P('shakir', 320, 520, 1.0, 'hold', 1) + book(330, 420, 0.4, "#2E7D4B")))
+    return svg(shelves(P('shakir', 320, 520, 1.0, 'carry', 1) + book(330, 420, 0.4, "#2E7D4B")))
 
 
 def library_big():
@@ -262,18 +262,18 @@ def library_big():
 
 
 def paper_reader():
-    return svg(room('living') + P('sharif12', 320, 540, 1.1, 'hold', 1) + newspaper(320, 380, 0.55))
+    return svg(room('living') + P('sharif12', 320, 540, 1.1, 'carry', 1) + newspaper(320, 430, 0.5))
 
 
 def keen():
-    g = room('living') + P('boy', 320, 520, 1.0, 'hold', 1) + book(330, 420, 0.4, "#C8323C")
+    g = room('living') + P('boy', 320, 520, 1.0, 'carry', 1) + book(330, 420, 0.4, "#C8323C")
     g += '<path d="M440,170 C420,140 380,160 405,190 L440,225 L475,190 C500,160 460,140 440,170 Z" fill="#C8323C"/>'
     return svg(g)
 
 
 def useful():
     g = card("#F6E7C4") + "".join(sparkle(x, y, r) for x, y, r in ((120, 110, 20), (520, 100, 24), (560, 300, 16)))
-    g += P('student_m', 300, 540, 1.1, 'hold', 1) + book(310, 430, 0.45, "#2E7D4B")
+    g += P('student_m', 300, 540, 1.1, 'carry', 1) + book(310, 430, 0.45, "#2E7D4B")
     g += '<circle cx="470" cy="160" r="46" fill="#F2D98A"/><rect x="452" y="200" width="36" height="30" rx="6" fill="#9AA3AD"/>' + "".join(f'<line x1="{470 + 64*math.cos(a):.0f}" y1="{160 + 64*math.sin(a):.0f}" x2="{470 + 84*math.cos(a):.0f}" y2="{160 + 84*math.sin(a):.0f}" stroke="{GOLD}" stroke-width="6" stroke-linecap="round"/>' for a in [i * math.pi / 4 for i in range(8)])
     return svg(g)
 
@@ -400,7 +400,7 @@ def hours_card(scene_svg, n):
 
 
 def study_desk(who="student_m"):
-    return svg(room('living') + P(who, 300, 470, 0.9, 'hold', 1) + '<rect x="120" y="400" width="400" height="20" fill="#8E5A32"/><rect x="140" y="420" width="16" height="60" fill="#6E4A2A"/><rect x="484" y="420" width="16" height="60" fill="#6E4A2A"/>' + book(310, 392, 0.4, "#2E5E8C"))
+    return svg(room('living') + P(who, 300, 470, 0.9, 'carry', 1) + '<rect x="120" y="400" width="400" height="20" fill="#8E5A32"/><rect x="140" y="420" width="16" height="60" fill="#6E4A2A"/><rect x="484" y="420" width="16" height="60" fill="#6E4A2A"/>' + book(310, 392, 0.4, "#2E5E8C"))
 
 
 def writer():
@@ -415,7 +415,7 @@ def waiter_scene():
 
 
 def office_work():
-    return svg(room('office') + P('engineer', 320, 500, 1.0, 'stand', 1) + '<rect x="160" y="420" width="320" height="20" fill="#8E5A32"/>' + laptop(320, 415, 0.5))
+    return svg(room('office') + P('engineer', 320, 478, 1.0, 'stand', 1) + '<rect x="160" y="420" width="320" height="20" fill="#8E5A32"/>' + laptop(320, 425, 0.45))
 
 
 def blue_shirt():

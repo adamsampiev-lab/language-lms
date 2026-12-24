@@ -5,6 +5,7 @@ from art import bubble
 import unit4
 
 M = {}
+import art
 P = person
 
 
@@ -14,6 +15,8 @@ def holding(who, x, base, s, face, thing):
     sh = (62 if p["g"] == "m" else 54) + p.get("wide", 0)
     hx = x + face * (sh - 6 + 94) * s
     hy = base - 112 * s
+    if art.LOOK == 3:      # the open palm
+        hx = x + face * 176 * s
     return P(who, x, base, s, 'shake', face) + thing(hx, hy)
 
 

@@ -3,7 +3,8 @@ import math
 import sys; sys.path.insert(0, '.')
 from study import *  # noqa
 from study import t as T_
-from art import CAST, person, svg, room, W, H, GOLD, name_tag
+import art
+from art import CAST, person, svg, room, W, H, GOLD, name_tag, on_head
 from home import SKY, PAVE, palm
 from daily import clock
 
@@ -12,7 +13,7 @@ CAST.update({
     "ali_eng": dict(g="m", skin="t", top="thobe", cloth="#FFFFFF", hair="black", beard="short", helmet=True),
     "pharm": dict(g="m", skin="t", top="coat", cloth="#E8E2D2", hair="black", beard="short", glasses=True),
     "nurse_m": dict(g="m", skin="m", top="polo", cloth="#3E8E8A", hair="black", beard="none"),
-    "pilot": dict(g="m", skin="l", top="jacket", cloth="#1F2A3D", inner="#FFFFFF", hair="brown", beard="none"),
+    "pilot": dict(g="m", skin="l", top="jacket", cloth="#1F2A3D", inner="#FFFFFF", hair="brown", beard="none", head="police"),
     "patient": dict(g="m", skin="m", top="thobe", cloth="#FFFFFF", hair="black", beard="none"),
     "maryam_t": dict(g="f", skin="m", top="abaya", cloth="#1E1A17", hijab="#2A2620"),
     "zaynab_t": dict(g="f", skin="l", top="abaya", cloth="#2A2620", hijab="#3A3F4A", glasses=True),
@@ -31,6 +32,9 @@ CREAM_BG = '<rect width="640" height="480" fill="#F3EBD8"/>'
 
 def pilot_kit(x, base, s, turn=0):
     """Pilot cap and headset over a person drawn at (x, base, s)."""
+    if art.LOOK == 3:      # the cap belongs to the head (head="police"); dark glasses and shoulder marks go over it
+        return (f'<g transform="translate({x},{base}) scale({s})"><path d="M-2,-226 L52,-228" stroke="#15120D" stroke-width="4"/><rect x="-2" y="-232" width="28" height="19" rx="8" fill="#15120D"/>'
+                f'<rect x="30" y="-234" width="26" height="19" rx="8" fill="#15120D"/><rect x="-66" y="-134" width="26" height="8" rx="2" fill="{GOLD}"/><rect x="50" y="-136" width="24" height="8" rx="2" fill="{GOLD}"/></g>')
     hy = -270
     return (f'<g transform="translate({x},{base}) scale({s})">'
             f'<path d="M-44,{hy-30} Q-40,{hy-78} 0,{hy-80} Q40,{hy-78} 44,{hy-30} Z" fill="#1F2A3D"/>'
@@ -42,9 +46,9 @@ def pilot_kit(x, base, s, turn=0):
             '<rect x="-46" y="-120" width="22" height="8" fill="' + GOLD + '"/><rect x="24" y="-120" width="22" height="8" fill="' + GOLD + '"/></g>')
 
 
-def nurse_cap(x, base, s):
+def nurse_cap(x, base, s, turn=1):
     hy = -270
-    return f'<g transform="translate({x},{base}) scale({s})"><path d="M-40,{hy-24} Q-38,{hy-66} 0,{hy-68} Q38,{hy-66} 40,{hy-24} Z" fill="#3E8E8A"/><path d="M-40,{hy-24} L40,{hy-24}" stroke="#2F6E6A" stroke-width="5"/></g>'
+    return f'<g transform="{on_head(x, base, s, turn)}"><path d="M-40,{hy-24} Q-38,{hy-66} 0,{hy-68} Q38,{hy-66} 40,{hy-24} Z" fill="#3E8E8A"/><path d="M-40,{hy-24} L40,{hy-24}" stroke="#2F6E6A" stroke-width="5"/></g>'
 
 
 def office(sign=""):
@@ -100,7 +104,7 @@ def counter(y=360):
 
 
 def pharmacy(customer=False):
-    who = P('pharm', 400 if customer else 320, 520, 1.1, 'hold' if customer else 'stand', -1, turn=-1 if customer else 0)
+    who = P('pharm', 400 if customer else 320, 520, 1.1, 'stand', -1, turn=-1 if customer else 0)
     cust = P('friend', 140, 520, 0.95, 'point', 1, turn=1) if customer else ""
     return svg(pharmacy_bg() + who + cust + counter(400))
 
@@ -118,7 +122,7 @@ def cockpit(person_key='pilot'):
 
 def eng_desk():
     return svg('<rect width="640" height="480" fill="#E4EAE0"/><rect y="400" width="640" height="80" fill="#B9A588"/><rect x="40" y="60" width="200" height="150" fill="#A8C48E"/>'
-               + P('ali_eng', 330, 500, 1.05, 'point', 1, turn=1)
+               + P('ali_eng', 330, 470, 1.0, 'point', 1, turn=1)
                + '<rect x="180" y="330" width="420" height="20" rx="4" fill="#E8DCC4"/><rect x="200" y="350" width="14" height="60" fill="#8E7A5A"/><rect x="566" y="350" width="14" height="60" fill="#8E7A5A"/>'
                '<g transform="translate(450,320) rotate(-6)"><rect x="-120" y="-30" width="240" height="40" fill="#FFFFFF" stroke="#2E5E8C" stroke-width="3"/>'
                + "".join(f'<line x1="{x}" y1="-24" x2="{x}" y2="4" stroke="#2E5E8C" stroke-width="2"/>' for x in range(-100, 120, 24))
@@ -133,7 +137,7 @@ def nursing():
     bed = '<rect x="40" y="300" width="330" height="60" rx="10" fill="#FFFFFF" stroke="#C5D3D6" stroke-width="4"/><rect x="40" y="270" width="80" height="40" rx="14" fill="#DDE8EC"/><rect x="60" y="360" width="12" height="50" fill="#9AA3AD"/><rect x="340" y="360" width="12" height="50" fill="#9AA3AD"/>'
     drip = '<line x1="430" y1="80" x2="430" y2="400" stroke="#9AA3AD" stroke-width="6"/><rect x="410" y="80" width="40" height="60" rx="10" fill="#CFE3EE" stroke="#9AA3AD" stroke-width="3"/><path d="M430,140 Q420,220 330,300" stroke="#9AA3AD" stroke-width="3" fill="none"/>'
     return svg('<rect width="640" height="480" fill="#EAF1F2"/><rect y="400" width="640" height="80" fill="#C5D3D6"/>' + drip + bed
-               + P('nurse_m', 510, 500, 1.0, 'hold', -1, turn=-1) + nurse_cap(510, 500, 1.0))
+               + P('nurse_m', 510, 500, 1.0, 'stand', -1, turn=-1) + nurse_cap(510, 500, 1.0, -1))
 
 
 def hours(n, start=12):

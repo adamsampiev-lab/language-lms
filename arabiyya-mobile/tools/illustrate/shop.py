@@ -248,7 +248,7 @@ def counter_front(y=380, c="#8E5A32"):
 
 
 def bookshop(buyer='student_m'):
-    return svg(shelves() + P('seller', 440, 520, 1.0, 'hold', -1, turn=-1) + P(buyer, 170, 520, 1.0, 'talk', 1, turn=1) + counter_front(400)
+    return svg(shelves() + P('seller', 440, 520, 1.0, 'stand', -1, turn=-1) + P(buyer, 170, 520, 1.0, 'talk', 1, turn=1) + counter_front(400)
                + textbook(330, 430, "مُعْجَم", "#7B2D3B", "", 0.28, -4))
 
 
@@ -281,8 +281,8 @@ def says():
 
 
 def take():
-    bag = '<path d="M290,300 L370,300 L380,400 L280,400 Z" fill="#E8C266"/><path d="M305,300 Q330,260 355,300" stroke="#8E5A32" stroke-width="6" fill="none"/>'
-    return svg(shelves() + P('seller', 450, 520, 1.0, 'hold', -1, turn=-1) + P('student_m', 190, 520, 1.0, 'hold', 1, turn=1) + bag)
+    bag = '<path d="M296,402 L372,402 L380,496 L288,496 Z" fill="#E8C266"/><path d="M310,404 Q334,384 358,404" stroke="#8E5A32" stroke-width="6" fill="none"/>'
+    return svg(shelves() + P('seller', 510, 520, 1.0, 'stand', -1, turn=-1) + P('student_m', 150, 520, 1.0, 'shake', 1, turn=1) + bag)
 
 
 def here():
@@ -292,8 +292,8 @@ def here():
 
 
 def buys():
-    return svg(shelves() + counter_front(400) + P('seller', 450, 520, 1.0, 'stand', -1, turn=-1) + P('rashid', 180, 520, 1.0, 'hold', 1, turn=1)
-               + note(20, 320, 330, 0.35, -10))
+    return svg(shelves() + counter_front(400) + P('seller', 450, 520, 1.0, 'stand', -1, turn=-1) + P('rashid', 160, 520, 1.0, 'shake', 1, turn=1)
+               + note(20, 352, 376, 0.35, -10))
 
 
 def buyer():

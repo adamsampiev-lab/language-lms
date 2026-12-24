@@ -43,10 +43,10 @@ M['u7_w_science'] = svg(subject_book("science", "العُلوم", "#2E7D6B"))
 M['u7_w_maths'] = svg(subject_book("maths", "الرِّياضِيّات", "#2E5E8C"))
 M['u7_w_islamic'] = svg(subject_book("islamic", "الثَّقافَةُ الإِسْلامِيَّة", "#7B2D3B"))
 M['u7_w_came'] = svg(classroom() + '<rect x="520" y="140" width="100" height="260" fill="#7A5534"/><rect x="510" y="130" width="120" height="12" fill="#5E3F25"/>' + P('teacher', 470, 490, 1.0, 'wave', -1, turn=-1))
-M['u7_w_exam'] = svg(classroom("اِخْتِبار") + desk(320, 470, 260) + P('ghassan', 320, 470, 0.85, 'hold', 1) + paper(320, 385, 110, 50, 0))
+M['u7_w_exam'] = svg(classroom("اِخْتِبار") + desk(320, 470, 260) + P('ghassan', 320, 470, 0.85, 'carry', 1) + paper(320, 385, 110, 50, 0))
 M['u7_w_period'] = svg(classroom("الحِصَّةُ الأولى") + P('teacher', 470, 490, 0.95, 'point', -1, turn=-1) + clock(90, 90, 52, 7))
 M['u7_w_board'] = svg(classroom("لَوْحَة") + P('teacher_f', 520, 490, 0.9, 'point', -1, turn=-1))
-M['u7_w_writes'] = svg(room('office') + desk(330, 470, 300) + P('malay', 330, 470, 0.9, 'hold', 1) + paper(330, 383, 140, 50, -3) + '<path d="M380,360 l30,-40" stroke="#2E5E8C" stroke-width="7" stroke-linecap="round"/>')
+M['u7_w_writes'] = svg(room('office') + desk(330, 470, 300) + P('malay', 330, 470, 0.9, 'carry', 1) + paper(330, 383, 140, 50, -3) + '<path d="M380,360 l30,-40" stroke="#2E5E8C" stroke-width="7" stroke-linecap="round"/>')
 M['u7_w_ends'] = svg(SKY + PAVE + '<rect x="420" y="160" width="14" height="240" fill="#9AA3AD"/>' + "".join(f'<rect x="{434+i*22}" y="160" width="22" height="22" fill="{"#1E1A17" if (i+j)%2 else "#FFFFFF"}"/>' for i in range(4) for j in range(1))
                      + "".join(f'<rect x="{434+i*22}" y="182" width="22" height="22" fill="{"#FFFFFF" if (i)%2 else "#1E1A17"}"/>' for i in range(4)) + P('runner_m' if False else 'said', 330, 500, 0.9, 'wave', 1))
 M['u7_w_starts'] = svg(SKY + PAVE + '<line x1="140" y1="400" x2="140" y2="470" stroke="#FFFFFF" stroke-width="8"/>' + P('khalil', 240, 500, 0.9, 'point', 1, turn=1)
@@ -54,7 +54,7 @@ M['u7_w_starts'] = svg(SKY + PAVE + '<line x1="140" y1="400" x2="140" y2="470" s
 M['u7_w_looks'] = svg(classroom() + P('ghalib', 120, 490, 1.0, 'stand', 1, turn=1) + '<path d="M170,190 Q210,160 240,170" stroke="#5A6475" stroke-width="5" fill="none" stroke-dasharray="8 8"/>')
 
 # words, dialogue 2
-M['u7_w_studies'] = svg(room('office') + desk(330, 470, 300) + P('ghassan', 330, 470, 0.9, 'hold', 1) + book(330, 380, 0.35, "#2E5E8C"))
+M['u7_w_studies'] = svg(room('office') + desk(330, 470, 300) + P('ghassan', 330, 470, 0.9, 'carry', 1) + book(330, 380, 0.35, "#2E5E8C"))
 M['u7_w_medicine'] = svg(college("كُلِّيَّةُ الطِّبِّ", glass=True))
 M['u7_w_education'] = svg(college("كُلِّيَّةُ التَّرْبِيَة", "#E3D2B0"))
 M['u7_w_teacher_f'] = svg(classroom("أ ب ت") + P('teacher_f', 160, 500, 1.0, 'point', 1, turn=1))
@@ -93,7 +93,7 @@ M['u7_g_comp_college'] = svg(college("كُلِّيَّةُ الحاسوب", glas
 M['u7_g_q_mosque'] = svg(mosque_v(3))
 M['u7_g_q_house'] = svg(room('living') + P('qasim', 190, 490, 0.95, 'talk', 1, turn=1) + P('ghassan', 450, 490, 0.95, 'stand', -1, turn=-1))
 M['u7_g_q_room'] = unit4.M['u4_w_sleeps']
-M['u7_g_q_library'] = svg(shelves(P('teacher', 320, 500, 1.0, 'hold', 1) + book(330, 350, 0.3, "#7B2D3B")))
+M['u7_g_q_library'] = svg(shelves(P('teacher', 320, 500, 1.0, 'carry', 1) + book(326, 432, 0.4, "#7B2D3B")))
 M['u7_g_coffee'] = unit5.M['u5_l_sips']
 M['u7_g_book'] = unit4.M['u4_w_book']
 M['u7_g_sweep'] = unit4.M['u4_w_sweeps']
@@ -105,7 +105,7 @@ M['u7_g_clock3'] = clk(3); M['u7_g_clock4'] = clk(4); M['u7_g_clock5'] = clk(5);
 M['u7_g_tt5'] = svg(tt_card(5)); M['u7_g_tt6'] = svg(tt_card(6))
 M['u7_g_bus'] = unit4.M['u4_w_bus']; M['u7_g_car'] = unit4.M['u4_w_car']
 M['u7_g_reads_paper'] = unit4.M['u4_w_paper']
-M['u7_g_schoolgirl'] = svg(classroom() + P('schoolgirl', 320, 500, 1.1, 'hold', 1) + book(330, 330, 0.3, "#C8323C"))
+M['u7_g_schoolgirl'] = svg(classroom() + P('schoolgirl', 320, 500, 1.1, 'carry', 1) + book(326, 430, 0.42, "#C8323C"))
 M['u7_g_cal_muharram'] = svg(BG_CREAM + calendar("مُحَرَّم", "١"))
 M['u7_g_cal_safar'] = svg(BG_CREAM + calendar("صَفَر", "١"))
 M['u7_g_cal_shaban'] = svg(BG_CREAM + calendar("شَعْبان", "١"))
@@ -119,7 +119,7 @@ M['u7_s_mosque'] = svg(musalla() + P('ghassan', 400, 500, 0.9, 'hold', -1, turn=
 M['u7_s_bus'] = svg(SKY + PAVE + bus(400, 420, 0.85) + P('ghassan', 130, 500, 0.8, 'wave', 1, turn=1))
 M['u7_s_desk'] = M['u7_w_studies']
 M['u7_s_exam'] = M['u7_w_exam']
-M['u7_s_magazine'] = svg(shelves(P('ghassan', 320, 500, 1.0, 'hold', 1) + newspaper(330, 345, 0.45)))
+M['u7_s_magazine'] = svg(shelves(P('ghassan', 320, 500, 1.0, 'carry', 1) + newspaper(326, 415, 0.42)))
 M['u7_s_ahmad'] = svg(room('class') + P('malay', 320, 640, 1.55) + name_tag("أَحْمَد", 320, 430))
 M['u7_s_zaynab'] = bust('pak_f', badge='pk', tag="زَيْنَب")
 M['u7_s_anwar'] = bust('syria_m', badge='sy', tag="أَنْوَر")

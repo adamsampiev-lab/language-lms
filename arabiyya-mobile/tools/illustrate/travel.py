@@ -171,7 +171,7 @@ def headset(x, y, s=1.0):
 def d1():
     g = terminal() + counter(0, 330, 330) + '<rect x="40" y="250" width="200" height="60" rx="8" fill="#2E7D6B"/>' + T_(140, 292, "الحَجْزُ", 30, "#FFFFFF")
     g += P('clerk', 150, 470, 0.9, 'talk', 1, turn=1) + counter(0, 330, 360)
-    g += P('traveller13', 460, 520, 1.0, 'hold', -1, turn=-1) + bag(570, 470, 0.5, "#2E5E8C") + ticket(360, 340, 0.3, -10)
+    g += P('traveller13', 460, 520, 1.0, 'shake', -1, turn=-1) + bag(570, 470, 0.5, "#2E5E8C") + ticket(284, 378, 0.3, -10)
     return svg(g)
 
 
@@ -179,7 +179,7 @@ def d2():
     g = terminal(False) + '<rect x="40" y="150" width="280" height="200" fill="#C9D3DB"/><rect x="60" y="170" width="240" height="130" fill="#E9F2F7"/>'
     g += T_(180, 140, "الجَوازاتُ", 30, "#2E5E8C")
     g += P('officer', 180, 420, 0.75, 'talk', 1, turn=1) + counter(30, 330, 340, "#6E7F8E")
-    g += P('kashmiri', 460, 520, 1.0, 'hold', -1, turn=-1) + passport("generic", 350, 320, 0.3, -12)
+    g += P('kashmiri', 480, 520, 1.0, 'shake', -1, turn=-1) + passport("generic", 300, 362, 0.28, -12)
     return svg(g)
 
 
@@ -267,7 +267,7 @@ def w_bag(col="#C8323C"):
 
 
 def loses():
-    g = terminal() + P('bangla', 320, 520, 1.0, 'self', 1)
+    g = terminal() + P('bangla', 320, 520, 1.0, 'head', 1)
     g += T_(170, 180, "؟", 90, "#C8323C") + T_(470, 150, "؟", 70, "#C8323C") + T_(520, 260, "؟", 50, "#C8323C")
     g += '<rect x="400" y="420" width="140" height="40" rx="8" fill="none" stroke="#9AA3AD" stroke-width="5" stroke-dasharray="14 10"/>'
     return svg(g)
@@ -413,6 +413,6 @@ def jamil_family():
 
 def muhammad_family():
     g = sky("#9FD2F0", "#EAF4FA") + '<rect y="360" width="640" height="120" fill="#8C9AA8"/>' + plane(430, 220, 0.6)
-    g += P('muhammad13', 140, 520, 0.85, 'hold', 1, turn=1) + P('wife13', 250, 520, 0.8, 'stand', 1) + P('son13', 340, 520, 0.6, 'stand', -1) + P('girl13', 420, 520, 0.55, 'stand', -1)
-    g += ticket(190, 360, 0.22, -10)
+    g += P('muhammad13', 140, 520, 0.85, 'carry', 1, turn=1) + P('wife13', 250, 520, 0.8, 'stand', 1) + P('son13', 340, 520, 0.6, 'stand', -1) + P('girl13', 420, 520, 0.55, 'stand', -1)
+    g += ticket(140, 446, 0.26, -6)
     return svg(g)

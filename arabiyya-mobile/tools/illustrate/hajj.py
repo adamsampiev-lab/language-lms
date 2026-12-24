@@ -1,6 +1,7 @@
 """Hajj and umrah for Unit 14: Kaaba from above (tawaf, rounds), Safa and Marwa, miqat, ihram, Arafat, Muzdalifa, Mina, jamarat,
 sky times, counting cards (11-19), day cards of Dhu al-Hijjah, and the dialogue scenes."""
 import random
+import art
 import sys; sys.path.insert(0, '.')
 from travel import *  # noqa
 from travel import T_, P, bag, terminal
@@ -32,6 +33,8 @@ def ihram(p, x, base, s=1.0, pose="stand", face=1, turn=0):
     """Pilgrim in ihram: white wrap over the left shoulder, right shoulder bare, fold line across the chest."""
     c = CAST[p]
     skin = SKIN[c["skin"]]
+    if art.LOOK == 3:
+        return person(dict(c, top="ihram"), x, base, s, pose, face, turn=turn)
     g = person(p, x, base, s, pose, face, turn=turn)
     sh = 62 if c["g"] == "m" else 54
     g += (f'<g transform="translate({x},{base}) scale({s})"><path d="M{sh-30},-202 Q{sh-4},-200 {sh+2},-188 L{sh+4},-160 Q{sh-20},-170 {sh-34},-186 Z" fill="{skin}"/>'
@@ -318,7 +321,7 @@ def razor(x, y, s=1.0, r=-30):
 
 
 def w_shave():
-    g = room("living") + ihram("shaved", 300, 540, 1.15, "stand", 1) + shaved_head(300, 540, 1.15) + razor(410, 240, 0.9, -40)
+    g = room("living") + ihram("shaved", 300, 540, 1.15, "stand", 1) + (shaved_head(300, 540, 1.15) if art.LOOK != 3 else "") + razor(410, 240, 0.9, -40)
     rnd = random.Random(2)
     g += "".join(f'<path d="M{x:.0f},{y:.0f} q6,8 0,16" stroke="#1E1A17" stroke-width="3" fill="none"/>' for x, y in ((rnd.uniform(220, 420), rnd.uniform(300, 460)) for _ in range(12)))
     return svg(g)
