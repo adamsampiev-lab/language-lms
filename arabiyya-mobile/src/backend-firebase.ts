@@ -165,7 +165,8 @@ export function create(): Impl {
     },
     async acceptInvite(inv) {
       const u = auth.currentUser!;
-      await updateDoc(doc(db, 'users', u.uid), inv.groupId ? { tutorUid: inv.tutorUid, groups: arrayUnion(inv.groupId) } : { tutorUid: inv.tutorUid });
+      // the invitation code goes along: the rules let a student change tutor only by an invitation
+      await updateDoc(doc(db, 'users', u.uid), inv.groupId ? { tutorUid: inv.tutorUid, groups: arrayUnion(inv.groupId), inviteCode: inv.code } : { tutorUid: inv.tutorUid, inviteCode: inv.code });
       await load(u);
     },
     async listGroups() {

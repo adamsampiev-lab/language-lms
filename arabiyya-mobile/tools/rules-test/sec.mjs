@@ -14,8 +14,10 @@ await env.withSecurityRulesDisabled(async (c) => {
   await setDoc(doc(d, 'admins/ADM'), { since: 'owner' });
   await setDoc(doc(d, 'tutors/T1'), { since: NOW });
   await setDoc(doc(d, 'tutors/T2'), { since: NOW });
-  for (const [u, t] of [['ADM', ''], ['T1', ''], ['T2', ''], ['S1', 'T1'], ['S2', 'T2'], ['S3', '']])
-    await setDoc(doc(d, 'users/' + u), { name: u, email: u.toLowerCase() + '@x.ru', createdAt: NOW, tutorRequest: false, ...(t ? { tutorUid: t } : {}) });
+  for (const [u, t] of [['ADM', ''], ['T1', ''], ['T2', ''], ['S1', 'T1'], ['S2', 'T2'], ['S3', ''], ['S4', '']])
+    await setDoc(doc(d, 'users/' + u), { name: u, email: u.toLowerCase() + '@x.ru', createdAt: u === 'S4' ? Timestamp.fromMillis(Date.now() - 30 * 864e5) : NOW, tutorRequest: false, ...(t ? { tutorUid: t } : {}) });
+  await setDoc(doc(d, 'mfiles/F0'), { lesson: 'b1u01~1', name: 'free.pdf', type: 'application/pdf', size: 10, parts: 1, by: 'T1', at: NOW });
+  await setDoc(doc(d, 'mfiles/F0/parts/0'), { d: 'AAAA', by: 'T1' });
   for (const u of ['S1', 'S2']) await setDoc(doc(d, 'progress/' + u), { done: {}, steps: {}, hw: {} });
   await setDoc(doc(d, 'submissions/W1'), { tutorUid: 'T1', studentUid: 'S1', studentName: 'S1', unit: 'b1u01', lesson: 1, title: 'x', items: [], at: NOW, status: 'new', comment: '', grade: '', checkedAt: null });
   await setDoc(doc(d, 'submissions/W2'), { tutorUid: 'T2', studentUid: 'S2', studentName: 'S2', unit: 'b1u01', lesson: 1, title: 'x', items: [], at: NOW, status: 'new', comment: '', grade: '', checkedAt: null });
@@ -74,9 +76,13 @@ await ok('admin approves a tutor', setDoc(doc(ADM, 'tutors/S3'), { since: NOW })
 await no('admin writes admins from the app', setDoc(doc(ADM, 'admins/T1'), { since: 'x' }));
 await no('nobody deletes admins from the app', deleteDoc(doc(ADM, 'admins/ADM')));
 R.push('--- paid lessons and files');
-await no('anonymous reads extra file of a paid lesson', getDoc(doc(ANON, 'mfiles/F1')));
+await ok('the list of a lesson files (names) stays visible', getDoc(doc(ANON, 'mfiles/F1')));
+await ok('anonymous opens a file of the free unit', getDoc(doc(ANON, 'mfiles/F0/parts/0')));
 await no('anonymous reads file content', getDoc(doc(ANON, 'mfiles/F1/parts/0')));
-await no('student without access reads paid lesson file', getDoc(doc(as('S3').firestore(), 'mfiles/F1/parts/0')));
+await no('student without access (trial over) reads paid lesson file', getDoc(doc(as('S4').firestore(), 'mfiles/F1/parts/0')));
+await ok('student in the trial reads paid lesson file', getDoc(doc(S1, 'mfiles/F1/parts/0')));
+await env.withSecurityRulesDisabled(async (c) => updateDoc(doc(c.firestore(), 'users/S4'), { accessUntil: Timestamp.fromMillis(Date.now() + 864e5) }));
+await ok('student with paid access reads paid lesson file', getDoc(doc(as('S4').firestore(), 'mfiles/F1/parts/0')));
 let anonVideo = 'blocked';
 try { await getBytes(ref(env.unauthenticatedContext().storage(), 'videos/T1/v.mp4')); anonVideo = 'ALLOWED'; } catch {}
 R.push((anonVideo === 'blocked' ? 'OK   ' : 'FAIL ') + 'anonymous downloads a tutor video file' + (anonVideo === 'blocked' ? '' : ' — ALLOWED (hole)'));

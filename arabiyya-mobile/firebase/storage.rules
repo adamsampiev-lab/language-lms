@@ -7,7 +7,9 @@ service firebase.storage {
         || firestore.exists(/databases/(default)/documents/admins/$(uid));
     }
     match /videos/{uid}/{file} {
-      allow read: if true;
+      // the app plays videos by their download link (shown only to the tutor's students);
+      // reading by path needs an account
+      allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid && staff(uid)
         && request.resource.size < 500 * 1024 * 1024
         && request.resource.contentType.matches('video/.*');

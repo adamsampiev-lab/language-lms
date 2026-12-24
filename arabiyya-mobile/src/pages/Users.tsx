@@ -107,7 +107,7 @@ export function Users() {
                 {u.tutorRequest && u.role === 'student' && <p className="form-ok">{a('tutorPending')}</p>}
                 {u.role === 'student' && <StudentProgress uid={u.uid} />}
                 <div className="btn-row">
-                  {u.role === 'student' && (
+                  {u.role === 'student' && user?.role === 'admin' && (
                     <>
                       <button className="btn small" onClick={() => act((b) => b.setAccess(u.uid, base + 30 * DAY))}>
                         {a('plusMonth')}

@@ -5,7 +5,7 @@ rules_version = '2';
 //   "I've paid" notice. A tutor reads own students (users.tutorUid), the admin all.
 // * tutors/{uid}: marks a tutor. Only the admin adds or removes tutors.
 // * admins/{uid}: marks the admin. Nobody can write it from the app: the owner adds it once
-//   from Cloud Shell (the command is on the Account page, under "For the app owner").
+//   from Cloud Shell (README.md, "Как назначить администратора").
 // * tutorCards/{uid}: how students reach a tutor (Telegram, WhatsApp, email). Its owner writes it,
 //   signed-in users read it (homework "Send to my tutor").
 // * progress/{uid}: lessons done, steps, homework ticks, last lesson: the same on every device.
@@ -25,6 +25,25 @@ service cloud.firestore {
     function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
     function isTutor() { return signedIn() && (isAdmin() || exists(/databases/$(database)/documents/tutors/$(request.auth.uid))); }
 
+    // joining a tutor (and the tutor's group) by an invitation that exists
+    function byInvite(code, before, after) {
+      let inv = get(/databases/$(database)/documents/invites/$(code)).data;
+      return code is string && code.size() == 6
+        && exists(/databases/$(database)/documents/invites/$(code))
+        && after.tutorUid == inv.tutorUid
+        && after.get('groups', []) is list && after.get('groups', []).size() <= 20
+        && after.get('groups', []).toSet().difference(before.get('groups', []).toSet()).hasOnly(inv.groupId == '' ? [] : [inv.groupId]);
+    }
+    // the lessons the student has opened: staff always; a student in the trial (7 days) or paid time
+    function hasAccess() {
+      let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return isTutor() || (signedIn()
+        && ((u.get('accessUntil', null) != null && u.accessUntil > request.time)
+          || u.createdAt + duration.value(7, 'd') > request.time));
+    }
+    // free lessons (config.ts PRICING.freeUnits): mfiles lesson ids look like "b1u01~3"
+    function freeLesson(lesson) { return lesson.matches('^b1u01~.*'); }
+
     // a tutor sees only own students (users.tutorUid); the admin sees everyone
     function ownStudent(uid) { return isTutor() && get(/databases/$(database)/documents/users/$(uid)).data.get('tutorUid', '') == request.auth.uid; }
 
@@ -37,17 +56,16 @@ service cloud.firestore {
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.createdAt == request.time
         && request.resource.data.tutorRequest is bool;
-      allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'paid', 'tutorUid', 'tutorRequest', 'groups'])
+      // a student changes name, the "I've paid" notice and the tutor request; the tutor and groups
+      // only through a tutor's invitation (inviteCode = the invite used); never access or role
+      allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'paid', 'tutorRequest'])
           && request.resource.data.get('tutorRequest', false) is bool
-          && request.resource.data.get('groups', []) is list && request.resource.data.get('groups', []).size() <= 20
           && (!('paid' in request.resource.data) || request.resource.data.paid == null
-              || (request.resource.data.paid.at == request.time && request.resource.data.paid.note.size() <= 300))
-          && (!('tutorUid' in request.resource.data) || request.resource.data.tutorUid == null
-              || (request.resource.data.tutorUid is string
-                  && (exists(/databases/$(database)/documents/tutors/$(request.resource.data.tutorUid))
-                      || exists(/databases/$(database)/documents/admins/$(request.resource.data.tutorUid))))))
+              || (request.resource.data.paid.at == request.time && request.resource.data.paid.note.size() <= 300)))
+        || (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tutorUid', 'groups', 'inviteCode'])
+          && byInvite(request.resource.data.get('inviteCode', ''), resource.data, request.resource.data))
         || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['accessUntil', 'paid', 'groups'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'groups'])
             && request.resource.data.get('groups', []) is list && request.resource.data.get('groups', []).size() <= 20)
         || isAdmin();
       allow delete: if isAdmin();
@@ -100,7 +118,8 @@ service cloud.firestore {
         && request.resource.data.size is int && request.resource.data.at == request.time;
       allow delete: if isTutor() && (resource.data.by == request.auth.uid || isAdmin());
       match /parts/{i} {
-        allow get: if true;
+        // the file itself: free lessons for everyone, the rest with access (trial, paid, staff)
+        allow get: if freeLesson(get(/databases/$(database)/documents/mfiles/$(id)).data.lesson) || hasAccess();
         allow list: if false;
         allow create: if isTutor() && request.resource.data.keys().hasOnly(['d', 'by']) && request.resource.data.by == request.auth.uid
           && request.resource.data.d is string && request.resource.data.d.size() <= 700000;
