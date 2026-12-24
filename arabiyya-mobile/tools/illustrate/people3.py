@@ -167,11 +167,21 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
     if p["top"] == "vest":
         extras += '<path d="M-150,60 L-36,30 L-36,300 L-170,300 Z M150,60 L36,30 L36,300 L170,300 Z" fill="#E98A2B"/>'
     if badge:
-        extras += f'<g transform="translate(60,110) scale(.56)">{art.flag(badge, 0, 0, 80)}</g>'
+        extras += f'<g transform="translate(56,72) scale(.56)">{art.flag(badge, 0, 0, 80)}</g>'
     if hname == "h_ghutra" or woman:
         # cloth of the head lies over the shoulders
         o.append((flip(under, hdir) if not woman else "") + flip(arm_svg + body_svg, bdir) + extras + head_svg + flip(clasp, bdir))
     else:
-        o.append(under + head_svg + flip(arm_svg + body_svg + clasp, bdir) + extras)
+        over = ""
+        if hname in ("h_beard", "h_brown") and bname != "b_jacket":
+            # the beard lies over the collar, not under it
+            over = flip("".join(f'<path d="{d}" fill="{col[r]}" fill-rule="evenodd"/>' for r, d in P[hname] if r in ("beard", "mouth")), hdir)
+            if hname == "h_brown":
+                over = f'<g transform="scale(1.12)">{over}</g>'
+            if art.ANIM and pose in ("talk", "shake", "wave"):
+                amp = 5 if pose == "talk" else 3
+                over = (f'<g>{over}<animateTransform attributeName="transform" type="translate" values="0 0;0 {amp};0 0" '
+                        f'dur="{1.6 if pose == "talk" else 2.2}s" begin="{t0}s" repeatCount="indefinite"/></g>')
+        o.append(under + head_svg + flip(arm_svg + body_svg + clasp, bdir) + over + extras)
     o.append("</g>")
     return "".join(o)

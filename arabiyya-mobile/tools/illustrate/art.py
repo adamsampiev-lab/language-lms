@@ -534,7 +534,7 @@ def one(p: str, pose: str = "stand", bg: str | None = None, badge: str | None = 
 
 def bust(p: str, bg: str | None = None, badge: str | None = None, tag: str | None = None, land: str | None = None, pose: str = "stand") -> str:
     back = landmark(land) if land else room(bg or BG.get(p, "living"))
-    body = person(p, 320, 640, 1.55, pose, 1, badge=badge)
+    body = person(p, 320, 560, 1.3, pose, 1, badge=badge) if LOOK == 3 else person(p, 320, 640, 1.55, pose, 1, badge=badge)
     return svg(back + body + (name_tag(tag, 320, 430) if tag else ""))
 
 
