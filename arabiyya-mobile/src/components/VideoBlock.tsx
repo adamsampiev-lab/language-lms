@@ -191,13 +191,16 @@ function Answer({ q, i, k, staff }: { q: string; i: number; k: string; staff: bo
   useEffect(() => {
     if (!staff && following && saved) setShared(saved);
   }, [following]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (staff)
+  // the tutor in a live lesson sees what the student writes; otherwise everyone (tutors too, to try) gets a field
+  if (staff && live.hosting)
     return (
       <div className="vb-qa">
         <span>
           {i + 1}. {q}
         </span>
-        {live.hosting && <div className={`vb-their ${shared ? '' : 'muted'}`}>{shared || `${a('vStudentAns')}…`}</div>}
+        <div className={`vb-their ${shared ? '' : 'muted'}`} dir="auto">
+          {shared || `${a('vStudentAns')}…`}
+        </div>
       </div>
     );
   return (
@@ -207,10 +210,11 @@ function Answer({ q, i, k, staff }: { q: string; i: number; k: string; staff: bo
       </span>
       <textarea
         rows={2}
+        dir="auto"
         value={saved}
         onChange={(e) => {
           setText(k, e.target.value);
-          if (live.following) setShared(e.target.value);
+          if (live.following && !staff) setShared(e.target.value);
         }}
       />
     </label>
