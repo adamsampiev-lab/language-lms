@@ -156,7 +156,7 @@ export const picUnit = (unit: string, img: string) => {
 const LIVE_PICS = new Set(['b1u01']);
 export const imgUrl = (unit: string, img: string) => {
   const u = picUnit(unit, img);
-  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}${LIVE_PICS.has(u) ? '.svg?v=4' : '.webp?v=3'}`;
+  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}${LIVE_PICS.has(u) ? '.svg?v=5' : '.webp?v=3'}`;
 };
 export const pageUrl = (part: string, page: number) => `pages/${part}/${String(page).padStart(3, '0')}.webp`;
 

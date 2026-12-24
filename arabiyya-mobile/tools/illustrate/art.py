@@ -10,7 +10,7 @@ W, H = 640, 480
 # shake, heads nod while talking, eyes blink, bubbles pop in, the addressee glows). SMIL works in the
 # app's inline SVG and keeps local coordinates. ANIM = False gives the old still pictures.
 ANIM = True
-LOOK = 1  # 2 = people drawn by people2.py (owner's sample look)
+LOOK = 3  # 3 = people3.py (owner's sample people, approved 2026-12-24); 2 = people2.py; 1 = the first people
 HEADS = "a"  # hair / head-wear look, see heads.py
 _seq = [0]
 def _t(x: float) -> float:
