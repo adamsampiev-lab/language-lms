@@ -152,9 +152,11 @@ export const picUnit = (unit: string, img: string) => {
   const m = /^u(\d+)_/.exec(img);
   return m ? `${unit.slice(0, unit.indexOf('u'))}u${m[1].padStart(2, '0')}` : unit;
 };
+// Units whose pictures are animated SVG scenes («живая мини-сцена», tools/illustrate/build_svg.py).
+const LIVE_PICS = new Set(['b1u01']);
 export const imgUrl = (unit: string, img: string) => {
   const u = picUnit(unit, img);
-  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}.webp?v=3`;
+  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}${LIVE_PICS.has(u) ? '.svg?v=4' : '.webp?v=3'}`;
 };
 export const pageUrl = (part: string, page: number) => `pages/${part}/${String(page).padStart(3, '0')}.webp`;
 

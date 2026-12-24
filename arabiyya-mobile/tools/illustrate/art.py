@@ -6,6 +6,38 @@ A picture is 640 x 480 (4:3). `scene(...)` returns a full SVG string.
 from __future__ import annotations
 
 W, H = 640, 480
+# "Живая мини-сцена" (owner 2026-12-24): small looping SMIL animations inside the SVG (arms wave and
+# shake, heads nod while talking, eyes blink, bubbles pop in, the addressee glows). SMIL works in the
+# app's inline SVG and keeps local coordinates. ANIM = False gives the old still pictures.
+ANIM = True
+_seq = [0]
+def _t(x: float) -> float:
+    """A start offset so that people in one picture don't move in step."""
+    _seq[0] += 1
+    return round(((x * 7 + _seq[0] * 37) % 100) / 100 * 1.2, 2)
+def _rot(inner: str, vals: str, dur: float, begin: float) -> str:
+    return f'<g>{inner}<animateTransform attributeName="transform" type="rotate" values="{vals}" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/></g>'
+def _move(inner: str, vals: str, dur: float, begin: float) -> str:
+    return f'<g>{inner}<animateTransform attributeName="transform" type="translate" values="{vals}" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/></g>'
+def pop(inner: str, delay: float = 0.4) -> str:
+    """Appears once (bubbles, labels): fades in and rises a little, then stays."""
+    if not ANIM:
+        return inner
+    return (f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".45s" begin="{delay}s" fill="freeze"/>'
+            f'<animateTransform attributeName="transform" type="translate" from="0 14" to="0 0" dur=".45s" begin="{delay}s" fill="freeze"/>{inner}</g>')
+def glow(x: float, y: float, rx: float, ry: float) -> str:
+    """A soft pulsing light behind the person spoken to."""
+    a = (f'<animate attributeName="opacity" values=".35;.75;.35" dur="2.2s" repeatCount="indefinite"/>' if ANIM else '')
+    return (f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="#F3D27A" opacity=".45">{a}</ellipse>'
+            f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="none" stroke="{GOLD}" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>')
+def gender(g: str, x: float, y: float) -> str:
+    """♀ / ♂ sign: who is spoken to (كَ / كِ)."""
+    col = "#C0567A" if g == "f" else "#2F6BB0"
+    if g == "f":  # circle with a cross under it
+        mark = f'<circle cx="{x}" cy="{y-5}" r="8" fill="none" stroke="#FFF" stroke-width="3.5"/><path d="M{x},{y+3} V{y+15} M{x-6},{y+9} H{x+6}" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/>'
+    else:  # circle with an arrow up-right
+        mark = f'<circle cx="{x-4}" cy="{y+4}" r="8" fill="none" stroke="#FFF" stroke-width="3.5"/><path d="M{x+2},{y-2} L{x+11},{y-11} M{x+3},{y-11} H{x+11} V{y-3}" stroke="#FFF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    return pop(f'<circle cx="{x}" cy="{y}" r="22" fill="{col}"/>{mark}', 0.9)
 GOLD, GOLD2, CREAM, BLACK = "#D4A437", "#E8C266", "#F3EBD8", "#0B0B0B"
 
 SKIN = {"l": "#F1C7A0", "m": "#D9A47A", "t": "#B97E57", "d": "#8A5A3C"}
@@ -153,7 +185,23 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
     front = {"stand": "down", "wave": "wave", "point": "point", "shake": "shake", "self": "self", "hold": "hold", "talk": "talk", "pray": "fold", "drink": "drink"}[pose]
     back = "hold" if pose == "hold" else "fold" if pose == "pray" else "down"
     out.append(arm(-face, back))
-    out.append(arm(face, front))
+    fa = arm(face, front)
+    if ANIM:
+        sx, b0 = face * (shoulder - 6), _t(x)
+        if front == "wave":
+            fa = _rot(fa, f"{-face*10} {sx} -186;{face*14} {sx} -186;{-face*10} {sx} -186", 1.1, b0)
+        elif front == "shake":
+            fa = _rot(fa, f"0 {sx} -186;{-face*5} {sx} -186;0 {sx} -186;{face*4} {sx} -186;0 {sx} -186", 0.9, 0)
+        elif front == "talk":
+            fa = _rot(fa, f"0 {sx} -186;{-face*14} {sx} -186;0 {sx} -186", 1.6, b0)
+        elif front == "point":
+            fa = _rot(fa, f"0 {sx} -186;{-face*5} {sx} -186;0 {sx} -186", 1.3, b0)
+        elif front == "self":
+            fa = _rot(fa, f"0 {sx} -186;{face*5} {sx} -186;0 {sx} -186", 1.4, b0)
+        # (arms only ever turn around the shoulder, so they stay attached: owner 2026-12-24)
+        elif front == "drink":
+            fa = _rot(fa, f"0 {sx} -186;{face*6} {sx} -186;0 {sx} -186", 2.4, b0)
+    out.append(fa)
     if pose == "hold":
         out.append(f'<g transform="translate(-34,-128) rotate(-6)"><rect width="68" height="50" rx="4" fill="{GOLD}"/><rect x="4" y="4" width="28" height="42" fill="{CREAM}"/><rect x="36" y="4" width="28" height="42" fill="{CREAM}"/></g>')
     if p.get("bag") and pose != "hold":
@@ -162,6 +210,7 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
         out.append('<path d="M-16,-196 Q-26,-130 0,-120 Q26,-130 16,-196" fill="none" stroke="#3A3F4A" stroke-width="5"/><circle cx="0" cy="-116" r="8" fill="#9AA3AD"/>')
 
     # neck + head
+    head_at = len(out)
     out.append(f'<rect x="-14" y="-226" width="28" height="30" fill="{_shade(skin,0.9)}"/>')
     hy = -270  # head centre
     if p["g"] == "f" and p.get("long_hair"):
@@ -216,12 +265,18 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
     out.append(f'<g transform="translate({turn*11},0)">')
     if turn:
         out.append(f'<path d="M{turn*2},{ey+4} L{turn*9},{hy+12} L{turn*1},{hy+13}" stroke="{_shade(skin,0.78)}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-    out.append(f'<circle cx="-13" cy="{ey}" r="3.6" fill="#1E1A17"/><circle cx="13" cy="{ey}" r="3.6" fill="#1E1A17"/>')
+    blink = (f'<animate attributeName="r" values="3.6;3.6;0.6;3.6" keyTimes="0;.94;.97;1" dur="{3.6 + _t(x):.2f}s" repeatCount="indefinite"/>' if ANIM else '')
+    out.append(f'<circle cx="-13" cy="{ey}" r="3.6" fill="#1E1A17">{blink}</circle><circle cx="13" cy="{ey}" r="3.6" fill="#1E1A17">{blink}</circle>')
     out.append(f'<path d="M-20,{ey-12} Q-13,{ey-16} -6,{ey-12} M6,{ey-12} Q13,{ey-16} 20,{ey-12}" stroke="#2A211B" stroke-width="2.6" fill="none" stroke-linecap="round"/>')
     out.append(f'<path d="M-10,{hy+18} Q0,{hy+26} 10,{hy+18}" stroke="#7A3B2E" stroke-width="3" fill="none" stroke-linecap="round"/>')
     if p.get("glasses"):
         out.append(f'<g fill="none" stroke="#2A2620" stroke-width="2.5"><circle cx="-13" cy="{ey}" r="10"/><circle cx="13" cy="{ey}" r="10"/><line x1="-3" y1="{ey}" x2="3" y2="{ey}"/></g>')
     out.append("</g>")
+    if ANIM and pose in ("talk", "shake", "wave"):
+        head = "".join(out[head_at:])
+        del out[head_at:]
+        amp = 4 if pose == "talk" else 2
+        out.append(_move(head, f"0 0;0 {amp};0 0", 1.6 if pose == "talk" else 2.2, _t(x)))
     if pose == "drink":
         out.append(f'<g transform="translate({face*46},-236) rotate({-face*28})"><path d="M-11,-30 L11,-30 L8,14 L-8,14 Z" fill="{p.get('cup', '#CFE3EE')}" stroke="#FFFFFF" stroke-width="2.5" opacity=".95"/></g>')
     if p.get("wide", 0) > 10:
@@ -368,7 +423,7 @@ def svg(body: str) -> str:
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{defs()}{body}</svg>'
 
 
-def bubble(x: float, y: float, text: str, w: float = 170, tail: int = -1) -> str:
+def _bubble(x: float, y: float, text: str, w: float = 170, tail: int = -1) -> str:
     """Speech bubble with Arabic text; tail points down-left (-1) or down-right (1)."""
     tx = x + (30 if tail < 0 else w - 30)
     return (
@@ -379,15 +434,23 @@ def bubble(x: float, y: float, text: str, w: float = 170, tail: int = -1) -> str
     )
 
 
-def label(text: str, x: float = 320, y: float = 452) -> str:
+def bubble(x, y, text, w=170, tail=-1):
+    return pop(_bubble(x, y, text, w, tail), 0.5)
+
+
+def _label(text: str, x: float = 320, y: float = 452) -> str:
     return (
         f'<rect x="{x-110}" y="{y-34}" width="220" height="48" rx="24" fill="{BLACK}" opacity=".88"/>'
         f'<text x="{x}" y="{y}" text-anchor="middle" direction="rtl" font-family="Noto Naskh Arabic" font-weight="700" font-size="28" fill="{GOLD2}">{text}</text>'
     )
 
 
+def label(text, x=320, y=452):
+    return pop(_label(text, x, y), 0.2)
+
+
 # ---------------------------------------------------------------- scene helpers
-def icon_bubble(x: float, y: float, kind: str, tail: int = -1) -> str:
+def _icon_bubble(x: float, y: float, kind: str, tail: int = -1) -> str:
     """Speech bubble with a language-free icon: name (ID card), mood (smile), from (globe), hello (wave)."""
     w = 120
     tx = x + (28 if tail < 0 else w - 28)
@@ -405,9 +468,17 @@ def icon_bubble(x: float, y: float, kind: str, tail: int = -1) -> str:
     return "".join(g)
 
 
-def name_tag(name: str, x: float, y: float) -> str:
+def icon_bubble(x, y, kind, tail=-1):
+    return pop(_icon_bubble(x, y, kind, tail), 0.5)
+
+
+def _name_tag(name: str, x: float, y: float) -> str:
     return (f'<rect x="{x-62}" y="{y-26}" width="124" height="46" rx="8" fill="#FFFFFF" stroke="{GOLD}" stroke-width="3"/>'
             f'<text x="{x}" y="{y+8}" text-anchor="middle" direction="rtl" font-family="Noto Naskh Arabic" font-weight="700" font-size="26" fill="#15120D">{name}</text>')
+
+
+def name_tag(name, x, y):
+    return pop(_name_tag(name, x, y), 0.5)
 
 
 BG = {"teacher": "class", "teacher_f": "class", "doctor_m": "clinic", "doctor_f": "clinic", "engineer": "site", "engineer_f": "site",
@@ -438,12 +509,19 @@ def two(a: str, b: str, kind: str = "shake", bg: str = "living", icon: str | Non
         body = person(a, 190, 490, 1.05, "wave", -1, turn=1) + person(b, 450, 490, 1.05, "wave", 1, turn=-1)
     else:
         raise ValueError(kind)
-    return svg(room(bg) + body + (icon_bubble(70, 26, icon) if icon else ""))
+    # the person spoken to: a soft light and ♀/♂ (كَ / كِ) when a is asking or pointing at b
+    hint = ""
+    if kind in ("talk", "point"):
+        bx = 450 if kind == "talk" else 470
+        hint = glow(bx, 300, 96, 176)
+        body += gender(CAST[b]["g"] if isinstance(b, str) else b["g"], bx + 78, 110)
+    return svg(room(bg) + hint + body + (icon_bubble(70, 26, icon) if icon else ""))
 
 
 def this(pointer: str, target: str, third: str | None = None, bg: str = "living", badge: str | None = None) -> str:
     """'this is ...': the speaker stands beside a listener and points to a third person further away."""
-    body = person(pointer, 120, 490, 0.95, "point", 1, turn=1)
+    body = glow(290, 330, 80, 150) if third else glow(510, 300, 92, 170)
+    body += person(pointer, 120, 490, 0.95, "point", 1, turn=1)
     if third:
         body += person(third, 290, 500, 0.8, "stand", 1, turn=-1)
     body += person(target, 510, 490, 1.0, "stand", -1, badge=badge, turn=-1)
