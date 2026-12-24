@@ -160,6 +160,10 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
         elif kind == "shake":
             d = f"M{sx},-186 Q{sx + side*36},-120 {sx + side*88},-112"
             hand = (sx + side * 94, -112)
+        elif kind == "shakex":  # the far-side arm reaches across the body (right hand of a person facing right)
+            hx = -side * (shoulder - 6 + 94)
+            d = f"M{sx},-186 Q{-side*10},-104 {hx - side*6},-112"
+            hand = (hx, -112)
         elif kind == "self":
             d = f"M{sx},-186 Q{sx + side*30},-120 {-side*6},-150"
             hand = (-side * 4, -150)
@@ -184,14 +188,18 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
 
     front = {"stand": "down", "wave": "wave", "point": "point", "shake": "shake", "self": "self", "hold": "hold", "talk": "talk", "pray": "fold", "drink": "drink"}[pose]
     back = "hold" if pose == "hold" else "fold" if pose == "pray" else "down"
-    out.append(arm(-face, back))
-    fa = arm(face, front)
+    # Handshake is always right hand to right hand (owner 2026-12-24). The body is drawn from the front, so
+    # the person's right arm is on the left of the picture: a person facing right reaches across with it.
+    cross = pose == "shake" and face == 1
+    out.append(arm(face if cross else -face, "down" if cross else back))
+    fa = arm(-face, "shakex") if cross else arm(face, front)
     if ANIM:
         sx, b0 = face * (shoulder - 6), _t(x)
         if front == "wave":
             fa = _rot(fa, f"{-face*10} {sx} -186;{face*14} {sx} -186;{-face*10} {sx} -186", 1.1, b0)
         elif front == "shake":
-            fa = _rot(fa, f"0 {sx} -186;{-face*5} {sx} -186;0 {sx} -186;{face*4} {sx} -186;0 {sx} -186", 0.9, 0)
+            px = -sx if cross else sx
+            fa = _rot(fa, f"0 {px} -186;{-face*3} {px} -186;0 {px} -186;{face*3} {px} -186;0 {px} -186", 0.9, 0)
         elif front == "talk":
             fa = _rot(fa, f"0 {sx} -186;{-face*14} {sx} -186;0 {sx} -186", 1.6, b0)
         elif front == "point":
