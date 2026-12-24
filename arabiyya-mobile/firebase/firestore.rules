@@ -129,7 +129,8 @@ service cloud.firestore {
     }
 
     match /clevels/{id} {
-      allow get, list: if isTutor() || (signedIn() && resource.data.published == true);
+      // published tutor levels are paid content: a student needs the trial or paid access (owner, 2026-12-24)
+      allow get, list: if isTutor() || (signedIn() && resource.data.published == true && hasAccess());
       allow create: if isTutor() && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['ownerUid', 'ownerName', 'title', 'sub', 'published', 'order', 'data', 'updatedAt'])
         && request.resource.data.data is string && request.resource.data.published is bool;

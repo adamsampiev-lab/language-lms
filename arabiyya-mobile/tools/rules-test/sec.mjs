@@ -79,10 +79,15 @@ R.push('--- paid lessons and files');
 await ok('the list of a lesson files (names) stays visible', getDoc(doc(ANON, 'mfiles/F1')));
 await ok('anonymous opens a file of the free unit', getDoc(doc(ANON, 'mfiles/F0/parts/0')));
 await no('anonymous reads file content', getDoc(doc(ANON, 'mfiles/F1/parts/0')));
+await env.withSecurityRulesDisabled(async (c) => setDoc(doc(c.firestore(), 'clevels/PL'), { ownerUid: 'T1', ownerName: 'T1', title: 'L', sub: '', published: true, order: 1, data: '[]', updatedAt: NOW }));
 await no('student without access (trial over) reads paid lesson file', getDoc(doc(as('S4').firestore(), 'mfiles/F1/parts/0')));
+await no('student without access lists tutor levels', getDocs(query(collection(as('S4').firestore(), 'clevels'), where('published', '==', true))));
+await no('student without access opens a tutor level', getDoc(doc(as('S4').firestore(), 'clevels/PL')));
+await ok('student in the trial lists tutor levels', getDocs(query(collection(S1, 'clevels'), where('published', '==', true))));
 await ok('student in the trial reads paid lesson file', getDoc(doc(S1, 'mfiles/F1/parts/0')));
 await env.withSecurityRulesDisabled(async (c) => updateDoc(doc(c.firestore(), 'users/S4'), { accessUntil: Timestamp.fromMillis(Date.now() + 864e5) }));
 await ok('student with paid access reads paid lesson file', getDoc(doc(as('S4').firestore(), 'mfiles/F1/parts/0')));
+await ok('student with paid access opens a tutor level', getDoc(doc(as('S4').firestore(), 'clevels/PL')));
 let anonVideo = 'blocked';
 try { await getBytes(ref(env.unauthenticatedContext().storage(), 'videos/T1/v.mp4')); anonVideo = 'ALLOWED'; } catch {}
 R.push((anonVideo === 'blocked' ? 'OK   ' : 'FAIL ') + 'anonymous downloads a tutor video file' + (anonVideo === 'blocked' ? '' : ' — ALLOWED (hole)'));
