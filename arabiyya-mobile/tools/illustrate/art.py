@@ -541,7 +541,7 @@ def bust(p: str, bg: str | None = None, badge: str | None = None, tag: str | Non
 def two(a: str, b: str, kind: str = "shake", bg: str = "living", icon: str | None = None, badge: str | None = None) -> str:
     """Two people. kind: shake, talk (a speaks to b), point (a points at b: 'you'), near (side by side)."""
     if kind == "shake":
-        xa, xb = (160, 480) if LOOK == 3 else (170, 470)
+        xa, xb = (137, 503) if LOOK == 3 else (170, 470)
         body = person(a, xa, 490, 1.05, "shake", 1, turn=1) + person(b, xb, 490, 1.05, "shake", -1, turn=-1)
     elif kind == "talk":
         xa, xb = (162, 478) if LOOK >= 2 else (190, 450)

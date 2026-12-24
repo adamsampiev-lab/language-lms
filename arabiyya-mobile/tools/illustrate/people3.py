@@ -11,13 +11,16 @@ from art import _shade, GOLD
 P = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'proto', 'parts.json')))
 SKIN3 = {"l": "#F9C993", "m": "#F8C68C", "t": "#DDA574", "d": "#AC7850"}
 HAIR3 = {"black": "#3A2A28", "brown": "#5A3628", "grey": "#A39C95"}
-K = 0.70          # prototype pixels -> picture units
+K = 0.80          # prototype pixels -> picture units
 
 
 def _paint(name, col, skip=()):
     out = []
     for role, d in P.get(name, []):
         if role in skip:
+            continue
+        if role == "joint":
+            out.append(f'<circle cx="{d[0]:.1f}" cy="{d[1]:.1f}" r="{d[2]:.1f}" fill="{col["cloth"]}"/>')
             continue
         if role.endswith("_ext"):
             x0, x1, y = d
@@ -41,7 +44,7 @@ def _rot(inner, angles, px, py, dur, begin=0.0):
 HEADS = {"h_plain": (1, -78, -112), "h_plain2": (1, -80, -112), "h_plain3": (-1, -84, -116), "h_beard": (-1, -82, -118),
          "h_brown": (-1, -84, -120), "h_ghutra": (1, -83, -120)}
 # body sprite -> the side of its moving arm in the prototype (1 right, -1 left), shoulder pivot
-ARMS = {"b_talk": (1, (104, 96)), "b_wave": (-1, (-76, 84)), "b_wave2": (1, (84, 56))}
+ARMS = {"b_talk": (1, (104, 96)), "b_wave": (-1, (-76, 84)), "b_wave2": (1, (84, 56)), "w_talk": (1, (83, 108))}
 
 
 def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
@@ -59,21 +62,30 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
            "agal": "#211C1C"}
     t0 = art._t(x)
     k = K * s
-    o = [f'<g transform="translate({x:.1f},{base - 190 * s:.1f}) scale({k:.3f})">']
+    o = []
 
     # --- which body
     top = p["top"]
     look = turn or face
+    wname = None
     if pose == "shake":
         bname, bdir = ("b_shakeL", 1) if face == 1 else ("b_shakeR", 1)
     elif pose in ("talk", "point"):
-        bname, bdir = "b_talk", face           # the arm nearest to the partner
+        bname, bdir = ("w_talk" if woman else "b_talk"), face           # the arm nearest to the partner
     elif pose == "wave":
         bname, bdir = "b_wave", -face          # callers pass the outer side
-    elif top in ("jacket", "coat") and not woman:
+    elif woman:
+        bname, bdir = ("w_stand", 1) if (look or 1) > 0 else ("w_stand2", 1)
+    elif top in ("jacket", "coat"):
         bname, bdir = "b_jacket", (1 if look < 0 else -1)
     else:
         bname, bdir = "b_kurta", 1
+    # how high the collar sits: the hands of a handshake must show, and the cut-off bottom of the sample must not
+    cy = base - (195 if pose == "shake" else 162) * s
+    low = [d[2] for r, d in P[bname] if r == "cloth_ext"]
+    if low and base >= 470:
+        cy = max(cy, 486 - low[0] * k * (1.12 if bname == "b_jacket" else 1))
+    o.append(f'<g transform="translate({x:.1f},{cy:.1f}) scale({k:.3f})">')
     # --- which head
     if woman:
         hname = "h_plain"
@@ -93,15 +105,18 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
     ey, hy = HEADS[hname][1], HEADS[hname][2]
     if woman:
         hj = p.get("hijab", "#7B2D3B")
-        hd = _shade(hj, 0.84)
-        face_svg = _paint(hname, col, skip=("hair",))
-        shape = "M-94,72 C-106,-40 -66,-180 26,-182 C114,-180 140,-40 120,72 C60,102 -40,102 -94,72 Z"
-        hole = "M34,-130 C66,-130 86,-102 86,-64 C86,-22 64,-2 34,-2 C4,-2 -16,-22 -16,-64 C-16,-102 2,-130 34,-130 Z"
-        back = f'<path d="{shape}" fill="{hj}"/>'
-        front = (f'<path d="{shape} {hole}" fill="{hj}" fill-rule="evenodd"/>'
-                 f'<path d="M-16,-66 C-16,-104 2,-132 34,-132 C66,-132 86,-104 86,-66 C80,-100 62,-114 34,-114 C6,-114 -10,-100 -16,-66 Z" fill="{hd}"/>'
-                 f'<path d="M72,-30 C40,36 -40,66 -100,56" fill="none" stroke="{hd}" stroke-width="5" stroke-linecap="round"/>')
-        head_svg = flip(back + face_svg + front, hdir)
+        col.update(hijab=hj, hijab_dk=_shade(hj, 0.84 if sum(int(hj[i:i + 2], 16) for i in (1, 3, 5)) > 240 else 0.7), trim=GOLD)
+        # the scarf sprites: w_talk_h and w_stand_h look right, w_stand2_h looks left
+        if bname == "w_talk":
+            wh, wd = "w_talk_h", bdir
+        elif pose in ("shake", "wave"):
+            wh, wd = "w_stand2_h", -(look or 1)   # the compact scarf sits well on any body
+        elif (look or 1) > 0:
+            wh, wd = "w_stand_h", 1
+        else:
+            wh, wd = "w_stand2_h", 1
+        head_svg = flip(_paint(wh, col), wd)
+        ey, hy = -84, -150
     elif hname == "h_ghutra":
         head_svg = flip(_paint(hname, col), hdir)
     else:
@@ -127,17 +142,23 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
         body_svg = f'<g transform="scale(1.12)">{body_svg}</g>'
     if hname == "h_brown":
         head_svg = f'<g transform="scale(1.12)">{head_svg}</g>'
+    under = ""
+    if bname == "b_jacket":      # the neck between the head and the shirt
+        under = f'<path d="M-26,-70 L26,-70 L30,40 L-30,40 Z" fill="{col["skin_dk"]}"/>'
+    elif hname == "h_ghutra":
+        under = f'<path d="M-52,-80 L24,-80 L24,14 L-52,14 Z" fill="{col["skin_dk"]}"/>'
     arm_svg = ""
     if bname in ARMS:
         side, (px, py) = ARMS[bname]
+        jt = [d for r, d in P[bname + "_arm"] if r == "joint"]
+        if jt:
+            px, py = jt[0][0], jt[0][1]
         arm = _paint(bname + "_arm", col)
         if pose == "wave":
             arm_svg = _rot(arm, (-6 * side, 7 * side, -6 * side), px, py, 1.1, t0)
         else:
             arm_svg = _rot(arm, (0, -5 * side, 0), px, py, 1.6 if pose == "talk" else 1.3, t0)
     clasp = _paint("clasp", col) if bname == "b_shakeL" else ""
-    if woman and bname in ("b_kurta",):
-        body_svg += f'<path d="M-6,40 L-6,300 M6,40 L6,300" stroke="{GOLD}" stroke-width="3.2" opacity=".85" fill="none"/>'
     extras = ""
     if p.get("steth"):
         extras += '<path d="M-34,24 Q-48,130 0,150 Q48,130 34,24" fill="none" stroke="#3A3F4A" stroke-width="7"/><circle cx="0" cy="158" r="14" fill="#9AA3AD"/>'
@@ -149,8 +170,8 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
         extras += f'<g transform="translate(60,110) scale(.56)">{art.flag(badge, 0, 0, 80)}</g>'
     if hname == "h_ghutra" or woman:
         # cloth of the head lies over the shoulders
-        o.append(flip(body_svg + arm_svg, bdir) + extras + head_svg + flip(clasp, bdir))
+        o.append((flip(under, hdir) if not woman else "") + flip(arm_svg + body_svg, bdir) + extras + head_svg + flip(clasp, bdir))
     else:
-        o.append(head_svg + flip(body_svg + arm_svg + clasp, bdir) + extras)
+        o.append(under + head_svg + flip(arm_svg + body_svg + clasp, bdir) + extras)
     o.append("</g>")
     return "".join(o)

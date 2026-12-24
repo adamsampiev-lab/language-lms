@@ -83,3 +83,10 @@ def poly_mask(rect, poly):
     pm = np.zeros((y1 - y0, x1 - x0), np.uint8)
     cv2.fillPoly(pm, [np.array([(px - x0, py - y0) for px, py in poly], np.int32)], 255)
     return pm
+
+
+def use(name):
+    """Switch to another sample picture in this folder."""
+    global im, lab
+    im = cv2.imread(os.path.join(HERE, name))
+    lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB).astype(np.float32)
