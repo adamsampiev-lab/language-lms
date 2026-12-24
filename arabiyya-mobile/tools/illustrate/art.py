@@ -10,6 +10,7 @@ W, H = 640, 480
 # shake, heads nod while talking, eyes blink, bubbles pop in, the addressee glows). SMIL works in the
 # app's inline SVG and keeps local coordinates. ANIM = False gives the old still pictures.
 ANIM = True
+HEADS = "a"  # hair / head-wear look, see heads.py
 _seq = [0]
 def _t(x: float) -> float:
     """A start offset so that people in one picture don't move in step."""
@@ -226,6 +227,12 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
         out.append(f'<path d="M-44,{hy-10} Q-50,{hy-62} 0,{hy-60} Q50,{hy-62} 44,{hy-10} L50,-200 L-50,-200 Z" fill="{hc}"/>')
         out.append(f'<ellipse cx="{turn*4}" cy="{hy+2}" rx="34" ry="40" fill="{skin}"/>')
         out.append(f'<path d="M-38,{hy-8} Q-30,{hy-52} 0,{hy-48} Q30,{hy-52} 38,{hy-8} Q30,{hy-36} 0,{hy-38} Q-30,{hy-36} -38,{hy-8} Z" fill="{hc}"/>')
+    elif p["g"] == "f" and HEADS != "a":
+        import heads
+        b_, o_ = heads.hijab(HEADS, p.get("hijab", "#7B2D3B"), hy, turn)
+        out.append(b_)
+        out.append(f'<ellipse cx="{turn*5}" cy="{hy+4}" rx="32" ry="38" fill="{skin}"/>')
+        out.append(o_)
     elif p["g"] == "f":
         hj = p.get("hijab", "#7B2D3B")
         out.append(f'<path d="M-58,-196 Q-62,-300 0,-322 Q62,-300 58,-196 Q30,-170 0,-168 Q-30,-170 -58,-196 Z" fill="{hj}"/>')
@@ -239,6 +246,18 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
             out.append(f'<ellipse cx="-36" cy="{hy+4}" rx="7" ry="11" fill="{skin}"/><ellipse cx="36" cy="{hy+4}" rx="7" ry="11" fill="{skin}"/>')
         hc = HAIR.get(p.get("hair", "black"), "#1E1A17")
         head = p.get("head")
+        if HEADS != "a" and head in (None, "ghutra", "cap"):
+            import heads
+            if head == "ghutra":
+                b_, o_ = heads.ghutra(HEADS, p.get("ghutra") == "red", hy, turn, skin)
+                # the face sits between the cloth behind and the cloth over the forehead
+                o_ = f'<ellipse cx="{turn*5}" cy="{hy+4}" rx="32" ry="38" fill="{skin}"/>' + o_
+            elif head == "cap":
+                b_, o_ = heads.cap(HEADS, hy, turn)
+            else:
+                b_, o_ = heads.men_hair(HEADS, hc, hy, turn)
+            out.append(b_ + o_)
+            head = "done"
         if head == "ghutra":
             col = "#FFFFFF"
             gp = f"M-46,{hy-14} C-48,{hy-58} -26,{hy-70} 0,{hy-70} C26,{hy-70} 48,{hy-58} 46,{hy-14} L64,-188 L38,-200 L36,{hy+10} L-36,{hy+10} L-38,-200 L-64,-188 Z"
@@ -254,7 +273,7 @@ def person(p: dict | str, x: float, base: float, s: float = 1.0, pose: str = "st
                        f'<path d="M-40,{hy-24} Q0,{hy-12} 40,{hy-24} L36,{hy-30} L-36,{hy-30} Z" fill="#0B0B0B"/><circle cx="0" cy="{hy-56}" r="8" fill="#D4A437"/>')
         elif head == "cap":
             out.append(f'<path d="M-34,{hy-26} Q0,{hy-64} 34,{hy-26} Z" fill="#F3EBD8" stroke="{GOLD}" stroke-width="3"/>')
-        else:
+        elif head != "done":
             out.append(f'<path d="M-38,{hy-6} Q-42,{hy-56} 0,{hy-50} Q40,{hy-58} 38,{hy-6} Q30,{hy-30} 0,{hy-34} Q-24,{hy-34} -38,{hy-6} Z" fill="{hc}"/>')
         beard = p.get("beard", "none")
         bc = HAIR.get(p.get("hair", "black"), "#1E1A17") if p.get("hair") != "grey" else "#9A948C"
