@@ -1,6 +1,6 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
-import type { Assignment, ClassPlan, Group, Impl, Invite, LessonFile, LessonVideo, LiveDoc, Profile, Submission, TutorCard } from './backend';
+import type { AppInfo, Assignment, ClassPlan, Group, Impl, Invite, LessonFile, LessonVideo, LiveDoc, Payment, Plan, Profile, Submission, TutorCard } from './backend';
 import { idbDel, idbPut } from './video';
 import { newCode } from './backend';
 import type { Progress } from './store';
@@ -10,6 +10,9 @@ interface DB {
   users: Record<string, Profile & { password: string }>;
   admins: string[];
   tutors: string[];
+  co?: string[];
+  payments?: Record<string, Payment>;
+  app?: AppInfo;
   live: Record<string, LiveDoc>;
   cards: Record<string, TutorCard>;
   progress: Record<string, Progress>;
@@ -39,7 +42,7 @@ const role = (db: DB, uid: string) => (db.admins.includes(uid) ? 'admin' : db.tu
 const pub = (db: DB, uid: string): Profile => {
   const { password: _pw, ...p } = db.users[uid];
   void _pw;
-  return { ...p, tutorUid: p.tutorUid ?? null, groups: p.groups ?? [], hwRequired: !!p.hwRequired, openLessons: p.openLessons ?? [], role: role(db, uid) };
+  return { ...p, tutorUid: p.tutorUid ?? null, groups: p.groups ?? [], hwRequired: !!p.hwRequired, openLessons: p.openLessons ?? [], plan: p.plan ?? null, planAt: p.planAt ?? null, payAt: p.payAt ?? null, planLog: p.planLog ?? [], openTo: p.openTo ?? '', co: !!db.co?.includes(uid), role: role(db, uid) };
 };
 
 export function create(): Impl {
@@ -75,14 +78,14 @@ export function create(): Impl {
       cb = f;
       setTimeout(emit, 0);
     },
-    async signUp(name, email, password, tutor) {
+    async signUp(name, email, password) {
       const db = read();
       email = email.trim().toLowerCase();
       if (!/^\S+@\S+\.\S+$/.test(email)) throw fail('auth/invalid-email');
       if (password.length < 6) throw fail('auth/weak-password');
       if (Object.values(db.users).some((u) => u.email === email)) throw fail('auth/email-already-in-use');
       const uid = 'u' + Math.random().toString(36).slice(2, 10);
-      db.users[uid] = { uid, name, email, password, role: 'student', tutorRequest: tutor, createdAt: Date.now(), accessUntil: null, paid: null, tutorUid: null, groups: [], hwRequired: false, openLessons: [] };
+      db.users[uid] = { uid, name, email, password, role: 'student', co: false, tutorRequest: false, createdAt: Date.now(), accessUntil: null, paid: null, plan: null, planAt: null, payAt: null, planLog: [], openTo: '', tutorUid: null, groups: [], hwRequired: false, openLessons: [] };
       if (db.admins.length === 0) db.admins.push(uid);
       write(db);
       setMe(uid);
@@ -105,17 +108,60 @@ export function create(): Impl {
     async refresh() {
       emit();
     },
-    async sendPaid(note) {
+    async choosePlan(plan: Plan, pay) {
       const db = read();
-      db.users[me()!].paid = { at: Date.now(), note };
+      const u = db.users[me()!];
+      if (u.plan !== plan) Object.assign(u, { plan, planAt: Date.now(), planLog: [...(u.planLog ?? []), { p: plan, at: Date.now() }] });
+      if (pay) u.payAt = Date.now();
       write(db);
       emit();
     },
-    async listUsers() {
+    async confirmPayment(u, amount, until) {
       const db = read();
       const m = me()!;
-      const all = Object.keys(db.users).map((uid) => pub(db, uid));
-      return role(db, m) === 'admin' ? all : all.filter((u) => u.tutorUid === m);
+      const id = 'p' + Math.random().toString(36).slice(2, 10);
+      db.payments = { ...db.payments, [id]: { id, studentUid: u.uid, studentName: u.name, tutorUid: u.tutorUid ?? '', by: m, byName: db.users[m].name, amount, prev: u.accessUntil, until, at: Date.now(), cancelled: false, cancelledName: '' } };
+      Object.assign(db.users[u.uid], { accessUntil: until, payAt: null, paid: null });
+      write(db);
+    },
+    async cancelPayment(p) {
+      const db = read();
+      Object.assign(db.payments![p.id], { cancelled: true, cancelledName: db.users[me()!].name });
+      const u = db.users[p.studentUid];
+      if (u?.accessUntil === p.until) u.accessUntil = p.prev;
+      write(db);
+    },
+    async listPayments(studentUid) {
+      const db = read();
+      const m = me()!;
+      const boss = db.admins.includes(m) || !!db.co?.includes(m);
+      return Object.values(db.payments ?? {})
+        .filter((p) => (boss || p.tutorUid === m || p.studentUid === m) && (!studentUid || p.studentUid === studentUid))
+        .sort((x, y) => y.at - x.at);
+    },
+    async getAppInfo() {
+      return { payDetails: '', rule: false, ...read().app };
+    },
+    async saveAppInfo(d) {
+      const db = read();
+      db.app = { payDetails: '', rule: false, ...db.app, ...d };
+      write(db);
+    },
+    async setCoAdmin(uid, yes) {
+      const db = read();
+      db.co = [...(db.co ?? []).filter((x) => x !== uid), ...(yes ? [uid] : [])];
+      write(db);
+    },
+    async setOpenTo(uid, where) {
+      const db = read();
+      db.users[uid].openTo = where;
+      write(db);
+    },
+    async listUsers(all) {
+      const db = read();
+      const m = me()!;
+      const list = Object.keys(db.users).map((uid) => pub(db, uid));
+      return db.admins.includes(m) || (all && db.co?.includes(m)) ? list : list.filter((u) => u.tutorUid === m);
     },
     async setStudentTutor(uid, tutorUid) {
       const db = read();
@@ -283,17 +329,17 @@ export function create(): Impl {
       db.subs = { ...db.subs, [id]: { ...x, id, at: Date.now(), status: 'new', comment: '', grade: '', checkedAt: null } };
       write(db);
     },
-    async listSubmissions(asTutor) {
+    async listSubmissions(asTutor, onlyNew) {
       const m = me()!;
       return Object.values(read().subs ?? {})
-        .filter((x) => (asTutor ? x.tutorUid === m : x.studentUid === m))
+        .filter((x) => (asTutor ? x.tutorUid === m : x.studentUid === m) && (!onlyNew || x.status === 'new'))
         .sort((a, b) => b.at - a.at);
     },
     async submissionsOf(studentUid) {
       const m = me()!;
       const db = read();
       return Object.values(db.subs ?? {})
-        .filter((x) => x.studentUid === studentUid && (db.admins.includes(m) || x.tutorUid === m))
+        .filter((x) => x.studentUid === studentUid && (db.admins.includes(m) || db.co?.includes(m) || x.tutorUid === m))
         .sort((a, b) => b.at - a.at);
     },
     async checkSubmission(id, comment, grade) {
@@ -306,6 +352,7 @@ export function create(): Impl {
       const db = read();
       db.users[uid].accessUntil = until;
       db.users[uid].paid = null;
+      db.users[uid].payAt = null;
       write(db);
       emit();
     },
@@ -326,6 +373,7 @@ export function create(): Impl {
       const db = read();
       db.tutors = db.tutors.filter((x) => x !== uid);
       if (yes) db.tutors.push(uid);
+      else db.co = (db.co ?? []).filter((x) => x !== uid);
       db.users[uid].tutorRequest = false;
       write(db);
       emit();
@@ -361,11 +409,6 @@ export function create(): Impl {
     async setMyTutor(tutorUid) {
       const db = read();
       db.users[me()!].tutorUid = tutorUid;
-      write(db);
-    },
-    async requestTutor() {
-      const db = read();
-      db.users[me()!].tutorRequest = true;
       write(db);
     },
     async loadProgress() {

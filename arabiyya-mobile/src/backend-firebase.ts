@@ -28,10 +28,11 @@ import {
   updateDoc,
   arrayUnion,
   arrayRemove,
+  writeBatch,
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
 import { newCode as newInviteCode } from './backend';
-import type { Assignment, ClassPlan, Group, Impl, LessonFile, LessonVideo, LiveDoc, Profile, Role, Submission, TutorCard } from './backend';
+import type { Assignment, ClassPlan, Group, Impl, LessonFile, LessonVideo, LiveDoc, Payment, Profile, Role, Submission, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
 
@@ -48,17 +49,25 @@ export function create(): Impl {
     if ((await getDoc(doc(db, 'tutors', uid))).exists()) return 'tutor';
     return 'student';
   }
-  function toProfile(uid: string, d: Record<string, unknown>, role: Role): Profile {
+  const has = async (col: string, uid: string) => (await getDoc(doc(db, col, uid)).catch(() => null))?.exists() ?? false;
+  const isBoss = async (uid: string) => (await Promise.all([has('admins', uid), has('coadmins', uid)])).some(Boolean);
+  function toProfile(uid: string, d: Record<string, unknown>, role: Role, co = false): Profile {
     const paid = d.paid as { at?: unknown; note?: string } | undefined;
     return {
       uid,
       name: String(d.name ?? ''),
       email: String(d.email ?? ''),
       role,
+      co,
       tutorRequest: !!d.tutorRequest,
       createdAt: ms(d.createdAt) ?? Date.now(),
       accessUntil: ms(d.accessUntil),
       paid: paid?.at ? { at: ms(paid.at) ?? 0, note: paid.note ?? '' } : null,
+      plan: d.plan === 'self' || d.plan === 'tutor' ? d.plan : null,
+      planAt: ms(d.planAt),
+      payAt: ms(d.payAt),
+      planLog: Array.isArray(d.planLog) ? (d.planLog as Profile['planLog']) : [],
+      openTo: String(d.openTo ?? ''),
       tutorUid: typeof d.tutorUid === 'string' ? d.tutorUid : null,
       groups: Array.isArray(d.groups) ? (d.groups as string[]) : [],
       hwRequired: d.hwRequired === true,
@@ -73,7 +82,8 @@ export function create(): Impl {
       await setDoc(doc(db, 'users', u.uid), { name: u.displayName || u.email?.split('@')[0] || '', email: u.email, createdAt: serverTimestamp(), tutorRequest: false });
       return load(u);
     }
-    cb(toProfile(u.uid, snap.data(), await roleOf(u.uid)));
+    const [r, co] = await Promise.all([roleOf(u.uid), has('coadmins', u.uid)]);
+    cb(toProfile(u.uid, snap.data(), r, co && r !== 'admin'));
   }
 
   const toGroup = (id: string, d: Record<string, unknown>): Group => ({ id, tutorUid: String(d.tutorUid ?? ''), name: String(d.name ?? ''), invite: String(d.invite ?? ''), live: String(d.live ?? '') });
@@ -111,10 +121,10 @@ export function create(): Impl {
       cb = f;
       onAuthStateChanged(auth, (u) => void load(u));
     },
-    async signUp(name, email, password, tutor) {
+    async signUp(name, email, password) {
       const c = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(c.user, { displayName: name });
-      await setDoc(doc(db, 'users', c.user.uid), { name, email: c.user.email, createdAt: serverTimestamp(), tutorRequest: tutor });
+      await setDoc(doc(db, 'users', c.user.uid), { name, email: c.user.email, createdAt: serverTimestamp(), tutorRequest: false });
       await load(c.user);
     },
     async signIn(email, password) {
@@ -129,22 +139,67 @@ export function create(): Impl {
     async refresh() {
       await load(auth.currentUser);
     },
-    async sendPaid(note) {
+    async choosePlan(plan, pay) {
       const u = auth.currentUser!;
-      await updateDoc(doc(db, 'users', u.uid), { paid: { at: serverTimestamp(), note: note.slice(0, 300) } });
+      const now = (await getDoc(doc(db, 'users', u.uid))).data() ?? {};
+      const log = Array.isArray(now.planLog) ? now.planLog : [];
+      await updateDoc(doc(db, 'users', u.uid), {
+        ...(now.plan !== plan ? { plan, planAt: serverTimestamp(), ...(log.length < 50 ? { planLog: [...log, { p: plan, at: Date.now() }] } : {}) } : {}),
+        ...(pay ? { payAt: serverTimestamp() } : {}),
+      });
       await load(u);
     },
-    async listUsers() {
-      // the admin sees everyone; a tutor only own students
+    async confirmPayment(u, amount, until) {
+      const me = auth.currentUser!;
+      const b = writeBatch(db);
+      b.set(doc(collection(db, 'payments')), {
+        studentUid: u.uid, studentName: u.name.slice(0, 100), tutorUid: u.tutorUid ?? '', by: me.uid, byName: (me.displayName ?? me.email ?? '').slice(0, 100),
+        amount, prev: u.accessUntil, until, at: serverTimestamp(), cancelled: false, cancelledName: '',
+      });
+      b.update(doc(db, 'users', u.uid), { accessUntil: Timestamp.fromMillis(until), payAt: null, paid: null });
+      await b.commit();
+    },
+    async cancelPayment(p) {
+      const me = auth.currentUser!;
+      const b = writeBatch(db);
+      b.update(doc(db, 'payments', p.id), { cancelled: true, cancelledName: (me.displayName ?? me.email ?? '').slice(0, 100) });
+      // the access it opened goes back, unless it was changed after this payment
+      const u = await getDoc(doc(db, 'users', p.studentUid)).catch(() => null);
+      if (u?.exists() && ms(u.data().accessUntil) === p.until) b.update(u.ref, { accessUntil: p.prev ? Timestamp.fromMillis(p.prev) : null });
+      await b.commit();
+    },
+    async listPayments(studentUid) {
       const me = auth.currentUser!.uid;
-      if ((await roleOf(me)) !== 'admin') {
+      const col = collection(db, 'payments');
+      const boss = await isBoss(me);
+      const cond = [...(boss || studentUid === me ? [] : [where('tutorUid', '==', me)]), ...(studentUid ? [where('studentUid', '==', studentUid)] : [])];
+      const r = await getDocs(cond.length ? query(col, ...cond) : col);
+      return r.docs.map((d) => ({ ...(d.data() as Payment), id: d.id, at: ms(d.data().at) ?? Date.now() })).sort((x, y) => y.at - x.at);
+    },
+    async getAppInfo() {
+      const d = (await getDoc(doc(db, 'settings', 'app'))).data() ?? {};
+      return { payDetails: String(d.payDetails ?? ''), rule: d.rule === true };
+    },
+    async saveAppInfo(d) {
+      await setDoc(doc(db, 'settings', 'app'), d, { merge: true });
+    },
+    async setCoAdmin(uid, yes) {
+      if (yes) await setDoc(doc(db, 'coadmins', uid), { since: serverTimestamp() });
+      else await deleteDoc(doc(db, 'coadmins', uid));
+    },
+    async setOpenTo(uid, where) {
+      await updateDoc(doc(db, 'users', uid), { openTo: where });
+    },
+    async listUsers(all) {
+      // the admin sees everyone, the co-admin too when asked for all; a tutor only own students
+      const me = auth.currentUser!.uid;
+      if ((await roleOf(me)) !== 'admin' && !(all && (await has('coadmins', me)))) {
         const r = await getDocs(query(collection(db, 'users'), where('tutorUid', '==', me)));
         return r.docs.map((d) => toProfile(d.id, d.data(), 'student'));
       }
-      const [users, tutors, admins] = await Promise.all(['users', 'tutors', 'admins'].map((c) => getDocs(collection(db, c))));
-      const t = new Set(tutors.docs.map((d) => d.id));
-      const a = new Set(admins.docs.map((d) => d.id));
-      return users.docs.map((d) => toProfile(d.id, d.data(), a.has(d.id) ? 'admin' : t.has(d.id) ? 'tutor' : 'student'));
+      const [users, ...marks] = await Promise.all(['users', 'tutors', 'admins', 'coadmins'].map((c) => getDocs(collection(db, c))));
+      const [t, a, c] = marks.map((x) => new Set(x.docs.map((d) => d.id)));
+      return users.docs.map((d) => toProfile(d.id, d.data(), a.has(d.id) ? 'admin' : t.has(d.id) ? 'tutor' : 'student', c.has(d.id)));
     },
     async setStudentTutor(uid, tutorUid) {
       await updateDoc(doc(db, 'users', uid), { tutorUid, groups: [] });
@@ -322,8 +377,7 @@ export function create(): Impl {
     },
     async submissionsOf(studentUid) {
       const me = auth.currentUser!.uid;
-      const admin = (await roleOf(me)) === 'admin';
-      const q = admin
+      const q = (await isBoss(me))
         ? query(collection(db, 'submissions'), where('studentUid', '==', studentUid))
         : query(collection(db, 'submissions'), where('studentUid', '==', studentUid), where('tutorUid', '==', me));
       const r = await getDocs(q);
@@ -334,9 +388,9 @@ export function create(): Impl {
         })
         .sort((a, b) => b.at - a.at);
     },
-    async listSubmissions(asTutor) {
+    async listSubmissions(asTutor, onlyNew) {
       const me = auth.currentUser!.uid;
-      const r = await getDocs(query(collection(db, 'submissions'), where(asTutor ? 'tutorUid' : 'studentUid', '==', me)));
+      const r = await getDocs(query(collection(db, 'submissions'), where(asTutor ? 'tutorUid' : 'studentUid', '==', me), ...(onlyNew ? [where('status', '==', 'new')] : [])));
       return r.docs
         .map((d) => {
           const x = d.data();
@@ -348,7 +402,7 @@ export function create(): Impl {
       await updateDoc(doc(db, 'submissions', id), { status: 'checked', comment: comment.slice(0, 2000), grade: grade.slice(0, 20), checkedAt: serverTimestamp() });
     },
     async setAccess(uid, until) {
-      await updateDoc(doc(db, 'users', uid), { accessUntil: until ? Timestamp.fromMillis(until) : null, paid: null });
+      await updateDoc(doc(db, 'users', uid), { accessUntil: until ? Timestamp.fromMillis(until) : null, paid: null, payAt: null });
     },
     async setHwRequired(uid, on) {
       await updateDoc(doc(db, 'users', uid), { hwRequired: on });
@@ -358,7 +412,10 @@ export function create(): Impl {
     },
     async setTutor(uid, yes) {
       if (yes) await setDoc(doc(db, 'tutors', uid), { since: serverTimestamp() });
-      else await deleteDoc(doc(db, 'tutors', uid));
+      else {
+        await deleteDoc(doc(db, 'tutors', uid));
+        await deleteDoc(doc(db, 'coadmins', uid)).catch(() => {});
+      }
       await updateDoc(doc(db, 'users', uid), { tutorRequest: false });
     },
     async liveCreate(d) {
@@ -393,9 +450,6 @@ export function create(): Impl {
     },
     async setMyTutor(tutorUid) {
       await updateDoc(doc(db, 'users', auth.currentUser!.uid), { tutorUid });
-    },
-    async requestTutor() {
-      await updateDoc(doc(db, 'users', auth.currentUser!.uid), { tutorRequest: true });
     },
     // map keys like "b1u01/3" are stored as "b1u01~3" (plain field names, safe everywhere)
     async loadProgress() {
@@ -517,7 +571,7 @@ export function create(): Impl {
       // a tutor may read only the tasks he gave (the rules check the query, not each document)
       const me = auth.currentUser!.uid;
       const base = query(collection(db, 'assignments'), where('studentUid', '==', studentUid));
-      const own = studentUid === me || (await roleOf(me)) === 'admin';
+      const own = studentUid === me || (await isBoss(me));
       const r = await getDocs(own ? base : query(base, where('tutorUid', '==', me)));
       return r.docs.map((d) => {
         const x = d.data();

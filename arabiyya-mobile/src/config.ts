@@ -22,16 +22,14 @@ export const TUTOR = {
 };
 
 /** Plans and payment (shown on /pricing). Prices are text, so write them as you want them shown,
- *  e.g. '1 000 ₽', '20 USD'. Empty = "price on request". Payment is a manual transfer: the student
- *  taps "I've paid", a tutor or the admin sees it on the Users page and switches access on. */
+ *  e.g. '1 000 ₽', '20 USD'. Empty = "price on request". Payment is a manual transfer to the details
+ *  the admin fills in on the Payments page; a tutor or the admin confirms it on the student's card. */
 export const PRICING = {
   selfStudyMonth: '450 ₽', // self-study, per month
+  selfStudyAmount: 450, // the same as a number, offered when a payment is confirmed
   liveHour: '', // lesson with a tutor, per hour
   trialDays: 7, // free days after sign-up
-  freeUnits: ['b1u01'], // always open, even without an account
-  paywall: true, // lock other units after the trial (only with Firebase; the demo never locks)
-  payment: {
-    // shown under "How to pay"; leave empty to show "the tutor will send the details"
-    details: '',
-  },
+  freeUnit: 'b1u01', // open without payment, even without an account…
+  freeLessons: 5, // …only its first lessons once the admin switches the access rule on (Users page)
+  paywall: true, // lock the rest after the trial (only with Firebase; the demo never locks)
 };

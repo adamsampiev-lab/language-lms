@@ -3,13 +3,14 @@
 // Plus the small shared pieces: page width, breadcrumbs, eyebrow, tag, panel, pill toggle.
 import { BoardHost, openHereBoard, setBoardHere } from './Board';
 import { LiveBanner } from './LiveCode';
+import { useInboxCount, useMyTasks } from '../work';
 import { useAccount, useLive } from '../backend';
 import { useA } from '../acc-strings';
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { APP } from '../config';
 import { useI18n } from '../i18n';
 import { go, goBack, useRoute } from '../router';
-import { currentOwner, onOwnerChange, setSetting, useSettings } from '../store';
+import { currentOwner, onOwnerChange, resetProgress, setSetting, useProgress, useSettings } from '../store';
 import { answerAdopt, useAdoptAsk } from '../sync';
 import { Icon, Mixed } from './ui';
 import type { Lang } from '../types';
@@ -23,7 +24,6 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
   if (parts[0] !== 'lesson') setBoardHere(null);
   const live = useLive();
   const liveOn = !!(live.hosting || live.following);
-  const a = useA();
   const { user } = useAccount();
   const staff = !!user && user.role !== 'student'; // during a live lesson the banner replaces the mode switch
   return (
@@ -60,23 +60,24 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
           </button>
           <button className={`icon-btn ${parts[0] === 'account' ? 'on' : ''}`} onClick={() => go('/account')} aria-label={t('navProfile')} title={t('navProfile')}>
             <Icon name="account" />
+            <WorkCount />
             <span className="ib-l">{t('navProfile')}</span>
           </button>
         </div>
       </header>
-      {banner && !liveOn && parts.length === 0 && (
+      {banner && !staff && !liveOn && parts.length === 0 && (
         <div className="modebar" style={uiZoom(s.uiSize)}>
           <div className="page-w modebar-in">
             <div className="seg" role="tablist">
               <span className={`seg-thumb ${s.mode === 'tutor' ? 'end' : ''}`} />
               <button role="tab" aria-selected={s.mode === 'self'} className={s.mode === 'self' ? 'on' : ''} onClick={() => setSetting('mode', 'self')}>
-                {staff ? a('mPrep') : t('modeSelf')}
+                {t('modeSelf')}
               </button>
               <button role="tab" aria-selected={s.mode === 'tutor'} className={s.mode === 'tutor' ? 'on' : ''} onClick={() => setSetting('mode', 'tutor')}>
-                {staff ? a('mLessons') : t('modeTutor')}
+                {t('modeTutor')}
               </button>
             </div>
-            <span className="modebar-text wide-only">{staff ? (s.mode === 'tutor' ? a('mLessonsHint') : a('mPrepHint')) : s.mode === 'tutor' ? t('bannerTutor') : t('bannerSelf')}</span>
+            <span className="modebar-text wide-only">{s.mode === 'tutor' ? t('bannerTutor') : t('bannerSelf')}</span>
           </div>
         </div>
       )}
@@ -194,6 +195,17 @@ function DisplaySheet({ onClose }: { onClose: () => void }) {
         <Row label={t('uiSize')}>
           <PillToggle dense options={[0.9, 1, 1.1, 1.25].map((v) => [v, <span key={v} style={{ fontSize: `${v * 13}px` }}>Aa</span>])} value={s.uiSize ?? 1} onChange={(v) => setSetting('uiSize', v)} />
         </Row>
+        <details className="sheet-more">
+          <summary>{t('install')}</summary>
+          <p className="muted">{t('installHint')}</p>
+        </details>
+        <details className="sheet-more">
+          <summary>{t('resetProgress')}</summary>
+          <p className="muted">{t('resetConfirm')}</p>
+          <button className="btn small ghost danger" onClick={() => (resetProgress(), onClose())}>
+            {t('resetProgress')}
+          </button>
+        </details>
       </div>
     </div>
   );
@@ -298,13 +310,21 @@ export function InstructionBox({ text }: { text: string }) {
   );
 }
 
+/** What waits in the profile: homework to do (student) or new works in the inbox (tutor, admin). */
+export function WorkCount() {
+  const { user } = useAccount();
+  const tasks = useMyTasks();
+  const prog = useProgress();
+  const inbox = useInboxCount();
+  const todo = (tasks ?? []).filter((x) => !x.items.every((_, i) => prog.hw[`${x.unit}/${x.lesson}`]?.includes(i))).length;
+  const n = !user ? 0 : user.role === 'student' ? todo : inbox;
+  return n ? <span className="count-badge">{n}</span> : null;
+}
+
 export function Footer() {
-  const { t } = useI18n();
   return (
     <footer className="foot">
       <span>© 2026 {APP.name}</span>
-      <a href="#/words">{t('words')}</a>
-      <a href="#/settings">{t('profile')}</a>
     </footer>
   );
 }

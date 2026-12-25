@@ -1,15 +1,15 @@
-// Account: sign in / sign up (student, or tutor waiting for approval), then the profile:
-// role, access status, links to Pricing, Users (tutors/admin) and Settings, sign out.
+// Account: sign in / sign up (everyone signs up as a student; only the admin appoints tutors), then
+// the profile: role, access and plan, tiles to the person's pages, sign out.
 import { flushBeforeSignOut, markNewAccount } from '../sync';
-import { CalendarCard } from './Calendar';
+import { USES_FIREBASE } from '../firebase-config';
+import { PlanLine } from '../components/Pay';
 import { useEffect, useState } from 'react';
-import { accessInfo, backend, cleanCard, errKey, hasContacts, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
+import { accessInfo, backend, cleanCard, errKey, hasContacts, isBoss, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go } from '../router';
-import { USES_FIREBASE } from '../firebase-config';
 import { Icon } from '../components/ui';
-import { Crumbs, Eyebrow, Panel, PillToggle, Shell } from '../components/shell';
+import { Crumbs, Eyebrow, Panel, PillToggle, Shell, WorkCount } from '../components/shell';
 import { Stepper } from '../components/Stepper';
 
 export function Account() {
@@ -146,24 +146,20 @@ function AuthForm() {
 
 const ONBOARD = 'yusr.onboard'; // a new student's remaining sign-up steps (3: tutor code, 4: done)
 const R_STEPS = ['sAccount', 'sConsent', 'sTutor', 'sDone'] as const;
-const T_STEPS = ['sAccount', 'sContacts', 'sReview', 'sBegin'] as const;
 const okEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 
-/** Sign-up in steps (owner 2026-12-23): student = account → consent → tutor code → done;
- *  tutor = account → contacts → admin's review → first lesson. */
+/** Sign-up in steps (owner 2026-12-23): account → consent → tutor code → done. */
 function SignUp({ email0, pw0 }: { email0: string; pw0: string }) {
   const a = useA();
   const [stage, setStage] = useState(0);
-  const [tutor, setTutor] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState(email0);
   const [pw, setPw] = useState(pw0);
   const [showPw, setShowPw] = useState(false);
   const [agree, setAgree] = useState(false);
-  const [card, setCard] = useState<TutorCard>({ name: '', telegram: '', whatsapp: '', email: '' });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
-  const names = (tutor ? T_STEPS : R_STEPS).map((k) => a(k));
+  const names = R_STEPS.map((k) => a(k));
   const next = (e: React.FormEvent) => {
     e.preventDefault();
     setErr('');
@@ -180,12 +176,11 @@ function SignUp({ email0, pw0 }: { email0: string; pw0: string }) {
     const back = sessionStorage.getItem('afterAuth') ?? '';
     // links that already tie the student to a tutor go straight back there
     const direct = /^\/(invite|join)\//.test(back);
-    if (!tutor && !direct) sessionStorage.setItem(ONBOARD, '2');
+    if (!direct) sessionStorage.setItem(ONBOARD, '2');
     try {
       const b = await backend();
       markNewAccount();
-      await b.signUp(name.trim(), email.trim(), pw, tutor);
-      if (tutor) await b.setTutorCard(cleanCard({ ...card, name: name.trim() })).catch(() => {});
+      await b.signUp(name.trim(), email.trim(), pw);
       localStorage.setItem('yusr.hadAccount', '1');
       if (direct) {
         sessionStorage.removeItem('afterAuth');
@@ -203,18 +198,9 @@ function SignUp({ email0, pw0 }: { email0: string; pw0: string }) {
   };
   return (
     <div className="stack signup">
-      <Stepper names={names} cur={stage} hint={a(stage === 0 ? 'hAccount' : tutor ? 'hContacts' : 'hConsent')} />
+      <Stepper names={names} cur={stage} hint={a(stage === 0 ? 'hAccount' : 'hConsent')} />
       {stage === 0 ? (
         <form className="auth-form" onSubmit={next}>
-          <div className="pick-cards two">
-            <button type="button" className={`pick-card ${!tutor ? 'on' : ''}`} onClick={() => setTutor(false)}>
-              <span className="pk-dot" /> {a('iamStudent')}
-            </button>
-            <button type="button" className={`pick-card ${tutor ? 'on' : ''}`} onClick={() => setTutor(true)}>
-              <span className="pk-dot" /> {a('iamTutor')}
-            </button>
-          </div>
-          {tutor && <small className="muted">{a('iTeach')}</small>}
           <label className="fld">
             <span>{a('name')}</span>
             <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80} />
@@ -238,7 +224,6 @@ function SignUp({ email0, pw0 }: { email0: string; pw0: string }) {
         </form>
       ) : (
         <form className="auth-form" onSubmit={create}>
-          {tutor && <ContactFields card={card} onChange={setCard} />}
           <label className="chk">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
             <span>
@@ -255,7 +240,7 @@ function SignUp({ email0, pw0 }: { email0: string; pw0: string }) {
               {a('backStep')}
             </button>
             <button className="btn" disabled={busy}>
-              {a(tutor ? 'sendRequest' : 'createAcc')}
+              {a('createAcc')}
             </button>
           </div>
         </form>
@@ -341,38 +326,25 @@ function Onboard({ p }: { p: Profile }) {
   );
 }
 
-/** A tutor's sign-up steps 3–4 on the profile: waiting for the admin, then the first lesson. */
-function TutorSteps({ p }: { p: Profile }) {
+/** A tutor the admin has just appointed: save the video room, invite students. */
+function NewTutor({ p }: { p: Profile }) {
   const a = useA();
   const [room, setRoom] = useState<string | null>(null);
   useEffect(() => {
-    if (p.role === 'tutor') tutorCard(p.uid, true).then((c) => setRoom(c?.room ?? ''));
-  }, [p.uid, p.role]);
-  const names = T_STEPS.map((k) => a(k));
-  if (p.role === 'student' && p.tutorRequest)
-    return (
-      <div className="stack tutor-steps">
-        <Stepper names={names} cur={2} wait={2} hint={a('hReview')} />
-        <p className="pend-box">{a('reqWaitText')}</p>
-        <button className="btn ghost block" onClick={() => go('/')}>
-          {a('openLessons')}
-        </button>
-      </div>
-    );
-  if (p.role === 'tutor' && room === '')
-    return (
-      <div className="stack tutor-steps">
-        <h3 className="display">{a('youAreTutor')}</h3>
-        <Stepper names={names} cur={3} hint={a('hBegin')} />
-        <button className="btn block" onClick={() => go('/live')}>
-          {a('saveMyRoom')}
-        </button>
-        <button className="btn ghost block" onClick={() => go('/users')}>
-          {a('inviteStudents')}
-        </button>
-      </div>
-    );
-  return null;
+    tutorCard(p.uid, true).then((c) => setRoom(c?.room ?? ''));
+  }, [p.uid]);
+  if (p.role !== 'tutor' || room !== '') return null;
+  return (
+    <div className="stack tutor-steps">
+      <h3 className="display">{a('youAreTutor')}</h3>
+      <button className="btn block" onClick={() => go('/live')}>
+        {a('saveMyRoom')}
+      </button>
+      <button className="btn ghost block" onClick={() => go('/students')}>
+        {a('inviteStudents')}
+      </button>
+    </div>
+  );
 }
 
 function ContactFields({ card, onChange }: { card: TutorCard; onChange: (c: TutorCard) => void }) {
@@ -459,7 +431,7 @@ function MyTutor({ uid }: { uid: string | null }) {
 
 export function RoleTag({ p }: { p: Profile }) {
   const a = useA();
-  return <span className={`role-tag role-${p.role}`}>{a(p.role === 'admin' ? 'roleAdmin' : p.role === 'tutor' ? 'roleTutor' : 'roleStudent')}</span>;
+  return <span className={`role-tag role-${p.role}`}>{a(p.role === 'admin' ? 'roleAdmin' : p.co ? 'roleCo' : p.role === 'tutor' ? 'roleTutor' : 'roleStudent')}</span>;
 }
 
 function ProfileView({ p }: { p: Profile }) {
@@ -467,6 +439,21 @@ function ProfileView({ p }: { p: Profile }) {
   const { lang } = useI18n();
   const acc = accessInfo(p);
   const staff = p.role !== 'student';
+  const tiles: [string, Parameters<typeof a>[0], string, boolean?][] = staff
+    ? [
+        ['mail', 'inbox', '/inbox', true],
+        ['users', 'students', '/students'],
+        ['calendar', 'calendar', '/calendar'],
+        ['video', 'codeLesson', '/live'],
+        ['pen', 'studio', '/studio'],
+        ...(isBoss(p) ? ([['person', 'users', '/users'], ['star', 'payments', '/payments']] as [string, 'users' | 'payments', string][]) : []),
+      ]
+    : [
+        ['pen', 'myTasks', '/tasks', true],
+        ['check', 'mChecked', '/tasks?f=replies'],
+        ['calendar', 'calendar', '/calendar'],
+        ['star', 'pricing', '/pricing'],
+      ];
   return (
     <>
       <Panel className="profile-card reveal">
@@ -480,65 +467,27 @@ function ProfileView({ p }: { p: Profile }) {
           </div>
           <RoleTag p={p} />
         </div>
-        <TutorSteps p={p} />
-        {!p.tutorRequest && p.role === 'student' && (
-          <div className="stack ask-tutor">
-            <button className="btn ghost block" onClick={async () => { const b = await backend(); await b.requestTutor(); await b.refresh(); }}>
-              <Icon name="person" /> {a('askTutor')}
-            </button>
-            <small className="muted">{a('askTutorHint')}</small>
-          </div>
-        )}
         <div className="access-row">
           <Eyebrow>{a('access')}</Eyebrow>
           <span className={acc.has ? 'ok-text' : 'bad-text'}>
             {staff ? a('fullAccess') : acc.has ? `${a(acc.trial ? 'trialUntil' : 'paidUntil')} ${fmtDate(acc.until, lang)}` : a('noAccess')}
           </span>
         </div>
+        {!staff && <PlanLine p={p} />}
         {!staff && <MyTutor uid={p.tutorUid} />}
         {!staff && <TutorCodeEntry />}
+        {staff && <NewTutor p={p} />}
       </Panel>
-      {(staff || p.tutorRequest) && <MyContacts p={p} />}
-      <CalendarCard staff={staff} always />
+      {staff && <MyContacts p={p} />}
       <div className="acc-links reveal">
-        {staff && (
-          <Panel className="mini-card" onClick={() => go('/calendar')}>
-            <Icon name="calendar" />
-            <span className="mini-title">{a('calendar')}</span>
+        {tiles.map(([icon, name, to, count]) => (
+          <Panel key={to} className="mini-card" onClick={() => go(to)}>
+            <Icon name={icon} />
+            <span className="mini-title">
+              {a(name)} {count && <WorkCount />}
+            </span>
           </Panel>
-        )}
-        {!staff && (
-          <Panel className="mini-card" onClick={() => go('/tasks')}>
-            <Icon name="pen" />
-            <span className="mini-title">{a('myTasks')}</span>
-          </Panel>
-        )}
-        {!staff && (
-          <Panel className="mini-card" onClick={() => go('/pricing')}>
-            <Icon name="star" />
-            <span className="mini-title">{a('pricing')}</span>
-          </Panel>
-        )}
-        <Panel className="mini-card" onClick={() => go('/live')}>
-          <Icon name="video" />
-          <span className="mini-title">{a('codeLesson')}</span>
-        </Panel>
-        {staff && (
-          <Panel className="mini-card" onClick={() => go('/studio')}>
-            <Icon name="pen" />
-            <span className="mini-title">{a('studio')}</span>
-          </Panel>
-        )}
-        {staff && (
-          <Panel className="mini-card" onClick={() => go('/users')}>
-            <Icon name="person" />
-            <span className="mini-title">{a(p.role === 'admin' ? 'users' : 'students')}</span>
-          </Panel>
-        )}
-        <Panel className="mini-card" onClick={() => go('/settings')}>
-          <Icon name="tune" />
-          <span className="mini-title">{a('settings')}</span>
-        </Panel>
+        ))}
       </div>
       <button className="btn ghost wide" onClick={async () => (await flushBeforeSignOut(), (await backend()).signOut())}>
         {a('signOut')}

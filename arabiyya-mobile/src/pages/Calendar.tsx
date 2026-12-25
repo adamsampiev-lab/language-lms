@@ -1,12 +1,12 @@
 // Calendar (owner 2026-12-23): a tutor plans lessons (student or group, date, time, weekly, course
 // lesson) and starts them from here at any time; a student sees own lessons and joins with one tap
 // when the tutor has started. Every lesson can be added to the phone's calendar (Google / .ics).
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { backend, joinLive, startLive, tutorCard, useAccount, type ClassPlan, type Group, type Profile } from '../backend';
 import { useA } from '../acc-strings';
 import { useI18n } from '../i18n';
-import { go } from '../router';
+import { go, useRoute } from '../router';
 import { loadIndex, useLoad } from '../content';
 import { Icon } from '../components/ui';
 import { Crumbs, Panel, Shell } from '../components/shell';
@@ -126,9 +126,16 @@ export function Calendar() {
   });
   const [day, setDay] = useState(() => startOfDay(Date.now()));
   const [editing, setEditing] = useState<ClassPlan | 'new' | null>(null);
+  const from = useRef([0, 0]); // where a swipe began
   const [sheet, setSheet] = useState(false); // the day's lessons, opened by a tap on a day (owner 2026-12-23)
   const edit = (c: ClassPlan | 'new') => (setSheet(false), setEditing(c), scrollTo({ top: 0, behavior: 'smooth' }));
   const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
+  // #/calendar?edit=<id>: the pencil on Home
+  const asked = useRoute().query.get('edit');
+  useEffect(() => {
+    const c = asked && list?.find((x) => x.id === asked);
+    if (c) (setEditing(c), go('/calendar', true));
+  }, [asked, list]);
 
   if (!user)
     return (
@@ -145,6 +152,7 @@ export function Calendar() {
     );
 
   const m0 = new Date(month);
+  const turn = (k: number) => setMonth(new Date(m0.getFullYear(), m0.getMonth() + k, 1).getTime());
   const gridStart = (() => {
     const d = new Date(month);
     const wd = (d.getDay() + 6) % 7; // Monday first
@@ -174,13 +182,22 @@ export function Calendar() {
         </button>
       )}
       {editing && <Editor plan={editing === 'new' ? null : editing} day={day} onClose={() => setEditing(null)} />}
+      <div
+        onTouchStart={(e) => (from.current = [e.touches[0].clientX, e.touches[0].clientY])}
+        onTouchEnd={(e) => {
+          const dx = e.changedTouches[0].clientX - from.current[0];
+          const dy = e.changedTouches[0].clientY - from.current[1];
+          // a sideways swipe turns the month (the other way round in Arabic)
+          if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) turn((dx < 0 ? 1 : -1) * (lang === 'ar' ? -1 : 1));
+        }}
+      >
       <Panel className="cal-month">
         <div className="cal-head">
-          <button className="icon-btn flip" onClick={() => setMonth(new Date(m0.getFullYear(), m0.getMonth() - 1, 1).getTime())} aria-label="‹">
+          <button className="icon-btn flip" onClick={() => turn(-1)} aria-label="‹">
             <Icon name="back" />
           </button>
           <b>{m0.toLocaleDateString(loc, { month: 'long', year: 'numeric' })}</b>
-          <button className="icon-btn" onClick={() => setMonth(new Date(m0.getFullYear(), m0.getMonth() + 1, 1).getTime())} aria-label="›">
+          <button className="icon-btn" onClick={() => turn(1)} aria-label="›">
             <Icon name="arrow" />
           </button>
         </div>
@@ -207,6 +224,7 @@ export function Calendar() {
         </div>
         <p className="muted small">{a('calTz')}</p>
       </Panel>
+      </div>
       {sheet &&
         createPortal(
           <div className="fm-sheet-bg" onClick={() => setSheet(false)}>
@@ -249,6 +267,55 @@ export function Calendar() {
   );
 }
 
+/** Home: seven days from today; a tap on a day lists its lessons; the arrow opens the month. */
+export function WeekCalendar({ staff }: { staff: boolean }) {
+  const a = useA();
+  const { lang } = useI18n();
+  const { user } = useAccount();
+  // the admin's list has every tutor's lessons: Home shows only own ones
+  const list = useClasses()?.filter((c) => !staff || c.tutorUid === user?.uid);
+  const [pick, setPick] = useState<number | null>(null);
+  if (!list) return null;
+  const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
+  const today = startOfDay(Date.now());
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(today);
+    d.setDate(d.getDate() + i);
+    return d.getTime();
+  });
+  const occ = upcoming(list, today, days[6] + DAY - 1);
+  const of = (d: number) => occ.filter((o) => dayKey(o.at) === dayKey(d));
+  const day = pick ?? days.find((d) => of(d).length) ?? today;
+  const shown = of(day);
+  return (
+    <div className="cal-home">
+      <button className="cal-home-h" onClick={() => go('/calendar')}>
+        <Icon name="calendar" />
+        <b>{a('calendar')}</b>
+        <span className="accent flip">
+          <Icon name="arrow" />
+        </span>
+      </button>
+      <Panel className="week">
+        <div className="week-days">
+          {days.map((d) => {
+            const n = of(d).length;
+            return (
+              <button key={d} className={`cal-day ${n ? 'has' : ''} ${d === today ? 'today' : ''} ${d === day ? 'sel' : ''}`} aria-pressed={d === day} onClick={() => setPick(d)}>
+                <small>{new Date(d).toLocaleDateString(loc, { weekday: 'short' })}</small>
+                <span>{new Date(d).getDate()}</span>
+                {n > 0 && <i className="cal-n">{n}</i>}
+              </button>
+            );
+          })}
+        </div>
+      </Panel>
+      <b className="week-t">{new Date(day).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' })}</b>
+      {shown.length ? shown.map((o) => <OccCard key={o.c.id + o.at} o={o} staff={staff} onEdit={() => go(`/calendar?edit=${o.c.id}`)} />) : <p className="muted week-none">{a('calDayEmpty')}</p>}
+    </div>
+  );
+}
+
 /** Course lesson of a plan as text: "Юнит 3 · Урок 2". */
 function useLessonLabel(route: string) {
   const a = useA();
@@ -257,11 +324,11 @@ function useLessonLabel(route: string) {
   return `${a('calUnit')} ${Number(m[2])} · ${a('calLessonN')} ${m[3]}`;
 }
 
-export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean; onEdit?: () => void; showDate?: boolean }) {
+function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean; onEdit: () => void; showDate?: boolean }) {
   const a = useA();
   const { lang } = useI18n();
   const { user } = useAccount();
-  const [menu, setMenu] = useState(false);
+  const [menu, setMenu] = useState<'' | 'add' | 'edit'>('');
   const [busy, setBusy] = useState(false);
   const [room, setRoom] = useState('');
   const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
@@ -271,7 +338,8 @@ export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean
     if (staff && user) tutorCard(user.uid).then((x) => setRoom(x?.room ?? ''));
   }, [staff, user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
   const time = (t: number) => new Date(t).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
-  const title = staff ? c.title : c.tutorName;
+  const own = staff && c.tutorUid === user?.uid; // the admin also sees other tutors' lessons, without buttons
+  const title = !staff ? c.tutorName : own ? c.title : `${c.title} (${c.tutorName})`;
   const now = Date.now();
   const soon = at - now < 15 * 60000 && at + c.minutes * 60000 > now;
   const start = async () => {
@@ -293,66 +361,73 @@ export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean
   };
   return (
     <Panel className={`occ ${soon ? 'soon' : ''} ${c.live ? 'on' : ''}`}>
-      <div className="occ-top">
-        <span className="occ-time">
-          {showDate && <small>{new Date(at).toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' })}</small>}
-          <b dir="ltr">
-            {time(at)}–{time(at + c.minutes * 60000)}
-          </b>
-        </span>
-        <span className="occ-t">
-          <b>{title}</b>
-          {lesson && <small className="muted">{lesson}</small>}
-          {c.weekly && (
-            <small className="muted">
-              ↻ {repeatLabel(a, stepOf(c))}
-              {c.until ? ` · ${a('calTo').toLowerCase()} ${new Date(c.until).toLocaleDateString(loc, { day: 'numeric', month: 'short' })}` : ''}
-            </small>
-          )}
-          {c.note && <small className="occ-note">{c.note}</small>}
-        </span>
+      <div className="occ-line">
+        {showDate && <span className="occ-date">{new Date(at).toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' })}</span>}
+        <b className="occ-time" dir="ltr">
+          {time(at)}–{time(at + c.minutes * 60000)}
+        </b>
+        <b>{title}</b>
+        {lesson && <span className="muted">{lesson}</span>}
+        {c.weekly && (
+          <span className="muted">
+            {repeatLabel(a, stepOf(c)).toLowerCase()}
+            {c.until ? ` ${a('calTo').toLowerCase()} ${new Date(c.until).toLocaleDateString(loc, { day: 'numeric', month: 'short' })}` : ''}
+          </span>
+        )}
         {c.live && <span className="occ-live">● {a('calLiveNow')}</span>}
       </div>
+      {c.note && <small className="occ-note">{c.note}</small>}
       <div className="occ-btns">
-        {staff ? (
+        {own ? (
           <button className="btn glow" disabled={busy} onClick={start}>
             <Icon name="video" /> {a('calStart')}
           </button>
-        ) : c.live ? (
+        ) : !staff && c.live ? (
           <button className="btn glow" disabled={busy} onClick={join}>
             <Icon name="video" /> {a('calJoin')}
           </button>
         ) : null}
-        <button className="btn ghost" onClick={() => setMenu(!menu)}>
-          <Icon name="calendar" /> {a('calAdd')}
+        <button className="icon-btn" aria-expanded={menu === 'add'} aria-label={a('calAdd')} title={a('calAdd')} onClick={() => setMenu(menu === 'add' ? '' : 'add')}>
+          <Icon name="calendar" />
         </button>
+        {own && (
+          <button className="icon-btn" aria-expanded={menu === 'edit'} aria-label={a('change')} title={a('change')} onClick={() => (c.weekly ? setMenu(menu === 'edit' ? '' : 'edit') : onEdit())}>
+            <Icon name="pen" />
+          </button>
+        )}
       </div>
-      {menu && (
+      {menu === 'add' && (
         <div className="occ-menu">
-          <button className="btn small ghost" onClick={() => (openUrl(googleLink(c, title)), setMenu(false))}>
+          <span className="muted small">{a('calAdd')}:</span>
+          <button className="btn small ghost" onClick={() => (openUrl(googleLink(c, title)), setMenu(''))}>
             Google
           </button>
-          <button className="btn small ghost" onClick={() => (icsFile(c, title), setMenu(false))}>
+          <button className="btn small ghost" onClick={() => (icsFile(c, title), setMenu(''))}>
             {a('calApple')}
           </button>
         </div>
       )}
-      {staff && (
-        <div className="occ-edit">
-          {onEdit && (
-            <button className="btn text small" onClick={onEdit}>
-              {a('change')}
-            </button>
-          )}
-          {c.weekly && (
-            <button className="btn text small" onClick={async () => (await backend()).saveClass({ ...c, skip: [...c.skip, at] })}>
-              {a('calSkip')}
-            </button>
-          )}
+      {menu === 'edit' && (
+        <div className="occ-menu">
+          <button className="btn small ghost" onClick={onEdit}>
+            {a('change')}
+          </button>
+          <button className="btn small ghost" onClick={async () => (await backend()).saveClass({ ...c, skip: [...c.skip, at] })}>
+            {a('calSkip')}
+          </button>
         </div>
       )}
     </Panel>
   );
+}
+
+function repeatLabel(a: ReturnType<typeof useA>, n: number) {
+  if (!n) return a('calOnce');
+  if (n === 1) return a('calDaily');
+  if (n === 2) return a('calEvery2');
+  if (n === 7) return a('calWeekly');
+  if (n === 14) return a('calEvery2w');
+  return a(n >= 5 ? 'calEveryN5' : 'calEveryN').replace('{n}', String(n));
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -550,37 +625,27 @@ function Editor({ plan, day, onClose }: { plan: ClassPlan | null; day: number; o
   );
 }
 
-// next planned lesson (or the one going on), with Start / Join; the whole calendar is one tap away
-export function CalendarCard({ staff, always }: { staff: boolean; always?: boolean }) {
-  const a = useA();
-  const list = useClasses();
-  const now = Date.now();
-  const live = (list ?? []).find((c) => c.live);
-  const next = live
-    ? { c: live, at: upcoming([live], now - 3 * 3600000, now + 7 * 86400000)[0]?.at ?? live.start }
-    : list && upcoming(list, now - 30 * 60000, now + 60 * 86400000)[0];
-  if (!list || (!next && !staff && !always)) return null;
-  return (
-    <div className="cal-home">
-      <button className="cal-home-h" onClick={() => go('/calendar')}>
-        <Icon name="calendar" />
-        <b>{next ? a('calNext') : a('calendar')}</b>
-        <span className="muted">{next ? '' : a('calNone')}</span>
-        <span className="accent flip">
-          <Icon name="arrow" />
-        </span>
-      </button>
-      {next && <OccCard o={next} staff={staff} showDate />}
-    </div>
-  );
-}
 
-function repeatLabel(a: (k: never) => string, n: number) {
-  const t = a as unknown as (k: string) => string;
-  if (!n) return t('calOnce');
-  if (n === 1) return t('calDaily');
-  if (n === 2) return t('calEvery2');
-  if (n === 7) return t('calWeekly');
-  if (n === 14) return t('calEvery2w');
-  return t(n >= 5 ? 'calEveryN5' : 'calEveryN').replace('{n}', String(n));
+/** Cancels every coming lesson with one student in the signed-in tutor's calendar (the admin: in any).
+ *  Past lessons stay in the calendar: a repeating plan ends yesterday. Group lessons are not touched.
+ *  Returns how many plans were cancelled. */
+export async function cancelLessonsWith(uid: string, me: Profile): Promise<number> {
+  const b = await backend();
+  const all = await new Promise<ClassPlan[]>((ok) => {
+    let off: (() => void) | undefined;
+    let got = false;
+    off = b.watchClasses((l) => {
+      if (got) return;
+      got = true;
+      queueMicrotask(() => off?.());
+      ok(l);
+    });
+  });
+  const now = Date.now();
+  const mine = all.filter((c) => !c.groupId && c.members.length === 1 && c.members[0] === uid && upcoming([c], now, now + 800 * DAY).length > 0);
+  for (const c of mine) {
+    if (c.start < startOfDay(now) && c.tutorUid === me.uid) await b.saveClass({ ...c, until: startOfDay(now) - DAY });
+    else await b.deleteClass(c.id);
+  }
+  return mine.length;
 }

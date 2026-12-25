@@ -6,7 +6,7 @@
 // Saving is automatic (a moment after each change). Pictures are made smaller in the browser
 // (at most 100 KB) and stored separately.
 import { count } from '../plural';
-import { VideoEditor, Videos, VideosLink } from './Videos';
+import { LessonVideos, VideoEditor } from '../components/VideoForm';
 import { useVideo } from '../video';
 import { useA } from '../acc-strings';
 import { Files, filesTitle } from '../components/Files';
@@ -233,7 +233,6 @@ export function Studio({ parts }: { parts: string[] }) {
         </Panel>
       </Shell>
     );
-  if (parts[0] === 'videos') return <Videos user={user} />;
   if (parts[0] === 'core') return user.role === 'admin' ? <Core parts={parts.slice(1)} /> : <LevelList user={user} levels={levels ?? []} />;
   if (!levels) return <Shell>{<div className="loading" />}</Shell>;
   const [lid, ukey, lkey] = parts;
@@ -284,7 +283,6 @@ function LevelList({ user, levels }: { user: Profile; levels: CLevel[] }) {
       <Crumbs items={[[t('home'), '/'], [s('studio')]]} />
       <h1 className="display page-title">{s('studio')}</h1>
       <p className="muted">{s('intro')}</p>
-      <VideosLink />
       {user.role === 'admin' && <CoreLevels />}
       <h2 className="h2 studio-h2">{s('myLevels')}</h2>
       <button className="btn block" onClick={create} disabled={busy}>
@@ -941,10 +939,13 @@ export function ImagePick({ img, onChange, small, label, unit = '' }: { img?: st
   );
 }
 
-/** "Extra materials" of a lesson in the editors: PDF and Word files students open in the lesson. */
+/** Under a lesson's blocks in both editors: videos attached to the lesson, then "Extra materials"
+ *  (PDF and Word files students open in the lesson). */
 export function LessonFilesPanel({ unit, n }: { unit: string; n: number }) {
   const { lang } = useI18n();
   return (
+    <>
+    <LessonVideos unit={unit} lesson={n} />
     <Panel className="stack">
       <Eyebrow>{filesTitle(lang)}</Eyebrow>
       {n > 0 ? (
@@ -953,6 +954,7 @@ export function LessonFilesPanel({ unit, n }: { unit: string; n: number }) {
         <p className="muted small">{lang === 'ru' ? 'Сначала добавьте в урок хотя бы один блок.' : 'Add at least one block to the lesson first.'}</p>
       )}
     </Panel>
+    </>
   );
 }
 

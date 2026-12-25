@@ -16,19 +16,46 @@ import type { CLevel } from './custom';
 import type { L } from './types';
 
 export type Role = 'student' | 'tutor' | 'admin';
+export type Plan = 'self' | 'tutor';
 export interface Profile {
   uid: string;
   name: string;
   email: string;
   role: Role;
-  tutorRequest: boolean; // asked to be a tutor at sign-up, waiting for the admin
+  co: boolean; // co-administrator: sees everyone, confirms payments; appointed by the admin
+  tutorRequest: boolean; // an old request for the tutor role (nobody can send new ones)
   createdAt: number; // ms
   accessUntil: number | null; // ms; paid access switched on by a tutor / the admin
-  paid: { at: number; note: string } | null; // the student's "I've paid" notice
+  paid: { at: number; note: string } | null; // an old "I've paid" notice (no longer sent)
+  plan: Plan | null; // chosen on the Pricing page; choosing never opens access
+  planAt: number | null;
+  payAt: number | null; // pressed "Pay": waiting until a payment is confirmed
+  planLog: { p: Plan; at: number }[]; // every choice, oldest first
+  openTo: string; // "b1u03/2": open up to this lesson without payment ('' = only the free lessons)
   tutorUid: string | null; // the student's tutor: set by the tutor's invitation link (or a lesson by code)
   groups: string[]; // ids of the tutor's groups the student is in
   hwRequired: boolean; // homework must be done before the next lesson opens (default: no)
   openLessons: string[]; // opened by the tutor in spite of that: "b1u05" (unit) or "b1u05/3"
+}
+/** One confirmed payment. Never deleted, only cancelled with a mark. */
+export interface Payment {
+  id: string;
+  studentUid: string;
+  studentName: string;
+  tutorUid: string; // the student's tutor at that moment ('' = none)
+  by: string;
+  byName: string; // who confirmed it
+  amount: number; // ₽
+  prev: number | null; // access before the payment, put back when it is cancelled
+  until: number;
+  at: number;
+  cancelled: boolean;
+  cancelledName: string;
+}
+/** App-wide settings the admin changes in the app (settings/app). */
+export interface AppInfo {
+  payDetails: string; // where to transfer the money ('' = not filled in yet)
+  rule: boolean; // the access rule is on: without payment only the first lessons are open
 }
 /** A tutor's invitation: a student who opens #/invite/<code> is tied to this tutor (and the group). */
 export interface Invite {
@@ -150,13 +177,20 @@ export interface LiveActs {
 
 export interface Impl {
   watchAuth(cb: (p: Profile | null) => void): void;
-  signUp(name: string, email: string, password: string, tutor: boolean): Promise<void>;
+  signUp(name: string, email: string, password: string): Promise<void>;
   signIn(email: string, password: string): Promise<void>;
   signOut(): Promise<void>;
   resetPassword(email: string): Promise<void>;
   refresh(): Promise<void>;
-  sendPaid(note: string): Promise<void>;
-  listUsers(): Promise<Profile[]>;
+  choosePlan(plan: Plan, pay: boolean): Promise<void>; // the signed-in student
+  confirmPayment(u: Profile, amount: number, until: number): Promise<void>; // opens access
+  cancelPayment(p: Payment): Promise<void>;
+  listPayments(studentUid?: string): Promise<Payment[]>; // newest first; tutor: own students'
+  getAppInfo(): Promise<AppInfo>;
+  saveAppInfo(d: Partial<AppInfo>): Promise<void>; // the admin
+  setCoAdmin(uid: string, yes: boolean): Promise<void>; // the admin
+  setOpenTo(uid: string, where: string): Promise<void>; // the student's tutor, the (co-)admin
+  listUsers(all?: boolean): Promise<Profile[]>; // own students; the admin (and with all = true the co-admin): everyone
   setAccess(uid: string, until: number | null): Promise<void>;
   setTutor(uid: string, yes: boolean): Promise<void>;
   setHwRequired(uid: string, on: boolean): Promise<void>; // the student's tutor or the admin
@@ -168,7 +202,6 @@ export interface Impl {
   getTutorCard(uid: string): Promise<TutorCard | null>;
   setTutorCard(card: TutorCard): Promise<void>; // the signed-in tutor's own card
   setMyTutor(tutorUid: string): Promise<void>; // the signed-in student's tutor
-  requestTutor(): Promise<void>; // the signed-in student asks the admin for the tutor role
   loadProgress(): Promise<Partial<Progress> | null>; // the signed-in user's progress on the server
   saveProgress(p: Progress): Promise<void>;
   // Tutor area: levels made by tutors (students get published ones only) and their pictures
@@ -214,7 +247,7 @@ export interface Impl {
   uploadVideo(file: File, onProgress: (pct: number) => void): Promise<{ url: string; path: string }>;
   setClassLive(id: string, code: string): Promise<void>;
   sendSubmission(s: Omit<Submission, 'id' | 'at' | 'status' | 'comment' | 'grade' | 'checkedAt'>): Promise<void>;
-  listSubmissions(asTutor: boolean): Promise<Submission[]>;
+  listSubmissions(asTutor: boolean, onlyNew?: boolean): Promise<Submission[]>;
   /** works one student sent (admin: all of them; tutor: those sent to this tutor) */
   submissionsOf(studentUid: string): Promise<Submission[]>;
   checkSubmission(id: string, comment: string, grade: string): Promise<void>;
@@ -299,6 +332,9 @@ export function tutorCard(uid: string, fresh = false) {
   return cards.get(uid)!;
 }
 export const hasContacts = (c: TutorCard | null) => !!c && !!(c.telegram || c.whatsapp || c.email);
+
+/** The admin or the co-admin: sees every student and payment. */
+export const isBoss = (p: Profile | null) => !!p && (p.role === 'admin' || p.co);
 
 export const DAY = 86400000;
 export function accessInfo(p: Profile | null) {

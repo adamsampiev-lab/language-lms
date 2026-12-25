@@ -4,7 +4,8 @@
 // "Save", and the board goes to localStorage ('yusr.boards') with a small preview.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useI18n } from '../i18n';
-import { scoped, useSettings } from '../store';
+import { scoped } from '../store';
+import { useAccount } from '../backend';
 import { Icon } from './ui';
 
 type Stroke = { c: string; w: number; e?: 1; p: number[]; tx?: string }; // tx: typed text at p[0], p[1]
@@ -146,7 +147,7 @@ function drawStroke(g: CanvasRenderingContext2D, s: Stroke, k: number, bg: Bg) {
 
 function Board({ scope, title }: { scope: string; title: string }) {
   const { t } = useI18n();
-  const { role, mode } = useSettings();
+  const { user } = useAccount();
   const wrap = useRef<HTMLDivElement>(null);
   const paperC = useRef<HTMLCanvasElement>(null);
   const inkC = useRef<HTMLCanvasElement>(null);
@@ -289,7 +290,7 @@ function Board({ scope, title }: { scope: string; title: string }) {
 
   const save = () => {
     const all = listBoards();
-    const who = mode === 'tutor' && role === 'tutor' ? 'tutor' : 'student';
+    const who = user && user.role !== 'student' ? 'tutor' : 'student';
     const rec: SavedBoard = {
       id: savedId ?? Math.random().toString(36).slice(2, 10),
       scope, title, at: Date.now(), who, bg, paper, strokes,

@@ -14,7 +14,7 @@ import { ShareMenu } from '../components/ShareMenu';
 import { AssignBox } from '../components/Assign';
 import { play, sourceFor, stopAudio, type AudioSource } from '../audio';
 import { stripMarks } from '../script';
-import { go } from '../router';
+import { go, useRoute } from '../router';
 import { Files } from '../components/Files';
 import { VideoStep } from '../components/VideoBlock';
 import { useLessonVideos, useVideo, useWatched, WATCHED_OK } from '../video';
@@ -703,13 +703,17 @@ const LISTEN_TIMES = 3;
 function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homework' }>; where: string; title: string; ctx?: LessonCtx }) {
   const { t, tx } = useI18n();
   const prog = useProgress();
-  const { role } = useSettings();
   const { user } = useAccount();
   const done = prog.hw[where] ?? [];
   const needed = useHwRequired();
-  const staff = user ? user.role !== 'student' : role === 'tutor';
+  const staff = !!user && user.role !== 'student';
   const [card, setCard] = useState<TutorCard | null>(DEFAULT_CARD);
   const [writing, setWriting] = useState<number | null>(null);
+  // «Мои задания» leads to one task (?t=2): show it in the middle and mark it
+  const asked = useRoute().query.get('t');
+  useEffect(() => {
+    if (asked !== null) document.getElementById(`hw-${asked}`)?.scrollIntoView({ block: 'center' });
+  }, [asked]);
   useEffect(() => {
     let off = false;
     if (staff || !user?.tutorUid) setCard(DEFAULT_CARD);
@@ -818,7 +822,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
           const a = auto(kind, i);
           const on = done.includes(i);
           return (
-            <li key={i} className="hw-li">
+            <li key={i} id={`hw-${i}`} className={`hw-li ${asked === String(i) ? 'asked' : ''}`}>
               <div className={`hw-item ${on ? 'on' : ''} ${a !== null ? 'auto' : ''}`}>
                 <button
                   className="hw-box"

@@ -6,21 +6,11 @@ import { SubItems, SubTitle } from './Inbox';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
-import { go } from '../router';
+import { useMyTasks } from '../work';
+import { go, useRoute } from '../router';
 import { TaskCard, taskState } from '../components/Assign';
+import { Icon } from '../components/ui';
 import { Crumbs, Panel, Shell } from '../components/shell';
-
-export function useMyTasks() {
-  const { user } = useAccount();
-  const [list, setList] = useState<Assignment[] | null>(null);
-  useEffect(() => {
-    if (!user) return setList(null);
-    backend()
-      .then((b) => b.listAssignments(user.uid))
-      .then(setList, () => setList([]));
-  }, [user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
-  return list;
-}
 
 export function Tasks() {
   const a = useA();
@@ -36,6 +26,8 @@ export function Tasks() {
         .then((b) => b.listSubmissions(false))
         .then(setSent, () => {});
   }, [user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { query } = useRoute();
+  const replies = query.get('f') === 'replies'; // «Ответы репетитора»: only the checked works
   const ticks = (x: Assignment) => prog.hw[`${x.unit}/${x.lesson}`] ?? [];
   const sorted = [...(list ?? [])].sort((x, y) => {
     const dx = taskState(x, ticks(x)).done;
@@ -44,8 +36,8 @@ export function Tasks() {
   });
   return (
     <Shell>
-      <Crumbs items={[[t('home'), '/'], [a('myTasks')]]} />
-      <h1 className="display page-title">{a('myTasks')}</h1>
+      <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a(replies ? 'mChecked' : 'myTasks')]]} />
+      <h1 className="display page-title">{a(replies ? 'mChecked' : 'myTasks')}</h1>
       {!ready ? (
         <div className="loading" />
       ) : !user ? (
@@ -54,11 +46,11 @@ export function Tasks() {
             {a('signIn')}
           </button>
         </Panel>
-      ) : list === null ? (
+      ) : list === null && user.role === 'student' ? (
         <div className="loading" />
-      ) : sorted.length === 0 && sent.length > 0 ? (
-        <></>
-      ) : sorted.length === 0 ? (
+      ) : replies ? (
+        !sent.some((s) => s.status === 'checked') && <p className="muted">{a('noReplies')}</p>
+      ) : sorted.length === 0 && sent.length > 0 ? null : sorted.length === 0 ? (
         <p className="muted">{a('noTasks')}</p>
       ) : (
         <div className="cards-col">
@@ -69,29 +61,32 @@ export function Tasks() {
       )}
       {sent.length > 0 && (
         <>
-          <h2 className="h2">{a('sentWorks')}</h2>
+          {!replies && <h2 className="h2">{a('sentWorks')}</h2>}
           <div className="cards-col">
-            {sent.map((s) => (
+            {sent.filter((s) => !replies || s.status === 'checked').map((s) => (
               <Panel key={s.id} className={`stack sub-card ${s.status}`}>
-                <div className="sub-t">
-                  <b>
-                    <SubTitle s={s} />
-                  </b>
-                  <small className={s.status === 'checked' ? 'ok-text' : 'muted'}>
-                    {s.status === 'checked' ? `✓ ${a('checkedBy')}` : a('waitCheck')} · {fmtDate(s.at, lang)}
-                  </small>
-                </div>
-                {s.grade && (
-                  <div className="sub-grade">
-                    {a('grade')}: <b>{s.grade}</b>
-                  </div>
-                )}
-                {s.comment && (
-                  <p className="sub-comment" dir="auto">
-                    {s.comment}
-                  </p>
-                )}
-                <SubItems s={s} />
+                <button className="sub-open" onClick={() => go(`/lesson/${s.unit}/${s.lesson}?s=hw`)}>
+                  <span className="sub-t">
+                    <b>
+                      <SubTitle s={s} />
+                    </b>
+                    <small className={s.status === 'checked' ? 'ok-text' : 'muted'}>
+                      {s.status === 'checked' ? `✓ ${a('checkedBy')}` : a('waitCheck')} · {fmtDate(s.at, lang)}
+                    </small>
+                    {s.grade && (
+                      <span className="sub-grade">
+                        {a('grade')}: <b>{s.grade}</b>
+                      </span>
+                    )}
+                    {s.comment && (
+                      <span className="sub-comment" dir="auto">
+                        {s.comment}
+                      </span>
+                    )}
+                  </span>
+                  <Icon name="arrow" />
+                </button>
+                <SubItems s={s} link />
               </Panel>
             ))}
           </div>

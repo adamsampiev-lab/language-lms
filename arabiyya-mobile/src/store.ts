@@ -10,7 +10,6 @@ export interface Settings {
   uiSize?: number; // interface text size (zoom of the page), 1 = normal
   theme: 'light' | 'dark' | 'system';
   mode: 'self' | 'tutor';
-  role: 'student' | 'tutor';
   lessonLink: string; // last meeting link the student pasted
 }
 export interface Progress {
@@ -51,7 +50,7 @@ const defaultLang = (): Lang => {
   const n = (navigator.language || 'en').toLowerCase();
   return n.startsWith('ru') ? 'ru' : n.startsWith('ar') ? 'ar' : 'en';
 };
-const SET0: Settings = { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'light', mode: 'self', role: 'student', lessonLink: '' };
+const SET0: Settings = { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'light', mode: 'self', lessonLink: '' };
 
 /** Before this version everything sat under one key for everyone on the device. Those old data
  *  are not given to whoever signs in first: they become the guest's data of this device, and on

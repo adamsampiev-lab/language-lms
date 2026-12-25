@@ -8,11 +8,7 @@ import { Icon } from '../components/ui';
 import { Eyebrow, Footer, Panel, Shell } from '../components/shell';
 import { KIND } from '../strings';
 import { imgUrl } from '../content';
-import { backend } from '../backend';
-import { useEffect, useState } from 'react';
-import { useInboxCount } from './Inbox';
 import { ModeMiddle } from '../components/ModeHome';
-import { useA } from '../acc-strings';
 
 export function Home() {
   const { t, tx, lang } = useI18n();
@@ -55,7 +51,6 @@ export function Home() {
       </div>
 
       <ModeMiddle />
-
 
       <div className="h2-row">
         <h2>{t('chooseBook')}</h2>
@@ -181,56 +176,6 @@ function Skeleton() {
         ))}
       </div>
     </div>
-  );
-}
-
-/** Admin only: students who asked for the tutor role. */
-export function TutorRequests() {
-  const a = useA();
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    backend()
-      .then((b) => b.listUsers())
-      .then((u) => setN(u.filter((x) => x.role === 'student' && x.tutorRequest).length), () => {});
-  }, []);
-  if (!n) return null;
-  return (
-    <Panel className="feature" onClick={() => (sessionStorage.setItem('yusr.ufilter', 'req'), go('/users'))}>
-      <span className="feature-icon">
-        <Icon name="person" />
-      </span>
-      <span className="feature-t">
-        <span className="feature-title">
-          {a('tutorReqs')} <span className="count-badge">{n}</span>
-        </span>
-        <span className="muted">{a('tutorReqsText')}</span>
-      </span>
-      <span className="accent flip">
-        <Icon name="arrow" />
-      </span>
-    </Panel>
-  );
-}
-
-/** Tutors: the inbox of homework sent by students, with the number of new ones. */
-export function InboxCard() {
-  const a = useA();
-  const n = useInboxCount();
-  return (
-    <Panel className="feature" onClick={() => go('/inbox')}>
-      <span className="feature-icon">
-        <Icon name="mail" />
-      </span>
-      <span className="feature-t">
-        <span className="feature-title">
-          {a('inbox')} {n > 0 && <span className="count-badge">{n}</span>}
-        </span>
-        <span className="muted">{a('inboxText')}</span>
-      </span>
-      <span className="accent flip">
-        <Icon name="arrow" />
-      </span>
-    </Panel>
   );
 }
 

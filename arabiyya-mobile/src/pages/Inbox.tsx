@@ -5,28 +5,20 @@ import { backend, useAccount, type Submission } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go, useRoute } from '../router';
+import { refreshInbox } from '../work';
 import { useHwItems, useLessonLabel } from '../content';
 import { Icon } from '../components/ui';
 import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
-
-// new works for the badge on Home (tutors)
-export function useInboxCount() {
-  const { user } = useAccount();
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!user || user.role === 'student') return setN(0);
-    backend()
-      .then((b) => b.listSubmissions(true))
-      .then((l) => setN(l.filter((x) => x.status === 'new').length), () => setN(0));
-  }, [user?.uid, user?.role]); // eslint-disable-line react-hooks/exhaustive-deps
-  return n;
-}
 
 export function SubTitle({ s }: { s: Submission }) {
   return <>{useLessonLabel(s.unit, s.lesson, s.title)}</>;
 }
 
-export function SubItems({ s }: { s: Submission }) {
+/** Where a line of a sent work is in the app: the same task on the homework page of the lesson. */
+const hwLink = (s: Submission, i?: number) => `/lesson/${s.unit}/${s.lesson}?s=hw${i === undefined || i < 0 ? '' : `&t=${i}`}`;
+
+/** The lines of a sent work. link = a tap opens that task in the lesson (the student's own works). */
+export function SubItems({ s, link }: { s: Submission; link?: boolean }) {
   const { t, tx } = useI18n();
   const a = useA();
   const hw = useHwItems(s.unit, s.lesson);
@@ -40,18 +32,34 @@ export function SubItems({ s }: { s: Submission }) {
         : it.pct !== undefined
           ? `${it.pct}%`
           : it.note;
+  // an older work has no task numbers: found by its text in any of the languages
+  const at = (it: Submission['items'][number]) => it.i ?? hw?.findIndex((x) => [x.ar, x.en, x.ru].includes(it.text));
   return (
     <ul className="sub-items">
-      {s.items.map((it, i) => (
-        <li key={i} className={it.done ? 'ok' : ''}>
-          <span className="sub-tick" aria-hidden>{it.done ? '✓' : '○'}</span>
-          <span className="sub-body">
-            {text(it)}
-            {note(it) && <small className="muted"> · {note(it)}</small>}
-            {it.written && <span className="sub-written" dir="auto">{it.written}</span>}
-          </span>
-        </li>
-      ))}
+      {s.items.map((it, i) => {
+        const line = (
+          <>
+            <span className="sub-tick" aria-hidden>{it.done ? '✓' : '○'}</span>
+            <span className="sub-body">
+              {text(it)}
+              {note(it) && <small className="muted"> · {note(it)}</small>}
+              {it.written && <span className="sub-written" dir="auto">{it.written}</span>}
+            </span>
+          </>
+        );
+        return (
+          <li key={i} className={it.done ? 'ok' : ''}>
+            {link ? (
+              <button className="sub-link" onClick={() => go(hwLink(s, it.vt === undefined ? at(it) : undefined))}>
+                {line}
+                <Icon name="arrow" />
+              </button>
+            ) : (
+              line
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -85,7 +93,7 @@ export function Inbox() {
   const shown = (list ?? []).filter((x) => x.status === f);
   return (
     <Shell>
-      <Crumbs items={[[t('home'), '/'], [a('inbox')]]} />
+      <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a('inbox')]]} />
       <h1 className="display page-title">{a('inbox')}</h1>
       <PillToggle
         dense
@@ -146,6 +154,7 @@ export function Inbox() {
                         await (await backend()).checkSubmission(s.id, comment.trim(), grade.trim());
                         setOpenId('');
                         reload();
+                        refreshInbox();
                       }}
                     >
                       <Icon name="check" /> {s.status === 'checked' ? a('saveCheck') : a('markChecked')}

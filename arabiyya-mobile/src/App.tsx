@@ -1,4 +1,4 @@
-// Routes: / (home), /book/1, /unit/b1u01, /lesson/b1u01/3?s=0, /words, /settings
+// Routes: / (home), /book/1, /unit/b1u01, /lesson/b1u01/3?s=0, /words
 // Every screen sits in the same Shell (top bar + mode strip), as in Çay & Türkçe.
 import { lazy, Suspense, useEffect } from 'react';
 import { go, useRoute } from './router';
@@ -12,11 +12,10 @@ const LessonPage = lazy(() => import('./pages/LessonPage').then((m) => ({ defaul
 const Words = lazy(() => import('./pages/Words').then((m) => ({ default: m.Words })));
 const Grammar = lazy(() => import('./pages/Grammar').then((m) => ({ default: m.Grammar })));
 const Forms = lazy(() => import('./pages/Forms').then((m) => ({ default: m.Forms })));
-const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
-
 const Account = lazy(() => import('./pages/Account').then((m) => ({ default: m.Account })));
 const Pricing = lazy(() => import('./pages/Pricing').then((m) => ({ default: m.Pricing })));
 const Users = lazy(() => import('./pages/Users').then((m) => ({ default: m.Users })));
+const Payments = lazy(() => import('./pages/Payments').then((m) => ({ default: m.Payments })));
 const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })));
 const Join = lazy(() => import('./pages/Join').then((m) => ({ default: m.Join })));
 const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Studio })));
@@ -27,12 +26,6 @@ const Inbox = lazy(() => import('./pages/Inbox').then((m) => ({ default: m.Inbox
 const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })));
 
 export function App() {
-  return (
-    <Guarded />
-  );
-}
-
-function Guarded() {
   const { parts } = useRoute();
   return (
     <ErrorBoundary reset={parts.join('/')}>
@@ -64,11 +57,13 @@ function Routes() {
   if (r === 'words') return <Words id={a} />;
   if (r === 'grammar') return <Grammar />;
   if (r === 'forms') return <Forms id={a} />;
-  if (r === 'settings') return <SettingsPage />;
+  if (r === 'settings') return <Redirect to="/account" />; // old links: the settings are in the top bar
   if (r === 'live') return <Live />;
   if (r === 'account') return <Account />;
   if (r === 'pricing') return <Pricing />;
-  if (r === 'users') return <Users />;
+  if (r === 'users') return <Users key="all" />;
+  if (r === 'students') return <Users key="own" own />;
+  if (r === 'payments') return <Payments />;
   if (r === 'terms') return <Terms />;
   if (r === 'studio') return <Studio parts={parts.slice(1)} />;
   if (r === 'tasks') return <Tasks />;

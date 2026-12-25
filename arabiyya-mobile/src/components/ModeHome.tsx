@@ -1,18 +1,14 @@
 // Home's middle block (owner 2026-12-23): the hero stays on top and the levels and sections stay
 // below; the switch «Самообучение / С репетитором» (tutors: «Подготовка / Занятия») changes only this.
-import { useEffect, useState, type ReactNode } from 'react';
-import { backend, tutorCard, useAccount, type Submission, type TutorCard } from '../backend';
+import { useState, type ReactNode } from 'react';
+import { useAccount } from '../backend';
 import { useA } from '../acc-strings';
-import { useI18n } from '../i18n';
 import { go } from '../router';
-import { dayStamp, readDays, setSetting, useProgress, useSettings } from '../store';
+import { dayStamp, readDays, useProgress, useSettings } from '../store';
 import { TUTOR } from '../config';
 import { Icon } from './ui';
 import { Panel } from './shell';
-import { CalendarCard, upcoming, useClasses } from '../pages/Calendar';
-import { useMyTasks } from '../pages/Tasks';
-import { taskState } from './Assign';
-import { InboxCard, TutorRequests } from '../pages/Home';
+import { WeekCalendar } from '../pages/Calendar';
 
 const GOAL = 10; // steps a day
 
@@ -20,7 +16,7 @@ export function ModeMiddle() {
   const { mode } = useSettings();
   const { user } = useAccount();
   const staff = !!user && user.role !== 'student';
-  const body = staff ? (mode === 'tutor' ? <TutorLessons /> : <TutorPrep />) : mode === 'tutor' ? <WithTutor /> : <SelfStudy />;
+  const body = staff ? <TutorHome /> : mode === 'tutor' ? <WithTutor /> : <SelfStudy />;
   return (
     <section key={`${staff}-${mode}`} className="mode-mid">
       {body}
@@ -54,7 +50,6 @@ function Card({ icon, title, text, onClick, children, badge }: { icon: string; t
 function SelfStudy() {
   const a = useA();
   const prog = useProgress();
-  const { user } = useAccount();
   const days = readDays();
   const today = days[dayStamp()] ?? 0;
   let streak = 0;
@@ -65,7 +60,6 @@ function SelfStudy() {
   const lessons = Object.keys(prog.done).length;
   return (
     <>
-      {user?.tutorUid && <TutorStrip />}
       <div className="mode-two">
         <Panel className="stat">
           <span className="muted">{a('mStreak')}</span>
@@ -88,92 +82,24 @@ function SelfStudy() {
   );
 }
 
-/** A linked student in self-study: one thin line about the tutor and the next lesson. */
-function TutorStrip() {
-  const a = useA();
-  const { lang } = useI18n();
-  const { user } = useAccount();
-  const list = useClasses();
-  const [card, setCard] = useState<TutorCard | null>(null);
-  useEffect(() => {
-    if (user?.tutorUid) tutorCard(user.tutorUid).then(setCard, () => {});
-  }, [user?.tutorUid]);
-  const next = list ? upcoming(list, Date.now() - 30 * 60000, Date.now() + 30 * 86400000)[0] : undefined;
-  const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
-  return (
-    <button className="tutor-strip" onClick={() => setSetting('mode', 'tutor')}>
-      <Icon name="account" />
-      <span>
-        {a('mYourTutor')}
-        {(card?.name || next?.c.tutorName) && (
-          <>
-            : <b>{card?.name || next?.c.tutorName}</b>
-          </>
-        )}
-        {next && ` · ${new Date(next.at).toLocaleString(loc, { weekday: 'short', hour: '2-digit', minute: '2-digit' })}`}
-      </span>
-      <span className="accent">{a('mOpen')} →</span>
-    </button>
-  );
-}
-
 // ---- student, with a tutor ----
 function WithTutor() {
   const { user } = useAccount();
   if (!user?.tutorUid) return <FindTutor />;
-  return <MyTutor uid={user.tutorUid} />;
+  return <MyTutor />;
 }
 
-function MyTutor({ uid }: { uid: string }) {
+function MyTutor() {
   const a = useA();
-  const prog = useProgress();
-  const tasks = useMyTasks();
-  const [card, setCard] = useState<TutorCard | null>(null);
-  const [checked, setChecked] = useState<Submission[]>([]);
-  useEffect(() => {
-    tutorCard(uid).then(setCard, () => {});
-    backend()
-      .then((b) => b.listSubmissions(false))
-      .then((l) => setChecked(l.filter((x) => x.status === 'checked').sort((x, y) => (y.checkedAt ?? 0) - (x.checkedAt ?? 0)).slice(0, 3)), () => {});
-  }, [uid]);
-  const open = (tasks ?? []).filter((x) => !taskState(x, prog.hw[`${x.unit}/${x.lesson}`] ?? []).done);
   return (
     <>
-      <CalendarCard staff={false} always />
-      <Card icon="pen" title={a('myTasks')} badge={open.length} text={open.length ? open.slice(0, 2).map((x) => x.title).join(' · ') : a('mNoTasks')} onClick={() => go('/tasks')} />
-      {checked.length > 0 && (
-        <Card icon="check" title={a('mChecked')} onClick={() => go('/tasks')}>
-          <span className="mode-list">
-            {checked.map((x) => (
-              <span key={x.id}>
-                <span>{x.title}</span>
-                <b className="ok-txt">{[x.grade, x.comment && `«${x.comment.slice(0, 30)}»`].filter(Boolean).join(' · ')}</b>
-              </span>
-            ))}
-          </span>
-        </Card>
-      )}
-      {card && (card.telegram || card.whatsapp || card.email) && (
-        <Card icon="account" title={`${a('mYourTutor')}: ${card.name}`}>
-          <span className="btn-row tight">
-            {card.telegram && (
-              <a className="btn ghost small" href={`https://t.me/${card.telegram}`} target="_blank" rel="noopener">
-                Telegram
-              </a>
-            )}
-            {card.whatsapp && (
-              <a className="btn ghost small" href={`https://wa.me/${card.whatsapp}`} target="_blank" rel="noopener">
-                WhatsApp
-              </a>
-            )}
-            {card.email && (
-              <a className="btn ghost small" href={`mailto:${card.email}`}>
-                E-mail
-              </a>
-            )}
-          </span>
-        </Card>
-      )}
+      <WeekCalendar staff={false} />
+      <div className="acc-links home-tiles">
+        <Panel className="mini-card" onClick={() => go('/live')}>
+          <Icon name="video" />
+          <span className="mini-title">{a('codeLesson')}</span>
+        </Panel>
+      </div>
     </>
   );
 }
@@ -213,28 +139,15 @@ function FindTutor() {
   );
 }
 
-// ---- tutor ----
-function TutorPrep() {
-  const { t } = useI18n();
+// ---- tutor and admin: one screen ----
+function TutorHome() {
   const a = useA();
   return (
     <>
-      <Card icon="pen" title={t('studio')} text={t('studioCardText')} onClick={() => go('/studio')} />
-      <Card icon="video" title={a('mVideos')} text={a('mVideosText')} onClick={() => go('/studio/videos')} />
-    </>
-  );
-}
-
-function TutorLessons() {
-  const a = useA();
-  const { user } = useAccount();
-  return (
-    <>
-      <CalendarCard staff always />
-      {user?.role === 'admin' && <TutorRequests />}
-      <InboxCard />
-      <Card icon="person" title={a('users')} text={a('mStudentsText')} onClick={() => go('/users')} />
-      <Card icon="video" title={a('codeLesson')} text={a('mCodeText')} onClick={() => go('/live')} />
+      <WeekCalendar staff />
+      <button className="btn ghost block start-now" onClick={() => go('/live')}>
+        <Icon name="video" /> {a('startNow')}
+      </button>
     </>
   );
 }

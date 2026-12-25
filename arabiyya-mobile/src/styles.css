@@ -1514,3 +1514,22 @@ main.page > .pills button { flex: none; }
 .ul-all { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .ul-more { font-weight: 500; color: var(--muted); font-size: 14px; }
 @media (max-width: 400px) { .pills button { padding-inline: 10px; } }
+.start-now { margin-top: 10px; }
+.sub-card.hit { outline: 2px solid var(--accent); outline-offset: 2px; }
+.week { padding: 10px; }
+.week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.week .cal-day { aspect-ratio: auto; min-height: 58px; }
+.week .cal-day small { font-size: 12px; text-transform: capitalize; }
+.week .cal-day span { font-size: 1.1rem; }
+.week-t { margin: 4px 2px 0; }
+.week-t::first-letter { text-transform: uppercase; }
+.week-none { margin: 0 2px; }
+.start-now { justify-content: flex-start; text-align: start; padding-inline: 33px 14px; }
+.cal-head b { text-transform: none; display: inline-block; }
+.cal-head b::first-letter { text-transform: uppercase; }
+.week .cal-day { justify-content: flex-start; padding: 6px 0; min-height: 70px; gap: 1px; }
+.week .cal-n { position: static; margin-top: 2px; min-width: 18px; height: 18px; line-height: 18px; font-size: 12px; border-radius: 6px; }
+@media (max-width: 600px) { .cal-grid .cal-day { justify-content: flex-start; padding-top: 3px; aspect-ratio: 1 / 1.05; } .cal-grid .cal-n { position: static; line-height: 14px; height: 14px; } }
+.appbar .icon-btn { position: relative; }
+.appbar .icon-btn .count-badge { position: absolute; top: 0; inset-inline-end: 2px; margin: 0; min-width: 18px; height: 18px; padding: 0 4px; font-size: 12px; border-radius: 6px; }
+.home-tiles { margin: 14px 0 0; }

@@ -121,6 +121,6 @@ export function startSync() {
 // set on sign-in and whenever the student gets a tutor
 function setModeFor(p: Parameters<Parameters<typeof onAccount>[0]>[0]) {
   const mk = p ? `${p.uid}:${p.role}:${p.tutorUid ?? ''}` : '';
-  if (p && mk !== modeKey) setSetting('mode', p.role !== 'student' || p.tutorUid ? 'tutor' : 'self');
+  if (p && mk !== modeKey) setSetting('mode', p.role !== 'student' ? 'tutor' : 'self');
   modeKey = mk;
 }

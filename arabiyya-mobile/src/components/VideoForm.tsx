@@ -1,64 +1,49 @@
-// Tutor area › «Видео к урокам» (owner 2026-12-23): add a video to any lesson by link (YouTube, VK
-// Видео, Rutube, Google Drive, Vimeo, file link) or by uploading a file; a thumbnail (automatic for
-// links where possible, a frame of the file, or an own picture); questions; who sees it.
-import { useEffect, useMemo, useRef, useState } from 'react';
+// Videos of lessons (owner 2026-12-23): by link (YouTube, VK Видео, Rutube, Google Drive, Vimeo,
+// file link) or an uploaded file; a thumbnail (automatic for links where possible, a frame of the
+// file, or an own picture); questions; who sees it. There is no page of videos: they are added and
+// edited only inside a lesson (owner 2026-12-25).
+import { useEffect, useRef, useState } from 'react';
 import { backend, useAccount, type LessonVideo, type Profile } from '../backend';
 import { useA } from '../acc-strings';
-import { useI18n } from '../i18n';
-import { go } from '../router';
-import { loadIndex, useLoad } from '../content';
 import { Icon } from '../components/ui';
-import { Crumbs, Panel, Shell } from '../components/shell';
-import { forgetVideo, imageToThumb, parseLink, PROVIDER_NAME, refreshVideos, shrinkCanvas } from '../video';
+import { Eyebrow, Panel } from '../components/shell';
+import { forgetVideo, imageToThumb, parseLink, PROVIDER_NAME, refreshVideos, shrinkCanvas, useLessonVideos } from '../video';
 
 const DEMO = import.meta.env.VITE_DEMO === '1';
 /** videos placed as a lesson block keep unit 'block', lesson 0 (the lesson finds them by id) */
-export const BLOCK = 'block';
+const BLOCK = 'block';
 const MAX_MB = DEMO ? 60 : 500;
 
-export function Videos({ user }: { user: Profile }) {
+/** The videos attached to a lesson (they stand before its homework): staff edit own ones here, and
+ *  tutors add one to a ready-made lesson, whose text only the admin can edit. add = with the button. */
+export function LessonVideos({ unit, lesson, add }: { unit: string; lesson: number; add?: boolean }) {
   const a = useA();
-  const { t } = useI18n();
-  const [list, setList] = useState<LessonVideo[] | null>(null);
-  const [edit, setEdit] = useState<LessonVideo | 'new' | null>(sessionStorage.getItem('yusr.vnew') ? 'new' : null);
-  const load = () =>
-    backend()
-      .then((b) => b.myVideos())
-      .then(setList, () => setList([]));
-  useEffect(() => {
-    sessionStorage.removeItem('yusr.vnew');
-    load();
-  }, []);
+  const { user } = useAccount();
+  const list = useLessonVideos(unit, lesson);
+  const [edit, setEdit] = useState<LessonVideo | 'new' | null>(null);
+  if (!user || user.role === 'student' || lesson < 1) return null;
+  const mine = (list ?? []).filter((v) => user.role === 'admin' || v.tutorUid === user.uid);
+  if (!add && !mine.length) return null;
   return (
-    <Shell>
-      <Crumbs items={[[t('home'), '/'], [t('studio'), '/studio'], [a('vStudio')]]} />
-      <h1 className="display page-title">{a('vStudio')}</h1>
+    <Panel className="stack lesson-videos">
+      <Eyebrow>{a('vLesson')}</Eyebrow>
+      {add && <p className="muted small">{a('vLessonHint')}</p>}
       {edit ? (
-        <VideoEditor user={user} v={edit === 'new' ? null : edit} onDone={() => (setEdit(null), load())} />
+        <VideoEditor user={user} v={edit === 'new' ? null : edit} at={{ unit, lesson }} onDone={() => setEdit(null)} />
       ) : (
-        <button className="btn block" onClick={() => setEdit('new')}>
-          <Icon name="plus" /> {a('vAdd')}
-        </button>
-      )}
-      {!edit && (
-        <div className="vid-list">
-          {list === null ? (
-            <div className="loading" />
-          ) : list.length === 0 ? (
-            <p className="muted">{a('vNone')}</p>
-          ) : (
-            list.map((v) => <VideoCard key={v.id} v={v} onClick={() => setEdit(v)} />)
+        <>
+          {mine.map((v) => (
+            <VideoCard key={v.id} v={v} onClick={() => setEdit(v)} />
+          ))}
+          {add && (
+            <button className="btn ghost block" onClick={() => setEdit('new')}>
+              <Icon name="plus" /> {a('vAdd')}
+            </button>
           )}
-        </div>
+        </>
       )}
-    </Shell>
+    </Panel>
   );
-}
-
-function lessonLabel(a: ReturnType<typeof useA>, unit: string, lesson: number) {
-  if (unit === BLOCK) return a('vInBlock');
-  const m = /^b(\d+)u(\d+)$/.exec(unit);
-  return m ? `${a('calUnit')} ${Number(m[2])} · ${a('calLessonN')} ${lesson}` : `${unit} · ${lesson}`;
 }
 
 function VideoCard({ v, onClick }: { v: LessonVideo; onClick: () => void }) {
@@ -72,32 +57,20 @@ function VideoCard({ v, onClick }: { v: LessonVideo; onClick: () => void }) {
       </span>
       <span className="vid-t">
         <b>{v.title}</b>
-        <span className="muted small">{lessonLabel(a, v.unit, v.lesson)}</span>
         <span className="muted small">
           {v.kind === 'file' ? a('vFile') : PROVIDER_NAME[p.provider]} · {a('vQn').replace('{n}', String(v.questions.length))} · {v.all ? a('vWhoAll') : a('vWhoMine')}
         </span>
-        {v.unit !== BLOCK && <button
-          className="link-btn"
-          onClick={(e) => {
-            e.stopPropagation();
-            go(`/lesson/${v.unit}/${v.lesson}`);
-          }}
-        >
-          {a('vOpen')} →
-        </button>}
       </span>
+      <Icon name="pen" />
     </Panel>
   );
 }
 
-export function VideoEditor({ user, v, onDone, onSaved }: { user: Profile; v: LessonVideo | null; onDone: () => void; onSaved?: (id: string) => void }) {
-  const place = !!onSaved; // a «Видео» block of a lesson: no lesson picker, the admin's are for everyone
+/** at = the lesson the video is attached to; without it the video is a block inside a lesson, kept as
+ *  unit 'block' (the block holds its id), and the admin's are for everyone. */
+export function VideoEditor({ user, v, at, onDone, onSaved }: { user: Profile; v: LessonVideo | null; at?: { unit: string; lesson: number }; onDone: () => void; onSaved?: (id: string) => void }) {
+  const { unit, lesson } = at ?? { unit: BLOCK, lesson: 0 };
   const a = useA();
-  const { lang } = useI18n();
-  const index = useLoad(loadIndex, []);
-  const units = useMemo(() => (index?.units ?? []).filter((u) => u.ready || u.lessons.length), [index]);
-  const [unit, setUnit] = useState(place ? BLOCK : v?.unit ?? 'b1u01');
-  const [lesson, setLesson] = useState(place ? 0 : v?.lesson ?? 1);
   const [title, setTitle] = useState(v?.title ?? '');
   const [kind, setKind] = useState<'link' | 'file'>(v?.kind ?? 'link');
   const [url, setUrl] = useState(v?.kind === 'link' ? v.url : '');
@@ -106,7 +79,7 @@ export function VideoEditor({ user, v, onDone, onSaved }: { user: Profile; v: Le
   const [thumb, setThumb] = useState(v?.thumb ?? '');
   const [ownThumb, setOwnThumb] = useState(!!v?.thumb?.startsWith('data:'));
   const [qs, setQs] = useState<string[]>(v?.questions.length ? v.questions : ['']);
-  const [all, setAll] = useState(v?.all ?? (place && user.role === 'admin'));
+  const [all, setAll] = useState(v?.all ?? (!at && user.role === 'admin'));
   const [busy, setBusy] = useState(false);
   const [pct, setPct] = useState(-1);
   const [err, setErr] = useState('');
@@ -114,7 +87,6 @@ export function VideoEditor({ user, v, onDone, onSaved }: { user: Profile; v: Le
   const frame = useRef<HTMLVideoElement>(null);
   const [pos, setPos] = useState(0);
   const p = parseLink(url);
-  const u = units.find((x) => x.id === unit);
 
   // the automatic picture of a link, unless the tutor chose an own one
   useEffect(() => {
@@ -180,7 +152,6 @@ export function VideoEditor({ user, v, onDone, onSaved }: { user: Profile; v: Le
         all: user.role === 'admin' ? all : false,
       });
       refreshVideos(unit, lesson);
-      if (v && (v.unit !== unit || v.lesson !== lesson)) refreshVideos(v.unit, v.lesson);
       forgetVideo(id);
       onSaved?.(id);
       onDone();
@@ -194,29 +165,6 @@ export function VideoEditor({ user, v, onDone, onSaved }: { user: Profile; v: Le
 
   return (
     <Panel className="cal-edit vid-edit reveal">
-      {!place && <h3 className="display">{v ? a('vEdit') : a('vAdd')}</h3>}
-      {!place && <div className="cal-row">
-        <label className="fld">
-          <span>{a('vWhere')}</span>
-          <select value={unit} onChange={(e) => (setUnit(e.target.value), setLesson(1))}>
-            {units.map((x) => (
-              <option key={x.id} value={x.id}>
-                {a('calUnit')} {x.n} · {x.title[lang === 'ar' ? 'ar' : lang] || x.title.en}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="fld" style={{ maxWidth: 110 }}>
-          <span>{a('calLessonN')}</span>
-          <select value={lesson} onChange={(e) => setLesson(Number(e.target.value))}>
-            {(u?.lessons ?? []).map((l) => (
-              <option key={l.n} value={l.n}>
-                {l.n}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>}
       <label className="fld">
         <span>{a('vTitle')}</span>
         <input value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} />
@@ -357,27 +305,6 @@ export function VideoEditor({ user, v, onDone, onSaved }: { user: Profile; v: Le
           {a('vDelete')}
         </button>
       )}
-    </Panel>
-  );
-}
-
-// a link on the Studio start page
-export function VideosLink() {
-  const a = useA();
-  const { user } = useAccount();
-  if (!user || user.role === 'student') return null;
-  return (
-    <Panel className="feature" onClick={() => go('/studio/videos')}>
-      <span className="feature-icon">
-        <Icon name="video" />
-      </span>
-      <span className="feature-t">
-        <span className="feature-title">{a('vStudio')}</span>
-        <span className="muted">{a('vStudioText')}</span>
-      </span>
-      <span className="accent flip">
-        <Icon name="arrow" />
-      </span>
     </Panel>
   );
 }

@@ -174,7 +174,7 @@ def where(img, w, m=True):
 def doing(img, name, place, verb):
     return {"img": img, "cue": f"{name} – {place} – {verb}", "model": [f"أَيْنَ {name}؟", f"{name} في {place}، {verb}."]}
 
-L5 = lesson(5, "grammar", T("التَّراكيبُ النَّحْوِيَّةُ", "Грамматика: «أين؟», «من هذا؟», هذا/هذه, «моя семья», глаголы он/она", "Grammar: 'where?', 'who is this?', this (m./f.), my family, he/she verbs"), range(58, 62), [
+L5 = lesson(5, "grammar", T("التَّراكيبُ النَّحْوِيَّةُ", "Грамматика: «أَيْنَ؟», «مَنْ هَذا؟», هَذا/هَذِهِ, «моя семья», глаголы он/она", "Grammar: 'where?', 'who is this?', this (m./f.), my family, he/she verbs"), range(58, 62), [
     step("drill", T("التَّدْريبُ (١): تَبادَلِ السُّؤالَ وَالجَوابَ مَعَ زَميلِكَ، كَما في المِثالَيْنِ.", "Упражнение 1: вопрос и ответ с партнёром, как в примерах.", "Exercise 1: ask and answer with a partner, as in the examples."), 58,
          example=["ط١: أَيْنَ المِعْطَفُ؟", "ط٢: هَذا هُوَ المِعْطَفُ.", "ط١: أَيْنَ الغُرْفَةُ؟", "ط٢: هَذِهِ هِيَ الغُرْفَةُ."],
          items=[where("u2_w_bathroom", "الحَمّامُ"), where("u2_w_mosque", "المَسْجِدُ"), where("u2_w_musalla", "المُصَلّى"),

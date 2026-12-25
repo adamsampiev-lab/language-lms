@@ -1,6 +1,7 @@
-// Users (admin) / Students (tutor): payment notices, access on/off, tutor requests and approval.
+// «Пользователи» (admin, co-admin): everyone, roles, payments, the access rule.
+// «Ученики» (tutor, admin): own students, groups and invitations.
 import { useEffect, useState, type ReactNode } from 'react';
-import { accessInfo, backend, DAY, useAccount, type Assignment, type Profile, type Submission } from '../backend';
+import { accessInfo, backend, isBoss, useAccount, type Assignment, type Profile, type Submission } from '../backend';
 import type { Progress } from '../store';
 import { TaskCard } from '../components/Assign';
 import { SubTitle } from './Inbox';
@@ -11,25 +12,29 @@ import { hwDone } from '../homework';
 import { RoleTag } from './Account';
 import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
 import { GroupsPanel, InviteBox } from '../components/Groups';
+import { PayBox } from '../components/Pay';
+import { AccessRule, useWhere } from '../components/AccessRule';
+import { cancelLessonsWith } from './Calendar';
 
-type F = 'all' | 'paid' | 'req' | 'tutors' | 'groups';
+type F = 'all' | 'tutors' | 'groups';
 
-export function Users() {
+/** own = «Ученики»: a tutor's (or the admin's) own students, groups and invitations. */
+export function Users({ own }: { own?: boolean }) {
   const a = useA();
   const { t, lang } = useI18n();
   const { user } = useAccount();
   const [list, setList] = useState<Profile[] | null>(null);
-  const [f, setF] = useState<F>(() => (sessionStorage.getItem('yusr.ufilter') as F) || 'all');
-  useEffect(() => sessionStorage.removeItem('yusr.ufilter'), []);
+  const [f, setF] = useState<F>('all');
   const [q, setQ] = useState('');
-  const admin = user?.role === 'admin';
+  const admin = isBoss(user) && !own; // the list of everyone
+  const appoints = user?.role === 'admin' && !own; // roles: only the admin
   const staff = user && user.role !== 'student';
-  const reload = () => backend().then((b) => b.listUsers().then(setList, () => setList([])));
+  const reload = () => backend().then((b) => b.listUsers(admin).then(setList, () => setList([])));
   useEffect(() => {
     if (staff) reload();
   }, [staff]);
 
-  if (!staff)
+  if (!staff || (!own && !admin))
     return (
       <Shell>
         <h1 className="display page-title">{a('users')}</h1>
@@ -42,28 +47,25 @@ export function Users() {
     reload();
   };
   const shown = (list ?? [])
-    .filter((u) => (admin ? true : u.role === 'student'))
-    .filter((u) => (f === 'paid' ? !!u.paid : f === 'req' ? u.tutorRequest && u.role === 'student' : f === 'tutors' ? u.role !== 'student' : true))
+    .filter((u) => (admin ? true : u.role === 'student' && u.tutorUid === user?.uid))
+    .filter((u) => (f === 'tutors' ? u.role !== 'student' : true))
     .filter((u) => !q || (u.name + ' ' + u.email).toLowerCase().includes(q.toLowerCase()))
-    .sort((x, y) => Number(!!y.paid) - Number(!!x.paid) || Number(y.tutorRequest) - Number(x.tutorRequest) || y.createdAt - x.createdAt);
-  const nReq = (list ?? []).filter((u) => u.tutorRequest && u.role === 'student').length;
-  const nPaid = (list ?? []).filter((u) => !!u.paid).length;
-  const badge = (n: number) => (n > 0 ? <span className="count-badge">{n}</span> : null);
+    .sort((x, y) => Number(y.tutorRequest) - Number(x.tutorRequest) || y.createdAt - x.createdAt);
   const filters: [F, ReactNode][] = [
     ['all', a('fAll')],
-    ['paid', <>{a('fPaid')} {badge(nPaid)}</>],
-    ['groups', a('groups')],
-    ...(admin ? ([['req', <>{a('fRequests')} {badge(nReq)}</>], ['tutors', a('fTutors')]] as [F, ReactNode][]) : []),
+    ...(admin ? [] : ([['groups', a('groups')]] as [F, ReactNode][])),
+    ...(admin ? ([['tutors', a('fTutors')]] as [F, ReactNode][]) : []),
   ];
 
   return (
     <Shell>
       <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a(admin ? 'users' : 'students')]]} />
       <h1 className="display page-title">{a(admin ? 'users' : 'students')}</h1>
-      <InviteBox />
+      {!admin && <InviteBox />}
+      {admin && list && <AccessRule students={list.filter((u) => u.role === 'student')} admin={appoints} />}
       <PillToggle dense options={filters} value={f} onChange={(v) => setF(v as F)} />
       {f === 'groups' ? (
-        <GroupsPanel students={(list ?? []).filter((u) => u.role === 'student' && (admin ? true : u.tutorUid === user?.uid))} onChanged={reload} />
+        <GroupsPanel students={(list ?? []).filter((u) => u.role === 'student' && u.tutorUid === user?.uid)} onChanged={reload} />
       ) : (
       <>
       <input className="search" placeholder="🔍" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -75,7 +77,6 @@ export function Users() {
         <div className="user-list">
           {shown.map((u) => {
             const acc = accessInfo(u);
-            const base = Math.max(Date.now(), u.accessUntil ?? 0);
             return (
               <Panel key={u.uid} className="user-card">
                 <div className="profile-head">
@@ -99,34 +100,18 @@ export function Users() {
                     </>
                   )}
                 </div>
-                {u.paid && (
-                  <p className="form-ok">
-                    {a('iPaid')} · {fmtDate(u.paid.at, lang)}
-                    {u.paid.note && ` · ${u.paid.note}`}
-                  </p>
-                )}
                 {u.tutorRequest && u.role === 'student' && <p className="form-ok">{a('tutorPending')}</p>}
                 {u.role === 'student' && u.tutorUid && (admin || u.tutorUid === user?.uid) && <HwSwitch u={u} onChanged={reload} />}
+                {u.role === 'student' && <PayBox u={u} onChanged={reload} />}
+                {u.role === 'student' && <OpenTo u={u} onChanged={reload} />}
                 {u.role === 'student' && <StudentProgress uid={u.uid} />}
                 <div className="btn-row">
-                  {u.role === 'student' && (admin || u.tutorUid === user?.uid) && (
-                    <>
-                      <button className="btn small" onClick={() => act((b) => b.setAccess(u.uid, base + 30 * DAY))}>
-                        {a('plusMonth')}
-                      </button>
-                      {u.accessUntil && (
-                        <button className="btn small ghost" onClick={() => act((b) => b.setAccess(u.uid, null))}>
-                          {a('accessOff')}
-                        </button>
-                      )}
-                    </>
-                  )}
-                  {admin && u.role === 'student' && (
+                  {appoints && u.role === 'student' && (
                     <button className="btn small ghost" onClick={() => act((b) => b.setTutor(u.uid, true))}>
                       {a('approveTutor')}
                     </button>
                   )}
-                  {admin && u.tutorRequest && u.role === 'student' && (
+                  {appoints && u.tutorRequest && u.role === 'student' && (
                     <button className="btn small text" onClick={() => act((b) => b.setTutor(u.uid, false))}>
                       {a('decline')}
                     </button>
@@ -146,7 +131,13 @@ export function Users() {
                         ))}
                     </select>
                   )}
-                  {admin && u.role === 'tutor' && (
+                  {u.role === 'student' && <CancelLessons uid={u.uid} me={user!} />}
+                  {appoints && u.role === 'tutor' && (
+                    <button className="btn small ghost" onClick={() => act((b) => b.setCoAdmin(u.uid, !u.co))}>
+                      {a(u.co ? 'removeCo' : 'makeCo')}
+                    </button>
+                  )}
+                  {appoints && u.role === 'tutor' && (
                     <button className="btn small ghost danger" onClick={() => act((b) => b.setTutor(u.uid, false))}>
                       {a('removeTutor')}
                     </button>
@@ -160,6 +151,84 @@ export function Users() {
       </>
       )}
     </Shell>
+  );
+}
+
+/** One boundary per student: without payment every lesson up to it is open. */
+function OpenTo({ u, onChanged }: { u: Profile; onChanged: () => void }) {
+  const a = useA();
+  const { t } = useI18n();
+  const idx = useLoad(loadIndex, []);
+  const where = useWhere();
+  const [busy, setBusy] = useState(false);
+  const units = (idx?.units ?? []).filter((x) => x.ready && /^b\d+[ux]\d+$/.test(x.id));
+  const [unit = '', n = ''] = u.openTo.split('/');
+  const cur = units.find((x) => x.id === unit);
+  const set = async (w: string) => {
+    setBusy(true);
+    await (await backend()).setOpenTo(u.uid, w).catch(() => {});
+    setBusy(false);
+    onChanged();
+  };
+  return (
+    <div className="open-to">
+      <b id={`ot-${u.uid}`}>{a('openTo')}</b>
+      <div className="hw-pick" role="group" aria-labelledby={`ot-${u.uid}`}>
+        <select value={unit} disabled={busy} aria-label={t('unit')} onChange={(e) => void set(e.target.value && `${e.target.value}/1`)}>
+          <option value="">{a('openToNone')}</option>
+          {units.map((x) => (
+            <option key={x.id} value={x.id}>
+              {t('book')} {x.book} · {t('unit')} {x.n}
+            </option>
+          ))}
+        </select>
+        {cur && (
+          <select value={n} disabled={busy} aria-label={t('lesson')} onChange={(e) => void set(`${unit}/${e.target.value}`)}>
+            {cur.lessons.map((l) => (
+              <option key={l.n} value={l.n}>
+                {t('lesson')} {l.n}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+      <small className="muted">{u.openTo ? `${where(u.openTo)}. ` : ''}{a('openToHint')}</small>
+    </div>
+  );
+}
+
+/** «Отменить все занятия»: asks once more, then clears this student's coming lessons. */
+function CancelLessons({ uid, me }: { uid: string; me: Profile }) {
+  const a = useA();
+  const [st, setSt] = useState<'' | 'ask' | 'busy' | 'none' | 'err' | number>('');
+  if (st === 'ask' || st === 'busy')
+    return (
+      <div className="cancel-ask stack" role="alertdialog" aria-label={a('cancelAll')}>
+        <span>{a('cancelAllAsk')}</span>
+        <div className="btn-row">
+          <button
+            className="btn small danger"
+            disabled={st === 'busy'}
+            onClick={async () => {
+              setSt('busy');
+              setSt(await cancelLessonsWith(uid, me).then((n) => n || ('none' as const), () => 'err' as const));
+            }}
+          >
+            {a('cancelAllYes')}
+          </button>
+          <button className="btn small ghost" onClick={() => setSt('')}>
+            {a('backStep')}
+          </button>
+        </div>
+      </div>
+    );
+  return (
+    <>
+      <button className="btn small ghost danger" onClick={() => setSt('ask')}>
+        {a('cancelAll')}
+      </button>
+      {st !== '' && <small className={st === 'err' ? 'bad-text' : 'ok-text'}>{typeof st === 'number' ? `${a('cancelAllDone')}: ${st}` : a(st === 'none' ? 'cancelAllNone' : 'errUnknown')}</small>}
+    </>
   );
 }
 

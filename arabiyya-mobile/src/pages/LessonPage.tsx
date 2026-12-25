@@ -5,7 +5,7 @@
 // order on the screen; the rule is ?s=rule (-2).
 import { useLessonVideos, useWatched } from '../video';
 import type { LessonVideo } from '../backend';
-import { useCallback, useEffect, useRef } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef } from 'react';
 import { RuleButton, Rules } from '../components/Rule';
 import { useLessonLabel, loadIndex, loadUnit, useLoad } from '../content';
 import { useI18n } from '../i18n';
@@ -21,25 +21,24 @@ import { stopAudio } from '../audio';
 import { KIND, STEP, STEP_SHORT } from '../strings';
 import type { RulePart, Step } from '../types';
 import { useLessonFiles } from '../components/Files';
-import { accessInfo, useAccount, useLive } from '../backend';
-import { PRICING } from '../config';
-import { USES_FIREBASE } from '../firebase-config';
+import { useAccount } from '../backend';
+import { useOpen, useOpenReady } from '../access';
 import { useA } from '../acc-strings';
 import { NotFound } from '../components/NotFound';
 import { useHwLocks, useHwRequired, type Before } from '../homework';
 
-/** Lessons outside the free units need an account with access (trial or paid), unless the student
- *  is following a tutor's live lesson. Only with Firebase: the demo never locks. */
+// only tutors get the video form
+const LessonVideos = lazy(() => import('../components/VideoForm').then((m) => ({ default: m.LessonVideos })));
+
+/** A lesson that is not open to this person (access.ts) shows the lock with the way to the plans. */
 export function LessonPage(props: { unit: string; n: number; step: number }) {
-  const { ready, user } = useAccount();
-  const live = useLive();
+  const isOpen = useOpen();
+  const known = useOpenReady();
   const idx = useLoad(loadIndex, []);
   if (!idx) return <Shell>{null}</Shell>;
   const meta = idx.units.find((u) => u.id === props.unit);
   if (!meta || !meta.lessons.some((l) => l.n === props.n)) return <NotFound what="lesson" />;
-  const locked = USES_FIREBASE && PRICING.paywall && !PRICING.freeUnits.includes(props.unit) && !live.following && !accessInfo(user).has;
-  if (USES_FIREBASE && !ready) return <Shell>{null}</Shell>;
-  if (locked) return <Locked />;
+  if (!isOpen(props.unit, props.n)) return known ? <Locked /> : <Shell>{null}</Shell>;
   return <HwGate {...props} />;
 }
 
@@ -345,6 +344,11 @@ function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: 
                 </>
               )}
             </Panel>
+            {cur?.t === 'files' && me && me.role !== 'student' && (
+              <Suspense>
+                <LessonVideos unit={unit} lesson={n} add />
+              </Suspense>
+            )}
             <div className="lesson-nav">
               <span className="spacer" />
               {pos > 0 && (

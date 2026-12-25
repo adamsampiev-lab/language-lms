@@ -59,13 +59,13 @@ B1_LESSON_AR = ["الحِوارُ الأَوَّلُ", "الحِوارُ الث�
 
 # Grammar topic of each Book 1A unit, from the unit's grammar summary table (ملخص التراكيب).
 B1_GRAMMAR = {
-    2: ("Грамматика: «أين؟», «من هذا؟», هذا/هذه, «моя семья», глаголы он/она", "Grammar: 'where?', 'who is this?', this (m./f.), my family, he/she verbs"),
+    2: ("Грамматика: «أَيْنَ؟», «مَنْ هَذا؟», هَذا/هَذِهِ, «моя семья», глаголы он/она", "Grammar: 'where?', 'who is this?', this (m./f.), my family, he/she verbs"),
     3: ("Грамматика: «هل تسكن؟», «أريد», «كم؟», порядковые числа, «لدينا»", "Grammar: 'do you live?', 'I want', 'how many?', ordinal numbers, 'we have'"),
-    4: ("Грамматика: «ماذا تفعل؟», будущее с «سـ», «متى؟», «إلى أين؟», который час", "Grammar: 'what do you do?', future with 'sa-', 'when?', 'where to?', telling the time"),
+    4: ("Грамматика: «ماذا تَفْعَلُ؟», будущее с «سَـ», «مَتى؟», «إِلى أَيْنَ؟», который час", "Grammar: 'what do you do?', future with 'sa-', 'when?', 'where to?', telling the time"),
     5: ("Грамматика: «آكل / تأكل», отрицание «لا», «على المائدة», «بعض ... من فضلك»", "Grammar: 'I eat / you eat', negation with 'la', 'on the table', 'some ... please'"),
     6: ("Грамматика: «أنا ذاهب إلى», повелительное наклонение, «لماذا؟», «ضع ... بجانبك»", "Grammar: 'I am going to', imperative, 'why?', 'put ... next to you'"),
     7: ("Грамматика: «سأكون», прошедшее → повелительное, «في أي ...؟», «بعيد عن»", "Grammar: 'I will be', past → imperative, 'in which ...?', 'far from'"),
-    8: ("Грамматика: «أين تعمل؟», «أعمل طبيبًا», «هل لك ...؟ لي ...», числа 3–10", "Grammar: 'where do you work?', 'I work as a doctor', 'do you have ...? I have ...', numbers 3-10"),
+    8: ("Грамматика: «أَيْنَ تَعْمَلُ؟», «أَعْمَلُ طَبيبًا», «هَلْ لَكَ …؟ لي …», числа 3–10", "Grammar: 'where do you work?', 'I work as a doctor', 'do you have ...? I have ...', numbers 3-10"),
 }
 
 
