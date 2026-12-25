@@ -161,7 +161,7 @@ function OpenTo({ u, onChanged }: { u: Profile; onChanged: () => void }) {
   const idx = useLoad(loadIndex, []);
   const where = useWhere();
   const [busy, setBusy] = useState(false);
-  const units = (idx?.units ?? []).filter((x) => x.ready && /^b\d+[ux]\d+$/.test(x.id));
+  const units = (idx?.units ?? []).filter((x) => x.ready && !x.draft && /^b\d+[ux]\d+$/.test(x.id));
   const [unit = '', n = ''] = u.openTo.split('/');
   const cur = units.find((x) => x.id === unit);
   const set = async (w: string) => {
@@ -250,7 +250,7 @@ function HwSwitch({ u, onChanged }: { u: Profile; onChanged: () => void }) {
       setBusy(false);
     }
   };
-  const units = (idx?.units ?? []).filter((x) => x.ready);
+  const units = (idx?.units ?? []).filter((x) => x.ready && !x.draft);
   const cur = units.find((x) => x.id === unit) ?? units[0];
   const label = (w: string) => {
     const [id, k] = w.split('/');

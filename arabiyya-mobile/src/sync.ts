@@ -91,7 +91,7 @@ export function startSync() {
   onAccount((p, ready) => {
     if (!ready) return;
     const next = p?.uid ?? null;
-    const key = `${next}:${p?.role ?? ''}`;
+    const key = `${next}:${p?.role ?? ''}:${p?.co ?? ''}`;
     if (key !== seen) {
       if (seen) refreshCustom();
       seen = key;

@@ -5,6 +5,18 @@ import { useI18n } from './i18n';
 import type { ContentIndex, L, Lesson, LessonMeta, UnitContent, UnitMeta } from './types';
 import { isCustomUnit, toIndex, toUnit, type CLevel } from './custom';
 
+/** Units still being checked are listed in content/draft (build.py CHECK=1): only the admin and the co-admin load it. */
+const checker = () => import('./backend').then(async ({ accountReady, isBoss }) => isBoss(await accountReady()));
+async function loadList<T>(name: string): Promise<T> {
+  const forAll = fetch(`content/${name}.json`);
+  if (await checker()) {
+    // no such folder once every unit is out: the hosting then answers with an error
+    const own = await fetch(`content/draft/${name}.json`).then((r) => (r.ok ? (r.json() as Promise<T>) : null)).catch(() => null);
+    if (own) return own;
+  }
+  return (await forAll).json();
+}
+
 let staticP: Promise<ContentIndex> | null = null;
 let indexP: Promise<ContentIndex> | null = null;
 let customP: Promise<CLevel[]> | null = null;
@@ -20,7 +32,7 @@ export const loadCustom = () =>
     }
   }));
 export const loadIndex = (): Promise<ContentIndex> =>
-  (indexP ??= Promise.all([loadStatic(), loadCustom()]).then(async ([ix0, cl]) => {
+  (indexP ??= Promise.all([loadList<ContentIndex>('index'), loadCustom()]).then(async ([ix0, cl]) => {
     const ix = await withExtras(ix0);
     const c = toIndex(cl, Math.max(...ix.books.map((b) => b.n)) + 1);
     return { books: [...ix.books, ...c.books], units: [...ix.units, ...c.units] };
@@ -76,10 +88,19 @@ export function refreshExtras() {
 export function refreshCustom() {
   customP = null;
   indexP = null;
-  [...units.keys()].filter(isCustomUnit).forEach((k) => units.delete(k));
+  wordsP = null;
+  formsP = undefined;
+  [...units.keys()].filter((k) => isCustomUnit(k) || hiddenUnits.has(k)).forEach((k) => units.delete(k));
 }
 
 const units = new Map<string, Promise<UnitContent>>();
+/** Units asked for that are not out for everyone: the answer depends on who is signed in. */
+const hiddenUnits = new Set<string>();
+async function mayOpen(id: string) {
+  if ((await loadStatic()).units.find((u) => u.id === id)?.ready !== false) return true;
+  hiddenUnits.add(id);
+  return checker();
+}
 export function loadUnit(id: string): Promise<UnitContent> {
   if (isCustomUnit(id)) {
     if (!units.has(id)) units.set(id, loadCustom().then((cl) => toUnit(cl, id) ?? { id, part: '', lessons: [] }));
@@ -99,7 +120,11 @@ export function loadUnit(id: string): Promise<UnitContent> {
   if (!units.has(id))
     units.set(
       id,
-      Promise.all([loadBuiltIn(id), loadOverride(id)]).then(([u, o]) => (o ? { ...u, lessons: withRules(o, u.lessons) } : u)),
+      mayOpen(id).then(async (ok) => {
+        if (!ok) return { id, part: '', lessons: [] };
+        const [u, o] = await Promise.all([loadBuiltIn(id), loadOverride(id)]);
+        return o ? { ...u, lessons: withRules(o, u.lessons) } : u;
+      }),
     );
   return units.get(id)!;
 }
@@ -133,7 +158,7 @@ export interface WordEntry {
   unit: string;
 }
 let wordsP: Promise<WordEntry[]> | null = null;
-export const loadWords = (): Promise<WordEntry[]> => (wordsP ??= fetch('content/words.json').then((r) => r.json()));
+export const loadWords = (): Promise<WordEntry[]> => (wordsP ??= loadList<WordEntry[]>('words'));
 
 export function useLoad<T>(f: () => Promise<T>, deps: unknown[]): T | undefined {
   const [v, setV] = useState<T>();
@@ -165,7 +190,7 @@ export const imgUrl = (unit: string, img: string) => {
 /** Word forms (content/forms.json, built by content-src/morph.py). */
 export interface FormRef { id: string; keys: string[] }
 let formsP: Promise<FormRef[]> | undefined;
-export const loadForms = (): Promise<FormRef[]> => (formsP ??= fetch('content/forms.json').then((r) => r.json()).then((d) => d.items));
+export const loadForms = (): Promise<FormRef[]> => (formsP ??= loadList<{ items: FormRef[] }>('forms').then((d) => d.items));
 /** Key used to find a vocabulary word in the forms list (no harakat, folded hamza, no ال / tanween). */
 export const formKey = (ar: string) => {
   const k = cleanAnswer(ar).replace(/[ٌٍ]/g, '');

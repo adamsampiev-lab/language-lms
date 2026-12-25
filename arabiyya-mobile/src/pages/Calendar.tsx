@@ -202,7 +202,7 @@ function Editor({ plan, day, onClose }: { plan: ClassPlan | null; day: number; o
       setGroups(await b.listGroups().catch(() => []));
     });
   }, []);
-  const units = useMemo(() => (index?.units ?? []).filter((u) => u.ready), [index]);
+  const units = useMemo(() => (index?.units ?? []).filter((u) => u.ready && !u.draft), [index]);
   const u = units.find((x) => x.id === unit);
   const save = async () => {
     setErr('');

@@ -130,6 +130,7 @@ export interface UnitMeta {
   n: number;
   title: L;
   ready: boolean; // interactive content exists
+  draft?: boolean; // still being checked: listed only for the admin and the co-admin
   lessons: LessonMeta[];
 }
 export interface BookMeta {
