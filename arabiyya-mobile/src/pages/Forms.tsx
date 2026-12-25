@@ -2,7 +2,7 @@
 // Every form is split into coloured parts: root, pattern letters, prefix, ending, separate particle.
 // List (/forms) → word (/forms/<id>) with table tabs, colour legend, family of the same root and a quiz.
 import { say } from '../livesync';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useI18n } from '../i18n';
 import { useSettings } from '../store';
@@ -13,6 +13,7 @@ import { Icon } from '../components/ui';
 import { Crumbs, PillToggle, Shell } from '../components/shell';
 import { formKey, loadForms, loadIndex, loadWords, useLoad } from '../content';
 import { count, N_NOUNS, N_VERBS, N_WORDS, UnitList } from '../components/UnitList';
+import { FormsWrite, type FormTask } from '../components/FormsWrite';
 import type { Lang, UnitMeta } from '../types';
 
 type Seg = [string, string];
@@ -31,6 +32,7 @@ const L = {
   root: { ru: 'Корень', en: 'Root', ar: 'الجذر' },
   family: { ru: 'Однокоренные слова', en: 'Same root', ar: 'من الجذر نفسه' },
   quiz: { ru: 'Проверь себя', en: 'Test yourself', ar: 'اختبر نفسك' },
+  write: { ru: 'Написать', en: 'Write', ar: 'اُكْتُبْ' },
   table: { ru: 'Таблица', en: 'Table', ar: 'الجدول' },
   pick: { ru: 'Выберите правильную форму', en: 'Choose the right form', ar: 'اختر الصيغة الصحيحة' },
   next: { ru: 'Дальше', en: 'Next', ar: 'التالي' },
@@ -173,7 +175,8 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
   const { lang } = useI18n();
   const { harakat } = useSettings();
   const [tab, setTab] = useState(0);
-  const [quiz, setQuiz] = useState(false);
+  const [mode, setMode] = useState<'table' | 'quiz' | 'write'>('table');
+  const tasks = useMemo(() => writeTasks(item, lang), [item, lang]);
   const table = item.tables[Math.min(tab, item.tables.length - 1)];
   const fam = item.family.map((f) => items.find((x) => x.id === f)).filter(Boolean) as FormItem[];
   return (
@@ -195,20 +198,24 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
       </div>
       <div className={`fm-tabs n${item.tables.length}`} role="tablist">
         {item.tables.map((tb, i) => (
-          <button key={tb.id} role="tab" aria-selected={i === tab} className={i === tab ? 'on' : ''} onClick={() => setTab(i)}>
+          <button key={tb.id} role="tab" aria-selected={i === tab} className={i === tab ? 'on' : ''} onClick={() => (setTab(i), mode === 'write' && setMode('table'))}>
             {tx(tb.short, lang)}
           </button>
         ))}
       </div>
       <div className="fm-bar">
         <Legend lang={lang} />
-        <button className={`btn ${quiz ? '' : 'ghost'} fm-quiz-btn`} onClick={() => setQuiz(!quiz)}>
-          <Icon name={quiz ? 'grammar' : 'star'} /> {tx(quiz ? L.table : L.quiz, lang)}
-        </button>
+        <div className="fm-modes">
+          {(['quiz', 'write'] as const).map((m) => (
+            <button key={m} className={`btn ${mode === m ? '' : 'ghost'} fm-quiz-btn`} aria-pressed={mode === m} onClick={() => setMode(mode === m ? 'table' : m)}>
+              <Icon name={mode === m ? 'grammar' : m === 'quiz' ? 'star' : 'pen'} /> {tx(mode === m ? L.table : L[m], lang)}
+            </button>
+          ))}
+        </div>
       </div>
-      <h2 className="fm-title">{tx(table.title, lang)}</h2>
-      {quiz ? <Quiz key={item.id + tab} table={table} marks={harakat} lang={lang} /> : <TableView table={table} marks={harakat} lang={lang} />}
-      {table.note && <p className="ibox fm-note">{tx(table.note, lang)}</p>}
+      {mode !== 'write' && <h2 className="fm-title">{tx(table.title, lang)}</h2>}
+      {mode === 'write' ? <FormsWrite key={item.id} id={item.id} meaning={lang === 'ar' ? item.en : item[lang]} tasks={tasks} lang={lang} /> : mode === 'quiz' ? <Quiz key={item.id + tab} table={table} marks={harakat} lang={lang} /> : <TableView table={table} marks={harakat} lang={lang} />}
+      {mode !== 'write' && table.note && <p className="ibox fm-note">{tx(table.note, lang)}</p>}
       {fam.length > 0 && (
         <>
           <h3 className="fm-h3">{tx(L.family, lang)}</h3>
@@ -223,6 +230,20 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
       )}
     </>
   );
+}
+
+/** Everything «Написать» can ask about a word: each different form once. */
+function writeTasks(item: FormItem, lang: Lang): FormTask[] {
+  const out = new Map<string, FormTask>();
+  for (const tb of item.tables)
+    for (const r of tb.rows)
+      r.cells.forEach((c, j) => {
+        const text = cellText(c);
+        const col = tb.cols?.[j];
+        const ask = [tx(tb.title, lang), col && tx(col, lang) + (col.sub ? ` (${tx(col.sub, lang)})` : ''), tx(r.label, lang)].filter(Boolean).join(' · ');
+        if (text && !out.has(text)) out.set(text, { text, ask, ar: r.label.ar });
+      });
+  return [...out.values()];
 }
 
 /** Forms of one word in a sheet over the current page (Words: cards and typing), so practice is not lost. */

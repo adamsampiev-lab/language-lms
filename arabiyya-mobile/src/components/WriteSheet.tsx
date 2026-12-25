@@ -3,10 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useI18n } from '../i18n';
+import { ArKeys } from './ArKeys';
 import { Icon } from './ui';
-
-const KEYS = ['ض ص ث ق ف غ ع ه خ ح ج د', 'ش س ي ب ل ا ت ن م ك ط', 'ء ئ ؤ ر ى ة و ز ظ ذ أ إ آ'];
-const MARKS = ['َ', 'ِ', 'ُ', 'ْ', 'ّ', 'ً', 'ٍ', 'ٌ'];
 
 export function WriteSheet({ title, value, onChange, onClose, check }: { title: string; value: string; onChange: (v: string) => void; onClose: () => void; check?: (text: string) => string }) {
   const { t } = useI18n();
@@ -92,43 +90,7 @@ export function WriteSheet({ title, value, onChange, onClose, check }: { title: 
           const miss = check(text);
           return <p className={`write-check ${miss ? 'no' : 'ok'}`}>{miss || `✓ ${t('writeOk')}`}</p>;
         })()}
-        {ar && (
-          <div className="akeys" dir="rtl">
-            {KEYS.map((row, r) => (
-              <div key={r} className="akrow">
-                {row.split(' ').map((k) => (
-                  <button key={k} type="button" className="akey" onMouseDown={(e) => e.preventDefault()} onClick={() => put(k)}>
-                    {k}
-                  </button>
-                ))}
-              </div>
-            ))}
-            <div className="akrow">
-              {MARKS.map((k) => (
-                <button key={k} type="button" className="akey mark" onMouseDown={(e) => e.preventDefault()} onClick={() => put(k)}>
-                  {'ـ' + k}
-                </button>
-              ))}
-            </div>
-            <div className="akrow">
-              <button type="button" className="akey" onClick={() => put('\n')} aria-label="↵">
-                ↵
-              </button>
-              <button type="button" className="akey" onClick={() => put('،')}>
-                ،
-              </button>
-              <button type="button" className="akey wide" onClick={() => put(' ')}>
-                ␣
-              </button>
-              <button type="button" className="akey" onClick={() => put('.')}>
-                .
-              </button>
-              <button type="button" className="akey" onClick={back} aria-label="⌫">
-                ⌫
-              </button>
-            </div>
-          </div>
-        )}
+        {ar && <ArKeys marks text onKey={put} onBack={back} />}
         <button className="btn block" onClick={onClose}>
           {t('ready')}
         </button>

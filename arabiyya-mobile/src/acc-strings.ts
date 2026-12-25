@@ -526,6 +526,8 @@ const A = {
   ruleUpTo: { ar: 'حَتّى', en: 'up to', ru: 'до' },
   vLesson: { ar: 'فيديو لِلدَّرْسِ', en: 'Lesson video', ru: 'Видео к уроку' },
   vLessonHint: { ar: 'يَراهُ طُلّابُكَ قَبْلَ الْواجِبِ.', en: 'Your students see it before the homework.', ru: 'Ученики видят его в уроке перед домашним заданием.' },
+  formsWritten: { ar: 'كَلِماتٌ كَتَبَ صِيَغَها', en: 'Word forms written, words', ru: 'Формы слов письменно, слов' },
+  formsAvg: { ar: 'مُتَوَسِّطُ أَفْضَلِ نَتيجَةٍ', en: 'average best result', ru: 'средний лучший результат' },
 };
 export type AKey = keyof typeof A;
 

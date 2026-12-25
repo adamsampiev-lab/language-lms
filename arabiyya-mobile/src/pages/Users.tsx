@@ -370,6 +370,8 @@ function StudentProgress({ uid }: { uid: string }) {
   if (p === undefined) return <div className="loading" />;
   const done = Object.keys(p?.done ?? {}).length;
   const last = p?.last;
+  // «Формы слова» › «Написать»: the best result of each word
+  const forms = Object.entries(p?.words ?? {}).flatMap(([k, v]) => (k.startsWith('form:') && v.type !== undefined ? [v.type] : []));
   return (
     <div className="st-progress stack">
       <strong>{a('progress')}</strong>
@@ -391,6 +393,11 @@ function StudentProgress({ uid }: { uid: string }) {
         </span>
       )}
       {p && <HwMissed p={p} />}
+      {forms.length > 0 && (
+        <span className="small">
+          {a('formsWritten')}: <b>{forms.length}</b>, {a('formsAvg')} {Math.round(forms.reduce((n, x) => n + x, 0) / forms.length)}%
+        </span>
+      )}
       {subs.length > 0 && (
         <div className="st-subs">
           <span className="eyebrow">{a('sentWorks')}</span>

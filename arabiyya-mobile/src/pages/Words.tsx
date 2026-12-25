@@ -8,6 +8,7 @@ import { loadIndex, loadWords, useLoad, type WordEntry } from '../content';
 import { useI18n } from '../i18n';
 import { Ar, Icon, Play } from '../components/ui';
 import { Crumbs, PillToggle, Shell } from '../components/shell';
+import { ArKeys } from '../components/ArKeys';
 import { cleanAnswer } from '../script';
 import { FormsSheet, useFormId } from './Forms';
 import type { Lang } from '../types';
@@ -359,7 +360,6 @@ function checkTyped(input: string, w: WordEntry, toArabic: boolean, lang: Lang) 
   return !!got && (variants.includes(got) || normTr(want) === got);
 }
 
-export const KEYS = ['ض ص ث ق ف غ ع ه خ ح ج د', 'ش س ي ب ل ا ت ن م ك ط', 'ء ئ ؤ ر ى ة و ز ظ ذ أ إ آ'];
 function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (pct: number) => void }) {
   const { t, lang } = useI18n();
   const toArabic = dir === 'tr';
@@ -456,25 +456,7 @@ function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (
         </div>
       )}
       {toArabic && (
-        <div className="akeys" dir="rtl">
-          {KEYS.map((row, r) => (
-            <div key={r} className="akrow">
-              {row.split(' ').map((k) => (
-                <button key={k} type="button" className="akey" onClick={() => (setText(text + k), setRes(null), setEmpty(false))}>
-                  {k}
-                </button>
-              ))}
-            </div>
-          ))}
-          <div className="akrow">
-            <button type="button" className="akey wide" onClick={() => setText(text + ' ')}>
-              ␣
-            </button>
-            <button type="button" className="akey" onClick={() => setText([...text].slice(0, -1).join(''))} aria-label="⌫">
-              ⌫
-            </button>
-          </div>
-        </div>
+        <ArKeys onKey={(k) => (setText(text + k), setRes(null), setEmpty(false))} onBack={() => setText([...text].slice(0, -1).join(''))} />
       )}
       <div className="row-center">
         <button className="btn text" onClick={next}>
