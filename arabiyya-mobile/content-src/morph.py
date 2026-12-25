@@ -341,7 +341,8 @@ def noun(n):
     ends_indef = ["ٌ", "ً" + alif, "ٍ"]
     ends_def = ["ُ", "َ", "ِ"]
     t1 = {"id": "case", "title": T("Падеж и определённость", "Case and definiteness", "الإِعْراب"),
-          "cols": [T("неопределённое", "indefinite"), T("с ال", "with ال")],
+          "cols": [{**T("неопределённое", "indefinite", "نَكِرَة"), "sub": T("без الـ", "without الـ", "بِدونِ الـ")},
+                   {**T("определённое", "definite", "مَعْرِفَة"), "sub": T("с الـ", "with الـ", "مَعَ الـ")}],
           "rows": [{"label": CASES[i], "cells": [join(sg_full, ends_indef[i]), join(definite(sg_full), ends_def[i])]} for i in range(3)]}
     # dual
     dual_base = merge(st + ([S("َت")] if fem else []))

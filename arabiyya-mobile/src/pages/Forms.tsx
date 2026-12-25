@@ -17,7 +17,8 @@ import type { Lang } from '../types';
 type Seg = [string, string];
 type Cell = Seg[];
 interface Label { ar?: string; ru: string; en: string }
-interface Table { id: string; title: Label; cols?: Label[]; rows: { label: Label; cells: Cell[] }[]; note?: Label }
+interface Col extends Label { sub?: Label } // sub = the small line under a column's name
+interface Table { id: string; title: Label; cols?: Col[]; rows: { label: Label; cells: Cell[] }[]; note?: Label }
 interface FormItem { id: string; pos: 'verb' | 'noun'; ar: string; past?: string; ru: string; en: string; root: string; unit: string; tables: Table[]; family: string[]; keys: string[] }
 
 const L = {
@@ -43,7 +44,7 @@ const L = {
   noun: { ru: 'имя', en: 'noun', ar: 'اسم' },
   empty: { ru: 'Ничего не найдено', en: 'Nothing found', ar: 'لا شيء' },
 };
-const tx = (l: Record<string, string> | Label, lang: Lang) => (l as Record<string, string>)[lang] || l.en;
+const tx = (l: Record<string, string> | Label, lang: Lang) => (l as unknown as Record<string, string>)[lang] || l.en;
 const cellText = (c: Cell) => c.map(([, s]) => s).join('').trim();
 
 export function Word({ cell, marks }: { cell: Cell; marks: boolean }) {
@@ -222,7 +223,12 @@ function TableView({ table, marks, lang }: { table: Table; marks: boolean; lang:
       {table.cols && (
         <div className="fm-tr fm-th" style={{ gridTemplateColumns: `minmax(92px, .8fr) repeat(${table.cols.length}, 1fr)` }}>
           <span />
-          {table.cols.map((c, i) => <span key={i}>{tx(c, lang)}</span>)}
+          {table.cols.map((c, i) => (
+            <span key={i}>
+              {tx(c, lang)}
+              {c.sub && <small className="fm-sub">{tx(c.sub, lang)}</small>}
+            </span>
+          ))}
         </div>
       )}
       {table.rows.map((r, i) => (
@@ -272,7 +278,7 @@ function Quiz({ table, marks, lang }: { table: Table; marks: boolean; lang: Lang
       <div className="fm-quiz-q">
         {row.label.ar && <span className="fm-big-s" dir="rtl">{fullVowels(row.label.ar)}</span>}
         <b>{tx(row.label, lang)}</b>
-        {col && <span className="muted">{tx(col, lang)}</span>}
+        {col && <span className="muted">{tx(col, lang)}{col.sub ? ` (${tx(col.sub, lang)})` : ''}</span>}
       </div>
       <div className="fm-opts">
         {st.opts.map((o, k) => {
