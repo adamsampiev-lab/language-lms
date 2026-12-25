@@ -6,7 +6,7 @@ from lib import T
 
 # Units shown to the owner but not yet to students: python3 content-src/build.py leaves them out,
 # DRAFTS=1 python3 content-src/build.py puts them in. Take a unit off the list when it is approved.
-DRAFTS = {"b2u01"}
+DRAFTS = {"b2u01", "b2u02"}
 
 LEVELS = {
     1: T("مُبْتَدِئ", "Начальный", "Beginner"),
