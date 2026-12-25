@@ -18,7 +18,8 @@ type Seg = [string, string];
 type Cell = Seg[];
 interface Label { ar?: string; ru: string; en: string }
 interface Col extends Label { sub?: Label } // sub = the small line under a column's name
-interface Table { id: string; title: Label; cols?: Col[]; rows: { label: Label; cells: Cell[] }[]; note?: Label }
+interface Table { id: string; short: Label; title: Label; // short = the button, title = the heading over the table
+  cols?: Col[]; rows: { label: Label; cells: Cell[] }[]; note?: Label }
 interface FormItem { id: string; pos: 'verb' | 'noun'; ar: string; past?: string; ru: string; en: string; root: string; unit: string; tables: Table[]; family: string[]; keys: string[] }
 
 const L = {
@@ -148,10 +149,10 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
           </span>
         </div>
       </div>
-      <div className="fm-tabs" role="tablist">
+      <div className={`fm-tabs n${item.tables.length}`} role="tablist">
         {item.tables.map((tb, i) => (
-          <button key={tb.id} role="tab" className={i === tab ? 'on' : ''} onClick={() => setTab(i)}>
-            {tx(tb.title, lang)}
+          <button key={tb.id} role="tab" aria-selected={i === tab} className={i === tab ? 'on' : ''} onClick={() => setTab(i)}>
+            {tx(tb.short, lang)}
           </button>
         ))}
       </div>
@@ -161,6 +162,7 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
           <Icon name={quiz ? 'grammar' : 'star'} /> {tx(quiz ? L.table : L.quiz, lang)}
         </button>
       </div>
+      <h2 className="fm-title">{tx(table.title, lang)}</h2>
       {quiz ? <Quiz key={item.id + tab} table={table} marks={harakat} lang={lang} /> : <TableView table={table} marks={harakat} lang={lang} />}
       {table.note && <p className="ibox fm-note">{tx(table.note, lang)}</p>}
       {fam.length > 0 && (
@@ -221,7 +223,7 @@ function TableView({ table, marks, lang }: { table: Table; marks: boolean; lang:
   return (
     <div className="fm-table panel">
       {table.cols && (
-        <div className="fm-tr fm-th" style={{ gridTemplateColumns: `minmax(92px, .8fr) repeat(${table.cols.length}, 1fr)` }}>
+        <div className={`fm-tr fm-th c${table.cols.length}`}>
           <span />
           {table.cols.map((c, i) => (
             <span key={i}>
@@ -232,7 +234,7 @@ function TableView({ table, marks, lang }: { table: Table; marks: boolean; lang:
         </div>
       )}
       {table.rows.map((r, i) => (
-        <div key={i} className="fm-tr" style={{ gridTemplateColumns: `minmax(92px, .8fr) repeat(${r.cells.length}, 1fr)` }}>
+        <div key={i} className={`fm-tr c${r.cells.length}`}>
           <span className="fm-lab">
             {r.label.ar && <span className="fm-lab-ar" dir="rtl">{fullVowels(r.label.ar)}</span>}
             <span className="muted">{tx(r.label, lang)}</span>

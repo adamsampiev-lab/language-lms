@@ -172,19 +172,19 @@ def pres_form(root, base, pv, i, sufmap=None):
 def verb(v):
     vid, root, past, pres, pv, imp_pre, ru, en, trans = v
     tables = []
-    tables.append({"id": "past", "title": T("Прошедшее время", "Past tense", "الماضي"),
+    tables.append({"id": "past", "short": T("Прошедшее", "Past", "الماضِي"), "title": T("Прошедшее время", "Past tense", "الماضي"),
                    "rows": [{"label": plabel(i), "cells": [join(stem(past, root), PAST_SUF[i])]} for i in range(13)]})
-    tables.append({"id": "pres", "title": T("Настоящее время", "Present tense", "المُضارِع"),
+    tables.append({"id": "pres", "short": T("Настоящее", "Present", "المُضارِع"), "title": T("Настоящее время", "Present tense", "المُضارِع"),
                    "rows": [{"label": plabel(i), "cells": [pres_form(root, pres, pv, i)]} for i in range(13)]})
-    tables.append({"id": "fut", "title": T("Будущее время (سَـ)", "Future (سَـ)", "المُسْتَقْبَل"),
+    tables.append({"id": "fut", "short": T("Будущее", "Future", "المُسْتَقْبَل"), "title": T("Будущее время (سَـ)", "Future (سَـ)", "المُسْتَقْبَل"),
                    "rows": [{"label": plabel(i), "cells": [merge([X("سَ")] + pres_form(root, pres, pv, i))]} for i in range(13)]})
     if vid in IMP_OVERRIDE:
         ib = stem(IMP_OVERRIDE[vid], root)
     else:
         ib = ([X(imp_pre)] if imp_pre else []) + stem(pres, root)
-    tables.append({"id": "imp", "title": T("Повелительное наклонение", "Imperative", "الأَمْر"),
+    tables.append({"id": "imp", "short": T("Приказ", "Command", "الأَمْر"), "title": T("Повелительное наклонение", "Imperative", "الأَمْر"),
                    "rows": [{"label": plabel(i), "cells": [join(ib, suf)]} for i, suf in IMP]})
-    tables.append({"id": "neg", "title": T("Отрицание", "Negation", "النَّفْي"),
+    tables.append({"id": "neg", "short": T("Отрицание", "Negative", "النَّفْي"), "title": T("Отрицание", "Negation", "النَّفْي"),
                    "cols": [T("не делает (لا)", "doesn't (لا)"), T("не сделал (لَمْ)", "didn't (لَمْ)"), T("не сделает (لَنْ)", "won't (لَنْ)")],
                    "rows": [{"label": plabel(i), "cells": [[Q("لا")] + pres_form(root, pres, pv, i), [Q("لَمْ")] + pres_form(root, pres, pv, i, JUSS),
                                                            [Q("لَنْ")] + pres_form(root, pres, pv, i, SUBJ)]} for i in range(13)]})
@@ -197,7 +197,7 @@ def verb(v):
                 if segs[-2][1].endswith("أ"):
                     segs[-2][1] = segs[-2][1][:-1] + "ؤ"
             rows.append({"label": {"ar": "", "ru": r, "en": e}, "cells": [merge(segs + [S(suf)])]})
-        tables.append({"id": "obj", "title": T("С местоимением-дополнением (он … )", "With an object pronoun (he …s)", "مَعَ الضَّمير"),
+        tables.append({"id": "obj", "short": T("Меня, тебя", "Me, you", "مَعَ الضَّمير"), "title": T("С местоимением-дополнением", "With an object pronoun", "مَعَ الضَّمير"),
                        "rows": rows})
     lemma = "".join(t for _, t in pres_form(root, pres, pv, 7))
     return {"id": "v_" + vid, "pos": "verb", "ar": lemma, "past": "".join(t for _, t in join(stem(past, root), "َ")),
@@ -340,7 +340,7 @@ def noun(n):
     alif = "" if fem else "ا"
     ends_indef = ["ٌ", "ً" + alif, "ٍ"]
     ends_def = ["ُ", "َ", "ِ"]
-    t1 = {"id": "case", "title": T("Падеж и определённость", "Case and definiteness", "الإِعْراب"),
+    t1 = {"id": "case", "short": T("Падежи", "Cases", "الإِعْراب"), "title": T("Падеж и определённость", "Case and definiteness", "الإِعْراب"),
           "cols": [{**T("неопределённое", "indefinite", "نَكِرَة"), "sub": T("без الـ", "without الـ", "بِدونِ الـ")},
                    {**T("определённое", "definite", "مَعْرِفَة"), "sub": T("с الـ", "with الـ", "مَعَ الـ")}],
           "rows": [{"label": CASES[i], "cells": [join(sg_full, ends_indef[i]), join(definite(sg_full), ends_def[i])]} for i in range(3)]}
@@ -356,13 +356,13 @@ def noun(n):
             pl_nom, pl_obl = join(ps, "ُ"), join(ps, "َ")
         else:
             pl_nom, pl_obl = join(ps, "ٌ"), join(ps, "ٍ")
-    t2 = {"id": "num", "title": T("Число", "Number", "العَدَد"),
+    t2 = {"id": "num", "short": T("Число", "Number", "العَدَد"), "title": T("Число", "Number", "العَدَد"),
           "cols": [T("именительный", "nominative"), T("вин. / род.", "acc. / gen.")],
           "rows": [{"label": T("единственное", "singular", "المُفْرَد"), "cells": [join(sg_full, "ٌ"), join(sg_full, "ٍ")]},
                    {"label": T("двойственное", "dual", "المُثَنّى"), "cells": [join(dual_base, "انِ"), join(dual_base, "َيْنِ")]},
                    {"label": T("множественное", "plural", "الجَمْع"), "cells": [pl_nom, pl_obl]}]}
     poss_base = merge(st + ([S("َت")] if fem else []))
-    t3 = {"id": "poss", "title": T("Мой, твой, его… (притяжательные окончания)", "My, your, his… (possessive endings)", "الضَّمائِرُ المُتَّصِلَة"),
+    t3 = {"id": "poss", "short": T("Мой, твой", "My, your", "الضَّمائِر"), "title": T("Мой, твой, его… (притяжательные окончания)", "My, your, his… (possessive endings)", "الضَّمائِرُ المُتَّصِلَة"),
           "rows": [{"label": {"ar": "", "ru": r, "en": e}, "cells": [join(poss_base, "ي" if s == "ي" else "ُ" + s)]} for s, r, e in POSS]}
     # numbers 1-10
     if pt == "sm":
@@ -375,7 +375,7 @@ def noun(n):
     rows = [{"label": T("1", "1"), "cells": [join(sg_full, "ٌ") + [Q("")] + [["q", "واحِدٌ" if g == "m" else "واحِدَةٌ"]]]},
             {"label": T("2", "2"), "cells": [join(dual_base, "انِ") + [Q("")] + [["q", "اِثْنانِ" if g == "m" else "اِثْنَتانِ"]]]}]
     rows += [{"label": T(str(k + 3), str(k + 3)), "cells": [[Q(nums[k])] + pl_gen]} for k in range(8)]
-    t4 = {"id": "count", "title": T("Счёт 1–10", "Counting 1–10", "العَدَد ١–١٠"), "rows": rows,
+    t4 = {"id": "count", "short": T("Счёт 1–10", "Count 1–10", "العَدّ ١–١٠"), "title": T("Счёт 1–10", "Counting 1–10", "العَدَد ١–١٠"), "rows": rows,
           "note": T("С 3 до 10 число берёт «обратный» род: для слова мужского рода — с ة (ثَلاثَةُ), для женского — без ة (ثَلاثُ). Существительное — во множественном числе, в родительном падеже.",
                     "From 3 to 10 the number takes the opposite gender: with ة for masculine nouns (ثَلاثَةُ), without for feminine (ثَلاثُ). The noun is plural, genitive.")}
     return {"id": "n_" + nid, "pos": "noun", "ar": sg, "g": g, "ru": ru, "en": en, "root": " ".join(root), "tables": [t1, t2, t3, t4]}
