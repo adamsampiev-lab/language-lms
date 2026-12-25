@@ -16,10 +16,13 @@ export function audioKey(ar: string, who?: string): string {
 // recording is fetched fresh instead of coming from an old cache.
 let manifest: Map<string, string> | null = null;
 const BUILD = typeof __BUILD__ === 'string' ? __BUILD__ : '';
-const manifestReady = fetch(`audio/manifest.json?b=${BUILD}`, { cache: 'no-cache' })
-  .then((r) => (r.ok ? r.json() : {}))
-  .then((m: Record<string, string>) => (manifest = new Map(Object.entries(m))))
-  .catch(() => (manifest = new Map()));
+let loading: Promise<unknown> | null = null;
+/** The list is loaded with the first page that has something to play, not at the start of the app. */
+const manifestReady = () =>
+  (loading ??= fetch(`audio/manifest.json?b=${BUILD}`, { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((m: Record<string, string>) => (manifest = new Map(Object.entries(m))))
+    .catch(() => (manifest = new Map())));
 // Recordings cached by older builds under one name for every version: drop them once.
 if ('caches' in window) caches.delete('media').catch(() => {});
 
@@ -28,7 +31,7 @@ export type AudioSource = 'file' | 'none';
 const fileKey = (ar: string, who?: string) =>
   who && manifest?.has(audioKey(ar, who)) ? audioKey(ar, who) : manifest?.has(audioKey(ar)) ? audioKey(ar) : null;
 export async function sourceFor(ar: string, who?: string): Promise<AudioSource> {
-  await manifestReady;
+  await manifestReady();
   // Only our own recordings: the device's synthetic voice is never used (owner's rule).
   return fileKey(ar, who) ? 'file' : 'none';
 }

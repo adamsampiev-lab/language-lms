@@ -1488,3 +1488,9 @@ main.page > .pills button { flex: none; }
 .fw-diff .bad { color: var(--bad); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 .fw-end { display: grid; justify-items: center; gap: 10px; text-align: center; }
 .fm-modes { display: flex; flex-wrap: wrap; gap: 8px; }
+a.btn { text-decoration: none; }
+.tutor-pick { min-height: 40px; max-width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 10px; font: inherit; font-size: 14px; }
+.page-title + .cal-new { margin-top: 14px; }
+.btn.danger:not(.ghost, .text) { background: var(--bad); color: #fff; }
+.pay-t b > span { white-space: nowrap; }
+.lesson-videos { margin-top: 14px; }

@@ -147,7 +147,7 @@ function PayCard({ scroll }: { scroll: boolean }) {
         <h2 className="display h2">{a('howToPay')}</h2>
         {line(a('payAmount'), PRICING.selfStudyMonth, String(PRICING.selfStudyAmount))}
         {payDetails ? line(a('payDetails'), payDetails) : <p className="pay-soon">{a('paySoon')}</p>}
-        <p>{a('payText')}</p>
+        {payDetails && <p>{a('payText')}</p>}
         {contact && (
           <a className="btn ghost block" href={contact} target="_blank" rel="noopener">
             <Icon name="send" /> {a('selfAsk')}
