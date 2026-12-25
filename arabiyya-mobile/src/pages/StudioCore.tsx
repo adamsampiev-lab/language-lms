@@ -321,7 +321,7 @@ function CoreUnit({ bn, unit }: { bn: number; unit: string }) {
   const ready = id === unit && lessons;
   const addLesson = () => {
     const n = Math.max(0, ...(lessons ?? []).map((l) => l.n)) + 1;
-    editLessons((ls) => void ls.push({ n, kind: 'vocab', title: { ar: '', ru: T.newLesson.ru, en: T.newLesson.en }, pages: [], steps: [] }));
+    editLessons((ls) => void ls.push({ n, kind: 'vocab', title: { ar: '', ru: T.newLesson.ru, en: T.newLesson.en }, steps: [] }));
     go(`/studio/core/b${bn}/${unit}/${n}`);
   };
   return (

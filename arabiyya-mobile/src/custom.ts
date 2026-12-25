@@ -87,7 +87,7 @@ export function toIndex(levels: CLevel[], firstN: number): { books: BookMeta[]; 
     .sort((a, b) => a.order - b.order)
     .forEach((lv, i) => {
       const n = firstN + i;
-      books.push({ n, level: { ar: lv.title, ...both(lv.title + (lv.sub ? ` · ${lv.sub}` : '')) }, parts: [], custom: true, draft: !lv.published });
+      books.push({ n, level: { ar: lv.title, ...both(lv.title + (lv.sub ? ` · ${lv.sub}` : '')) }, custom: true, draft: !lv.published });
       lv.units.forEach((u, k) => {
         const ls = shownLessons(u);
         units.push({
@@ -95,9 +95,8 @@ export function toIndex(levels: CLevel[], firstN: number): { books: BookMeta[]; 
           book: n,
           n: k + 1,
           title: { ar: u.ar, ...both(u.title || u.ar) },
-          part: '',
           ready: ls.length > 0,
-          lessons: ls.map((l, j) => ({ n: j + 1, kind: l.kind, title: { ar: l.ar, ...both(l.title) }, pages: [], steps: l.steps.length })),
+          lessons: ls.map((l, j) => ({ n: j + 1, kind: l.kind, title: { ar: l.ar, ...both(l.title) }, steps: l.steps.length })),
         });
       });
     });
@@ -110,8 +109,7 @@ export function toUnit(levels: CLevel[], id: string): UnitContent | null {
       if (unitId(lv, u) === id)
         return {
           id,
-          part: '',
-          lessons: shownLessons(u).map((l, j) => ({ n: j + 1, kind: l.kind, title: { ar: l.ar, ...both(l.title) }, pages: [], steps: l.steps })),
+          lessons: shownLessons(u).map((l, j) => ({ n: j + 1, kind: l.kind, title: { ar: l.ar, ...both(l.title) }, steps: l.steps })),
         };
   return null;
 }

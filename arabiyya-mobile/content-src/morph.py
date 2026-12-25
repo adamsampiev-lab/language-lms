@@ -420,7 +420,7 @@ def build(content_dir):
         roots.setdefault(it["root"], []).append(it["id"])
     for it in items:
         it["family"] = [i for i in roots[it["root"]] if i != it["id"]]
-    json.dump({"items": items}, open(os.path.join(content_dir, "forms.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump({"items": items}, open(os.path.join(content_dir, "forms.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("forms:", len(items), "words")
 
 

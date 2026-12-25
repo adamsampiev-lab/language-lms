@@ -28,7 +28,6 @@ export function UnitPage({ id }: { id: string }) {
       </Eyebrow>
       <Ar className="unit-title">{u.title.ar ?? ''}</Ar>
       {lang !== 'ar' && <div className="subtitle">{tx(u.title)}</div>}
-      {!u.ready && u.pages && <p className="lead">{t('pagesOnly')}</p>}
 
       {u.lessons.length > 0 ? (
         <>

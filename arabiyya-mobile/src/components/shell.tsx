@@ -1,8 +1,8 @@
 // The frame around every screen, in the Çay & Türkçe style: a white top bar
 // (logo + name, Words, display sheet, settings), a grey mode strip, then the page.
 // Plus the small shared pieces: page width, breadcrumbs, eyebrow, tag, panel, pill toggle.
-import { BoardHost, openHereBoard, setBoardHere } from './Board';
-import { LiveBanner } from './LiveCode';
+import { BoardHost, openHereBoard, setBoardHere } from './BoardHost';
+import { LiveBanner } from './LiveBanner';
 import { useInboxCount, useMyTasks } from '../work';
 import { useAccount, useLive } from '../backend';
 import { useA } from '../acc-strings';

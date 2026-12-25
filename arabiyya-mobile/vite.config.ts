@@ -6,9 +6,15 @@ import { APP } from './src/config';
 // Static build that runs from any folder (relative base + hash routes), installable as a PWA.
 export default defineConfig({
   base: './',
-  define: { __BUILD__: JSON.stringify(Date.now().toString(36)) },
+  define: { __BUILD__: JSON.stringify(Date.now().toString(36)), 'import.meta.env.VITE_DEMO': JSON.stringify(process.env.VITE_DEMO ?? '') },
   plugins: [
     react(),
+    // every browser the app runs in reads .woff2: the older .woff copies only add weight
+    {
+      name: 'woff2-only',
+      enforce: 'pre',
+      transform: (code, id) => (/@fontsource.*\.css/.test(id) ? { code: code.replace(/,\s*url\([^)]*\.woff\) format\(['"]woff['"]\)/g, ''), map: null } : null),
+    },
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
@@ -42,5 +48,9 @@ export default defineConfig({
       },
     }),
   ],
-  build: { target: 'es2020' },
+  // React and Firebase change rarely: in files of their own they stay in the phone's cache after an update
+  build: {
+    target: 'es2020',
+    rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'react', test: /node_modules\/(react|react-dom|scheduler)\// }] } } },
+  },
 });

@@ -8,7 +8,6 @@
 //   screen follows the tutor's (the tutor's page address is shared through liveSessions/{code}).
 import { setSetting } from './store';
 import { useSyncExternalStore } from 'react';
-import { USES_FIREBASE } from './firebase-config';
 import { PRICING, TUTOR } from './config';
 import type { Progress } from './store';
 import type { Lesson } from './types';
@@ -238,7 +237,6 @@ export interface Impl {
   /** videos of a lesson that I may see (mine, my tutor's, the ones for everyone) */
   lessonVideos(unit: string, lesson: number): Promise<LessonVideo[]>;
   /** videos I added (admin: all) */
-  myVideos(): Promise<LessonVideo[]>;
   getVideo(id: string): Promise<LessonVideo | null>; // null = gone or not for me
   saveVideo(v: Omit<LessonVideo, 'id' | 'at'> & { id?: string }): Promise<string>;
   deleteVideo(v: LessonVideo): Promise<void>;
@@ -273,7 +271,7 @@ export interface LessonFile {
 // ---- account state -------------------------------------------------------------------------
 let impl: Promise<Impl> | null = null;
 export const backend = () =>
-  (impl ??= (USES_FIREBASE ? import('./backend-firebase') : import('./backend-demo')).then((m) => {
+  (impl ??= (import.meta.env.VITE_DEMO ? import('./backend-demo') : import('./backend-firebase')).then((m) => {
     const i = m.create();
     i.watchAuth((p) => setAcc({ ready: true, user: p }));
     return i;

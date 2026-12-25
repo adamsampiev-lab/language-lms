@@ -8,7 +8,7 @@ import { dayStamp, readDays, useProgress, useSettings } from '../store';
 import { TUTOR } from '../config';
 import { Icon } from './ui';
 import { Panel } from './shell';
-import { WeekCalendar } from '../pages/Calendar';
+import { WeekCalendar } from './Week';
 
 const GOAL = 10; // steps a day
 

@@ -14,7 +14,7 @@ import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
 import { GroupsPanel, InviteBox } from '../components/Groups';
 import { PayBox } from '../components/Pay';
 import { AccessRule, useWhere } from '../components/AccessRule';
-import { cancelLessonsWith } from './Calendar';
+import { cancelLessonsWith } from '../classes';
 
 type F = 'all' | 'tutors' | 'groups';
 

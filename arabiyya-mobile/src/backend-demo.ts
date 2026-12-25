@@ -292,13 +292,6 @@ export function create(): Impl {
       const tu = uid ? db.users[uid]?.tutorUid ?? '' : '';
       return v && (v.all || r === 'admin' || v.tutorUid === uid || (tu && v.tutorUid === tu)) ? v : null;
     },
-    async myVideos() {
-      const db = read();
-      const uid = me()!;
-      return Object.values(db.videos ?? {})
-        .filter((v) => role(db, uid) === 'admin' || v.tutorUid === uid)
-        .sort((a, b) => b.at - a.at);
-    },
     async saveVideo(v) {
       const db = read();
       const id = v.id || 'v' + Math.random().toString(36).slice(2, 10);

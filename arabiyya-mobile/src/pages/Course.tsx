@@ -33,9 +33,8 @@ export function BookPage({ n }: { n: number }) {
       <div className="cards-col">
         {units.map((u) => {
           const done = u.lessons.filter((l) => prog.done[`${u.id}/${l.n}`]).length;
-          const open = u.ready || !!u.pages;
           return (
-            <Panel key={u.id} className={`unit-card ${open ? '' : 'dim'}`} onClick={() => go(`/unit/${u.id}`)}>
+            <Panel key={u.id} className={`unit-card ${u.ready ? '' : 'dim'}`} onClick={() => go(`/unit/${u.id}`)}>
               <Eyebrow>
                 {t('book')} {u.book} · {t('unit')} {u.n}
                 {paywall && u.id === PRICING.freeUnit && <span className="free-tag">{t('unitFree')}</span>}
@@ -48,10 +47,6 @@ export function BookPage({ n }: { n: number }) {
                   <>
                     {count(u.lessons.length, 'lesson', lang)}
                     {done > 0 && ` · ${done}/${u.lessons.length} ${t('doneShort').toLowerCase()}`} <Icon name="arrow" />
-                  </>
-                ) : u.pages ? (
-                  <>
-                    {t('bookPages')} <Icon name="arrow" />
                   </>
                 ) : (
                   <span className="muted">{t('soon')}</span>

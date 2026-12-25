@@ -143,5 +143,7 @@ def unit(uid, part, lessons):
     out = os.path.join(ROOT, "public", "content", book)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, uid + ".json"), "w", encoding="utf-8") as f:
-        json.dump({"id": uid, "part": part, "lessons": lessons}, f, ensure_ascii=False, indent=1)
+        # the page numbers of the source stay here: the app never shows them
+        bare = [{**{k: v for k, v in l.items() if k != "pages"}, "steps": [{k: v for k, v in s.items() if k != "page"} for s in l["steps"]]} for l in lessons]
+        json.dump({"id": uid, "lessons": bare}, f, ensure_ascii=False, separators=(",", ":"))
     print("wrote", uid, sum(len(l["steps"]) for l in lessons), "steps")

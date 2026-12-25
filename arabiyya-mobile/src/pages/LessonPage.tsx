@@ -14,7 +14,7 @@ import { go } from '../router';
 import { Ar, Icon, KIND_ICON, Mixed } from '../components/ui';
 import { count } from '../plural';
 import { Crumbs, Eyebrow, InstructionBox, Panel, Shell, Tag } from '../components/shell';
-import { openBoard, setBoardHere } from '../components/Board';
+import { openBoard, setBoardHere } from '../components/BoardHost';
 import { SolveCtx, StepView, stepStates } from '../steps/Steps';
 import { lessonInfo } from '../steps/writeCheck';
 import { stopAudio } from '../audio';

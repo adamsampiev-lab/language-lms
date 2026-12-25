@@ -1,5 +1,5 @@
 // Home: photo hero card with "Continue", then the four books as level cards, then Words.
-import { openBoard } from '../components/Board';
+import { openBoard } from '../components/BoardHost';
 import { loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
@@ -60,7 +60,6 @@ export function Home() {
         {idx.books.map((b) => {
           const units = idx.units.filter((u) => u.book === b.n);
           const ready = units.filter((u) => u.ready).length;
-          const pages = units.filter((u) => !u.ready && u.pages).length;
           const total = units.filter((u) => u.ready).reduce((n, u) => n + u.lessons.length, 0);
           const done = units.filter((u) => u.ready).reduce((n, u) => n + u.lessons.filter((l) => prog.done[`${u.id}/${l.n}`]).length, 0);
           return (
@@ -76,11 +75,9 @@ export function Home() {
                 </span>
               )}
               <span className="level-go">
-                {ready || pages ? (
+                {ready ? (
                   <>
-                    {ready > 0 && `${ready} ${ready === 1 ? t('unitReady1') : t('unitsReady')}`}
-                    {ready > 0 && pages > 0 && ' + '}
-                    {pages > 0 && `${pages} ${t('pagesReady')}`} <Icon name="arrow" />
+                    {`${ready} ${ready === 1 ? t('unitReady1') : t('unitsReady')}`} <Icon name="arrow" />
                   </>
                 ) : (
                   <span className="muted">{t('soon')}</span>

@@ -1,7 +1,7 @@
 // Live lessons with a tutor, without a backend: the app opens the meeting in Zoom, Google Meet,
 // Yandex Telemost, Jitsi, Telegram or WhatsApp. Students paste the link their tutor sent;
 // tutors create a meeting in one tap and send the link to the student.
-import { openBoard } from '../components/Board';
+import { openBoard } from '../components/BoardHost';
 import { useState } from 'react';
 import { useI18n } from '../i18n';
 import { setSetting, useProgress, useSettings } from '../store';

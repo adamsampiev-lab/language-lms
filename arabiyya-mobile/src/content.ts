@@ -8,12 +8,7 @@ import { isCustomUnit, toIndex, toUnit, type CLevel } from './custom';
 let staticP: Promise<ContentIndex> | null = null;
 let indexP: Promise<ContentIndex> | null = null;
 let customP: Promise<CLevel[]> | null = null;
-// Book page scans are not shown in the app (owner, 2026-12-17: nothing should look like it comes from a book),
-// so units that only have scans count as "coming soon".
-export const loadStatic = () =>
-  (staticP ??= fetch('content/index.json')
-    .then((r) => r.json() as Promise<ContentIndex>)
-    .then((ix) => ({ ...ix, units: ix.units.map((u) => ({ ...u, pages: undefined })) })));
+export const loadStatic = () => (staticP ??= fetch('content/index.json').then((r) => r.json() as Promise<ContentIndex>));
 /** Tutor-made levels this person may see: tutors see drafts too, students only published ones. */
 export const loadCustom = () =>
   (customP ??= import('./backend').then(async ({ accountReady, backend }) => {
@@ -55,7 +50,7 @@ export const loadExtra = (book: number): Promise<BookExtra> => {
   return extras.get(book)!;
 };
 export const lessonMeta = (ls: Lesson[]): LessonMeta[] =>
-  ls.map((l) => ({ n: l.n, kind: l.kind, title: l.title, pages: [], steps: l.steps.length, mins: l.mins ?? null }));
+  ls.map((l) => ({ n: l.n, kind: l.kind, title: l.title, steps: l.steps.length, mins: l.mins ?? null }));
 async function withExtras(ix: ContentIndex): Promise<ContentIndex> {
   const units: UnitMeta[] = [];
   for (const b of ix.books) {
@@ -151,17 +146,15 @@ export function useLoad<T>(f: () => Promise<T>, deps: unknown[]): T | undefined 
 }
 
 /** Unit folder that holds a picture: ids like u9_c_white live in b1u09 even when another unit reuses them. */
-export const picUnit = (unit: string, img: string) => {
+const picUnit = (unit: string, img: string) => {
   const m = /^u(\d+)_/.exec(img);
   return m ? `${unit.slice(0, unit.indexOf('u'))}u${m[1].padStart(2, '0')}` : unit;
 };
-// Units whose pictures are animated SVG scenes («живая мини-сцена», tools/illustrate/build_svg.py).
-const LIVE_PICS = new Set(Array.from({ length: 16 }, (_, i) => `b1u${String(i + 1).padStart(2, '0')}`));
+/** Pictures are animated SVG scenes (tools/illustrate/build_svg.py); v = raise it when pictures change. */
 export const imgUrl = (unit: string, img: string) => {
   const u = picUnit(unit, img);
-  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}${LIVE_PICS.has(u) ? '.svg?v=6' : '.webp?v=3'}`;
+  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}.svg?v=6`;
 };
-export const pageUrl = (part: string, page: number) => `pages/${part}/${String(page).padStart(3, '0')}.webp`;
 
 /** Word forms (content/forms.json, built by content-src/morph.py). */
 export interface FormRef { id: string; keys: string[] }

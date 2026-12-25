@@ -13,7 +13,6 @@ for path in sorted(glob.glob(os.path.join(HERE, "b*", "u*.py"))):
     spec.loader.exec_module(importlib.util.module_from_spec(spec))
 
 content = os.path.join(ROOT, "public", "content")
-pages_dir = os.path.join(ROOT, "public", "pages")
 
 # 2. index: catalog + what is converted
 index_units, words, seen = [], [], set()
@@ -26,7 +25,7 @@ for u in units():
         for l in u["lessons"] or data["lessons"]:
             full = by_n.get(l["n"])
             src = full or l
-            metas.append({"n": l["n"], "kind": src["kind"], "title": src["title"], "pages": src["pages"],
+            metas.append({"n": l["n"], "kind": src["kind"], "title": src["title"],
                           "steps": len(full["steps"]) if full else 0, "mins": full.get("mins") if full else None})
         u["lessons"] = metas
         u["ready"] = True
@@ -44,16 +43,22 @@ for u in units():
             l["steps"] = 0
     index_units.append(u)
 
-books = []
-for b, level in LEVELS.items():
-    parts = []
-    for p in "ab":
-        pid = f"b{b}{p}"
-        parts.append({"id": pid, "pagesAvailable": os.path.isdir(os.path.join(pages_dir, pid))})
-    books.append({"n": b, "level": level, "parts": parts})
+# page numbers of the source stay in content-src: the app never shows them
+for u in index_units:
+    for k in ("part", "pages"):
+        u.pop(k, None)
+    for l in u["lessons"]:
+        l.pop("pages", None)
+books = [{"n": b, "level": level} for b, level in LEVELS.items()]
 
-json.dump({"books": books, "units": index_units}, open(os.path.join(content, "index.json"), "w", encoding="utf-8"), ensure_ascii=False)
-json.dump(words, open(os.path.join(content, "words.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+def dump(x, name):
+    with open(os.path.join(content, name), "w", encoding="utf-8") as f:
+        json.dump(x, f, ensure_ascii=False, separators=(",", ":"))
+
+
+dump({"books": books, "units": index_units}, "index.json")
+dump(words, "words.json")
 print("index:", len(index_units), "units,", sum(u["ready"] for u in index_units), "interactive;", len(words), "words")
 
 # 3. word forms (conjugation / declension tables)

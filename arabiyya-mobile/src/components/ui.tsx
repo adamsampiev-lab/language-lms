@@ -1,10 +1,10 @@
 // Small shared pieces: Arabic text, play button, pictures, top bar.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { useSettings } from '../store';
 import { fullVowels, stripMarks } from '../script';
 import { useI18n } from '../i18n';
 import { play, sourceFor, type AudioSource } from '../audio';
-import { imgUrl, picUnit } from '../content';
+import { imgUrl } from '../content';
 import { useSyncedEvent } from '../livesync';
 
 /** Arabic text: honours the vowel-marks switch and the Arabic size setting. */
@@ -43,7 +43,7 @@ export function Mixed({ text }: { text: string }) {
   );
 }
 
-/** Round play button. Shows "audio soon" when there is no recording and no device voice. */
+/** Round play button. Shows "audio soon" when there is no recording. */
 export function Play({ text, small, label, quiet }: { text: string; small?: boolean; label?: boolean; quiet?: boolean }) {
   const { t } = useI18n();
   const [src, setSrc] = useState<AudioSource | null>(null);
@@ -76,27 +76,8 @@ export function Play({ text, small, label, quiet }: { text: string; small?: bool
     >
       <Icon name="play" />
       {label && <span className="play-label">{t('listen')}</span>}
-      {src === 'synth' && !small && <span className="synth">{t('synth')}</span>}
     </button>
   );
-}
-
-// Demo builds (VITE_IMG_PACK=b1u02,b1u03,...) load a unit's pictures as one JSON file of data URIs,
-// to stay under the file limit of the hosting used for previews. Normal builds use one file per picture.
-const PACKED = new Set((import.meta.env.VITE_IMG_PACK || '').split(',').filter(Boolean));
-const packs: Record<string, Promise<Record<string, string>>> = {};
-function usePack(unit: string) {
-  const [map, setMap] = useState<Record<string, string> | null>(null);
-  useEffect(() => {
-    if (!PACKED.has(unit)) return;
-    packs[unit] ??= fetch(`img/${unit.slice(0, unit.indexOf('u'))}/${unit}.pack.json`).then((r) => r.json());
-    let live = true;
-    packs[unit].then((m) => live && setMap(m));
-    return () => {
-      live = false;
-    };
-  }, [unit]);
-  return map;
 }
 
 // Pictures uploaded in the Tutor area: "cimg:<id>" (loaded from the database once) or a data URL.
@@ -119,15 +100,7 @@ function CPic({ img, className }: { img: string; className: string }) {
 
 export function Pic({ unit, img, className = '' }: { unit: string; img?: string; className?: string }) {
   if (img && (img.startsWith('cimg:') || img.startsWith('data:'))) return <CPic img={img} className={className} />;
-  return <BookPic unit={unit} img={img} className={className} />;
-}
-function BookPic({ unit, img, className = '' }: { unit: string; img?: string; className?: string }) {
-  const owner = picUnit(unit, img ?? '');
-  const pack = usePack(owner);
   if (!img) return null;
-  if (PACKED.has(owner)) {
-    return pack?.[img] ? <img className={`pic ${className}`} src={pack[img]} alt="" draggable={false} /> : <span className={`pic pic-wait ${className}`} />;
-  }
   return <img className={`pic ${className}`} src={imgUrl(unit, img)} alt="" loading="lazy" draggable={false} />;
 }
 
@@ -206,20 +179,3 @@ export const KIND_ICON: Record<string, string> = {
   video: 'video',
   test: 'star',
 };
-
-export function TopBar({ title, onBack, right }: { title: ReactNode; onBack?: () => void; right?: ReactNode }) {
-  const { t } = useI18n();
-  return (
-    <header className="topbar">
-      {onBack ? (
-        <button className="icon-btn flip" onClick={onBack} aria-label={t('back')}>
-          <Icon name="back" />
-        </button>
-      ) : (
-        <span className="topbar-pad" />
-      )}
-      <div className="topbar-title">{title}</div>
-      {right ?? <span className="topbar-pad" />}
-    </header>
-  );
-}

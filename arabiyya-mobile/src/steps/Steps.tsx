@@ -140,7 +140,6 @@ function Dialogue({ step, unit, hk }: P<'dialogue'> & { hk?: string }) {
         ) : (
           <button className="btn ghost" onClick={() => fireAll(1)}>
             <Icon name="play" /> {t('listen')}
-            {src === 'synth' && <span className="synth">{t('synth')}</span>}
             {hk && heard > 0 && <span className="heard">×{heard}</span>}
           </button>
         )}

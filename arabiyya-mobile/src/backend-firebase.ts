@@ -3,7 +3,10 @@
 import { initializeApp } from 'firebase/app';
 import {
   createUserWithEmailAndPassword,
-  getAuth,
+  browserLocalPersistence,
+  browserSessionPersistence,
+  indexedDBLocalPersistence,
+  initializeAuth,
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
@@ -40,7 +43,8 @@ const ms = (v: unknown) => (v instanceof Timestamp ? v.toMillis() : typeof v ===
 
 export function create(): Impl {
   const app = initializeApp(FIREBASE);
-  const auth = getAuth(app);
+  // only e-mail sign-in: without the pop-up code of getAuth() (same places to keep the session)
+  const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence] });
   const db = getFirestore(app);
   let cb: (p: Profile | null) => void = () => {};
 
@@ -336,12 +340,6 @@ export function create(): Impl {
       } catch {
         return null;
       }
-    },
-    async myVideos() {
-      const me = auth.currentUser!.uid;
-      const col = collection(db, 'videos');
-      const r = await getDocs((await roleOf(me)) === 'admin' ? col : query(col, where('tutorUid', '==', me)));
-      return r.docs.map((d) => ({ ...(d.data() as LessonVideo), id: d.id, at: ms(d.data().at) ?? 0 })).sort((a, b) => b.at - a.at);
     },
     async saveVideo(v) {
       const { id, ...data } = v;
