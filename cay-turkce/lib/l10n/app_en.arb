@@ -470,7 +470,7 @@
       }
     }
   },
-  "privateNoteHint": "Private note (only you see it)",
+  "privateNoteHint": "Private note (your student can't see it)",
   "accessUpdated": "Access updated",
   "statusTrialShort": "Trial",
   "statusPaidShort": "Paid",
@@ -1026,5 +1026,11 @@
   "noTutor": "none",
   "roleAdmin": "Admin",
   "showText": "Show the text",
-  "hideText": "Hide the text"
+  "hideText": "Hide the text",
+  "offlineTitle": "No internet connection",
+  "offlineBody": "Check your connection. The page opens by itself when you are back online.",
+  "retry": "Try again",
+  "workToCheck": "Waiting for your check",
+  "contactSoon": "Contact details will be added here soon.",
+  "noteLoadFailed": "The note could not be loaded."
 }

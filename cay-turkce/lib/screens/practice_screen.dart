@@ -27,6 +27,7 @@ import '../utils/localized.dart';
 import '../widgets/access_gate.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/common.dart';
+import '../widgets/offline_notice.dart';
 import '../widgets/letter_text_field.dart';
 import '../widgets/live_sync.dart';
 import 'grammar_screen.dart';
@@ -138,6 +139,7 @@ class PracticeScreen extends StatelessWidget {
         child: FutureBuilder<List<GrammarTopic>>(
           future: GrammarIndex.load(repo, cfg),
           builder: (context, snap) {
+            if (snap.error is ContentOffline && snap.data == null) return const OfflineNotice();
             if (snap.data == null) {
               return const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator()));
             }

@@ -272,7 +272,7 @@
   "pickEndDate": "Bitiş tarihi seç",
   "joinedOn": "Katılım: {date}",
   "saysPaidOn": "{date} tarihinde ödediğini bildirdi",
-  "privateNoteHint": "Özel not (yalnızca sen görürsün)",
+  "privateNoteHint": "Özel not (öğrencin göremez)",
   "accessUpdated": "Erişim güncellendi",
   "statusTrialShort": "Deneme",
   "statusPaidShort": "Ödendi",
@@ -522,5 +522,11 @@
   "noTutor": "yok",
   "roleAdmin": "Yönetici",
   "showText": "Metni göster",
-  "hideText": "Metni gizle"
+  "hideText": "Metni gizle",
+  "offlineTitle": "İnternet bağlantısı yok",
+  "offlineBody": "Bağlantını kontrol et. Bağlantı gelince sayfa kendiliğinden açılır.",
+  "retry": "Tekrar dene",
+  "workToCheck": "Kontrol etmeni bekliyor",
+  "contactSoon": "İletişim bilgileri yakında buraya eklenecek.",
+  "noteLoadFailed": "Not yüklenemedi."
 }

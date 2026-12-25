@@ -57,12 +57,12 @@ class AppState extends ChangeNotifier {
   StudyMode get mode => _mode;
   bool get isLive => _mode == StudyMode.live;
 
-  /// The mode follows the account: a tutor, or a student who has one, is
-  /// "with a tutor"; everyone else studies alone. The switch can still
-  /// change it until the account changes.
-  void setModeFor({required bool withTutor}) {
+  /// Outside a live lesson only a tutor works in live-class mode (and has the
+  /// switch, to see what students see). Students always study alone, so their
+  /// progress is saved; joining a live lesson turns live mode on.
+  void setModeFor({required bool tutor}) {
     if (!config.liveClassMode || !config.selfStudyMode) return;
-    setMode(withTutor ? StudyMode.live : StudyMode.selfStudy);
+    setMode(tutor ? StudyMode.live : StudyMode.selfStudy);
   }
 
   void setMode(StudyMode m) {

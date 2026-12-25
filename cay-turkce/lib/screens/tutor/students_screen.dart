@@ -167,7 +167,6 @@ class _StudentCard extends StatefulWidget {
 
 class _StudentCardState extends State<_StudentCard> {
   bool _open = false;
-  late final _note = TextEditingController(text: widget.s.tutorNote);
 
   bool get _isTutor => widget.tutors.any((t) => t.uid == widget.s.uid);
 
@@ -191,12 +190,6 @@ class _StudentCardState extends State<_StudentCard> {
     } catch (e) {
       if (mounted) toast(context, '${l.errUnknown} ($e)');
     }
-  }
-
-  @override
-  void dispose() {
-    _note.dispose();
-    super.dispose();
   }
 
   Future<void> _setUntil(DateTime? until) async {
@@ -309,37 +302,99 @@ class _StudentCardState extends State<_StudentCard> {
                   ),
                 ),
               ]),
-            Row(children: [
-              Icon(Icons.verified_user_outlined, size: 18, color: _isTutor ? context.c.accent : context.c.muted),
-              const SizedBox(width: 8),
-              Expanded(child: Text(_isTutor ? l.isTutorNow : l.makeTutorHelp, style: TextStyle(color: context.c.muted, fontSize: 13))),
-              TextButton(
-                style: _isTutor ? TextButton.styleFrom(foregroundColor: context.c.bad) : null,
-                onPressed: _toggleTutor,
-                child: Text(_isTutor ? l.removeTutor : l.makeTutor),
-              ),
-            ]),
+            // The admin's own role can't be switched here.
+            if (s.uid != context.read<AuthService>().uid)
+              Row(children: [
+                Icon(Icons.verified_user_outlined, size: 18, color: _isTutor ? context.c.accent : context.c.muted),
+                const SizedBox(width: 8),
+                Expanded(child: Text(_isTutor ? l.isTutorNow : l.makeTutorHelp, style: TextStyle(color: context.c.muted, fontSize: 13))),
+                TextButton(
+                  style: _isTutor ? TextButton.styleFrom(foregroundColor: context.c.bad) : null,
+                  onPressed: _toggleTutor,
+                  child: Text(_isTutor ? l.removeTutor : l.makeTutor),
+                ),
+              ]),
           ],
           const SizedBox(height: 12),
-          TextField(
-            controller: _note,
-            maxLines: 2,
-            decoration: InputDecoration(labelText: l.privateNoteHint),
-          ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: TextButton(
-              onPressed: () async {
-                await context.read<AuthService>().setTutorNote(s.uid, _note.text.trim());
-                if (context.mounted) toast(context, l.saved);
-              },
-              child: Text(l.save),
-            ),
-          ),
+          _PrivateNote(s),
         ],
       ]),
     );
+  }
+}
+
+/// The tutor's own note about a student (studentNotes/, closed to them).
+class _PrivateNote extends StatefulWidget {
+  final StudentProfile s;
+  const _PrivateNote(this.s);
+  @override
+  State<_PrivateNote> createState() => _PrivateNoteState();
+}
+
+class _PrivateNoteState extends State<_PrivateNote> {
+  late final _t = context.read<TutoringService>();
+  final _note = TextEditingController();
+  bool _loaded = false, _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    setState(() => _failed = false);
+    try {
+      final text = await _t.noteAbout(widget.s);
+      if (!mounted) return;
+      _note.text = text;
+      setState(() => _loaded = true);
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  Future<void> _save() async {
+    final l = AppLocalizations.of(context);
+    try {
+      await _t.saveNote(widget.s, _note.text.trim());
+      if (mounted) toast(context, l.saved);
+    } catch (e) {
+      if (mounted) toast(context, l.saveFailed('$e'));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    if (_failed) {
+      return Row(children: [
+        Expanded(child: Text(l.noteLoadFailed, style: TextStyle(color: context.c.bad))),
+        TextButton(onPressed: _load, child: Text(l.retry)),
+      ]);
+    }
+    // Not editable before it is loaded: saving would replace the old note.
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      TextField(
+        controller: _note,
+        enabled: _loaded,
+        minLines: 2,
+        maxLines: 6,
+        maxLength: 4000,
+        decoration: InputDecoration(labelText: l.privateNoteHint, counterText: ''),
+      ),
+      const SizedBox(height: 8),
+      Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: TextButton(onPressed: _loaded ? _save : null, child: Text(l.save)),
+      ),
+    ]);
   }
 }
 

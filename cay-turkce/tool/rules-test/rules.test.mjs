@@ -14,7 +14,7 @@ import {
   assertSucceeds,
 } from '@firebase/rules-unit-testing';
 import {
-  doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, serverTimestamp, Timestamp,
+  doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, serverTimestamp, Timestamp, deleteField,
 } from 'firebase/firestore';
 import { ref, uploadBytes, listAll } from 'firebase/storage';
 
@@ -61,6 +61,8 @@ beforeEach(async () => {
       await setDoc(doc(db, `assignments/${s}`), { tutorUid: t, studentUid: s, title: 'T', items: ['x'], note: '' });
       await setDoc(doc(db, `submissions/${s}`), { tutorUid: t, studentUid: s, title: 'T', items: [], written: '', status: 'new' });
     }
+    await setDoc(doc(db, 'studentNotes/paid'), { note: 'Shy, likes football' });
+    await setDoc(doc(db, 'studentNotes/leylas'), { note: 'Leyla\'s note' });
     await setDoc(doc(db, 'tutorCards/kadir'), { name: 'Kadir', telegram: '', whatsapp: '', email: '', room: 'https://zoom.us/j/1' });
     await setDoc(doc(db, 'liveSessions/LIVE22'), { tutorUid: 'kadir', route: '/', active: true });
     await setDoc(doc(db, 'liveSessions/ENDED2'), { tutorUid: 'kadir', route: '/', active: false });
@@ -318,4 +320,42 @@ test('live lesson: the tutor leads, participants send only actions', async () =>
   await assertFails(updateDoc(live('leyla'), { route: '/grammar' }));
   await assertSucceeds(updateDoc(live('kadir'), { route: '/grammar', updatedAt: serverTimestamp() }));
   await assertFails(list(as('kadir'), 'liveSessions'));
+});
+
+test('private notes: only the student\'s tutor and the admin read and write them', async () => {
+  const note = { note: 'New note', updatedAt: serverTimestamp() };
+  for (const who of ['kadir', 'boss']) {
+    await assertSucceeds(getDoc(doc(as(who), 'studentNotes/paid')));
+    await assertSucceeds(setDoc(doc(as(who), 'studentNotes/paid'), note));
+    await assertSucceeds(getDoc(doc(as(who), 'studentNotes/expired'))); // none yet
+  }
+  for (const db of [as('paid'), as('expired'), as('leyla'), anon()]) {
+    await assertFails(getDoc(doc(db, 'studentNotes/paid')));
+    await assertFails(setDoc(doc(db, 'studentNotes/paid'), note));
+  }
+  await assertFails(list(as('kadir'), 'studentNotes'));
+  await assertFails(setDoc(doc(as('kadir'), 'studentNotes/leylas'), note));
+  await assertFails(setDoc(doc(as('kadir'), 'studentNotes/paid'), { ...note, other: 1 }));
+  await assertFails(setDoc(doc(as('kadir'), 'studentNotes/paid'), { note: 'x'.repeat(20001) }));
+});
+
+test('a note follows the student to a new tutor and goes with the account', async () => {
+  await assertSucceeds(updateDoc(doc(as('boss'), 'users/paid'), { tutorUid: 'leyla', groups: [] }));
+  await assertFails(getDoc(doc(as('kadir'), 'studentNotes/paid')));
+  await assertSucceeds(getDoc(doc(as('leyla'), 'studentNotes/paid')));
+  await assertFails(deleteDoc(doc(as('leylas'), 'studentNotes/paid')));
+  await assertSucceeds(deleteDoc(doc(as('paid'), 'studentNotes/paid')));
+  await assertSucceeds(deleteDoc(doc(as('expired'), 'studentNotes/expired'))); // never had one
+  await assertSucceeds(deleteDoc(doc(as('paid'), 'users/paid')));
+});
+
+test('old notes in the profile can be moved out, not written', async () => {
+  await env.withSecurityRulesDisabled((ctx) => updateDoc(doc(ctx.firestore(), 'users/paid'), { tutorNote: 'Old note' }));
+  const student = doc(as('kadir'), 'users/paid');
+  await assertFails(updateDoc(student, { tutorNote: 'Changed' }));
+  await assertFails(updateDoc(doc(as('boss'), 'users/expired'), { tutorNote: 'New' }));
+  // Other changes still work while an old note is there.
+  await assertSucceeds(updateDoc(student, { accessUntil: Timestamp.fromDate(new Date(2099, 0, 1)) }));
+  await assertSucceeds(updateDoc(student, { tutorNote: deleteField() }));
+  await assertFails(updateDoc(student, { tutorNote: 'Back again' }));
 });

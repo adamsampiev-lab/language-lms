@@ -122,7 +122,7 @@ Since 2026-12-04 the app is connected to the Firebase project `cay-turkce`
 (web only; `"backend": "firebase"`). Browser-only steps for rules, the tutor
 account and hosting: `firebase-setup/FIREBASE_STEPS.md` in the project
 folder. To build the offline demo instead:
-`flutter build web --release --dart-define=BACKEND=local`.
+`tool/build_web.sh --dart-define=BACKEND=local`.
 
 General steps for a new tutor project:
 
@@ -151,7 +151,7 @@ General steps for a new tutor project:
    Without a PC: Tutor area → "Import starter lessons" copies the bundled
    lessons into the database (the MP3s are then uploaded per lesson in the
    editor).
-8. `flutter clean`, `flutter build web --release` then `firebase deploy --only hosting`.
+8. `flutter clean`, `tool/build_web.sh` then `firebase deploy --only hosting`.
 
 ## Adding lessons from the project folder
 

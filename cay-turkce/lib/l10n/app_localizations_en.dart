@@ -923,7 +923,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get privateNoteHint => 'Private note (only you see it)';
+  String get privateNoteHint => 'Private note (your student can\'t see it)';
 
   @override
   String get accessUpdated => 'Access updated';
@@ -1845,4 +1845,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hideText => 'Hide the text';
+
+  @override
+  String get offlineTitle => 'No internet connection';
+
+  @override
+  String get offlineBody =>
+      'Check your connection. The page opens by itself when you are back online.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get workToCheck => 'Waiting for your check';
+
+  @override
+  String get contactSoon => 'Contact details will be added here soon.';
+
+  @override
+  String get noteLoadFailed => 'The note could not be loaded.';
 }

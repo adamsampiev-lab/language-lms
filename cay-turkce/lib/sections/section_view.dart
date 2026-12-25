@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../config/app_config.dart';
+import '../data/auth_service.dart';
 import '../l10n/app_localizations.dart';
 import '../models/content.dart';
 import '../state/app_state.dart';
@@ -32,6 +33,7 @@ class SectionView extends StatelessWidget {
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
     final isLive = context.select<AppState, bool>((s) => s.isLive);
+    final isTutor = context.select<AuthService, bool>((a) => a.isTutor);
     final lang = context.select<AppState, String>((s) => s.uiLang);
     final l = AppLocalizations.of(context);
     final target = cfg.targetLanguageCode;
@@ -49,15 +51,17 @@ class SectionView extends StatelessWidget {
       Text(big, style: Theme.of(context).textTheme.headlineSmall),
       if (small.isNotEmpty) Text(small, style: TextStyle(color: context.c.muted, fontSize: 16)),
       const SizedBox(height: 16),
-      ..._instructions(context, d, isLive, lang, l),
+      ..._instructions(context, d, isLive, isTutor, lang, l),
       _body(),
     ]);
   }
 
-  /// The grey "YOU / TUTOR" box: which text it shows depends on the mode.
-  List<Widget> _instructions(BuildContext context, Map<String, dynamic> d, bool live, String lang, AppLocalizations l) {
+  /// The grey "YOU / TUTOR" box. The teaching note is only for the tutor;
+  /// a student in a live lesson has the tutor to tell them what to do.
+  List<Widget> _instructions(BuildContext context, Map<String, dynamic> d, bool live, bool tutor, String lang, AppLocalizations l) {
     final use = d['use'] as Map?;
     String text = '';
+    if (live && !tutor) return const [];
     if (live) {
       text = tx(use?['live'] ?? d['live'] ?? d['liveNote'] ?? d['tutorNote'], lang);
     } else {

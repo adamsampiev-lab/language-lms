@@ -16,6 +16,15 @@ class Section {
   /// "liveAndSelfStudy" (default), "liveOnly" or "selfStudyOnly".
   String get visibility => (data['visibility'] ?? 'liveAndSelfStudy') as String;
 
+  /// Whether the section is in the list in this mode. Homework always is:
+  /// tutors give it as a task.
+  bool visibleIn({required bool live}) => switch (visibility) {
+        _ when type == 'homework' => true,
+        'liveOnly' => live,
+        'selfStudyOnly' => !live,
+        _ => true,
+      };
+
   List<dynamic> list(String key) => (data[key] as List?) ?? const [];
 
   Map<String, dynamic> toJson() => data;
@@ -76,6 +85,24 @@ class Lesson {
           if (s.type == 'vocabulary')
             for (final w in s.list('items')) Map<String, dynamic>.from(w as Map),
       ];
+
+  /// Ids of everyone who speaks in the lesson. Lesson cards carry the list
+  /// as "cast", because they have no content; null means it is not known.
+  Set<String>? get speakers {
+    if (data['cast'] case final List known) return {...known.cast<String>()};
+    final found = <String>{};
+    void look(dynamic v) {
+      if (v is Map) {
+        if (v['speaker'] case final String who) found.add(who);
+        v.values.forEach(look);
+      } else if (v is List) {
+        v.forEach(look);
+      }
+    }
+
+    look(data['sections']);
+    return found.isEmpty ? null : found;
+  }
 
   Map<String, dynamic> toJson() => data;
 

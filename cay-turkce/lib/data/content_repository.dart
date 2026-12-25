@@ -10,7 +10,10 @@
 // change in assets/config/app_config.json ("backend": "local" | "firebase").
 
 
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
 
 import '../models/content.dart';
 
@@ -19,6 +22,12 @@ class UploadedFile {
   final String url;
   final String fileName;
   UploadedFile(this.url, this.fileName);
+}
+
+/// A lesson could not be read because there is no connection. (null from
+/// [ContentRepository.lesson] means there is no such lesson.)
+class ContentOffline implements Exception {
+  const ContentOffline();
 }
 
 abstract class ContentRepository extends ChangeNotifier {
@@ -34,8 +43,15 @@ abstract class ContentRepository extends ChangeNotifier {
     super.notifyListeners();
   }
 
-  /// Loads everything needed for the first screen.
+  /// Makes the open page load its content again.
+  void refresh() => notifyListeners();
+
+  /// Starts loading; [ready] tells when the units are there.
   Future<void> init();
+
+  /// False until the list of units has arrived. The home page shows at once
+  /// and fills in; other pages wait for it (WhenLoaded).
+  bool get ready => true;
 
   /// All units, sorted by level order then unit number.
   List<Unit> get units;
@@ -47,7 +63,24 @@ abstract class ContentRepository extends ChangeNotifier {
   /// [includeDrafts] is true (Tutor area).
   Future<List<Lesson>> lessonsOfUnit(String unitId, {bool includeDrafts = false});
 
+  /// Null when there is no such lesson (or it may not be read); throws
+  /// [ContentOffline] without a connection.
   Future<Lesson?> lesson(String id);
+
+  Future<Map<String, dynamic>>? _starterCast;
+
+  /// Who speaks in a unit's lessons, in the order of [cast]. Lesson cards
+  /// saved before cards had a "cast" list use the one shipped with the app.
+  Future<List<CastMember>> castOfUnit(String unitId) async {
+    final lessons = await lessonsOfUnit(unitId);
+    final starter = await (_starterCast ??= rootBundle
+        .loadString('assets/content/cast-by-lesson.json')
+        .then((s) => jsonDecode(s) as Map<String, dynamic>));
+    final here = {
+      for (final l in lessons) ...?(l.speakers ?? (starter[l.id] as List?)?.cast<String>().toSet()),
+    }..remove('narrator');
+    return [for (final m in cast.values) if (here.contains(m.id)) m];
+  }
 
   /// Grammar sections of all lessons of a level in one read (see
   /// grammarIndexLesson). Null means "not available": the Grammar tab then
@@ -97,6 +130,7 @@ Map<String, dynamic> lessonCardJson(Lesson lesson) {
   final d = Map<String, dynamic>.from(lesson.toJson())
     ..remove('handouts')
     ..remove('words');
+  d['cast'] = [...?lesson.speakers];
   d['sections'] = [
     for (final s in lesson.sections)
       {'type': s.data['type'], 'title': s.data['title'], 'visibility': s.data['visibility']},

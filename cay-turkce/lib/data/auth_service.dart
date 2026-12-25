@@ -42,7 +42,10 @@ class StudentProfile {
   final DateTime? paymentNoticeAt;
   final String paymentNote;
   final String consentVersionAccepted;
-  final String tutorNote;
+
+  /// A tutor's note from before notes had their own place (studentNotes/),
+  /// until TutoringService moves it there.
+  final String oldNote;
 
   /// The tutor this student enrolled with ('' = none).
   final String tutorUid;
@@ -62,7 +65,7 @@ class StudentProfile {
     this.paymentNoticeAt,
     this.paymentNote = '',
     this.consentVersionAccepted = '',
-    this.tutorNote = '',
+    this.oldNote = '',
     this.tutorUid = '',
     this.groups = const [],
     this.tutorRequest = false,
@@ -103,7 +106,7 @@ class StudentProfile {
         paymentNoticeAt: _date((m['paymentNotice'] as Map?)?['at']),
         paymentNote: ((m['paymentNotice'] as Map?)?['note'] ?? '') as String,
         consentVersionAccepted: ((m['consent'] as Map?)?['version'] ?? '') as String,
-        tutorNote: (m['tutorNote'] ?? '') as String,
+        oldNote: (m['tutorNote'] ?? '') as String,
         tutorUid: (m['tutorUid'] ?? '') as String,
         groups: [for (final g in (m['groups'] as List? ?? const [])) '$g'],
         tutorRequest: m['tutorRequest'] == true,
@@ -200,7 +203,7 @@ abstract class AuthService extends ChangeNotifier {
   /// Asks the admin to make this account a tutor (or takes the request back).
   Future<void> requestTutor(bool on) => _updateMe({'tutorRequest': on});
 
-  /// Homework, tasks and progress of a student who deletes their account.
+  /// Homework, tasks, progress and the tutor's note of a student who deletes their account.
   Future<void> _deleteMyData(String uid) async {
     for (final c in const ['submissions', 'assignments']) {
       for (final d in await store.findWhere(c, {'studentUid': uid})) {
@@ -208,6 +211,7 @@ abstract class AuthService extends ChangeNotifier {
       }
     }
     await store.delete('progress/$uid');
+    await store.delete('studentNotes/$uid');
     await store.delete('users/$uid');
   }
 
@@ -218,10 +222,12 @@ abstract class AuthService extends ChangeNotifier {
 
   Future<void> setAccessUntil(String uid, DateTime? until) =>
       store.update('users/$uid', {'accessUntil': until ?? DocStore.remove});
-  Future<void> setTutorNote(String uid, String note) => store.update('users/$uid', {'tutorNote': note});
 
   // ----- admin only -----
+  /// Everyone who can have students: the tutors and the admin, whose role is
+  /// not in tutors/.
   Stream<List<TutorInfo>> tutors() => store.watchWhere('tutors', const {}).map((rows) => [
+        if (isAdmin && !rows.any((r) => r.id == uid)) TutorInfo(uid!, displayName, email ?? ''),
         for (final r in rows) TutorInfo(r.id, (r.data['name'] ?? '') as String, (r.data['email'] ?? '') as String),
       ]..sort((a, b) => a.label.toLowerCase().compareTo(b.label.toLowerCase())));
 

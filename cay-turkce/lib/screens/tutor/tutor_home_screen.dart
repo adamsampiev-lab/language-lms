@@ -135,6 +135,7 @@ class _UnitCard extends StatelessWidget {
         FutureBuilder<List<Lesson>>(
           future: repo.lessonsOfUnit(unit.id, includeDrafts: true),
           builder: (context, snap) {
+            if (snap.error is ContentOffline) return Text(l.offlineTitle, style: TextStyle(color: context.c.muted));
             final lessons = snap.data ?? const <Lesson>[];
             return Column(children: [
               for (final lesson in lessons)

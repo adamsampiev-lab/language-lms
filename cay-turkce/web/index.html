@@ -36,6 +36,37 @@
 
   <title>Çay &amp; Türkçe – Learn Turkish with Kadir Yilmaz</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Everything the first screen needs, asked for at once instead of one
+       after the other. The Firebase version must match the firebase_core
+       package (tool/build_web.sh checks it). -->
+  <link rel="preload" href="main.dart.js" as="script">
+  <script>
+    (function () {
+      function add(rel, href, as) {
+        var l = document.createElement('link');
+        l.rel = rel; l.href = href;
+        if (as) l.as = as;
+        if (rel === 'modulepreload' || as === 'fetch') l.crossOrigin = 'anonymous';
+        document.head.appendChild(l);
+      }
+      // The same choice flutter.js makes between the two CanvasKit builds.
+      var blink = navigator.vendor === 'Google Inc.' || navigator.userAgent.indexOf('Edg/') >= 0;
+      var small = blink && typeof ImageDecoder !== 'undefined' &&
+          typeof Intl.v8BreakIterator !== 'undefined' && typeof Intl.Segmenter !== 'undefined';
+      var kit = small ? 'canvaskit/chromium/' : 'canvaskit/';
+      add('modulepreload', kit + 'canvaskit.js');
+      add('preload', kit + 'canvaskit.wasm', 'fetch');
+      ['app', 'auth', 'firestore-pipelines', 'storage'].forEach(function (n) {
+        add('modulepreload', 'https://www.gstatic.com/firebasejs/13.1.0/firebase-' + n + '.js');
+      });
+      ['FontManifest.json', 'assets/config/app_config.json', 'fonts/MaterialIcons-Regular.otf',
+        'assets/fonts/BricolageGrotesque-Bold.ttf',
+        'assets/fonts/Figtree-Regular.ttf', 'assets/fonts/Figtree-Medium.ttf',
+        'assets/fonts/Figtree-SemiBold.ttf', 'assets/fonts/Figtree-Bold.ttf'
+      ].forEach(function (f) { add('preload', 'assets/' + f, 'fetch'); });
+    })();
+  </script>
   <style>
     html,body{margin:0;height:100%;background:#F8F6F4;}
     @media (prefers-color-scheme: dark){html,body{background:#141312;}}

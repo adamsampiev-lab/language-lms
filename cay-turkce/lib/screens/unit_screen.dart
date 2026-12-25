@@ -13,6 +13,7 @@ import '../theme/app_theme.dart';
 import '../utils/localized.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/common.dart';
+import '../widgets/offline_notice.dart';
 
 class UnitScreen extends StatelessWidget {
   final String unitId;
@@ -89,6 +90,7 @@ class UnitScreen extends StatelessWidget {
             keyValue: '${unit.id}#${repo.revision}',
             create: () => repo.lessonsOfUnit(unit.id),
             builder: (context, snap) {
+              if (snap.error is ContentOffline) return const OfflineNotice();
               if (!snap.hasData) return const Center(child: CircularProgressIndicator());
               final lessons = snap.data!;
               if (lessons.isEmpty) return Text(l.noLessonsYet, style: TextStyle(color: context.c.muted));
@@ -101,33 +103,51 @@ class UnitScreen extends StatelessWidget {
               ]);
             },
           ),
-          if (repo.cast.isNotEmpty) ...[
-            const SizedBox(height: 28),
-            Text(l.meetTheCast, style: Theme.of(context).textTheme.headlineSmall),
-            const SizedBox(height: 14),
-            Wrap(spacing: 12, runSpacing: 12, children: [
-              for (final m in repo.cast.values)
-                SizedBox(
-                  width: 260,
-                  child: Panel(
-                    padding: const EdgeInsets.all(14),
-                    child: Row(children: [
-                      SpeakerAvatar(name: m.name, id: m.id),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text(m.name, style: const TextStyle(fontWeight: FontWeight.w700)),
-                          Text(tx(m.role, lang), style: TextStyle(color: context.c.muted, fontSize: 13)),
-                        ]),
-                      ),
-                    ]),
-                  ),
-                ),
-            ]),
-          ],
+          CachedFuture<List<CastMember>>(
+            keyValue: '${unit.id}#${repo.revision}',
+            create: () => repo.castOfUnit(unit.id),
+            builder: (context, snap) => _Cast(snap.data ?? const []),
+          ),
         ]),
       ),
     );
+  }
+}
+
+/// "Meet the cast": the people in this unit's dialogues.
+class _Cast extends StatelessWidget {
+  final List<CastMember> people;
+  const _Cast(this.people);
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final lang = context.select<AppState, String>((s) => s.uiLang);
+    if (people.isEmpty) return const SizedBox.shrink();
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const SizedBox(height: 28),
+      Text(l.meetTheCast, style: Theme.of(context).textTheme.headlineSmall),
+      const SizedBox(height: 14),
+      Wrap(spacing: 12, runSpacing: 12, children: [
+        for (final m in people)
+          SizedBox(
+            width: 260,
+            child: Panel(
+              padding: const EdgeInsets.all(14),
+              child: Row(children: [
+                SpeakerAvatar(name: m.name, id: m.id),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(m.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    Text(tx(m.role, lang), style: TextStyle(color: context.c.muted, fontSize: 13)),
+                  ]),
+                ),
+              ]),
+            ),
+          ),
+      ]),
+    ]);
   }
 }
 

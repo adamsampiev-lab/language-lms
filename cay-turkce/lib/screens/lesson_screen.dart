@@ -29,6 +29,7 @@ import '../widgets/board.dart';
 import '../widgets/common.dart';
 import '../widgets/live_start.dart';
 import '../widgets/live_sync.dart';
+import '../widgets/offline_notice.dart';
 
 class LessonScreen extends StatefulWidget {
   final String lessonId;
@@ -41,7 +42,7 @@ class LessonScreen extends StatefulWidget {
 
 class _LessonScreenState extends State<LessonScreen> {
   Lesson? _lesson;
-  bool _loading = true;
+  bool _loading = true, _offline = false;
   late ContentRepository _repo;
 
   @override
@@ -56,7 +57,10 @@ class _LessonScreenState extends State<LessonScreen> {
   @override
   void didUpdateWidget(LessonScreen old) {
     super.didUpdateWidget(old);
-    if (old.lessonId != widget.lessonId) _load();
+    if (old.lessonId == widget.lessonId) return;
+    _lesson = null;
+    _loading = true;
+    _load();
   }
 
   @override
@@ -66,10 +70,19 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   Future<void> _load() async {
-    final l = await _repo.lesson(widget.lessonId);
-    if (!mounted) return;
+    final id = widget.lessonId;
+    Lesson? l;
+    var offline = false;
+    try {
+      l = await _repo.lesson(id);
+    } on ContentOffline {
+      offline = true;
+    }
+    if (!mounted || id != widget.lessonId) return;
     setState(() {
-      _lesson = l;
+      // A lesson that is already open stays open without a connection.
+      if (!offline) _lesson = l;
+      _offline = offline;
       _loading = false;
     });
     if (l != null) context.read<AppState>().setLastLesson(l.id);
@@ -82,6 +95,7 @@ class _LessonScreenState extends State<LessonScreen> {
     if (blocked != null) return AppShell(child: blocked);
     if (_loading) return const AppShell(child: Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator())));
     final lesson = _lesson;
+    if (lesson == null && _offline) return const AppShell(child: PageBody(child: OfflineNotice()));
     if (lesson == null || !lesson.published) return AppShell(child: PageBody(child: Text(l.notFound)));
 
     final isLive = context.select<AppState, bool>((s) => s.isLive);
@@ -93,7 +107,7 @@ class _LessonScreenState extends State<LessonScreen> {
     final all = lesson.sections;
     final visible = <(int, Section)>[
       for (var i = 0; i < all.length; i++)
-        if (_visibleInMode(all[i], isLive)) (i, all[i]),
+        if (all[i].visibleIn(live: isLive)) (i, all[i]),
     ];
     // "Additional materials" (the lesson's PDF/Word files) is one more item
     // after the last section, so it sits right after Homework. Students see
@@ -199,12 +213,6 @@ class _LessonScreenState extends State<LessonScreen> {
       ),
     );
   }
-
-  static bool _visibleInMode(Section s, bool live) => switch (s.visibility) {
-        'liveOnly' => live,
-        'selfStudyOnly' => !live,
-        _ => true,
-      };
 }
 
 class _SectionList extends StatefulWidget {
@@ -380,7 +388,8 @@ class _SectionPanel extends StatelessWidget {
             if (hasNext)
               FilledButton(
                 onPressed: () {
-                  if (!state.isLive) state.setDone(lesson.id, originalIndex, true);
+                  // A tutor teaching is not doing the lesson.
+                  if (!state.isLive || !context.read<AuthService>().isTutor) state.setDone(lesson.id, originalIndex, true);
                   onNext();
                 },
                 child: Text('${l.next} →'),

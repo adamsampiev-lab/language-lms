@@ -22,10 +22,12 @@ import 'dart:typed_data';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../config/app_config.dart';
 import '../models/content.dart';
+import '../utils/online.dart';
 import 'content_repository.dart';
 import 'starter_merge.dart';
 import 'local_content_repository.dart' show guessContentType;
@@ -53,34 +55,50 @@ class FirestoreContentRepository extends ContentRepository {
       });
   }
 
+  bool _ready = false;
+  late final Future<void> _castLoaded;
+  @override
+  bool get ready => _ready;
+
   @override
   Future<void> init() async {
-    // Units change rarely but should appear at once when the tutor edits
-    // them, so we listen to the collection. The first snapshot doubles as
-    // the initial load (one request, not a listener plus a second read), and
-    // the cast is fetched at the same time.
-    final firstSnapshot = Completer<void>();
-    _subscription = _db.collection('units').snapshots().listen((snap) {
+    _castLoaded = _loadCast();
+    _watchUnits();
+  }
+
+  // Units change rarely but should appear at once when the tutor edits them,
+  // so we listen to the collection. The first snapshot doubles as the initial
+  // load (one request, not a listener plus a second read).
+  void _watchUnits() {
+    _subscription = _db.collection('units').snapshots().listen((snap) async {
+      // Without a connection Firestore first answers "nothing" from its empty
+      // memory; the real answer follows.
+      if (snap.docs.isEmpty && snap.metadata.isFromCache) return;
       _units
         ..clear()
         ..addEntries(snap.docs.map((d) {
           final u = Unit(jsonDecode(d['json'] as String) as Map<String, dynamic>);
           return MapEntry(u.id, u);
         }));
-      if (!firstSnapshot.isCompleted) {
-        firstSnapshot.complete();
-      } else {
-        notifyListeners();
-      }
+      await _castLoaded;
+      _ready = true;
+      notifyListeners();
     }, onError: (Object e) {
-      if (!firstSnapshot.isCompleted) firstSnapshot.completeError(e);
+      // An error ends the subscription.
+      debugPrint('units: $e');
+      Timer(const Duration(seconds: 5), _watchUnits);
     });
-    final castDoc = _db.doc('settings/cast').get();
-    await firstSnapshot.future;
-    final cd = await castDoc;
-    if (cd.exists) {
-      final c = jsonDecode(cd['json'] as String) as Map<String, dynamic>;
+  }
+
+  // Names for the dialogues.
+  Future<void> _loadCast() async {
+    try {
+      final d = await _db.doc('settings/cast').get().timeout(const Duration(seconds: 10));
+      if (!d.exists) return;
+      final c = jsonDecode(d['json'] as String) as Map<String, dynamic>;
       c.forEach((id, v) => _cast[id] = CastMember(id, v['name'] as String, v['role']));
+    } catch (_) {
+      // Dialogues show the speakers' ids until the next visit.
     }
   }
 
@@ -130,13 +148,17 @@ class FirestoreContentRepository extends ContentRepository {
 
   @override
   Future<Lesson?> lesson(String id) async {
+    if (!isOnline) throw const ContentOffline();
     try {
-      final d = await _db.collection('lessons').doc(id).get();
+      final d = await _db.collection('lessons').doc(id).get().timeout(const Duration(seconds: 20));
       if (!d.exists) return null;
       return Lesson(jsonDecode(d['json'] as String) as Map<String, dynamic>);
-    } on FirebaseException {
+    } on FirebaseException catch (e) {
       // A student may not read draft lessons (see firestore.rules).
-      return null;
+      if (e.code == 'permission-denied') return null;
+      throw const ContentOffline();
+    } on TimeoutException {
+      throw const ContentOffline();
     }
   }
 

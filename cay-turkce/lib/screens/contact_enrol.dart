@@ -151,7 +151,23 @@ class SiteFooter extends StatelessWidget {
 class ContactScreen extends StatelessWidget {
   const ContactScreen({super.key});
   @override
-  Widget build(BuildContext context) => const AppShell(child: PageBody(maxWidth: 1000, child: ContactSection()));
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final cfg = context.read<AppConfig>();
+    final (c, _) = contactToShow(cfg);
+    return AppShell(
+      child: PageBody(
+        maxWidth: 1000,
+        child: !c.isEmpty
+            ? const ContactSection()
+            : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(l.contactTitle(tutorDisplayName(cfg)), style: Theme.of(context).textTheme.headlineSmall),
+                const SizedBox(height: 10),
+                Text(l.contactSoon, style: TextStyle(color: context.c.muted, fontSize: 16, height: 1.5)),
+              ]),
+      ),
+    );
+  }
 }
 
 class EnrolScreen extends StatefulWidget {

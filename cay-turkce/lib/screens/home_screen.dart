@@ -1,5 +1,7 @@
 // Home: welcome hero, "continue" button, level cards and class links.
 
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -24,19 +26,39 @@ import 'grammar_screen.dart';
 import 'contact_enrol.dart';
 import 'join_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  // When the app opens, the welcome part is drawn first and everything under
+  // it one frame later: on a slow phone the page appears sooner.
+  static bool _all = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_all) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _all = true;
+        if (mounted) setState(() {});
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
     final repo = context.watch<ContentRepository>();
     final state = context.watch<AppState>();
+    final auth = context.watch<AuthService>();
     final l = AppLocalizations.of(context);
     final lang = state.uiLang;
 
     final firstLevelWithUnits =
-        cfg.levels.where((lv) => repo.unitsOfLevel(lv.id).isNotEmpty).firstOrNull;
+        cfg.levels.where((lv) => !repo.ready || repo.unitsOfLevel(lv.id).isNotEmpty).firstOrNull;
 
     return AppShell(
       child: PageBody(
@@ -44,52 +66,54 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _Hero(firstLevel: firstLevelWithUnits),
-            const _MyWork(),
-            if (state.isLive && cfg.classLinks.values.any((v) => v.isNotEmpty)) ...[
-              const SizedBox(height: 20),
-              Wrap(spacing: 10, runSpacing: 10, children: [
-                for (final e in cfg.classLinks.entries)
-                  if (e.value.isNotEmpty)
-                    OutlinedButton.icon(
-                      icon: const Icon(Icons.videocam_outlined, size: 18),
-                      label: Text('${l.joinClass} · ${_toolName(e.key)}'),
-                      onPressed: () => launchUrl(Uri.parse(e.value)),
-                    ),
+            if (_all) ...[
+              const _MyWork(),
+              if ((auth.isTutor || (auth.profile?.tutorUid ?? '').isNotEmpty) && cfg.classLinks.values.any((v) => v.isNotEmpty)) ...[
+                const SizedBox(height: 20),
+                Wrap(spacing: 10, runSpacing: 10, children: [
+                  for (final e in cfg.classLinks.entries)
+                    if (e.value.isNotEmpty)
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.videocam_outlined, size: 18),
+                        label: Text('${l.joinClass} · ${_toolName(e.key)}'),
+                        onPressed: () => launchUrl(Uri.parse(e.value)),
+                      ),
+                ]),
+              ],
+              if (cfg.liveClassMode && context.watch<LiveService>().following == null && !auth.isTutor &&
+                  (auth.isSignedIn || !cfg.requireAccount)) ...[
+                const SizedBox(height: 20),
+                const JoinCodeBox(),
+              ],
+              const SizedBox(height: 36),
+              Row(children: [
+                Expanded(child: Text(l.chooseLevel, style: Theme.of(context).textTheme.headlineSmall)),
+                Text(tx(cfg.levelSystemName, lang), style: TextStyle(color: context.c.muted, fontSize: 13)),
               ]),
-            ],
-            if (state.isLive && cfg.liveClassMode && context.watch<LiveService>().following == null &&
-                !context.watch<AuthService>().isTutor) ...[
+              const SizedBox(height: 14),
+              LayoutBuilder(builder: (context, box) {
+                // 5 cards in a row on desktop, 3 on tablets, 2 on phones.
+                final cols = box.maxWidth >= 1000 ? 5 : box.maxWidth >= 640 ? 3 : 2;
+                const gap = 14.0;
+                final w = (box.maxWidth - gap * (cols - 1)) / cols;
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    for (final lv in cfg.levels)
+                      SizedBox(width: w, child: _LevelCard(level: lv, units: repo.ready ? repo.unitsOfLevel(lv.id) : null)),
+                  ],
+                );
+              }),
               const SizedBox(height: 20),
-              const JoinCodeBox(),
+              const _GrammarCard(),
+              const SizedBox(height: 14),
+              const _BoardCard(),
+              const SizedBox(height: 48),
+              const ContactSection(),
+              const SizedBox(height: 40),
+              const SiteFooter(),
             ],
-            const SizedBox(height: 36),
-            Row(children: [
-              Expanded(child: Text(l.chooseLevel, style: Theme.of(context).textTheme.headlineSmall)),
-              Text(tx(cfg.levelSystemName, lang), style: TextStyle(color: context.c.muted, fontSize: 13)),
-            ]),
-            const SizedBox(height: 14),
-            LayoutBuilder(builder: (context, box) {
-              // 5 cards in a row on desktop, 3 on tablets, 2 on phones.
-              final cols = box.maxWidth >= 1000 ? 5 : box.maxWidth >= 640 ? 3 : 2;
-              const gap = 14.0;
-              final w = (box.maxWidth - gap * (cols - 1)) / cols;
-              return Wrap(
-                spacing: gap,
-                runSpacing: gap,
-                children: [
-                  for (final lv in cfg.levels)
-                    SizedBox(width: w, child: _LevelCard(level: lv, units: repo.unitsOfLevel(lv.id))),
-                ],
-              );
-            }),
-            const SizedBox(height: 20),
-            const _GrammarCard(),
-            const SizedBox(height: 14),
-            const _BoardCard(),
-            const SizedBox(height: 48),
-            const ContactSection(),
-            const SizedBox(height: 40),
-            const SiteFooter(),
           ],
         ),
       ),
@@ -203,13 +227,16 @@ class _Hero extends StatelessWidget {
 }
 
 /// Home hero with a photo behind it. A soft scrim in the page colour sits
-/// under the text (left on wide screens, bottom on phones), so the Lale
+/// under the text (left on wide screens, bottom on phones and tablets), so the Lale
 /// colours stay readable in light and dark mode. The photo credit, which
 /// Creative Commons licences require, sits in the corner.
 class _PhotoHero extends StatelessWidget {
   final (String, String, String) image; // asset, credit, credit link
   final Widget text;
   final bool wide;
+  /// Widest text beside the photo, and the card width that has room for both.
+  static const _textWidth = 560.0, _besideFrom = 860.0;
+
   const _PhotoHero({required this.image, required this.text, required this.wide});
 
   @override
@@ -232,67 +259,69 @@ class _PhotoHero extends StatelessWidget {
           );
     final frame = BoxDecoration(color: c.surface, border: Border.all(color: c.line), borderRadius: BorderRadius.circular(16));
 
-    // Phone: the photo on top, fading into the card, text below.
-    if (!wide) {
+    return LayoutBuilder(builder: (context, box) {
+      // Phone and tablet: the photo on top, fading into the card, text below.
+      if (box.maxWidth < _besideFrom) {
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: DecoratedBox(
+            decoration: frame,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              SizedBox(
+                height: wide ? 260 : 210,
+                child: Stack(fit: StackFit.expand, children: [
+                  Image.asset(asset, fit: BoxFit.cover),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [c.surface.withValues(alpha: 0.0), c.surface],
+                        stops: const [0.6, 1.0],
+                      ),
+                    ),
+                  ),
+                  ?creditTag,
+                ]),
+              ),
+              Padding(padding: wide ? const EdgeInsets.fromLTRB(36, 8, 36, 36) : const EdgeInsets.fromLTRB(20, 6, 20, 24), child: text),
+            ]),
+          ),
+        );
+      }
+
+      // Wide: the photo fills the card. The scrim in the card colour is solid
+      // under the whole text and fades out beside it.
+      final scrim = LinearGradient(
+        begin: AlignmentDirectional.centerStart,
+        end: AlignmentDirectional.centerEnd,
+        colors: [c.surface, c.surface.withValues(alpha: 0.94), c.surface.withValues(alpha: 0.0)],
+        stops: [0.0, _textWidth / box.maxWidth, min(1, (_textWidth + 300) / box.maxWidth)],
+      );
       return ClipRRect(
         borderRadius: BorderRadius.circular(16),
         child: DecoratedBox(
-          decoration: frame,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            SizedBox(
-              height: 210,
-              child: Stack(fit: StackFit.expand, children: [
-                Image.asset(asset, fit: BoxFit.cover),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [c.surface.withValues(alpha: 0.0), c.surface],
-                      stops: const [0.6, 1.0],
-                    ),
+          decoration: frame.copyWith(
+            image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover, alignment: Alignment.centerRight),
+          ),
+          child: Stack(children: [
+            Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: scrim))),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 400),
+              child: Row(children: [
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: _textWidth),
+                    child: Padding(padding: const EdgeInsets.fromLTRB(36, 48, 24, 48), child: text),
                   ),
                 ),
-                ?creditTag,
               ]),
             ),
-            Padding(padding: const EdgeInsets.fromLTRB(20, 6, 20, 24), child: text),
+            ?creditTag,
           ]),
         ),
       );
-    }
-
-    // Wide: the photo fills the card; a scrim in the card colour sits
-    // under the text on the left.
-    final scrim = LinearGradient(
-      begin: AlignmentDirectional.centerStart,
-      end: AlignmentDirectional.centerEnd,
-      colors: [c.surface, c.surface.withValues(alpha: 0.93), c.surface.withValues(alpha: 0.0)],
-      stops: const [0.0, 0.45, 0.78],
-    );
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: DecoratedBox(
-        decoration: frame.copyWith(
-          image: DecorationImage(image: AssetImage(asset), fit: BoxFit.cover, alignment: Alignment.centerRight),
-        ),
-        child: Stack(children: [
-          Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: scrim))),
-          ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 400),
-            child: Row(children: [
-              Flexible(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 600),
-                  child: Padding(padding: const EdgeInsets.fromLTRB(36, 48, 24, 48), child: text),
-                ),
-              ),
-            ]),
-          ),
-          ?creditTag,
-        ]),
-      ),
-    );
+    });
   }
 }
 
@@ -452,7 +481,7 @@ class _GrammarCard extends StatelessWidget {
     final cfg = context.read<AppConfig>();
     final c = context.c;
     final repo = context.watch<ContentRepository>();
-    final levels = [for (final lv in cfg.levels) if (repo.unitsOfLevel(lv.id).isNotEmpty) lv.id];
+    final levels = [for (final lv in cfg.levels) if (!repo.ready || repo.unitsOfLevel(lv.id).isNotEmpty) lv.id];
     return Panel(
       borderColor: c.accent,
       onTap: () => context.go('/grammar'),
@@ -484,14 +513,15 @@ class _GrammarCard extends StatelessWidget {
 
 class _LevelCard extends StatelessWidget {
   final LevelDef level;
-  final List<Unit> units;
+  final List<Unit>? units; // null while they load
   const _LevelCard({required this.level, required this.units});
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final lang = context.select<AppState, String>((s) => s.uiLang);
-    final ready = units.isNotEmpty;
+    final count = units?.length;
+    final ready = count != 0;
     final c = context.c;
     return Panel(
       color: ready ? c.surface : c.surface2,
@@ -503,7 +533,7 @@ class _LevelCard extends StatelessWidget {
         const SizedBox(height: 2),
         Text(tx(level.name, lang), style: TextStyle(color: ready ? c.ink : c.muted)),
         const SizedBox(height: 18),
-        Text(ready ? '${l.unitsReady(units.length)} →' : l.comingSoon,
+        Text(count == null ? '…' : ready ? '${l.unitsReady(count)} →' : l.comingSoon,
             style: TextStyle(
                 fontSize: 13, fontWeight: FontWeight.w600, color: ready ? c.accent : c.muted)),
       ]),

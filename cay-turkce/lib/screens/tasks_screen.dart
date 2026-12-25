@@ -20,9 +20,13 @@ import 'account/account_common.dart';
 /// list the student sees, which depends on the mode.
 Future<void> openLessonSection(BuildContext context, String lessonId, int section) async {
   final live = context.read<AppState>().isLive;
-  final lesson = await context.read<ContentRepository>().lesson(lessonId);
-  final hidden = live ? 'selfStudyOnly' : 'liveOnly';
-  final before = lesson == null ? 0 : lesson.sections.take(section).where((s) => s.visibility != hidden).length;
+  var before = section;
+  try {
+    final lesson = await context.read<ContentRepository>().lesson(lessonId);
+    before = lesson == null ? 0 : lesson.sections.take(section).where((s) => s.visibleIn(live: live)).length;
+  } on ContentOffline {
+    // The lesson page says so and loads when the connection is back.
+  }
   if (context.mounted) context.go('/lesson/$lessonId?s=$before');
 }
 

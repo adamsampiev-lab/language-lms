@@ -2,33 +2,59 @@
 
 import 'package:flutter/material.dart';
 
-import '../l10n/app_localizations.dart';
 import 'app_shell.dart';
+import 'offline_notice.dart';
+
+/// A deferred library: loaded once, tried again after a failure.
+class DeferredPart {
+  /// The deferred import's `loadLibrary`.
+  final Future<void> Function() _load;
+  DeferredPart(this._load);
+
+  bool _loaded = false;
+  bool get loaded => _loaded;
+
+  Future<void>? _running;
+  Future<void> load() => _running ??= _load().then((_) => _loaded = true).whenComplete(() => _running = null);
+}
 
 class DeferredScreen extends StatefulWidget {
-  /// The deferred import's `loadLibrary`.
-  final Future<void> Function() load;
+  final DeferredPart part;
   final Widget Function() builder;
-  const DeferredScreen({super.key, required this.load, required this.builder});
+  const DeferredScreen(this.part, this.builder, {super.key});
 
   @override
   State<DeferredScreen> createState() => _DeferredScreenState();
 }
 
 class _DeferredScreenState extends State<DeferredScreen> {
-  late final Future<void> _loaded = widget.load();
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.part.loaded) _load();
+  }
+
+  Future<void> _load() async {
+    var failed = false;
+    try {
+      await widget.part.load();
+    } catch (e) {
+      debugPrint('page: $e');
+      failed = true;
+    }
+    if (mounted) setState(() => _failed = failed);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<void>(
-      future: _loaded,
-      builder: (context, snap) {
-        if (snap.connectionState == ConnectionState.done && !snap.hasError) return widget.builder();
-        if (snap.hasError) {
-          return AppShell(child: Center(child: Padding(padding: const EdgeInsets.all(40), child: Text(AppLocalizations.of(context).errUnknown))));
-        }
-        return const AppShell(child: Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator())));
-      },
+    if (widget.part.loaded) return widget.builder();
+    return AppShell(
+      child: Padding(
+        padding: const EdgeInsets.all(40),
+        child: _failed ? OfflineNotice(onRetry: _load) : const Center(child: CircularProgressIndicator()),
+      ),
     );
   }
 }

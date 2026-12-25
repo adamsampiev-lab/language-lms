@@ -281,7 +281,7 @@ class _Switches extends StatelessWidget {
     final state = context.watch<AppState>();
     final l = AppLocalizations.of(context);
 
-    final mode = cfg.liveClassMode && cfg.selfStudyMode && !context.select<LiveService, bool>((s) => s.inLesson)
+    final mode = context.select<AuthService, bool>((a) => a.isTutor) && cfg.liveClassMode && cfg.selfStudyMode && !context.select<LiveService, bool>((s) => s.inLesson)
         ? PillToggle<StudyMode>(
             options: [(StudyMode.live, l.liveClass), (StudyMode.selfStudy, l.selfStudy)],
             value: state.mode,

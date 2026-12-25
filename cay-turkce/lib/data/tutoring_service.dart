@@ -5,6 +5,8 @@
 //   assignments/{id}    a task a tutor gave one student
 //   submissions/{id}    homework a student sent; the tutor comments and grades
 //   tutorCards/{uid}    the tutor's contacts and permanent video room
+//   studentNotes/{uid}  the tutor's private note about a student; the student
+//                       can't read it
 //   progress/{uid}      sections a student finished, for the tutor and for
 //                       the student's other devices
 //
@@ -15,6 +17,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../state/app_state.dart';
 import 'auth_service.dart';
@@ -220,6 +223,7 @@ class TutoringService extends ChangeNotifier {
           });
           _on(store.watchWhere('submissions', {'tutorUid': uid, 'status': 'new'}), (rows) => submissions = works(rows));
           _ensureCard(uid).catchError((Object e) => debugPrint('tutoring: $e'));
+          _moveOldNotes(uid).catchError((Object e) => debugPrint('tutoring: $e'));
           if (auth.isAdmin) _on(store.watchWhere('users', {'tutorRequest': true}), (rows) => tutorRequests = rows.length);
         } else {
           _on(store.watchWhere('submissions', {'studentUid': uid}), (rows) => submissions = works(rows));
@@ -310,6 +314,36 @@ class TutoringService extends ChangeNotifier {
       'invite': i.code,
       'groups': <String>{...kept, if (i.groupId.isNotEmpty) i.groupId}.toList(),
     });
+  }
+
+  // ----- private notes -----
+  /// [saved] and the [old] note from the student's profile as one text.
+  static String joinNotes(String saved, String old) =>
+      old.isEmpty || saved.contains(old) ? saved : [if (saved.isNotEmpty) saved, old].join('\n\n');
+
+  Future<String> noteAbout(StudentProfile s) async {
+    final d = await store.get('studentNotes/${s.uid}');
+    return joinNotes((d?['note'] ?? '') as String, s.oldNote);
+  }
+
+  Future<void> saveNote(StudentProfile s, String note) async {
+    await store.set('studentNotes/${s.uid}', {'note': note, 'updatedAt': DocStore.now});
+    // Only once the new copy is saved, so nothing can get lost.
+    if (s.oldNote.isNotEmpty) await store.update('users/${s.uid}', {'tutorNote': DocStore.remove});
+  }
+
+  /// Notes used to be in the student's profile, which the student can read.
+  /// The first time a tutor (the admin: for everyone) opens this version,
+  /// their notes move to studentNotes/.
+  Future<void> _moveOldNotes(String uid) async {
+    final key = 'notesMoved:$uid';
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(key) ?? false) return;
+    for (final r in await store.findWhere('users', auth.isAdmin ? const {} : {'tutorUid': uid})) {
+      final s = StudentProfile.fromMap(r.id, r.data);
+      if (s.oldNote.isNotEmpty) await saveNote(s, await noteAbout(s));
+    }
+    await prefs.setBool(key, true);
   }
 
   // ----- groups -----

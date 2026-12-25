@@ -911,7 +911,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get privateNoteHint => 'Özel not (yalnızca sen görürsün)';
+  String get privateNoteHint => 'Özel not (öğrencin göremez)';
 
   @override
   String get accessUpdated => 'Erişim güncellendi';
@@ -1791,4 +1791,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hideText => 'Metni gizle';
+
+  @override
+  String get offlineTitle => 'İnternet bağlantısı yok';
+
+  @override
+  String get offlineBody =>
+      'Bağlantını kontrol et. Bağlantı gelince sayfa kendiliğinden açılır.';
+
+  @override
+  String get retry => 'Tekrar dene';
+
+  @override
+  String get workToCheck => 'Kontrol etmeni bekliyor';
+
+  @override
+  String get contactSoon => 'İletişim bilgileri yakında buraya eklenecek.';
+
+  @override
+  String get noteLoadFailed => 'Not yüklenemedi.';
 }

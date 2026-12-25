@@ -13,7 +13,7 @@ rules_version = '2';
 //   request, and enrol with a tutor by using that tutor's invitation.
 // * A tutor (tutors/{uid}) sees only their own students (users.tutorUid) and
 //   those students' progress, tasks and homework. They switch access on, write
-//   a private note and put students into their groups.
+//   a private note (studentNotes/, closed to the student) and put students into their groups.
 // * The admin (admins/{uid}) sees everyone, adds and removes tutors and moves
 //   students between tutors. Nobody can write admins/ from the app: run
 //   tool/make-admin.sh once in Cloud Shell.
@@ -95,6 +95,13 @@ service cloud.firestore {
         && after.groups.toSet().difference(kept.toSet()).hasOnly([invite.groupId]);
     }
 
+    // The tutor's note used to be here, where the student can read it. It can
+    // only be taken out now; notes live in studentNotes/.
+    function noteStaysOrGoes() {
+      return !('tutorNote' in request.resource.data)
+        || request.resource.data.tutorNote == resource.data.get('tutorNote', '');
+    }
+
     match /users/{uid} {
       allow get: if isSelf(uid) || isAdmin()
         || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid);
@@ -122,11 +129,24 @@ service cloud.firestore {
       allow update: if isTutor()
         && resource.data.get('tutorUid', '') == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['accessUntil', 'tutorNote', 'groups'])
+        && noteStaysOrGoes()
         && request.resource.data.get('groups', []) is list
         && request.resource.data.get('groups', []).size() <= 20;
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['accessUntil', 'tutorNote', 'groups', 'tutorUid', 'tutorRequest']);
+          .hasOnly(['accessUntil', 'tutorNote', 'groups', 'tutorUid', 'tutorRequest'])
+        && noteStaysOrGoes();
+      allow delete: if isSelf(uid) || isAdmin();
+    }
+
+    // The tutor's private note about a student: never for the student, who
+    // can only delete it together with their account.
+    match /studentNotes/{uid} {
+      allow get: if isAdmin() || ownStudent(uid);
+      allow list: if false;
+      allow create, update: if (isAdmin() || ownStudent(uid))
+        && request.resource.data.keys().hasOnly(['note', 'updatedAt'])
+        && text(request.resource.data.note, 20000);
       allow delete: if isSelf(uid) || isAdmin();
     }
 

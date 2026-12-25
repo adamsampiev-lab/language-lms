@@ -307,7 +307,8 @@ class SubmissionView extends StatelessWidget {
   }
 }
 
-/// "Waiting for your tutor" / "Checked · 5".
+/// "Waiting for your tutor" (to the tutor: "Waiting for your check") or
+/// "Checked · 5".
 class WorkStatus extends StatelessWidget {
   final bool checked;
   final String grade;
@@ -320,7 +321,7 @@ class WorkStatus extends StatelessWidget {
     return Row(mainAxisSize: MainAxisSize.min, children: [
       Icon(checked ? Icons.verified_outlined : Icons.hourglass_empty, size: 18, color: color),
       const SizedBox(width: 6),
-      Text(checked ? (grade.isEmpty ? l.workChecked : l.workCheckedGrade(grade)) : l.workWaiting,
+      Text(checked ? (grade.isEmpty ? l.workChecked : l.workCheckedGrade(grade)) : context.select<AuthService, bool>((a) => a.isTutor) ? l.workToCheck : l.workWaiting,
           style: TextStyle(color: color, fontWeight: FontWeight.w700)),
     ]);
   }

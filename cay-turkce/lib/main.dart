@@ -2,9 +2,13 @@
 //
 // 1. Reads assets/config/app_config.json (name, levels, colours, backend ...).
 // 2. Starts Firebase if the config says "backend": "firebase".
-// 3. Loads saved preferences and the lesson list, then shows the app.
+// 3. Loads saved preferences and the account, then shows the app. The lesson
+//    list arrives a moment later (ContentRepository.ready).
 
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -34,6 +38,13 @@ Future<void> main() async {
   final stateFuture = AppState.load(config);
   if (config.usesFirebase) {
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    // Test builds (--dart-define=EMULATORS=true) use the local Firebase
+    // emulators, never the real accounts and lessons.
+    if (const bool.fromEnvironment('EMULATORS')) {
+      FirebaseFirestore.instance.useFirestoreEmulator('localhost', 8080);
+      await FirebaseAuth.instance.useAuthEmulator('localhost', 9099);
+      await FirebaseStorage.instance.useStorageEmulator('localhost', 9199);
+    }
   }
 
   final ContentRepository content =
@@ -42,7 +53,7 @@ Future<void> main() async {
   final auth = AuthService.create(config, store);
   final results = await Future.wait<Object?>([stateFuture, content.init(), auth.init()]);
   final state = results[0] as AppState;
-  state.setModeFor(withTutor: auth.isTutor || (auth.profile?.tutorUid ?? '').isNotEmpty);
+  state.setModeFor(tutor: auth.isTutor);
   final live = LiveService(store, auth, await SharedPreferences.getInstance());
 
   runApp(

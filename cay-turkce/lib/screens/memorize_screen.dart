@@ -31,6 +31,7 @@ import '../widgets/app_shell.dart';
 import '../widgets/common.dart';
 import '../widgets/letter_text_field.dart';
 import '../widgets/live_sync.dart';
+import '../widgets/offline_notice.dart';
 
 enum _Game { cards, speed, write }
 
@@ -61,14 +62,39 @@ class _MemorizeScreenState extends State<MemorizeScreen> with LiveSync<MemorizeS
   void initState() {
     super.initState();
     context.read<VoiceClips>().load();
-    context.read<ContentRepository>().lesson(widget.lessonId).then((l) {
-      if (mounted) setState(() => _lesson = l);
-    });
+    _repo.addListener(_load);
+    _load();
     onLive('game', (v) {
       _game = _Game.values.byName((v as List)[0] as String);
       _targetFirst = v[1] == true;
       _round = v[2] as int;
     });
+  }
+
+  late final _repo = context.read<ContentRepository>();
+  bool _loaded = false, _offline = false;
+
+  Future<void> _load() async {
+    if (_lesson != null) return; // words don't change during a game
+    Lesson? l;
+    var offline = false;
+    try {
+      l = await _repo.lesson(widget.lessonId);
+    } on ContentOffline {
+      offline = true;
+    }
+    if (!mounted) return;
+    setState(() {
+      _lesson = l;
+      _offline = offline;
+      _loaded = true;
+    });
+  }
+
+  @override
+  void dispose() {
+    _repo.removeListener(_load);
+    super.dispose();
   }
 
   /// Opens a game (or turns the direction round) here and on the other side.
@@ -87,6 +113,8 @@ class _MemorizeScreenState extends State<MemorizeScreen> with LiveSync<MemorizeS
     final blocked = accessBlock(context);
     if (blocked != null) return AppShell(child: blocked);
     final lesson = _lesson;
+    if (lesson == null && _offline) return const AppShell(child: PageBody(child: OfflineNotice()));
+    if (lesson == null && _loaded) return AppShell(child: PageBody(child: Text(l.notFound)));
     if (lesson == null) {
       return const AppShell(child: Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator())));
     }

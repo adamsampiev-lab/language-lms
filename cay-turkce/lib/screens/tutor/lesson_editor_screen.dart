@@ -79,7 +79,14 @@ class _LessonEditorScreenState extends State<LessonEditorScreen> {
       });
       return;
     }
-    final l = await repo.lesson(widget.lessonId);
+    final Lesson? l;
+    try {
+      l = await repo.lesson(widget.lessonId);
+    } on ContentOffline {
+      if (mounted) setState(() => _error = AppLocalizations.of(context).errNetwork);
+      return;
+    }
+    if (!mounted) return;
     setState(() {
       if (l == null) {
         _error = 'Lesson not found';

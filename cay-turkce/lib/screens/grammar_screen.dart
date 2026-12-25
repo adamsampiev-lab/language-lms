@@ -23,6 +23,7 @@ import '../utils/localized.dart';
 import '../widgets/access_gate.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/common.dart';
+import '../widgets/offline_notice.dart';
 import 'practice_screen.dart';
 
 /// One grammar point, with where it comes from.
@@ -177,6 +178,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
         child: FutureBuilder<List<GrammarTopic>>(
           future: GrammarIndex.load(repo, cfg),
           builder: (context, snap) {
+            if (snap.error is ContentOffline && snap.data == null) return const OfflineNotice();
             final all = snap.data ?? const <GrammarTopic>[];
             final levelsWithTopics = {for (final t in all) t.level};
             final shown = all.where((t) => _matches(t, target)).toList();
@@ -345,6 +347,7 @@ class GrammarTopicScreen extends StatelessWidget {
         child: FutureBuilder<List<GrammarTopic>>(
           future: GrammarIndex.load(repo, cfg),
           builder: (context, snap) {
+            if (snap.error is ContentOffline && snap.data == null) return const OfflineNotice();
             if (snap.data == null) {
               return const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator()));
             }
@@ -355,8 +358,7 @@ class GrammarTopicScreen extends StatelessWidget {
             final secs = t.lesson.sections;
             var visibleIndex = 0;
             for (var i = 0; i < t.sectionIndex; i++) {
-              final v = secs[i].visibility;
-              if (v == 'liveAndSelfStudy' || (v == 'liveOnly' && isLive) || (v == 'selfStudyOnly' && !isLive)) visibleIndex++;
+              if (secs[i].visibleIn(live: isLive)) visibleIndex++;
             }
             return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Breadcrumbs([

@@ -1733,7 +1733,7 @@ abstract class AppLocalizations {
   /// No description provided for @privateNoteHint.
   ///
   /// In en, this message translates to:
-  /// **'Private note (only you see it)'**
+  /// **'Private note (your student can\'t see it)'**
   String get privateNoteHint;
 
   /// No description provided for @accessUpdated.
@@ -3235,6 +3235,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide the text'**
   String get hideText;
+
+  /// No description provided for @offlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get offlineTitle;
+
+  /// No description provided for @offlineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection. The page opens by itself when you are back online.'**
+  String get offlineBody;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @workToCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your check'**
+  String get workToCheck;
+
+  /// No description provided for @contactSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact details will be added here soon.'**
+  String get contactSoon;
+
+  /// No description provided for @noteLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The note could not be loaded.'**
+  String get noteLoadFailed;
 }
 
 class _AppLocalizationsDelegate
