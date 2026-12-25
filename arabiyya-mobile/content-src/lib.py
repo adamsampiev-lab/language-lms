@@ -93,6 +93,8 @@ HW = {
     "sounds": [("Прослушайте и повторите пары слов 3 раза, следите за разницей звуков.", "Listen to and repeat the word pairs 3 times, minding the difference between the sounds.", None),
                ("Выучите наизусть один аят из урока.", "Learn one verse from the lesson by heart.", None),
                ("Повторите задания на аудирование без подсказок текста.", "Redo the listening tasks without showing the text.", None)],
+    "listening": [("Прослушайте текст урока 3 раза, не открывая его, и перескажите вслух.", "Listen to the lesson's text 3 times without opening it, then retell it aloud.", None),
+                  ("Напишите в окне, о чём этот текст (3–4 предложения).", "Write what the text is about in the window (3–4 sentences).", "write")],
     "speaking": [("Ответьте в окне на вопросы урока о себе.", "Answer the lesson's questions about yourself in the window.", "write"),
                  ("Напишите в окне рассказ о себе по теме урока (5–6 предложений).", "Write about yourself on the lesson's topic in the window (5–6 sentences).", "write"),
                  ("Разыграйте диалоги урока с другом или членом семьи.", "Act out the lesson's dialogues with a friend or family member.", None)],
@@ -111,7 +113,7 @@ def _homework(lesson):
             words += [w["ar"] for w in s["items"]][:8]
     items = []
     has_dlg = any(s["t"] == "dialogue" for s in lesson["steps"])
-    for ru, en, do in HW.get(lesson["kind"], HW["vocab"]):
+    for ru, en, do in lesson.pop("hw", None) or HW.get(lesson["kind"], HW["vocab"]):  # "hw" = the lesson's own homework
         if "{words}" in ru:
             if not words:
                 continue

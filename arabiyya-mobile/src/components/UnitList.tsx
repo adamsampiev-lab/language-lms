@@ -83,3 +83,4 @@ export function count(n: number, lang: string, f: Record<string, string[]>) {
 export const N_WORDS = { ru: ['слово', 'слова', 'слов'], en: ['word', 'words'], ar: ['كَلِمَةٍ', 'كَلِماتٍ', 'كَلِمَةً'] };
 export const N_VERBS = { ru: ['глагол', 'глагола', 'глаголов'], en: ['verb', 'verbs'], ar: ['فِعْلٍ', 'أَفْعالٍ', 'فِعْلًا'] };
 export const N_NOUNS = { ru: ['имя', 'имени', 'имён'], en: ['noun', 'nouns'], ar: ['اسْمٍ', 'أَسْماءٍ', 'اسْمًا'] };
+export const N_TOPICS = { ru: ['тема', 'темы', 'тем'], en: ['topic', 'topics'], ar: ['مَوْضوعٍ', 'مَوْضوعاتٍ', 'مَوْضوعًا'] };

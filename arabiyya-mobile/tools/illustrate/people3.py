@@ -220,6 +220,8 @@ def _bent(pose, p, c, fold, skin, skd, t0, bare=""):
                 _hand(PALM, 318, 812, 80, skin, skd, PALM_L))
     if pose == "self":
         return turn(F([sf, (474, 856), (400, 812)]), _hand(PALM, 405, 815, -66, skin, skd, PALM_L), 1.6, SH_F)
+    if pose == "belly":            # a hand on a sore stomach
+        return turn(F([sf, (486, 890), (404, 906)]), _hand(PALM, 408, 908, -74, skin, skd, PALM_L), 1.4, SH_F)
     if pose == "drink":
         cup = (f'<g transform="translate(424,664) rotate(-24)"><path d="M-19,-34 L19,-34 L15,24 L-15,24 Z" fill="#FFFFFF" stroke="#C9D3DB" stroke-width="2"/>'
                f'<path d="M-16.5,-20 L16.5,-20 L13,20 L-13,20 Z" fill="{p.get("cup", "#CFE3EE")}"/></g>')
@@ -285,7 +287,7 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
     front_wave = wave and face == look
     # one hand forward (to give, wash, put): "shake" of a person alone; raised or folded arms: see _bent
     reach = pose == "shake"
-    bent = {"self": "F", "drink": "F", "cheek": "F", "head": "F", "ear": "B", "phone": "B", "hold": "FB", "carry": "FB", "grip": "F", "pray": "FB", "ears": "FB"}.get(pose, "")
+    bent = {"self": "F", "belly": "F", "drink": "F", "cheek": "F", "head": "F", "ear": "B", "phone": "B", "hold": "FB", "carry": "FB", "grip": "F", "pray": "FB", "ears": "FB"}.get(pose, "")
     arm_front = talk or near or front_wave or reach or "F" in bent
     arm_back = (wave and not front_wave) or "B" in bent
     ihram = top == "ihram"
@@ -364,7 +366,7 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
         arm_under = _spin(arm, (0, 1.9, 0), SH_F, 1.3, 0)
 
     amp = {"talk": 4, "point": 4, "handshake": 2.5, "wave": 2.5}.get(pose, 0)
-    if pose in ("cheek", "head", "ear", "ears"):
+    if pose in ("cheek", "head", "ear", "ears", "belly"):
         p = dict(p, sad=True)
     back, head = _woman(p, t0) if woman else _man(p, x, t0)
     head = _nod(head, amp, 1.6 if talk else 2.6, t0)
@@ -386,7 +388,7 @@ def person(p, x, base, s=1.0, pose="stand", face=1, badge=None, turn=0):
         g = f'<g transform="translate({2 * CX},0) scale(-1,1)">{g}</g>'
     if badge:
         g += f'<g transform="translate({CX + 54},{CY + 82}) scale(.56)">{art.flag(badge, 0, 0, 80)}</g>'
-    if not pair and base <= 465:   # someone behind a table, on a sofa, on a horse: the body ends at `base`
+    if not pair and base <= 465 and not p.get("long"):   # someone behind a table, on a sofa, on a horse: the body ends at `base`
         _clip[0] += 1
         g = (f'<clipPath id="cut{_clip[0]}"><rect x="-200" y="0" width="1200" height="{CY + 162 / K:.0f}"/></clipPath><g clip-path="url(#cut{_clip[0]})">{g}</g>')
     return f'<!--P {x:.1f} {s:.3f} {pose} {look}--><g transform="translate({x:.1f},{cy:.1f}) scale({k:.3f}) translate({-CX},{-CY})">{g}</g>'

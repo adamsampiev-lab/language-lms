@@ -1,11 +1,11 @@
 """Builds public/content: one JSON per converted unit, plus index.json (all units) and words.json.
-Run: python3 content-src/build.py"""
+Run: python3 content-src/build.py (DRAFTS=1 also builds the units not yet shown to students)"""
 import glob, importlib.util, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from lib import ROOT
-from catalog import LEVELS, units
+from catalog import DRAFTS, LEVELS, units
 
 # 1. run every unit file (b1/u01.py ...)
 for path in sorted(glob.glob(os.path.join(HERE, "b*", "u*.py"))):
@@ -13,6 +13,11 @@ for path in sorted(glob.glob(os.path.join(HERE, "b*", "u*.py"))):
     spec.loader.exec_module(importlib.util.module_from_spec(spec))
 
 content = os.path.join(ROOT, "public", "content")
+if not os.environ.get("DRAFTS"):
+    for uid in DRAFTS:
+        path = os.path.join(content, uid[: uid.index("u")], uid + ".json")
+        if os.path.exists(path):
+            os.remove(path)
 
 # 2. index: catalog + what is converted
 index_units, words, seen = [], [], set()

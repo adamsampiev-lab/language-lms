@@ -187,6 +187,7 @@ const S = {
   page: { ar: 'صفحة', en: 'Page', ru: 'Стр.' },
   lessonsDone: { ar: 'دروس مكتملة', en: 'lessons done', ru: 'уроков пройдено' },
   showText: { ar: 'أظهر النص', en: 'Show the text', ru: 'Показать текст' },
+  hideText: { ar: 'إخفاء النص', en: 'Hide the text', ru: 'Скрыть текст' },
   test: { ar: 'اختبر نفسك', en: 'Test yourself', ru: 'Проверь себя' },
   navSettings: { ar: 'الإعدادات', en: 'Settings', ru: 'Настройки' },
   navProfile: { ar: 'الحساب', en: 'Profile', ru: 'Профиль' },

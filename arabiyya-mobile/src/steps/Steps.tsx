@@ -656,22 +656,29 @@ function TextStep({ step, unit }: P<'text'>) {
   const { tr, t } = useI18n();
   const { translation } = useSettings();
   const paras = (step.ar ?? '').split(/\n\s*\n|\n/).filter((x) => x.trim());
+  const [open, setOpen] = useSynced(`txt:${(step.ar ?? '').slice(0, 24)}`, !step.listen);
   return (
     <div className="stack text-step">
       <Pic unit={unit} img={step.img} className="hero" />
       {paras.length > 0 && (
         <div className="text-ar">
-          {paras.map((p, i) => (
-            <p key={i}>
-              <Ar>{p}</Ar>
-            </p>
-          ))}
+          {open &&
+            paras.map((p, i) => (
+              <p key={i}>
+                <Ar>{p}</Ar>
+              </p>
+            ))}
           <div className="row-center">
             <Play text={paras.join(' ')} label />
+            {step.listen && (
+              <button className="btn ghost" aria-expanded={open} onClick={() => setOpen(!open)}>
+                <Icon name="eye" /> {t(open ? 'hideText' : 'showText')}
+              </button>
+            )}
           </div>
         </div>
       )}
-      {translation && tr(step.tr) && <div className="text-tr">{tr(step.tr)}</div>}
+      {open && translation && tr(step.tr) && <div className="text-tr">{tr(step.tr)}</div>}
       {step.link && (
         <a className="btn ghost block" href={step.link} target="_blank" rel="noopener">
           <Icon name="link" /> {step.linkLabel || t('openLink')}

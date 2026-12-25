@@ -386,7 +386,7 @@ function sections(steps: Step[], withRule: boolean): Section[] {
   const out: Section[] = withRule ? [{ t: 'rule', idx: [RULE] }] : [];
   steps.forEach((s, i) => {
     const kind = s.t === 'pick' ? 'choice' : s.t;
-    const same = ['text', 'vblock', 'media'].includes(kind) ? (out[out.length - 1]?.t === kind ? out[out.length - 1] : undefined) : out.find((x) => x.t === kind);
+    const same = s.alone ? undefined : ['text', 'vblock', 'media'].includes(kind) ? (out[out.length - 1]?.t === kind ? out[out.length - 1] : undefined) : out.find((x) => x.t === kind && !steps[x.idx[0]]?.alone);
     if (same) same.idx.push(i);
     else out.push({ t: kind, idx: [i] });
   });

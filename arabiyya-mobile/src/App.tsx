@@ -55,7 +55,7 @@ function Routes() {
   // an old /pages/... address opens the lesson (or the unit) instead
   if (r === 'pages') return <Redirect to={a && Number(b) ? `/lesson/${a}/${Number(b)}` : a ? `/unit/${a}` : '/'} />;
   if (r === 'words') return <Words id={a} />;
-  if (r === 'grammar') return <Grammar />;
+  if (r === 'grammar') return <Grammar id={a} />;
   if (r === 'forms') return <Forms id={a} />;
   if (r === 'settings') return <Redirect to="/account" />; // old links: the settings are in the top bar
   if (r === 'live') return <Live />;

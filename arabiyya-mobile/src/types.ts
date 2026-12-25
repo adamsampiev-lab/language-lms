@@ -17,6 +17,7 @@ interface StepBase {
   title: L; // the exercise instruction, as in the book + translations
   page?: number; // PDF page of the scan this step comes from (for "Book page")
   note?: L; // help text for self-study
+  alone?: boolean; // a section of its own, not joined with the other steps of its kind (questions before a text)
 }
 
 export type ChoiceItem = {
@@ -60,8 +61,9 @@ export type Step =
   | (StepBase & { t: 'video'; vid: import('./backend').LessonVideo })
   // a video placed by a tutor as a lesson block (owner 2026-12-24): the id of videos/{id}
   | (StepBase & { t: 'vblock'; vid: string })
-  // text or extra material made by a tutor: Arabic text, translation, picture, link
-  | (StepBase & { t: 'text'; ar?: string; tr?: L; img?: Img; link?: string; linkLabel?: string });
+  // a reading text, or extra material made by a tutor: Arabic text, translation, picture, link
+  // (listen = a listening text: the words stay hidden until the student opens them)
+  | (StepBase & { t: 'text'; listen?: boolean; ar?: string; tr?: L; img?: Img; link?: string; linkLabel?: string });
 
 export type LessonKind =
   | 'dialogue'

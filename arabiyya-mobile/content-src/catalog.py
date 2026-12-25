@@ -4,6 +4,10 @@ Book 1 has the same 9-lesson layout in every unit (26 printed pages per unit), s
 computed. Books 2-4 get lessons when their units are converted."""
 from lib import T
 
+# Units shown to the owner but not yet to students: python3 content-src/build.py leaves them out,
+# DRAFTS=1 python3 content-src/build.py puts them in. Take a unit off the list when it is approved.
+DRAFTS = {"b2u01"}
+
 LEVELS = {
     1: T("مُبْتَدِئ", "Начальный", "Beginner"),
     2: T("مُتَوَسِّط", "Средний", "Intermediate"),

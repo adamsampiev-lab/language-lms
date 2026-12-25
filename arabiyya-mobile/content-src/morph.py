@@ -30,7 +30,8 @@ def stem(text, root):
     i, segs = 0, []
     for cl in clusters(text):
         base = HAMZA.get(cl[0], cl[0])
-        hit = i < len(rl) and (base == rl[i] or (cl[0] == "ا" and rl[i] in "وي" and 0 < i < len(rl) - 1))
+        weak = cl[0] == "ا" and i < len(rl) and rl[i] in "وي" and 0 < i < len(rl) - 1 and rl[i] not in strip(text)
+        hit = i < len(rl) and (base == rl[i] or weak)
         if not hit and i == 0 and len(rl) > 1 and rl[0] in "وي" and base == rl[1]:
             i, hit = 1, True
         if hit:
@@ -146,7 +147,32 @@ VERBS = [
     ("taghayyab", "غيب", "تَغَيَّب", "تَغَيَّب", "َ", "", "отсутствовать", "to be absent", False),
     ("wasal", "وصل", "وَصَل", "صِل", "َ", "", "прибывать", "to arrive", False),
 ]
-IMP_OVERRIDE = {"akal": "كُل"}
+# words of Level 2: a word is left out while its unit is not in words.json
+VERBS_2 = [
+    # level 2, unit 1
+    ("ittaba", "تبع", "اِتَّبَع", "تَّبِع", "َ", "اِ", "соблюдать, следовать", "to follow", True),
+    ("ahsan", "حسن", "أَحْسَن", "حْسِن", "ُ", "أَ", "делать хорошо", "to do well", True),
+    ("ikhtalaf", "خلف", "اِخْتَلَف", "خْتَلِف", "َ", "اِ", "отличаться", "to differ", False),
+    ("akhadh", "ءخذ", "أَخَذ", "أْخُذ", "َ", "", "брать; начинать", "to take; to begin", True),
+    ("asbah", "صبح", "أَصْبَح", "صْبِح", "ُ", "أَ", "становиться", "to become", False),
+    ("itaqad", "عقد", "اِعْتَقَد", "عْتَقِد", "َ", "اِ", "думать, считать", "to think, believe", False),
+    ("tashabah", "شبه", "تَشابَه", "تَشابَه", "َ", "", "быть похожими", "to be alike", False),
+    ("taqaddam", "قدم", "تَقَدَّم", "تَقَدَّم", "َ", "", "продвигаться, развиваться", "to advance", False),
+    ("hawal", "حول", "حاوَل", "حاوِل", "ُ", "", "пытаться", "to try", True),
+    ("hadath", "حدث", "حَدَث", "حْدُث", "َ", "اُ", "случаться, происходить", "to happen", False),
+    ("hadhdhar", "حذر", "حَذَّر", "حَذِّر", "ُ", "", "предостерегать", "to warn", True),
+    ("zahar", "ظهر", "ظَهَر", "ظْهَر", "َ", "اِ", "появляться, выясняться", "to appear", False),
+    ("alaj", "علج", "عالَج", "عالِج", "ُ", "", "лечить", "to treat (a patient)", True),
+    ("fakkar", "فكر", "فَكَّر", "فَكِّر", "ُ", "", "думать", "to think", False),
+    ("maras", "مرس", "مارَس", "مارِس", "ُ", "", "заниматься (спортом)", "to do, practise", True),
+    ("najah", "نجح", "نَجَح", "نْجَح", "َ", "اِ", "добиваться успеха", "to succeed", False),
+    ("naqas", "نقص", "نَقَص", "نْقُص", "َ", "اُ", "уменьшаться", "to decrease", False),
+    ("wajad", "وجد", "وَجَد", "جِد", "َ", "", "находить", "to find", True),
+    ("amar", "ءمر", "أَمَر", "أْمُر", "َ", "", "велеть, приказывать", "to order, tell to", True),
+    ("faal", "فعل", "فَعَل", "فْعَل", "َ", "اِ", "делать", "to do", True),
+    ("ibtaad", "بعد", "اِبْتَعَد", "بْتَعِد", "َ", "اِ", "держаться подальше", "to keep away", False),
+]
+IMP_OVERRIDE = {"akal": "كُل", "akhadh": "خُذ", "amar": "مُر"}
 
 
 def T(ru, en, ar=""):
@@ -311,6 +337,17 @@ NOUNS = [
     ("dabit", "ضابِط", "ضبط", "m", "ضُبّاط", "br", "офицер", "officer"),
     ("janah", "جَناح", "جنح", "m", "أَجْنِحَة", "br", "павильон, секция", "wing, pavilion"),
 ]
+NOUNS_2 = [
+    # level 2, unit 1
+    ("marad", "مَرَض", "مرض", "m", "أَمْراض", "br", "болезнь", "illness"),
+    ("batn", "بَطْن", "بطن", "m", "بُطون", "br", "живот", "stomach, belly"),
+    ("hala", "حالَة", "حول", "f", "", "sf", "состояние", "condition, state"),
+    ("qissa", "قِصَّة", "قصص", "f", "قِصَص", "br", "история, рассказ", "story"),
+    ("mahall", "مَحَلّ", "حلل", "m", "", "sf", "магазин", "shop"),
+    ("alama", "عَلامَة", "علم", "f", "", "sf", "признак, знак", "sign"),
+    ("marra", "مَرَّة", "مرر", "f", "", "sf", "раз", "time, once"),
+    ("amr", "أَمْر", "ءمر", "m", "أُمور", "br", "дело, вопрос", "matter"),
+]
 CASES = [T("Именительный", "Nominative", "الرَّفْع"), T("Винительный", "Accusative", "النَّصْب"), T("Родительный", "Genitive", "الجَرّ")]
 POSS = [("ي", "мой", "my"), ("كَ", "твой (м.)", "your (m.)"), ("كِ", "твой (ж.)", "your (f.)"), ("هُ", "его", "his"), ("ها", "её", "her"),
         ("نا", "наш", "our"), ("كُمْ", "ваш (м.)", "your (pl. m.)"), ("كُنَّ", "ваш (ж.)", "your (pl. f.)"), ("هُمْ", "их (м.)", "their (m.)"), ("هُنَّ", "их (ж.)", "their (f.)")]
@@ -321,6 +358,8 @@ NUM_F = ["ثَلاثُ", "أَرْبَعُ", "خَمْسُ", "سِتُّ", "سَ
 def body(sg, root):
     """Stem pieces; a final ة becomes a suffix piece."""
     if sg.endswith("ة"):
+        if sg.endswith("\u064e\u0651ة"):  # قِصَّة: the vowel goes with the ة, the shadda stays on the root
+            return stem(sg[:-3] + "\u0651", root), "\u064eة"
         return stem(sg[:-2] if sg[-2] in HARAKAT else sg[:-1], root), sg[-2:] if sg[-2] in HARAKAT else "ة"
     return stem(sg, root), ""
 
@@ -404,14 +443,20 @@ def first_unit(words, *cands):
 def build(content_dir):
     words = json.load(open(os.path.join(content_dir, "words.json"), encoding="utf-8"))
     items = []
-    for v in VERBS:
+    for v in VERBS + VERBS_2:
         it = verb(v)
-        it["unit"] = first_unit(words, it["ar"], it["past"]) or "b1u07"
+        found = first_unit(words, it["ar"]) or first_unit(words, it["past"])
+        if not found and v in VERBS_2:
+            continue
+        it["unit"] = found or "b1u07"
         it["keys"] = sorted({key(it["ar"]), key(it["past"])})
         items.append(it)
-    for n in NOUNS:
+    for n in NOUNS + NOUNS_2:
         it = noun(n)
-        it["unit"] = first_unit(words, n[1], n[1] + "ٌ") or "b1u07"
+        found = first_unit(words, n[1], n[1] + "ٌ")
+        if not found and n in NOUNS_2:
+            continue
+        it["unit"] = found or "b1u07"
         pl = next(r for t in it["tables"] if t["id"] == "num" for r in t["rows"] if r["label"]["en"] == "plural")["cells"][0]
         it["keys"] = sorted({key(n[1]), key("".join(x for _, x in pl)).rstrip("ٌٍُ")})
         items.append(it)

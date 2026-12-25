@@ -918,6 +918,8 @@ fieldset.block-body { border: 0; padding: 0; margin: 0; min-width: 0; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .text-step .text-ar { display: grid; gap: 10px; padding: 16px; border-radius: 16px; background: var(--surface2); font-size: 22px; line-height: 1.9; }
 .text-step .text-ar p { margin: 0; }
+.text-step .row-center { flex-wrap: wrap; gap: 8px; align-items: center; }
+.text-step .row-center .btn { white-space: nowrap; }
 .text-tr { white-space: pre-line; line-height: 1.6; color: var(--muted); }
 
 /* ---- homework given to a student ---- */
@@ -1291,7 +1293,7 @@ body.no-scroll { overflow: hidden; }
 /* breathing room between blocks of a page (owner 2026-12-24: cards and headings stuck together on
    Live, Account, Users, Unit). :where() keeps it weaker than any block's own margin. */
 :where(main.page) > :where(.panel, .pills, .cards-col, .search, .user-list, .stack, details, form) + :where(*) { margin-top: 14px; }
-:where(main.page) > :where(h1, .page-title, .lead, .subtitle, .demo-note) + :where(.panel, .pills, .cards-col, .stack) { margin-top: 14px; }
+:where(main.page) > :where(h1, .page-title, .lead, .subtitle, .demo-note) + :where(.panel, .pills, .cards-col, .stack, .glist) { margin-top: 14px; }
 main.page > .pills { display: flex; width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 main.page > .pills::-webkit-scrollbar { display: none; }
 main.page > .pills button { flex: none; }
