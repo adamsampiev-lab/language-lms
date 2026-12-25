@@ -532,11 +532,12 @@ function Letters({ step }: P<'letters'>) {
 }
 
 // ---------------- Trace with a finger ----------------
-function TraceOne({ text }: { text: string }) {
+function TraceOne({ text, hand }: { text: string; hand?: 'ruqaa' }) {
   const { t } = useI18n();
   const ref = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const plain = stripMarks(text);
+  const face = hand === 'ruqaa' ? '700 SIZE "Aref Ruqaa", serif' : 'SIZE "Noto Naskh Arabic", serif';
   function setup() {
     const c = ref.current!;
     const r = c.getBoundingClientRect();
@@ -549,11 +550,14 @@ function TraceOne({ text }: { text: string }) {
     const css = getComputedStyle(document.documentElement);
     g.fillStyle = css.getPropertyValue('--line').trim() || '#d9d2c5';
     const size = Math.min(r.height * 0.62, (r.width * 1.6) / Math.max(plain.length, 1));
-    g.font = `${size}px "Noto Naskh Arabic", serif`;
+    g.font = face.replace('SIZE', `${size}px`);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.direction = 'rtl';
-    g.fillText(plain, r.width / 2, r.height / 2);
+    const m = g.measureText(plain);
+    // ruq'ah letters hang far below the line: centre what is really drawn
+    const dy = hand ? (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 : 0;
+    g.fillText(plain, r.width / 2, r.height / 2 + dy);
     g.strokeStyle = css.getPropertyValue('--accent').trim() || '#C9982E';
     g.lineWidth = Math.max(6, size / 14);
     g.lineCap = 'round';
@@ -562,7 +566,7 @@ function TraceOne({ text }: { text: string }) {
   useEffect(() => {
     setup();
     // draw again once the Arabic font is ready (canvas does not wait for web fonts)
-    document.fonts?.load('40px "Noto Naskh Arabic"', plain).then(setup).catch(() => {});
+    document.fonts?.load(face.replace('SIZE', '40px'), plain).then(setup).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plain]);
   const pos = (e: React.PointerEvent) => {
@@ -590,7 +594,7 @@ function TraceOne({ text }: { text: string }) {
       />
       <div className="trace-bar">
         <Play text={text} small />
-        <Ar>{text}</Ar>
+        <Ar className={hand}>{text}</Ar>
         <button className="btn small ghost" onClick={setup}>
           {t('clear')}
         </button>
@@ -607,11 +611,11 @@ function Trace({ step }: P<'trace'>) {
       <div className="tiles">
         {step.items.map((x, j) => (
           <button key={j} className={`tile ${i === j ? 'sel' : ''}`} onClick={() => setI(j)}>
-            <Ar>{x}</Ar>
+            <Ar className={step.hand}>{x}</Ar>
           </button>
         ))}
       </div>
-      <TraceOne key={i} text={step.items[i]} />
+      <TraceOne key={i} text={step.items[i]} hand={step.hand} />
     </div>
   );
 }

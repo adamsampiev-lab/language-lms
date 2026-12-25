@@ -70,6 +70,7 @@ body { overscroll-behavior-y: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
 .ar { font-family: 'Noto Naskh Arabic', serif; line-height: 1.9; }
+.ar.ruqaa { font-family: 'Aref Ruqaa', 'Noto Naskh Arabic', serif; font-weight: 700; }
 .ar-big { line-height: 1.6; }
 .loading { height: 60vh; }
 .muted { color: var(--muted); }

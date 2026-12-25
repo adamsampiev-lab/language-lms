@@ -48,7 +48,7 @@ export type Step =
   | (StepBase & { t: 'repeat'; items: { ar: string; ref?: string; img?: Img; tr?: L }[]; big?: boolean })
   | (StepBase & { t: 'answer'; text?: string; img?: string; items: { q: string; a: string }[] })
   | (StepBase & { t: 'letters'; groups: { letter: string; forms: string[]; words: string[] }[] })
-  | (StepBase & { t: 'trace'; items: string[]; copy?: boolean })
+  | (StepBase & { t: 'trace'; items: string[]; copy?: boolean; hand?: 'ruqaa' })
   | (StepBase & { t: 'lines' })
   | (StepBase & { t: 'pick'; items: { q?: string; opts: string[]; a: number[] }[] })
   | (StepBase & { t: 'media'; kind: 'audio' | 'video'; src?: string })
