@@ -14,6 +14,9 @@ import type { Lang } from '../types';
 import { scoped, wordScore } from '../store';
 import { useSynced } from '../livesync';
 import { liveNow } from '../backend';
+import { go } from '../router';
+import { count, N_WORDS, UnitList } from '../components/UnitList';
+import type { UnitMeta } from '../types';
 
 type Mode = 'flash' | 'list' | 'speed' | 'type';
 type Dir = 'ar' | 'tr'; // which side is shown as the prompt
@@ -41,34 +44,38 @@ const sameShuffle = <T extends { ar: string }>(a: T[]) => {
 };
 const inLive = () => !!(liveNow().hosting || liveNow().following);
 
-export function Words() {
-  const { t } = useI18n();
+/** #/words = the units of a level; #/words/b1u07 = one unit; #/words/b1 = the whole level mixed. */
+export function Words({ id }: { id?: string }) {
+  const { t, tx, lang } = useI18n();
   const words = useLoad(loadWords, []);
   const idx = useLoad(loadIndex, []);
-  const [unit, setUnit] = useState(() => sessionStorage.getItem('wunit') || 'all');
-  const list = useMemo(() => (words ?? []).filter((w) => unit === 'all' || w.unit === unit || (/^b\d$/.test(unit) && w.unit.startsWith(unit + 'u'))), [words, unit]);
+  const [q, setQ] = useState('');
+  const list = useMemo(() => (words ?? []).filter((w) => !id || w.unit === id || (/^b\d$/.test(id) && w.unit.startsWith(id + 'u'))), [words, id]);
   if (!words || !idx) return <Shell>{null}</Shell>;
-  const units = idx.units.filter((u) => words.some((w) => w.unit === u.id));
+  const unit = idx.units.find((u) => u.id === id);
+  if (id)
+    return (
+      <Shell>
+        <Crumbs items={[[t('home'), '/'], [t('words'), '/words'], [unit ? `${t('unit')} ${unit.n}` : `${t('book')} ${id.slice(1)}`]]} />
+        <h1 className="display page-title">{unit ? `${unit.n}. ${tx(unit.title)}` : t('allUnits')}</h1>
+        <WordModes key={id} list={list} scoreKey={unit ? `unit:${id}` : undefined} />
+      </Shell>
+    );
+  const n = (u: string) => words.filter((w) => w.unit.startsWith(u)).length;
+  const row = (u: UnitMeta) => {
+    const k = n(u.id);
+    return { text: k ? count(k, lang, N_WORDS) : t('soon'), to: k ? () => go(`/words/${u.id}`) : undefined };
+  };
   return (
     <Shell>
       <Crumbs items={[[t('home'), '/'], [t('words')]]} />
       <h1 className="display page-title">{t('words')}</h1>
-      <div className="filters">
-        <select value={unit} onChange={(e) => (setUnit(e.target.value), sessionStorage.setItem('wunit', e.target.value))}>
-          <option value="all">{t('all')}</option>
-          {[...new Set(units.map((u) => u.book))].map((b) => (
-            <option key={'b' + b} value={'b' + b}>
-              {t('book')} {b}
-            </option>
-          ))}
-          {units.map((u) => (
-            <option key={u.id} value={u.id}>
-              {t('book')} {u.book} · {t('unit')} {u.n}
-            </option>
-          ))}
-        </select>
-      </div>
-      <WordModes list={list} scoreKey={units.some((u) => u.id === unit) ? `unit:${unit}` : undefined} />
+      <UnitList
+        row={row}
+        all={(b) => (n(`b${b}u`) ? { title: t('allUnits'), text: `${count(n(`b${b}u`), lang, N_WORDS)} ${t('mixedUp')}`, to: () => go(`/words/b${b}`) } : null)}
+        search={{ q, onChange: setQ, placeholder: t('wSearch') }}
+        results={q.trim() ? <WordList list={words} q={q} /> : undefined}
+      />
     </Shell>
   );
 }
@@ -124,9 +131,10 @@ export function WordModes({ list, scoreKey, inLesson }: { list: WordEntry[]; sco
 }
 
 /** All the words as a list, with search by Arabic (vowel marks don't matter) or by meaning. */
-function WordList({ list }: { list: WordEntry[] }) {
+function WordList({ list, q: given }: { list: WordEntry[]; q?: string }) {
   const { t, lang } = useI18n();
-  const [q, setQ] = useState('');
+  const [own, setQ] = useState('');
+  const q = given ?? own;
   const [more, setMore] = useState(1);
   const found = useMemo(() => {
     const qa = cleanAnswer(q);
@@ -137,12 +145,12 @@ function WordList({ list }: { list: WordEntry[] }) {
   const shown = found.slice(0, 150 * more);
   return (
     <div className="wlist">
-      <label className="wlist-search">
+      {given === undefined && <label className="wlist-search">
         <Icon name="search" />
         <input type="search" value={q} onChange={(e) => (setQ(e.target.value), setMore(1))} placeholder={t('wSearch')} dir="auto" aria-label={t('wSearch')} />
-      </label>
+      </label>}
       <p className="muted small">
-        {found.length} {t('wCount')}
+        {count(found.length, lang, N_WORDS)}
       </p>
       <ul className="wlist-rows">
         {shown.map((w, i) => (

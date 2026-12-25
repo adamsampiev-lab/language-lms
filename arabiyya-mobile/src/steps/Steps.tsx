@@ -764,8 +764,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
     if (kind === 'listen' && ctx && ctx.dlgStep >= 0) return toStep(ctx.dlgStep);
     if (kind === 'words') {
       if (ctx && ctx.vocabStep >= 0) return toStep(ctx.vocabStep);
-      sessionStorage.setItem('wunit', unit);
-      return go('/words');
+      return go('/words/' + unit);
     }
     if (kind === 'write') return setWriting(i);
     toggle(i);

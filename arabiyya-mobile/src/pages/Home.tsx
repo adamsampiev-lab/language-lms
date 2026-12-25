@@ -107,7 +107,7 @@ export function Home() {
         <span className="accent flip">
           <Icon name="arrow" />
         </span>
-        <LevelChips books={idx.books.filter((b) => !b.custom).map((b) => b.n)} label={t('book')} onPick={(n) => (sessionStorage.setItem('wunit', 'b' + n), go('/words'))} />
+        <LevelChips books={idx.books.filter((b) => !b.custom).map((b) => b.n)} label={t('book')} onPick={(n) => (sessionStorage.setItem('gbook', String(n)), go('/words'))} />
       </Panel>
       <Panel className="feature" onClick={() => go('/grammar')}>
         <span className="feature-icon">

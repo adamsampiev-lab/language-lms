@@ -11,8 +11,9 @@ import { play } from '../audio';
 import { stripMarks, cleanAnswer, fullVowels, fullVowelsParts } from '../script';
 import { Icon } from '../components/ui';
 import { Crumbs, PillToggle, Shell } from '../components/shell';
-import { formKey, loadForms } from '../content';
-import type { Lang } from '../types';
+import { formKey, loadForms, loadIndex, loadWords, useLoad } from '../content';
+import { count, N_NOUNS, N_VERBS, N_WORDS, UnitList } from '../components/UnitList';
+import type { Lang, UnitMeta } from '../types';
 
 type Seg = [string, string];
 type Cell = Seg[];
@@ -78,39 +79,82 @@ export function Forms({ id }: { id?: string }) {
   useEffect(() => void loadForms().then((x) => setItems(x as unknown as FormItem[])), []);
   if (!items) return <Shell>{null}</Shell>;
   const item = id ? items.find((x) => x.id === id) : undefined;
-  return item ? <FormView item={item} items={items} /> : <FormList items={items} />;
+  if (item) return <FormView item={item} items={items} />;
+  return id && /^b\d(u\d+)?$/.test(id) ? <FormUnit key={id} id={id} items={items} /> : <FormUnits items={items} />;
 }
 
-function FormList({ items }: { items: FormItem[] }) {
+/** #/forms: the units of a level with the number of words that have tables. */
+function FormUnits({ items }: { items: FormItem[] }) {
   const { t, lang } = useI18n();
-  const [pos, setPos] = useState<'all' | 'verb' | 'noun'>(() => (sessionStorage.getItem('fpos') as 'all') || 'all');
+  const words = useLoad(loadWords, []);
   const [q, setQ] = useState('');
-  const list = items.filter((x) => (pos === 'all' || x.pos === pos) && (!q || cleanAnswer(x.ar).includes(cleanAnswer(q)) || (x[lang === 'ar' ? 'en' : lang] || '').toLowerCase().includes(q.toLowerCase())));
+  const say2 = (l: FormItem[]) => {
+    const v = l.filter((x) => x.pos === 'verb').length;
+    return [v && count(v, lang, N_VERBS), l.length - v && count(l.length - v, lang, N_NOUNS)].filter(Boolean).join(', ');
+  };
+  const row = (u: UnitMeta) => {
+    const l = items.filter((x) => x.unit === u.id);
+    return { text: l.length ? <>{count(l.length, lang, N_WORDS)} <span className="ul-more">· {say2(l)}</span></> : t('soon'), to: l.length ? () => go('/forms/' + u.id) : undefined };
+  };
+  const found = items.filter((x) => (cleanAnswer(q) && cleanAnswer(x.ar).includes(cleanAnswer(q))) || (x[lang === 'ar' ? 'en' : lang] || '').toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <Shell>
       <Crumbs items={[[t('home'), '/'], [t('forms')]]} />
       <h1 className="display page-title">{t('forms')}</h1>
       <p className="muted fm-intro">{t('formsCardText')}</p>
-      <div className="filters">
-        <PillToggle<'all' | 'verb' | 'noun'> options={[['all', tx(L.all, lang)], ['verb', tx(L.verbs, lang)], ['noun', tx(L.nouns, lang)]]} value={pos} onChange={(v) => (setPos(v as 'all'), sessionStorage.setItem('fpos', v))} />
-      </div>
-      <input className="fm-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx(L.search, lang)} />
-      <div className="fm-list">
-        {list.map((x) => (
-          <button key={x.id} className="panel tap fm-row" onClick={() => go('/forms/' + x.id)}>
-            <span className="fm-row-ar" dir="rtl">{fullVowels(x.ar)}</span>
-            <span className="fm-row-t">
-              <b>{lang === 'ar' ? x.en : x[lang]}</b>
-              <span className="muted">
-                {tx(x.pos === 'verb' ? L.verb : L.noun, lang)} · {tx(L.root, lang)} <bdi dir="rtl">{x.root}</bdi> · {tx(L.unit, lang)} {Number(x.unit.slice(3))}
-              </span>
-            </span>
-            <span className="accent flip"><Icon name="arrow" /></span>
-          </button>
-        ))}
-        {!list.length && <p className="muted">{tx(L.empty, lang)}</p>}
-      </div>
+      <UnitList
+        row={row}
+        all={(b) => {
+          const l = items.filter((x) => x.unit.startsWith(`b${b}u`));
+          const all = (words ?? []).filter((x) => x.unit.startsWith(`b${b}u`)).length;
+          return l.length ? { title: t('allUnits'), text: `${count(l.length, lang, N_WORDS)} ${t('withTables').replace('{n}', String(all))}`, to: () => go('/forms/b' + b) } : null;
+        }}
+        search={{ q, onChange: setQ, placeholder: tx(L.search, lang) }}
+        results={q.trim() ? <FormRows list={found} /> : undefined}
+      />
     </Shell>
+  );
+}
+
+/** #/forms/b1u07: the words of one unit; #/forms/b1: the whole level. */
+function FormUnit({ id, items }: { id: string; items: FormItem[] }) {
+  const { t, tx: tl, lang } = useI18n();
+  const idx = useLoad(loadIndex, []);
+  const [pos, setPos] = useState<'all' | 'verb' | 'noun'>('all');
+  if (!idx) return <Shell>{null}</Shell>;
+  const unit = idx.units.find((u) => u.id === id);
+  const list = items.filter((x) => (unit ? x.unit === id : x.unit.startsWith(id + 'u')) && (pos === 'all' || x.pos === pos));
+  return (
+    <Shell>
+      <Crumbs items={[[t('home'), '/'], [t('forms'), '/forms'], [unit ? `${t('unit')} ${unit.n}` : `${t('book')} ${id.slice(1)}`]]} />
+      <h1 className="display page-title">{unit ? `${unit.n}. ${tl(unit.title)}` : t('allUnits')}</h1>
+      <div className="filters">
+        <PillToggle<'all' | 'verb' | 'noun'> options={[['all', tx(L.all, lang)], ['verb', tx(L.verbs, lang)], ['noun', tx(L.nouns, lang)]]} value={pos} onChange={(v) => setPos(v)} />
+      </div>
+      <FormRows list={list} noUnit={!!unit} />
+    </Shell>
+  );
+}
+
+function FormRows({ list, noUnit }: { list: FormItem[]; noUnit?: boolean }) {
+  const { lang } = useI18n();
+  return (
+    <div className="fm-list">
+      {list.map((x) => (
+        <button key={x.id} className="panel tap fm-row" onClick={() => go('/forms/' + x.id)}>
+          <span className="fm-row-ar" dir="rtl">{fullVowels(x.ar)}</span>
+          <span className="fm-row-t">
+            <b>{lang === 'ar' ? x.en : x[lang]}</b>
+            <span className="muted">
+              {tx(x.pos === 'verb' ? L.verb : L.noun, lang)} · {tx(L.root, lang)} <bdi dir="rtl">{x.root}</bdi>
+              {!noUnit && ` · ${tx(L.unit, lang)} ${Number(x.unit.slice(3))}`}
+            </span>
+          </span>
+          <span className="accent flip"><Icon name="arrow" /></span>
+        </button>
+      ))}
+      {!list.length && <p className="muted">{tx(L.empty, lang)}</p>}
+    </div>
   );
 }
 
@@ -118,7 +162,7 @@ function FormView({ item, items }: { item: FormItem; items: FormItem[] }) {
   const { t } = useI18n();
   return (
     <Shell>
-      <Crumbs items={[[t('home'), '/'], [t('forms'), '/forms'], [item.ar]]} />
+      <Crumbs items={[[t('home'), '/'], [t('forms'), '/forms'], [`${t('unit')} ${Number(item.unit.slice(3))}`, `/forms/${item.unit}`], [item.ar]]} />
       <FormBody item={item} items={items} onOpen={(id) => go('/forms/' + id)} />
     </Shell>
   );
