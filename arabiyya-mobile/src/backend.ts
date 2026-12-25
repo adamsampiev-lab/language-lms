@@ -390,8 +390,13 @@ function onActs(d: LiveDoc) {
     } catch {
       continue;
     }
-    recent.set(x.k, { v, at: Date.now() });
-    actSubs.get(x.k)?.forEach((f) => f(v));
+    const subs = actSubs.get(x.k);
+    if (subs?.size) {
+      // already shown: replaying it when both come back to the page would, for example, reopen a
+      // rule window on one screen only
+      recent.delete(x.k);
+      subs.forEach((f) => f(v));
+    } else recent.set(x.k, { v, at: Date.now() });
   }
 }
 /** Listens for the others' actions on key k. replay: also take one that came in the last 3 s
