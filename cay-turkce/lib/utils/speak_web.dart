@@ -32,3 +32,10 @@ bool speakWord(String text, String lang) {
     return false;
   }
 }
+
+/// Stops a word that is being said.
+void stopSpeaking() {
+  try {
+    _synth?.cancel();
+  } catch (_) {}
+}

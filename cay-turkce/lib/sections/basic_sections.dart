@@ -17,7 +17,9 @@ import '../l10n/app_localizations.dart';
 import '../models/content.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../utils/grammar_points.dart';
 import '../utils/localized.dart';
+import '../utils/speak.dart';
 import '../widgets/live_sync.dart';
 
 TextStyle _targetStyle(BuildContext c) => const TextStyle(fontSize: 17, fontWeight: FontWeight.w600);
@@ -116,7 +118,7 @@ class GrammarSection extends StatelessWidget {
     final target = cfg.targetLanguageCode;
     final c = context.c;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      for (final p in section.list('points')) ...[
+      for (final p in grammarPoints(section.data, target)) ...[
         Text(tx(p['heading'], lang), style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
         Text(tx(p['explanation'], lang), style: const TextStyle(height: 1.5)),
@@ -273,6 +275,12 @@ Widget smartImage(String url, {BoxFit fit = BoxFit.contain, double? height}) {
   return Image.network(url, fit: fit, height: height);
 }
 
+/// The player that sounds now. Only one does: starting another stops it.
+_LivePlayer? _sounding;
+
+/// Stops the recording that is playing, if any.
+void stopRecording() => _sounding?._stop();
+
 /// Plays one recording. During a live lesson play, pause and seek are
 /// repeated on the other screens; the tutor's own player runs silently
 /// (unless they turned the sound on), so both stay at the same place.
@@ -286,6 +294,10 @@ mixin _LivePlayer<T extends StatefulWidget> on LiveSync<T> {
 
   String get url;
   String get playerId;
+
+  /// Whether a recording stopped by another one goes on from the same place
+  /// next time (long tracks) or starts again (single words and lines).
+  bool get resumes => false;
 
   bool get playing => (_player?.playing ?? false) && _player?.processingState != ProcessingState.completed;
 
@@ -317,8 +329,13 @@ mixin _LivePlayer<T extends StatefulWidget> on LiveSync<T> {
   }
 
   Future<void> _play(int fromMs, {bool remote = false}) async {
+    if (_sounding != this) stopRecording();
+    stopSpeaking();
+    _sounding = this;
     final p = await _ensure();
     await p.seek(Duration(milliseconds: fromMs));
+    // Another recording was started while this one was loading.
+    if (_sounding != this) return;
     _needsTap = false;
     // play() only completes when the recording ends.
     unawaited(p.play().catchError((_) {}));
@@ -331,7 +348,15 @@ mixin _LivePlayer<T extends StatefulWidget> on LiveSync<T> {
     }
   }
 
+  void _stop() {
+    _sounding = null;
+    _needsTap = false;
+    final ended = _player?.processingState == ProcessingState.completed;
+    _pause(resumes && !ended ? _positionMs : 0);
+  }
+
   Future<void> _pause(int atMs) async {
+    if (_sounding == this) _sounding = null;
     final p = _player;
     if (p == null) return;
     await p.pause();
@@ -361,6 +386,7 @@ mixin _LivePlayer<T extends StatefulWidget> on LiveSync<T> {
 
   @override
   void dispose() {
+    if (_sounding == this) _sounding = null;
     live.removeListener(_applyVolume);
     _sub?.cancel();
     _player?.dispose();
@@ -415,6 +441,8 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> with LiveSync<AudioPl
   String get url => widget.url;
   @override
   String get playerId => widget.url.hashCodeStable;
+  @override
+  bool get resumes => true;
 
   /// Where the thumb is while someone drags it.
   double? _drag;

@@ -273,10 +273,7 @@
           },
           "table": [
             [
-              "noun"
-            ],
-            [
-              "pronoun",
+              "noun / pronoun",
               "+ gibi",
               "meaning"
             ],
@@ -298,10 +295,7 @@
             [
               "o",
               "onun gibi",
-              "like him"
-            ],
-            [
-              "her"
+              "like him / her"
             ]
           ],
           "examples": [
@@ -848,5 +842,5 @@
       "starter": true
     }
   ],
-  "starterRevision": 10
+  "starterRevision": 11
 }

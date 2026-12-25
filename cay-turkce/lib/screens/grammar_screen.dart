@@ -18,6 +18,7 @@ import '../models/content.dart';
 import '../sections/basic_sections.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../utils/grammar_points.dart';
 import '../utils/localized.dart';
 import '../widgets/access_gate.dart';
 import '../widgets/app_shell.dart';
@@ -73,9 +74,9 @@ class GrammarIndex {
       final secs = lesson.sections;
       for (var s = 0; s < secs.length; s++) {
         if (secs[s].type != 'grammar') continue;
-        final points = secs[s].list('points');
+        final points = grammarPoints(secs[s].data, cfg.targetLanguageCode);
         for (var p = 0; p < points.length; p++) {
-          final point = Map<String, dynamic>.from(points[p] as Map);
+          final point = points[p];
           if (tx(point['heading'], 'en').trim().isEmpty) continue;
           out.add(GrammarTopic(lesson, s, p, point, order[lesson.level] ?? 99, secs[s].title));
         }

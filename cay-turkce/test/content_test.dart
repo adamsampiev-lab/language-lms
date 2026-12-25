@@ -4,7 +4,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:cay_turkce/screens/tutor/section_editors.dart' show formSectionTypes, splitPairLine, parsePracticeLine;
+import 'package:cay_turkce/screens/tutor/section_editors.dart' show formSectionTypes, parsePracticeLine;
+import 'package:cay_turkce/utils/pair_line.dart';
 import 'package:cay_turkce/sections/section_labels.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -494,6 +494,12 @@ abstract class AppLocalizations {
   /// **'This audio can\'t be played.'**
   String get audioError;
 
+  /// No description provided for @partBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'This part can\'t be shown. Your tutor can correct it in the lesson editor.'**
+  String get partBroken;
+
   /// No description provided for @watchVideo.
   ///
   /// In en, this message translates to:

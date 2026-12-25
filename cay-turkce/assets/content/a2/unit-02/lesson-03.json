@@ -13,7 +13,7 @@
     "telling what happened (past tense)"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 10,
+  "starterRevision": 11,
   "sections": [
     {
       "type": "warmup",
@@ -271,10 +271,7 @@
           "table": [
             [
               "from",
-              "until"
-            ],
-            [
-              "as far as",
+              "until / as far as",
               "example"
             ],
             [

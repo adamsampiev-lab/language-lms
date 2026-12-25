@@ -228,6 +228,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get audioError => 'Bu ses dosyası çalınamıyor.';
 
   @override
+  String get partBroken =>
+      'Bu bölüm gösterilemiyor. Eğitmeniniz ders düzenleyicisinde düzeltebilir.';
+
+  @override
   String get watchVideo => 'Videoyu izle';
 
   @override

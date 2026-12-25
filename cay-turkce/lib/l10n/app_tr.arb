@@ -66,6 +66,7 @@
   "sayAloudThenReveal": "Cevabını yüksek sesle söyle, sonra örnek cevabı gör.",
   "audioMissing": "Ses dosyası henüz yüklenmedi.",
   "audioError": "Bu ses dosyası çalınamıyor.",
+  "partBroken": "Bu bölüm gösterilemiyor. Eğitmeniniz ders düzenleyicisinde düzeltebilir.",
   "watchVideo": "Videoyu izle",
   "handouts": "Ek dosyalar",
   "openHandout": "Aç",

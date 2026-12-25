@@ -19,7 +19,7 @@ import '../config/app_config.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
-import '../sections/basic_sections.dart' show AudioPlayerTile;
+import '../sections/basic_sections.dart' show AudioPlayerTile, stopRecording;
 import '../utils/answer_check.dart';
 import '../utils/localized.dart';
 import '../utils/speak.dart';
@@ -279,6 +279,7 @@ class _QuizItemState extends State<_QuizItem> with LiveSync<_QuizItem> {
             icon: const Icon(Icons.volume_up_outlined),
             label: Text(l.listenAgain),
             onPressed: () {
+              stopRecording();
               if (!speakWord(word, target)) {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.speechUnavailable)));
               }

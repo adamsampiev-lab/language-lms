@@ -14,6 +14,8 @@ import '../../config/app_config.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_theme.dart';
+import '../../utils/grammar_points.dart';
+import '../../utils/pair_line.dart';
 import '../../widgets/letter_text_field.dart';
 import '../../widgets/common.dart';
 import 'editor_fields.dart';
@@ -161,8 +163,9 @@ class SectionEditor extends StatelessWidget {
           _wordRows(context, section.putIfAbsent('glossary', () => <dynamic>[]) as List, target, targetName, l.addWord),
         ]);
       case 'grammar':
+        if (!grammarFormReady(section)) section['points'] = <dynamic>[...grammarPoints(section, target)];
         body.add(RowListEditor(
-          rows: section.putIfAbsent('points', () => <dynamic>[]) as List,
+          rows: section['points'] as List,
           addLabel: l.addPoint,
           onChanged: onChanged,
           newRow: () => <String, dynamic>{'heading': <String, dynamic>{}, 'explanation': <String, dynamic>{}, 'examples': <dynamic>[]},
@@ -305,17 +308,6 @@ class _PasteableRowsState extends State<_PasteableRows> {
       ),
     ]);
   }
-}
-
-/// Splits "left = right" (or "left, tab, right", or "left – right") into two parts.
-(String, String)? splitPairLine(String line) {
-  final t = line.trim();
-  if (t.isEmpty) return null;
-  for (final sep in ['=', '\t', ' – ', ' — ', ' - ']) {
-    final i = t.indexOf(sep);
-    if (i > 0) return (t.substring(0, i).trim(), t.substring(i + sep.length).trim());
-  }
-  return (t, '');
 }
 
 /// A list of `[left, right]` pairs edited as "left = right" lines

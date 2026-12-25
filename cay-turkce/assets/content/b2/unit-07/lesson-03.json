@@ -13,7 +13,7 @@
     "success habits"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 10,
+  "starterRevision": 11,
   "sections": [
     {
       "type": "warmup",
@@ -297,33 +297,27 @@
             ],
             [
               "ben",
-              "yapacağım yerde",
-              "yapacağıma"
+              "yapacağım yerde / yapacağıma"
             ],
             [
               "sen",
-              "yapacağın yerde",
-              "yapacağına"
+              "yapacağın yerde / yapacağına"
             ],
             [
               "o",
-              "yapacağı yerde",
-              "yapacağına"
+              "yapacağı yerde / yapacağına"
             ],
             [
               "biz",
-              "yapacağımız yerde",
-              "yapacağımıza"
+              "yapacağımız yerde / yapacağımıza"
             ],
             [
               "siz",
-              "yapacağınız yerde",
-              "yapacağınıza"
+              "yapacağınız yerde / yapacağınıza"
             ],
             [
               "onlar",
-              "yapacakları yerde",
-              "yapacaklarına"
+              "yapacakları yerde / yapacaklarına"
             ]
           ],
           "examples": [

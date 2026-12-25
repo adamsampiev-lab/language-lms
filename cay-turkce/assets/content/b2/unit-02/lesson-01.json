@@ -289,47 +289,23 @@
             ],
             [
               "ben",
-              "istediğim zaman"
-            ],
-            [
-              "istediğimde",
-              "geldiğim zaman"
-            ],
-            [
-              "geldiğimde"
+              "istediğim zaman / istediğimde",
+              "geldiğim zaman / geldiğimde"
             ],
             [
               "sen",
-              "istediğin zaman"
-            ],
-            [
-              "istediğinde",
-              "geldiğin zaman"
-            ],
-            [
-              "geldiğinde"
+              "istediğin zaman / istediğinde",
+              "geldiğin zaman / geldiğinde"
             ],
             [
               "o",
-              "istediği zaman"
-            ],
-            [
-              "istediğinde",
-              "geldiği zaman"
-            ],
-            [
-              "geldiğinde"
+              "istediği zaman / istediğinde",
+              "geldiği zaman / geldiğinde"
             ],
             [
               "biz",
-              "istediğimiz zaman"
-            ],
-            [
-              "istediğimizde",
-              "geldiğimiz zaman"
-            ],
-            [
-              "geldiğimizde"
+              "istediğimiz zaman / istediğimizde",
+              "geldiğimiz zaman / geldiğimizde"
             ]
           ],
           "examples": [
@@ -774,5 +750,5 @@
       "starter": true
     }
   ],
-  "starterRevision": 10
+  "starterRevision": 11
 }

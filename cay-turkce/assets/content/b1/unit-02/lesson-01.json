@@ -12,7 +12,7 @@
     "interview questions"
   ],
   "estimatedMinutes": 50,
-  "starterRevision": 10,
+  "starterRevision": 11,
   "sections": [
     {
       "type": "warmup",
@@ -281,8 +281,7 @@
             [
               "gör-",
               "görüş-",
-              "to meet",
-              "talk"
+              "to meet / talk"
             ],
             [
               "tanı-",
@@ -297,8 +296,7 @@
             [
               "anla-",
               "anlaş-",
-              "to agree",
-              "get on"
+              "to agree / get on"
             ],
             [
               "yaz-",

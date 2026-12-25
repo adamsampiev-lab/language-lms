@@ -22,9 +22,11 @@ import 'data/voice.dart';
 import 'firebase_options.dart';
 import 'state/app_state.dart';
 import 'widgets/board.dart';
+import 'widgets/broken_part.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  ErrorWidget.builder = (details) => BrokenPart(error: details.exception);
 
   // Config and saved preferences load together; Firebase starts as soon as
   // the config says so.

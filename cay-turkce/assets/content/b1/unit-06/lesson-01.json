@@ -324,8 +324,7 @@
             [
               "yap-",
               "yapıl-",
-              "to be done",
-              "made"
+              "to be done / made"
             ]
           ],
           "examples": [
@@ -766,5 +765,5 @@
       "starter": true
     }
   ],
-  "starterRevision": 10
+  "starterRevision": 11
 }

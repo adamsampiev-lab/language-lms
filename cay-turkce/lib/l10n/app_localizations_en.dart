@@ -229,6 +229,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audioError => 'This audio can\'t be played.';
 
   @override
+  String get partBroken =>
+      'This part can\'t be shown. Your tutor can correct it in the lesson editor.';
+
+  @override
   String get watchVideo => 'Watch video';
 
   @override

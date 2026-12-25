@@ -237,28 +237,23 @@
             ],
             [
               "ben",
-              "gideceğim için",
-              "gideceğimden"
+              "gideceğim için / gideceğimden"
             ],
             [
               "o",
-              "yağacağı için",
-              "yağacağından"
+              "yağacağı için / yağacağından"
             ],
             [
               "biz",
-              "gideceğimiz için",
-              "gideceğimizden"
+              "gideceğimiz için / gideceğimizden"
             ],
             [
               "siz",
-              "içeceğiniz için",
-              "içeceğinizden"
+              "içeceğiniz için / içeceğinizden"
             ],
             [
               "onlar",
-              "gelecekleri için",
-              "geleceklerinden"
+              "gelecekleri için / geleceklerinden"
             ]
           ],
           "examples": [
@@ -670,5 +665,5 @@
       "starter": true
     }
   ],
-  "starterRevision": 10
+  "starterRevision": 11
 }

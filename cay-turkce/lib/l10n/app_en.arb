@@ -118,6 +118,7 @@
   "sayAloudThenReveal": "Say your answer aloud, then tap to see a model answer.",
   "audioMissing": "Audio not uploaded yet.",
   "audioError": "This audio can't be played.",
+  "partBroken": "This part can't be shown. Your tutor can correct it in the lesson editor.",
   "watchVideo": "Watch video",
   "handouts": "Handouts",
   "openHandout": "Open",
