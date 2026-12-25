@@ -194,8 +194,10 @@ a { color: inherit; }
 .unit-title { display: block; font-size: 2.1rem !important; font-weight: 700; line-height: 1.6; margin-top: 4px; }
 .lesson-card { display: flex; gap: 16px; align-items: flex-start; }
 .lesson-card.is-done { background: var(--surface2); }
-.lesson-num { font-family: var(--display); color: var(--accent-ink); font-size: 24px; font-weight: 700; width: 28px; text-align: center; flex: none; padding-top: 2px; }
-.lesson-num .icon { width: 24px; height: 24px; }
+.lesson-num { font-family: var(--display); color: var(--accent-ink); font-size: 20px; font-weight: 700; width: 40px; height: 40px; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 12px; flex: none; line-height: 1; }
+.lesson-num.cur { border: 2.5px solid var(--accent); }
+.lesson-card .lesson-num.ok { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.lesson-num .icon { width: 20px; height: 20px; }
 .lesson-main { flex: 1; display: flex; flex-direction: column; }
 .lesson-title { font-family: var(--display); font-weight: 700; font-size: 19px; }
 
@@ -203,11 +205,12 @@ a { color: inherit; }
 .lesson-strip { display: flex; gap: 8px; overflow-x: auto; margin: 18px -16px 14px; padding: 0 16px 4px; scrollbar-width: none; scroll-margin-top: 80px; }
 .lesson-strip::-webkit-scrollbar { display: none; }
 .sc { flex: none; display: flex; align-items: center; gap: 10px; border: 1px solid transparent; background: transparent; border-radius: 10px; padding: 8px 10px; color: var(--muted); font-weight: 500; white-space: nowrap; }
-.sc.on { background: var(--surface); border-color: var(--line); color: var(--ink); font-weight: 700; }
+.sc.on { background: var(--surface); border-color: var(--accent); color: var(--ink); font-weight: 700; }
 .sc-n { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--muted); }
 .sc-n .icon { width: 13px; height: 13px; }
-.sc-n.cur { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.sc-n.ok { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+/* numbered boxes (owner 2026-12-25): the number always stays; here = outlined, done = filled */
+.sc-n.cur { border: 2px solid var(--accent); color: var(--accent-ink); }
+.sc-n.ok { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .step-panel { padding: 18px; }
 .step-title { display: block; font-size: 1.35rem !important; font-weight: 700; margin-top: 6px; line-height: 1.7; }
 .step-body { margin-top: 16px; }
@@ -655,6 +658,8 @@ img { -webkit-user-drag: none; }
 .sc-n { border-radius: 7px; }
 .num { border-radius: 8px; }
 .g-n { border-radius: 10px; }
+.g-n { background: transparent; color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.g-n.ok { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 .board-fab { border-radius: 18px; }
 .board-save, .board-toast { border-radius: 12px; }
 .board-group { border-radius: 14px; }
@@ -1151,7 +1156,7 @@ body.no-scroll { overflow: hidden; }
 .stp { flex: none; width: 32px; position: relative; display: flex; justify-content: center; }
 .stp-dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; transition: background .3s, box-shadow .3s; }
 .stp-dot svg { width: 16px; height: 16px; }
-.stp.done .stp-dot { background: var(--gold); color: #fff; }
+.stp.done .stp-dot { background: var(--accent); color: var(--on-accent); }
 .stp.cur .stp-dot { background: var(--surface, #fff); color: #9A6E12; box-shadow: 0 0 0 2.5px var(--gold), 0 0 0 7px rgba(212, 164, 55, .18); animation: stp-pulse 1.8s ease-in-out infinite; }
 .stp.todo .stp-dot { background: var(--surface, #fff); color: #A59C8A; box-shadow: inset 0 0 0 1.5px #CFC6B5; }
 .stp.wait .stp-dot { background: var(--surface, #fff); color: #9A6E12; box-shadow: 0 0 0 2.5px var(--gold); }
@@ -1305,7 +1310,7 @@ body.no-scroll { overflow: hidden; }
 .sheet.adopt .row-btns .btn { flex: 1 1 140px; }
 
 /* lesson steps: viewed but not done yet (exercise not solved, dialogue not heard, homework not finished) */
-.sc-n.seen { background: transparent; border: 2px dashed var(--accent); color: var(--accent); }
+.sc-n.seen { background: transparent; border: 1.5px dashed var(--accent); color: var(--accent-ink); }
 .finish.left-todo { text-align: start; }
 .finish.left-todo h2 { margin: 0 0 6px; }
 .todo-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }

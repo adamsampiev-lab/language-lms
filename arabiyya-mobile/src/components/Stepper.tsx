@@ -1,5 +1,5 @@
 // Step scale (owner 2026-12-23): where the person is in a process and what comes next.
-// Done = gold circle with a tick and a solid gold line; current = gold ring that pulses;
+// Done = circle filled with gold (the number stays) and a solid gold line; current = gold ring that pulses;
 // ahead = grey circle, dashed line; wait = a clock (e.g. the admin has to approve).
 import { Fragment } from 'react';
 import { useA } from '../acc-strings';
@@ -16,11 +16,7 @@ export function Stepper({ names, cur, wait = -1, hint }: { names: string[]; cur:
             <Fragment key={i}>
               <div className={`stp ${st}`} role="listitem" aria-current={st === 'cur' ? 'step' : undefined}>
                 <span className="stp-dot">
-                  {st === 'done' ? (
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3.5 8.4l3 3 6-6.2" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  ) : st === 'wait' ? (
+                  {st === 'wait' ? (
                     <svg viewBox="0 0 16 16" aria-hidden="true">
                       <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.8" />
                       <path d="M8 4.8V8l2.2 1.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

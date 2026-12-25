@@ -211,10 +211,10 @@ function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: 
         {steps.map((s, i) => {
           const on = i === step;
           const st = states[i];
-          const ok = !on && st === 'done';
+          const ok = st === 'done';
           return (
             <button key={i} className={`sc ${on ? 'on' : ''}`} onClick={() => to(i)} title={st === 'seen' ? t('stepSeen') : st === 'done' ? t('stepDone') : undefined}>
-              <span className={`sc-n ${on ? 'cur' : ok ? 'ok' : st === 'seen' ? 'seen' : ''}`}>{ok ? <Icon name="check" /> : i + 1}</span>
+              <span className={`sc-n ${on ? 'cur' : ''} ${ok ? 'ok' : !on && st === 'seen' ? 'seen' : ''}`}>{i + 1}</span>
               <span className="sc-l">{STEP[s.t]?.[lang] ?? s.t}</span>
             </button>
           );

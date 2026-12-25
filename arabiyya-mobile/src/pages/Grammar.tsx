@@ -55,7 +55,7 @@ export function Grammar() {
           const generic = l && (!l.title.ru || l.title.ru === 'Грамматика');
           return (
             <button key={u.id} className={`grow-row ${ready || pages ? '' : 'dim'}`} disabled={!ready && !pages} onClick={open}>
-              <span className="g-n">{u.n}</span>
+              <span className={`g-n ${prog.done[`${u.id}/${l?.n}`] ? 'ok' : ''}`} title={prog.done[`${u.id}/${l?.n}`] ? t('doneShort') : undefined}>{u.n}</span>
               <span className="g-main">
                 <span className="g-unit">
                   {t('unit')} {u.n} · <Ar>{u.title.ar ?? ''}</Ar>
@@ -64,7 +64,7 @@ export function Grammar() {
                 <span className="g-topic">{l && !generic ? <Mixed text={tx(l.title).replace(/^Грамматика: |^Grammar: /, '')} /> : ready || pages ? t('grammar') : t('soon')}</span>
               </span>
               <span className="g-go">
-                {prog.done[`${u.id}/${l?.n}`] ? <Icon name="check" /> : ready ? <Icon name="arrow" /> : pages ? <Icon name="page" /> : null}
+                {ready ? <Icon name="arrow" /> : pages ? <Icon name="page" /> : null}
               </span>
             </button>
           );

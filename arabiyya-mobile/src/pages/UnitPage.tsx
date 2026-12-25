@@ -31,7 +31,8 @@ export function UnitPage({ id }: { id: string }) {
         <>
           <h2 className="h2">{t('lessons')}</h2>
           <div className="cards-col">
-            {u.lessons.map((l) => {
+            {u.lessons.map((l, _, all) => {
+              const next = all.find((x) => x.steps > 0 && !prog.done[`${u.id}/${x.n}`] && !locks?.[x.n]); // where to go on
               const done = prog.done[`${u.id}/${l.n}`];
               const interactive = l.steps > 0;
               const lock = locks?.[l.n];
@@ -41,7 +42,7 @@ export function UnitPage({ id }: { id: string }) {
                   className={`lesson-card ${done ? 'is-done' : ''} ${lock ? 'is-locked' : ''}`}
                   onClick={() => interactive && go(`/lesson/${u.id}/${l.n}`)}
                 >
-                  <span className="lesson-num">{done ? <Icon name="check" /> : lock ? <Icon name="lock" /> : l.n}</span>
+                  <span className={`lesson-num ${done ? 'ok' : l === next ? 'cur' : ''}`} title={done ? t('doneShort') : undefined}>{!done && lock ? <Icon name="lock" /> : l.n}</span>
                   <span className="lesson-main">
                     <span className="lesson-title">{tx(l.title) || KIND[l.kind][lang]}</span>
                     <span className="tags">
