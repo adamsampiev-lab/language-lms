@@ -50,7 +50,7 @@ function Routes() {
   }, [path, r]);
   if (r === 'course' || r === 'book') return <BookPage n={Number(a) || Number(sessionStorage.getItem('book')) || 1} />;
   if (r === 'unit' && a) return <UnitPage id={a} />;
-  if (r === 'lesson' && a) return <LessonPage unit={a} n={Number(b) || 1} step={stepParam(query.get('s'))} />;
+  if (r === 'lesson' && a) return <LessonPage unit={a} n={/^\d+$/.test(b ?? '') ? Number(b) : 1} step={stepParam(query.get('s'))} />;
   // book page scans are not part of the app (owner 2026-12-17: nothing may look like it comes from the book):
   // an old /pages/... address opens the lesson (or the unit) instead
   if (r === 'pages') return <Redirect to={a && Number(b) ? `/lesson/${a}/${Number(b)}` : a ? `/unit/${a}` : '/'} />;

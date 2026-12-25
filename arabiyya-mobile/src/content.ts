@@ -51,11 +51,15 @@ export const loadExtra = (book: number): Promise<BookExtra> => {
 };
 export const lessonMeta = (ls: Lesson[]): LessonMeta[] =>
   ls.map((l) => ({ n: l.n, kind: l.kind, title: l.title, steps: l.steps.length, mins: l.mins ?? null }));
+/** Lesson 0 (the alphabet) stays when the admin's saved correction of the unit is older than it. */
+const withAlphabet = (own: LessonMeta[], shipped: LessonMeta[]) => [...shipped.filter((x) => x.n === 0 && !own.some((l) => l.n === 0)), ...own];
+/** Lessons that count in progress: lesson 0 (the alphabet) is optional. */
+export const counted = <T extends { n: number }>(ls: T[]) => ls.filter((l) => l.n > 0);
 async function withExtras(ix: ContentIndex): Promise<ContentIndex> {
   const units: UnitMeta[] = [];
   for (const b of ix.books) {
     const x = await loadExtra(b.n);
-    const own = ix.units.filter((u) => u.book === b.n).map((u) => (x.meta[u.id] ? { ...u, lessons: x.meta[u.id] } : u));
+    const own = ix.units.filter((u) => u.book === b.n).map((u) => (x.meta[u.id] ? { ...u, lessons: withAlphabet(x.meta[u.id], u.lessons) } : u));
     const last = Math.max(0, ...own.map((u) => u.n));
     const added = x.units.map((u, i) => ({ id: u.id, book: b.n, n: last + i + 1, title: u.title, part: '', ready: true, lessons: lessonMeta(u.lessons) }));
     units.push(...own, ...added);
@@ -101,7 +105,7 @@ export function loadUnit(id: string): Promise<UnitContent> {
 }
 /** A unit corrected by the admin was saved without the explanations (or with old ones): take the shipped ones. */
 const withRules = (own: Lesson[], shipped: Lesson[]) =>
-  own.map((l) => ({ ...l, rule: l.kind === 'grammar' ? shipped.find((x) => x.n === l.n && x.kind === 'grammar')?.rule : undefined }));
+  [...shipped.filter((x) => x.n === 0 && !own.some((l) => l.n === 0)), ...own].map((l) => ({ ...l, rule: l.kind === 'grammar' ? shipped.find((x) => x.n === l.n && x.kind === 'grammar')?.rule : undefined }));
 /** The ready-made unit as shipped, without the admin's corrections. */
 export const loadBuiltIn = (id: string) =>
   fetch(`content/${id.slice(0, id.indexOf('u'))}/${id}.json`)

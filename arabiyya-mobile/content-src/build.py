@@ -27,7 +27,8 @@ for u in units():
         data = json.load(open(path, encoding="utf-8"))
         by_n = {l["n"]: l for l in data["lessons"]}
         metas = []
-        for l in u["lessons"] or data["lessons"]:
+        # lesson 0 (the alphabet) is not in the catalog
+        for l in [x for x in data["lessons"] if x["n"] == 0 and u["lessons"]] + (u["lessons"] or data["lessons"]):
             full = by_n.get(l["n"])
             src = full or l
             metas.append({"n": l["n"], "kind": src["kind"], "title": src["title"],

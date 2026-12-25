@@ -1496,3 +1496,39 @@ a.btn { text-decoration: none; }
 .btn.danger:not(.ghost, .text) { background: var(--bad); color: #fff; }
 .pay-t b > span { white-space: nowrap; }
 .lesson-videos { margin-top: 14px; }
+
+/* ---- The alphabet lesson (lesson 0) ---- */
+.abc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; align-items: start; }
+.abc-card { display: grid; gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface2); min-width: 0; }
+.abc-card h3, .abc-card p, .abc-h { margin: 0; }
+.abc-card h3, .abc-h { font-size: 18px; }
+.abc-card p { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.abc-card .ar, .abc-grid .ar, .abc-q.ar, .abc-opts .ar, .abc-ans .ar { font-size: calc(26px * var(--ars, 1)); line-height: 1.7; }
+.abc-head { display: flex; gap: 14px; align-items: center; }
+.abc-card .abc-l.ar { flex: none; width: 92px; height: 92px; display: grid; place-items: center; border-radius: 16px; background: var(--surface); color: var(--accent-ink); font-size: calc(52px * var(--ars, 1)); line-height: 1; padding-bottom: 12px; overflow: hidden; }
+[data-theme='dark'] .abc-card .abc-l.ar { color: var(--gold); }
+.abc-about { display: grid; gap: 4px; min-width: 0; }
+.abc-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.abc-forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; direction: rtl; }
+.abc-forms > div { display: grid; justify-items: center; padding: 4px 2px 8px; border-radius: 12px; background: var(--surface); }
+.abc-forms .ar { font-size: calc(32px * var(--ars, 1)); }
+.abc-forms small, .abc-ex small { font-size: 12px; color: var(--muted); text-align: center; }
+.abc-word { display: flex; gap: 12px; align-items: center; }
+.abc-word .pic { width: 104px; flex: none; border-radius: 12px; aspect-ratio: 4/3; object-fit: cover; }
+.abc-word > div { display: grid; justify-items: start; flex: 1; min-width: 0; font-size: 14px; }
+.abc-table { display: grid; gap: 16px; }
+.abc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.abc-grid button { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); min-height: 52px; padding: 0 0 6px; }
+.abc-grid button.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.abc-exs { display: flex; flex-wrap: wrap; gap: 8px; }
+.abc-ex { display: grid; justify-items: center; padding: 2px 14px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); min-width: 64px; }
+.abc-ex small { font-size: 13px; }
+.abc-ql { flex: 1; min-width: 0; font-weight: 600; }
+.abc-q.ar { display: block; font-size: calc(34px * var(--ars, 1)); text-align: center; }
+.abc-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 380px; margin: 0 auto; }
+.abc-opts[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.abc-opts[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.abc-opts .opt { padding-inline: 4px; min-width: 0; }
+.abc-read .qa-q .abc-q { flex: 1; }
+.abc-ans { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; }
+@media (min-width: 900px) { .abc-table { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }

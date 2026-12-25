@@ -187,6 +187,12 @@ const S = {
   page: { ar: 'صفحة', en: 'Page', ru: 'Стр.' },
   lessonsDone: { ar: 'دروس مكتملة', en: 'lessons done', ru: 'уроков пройдено' },
   showText: { ar: 'أظهر النص', en: 'Show the text', ru: 'Показать текст' },
+  canRead: { ar: 'أعرف القراءة', en: 'I can already read', ru: 'Я уже умею читать' },
+  abcTask: { ar: 'تدريب', en: 'Task', ru: 'Задание' },
+  formAlone: { ar: 'منفصل', en: 'alone', ru: 'отдельно' },
+  formStart: { ar: 'أوّل', en: 'start', ru: 'в начале' },
+  formMid: { ar: 'وسط', en: 'middle', ru: 'в середине' },
+  formEnd: { ar: 'آخر', en: 'end', ru: 'в конце' },
   hideText: { ar: 'إخفاء النص', en: 'Hide the text', ru: 'Скрыть текст' },
   test: { ar: 'اختبر نفسك', en: 'Test yourself', ru: 'Проверь себя' },
   navSettings: { ar: 'الإعدادات', en: 'Settings', ru: 'Настройки' },
@@ -235,6 +241,7 @@ export type Key = keyof typeof S;
 export const translate = (k: Key, lang: Lang) => S[k][lang];
 
 export const KIND: Record<string, Record<Lang, string>> = {
+  alphabet: { ar: 'الحُروف', en: 'Alphabet', ru: 'Алфавит' },
   dialogue: { ar: 'الحوار', en: 'Dialogue', ru: 'Диалог' },
   vocab: { ar: 'المفردات', en: 'Vocabulary', ru: 'Лексика' },
   grammar: { ar: 'التراكيب', en: 'Grammar', ru: 'Грамматика' },
@@ -253,6 +260,13 @@ export const STEP_SHORT: Record<string, Record<Lang, string>> = {
   files: { ar: 'ملفات', en: 'Files', ru: 'Файлы' },
 };
 export const STEP: Record<string, Record<Lang, string>> = {
+  abc: { ar: 'الحروف', en: 'Alphabet', ru: 'Алфавит' },
+  'abc-table': { ar: 'الجدول', en: 'Table', ru: 'Таблица' },
+  'abc-how': { ar: 'القواعد', en: 'Basics', ru: 'Основы' },
+  'abc-letters': { ar: 'الحروف', en: 'Letters', ru: 'Буквы' },
+  'abc-marks': { ar: 'الحركات', en: 'Vowels', ru: 'Гласные' },
+  'abc-read': { ar: 'اقرأ', en: 'Reading', ru: 'Чтение' },
+  'abc-check': { ar: 'اختبار', en: 'Check', ru: 'Проверка' },
   dialogues: { ar: 'الحوارات', en: 'Dialogues', ru: 'Диалоги' },
   files: { ar: 'مواد إضافية', en: 'Extra materials', ru: 'Доп. материалы' },
   video: { ar: 'فيديو', en: 'Video', ru: 'Видео' },

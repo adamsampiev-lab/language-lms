@@ -168,6 +168,7 @@ export function Icon({ name }: { name: string }) {
 }
 
 export const KIND_ICON: Record<string, string> = {
+  alphabet: 'abc',
   dialogue: 'chat',
   vocab: 'cards',
   grammar: 'grammar',

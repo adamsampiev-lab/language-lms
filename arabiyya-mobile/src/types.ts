@@ -63,9 +63,24 @@ export type Step =
   | (StepBase & { t: 'vblock'; vid: string })
   // a reading text, or extra material made by a tutor: Arabic text, translation, picture, link
   // (listen = a listening text: the words stay hidden until the student opens them)
+  // the alphabet lesson (lesson 0): letter cards, notes with examples, reading aloud, a quiz
+  | (StepBase & { t: 'abc'; part: AbcPart; letters?: AbcLetter[]; notes?: { h: L; p: L; x: { ar: string; rd: L }[] }[]; reads?: { ar: string; sy: string; rd: L; m?: L }[]; quiz?: AbcQuiz[] })
   | (StepBase & { t: 'text'; listen?: boolean; ar?: string; tr?: L; img?: Img; link?: string; linkLabel?: string });
 
+export type AbcPart = 'table' | 'how' | 'letters' | 'marks' | 'read' | 'check';
+export interface AbcLetter {
+  l: string;
+  say: string; // the letter's name, as it is recorded
+  name: L;
+  snd: L; // how it sounds
+  forms: string[]; // alone, at the start, in the middle, at the end
+  word: { ar: string; m: L; img: Img };
+}
+/** ql = the question in the interface language, q = the Arabic it is about; an option is Arabic or a reading. */
+export type AbcQuiz = { ql: L; q?: string; say?: string; opts: { ar?: string; l?: L }[]; a: number };
+
 export type LessonKind =
+  | 'alphabet'
   | 'dialogue'
   | 'vocab'
   | 'grammar'

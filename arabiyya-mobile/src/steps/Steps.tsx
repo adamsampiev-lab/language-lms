@@ -16,6 +16,7 @@ import { play, sourceFor, stopAudio, type AudioSource } from '../audio';
 import { stripMarks } from '../script';
 import { go, useRoute } from '../router';
 import { Files } from '../components/Files';
+import { Abc } from './Abc';
 import { VideoStep } from '../components/VideoBlock';
 import { useLessonVideos, useVideo, useWatched, WATCHED_OK } from '../video';
 import { WordModes } from '../pages/Words';
@@ -59,7 +60,7 @@ export function stepStates(
     const visited = opened ? solved.includes(`v${i}`) : i <= seen;
     if (legacy && s.t !== 'homework') return 'done';
     let ok: boolean;
-    if (EXERCISE.has(s.t)) ok = solved.includes(`s${src.indexOf(s)}`);
+    if (EXERCISE.has(s.t) || (s.t === 'abc' && s.quiz)) ok = solved.includes(`s${src.indexOf(s)}`);
     else if (s.t === 'dialogue') ok = heard(dlg++);
     else if (s.t === 'dialogues') ok = s.items.map(() => heard(dlg++)).every(Boolean);
     else if (s.t === 'homework') {
@@ -87,6 +88,14 @@ function shuffled<T>(xs: T[], seed: string): T[] {
   // never leave it identical to the original when there is a choice
   if (a.length > 1 && a.every((x, i) => x === xs[i])) a.push(a.shift()!);
   return a;
+}
+
+// ---------------- The alphabet lesson ----------------
+function AbcStep({ step, unit }: P<'abc'>) {
+  const [ok, setOk] = useState(false);
+  useSolvedWhen(ok);
+  const done = useMemo(() => () => setOk(true), []);
+  return <Abc step={step} unit={unit} onSolved={done} />;
 }
 
 // ---------------- Dialogue ----------------
@@ -952,6 +961,8 @@ export function StepView({ step, unit, lesson, title = '', ctx }: { step: Step; 
   switch (step.t) {
     case 'homework':
       return <Homework step={step} where={`${unit}/${lesson ?? 0}`} title={title} ctx={ctx} />;
+    case 'abc':
+      return <AbcStep step={step} unit={unit} />;
     case 'dialogue':
       return <Dialogue step={step} unit={unit} hk={`${unit}/${lesson ?? 0}#0`} />;
     case 'dialogues':

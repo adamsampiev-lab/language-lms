@@ -34,7 +34,7 @@ export function UnitPage({ id }: { id: string }) {
           <h2 className="h2">{t('lessons')}</h2>
           <div className="cards-col">
             {u.lessons.map((l, _, all) => {
-              const next = all.find((x) => x.steps > 0 && !prog.done[`${u.id}/${x.n}`] && !locks?.[x.n] && isOpen(u.id, x.n)); // where to go on
+              const next = all.find((x) => x.steps > 0 && (x.n > 0 || !all.some((y) => prog.done[`${u.id}/${y.n}`])) && !prog.done[`${u.id}/${x.n}`] && !locks?.[x.n] && isOpen(u.id, x.n)); // where to go on
               const done = prog.done[`${u.id}/${l.n}`];
               const interactive = l.steps > 0;
               const lock = locks?.[l.n];

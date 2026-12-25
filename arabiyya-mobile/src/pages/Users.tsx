@@ -5,7 +5,7 @@ import { accessInfo, backend, isBoss, useAccount, type Assignment, type Profile,
 import type { Progress } from '../store';
 import { TaskCard } from '../components/Assign';
 import { SubTitle } from './Inbox';
-import { loadIndex, useLoad } from '../content';
+import { counted, loadIndex, useLoad } from '../content';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { hwDone } from '../homework';
@@ -184,7 +184,7 @@ function OpenTo({ u, onChanged }: { u: Profile; onChanged: () => void }) {
         </select>
         {cur && (
           <select value={n} disabled={busy} aria-label={t('lesson')} onChange={(e) => void set(`${unit}/${e.target.value}`)}>
-            {cur.lessons.map((l) => (
+            {counted(cur.lessons).map((l) => (
               <option key={l.n} value={l.n}>
                 {t('lesson')} {l.n}
               </option>

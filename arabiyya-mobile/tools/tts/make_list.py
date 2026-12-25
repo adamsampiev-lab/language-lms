@@ -75,6 +75,13 @@ def collect(lessons):
                     voice = pool[grp.index(ln['s']) % len(pool)]
                     out.setdefault(audio_key(ln['ar'], ln['s']), {'text': ln['ar'].strip(), 'voice': voice})
 
+            if st['t'] == 'abc':  # the alphabet: names of letters, syllables and words; not the options or the questions
+                said = [x for l in st.get('letters', []) for x in (l['say'], l['word']['ar'])] + [q['say'] for q in st.get('quiz', []) if 'say' in q]
+                said += [x['ar'] for n in st.get('notes', []) for x in n['x']] + [r['ar'] for r in st.get('reads', [])]
+                for x in said:
+                    out.setdefault(audio_key(x), {'text': x.strip(), 'voice': NARRATOR_F if says_woman(x) and st['part'] != 'marks' else NARRATOR})
+                continue
+
             def walk(x, key=None):
                 if isinstance(x, dict):
                     for k, v in x.items():

@@ -224,6 +224,11 @@ function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: 
           </Tag>
         )}
         {lessonDone && <Tag>✓ {t('doneShort')}</Tag>}
+        {n === 0 && !lessonDone && (
+          <button className="ctag tag-btn" onClick={() => go(`/lesson/${unit}/1`)}>
+            {t('canRead')} <Icon name="arrow" />
+          </button>
+        )}
         <button className="ctag tag-btn" onClick={() => openBoard(boardScope, boardTitle)}>
           <Icon name="board" /> {t('board')}
         </button>
@@ -271,7 +276,7 @@ function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: 
                   <li key={i}>
                     <button className="btn ghost block" onClick={() => to(i)}>
                       <span className="sc-n">{secs.findIndex((x) => x.idx.includes(i)) + 1}</span> {leftName(i)}
-                      <span className="todo-why">{t(s.t === 'homework' ? 'leftHw' : s.t === 'dialogue' || s.t === 'dialogues' ? 'leftDlg' : ['choice', 'match', 'order', 'pick'].includes(s.t) ? 'leftEx' : 'leftView')}</span>
+                      <span className="todo-why">{t(s.t === 'homework' ? 'leftHw' : s.t === 'dialogue' || s.t === 'dialogues' ? 'leftDlg' : ['choice', 'match', 'order', 'pick', 'abc'].includes(s.t) ? 'leftEx' : 'leftView')}</span>
                     </button>
                   </li>
                 );
@@ -379,13 +384,13 @@ const ruleFor = (rule: RulePart[], no: number) => {
   return own.length ? own : rule;
 };
 
-type Section = { t: Step['t'] | 'rule'; idx: number[] };
+type Section = { t: string; idx: number[] };
 /** Steps of one kind make one section, placed where the first of them stands. Texts and media the
  *  tutor put between exercises stay in their place. */
 function sections(steps: Step[], withRule: boolean): Section[] {
   const out: Section[] = withRule ? [{ t: 'rule', idx: [RULE] }] : [];
   steps.forEach((s, i) => {
-    const kind = s.t === 'pick' ? 'choice' : s.t;
+    const kind: string = s.t === 'pick' ? 'choice' : s.t === 'abc' ? `abc-${s.part}` : s.t;
     const same = s.alone ? undefined : ['text', 'vblock', 'media'].includes(kind) ? (out[out.length - 1]?.t === kind ? out[out.length - 1] : undefined) : out.find((x) => x.t === kind && !steps[x.idx[0]]?.alone);
     if (same) same.idx.push(i);
     else out.push({ t: kind, idx: [i] });

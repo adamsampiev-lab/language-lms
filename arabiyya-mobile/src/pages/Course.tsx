@@ -1,5 +1,5 @@
 // One book: its units as cards (eyebrow, Arabic title, translation, lessons link).
-import { loadIndex, useLoad } from '../content';
+import { counted, loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
 import { go } from '../router';
@@ -32,7 +32,7 @@ export function BookPage({ n }: { n: number }) {
       </div>
       <div className="cards-col">
         {units.map((u) => {
-          const done = u.lessons.filter((l) => prog.done[`${u.id}/${l.n}`]).length;
+          const done = counted(u.lessons).filter((l) => prog.done[`${u.id}/${l.n}`]).length;
           return (
             <Panel key={u.id} className={`unit-card ${u.ready ? '' : 'dim'}`} onClick={() => go(`/unit/${u.id}`)}>
               <Eyebrow>
@@ -45,8 +45,8 @@ export function BookPage({ n }: { n: number }) {
               <span className="card-go">
                 {u.ready ? (
                   <>
-                    {count(u.lessons.length, 'lesson', lang)}
-                    {done > 0 && ` · ${done}/${u.lessons.length} ${t('doneShort').toLowerCase()}`} <Icon name="arrow" />
+                    {count(counted(u.lessons).length, 'lesson', lang)}
+                    {done > 0 && ` · ${done}/${counted(u.lessons).length} ${t('doneShort').toLowerCase()}`} <Icon name="arrow" />
                   </>
                 ) : (
                   <span className="muted">{t('soon')}</span>

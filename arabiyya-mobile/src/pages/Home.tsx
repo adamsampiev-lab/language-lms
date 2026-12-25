@@ -1,6 +1,6 @@
 // Home: photo hero card with "Continue", then the four books as level cards, then Words.
 import { openBoard } from '../components/BoardHost';
-import { loadIndex, useLoad } from '../content';
+import { counted, loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
 import { go } from '../router';
@@ -18,7 +18,9 @@ export function Home() {
   const last = prog.last;
   // "Continue": the last lesson while it is not passed; then the first lesson not passed in that unit,
   // then after it (or, when all after it are passed, the first one not passed from the start)
-  const all = idx.units.filter((u) => u.ready).flatMap((u) => u.lessons.filter((l) => l.steps > 0).map((l) => ({ u, l })));
+  // the alphabet (lesson 0) is offered to someone who has not started yet, or has it open now
+  const abc = !last ? Object.keys(prog.done).length === 0 : last.lesson === 0 && !prog.done[`${last.unit}/0`];
+  const all = idx.units.filter((u) => u.ready).flatMap((u) => u.lessons.filter((l) => l.steps > 0 && (l.n > 0 || abc)).map((l) => ({ u, l })));
   const at = Math.max(0, all.findIndex((x) => x.u.id === last?.unit && x.l.n === last?.lesson));
   const open = (k: number) => !prog.done[`${all[k].u.id}/${all[k].l.n}`];
   // the last lesson; else the first one not passed in its unit (from the unit's start); else onward
@@ -60,8 +62,8 @@ export function Home() {
         {idx.books.map((b) => {
           const units = idx.units.filter((u) => u.book === b.n);
           const ready = units.filter((u) => u.ready).length;
-          const total = units.filter((u) => u.ready).reduce((n, u) => n + u.lessons.length, 0);
-          const done = units.filter((u) => u.ready).reduce((n, u) => n + u.lessons.filter((l) => prog.done[`${u.id}/${l.n}`]).length, 0);
+          const total = units.filter((u) => u.ready).reduce((n, u) => n + counted(u.lessons).length, 0);
+          const done = units.filter((u) => u.ready).reduce((n, u) => n + counted(u.lessons).filter((l) => prog.done[`${u.id}/${l.n}`]).length, 0);
           return (
             <Panel key={b.n} className="level" onClick={() => go(`/book/${b.n}`)}>
               <span className="level-n">

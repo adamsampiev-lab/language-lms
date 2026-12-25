@@ -137,7 +137,7 @@ def unit(uid, part, lessons):
         for s in l["steps"]:
             if s["t"] == "match":
                 _letters_to_names(s)
-        l["steps"] = [s for s in l["steps"] if s["t"] != "homework"] + [_homework(l)]
+        l["steps"] = [s for s in l["steps"] if s["t"] != "homework"] + ([_homework(l)] if l["n"] else [])  # lesson 0 (the alphabet) has none
         l["mins"] = _minutes(l)
     import rules
     rules.attach(uid, lessons)
