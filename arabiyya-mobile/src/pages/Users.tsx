@@ -7,6 +7,7 @@ import { SubTitle } from './Inbox';
 import { loadIndex, useLoad } from '../content';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
+import { hwDone } from '../homework';
 import { RoleTag } from './Account';
 import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
 import { GroupsPanel, InviteBox } from '../components/Groups';
@@ -105,6 +106,7 @@ export function Users() {
                   </p>
                 )}
                 {u.tutorRequest && u.role === 'student' && <p className="form-ok">{a('tutorPending')}</p>}
+                {u.role === 'student' && u.tutorUid && (admin || u.tutorUid === user?.uid) && <HwSwitch u={u} onChanged={reload} />}
                 {u.role === 'student' && <StudentProgress uid={u.uid} />}
                 <div className="btn-row">
                   {u.role === 'student' && (admin || u.tutorUid === user?.uid) && (
@@ -130,7 +132,10 @@ export function Users() {
                     </button>
                   )}
                   {admin && u.role === 'student' && (
-                    <select className="tutor-pick" value={u.tutorUid ?? ''} onChange={(e) => act((b) => b.setStudentTutor(u.uid, e.target.value || null))} aria-label={a('myTutor')}>
+                    <select className="tutor-pick" value={u.tutorUid ?? ''} onChange={(e) => {
+                        const to = e.target.value || null; // read now: by the time the backend answers React has put the old choice back
+                        void act((b) => b.setStudentTutor(u.uid, to));
+                      }} aria-label={a('myTutor')}>
                       <option value="">{a('noTutorSet')}</option>
                       {(list ?? [])
                         .filter((x) => x.role !== 'student')
@@ -155,6 +160,116 @@ export function Users() {
       </>
       )}
     </Shell>
+  );
+}
+
+/** Homework as a condition for the next lesson: one switch per student, and lessons opened out of turn. */
+function HwSwitch({ u, onChanged }: { u: Profile; onChanged: () => void }) {
+  const a = useA();
+  const { t, tx, lang } = useI18n();
+  const idx = useLoad(loadIndex, []);
+  const [busy, setBusy] = useState(false);
+  const [pick, setPick] = useState(false);
+  const [unit, setUnit] = useState('');
+  const [n, setN] = useState('');
+  const run = async (fn: (b: Awaited<ReturnType<typeof backend>>) => Promise<void>) => {
+    setBusy(true);
+    try {
+      await fn(await backend());
+      onChanged();
+    } finally {
+      setBusy(false);
+    }
+  };
+  const units = (idx?.units ?? []).filter((x) => x.ready);
+  const cur = units.find((x) => x.id === unit) ?? units[0];
+  const label = (w: string) => {
+    const [id, k] = w.split('/');
+    const m = idx?.units.find((x) => x.id === id);
+    return m ? `${t('book')} ${m.book} · ${t('unit')} ${m.n}${k ? ` · ${t('lesson')} ${k}` : ''}` : w;
+  };
+  return (
+    <div className="hw-switch">
+      <div className="hw-switch-row">
+        <span className="hw-switch-t">
+          <b id={`hwr-${u.uid}`}>{a('hwReq')}</b>
+          <small className="muted">{a(u.hwRequired ? 'hwReqOn' : 'hwReqOff')}</small>
+        </span>
+        <button className={`toggle ${u.hwRequired ? 'on' : ''}`} role="switch" aria-checked={u.hwRequired} aria-labelledby={`hwr-${u.uid}`} disabled={busy} onClick={() => run((b) => b.setHwRequired(u.uid, !u.hwRequired))}>
+          <span />
+        </button>
+      </div>
+      {u.hwRequired && u.openLessons.length > 0 && (
+        <div className="hw-opened">
+          <small className="muted">{a('openedByHand')}:</small>
+          {u.openLessons.map((w) => (
+            <button key={w} className="btn small ghost" disabled={busy} title={a('closeAgain')} aria-label={`${a('closeAgain')}: ${label(w)}`} onClick={() => run((b) => b.openLesson(u.uid, w, false))}>
+              {label(w)} ✕
+            </button>
+          ))}
+        </div>
+      )}
+      {u.hwRequired &&
+        (pick && cur ? (
+          <div className="hw-pick">
+            <select value={cur.id} onChange={(e) => (setUnit(e.target.value), setN(''))} aria-label={t('unit')}>
+              {units.map((x) => (
+                <option key={x.id} value={x.id}>
+                  {t('book')} {x.book} · {t('unit')} {x.n}
+                </option>
+              ))}
+            </select>
+            <select value={n} onChange={(e) => setN(e.target.value)} aria-label={t('lesson')}>
+              <option value="">{a('wholeUnit')}</option>
+              {cur.lessons
+                .filter((l) => l.steps > 0)
+                .map((l) => (
+                  <option key={l.n} value={l.n}>
+                    {t('lesson')} {l.n}
+                    {lang !== 'ar' && tx(l.title) ? ` · ${tx(l.title)}` : ''}
+                  </option>
+                ))}
+            </select>
+            <button className="btn small" disabled={busy} onClick={() => run((b) => b.openLesson(u.uid, n ? `${cur.id}/${n}` : cur.id, true)).then(() => setPick(false))}>
+              {a('openIt')}
+            </button>
+            <button className="btn small text" onClick={() => setPick(false)} aria-label={t('close')}>
+              ✕
+            </button>
+          </div>
+        ) : (
+          <button className="btn small ghost hw-open-btn" onClick={() => setPick(true)}>
+            {a('openOneLesson')}
+          </button>
+        ))}
+    </div>
+  );
+}
+
+/** Lessons the student passed without finishing the homework. */
+function HwMissed({ p }: { p: Partial<Progress> }) {
+  const a = useA();
+  const { t } = useI18n();
+  const idx = useLoad(loadIndex, []);
+  const left = useLoad(async () => {
+    const all = await Promise.all(Object.keys(p.done ?? {}).map(async (w) => ((await hwDone(w.slice(0, w.lastIndexOf('/')), Number(w.slice(w.lastIndexOf('/') + 1)), p.hw).catch(() => true)) ? '' : w)));
+    return all.filter(Boolean).sort((x, y) => x.localeCompare(y, 'en', { numeric: true }));
+  }, [p]);
+  if (!left?.length || !idx) return null;
+  return (
+    <span className="small">
+      {a('hwMissed')}:{' '}
+      {left.map((w, i) => {
+        const [id, n] = w.split('/');
+        const m = idx.units.find((x) => x.id === id);
+        return (
+          <span key={w}>
+            {i > 0 && ', '}
+            <a href={`#/lesson/${id}/${n}`}>{m ? `${t('unit')} ${m.n} · ${t('lesson')} ${n}` : w}</a>
+          </span>
+        );
+      })}
+    </span>
   );
 }
 
@@ -206,6 +321,7 @@ function StudentProgress({ uid }: { uid: string }) {
           )}
         </span>
       )}
+      {p && <HwMissed p={p} />}
       {subs.length > 0 && (
         <div className="st-subs">
           <span className="eyebrow">{a('sentWorks')}</span>

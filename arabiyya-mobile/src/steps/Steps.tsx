@@ -1,6 +1,7 @@
 // One renderer per step type. Every step is usable alone (self-study) and on a shared screen (live class).
 import { createContext, Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import type { ChoiceItem, HwDo, L, Step } from '../types';
+import type { ChoiceItem, Step } from '../types';
+import { hwKind, useHwRequired } from '../homework';
 import { Ar, Icon, Pic, Play } from '../components/ui';
 import { useI18n } from '../i18n';
 import { countListen, setHw, setText, useProgress, useSettings, type Progress } from '../store';
@@ -37,13 +38,15 @@ const EXERCISE = new Set<Step['t']>(['choice', 'match', 'order', 'pick']);
 export type StepState = 'done' | 'seen' | 'todo';
 /** What each step of a lesson stands at, and whether the lesson can count as passed:
  *  exercises solved, every dialogue heard to the end (or read, when it has no recording),
- *  every homework item done, other steps viewed. */
+ *  every homework item done (if homework is required), other steps viewed. A passed lesson stays
+ *  passed, but undone homework never shows a tick. */
 export function stepStates(
   view: Step[],
   src: Step[],
   where: string,
   p: Progress,
   watched: Record<string, number>,
+  hwNeeded = false, // homework counts only when the tutor made it required for this student
 ): { states: StepState[]; complete: boolean } {
   const seen = p.steps[where] ?? -1;
   const solved = p.solved?.[where] ?? [];
@@ -54,7 +57,7 @@ export function stepStates(
   const states = view.map((s, i): StepState => {
     // opened steps are listed as "v<i>"; progress from before that list existed: every step up to the furthest
     const visited = opened ? solved.includes(`v${i}`) : i <= seen;
-    if (legacy) return 'done';
+    if (legacy && s.t !== 'homework') return 'done';
     let ok: boolean;
     if (EXERCISE.has(s.t)) ok = solved.includes(`s${src.indexOf(s)}`);
     else if (s.t === 'dialogue') ok = heard(dlg++);
@@ -67,7 +70,7 @@ export function stepStates(
     } else ok = visited;
     return ok ? 'done' : visited ? 'seen' : 'todo';
   });
-  const required = (s: Step) => !['files', 'video', 'vblock'].includes(s.t);
+  const required = (s: Step) => !['files', 'video', 'vblock'].includes(s.t) && (hwNeeded || s.t !== 'homework');
   return { states, complete: legacy || view.every((s, i) => !required(s) || states[i] === 'done') };
 }
 
@@ -695,15 +698,6 @@ function Media({ step }: P<'media'>) {
 // Ticks are kept with the progress (so they follow the account to every device).
 // A student sends the result to their tutor; a tutor sends the task with a lesson link to a student.
 export type LessonCtx = { dialogues: number; dlgStep: number; vocabStep: number; videoStep?: Record<string, number>; words?: string[]; info?: LessonInfo };
-const hwKind = (it: L & { do?: HwDo }): HwDo | 'voice' | undefined => {
-  if (it.do) return it.do;
-  const x = `${it.ru} ${it.en}`;
-  if (/голос|Запишите (рассказ|голос)|record (a|yourself)|voice message/i.test(x)) return 'voice';
-  if (/Прослушайте .*диалог|Listen to the dialogue/i.test(x)) return 'listen';
-  if (/(Выучите|Повторите) .*слова|(learn|revise) the .*words/i.test(x)) return 'words';
-  if (/в окне|in the window/i.test(x)) return 'write';
-  return undefined;
-};
 const LISTEN_TIMES = 3;
 
 function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homework' }>; where: string; title: string; ctx?: LessonCtx }) {
@@ -712,6 +706,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
   const { role } = useSettings();
   const { user } = useAccount();
   const done = prog.hw[where] ?? [];
+  const needed = useHwRequired();
   const staff = user ? user.role !== 'student' : role === 'tutor';
   const [card, setCard] = useState<TutorCard | null>(DEFAULT_CARD);
   const [writing, setWriting] = useState<number | null>(null);
@@ -818,6 +813,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
   return (
     <div className="stack">
       <p className="hint">{t('homeworkHint')}</p>
+      {!staff && <p className="hw-need"><span className={`st-tag ${needed ? 'on' : ''}`}>{t(needed ? 'hwNeeded' : 'hwOptional')}</span></p>}
       <ul className="hw-list">
         {items.map(({ it, i, kind }) => {
           const a = auto(kind, i);

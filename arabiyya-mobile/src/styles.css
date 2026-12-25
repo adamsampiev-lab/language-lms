@@ -1406,3 +1406,19 @@ main.page > .pills button { flex: none; }
 /* gaps the page rhythm rule above missed: Live page cards, word list search under the tabs */
 :where(main.page) > :where(.live-cards) + :where(*), :where(main.page) > * + :where(.live-cards) { margin-top: 14px; }
 .wmodes > .w-modes + .wlist { margin-top: 14px; }
+
+/* homework required / optional (owner 2026-12-25) */
+.hw-switch { display: grid; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--surface2); }
+.hw-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.hw-switch-t { display: grid; gap: 2px; min-width: 0; }
+.hw-switch .toggle { flex: none; }
+.hw-switch .toggle:not(.on) { background: var(--muted); }
+.hw-opened { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hw-pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hw-pick select { flex: 1 1 160px; min-width: 0; max-width: 100%; min-height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 10px; font: inherit; }
+.hw-open-btn { justify-self: start; }
+.hw-need { margin: 0; text-align: center; }
+.lesson-card.is-locked .lesson-num { color: var(--muted); }
+.hw-switch, .hw-switch > * { min-width: 0; }
+.hw-switch { grid-template-columns: minmax(0, 1fr); }
+.hw-pick select { flex: 1 1 100%; width: 100%; }

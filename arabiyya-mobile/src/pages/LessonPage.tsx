@@ -4,7 +4,7 @@
 import { useLessonVideos, useWatched } from '../video';
 import type { LessonVideo } from '../backend';
 import { useCallback, useEffect, useRef } from 'react';
-import { loadIndex, loadUnit, useLoad } from '../content';
+import { useLessonLabel, loadIndex, loadUnit, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { markDone, markSolved, markStep, useProgress, useSettings } from '../store';
 import { go } from '../router';
@@ -23,6 +23,7 @@ import { PRICING } from '../config';
 import { USES_FIREBASE } from '../firebase-config';
 import { useA } from '../acc-strings';
 import { NotFound } from '../components/NotFound';
+import { useHwLocks, useHwRequired, type Before } from '../homework';
 
 /** Lessons outside the free units need an account with access (trial or paid), unless the student
  *  is following a tutor's live lesson. Only with Firebase: the demo never locks. */
@@ -36,7 +37,38 @@ export function LessonPage(props: { unit: string; n: number; step: number }) {
   const locked = USES_FIREBASE && PRICING.paywall && !PRICING.freeUnits.includes(props.unit) && !live.following && !accessInfo(user).has;
   if (USES_FIREBASE && !ready) return <Shell>{null}</Shell>;
   if (locked) return <Locked />;
-  return <LessonInner {...props} />;
+  return <HwGate {...props} />;
+}
+
+/** Homework required by the tutor: the lesson stays closed until the homework before it is done. */
+function HwGate(props: { unit: string; n: number; step: number }) {
+  const locks = useHwLocks(props.unit);
+  if (!locks) return <Shell>{null}</Shell>;
+  const b = locks[props.n];
+  return b ? <HwLocked unit={props.unit} before={b} /> : <LessonInner {...props} />;
+}
+function HwLocked({ unit, before }: { unit: string; before: Before }) {
+  const { t } = useI18n();
+  const label = useLessonLabel(before.unit, before.n);
+  return (
+    <Shell>
+      <Panel className="finish locked">
+        <div className="finish-star">
+          <Icon name="lock" />
+        </div>
+        <h2 className="display">{t('hwFirst')}</h2>
+        <p className="muted">{t('hwFirstText').replace('{x}', label)}</p>
+        <div className="btn-row center">
+          <button className="btn" onClick={() => go(`/lesson/${before.unit}/${before.n}?s=hw`)}>
+            {t('hwGo')} <Icon name="arrow" />
+          </button>
+          <button className="btn ghost" onClick={() => go(`/unit/${unit}`)}>
+            {t('hwToUnit')}
+          </button>
+        </div>
+      </Panel>
+    </Shell>
+  );
 }
 
 function Locked() {
@@ -72,7 +104,7 @@ function Locked() {
   );
 }
 
-function LessonInner({ unit, n, step }: { unit: string; n: number; step: number }) {
+function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: number }) {
   const { t, tr, tx, lang } = useI18n();
   const { translation } = useSettings();
   const prog = useProgress();
@@ -86,10 +118,12 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
   const videos = useLessonVideos(unit, n);
   const steps = lesson ? viewSteps(lesson.steps, (files?.length ?? 0) > 0 || (!!me && me.role !== 'student'), videos ?? []) : [];
   const total = steps.length;
+  const step = asked < 0 ? Math.max(0, steps.findIndex((s) => s.t === 'homework')) : asked; // ?s=hw = the homework
   const finished = step >= total && total > 0;
   const where = `${unit}/${n}`;
   const watched = useWatched();
-  const { states, complete } = lesson ? stepStates(steps, lesson.steps, where, prog, watched) : { states: [], complete: false };
+  const needHw = useHwRequired();
+  const { states, complete } = lesson ? stepStates(steps, lesson.steps, where, prog, watched, needHw) : { states: [], complete: false };
   const cur0 = steps[Math.min(step, total - 1)];
   const srcIdx = lesson && cur0 ? lesson.steps.indexOf(cur0) : -1;
   const solve = useCallback((part?: string) => markSolved(where, part ?? `s${srcIdx}`), [where, srcIdx]);
@@ -124,6 +158,7 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
     videoStep: Object.fromEntries(steps.flatMap((x, i) => (x.t === 'video' ? [[x.vid.id, i]] : []))) as Record<string, number>,
   };
   const lessonDone = !!prog.done[`${unit}/${n}`];
+  const hwLeft = me && me.role !== 'student' ? -1 : steps.findIndex((s, i) => s.t === 'homework' && states[i] !== 'done');
 
   const boardScope = `${unit}/${n}`;
   const boardTitle = `${t('book')} ${meta.book} · ${t('unit')} ${meta.n} · ${t('lesson')} ${n}`;
@@ -193,7 +228,7 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
             <p className="muted">{t('lessonLeftHint')}</p>
             <ul className="todo-list">
               {steps.map((s, i) =>
-                states[i] === 'done' || s.t === 'files' || s.t === 'video' ? null : (
+                states[i] === 'done' || s.t === 'files' || s.t === 'video' || (s.t === 'homework' && !needHw) ? null : (
                   <li key={i}>
                     <button className="btn ghost block" onClick={() => to(i)}>
                       <span className="sc-n">{i + 1}</span> {STEP[s.t]?.[lang] ?? s.t}
@@ -210,10 +245,16 @@ function LessonInner({ unit, n, step }: { unit: string; n: number; step: number 
               <Icon name="star" />
             </div>
             <h2 className="display">{t('lessonDone')}</h2>
+            {hwLeft >= 0 && <p className="muted">{t('hwLeftNote')}</p>}
             <div className="btn-row center">
               {nextLesson && (
                 <button className="btn" onClick={() => go(`/lesson/${unit}/${nextLesson.n}`)}>
                   {t('nextLesson')}: {KIND[nextLesson.kind][lang]} <Icon name="arrow" />
+                </button>
+              )}
+              {hwLeft >= 0 && (
+                <button className="btn ghost" onClick={() => to(hwLeft)}>
+                  {t('hwGo')}
                 </button>
               )}
               <button className="btn ghost" onClick={() => go(`/unit/${unit}`)}>

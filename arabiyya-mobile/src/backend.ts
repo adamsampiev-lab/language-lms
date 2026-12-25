@@ -27,6 +27,8 @@ export interface Profile {
   paid: { at: number; note: string } | null; // the student's "I've paid" notice
   tutorUid: string | null; // the student's tutor: set by the tutor's invitation link (or a lesson by code)
   groups: string[]; // ids of the tutor's groups the student is in
+  hwRequired: boolean; // homework must be done before the next lesson opens (default: no)
+  openLessons: string[]; // opened by the tutor in spite of that: "b1u05" (unit) or "b1u05/3"
 }
 /** A tutor's invitation: a student who opens #/invite/<code> is tied to this tutor (and the group). */
 export interface Invite {
@@ -157,6 +159,8 @@ export interface Impl {
   listUsers(): Promise<Profile[]>;
   setAccess(uid: string, until: number | null): Promise<void>;
   setTutor(uid: string, yes: boolean): Promise<void>;
+  setHwRequired(uid: string, on: boolean): Promise<void>; // the student's tutor or the admin
+  openLesson(uid: string, where: string, open: boolean): Promise<void>; // one lesson or unit out of turn
   liveCreate(doc: LiveDoc): Promise<void>;
   liveUpdate(code: string, data: Partial<LiveDoc>): Promise<void>;
   liveWatch(code: string, cb: (d: LiveDoc | null) => void): () => void;

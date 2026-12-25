@@ -39,7 +39,7 @@ const role = (db: DB, uid: string) => (db.admins.includes(uid) ? 'admin' : db.tu
 const pub = (db: DB, uid: string): Profile => {
   const { password: _pw, ...p } = db.users[uid];
   void _pw;
-  return { ...p, tutorUid: p.tutorUid ?? null, groups: p.groups ?? [], role: role(db, uid) };
+  return { ...p, tutorUid: p.tutorUid ?? null, groups: p.groups ?? [], hwRequired: !!p.hwRequired, openLessons: p.openLessons ?? [], role: role(db, uid) };
 };
 
 export function create(): Impl {
@@ -82,7 +82,7 @@ export function create(): Impl {
       if (password.length < 6) throw fail('auth/weak-password');
       if (Object.values(db.users).some((u) => u.email === email)) throw fail('auth/email-already-in-use');
       const uid = 'u' + Math.random().toString(36).slice(2, 10);
-      db.users[uid] = { uid, name, email, password, role: 'student', tutorRequest: tutor, createdAt: Date.now(), accessUntil: null, paid: null, tutorUid: null, groups: [] };
+      db.users[uid] = { uid, name, email, password, role: 'student', tutorRequest: tutor, createdAt: Date.now(), accessUntil: null, paid: null, tutorUid: null, groups: [], hwRequired: false, openLessons: [] };
       if (db.admins.length === 0) db.admins.push(uid);
       write(db);
       setMe(uid);
@@ -306,6 +306,19 @@ export function create(): Impl {
       const db = read();
       db.users[uid].accessUntil = until;
       db.users[uid].paid = null;
+      write(db);
+      emit();
+    },
+    async setHwRequired(uid, on) {
+      const db = read();
+      db.users[uid].hwRequired = on;
+      write(db);
+      emit();
+    },
+    async openLesson(uid, where, open) {
+      const db = read();
+      const rest = (db.users[uid].openLessons ?? []).filter((x) => x !== where);
+      db.users[uid].openLessons = open ? [...rest, where] : rest;
       write(db);
       emit();
     },

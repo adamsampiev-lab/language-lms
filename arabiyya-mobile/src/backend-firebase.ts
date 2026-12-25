@@ -61,6 +61,8 @@ export function create(): Impl {
       paid: paid?.at ? { at: ms(paid.at) ?? 0, note: paid.note ?? '' } : null,
       tutorUid: typeof d.tutorUid === 'string' ? d.tutorUid : null,
       groups: Array.isArray(d.groups) ? (d.groups as string[]) : [],
+      hwRequired: d.hwRequired === true,
+      openLessons: Array.isArray(d.openLessons) ? d.openLessons.map(String) : [],
     };
   }
   async function load(u: User | null) {
@@ -347,6 +349,12 @@ export function create(): Impl {
     },
     async setAccess(uid, until) {
       await updateDoc(doc(db, 'users', uid), { accessUntil: until ? Timestamp.fromMillis(until) : null, paid: null });
+    },
+    async setHwRequired(uid, on) {
+      await updateDoc(doc(db, 'users', uid), { hwRequired: on });
+    },
+    async openLesson(uid, where, open) {
+      await updateDoc(doc(db, 'users', uid), { openLessons: open ? arrayUnion(where) : arrayRemove(where) });
     },
     async setTutor(uid, yes) {
       if (yes) await setDoc(doc(db, 'tutors', uid), { since: serverTimestamp() });

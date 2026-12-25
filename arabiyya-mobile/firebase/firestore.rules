@@ -59,7 +59,8 @@ service cloud.firestore {
         && request.resource.data.tutorRequest is bool;
       // a student changes name, the "I've paid" notice and the tutor request; the tutor and groups
       // only through a tutor's invitation (inviteCode = the invite used); never access or role.
-      // A tutor may set access (accessUntil) of their OWN students only (owner, 2026-12-24).
+      // A tutor may set access (accessUntil) of their OWN students only (owner, 2026-12-24), and
+      // whether homework is required, with lessons opened out of turn (owner, 2026-12-25).
       allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'paid', 'tutorRequest'])
           && request.resource.data.name is string && request.resource.data.name.size() <= 100
           && request.resource.data.get('tutorRequest', false) is bool
@@ -69,7 +70,9 @@ service cloud.firestore {
         || (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tutorUid', 'groups', 'inviteCode'])
           && byInvite(request.resource.data.get('inviteCode', ''), resource.data, request.resource.data))
         || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'groups', 'accessUntil'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'groups', 'accessUntil', 'hwRequired', 'openLessons'])
+            && request.resource.data.get('hwRequired', false) is bool
+            && request.resource.data.get('openLessons', []) is list && request.resource.data.get('openLessons', []).size() <= 200
             && request.resource.data.get('groups', []) is list && request.resource.data.get('groups', []).size() <= 20)
         || isAdmin();
       allow delete: if isAdmin();
