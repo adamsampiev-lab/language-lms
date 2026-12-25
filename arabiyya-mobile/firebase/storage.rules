@@ -8,8 +8,9 @@ service firebase.storage {
     }
     match /videos/{uid}/{file} {
       // the app plays videos by their download link (shown only to the tutor's students);
-      // reading by path needs an account
-      allow read: if request.auth != null;
+      // reading by path (and listing) is only for the owner of the folder and the admin
+      allow read: if request.auth != null && (request.auth.uid == uid
+        || firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid)));
       allow create, update: if request.auth != null && request.auth.uid == uid && staff(uid)
         && request.resource.size < 500 * 1024 * 1024
         && request.resource.contentType.matches('video/.*');

@@ -715,7 +715,6 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
   const staff = user ? user.role !== 'student' : role === 'tutor';
   const [card, setCard] = useState<TutorCard | null>(DEFAULT_CARD);
   const [writing, setWriting] = useState<number | null>(null);
-  const edited = useRef(new Set<number>());
   useEffect(() => {
     let off = false;
     if (staff || !user?.tutorUid) setCard(DEFAULT_CARD);
@@ -757,12 +756,13 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
     for (const { kind, i } of items) {
       const a = auto(kind, i);
       if (a === true && !next.includes(i)) next.push(i);
-      // a text written before this check stays ticked until the student edits it (old homework is kept)
-      if (a === false && next.includes(i) && !(kind === 'write' && text(i).trim() && !edited.current.has(i))) next = next.filter((x) => x !== i);
+      // an old answer that doesn't pass today's check loses its tick; the text stays, and a passed
+      // lesson stays passed (progress.done is never taken back)
+      if (a === false && next.includes(i)) next = next.filter((x) => x !== i);
     }
     if (next.length !== done.length || next.some((x) => !done.includes(x))) setHw(where, next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoKey, staff]);
+  }, [autoKey, staff, done.join()]); // done: another device's old tick can come back with the sync
   const toggle = (i: number) => setHw(where, done.includes(i) ? done.filter((x) => x !== i) : [...done, i]);
   const toStep = (s: number) => s >= 0 && go(`/lesson/${unit}/${lessonN}?s=${s}`, true);
   const open = (kind: string | undefined, i: number) => {
@@ -892,7 +892,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
         <WriteSheet
           title={tx(step.items[writing])}
           value={text(writing)}
-          onChange={(v) => (edited.current.add(writing), setText(`${where}#${writing}`, v))}
+          onChange={(v) => setText(`${where}#${writing}`, v)}
           onClose={() => setWriting(null)}
           check={staff ? undefined : (v) => missing(writing, v)}
         />

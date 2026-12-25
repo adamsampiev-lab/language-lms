@@ -415,10 +415,12 @@ export function create(): Impl {
       if (!p) return [];
       const col = collection(db, 'clevels');
       const pub = where('published', '==', true);
+      // the rules give a tutor own levels and the common ones, a student the published ones of own tutor
       const docs =
-        p.role !== 'student'
+        p.role === 'admin'
           ? (await getDocs(col)).docs
           : [
+              ...(p.role === 'tutor' ? (await getDocs(query(col, where('ownerUid', '==', p.uid)))).docs : []),
               ...(await getDocs(query(col, pub, where('common', '==', true))).then((r) => r.docs, () => [])),
               ...(p.tutorUid ? await getDocs(query(col, pub, where('ownerUid', '==', p.tutorUid))).then((r) => r.docs, () => []) : []),
             ];

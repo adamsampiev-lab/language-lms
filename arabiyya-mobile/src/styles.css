@@ -1402,3 +1402,7 @@ main.page > .pills button { flex: none; }
 .m-item.m-img > .pic { width: 100%; height: 100%; aspect-ratio: 4 / 3; border-radius: 0; }
 .match-img { width: 100%; max-width: 480px; margin-inline: auto; }
 .m-item.m-img > .m-num { z-index: 1; }
+
+/* gaps the page rhythm rule above missed: Live page cards, word list search under the tabs */
+:where(main.page) > :where(.live-cards) + :where(*), :where(main.page) > * + :where(.live-cards) { margin-top: 14px; }
+.wmodes > .w-modes + .wlist { margin-top: 14px; }

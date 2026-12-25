@@ -215,7 +215,8 @@ function StudentProgress({ uid }: { uid: string }) {
                 <span className="st-sub-t">
                   <SubTitle s={x} />
                   <small className="muted">
-                    {fmtDate(x.at, lang)} · {x.items.filter((i) => i.done).length}/{x.items.length} ✓
+                    {fmtDate(x.at, lang)} · {x.items.filter((i) => i.done).length}/{x.items.length}
+                    {x.items.length > 0 && x.items.every((i) => i.done) && ' ✓'}
                   </small>
                 </span>
                 <span className={`st-tag ${x.status === 'checked' ? 'on' : ''}`}>{a(x.status === 'checked' ? 'inboxChecked' : 'inboxNew')}</span>

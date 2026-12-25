@@ -128,8 +128,8 @@ await ok('tutor creates group', setDoc(doc(tut, 'groups/G1'), { tutorUid: 'TUT',
 await no('other tutor edits group', updateDoc(doc(tu2, 'groups/G1'), { name: 'x' }));
 await ok('tutor lists own groups', getDocs(query(collection(tut, 'groups'), where('tutorUid', '==', 'TUT'))));
 await no('other tutor lists all groups', getDocs(collection(tu2, 'groups')));
-await ok('student reads group', getDoc(doc(st, 'groups/G1')));
 await ok('tutor adds own student to group', updateDoc(doc(tut, 'users/STU'), { groups: ['G1'] }));
+await ok('student reads group', getDoc(doc(st, 'groups/G1')));
 await no('other tutor adds student to group', updateDoc(doc(tu2, 'users/STU'), { groups: ['G2'] }));
 const SB = { tutorUid: 'TUT', studentUid: 'STU', studentName: 'S', unit: 'b1u01', lesson: 1, title: 'hw', items: [{ t: 'a', done: true }], at: serverTimestamp(), status: 'new', comment: '', grade: '', checkedAt: null };
 await ok('student sends work to own tutor', setDoc(doc(st, 'submissions/S1'), SB));

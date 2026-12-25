@@ -143,7 +143,7 @@ export function TaskCard({ t, ticks, onOpen, onRemove, showStudent }: { t: Assig
         <span className={`st-tag ${s.done ? 'on' : ''} ${s.late ? 'late' : ''}`}>{a(s.done ? 'stDone' : s.late ? 'stLate' : 'stOpen')}</span>
       </div>
       <span className="muted small">
-        {showStudent ? t.studentName : `${a('from')}: ${t.tutorName}`} · {t.due ? `${a('due')}: ${fmtDate(t.due, lang)}` : a('noDue')} · {s.n}/{t.items.length} ✓
+        {showStudent ? t.studentName : `${a('from')}: ${t.tutorName}`} · {t.due ? `${a('due')}: ${fmtDate(t.due, lang)}` : a('noDue')} · {s.n}/{t.items.length}{s.done && ' ✓'}
       </span>
       {t.note && <p className="task-note">{t.note}</p>}
       <ul className="task-items">

@@ -501,10 +501,12 @@ function ProfileView({ p }: { p: Profile }) {
       {(staff || p.tutorRequest) && <MyContacts p={p} />}
       <CalendarCard staff={staff} always />
       <div className="acc-links reveal">
-        <Panel className="mini-card" onClick={() => go('/calendar')}>
-          <Icon name="calendar" />
-          <span className="mini-title">{a('calendar')}</span>
-        </Panel>
+        {staff && (
+          <Panel className="mini-card" onClick={() => go('/calendar')}>
+            <Icon name="calendar" />
+            <span className="mini-title">{a('calendar')}</span>
+          </Panel>
+        )}
         {!staff && (
           <Panel className="mini-card" onClick={() => go('/tasks')}>
             <Icon name="pen" />

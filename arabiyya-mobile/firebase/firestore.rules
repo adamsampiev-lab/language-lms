@@ -61,8 +61,10 @@ service cloud.firestore {
       // only through a tutor's invitation (inviteCode = the invite used); never access or role.
       // A tutor may set access (accessUntil) of their OWN students only (owner, 2026-12-24).
       allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'paid', 'tutorRequest'])
+          && request.resource.data.name is string && request.resource.data.name.size() <= 100
           && request.resource.data.get('tutorRequest', false) is bool
           && (!('paid' in request.resource.data) || request.resource.data.paid == null
+              || request.resource.data.paid == resource.data.get('paid', null)
               || (request.resource.data.paid.at == request.time && request.resource.data.paid.note.size() <= 300)))
         || (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tutorUid', 'groups', 'inviteCode'])
           && byInvite(request.resource.data.get('inviteCode', ''), resource.data, request.resource.data))
@@ -123,11 +125,14 @@ service cloud.firestore {
       match /parts/{i} {
         // the file itself: free lessons for everyone, the rest with access (trial, paid, staff)
         // and only the admin's files (common) or the student's own tutor's (owner, 2026-12-24)
-        allow get: if isTutor() || ((freeLesson(fileMeta(id).lesson) || hasAccess())
+        // a tutor opens own files and the common ones, not other tutors' (2026-12-25)
+        allow get: if isAdmin() || (isTutor() && (fileMeta(id).by == request.auth.uid || fileMeta(id).get('common', false) == true))
+          || ((freeLesson(fileMeta(id).lesson) || hasAccess())
           && (fileMeta(id).get('common', false) == true
             || (signedIn() && fileMeta(id).by == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', ''))));
         allow list: if false;
-        allow create: if isTutor() && request.resource.data.keys().hasOnly(['d', 'by']) && request.resource.data.by == request.auth.uid
+        allow create: if isTutor() && (!exists(/databases/$(database)/documents/mfiles/$(id)) || fileMeta(id).by == request.auth.uid)
+          && request.resource.data.keys().hasOnly(['d', 'by']) && request.resource.data.by == request.auth.uid
           && request.resource.data.d is string && request.resource.data.d.size() <= 700000;
         allow delete: if isTutor() && (resource.data.by == request.auth.uid || isAdmin());
       }
@@ -136,7 +141,9 @@ service cloud.firestore {
     match /clevels/{id} {
       // published tutor levels are paid content: a student needs the trial or paid access (owner, 2026-12-24)
       // a student sees only the admin's levels (common) and own tutor's (owner, 2026-12-24)
-      allow get, list: if isTutor() || (signedIn() && resource.data.published == true && hasAccess()
+      // a tutor reads own levels (drafts too) and the common ones; other tutors' levels only the admin
+      allow get, list: if isAdmin() || (isTutor() && resource.data.ownerUid == request.auth.uid)
+        || (signedIn() && resource.data.published == true && hasAccess()
         && (resource.data.get('common', false) == true
           || resource.data.ownerUid == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '')));
       allow create: if isTutor() && request.resource.data.ownerUid == request.auth.uid
@@ -172,7 +179,7 @@ service cloud.firestore {
     }
 
     match /assignments/{id} {
-      allow get, list: if isAdmin() || (signedIn() && (resource.data.studentUid == request.auth.uid || resource.data.tutorUid == request.auth.uid));
+      allow get, list: if isAdmin() || (signedIn() && resource.data.studentUid == request.auth.uid) || (isTutor() && resource.data.tutorUid == request.auth.uid);
       allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid
         && (isAdmin() || ownStudent(request.resource.data.studentUid))
         && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'studentUid', 'studentName', 'unit', 'lesson', 'step', 'title', 'items', 'due', 'note', 'createdAt'])
@@ -184,12 +191,17 @@ service cloud.firestore {
     // invites/{code}: a tutor's personal invitation (and a group's): the student who opens the link
     // is tied to this tutor (and joins the group). Anyone with the code reads it.
     match /invites/{code} {
+      // a group invitation only for the tutor's own group
+      function ownGroup() {
+        let g = request.resource.data.get('groupId', '');
+        return g == '' || get(/databases/$(database)/documents/groups/$(g)).data.tutorUid == request.auth.uid;
+      }
       allow get: if true;
       allow list: if signedIn() && resource.data.tutorUid == request.auth.uid;
-      allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid && code.size() == 6
+      allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid && code.size() == 6 && ownGroup()
         && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'groupId', 'groupName', 'at'])
         && request.resource.data.groupName is string && request.resource.data.groupName.size() <= 80;
-      allow update: if isTutor() && resource.data.tutorUid == request.auth.uid && request.resource.data.tutorUid == request.auth.uid
+      allow update: if isTutor() && resource.data.tutorUid == request.auth.uid && request.resource.data.tutorUid == request.auth.uid && ownGroup()
         && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'groupId', 'groupName', 'at']);
       allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
     }
@@ -197,7 +209,8 @@ service cloud.firestore {
     // groups/{id}: a tutor's group of students (members carry the id in users.groups);
     // live = code of the group's running lesson ('' when none)
     match /groups/{id} {
-      allow get: if signedIn();
+      allow get: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid)
+        || (signedIn() && id in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('groups', []));
       allow list: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
       allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['tutorUid', 'name', 'invite', 'live', 'at'])
@@ -210,17 +223,19 @@ service cloud.firestore {
 
     // submissions/{id}: homework a student sent to own tutor (in-app inbox); the tutor marks it checked
     match /submissions/{id} {
-      allow get, list: if isAdmin() || (signedIn() && (resource.data.studentUid == request.auth.uid || resource.data.tutorUid == request.auth.uid));
+      // tutorUid counts only while that person is a tutor: a removed tutor loses the works
+      allow get, list: if isAdmin() || (signedIn() && resource.data.studentUid == request.auth.uid) || (isTutor() && resource.data.tutorUid == request.auth.uid);
       allow create: if signedIn() && request.resource.data.studentUid == request.auth.uid
         && request.resource.data.tutorUid == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '')
         && request.resource.data.keys().hasOnly(['tutorUid', 'studentUid', 'studentName', 'unit', 'lesson', 'title', 'items', 'at', 'status', 'comment', 'grade', 'checkedAt'])
+        && request.resource.data.get('comment', '') == '' && request.resource.data.get('grade', '') == '' && request.resource.data.get('checkedAt', null) == null
         && request.resource.data.status == 'new' && request.resource.data.items is list && request.resource.data.items.size() <= 20
         && request.resource.data.title is string && request.resource.data.title.size() <= 200;
-      allow update: if signedIn() && resource.data.tutorUid == request.auth.uid
+      allow update: if isTutor() && resource.data.tutorUid == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'comment', 'grade', 'checkedAt'])
         && request.resource.data.comment is string && request.resource.data.comment.size() <= 2000
         && request.resource.data.grade is string && request.resource.data.grade.size() <= 20;
-      allow delete: if isAdmin() || (signedIn() && (resource.data.tutorUid == request.auth.uid || resource.data.studentUid == request.auth.uid));
+      allow delete: if isAdmin() || (signedIn() && resource.data.studentUid == request.auth.uid) || (isTutor() && resource.data.tutorUid == request.auth.uid);
     }
 
     // videos/{id}: a video a tutor added to a lesson; seen by the tutor, the tutor's students,
@@ -238,9 +253,12 @@ service cloud.firestore {
           && d.questions is list && d.questions.size() <= 20
           && d.all is bool && (d.all == false || isAdmin());
       }
-      allow get, list: if resource.data.all == true || isAdmin()
-        || (signedIn() && (resource.data.tutorUid == request.auth.uid
-          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '') == resource.data.tutorUid));
+      // videos of paid lessons need access like files and levels do; the free unit is open to everyone;
+      // a video block (unit "block") opens by its id only, it stands inside a lesson
+      allow get: if resource.data.all == true && resource.data.unit == 'block';
+      allow get, list: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid)
+        || (resource.data.all == true && (resource.data.unit == 'b1u01' || hasAccess()))
+        || (signedIn() && (resource.data.unit == 'b1u01' || hasAccess()) && ( get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '') == resource.data.tutorUid));
       allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid && okVideo();
       allow update: if (isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid)) && request.resource.data.tutorUid == resource.data.tutorUid && okVideo();
       allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
@@ -258,7 +276,7 @@ service cloud.firestore {
           && request.resource.data.route is string && request.resource.data.route.size() <= 200
           && request.resource.data.start is number && request.resource.data.minutes is number;
       }
-      allow get, list: if isAdmin() || (signedIn() && (resource.data.tutorUid == request.auth.uid || request.auth.uid in resource.data.members));
+      allow get, list: if isAdmin() || (signedIn() && request.auth.uid in resource.data.members) || (isTutor() && resource.data.tutorUid == request.auth.uid);
       allow create: if isTutor() && okClass();
       allow update: if isTutor() && resource.data.tutorUid == request.auth.uid && okClass();
       allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
@@ -273,7 +291,8 @@ service cloud.firestore {
       // everyone in the lesson sends actions inside blocks (play, flip, pick…) to the others
       allow update: if signedIn() && resource.data.active == true
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['act', 'updatedAt'])
-        && request.resource.data.act.by == request.auth.uid;
+        && request.resource.data.act.by == request.auth.uid
+        && request.resource.data.act.get('t', false) == false; // t = "from the tutor": only the tutor (rule above)
     }
   }
 }

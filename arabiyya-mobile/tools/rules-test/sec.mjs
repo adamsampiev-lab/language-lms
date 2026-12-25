@@ -2,7 +2,7 @@
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'fs';
 import { doc, getDoc, setDoc, updateDoc, getDocs, addDoc, deleteDoc, collection, serverTimestamp, Timestamp, query, where } from 'firebase/firestore';
-import { ref, uploadBytes, getBytes } from 'firebase/storage';
+import { ref, uploadBytes, getBytes, listAll } from 'firebase/storage';
 const env = await initializeTestEnvironment({
   projectId: 'yusr-test',
   firestore: { rules: readFileSync('firestore.rules', 'utf8'), host: '127.0.0.1', port: 8085 },
@@ -115,6 +115,79 @@ R.push(((await up('T1', 'videos/T2/x.mp4', 'video/mp4')) ? 'FAIL tutor uploads i
 R.push(((await up('T1', 'videos/T1/x.html', 'text/html')) ? 'FAIL tutor uploads non-video — ALLOWED' : 'OK   tutor cannot upload non-video'));
 R.push(((await up('T1', 'videos/T1/ok.mp4', 'video/mp4')) ? 'OK   tutor uploads own video' : 'FAIL tutor cannot upload own video'));
 R.push(((await up('S1', 'other/x.bin', 'application/octet-stream')) ? 'FAIL upload outside videos/ — ALLOWED' : 'OK   nothing outside videos/'));
+
+// ---- second round (owner, 2026-12-25): attacks a curious student or tutor could try by hand
+R.push('--- second round: profile');
+await env.withSecurityRulesDisabled(async (c) => {
+  const d = c.firestore();
+  await setDoc(doc(d, 'users/S1'), { name: 'S1', email: 's1@x.ru', createdAt: NOW, tutorRequest: false, tutorUid: 'T1', groups: [], paid: { at: NOW, note: 'x' } });
+  await setDoc(doc(d, 'users/EXT'), { name: 'EXT', email: 'ext@x.ru', createdAt: NOW, tutorRequest: false }); // a tutor the admin removed
+  await setDoc(doc(d, 'submissions/WX'), { tutorUid: 'EXT', studentUid: 'S2', studentName: 'S2', unit: 'b1u01', lesson: 1, title: 'x', items: [], at: NOW, status: 'new', comment: '', grade: '', checkedAt: null });
+  await setDoc(doc(d, 'assignments/AX'), { tutorUid: 'EXT', studentUid: 'S2', items: [] });
+  await setDoc(doc(d, 'classes/CX'), { tutorUid: 'EXT', members: ['S2'] });
+  await setDoc(doc(d, 'groups/G1'), { tutorUid: 'T1', name: 'g', invite: '', live: '', at: NOW });
+  await setDoc(doc(d, 'clevels/DR2'), { ownerUid: 'T2', ownerName: 'T2', title: 'draft', sub: '', published: false, order: 5, data: '[]', updatedAt: NOW });
+  await setDoc(doc(d, 'mfiles/F2'), { lesson: 'b1u05~1', name: 't2.pdf', type: 'application/pdf', size: 1, parts: 1, by: 'T2', at: NOW });
+  await setDoc(doc(d, 'mfiles/F2/parts/0'), { d: 'AAAA', by: 'T2' });
+  await setDoc(doc(d, 'liveSessions/LIV111'), { code: 'LIV111', tutorUid: 'T1', route: '/', active: true });
+  const V = { tutorName: 'x', lesson: 1, title: 'v', kind: 'link', url: 'u', path: '', thumb: '', questions: [], at: NOW };
+  await setDoc(doc(d, 'videos/PAID'), { ...V, tutorUid: 'ADM', unit: 'b1u05', all: true });
+  await setDoc(doc(d, 'videos/FREE'), { ...V, tutorUid: 'ADM', unit: 'b1u01', all: true });
+  await setDoc(doc(d, 'videos/BLK'), { ...V, tutorUid: 'ADM', unit: 'block', lesson: 0, all: true });
+  await setDoc(doc(d, 'users/S5'), { name: 'S5', email: 's5@x.ru', createdAt: Timestamp.fromMillis(Date.now() - 30 * 864e5), tutorRequest: false, tutorUid: 'T1' });
+});
+const S2 = as('S2').firestore(), S5 = as('S5').firestore(), T2 = as('T2').firestore(), EXT = as('EXT').firestore();
+await ok('student renames self after sending "I paid"', updateDoc(doc(S1, 'users/S1'), { name: 'Новое имя' }));
+await no('student sets a name that is not text', updateDoc(doc(S1, 'users/S1'), { name: { a: 1 } }));
+await no('student sets a huge name', updateDoc(doc(S1, 'users/S1'), { name: 'x'.repeat(5000) }));
+await no('student moves the start of the trial', updateDoc(doc(S1, 'users/S1'), { createdAt: serverTimestamp() }));
+await no('student deletes own profile (to restart the trial)', deleteDoc(doc(S1, 'users/S1')));
+await no('student recreates own profile over the old one', setDoc(doc(S1, 'users/S1'), { name: 'S1', email: 's1@x.ru', createdAt: serverTimestamp(), tutorRequest: false }));
+await no('student backdates the payment notice', updateDoc(doc(S1, 'users/S1'), { paid: { at: Timestamp.fromMillis(1), note: '' } }));
+R.push('--- second round: works, live lesson, groups');
+const W = { tutorUid: 'T1', studentUid: 'S1', studentName: 'S1', unit: 'b1u01', lesson: 1, title: 'x', items: [], at: serverTimestamp(), status: 'new', comment: '', grade: '', checkedAt: null };
+await ok('student sends a work', setDoc(doc(S1, 'submissions/N1'), W));
+await no('student sends a work with a grade already in it', setDoc(doc(S1, 'submissions/N2'), { ...W, grade: '5', comment: 'Отлично!' }));
+await ok('student acts in the lesson', updateDoc(doc(S1, 'liveSessions/LIV111'), { act: { by: 'S1', d: 'x', t: false, l: [] }, updatedAt: serverTimestamp() }));
+await no('student acts as if the tutor did it', updateDoc(doc(S1, 'liveSessions/LIV111'), { act: { by: 'S1', d: 'x', t: true, l: [] }, updatedAt: serverTimestamp() }));
+await no('student reads a group they are not in', getDoc(doc(S1, 'groups/G2')));
+await ok('tutor adds own student to own group', updateDoc(doc(T1, 'users/S1'), { groups: ['G1'] }));
+await ok('student reads own group', getDoc(doc(S1, 'groups/G1')));
+await no('tutor invites into another tutor group', setDoc(doc(T1, 'invites/BADINV'), { tutorUid: 'T1', tutorName: 'T1', groupId: 'G2', groupName: 'g', at: serverTimestamp() }));
+await ok('tutor invites into own group', setDoc(doc(T1, 'invites/GOODIN'), { tutorUid: 'T1', tutorName: 'T1', groupId: 'G1', groupName: 'g', at: serverTimestamp() }));
+R.push('--- second round: removed tutor, other tutors');
+await no('removed tutor reads a student work', getDoc(doc(EXT, 'submissions/WX')));
+await no('removed tutor lists works', getDocs(query(collection(EXT, 'submissions'), where('tutorUid', '==', 'EXT'))));
+await no('removed tutor checks a work', updateDoc(doc(EXT, 'submissions/WX'), { status: 'checked', comment: '', grade: '', checkedAt: NOW }));
+await no('removed tutor reads given homework', getDoc(doc(EXT, 'assignments/AX')));
+await no('removed tutor reads planned classes', getDoc(doc(EXT, 'classes/CX')));
+await ok('the student still reads that work', getDoc(doc(S2, 'submissions/WX')));
+await no('tutor reads another tutor draft level', getDoc(doc(T1, 'clevels/DR2')));
+await no('tutor lists all levels', getDocs(collection(T1, 'clevels')));
+await ok('tutor lists own levels (drafts too)', getDocs(query(collection(T2, 'clevels'), where('ownerUid', '==', 'T2'))));
+await ok('tutor lists common published levels', getDocs(query(collection(T1, 'clevels'), where('published', '==', true), where('common', '==', true))));
+await ok('admin lists all levels', getDocs(collection(ADM, 'clevels')));
+await no('tutor opens another tutor file', getDoc(doc(T1, 'mfiles/F2/parts/0')));
+await ok('tutor opens own file', getDoc(doc(T2, 'mfiles/F2/parts/0')));
+await ok('tutor opens a common file', getDoc(doc(T1, 'mfiles/FC/parts/0')));
+await no('tutor adds a part to another tutor file', setDoc(doc(T1, 'mfiles/F2/parts/1'), { d: 'AAAA', by: 'T1' }));
+await no('tutor gives himself the admin role', setDoc(doc(T1, 'admins/T1'), { since: 'x' }));
+R.push('--- second round: videos and access');
+const vq = (d, unit) => getDocs(query(collection(d, 'videos'), where('unit', '==', unit), where('lesson', '==', unit === 'block' ? 0 : 1), where('all', '==', true)));
+await no('student whose access ended reads a paid lesson video', getDoc(doc(S5, 'videos/PAID')));
+await no('anonymous lists paid lesson videos', vq(ANON, 'b1u05'));
+await no('anonymous lists block videos', vq(ANON, 'block'));
+await ok('student with access lists lesson videos', vq(S1, 'b1u05'));
+await ok('anonymous lists free unit videos', vq(ANON, 'b1u01'));
+await ok('a video block opens by its id', getDoc(doc(ANON, 'videos/BLK')));
+await ok('student with access lists own tutor videos', getDocs(query(collection(S1, 'videos'), where('unit', '==', 'b1u05'), where('lesson', '==', 1), where('tutorUid', '==', 'T1'))));
+const st = async (u, path) => { try { await getBytes(ref((u ? as(u) : env.unauthenticatedContext()).storage(), path)); return true; } catch { return false; } };
+const ls = async (u, path) => { try { await listAll(ref(as(u).storage(), path)); return true; } catch { return false; } };
+R.push((await st('S2', 'videos/T1/v.mp4')) ? 'FAIL student of another tutor downloads a tutor video file — ALLOWED (hole)' : 'OK   student of another tutor cannot download a tutor video file');
+R.push((await ls('S2', 'videos/T1')) ? 'FAIL student lists a tutor video folder — ALLOWED (hole)' : 'OK   student cannot list a tutor video folder');
+R.push((await st('T2', 'videos/T1/v.mp4')) ? 'FAIL tutor downloads another tutor video file — ALLOWED (hole)' : 'OK   tutor cannot download another tutor video file');
+R.push((await st('T1', 'videos/T1/v.mp4')) ? 'OK   tutor reads own video file' : 'FAIL tutor cannot read own video file');
+R.push((await st('ADM', 'videos/T1/v.mp4')) ? 'OK   admin reads a tutor video file' : 'FAIL admin cannot read a tutor video file');
 console.log(R.join('\n'));
 console.log(`\n${R.filter((x) => x.startsWith('OK')).length} OK, ${R.filter((x) => x.startsWith('FAIL')).length} FAIL`);
 await env.cleanup();
