@@ -37,6 +37,7 @@ LAB = {
     "for": L("чтобы", "in order to", "السَّبَبُ"), "whom": L("с кем", "whom", "مَنْ"), "by": L("на чём", "by what", "الوَسيلَةُ"),
     "prep": L("предлог", "preposition", "حَرْفُ الجَرِّ"), "gen": L("слово с ـِ", "noun with ـِ", "الاِسْمُ المَجْرورُ"), "present": L("настоящее", "present", "المُضارِعُ"),
     "noun": L("имя", "noun", "الاِسْمُ"), "particle": L("частица", "particle", "الحَرْفُ"),
+    "obj": L("кого, что", "whom, what", "المَفْعولُ بِهِ"), "subj": L("о чём говорим", "what we talk about", "المُبْتَدَأُ"), "pred": L("что о нём говорим", "what we say about it", "الخَبَرُ"),
     "masc": L("мужской род", "masculine", "مُذَكَّرٌ"), "fem": L("женский род", "feminine", "مُؤَنَّثٌ"), "third": L("о ком говорят", "spoken about", "الغائِبُ"), "second": L("к кому обращаются", "spoken to", "المُخاطَبُ"), "first": L("кто говорит", "the speaker", "المُتَكَلِّمُ"),
     "youall": L("вы", "you (all)", "أَنْتُمْ"), "travel": L("едем", "we travel", "السَّفَرُ"),
 }
