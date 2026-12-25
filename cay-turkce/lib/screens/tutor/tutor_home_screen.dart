@@ -21,6 +21,25 @@ import 'tutor_shell.dart';
 class TutorHomeScreen extends StatelessWidget {
   const TutorHomeScreen({super.key});
 
+  /// Icon and label; on a phone only the icon, so the page title fits.
+  static Widget _action(BuildContext context, IconData icon, String label, VoidCallback onPressed, {int count = 0}) {
+    if (!Breakpoints.isPhone(context)) {
+      return TextButton.icon(onPressed: onPressed, icon: Icon(icon, size: 18), label: CountLabel(label, count));
+    }
+    final c = context.c;
+    return IconButton(
+      tooltip: label,
+      onPressed: onPressed,
+      icon: Badge(
+        isLabelVisible: count > 0,
+        label: Text('$count'),
+        backgroundColor: c.accent,
+        textColor: c.onAccent,
+        child: Icon(icon, color: c.accent),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
@@ -33,21 +52,9 @@ class TutorHomeScreen extends StatelessWidget {
     return TutorShell(
       title: l.tutorArea,
       actions: [
-        TextButton.icon(
-          onPressed: () => context.go('/tutor/inbox'),
-          icon: const Icon(Icons.inbox_outlined, size: 18),
-          label: CountLabel(Breakpoints.isPhone(context) ? '' : l.inbox, tutoring.submissions.length),
-        ),
-        TextButton.icon(
-          onPressed: () => context.go('/tutor/students'),
-          icon: const Icon(Icons.people_outline, size: 18),
-          label: CountLabel(Breakpoints.isPhone(context) ? '' : l.students, tutoring.tutorRequests),
-        ),
-        TextButton.icon(
-          onPressed: () => openStudentView(context),
-          icon: const Icon(Icons.visibility_outlined, size: 18),
-          label: Text(Breakpoints.isPhone(context) ? '' : l.preview),
-        ),
+        _action(context, Icons.inbox_outlined, l.inbox, () => context.go('/tutor/inbox'), count: tutoring.submissions.length),
+        _action(context, Icons.people_outline, l.students, () => context.go('/tutor/students'), count: tutoring.tutorRequests),
+        _action(context, Icons.visibility_outlined, l.preview, () => openStudentView(context)),
         IconButton(
           tooltip: l.signOut,
           icon: const Icon(Icons.logout),

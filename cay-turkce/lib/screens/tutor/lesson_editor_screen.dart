@@ -17,6 +17,7 @@ import '../../sections/section_view.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/localized.dart';
+import '../../widgets/back_arrow.dart';
 import '../../widgets/common.dart';
 import 'editor_fields.dart';
 import 'section_editors.dart';
@@ -137,15 +138,15 @@ class _LessonEditorScreenState extends State<LessonEditorScreen> {
   Future<void> _back() async {
     final l = AppLocalizations.of(context);
     if (_dirty && !await confirmDialog(context, l.discardChanges, l.leave)) return;
-    if (mounted) context.go('/tutor');
+    if (mounted) goBack(context);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    if (_error != null) return TutorShell(title: l.editLesson, onBack: () => context.go('/tutor'), child: Text(_error!));
+    if (_error != null) return TutorShell(title: l.editLesson, child: Text(_error!));
     if (_draft == null) {
-      return TutorShell(title: l.editLesson, onBack: () => context.go('/tutor'), child: const Center(child: CircularProgressIndicator()));
+      return TutorShell(title: l.editLesson, child: const Center(child: CircularProgressIndicator()));
     }
     final cfg = context.read<AppConfig>();
     final uiLang = context.select<AppState, String>((s) => s.uiLang);

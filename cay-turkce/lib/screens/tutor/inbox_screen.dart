@@ -2,7 +2,6 @@
 // tutor opens one, writes a comment and a grade and presses "Checked".
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/tutoring_service.dart';
@@ -35,7 +34,6 @@ class _InboxScreenState extends State<InboxScreen> {
 
     return TutorShell(
       title: l.inbox,
-      onBack: () => context.go('/tutor'),
       maxWidth: 760,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Wrap(spacing: 8, children: [

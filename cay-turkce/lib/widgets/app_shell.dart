@@ -15,6 +15,7 @@ import '../data/tutoring_service.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import 'back_arrow.dart';
 import 'brand_mark.dart';
 import 'common.dart';
 import 'live_banner.dart';
@@ -184,6 +185,8 @@ class _TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final cfg = context.read<AppConfig>();
     final wide = !Breakpoints.isPhone(context);
+    // Below this the switches don't fit beside the name; they move to the sheet.
+    final roomy = MediaQuery.sizeOf(context).width >= 1000;
     return Container(
       decoration: BoxDecoration(
         color: context.c.surface,
@@ -197,19 +200,21 @@ class _TopBar extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: wide ? 32 : 12, vertical: 10),
             child: Row(
               children: [
-                InkWell(
-                  borderRadius: BorderRadius.circular(8),
-                  onTap: () => context.go('/'),
-                  child: Padding(
-                    padding: const EdgeInsets.all(4),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      const BrandMark(size: 32),
-                      const SizedBox(width: 10),
-                      AppNameText(cfg.appName, fontSize: 19),
-                    ]),
+                // Phones have no room for both the arrow and the logo.
+                BackArrow(otherwise: wide ? null : _home(context, const BrandMark(size: 32))),
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: _home(
+                      context,
+                      Row(mainAxisSize: MainAxisSize.min, children: [
+                        if (wide) ...[const BrandMark(size: 32), const SizedBox(width: 10)],
+                        AppNameText(cfg.appName, fontSize: 19),
+                      ]),
+                    ),
                   ),
                 ),
-                const Spacer(),
                 // Grammar tab: always one tap away, on every screen.
                 if (wide)
                   TextButton.icon(
@@ -223,7 +228,7 @@ class _TopBar extends StatelessWidget {
                     icon: Icon(Icons.menu_book_rounded, color: context.c.accent),
                     onPressed: () => context.go('/grammar'),
                   ),
-                if (wide) ...[
+                if (roomy) ...[
                   const _Switches(),
                   const SizedBox(width: 8),
                 ] else
@@ -245,6 +250,12 @@ class _TopBar extends StatelessWidget {
       ),
     );
   }
+
+  Widget _home(BuildContext context, Widget child) => InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: () => context.go('/'),
+        child: Padding(padding: const EdgeInsets.all(4), child: child),
+      );
 
   void _openSettingsSheet(BuildContext context) {
     showModalBottomSheet(

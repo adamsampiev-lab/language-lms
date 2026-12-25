@@ -9,7 +9,6 @@
 // access is still running); "Turn off access" removes it.
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../config/app_config.dart';
@@ -51,7 +50,6 @@ class _StudentsScreenState extends State<StudentsScreen> {
     final cfg = context.read<AppConfig>();
     return TutorShell(
       title: l.students,
-      onBack: () => context.go('/tutor'),
       maxWidth: 900,
       child: StreamBuilder<List<StudentProfile>>(
         stream: _stream,

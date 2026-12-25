@@ -48,6 +48,7 @@ import 'screens/tutor/tutor_area.dart' deferred as tutor;
 import 'screens/unit_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
+import 'utils/page_history.dart';
 import 'widgets/board.dart';
 import 'widgets/deferred_screen.dart';
 import 'widgets/live_sync.dart';
@@ -78,6 +79,7 @@ class _LmsAppState extends State<LmsApp> {
     _account = _accountKey();
     _live.addListener(_followLive);
     _auth.addListener(_followAccount);
+    _router.routerDelegate.addListener(_remember);
     _router.routerDelegate.addListener(_shareRoute);
     // A lesson picked up again after a page reload.
     WidgetsBinding.instance.addPostFrameCallback((_) => _followLive());
@@ -87,9 +89,12 @@ class _LmsAppState extends State<LmsApp> {
   void dispose() {
     _live.removeListener(_followLive);
     _auth.removeListener(_followAccount);
+    _router.routerDelegate.removeListener(_remember);
     _router.routerDelegate.removeListener(_shareRoute);
     super.dispose();
   }
+
+  void _remember() => pageHistory.opened(_router.routerDelegate.currentConfiguration.uri);
 
   bool get _withTutor => _auth.isTutor || (_auth.profile?.tutorUid ?? '').isNotEmpty;
   String _accountKey() => '${_auth.uid} $_withTutor';
@@ -99,6 +104,7 @@ class _LmsAppState extends State<LmsApp> {
     final now = _accountKey();
     if (now == _account) return;
     _account = now;
+    if (!_auth.isSignedIn) pageHistory.clear();
     if (!_live.inLesson) context.read<AppState>().setModeFor(withTutor: _withTutor);
   }
 

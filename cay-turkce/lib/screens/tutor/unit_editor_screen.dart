@@ -12,8 +12,10 @@ import '../../models/content.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/localized.dart';
+import '../../widgets/back_arrow.dart';
 import '../../widgets/common.dart';
 import 'editor_fields.dart';
+import 'tutor_home_screen.dart' show confirmDialog;
 import 'tutor_shell.dart';
 
 class UnitEditorScreen extends StatefulWidget {
@@ -86,11 +88,17 @@ class _UnitEditorScreenState extends State<UnitEditorScreen> {
     }
   }
 
+  Future<void> _back() async {
+    final l = AppLocalizations.of(context);
+    if (_dirty && !await confirmDialog(context, l.discardChanges, l.leave)) return;
+    if (mounted) goBack(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final d = _d;
-    if (d == null) return TutorShell(title: l.editUnit, onBack: () => context.go('/tutor'), child: Text(l.notFound));
+    if (d == null) return TutorShell(title: l.editUnit, child: Text(l.notFound));
     final cfg = context.read<AppConfig>();
     final uiLang = context.select<AppState, String>((s) => s.uiLang);
     final target = cfg.targetLanguageCode;
@@ -99,7 +107,7 @@ class _UnitEditorScreenState extends State<UnitEditorScreen> {
 
     return TutorShell(
       title: _isNew ? l.newUnit : l.editUnit,
-      onBack: () => context.go('/tutor'),
+      onBack: _back,
       maxWidth: 820,
       actions: [
         Padding(
