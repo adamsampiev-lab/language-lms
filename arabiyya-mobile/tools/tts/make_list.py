@@ -87,10 +87,25 @@ def collect(lessons):
                     out.setdefault(audio_key(x), {'text': x.strip(), 'voice': NARRATOR_F if says_woman(x) else NARRATOR})
 
             walk(st)
+        for part in l.get('rule', []):  # examples of the explanation; "say" = recorded already with an exercise
+            for e in part['e']:
+                if 'say' not in e:
+                    out.setdefault(audio_key(e['ar']), {'text': e['ar'], 'voice': NARRATOR_F if says_woman(e['ar']) else NARRATOR})
     return [{'key': k, **v} for k, v in out.items()]
 
 
+def missing():
+    """python3 tools/tts/make_list.py missing -> tools/tts/b1-missing.json: every text of level 1 without a recording"""
+    clips = json.loads((ROOT / 'public/audio/manifest.json').read_text())
+    items = {i['key']: i for f in sorted((ROOT / 'public/content/b1').glob('b1u*.json')) for i in collect(json.loads(f.read_text())['lessons'])}
+    items = [i for k, i in items.items() if k not in clips and re.search('[\u0621-\u063a\u0641-\u064a]', i['text'])]
+    (Path(__file__).parent / 'b1-missing.json').write_text(json.dumps(items, ensure_ascii=False, indent=1))
+    print('missing', len(items))
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['missing']:
+        sys.exit(missing())
     unit, *ns = sys.argv[1:]
     data = json.loads((ROOT / f'public/content/{unit[:unit.index("u")]}/{unit}.json').read_text())
     lessons = [l for l in data['lessons'] if not ns or str(l['n']) in ns]

@@ -32,7 +32,7 @@ export function Home() {
   if (k < 0) k = at;
   const unit = all[k]?.u ?? idx.units[0];
   const lesson = all[k]?.l ?? unit.lessons[0];
-  const resume = last && last.unit === unit.id && last.lesson === lesson.n ? last.step : 0;
+  const resume = last && last.unit === unit.id && last.lesson === lesson.n ? `?s=${last.step}` : ''; // not started: the lesson opens at its beginning
   return (
     <Shell>
       <div className="hero panel">
@@ -44,7 +44,7 @@ export function Home() {
           <h1 className="display">{t('heroTitle')}</h1>
           <p className="lead">{t('heroText')}</p>
           <div className="btn-row">
-            <button className="btn" onClick={() => go(`/lesson/${unit.id}/${lesson.n}?s=${resume}`)}>
+            <button className="btn" onClick={() => go(`/lesson/${unit.id}/${lesson.n}${resume}`)}>
               {t('continue')}: {t('unit')} {unit.n} · {t('lesson')} {lesson.n} · {KIND[lesson.kind][lang]}
             </button>
             <button className="btn ghost" onClick={() => go('/words')}>

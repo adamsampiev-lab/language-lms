@@ -22,8 +22,29 @@ export function Ar({ children, big, className = '' }: { children: string; big?: 
   );
 }
 
+/** Isolates Arabic runs inside Russian/English text so quotes and commas stay in place. */
+const AR_RUN = /([\u0600-\u06FF][\u0600-\u06FF\s/….]*[\u0600-\u06FF؟]|[\u0600-\u06FF])/g;
+const BARE_MARK = /^ـ[\u064B-\u0652]$/;
+export function Mixed({ text }: { text: string }) {
+  const { lang } = useI18n();
+  if (lang === 'ar') return <>{fullVowels(text)}</>;
+  return (
+    <>
+      {text.split(AR_RUN).map((part, i) =>
+        i % 2 ? (
+          <bdi key={i} dir="rtl" lang="ar" className={`ar-in ${BARE_MARK.test(part) ? 'ar-mark' : ''}`}>
+            {fullVowels(part)}
+          </bdi>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 /** Round play button. Shows "audio soon" when there is no recording and no device voice. */
-export function Play({ text, small, label }: { text: string; small?: boolean; label?: boolean }) {
+export function Play({ text, small, label, quiet }: { text: string; small?: boolean; label?: boolean; quiet?: boolean }) {
   const { t } = useI18n();
   const [src, setSrc] = useState<AudioSource | null>(null);
   const [busy, setBusy] = useState(false);
@@ -36,6 +57,7 @@ export function Play({ text, small, label }: { text: string; small?: boolean; la
     await play(text);
     setBusy(false);
   });
+  if (src === 'none' && quiet) return <span />; // no recording: nothing instead of a crossed-out speaker
   if (src === 'none')
     return (
       <span className={`play off ${small ? 'small' : ''}`} title={t('audioSoon')}>

@@ -75,12 +75,23 @@ export type LessonKind =
   | 'video'
   | 'test';
 
+/** One part of a grammar lesson's explanation («Правило»), shown before the practice. */
+export interface RulePart {
+  x: number[]; // numbers of the lesson's steps (from 1) this part explains
+  h: L;
+  p: L;
+  f: [L, string][]; // word-order scheme: caption, Arabic word
+  e: { ar: string; tr: L; say?: string }[]; // examples; say = the recorded wording when it differs
+  w: L; // common mistake
+}
+
 export interface Lesson {
   n: number;
   kind: LessonKind;
   title: L;
   pages: number[]; // PDF pages of this lesson in the book part
   steps: Step[];
+  rule?: RulePart[]; // kept outside steps: step numbers are saved in students' progress
   mins?: number; // rough lesson length in minutes
 }
 

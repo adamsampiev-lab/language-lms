@@ -202,10 +202,6 @@ a { color: inherit; }
 .lesson-title { font-family: var(--display); font-weight: 700; font-size: 19px; }
 
 /* ---------- lesson ---------- */
-.lesson-strip { display: flex; gap: 8px; overflow-x: auto; margin: 18px -16px 14px; padding: 0 16px 4px; scrollbar-width: none; scroll-margin-top: 80px; }
-.lesson-strip::-webkit-scrollbar { display: none; }
-.sc { flex: none; display: flex; align-items: center; gap: 10px; border: 1px solid transparent; background: transparent; border-radius: 10px; padding: 8px 10px; color: var(--muted); font-weight: 500; white-space: nowrap; }
-.sc.on { background: var(--surface); border-color: var(--accent); color: var(--ink); font-weight: 700; }
 .sc-n { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--muted); }
 .sc-n .icon { width: 13px; height: 13px; }
 /* numbered boxes (owner 2026-12-25): the number always stays; here = outlined, done = filled */
@@ -396,8 +392,6 @@ a { color: inherit; }
 /* ---------- desktop: Çay & Türkçe two-pane lesson, calmer media sizes ---------- */
 @media (min-width: 1024px) {
   .lesson-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 24px; }
-  .lesson-strip { flex-direction: column; overflow: visible; margin: 0; padding: 0; gap: 4px; position: sticky; top: 84px; }
-  .sc { white-space: normal; text-align: start; }
   .step-panel { padding: 28px 32px; }
   .step-body { max-width: 820px; margin-inline: auto; }
   .dialogue .hero { max-height: 380px; width: 100%; object-fit: contain; background: var(--surface2); }
@@ -1453,3 +1447,63 @@ main.page > .pills button { flex: none; }
 .hw-switch, .hw-switch > * { min-width: 0; }
 .hw-switch { grid-template-columns: minmax(0, 1fr); }
 .hw-pick select { flex: 1 1 100%; width: 100%; }
+
+/* lesson sections (owner 2026-12-25): cells that fit the phone, a list on the left on a computer.
+   The number always stays: outline = you are here, gold fill = done, dashed = opened, not finished */
+.lesson-secs { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 2px; margin: 16px 0 12px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: 80px; }
+.lesson-secs[data-n="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lesson-secs:is([data-n="7"], [data-n="8"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ls { border: 0; background: none; color: var(--muted); border-radius: 11px; min-width: 0; min-height: 58px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11.5px; font-weight: 600; letter-spacing: -.02em; }
+.ls.on { box-shadow: inset 0 0 0 2px var(--accent); color: var(--ink); }
+.ls-box { display: flex; align-items: center; gap: 4px; }
+.ls-n { min-width: 22px; height: 22px; padding: 0 5px; border-radius: 7px; display: grid; place-items: center; border: 1.5px solid var(--line); font-size: 11px; font-weight: 700; letter-spacing: 0; }
+.ls-c { font-size: 11.5px; letter-spacing: 0; white-space: nowrap; }
+.ls.seen .ls-n { border: 1.5px dashed var(--accent); color: var(--accent-ink); }
+.ls.on .ls-n { border: 2px solid var(--accent); color: var(--accent-ink); }
+.ls.ok .ls-n { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ls-s, .ls-l { max-width: 100%; text-align: center; overflow-wrap: anywhere; line-height: 1.15; }
+.ls-l { display: none; }
+.step-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.ls-sub { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.ls-sub button { flex: 1 1 40px; max-width: 64px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--muted); font-weight: 700; font-size: 16px; }
+.ls-sub .seen { border: 1.5px dashed var(--accent); color: var(--accent-ink); }
+.ls-sub .on { border: 3px solid var(--accent); color: var(--accent-ink); }
+.ls-sub .ok { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ls-sub .ok.on { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 429px) { .ls { font-size: 10.5px; letter-spacing: -.03em; } }
+@media (min-width: 900px) {
+  .lesson-secs, .lesson-secs[data-n] { grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0; padding: 0; background: none; border: 0; position: sticky; top: 84px; }
+  .ls { flex-direction: row; justify-content: flex-start; gap: 12px; font-size: 16px; letter-spacing: 0; padding: 8px 12px; min-height: 48px; }
+  .ls-n { min-width: 26px; height: 26px; font-size: 13px; }
+  .ls-box { display: contents; }
+  .ls-c { order: 2; font-size: 14px; }
+  .ls-s { display: none; }
+  .ls-l { display: inline; text-align: start; margin-inline-end: auto; }
+}
+
+/* «Правило»: explanation before the practice, and its window over an exercise */
+.rules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.rule { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.rule h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.35; }
+.rule p { margin: 0 0 12px; line-height: 1.6; }
+.rule .ar-in { font-size: 1.12em; }
+.ar-in.ar-mark, .rule .ar-in.ar-mark { font-size: 1.5em; line-height: 1; } /* a bare ending: ـُ ـٍ */
+.rule-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.rule-form > span { background: var(--gold-soft, var(--surface2)); border-radius: 12px; padding: 4px 14px 8px; text-align: center; }
+.rule-form .ar { display: block; font-weight: 700; line-height: 1.7; }
+.rule-form small { display: block; color: var(--muted); font-size: 13px; }
+.rule-exs { display: grid; gap: 2px; }
+.rule-exs > div { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 10px; align-items: center; border-top: 1px solid var(--line); padding: 6px 0; }
+.rule-ex { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 14px; min-width: 0; }
+.rule-ex .ar { font-weight: 700; margin-inline-end: auto; } /* the span is RTL: its end is on the left */
+.rule-ex .muted { font-size: 15px; }
+.rule .rule-warn { background: var(--surface2); border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; font-size: 15px; }
+.rule-btn { border: 1px solid var(--accent); background: var(--surface); color: var(--accent-ink); border-radius: 12px; min-height: 44px; padding: 0 16px; font-weight: 700; display: inline-flex; gap: 8px; align-items: center; }
+.rule-btn svg { width: 18px; height: 18px; }
+.rule-dlg { border: 0; padding: 0; margin: auto auto 0; width: min(720px, 100%); max-width: none; max-height: 86dvh; border-radius: 22px 22px 0 0; background: var(--bg); color: var(--ink); }
+.rule-dlg::backdrop { background: rgba(0, 0, 0, .66); }
+.rule-dlg-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 1; background: var(--bg); padding: 10px 16px; }
+.rule-dlg-in { padding: 4px 16px 24px; }
+.rule-dlg .rules { margin: 0; }
+@media (min-width: 700px) { .rule-dlg { margin: auto; border-radius: 22px; } }
+@media (min-width: 1100px) { .step-panel .step-top ~ .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } .step-panel .step-top ~ .rules > :last-child:nth-child(odd) { grid-column: 1 / -1; } }

@@ -8,6 +8,11 @@ import { Icon } from './ui';
 
 const T: Record<string, Record<Lang, string>> = {
   title: { ar: 'مواد إضافية', en: 'Extra materials', ru: 'Дополнительные материалы' },
+  intro: {
+    ar: 'هُنا يَتْرُكُ المُعَلِّمُ مِلَفّاتٍ إِضافِيَّةً وَرَوابِطَ إِلى مَوادِّ التَّطْبيقِ وَإِلى مَوادَّ خارِجِيَّةٍ.',
+    en: 'Here the tutor leaves extra files, links to materials in the app and to outside materials.',
+    ru: 'Здесь репетитор оставляет дополнительные файлы, ссылки к материалам приложения и ко внешним материалам.',
+  },
   empty: { ar: 'لا توجد ملفات بعد.', en: 'No files yet.', ru: 'Пока нет файлов.' },
   emptyStaff: {
     ar: 'أضف ملفات PDF أو Word لهذا الدرس: يراها الطلاب هنا.',
@@ -125,6 +130,7 @@ export function Files({ unit, lesson, manage }: { unit: string; lesson: number; 
 
   return (
     <div className="files stack">
+      <p className="muted">{t('intro')}</p>
       {files === null ? (
         <div className="file-skel" aria-busy="true" />
       ) : files.length === 0 ? (

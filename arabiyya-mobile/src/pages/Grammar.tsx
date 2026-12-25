@@ -1,31 +1,12 @@
 // Grammar: every unit's grammar lesson, book by book. Ready units open the lesson;
 // units with scans open the book pages; the rest say "coming soon".
 import { loadIndex, useLoad } from '../content';
-import { fullVowels } from '../script';
 import { useI18n } from '../i18n';
 import { go } from '../router';
 import { useProgress } from '../store';
-import { Ar, Icon } from '../components/ui';
+import { Ar, Icon, Mixed } from '../components/ui';
 import { Crumbs, Footer, PillToggle, Shell } from '../components/shell';
 import { useState } from 'react';
-
-/** Isolates Arabic runs inside Russian/English text so quotes and commas stay in place. */
-const AR_RUN = /([\u0600-\u06FF][\u0600-\u06FF\s/….]*[\u0600-\u06FF؟]|[\u0600-\u06FF])/g;
-function Mixed({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(AR_RUN).map((part, i) =>
-        i % 2 ? (
-          <bdi key={i} dir="rtl" className="ar-in">
-            {fullVowels(part)}
-          </bdi>
-        ) : (
-          part
-        ),
-      )}
-    </>
-  );
-}
 
 export function Grammar() {
   const { t, tx, lang } = useI18n();

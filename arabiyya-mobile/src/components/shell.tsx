@@ -11,7 +11,7 @@ import { useI18n } from '../i18n';
 import { go, goBack, useRoute } from '../router';
 import { currentOwner, onOwnerChange, setSetting, useSettings } from '../store';
 import { answerAdopt, useAdoptAsk } from '../sync';
-import { Icon } from './ui';
+import { Icon, Mixed } from './ui';
 import type { Lang } from '../types';
 
 export function Shell({ children, banner = true }: { children: ReactNode; banner?: boolean }) {
@@ -293,7 +293,7 @@ export function InstructionBox({ text }: { text: string }) {
   return (
     <div className="ibox">
       <span className="ibox-tag">{t('you')}</span>
-      <span>{text}</span>
+      <span><Mixed text={text} /></span>
     </div>
   );
 }

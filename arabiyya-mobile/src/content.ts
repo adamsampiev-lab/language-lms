@@ -100,10 +100,13 @@ export function loadUnit(id: string): Promise<UnitContent> {
   if (!units.has(id))
     units.set(
       id,
-      Promise.all([loadBuiltIn(id), loadOverride(id)]).then(([u, o]) => (o ? { ...u, lessons: o } : u)),
+      Promise.all([loadBuiltIn(id), loadOverride(id)]).then(([u, o]) => (o ? { ...u, lessons: withRules(o, u.lessons) } : u)),
     );
   return units.get(id)!;
 }
+/** A unit corrected by the admin was saved without the explanations (or with old ones): take the shipped ones. */
+const withRules = (own: Lesson[], shipped: Lesson[]) =>
+  own.map((l) => ({ ...l, rule: l.kind === 'grammar' ? shipped.find((x) => x.n === l.n && x.kind === 'grammar')?.rule : undefined }));
 /** The ready-made unit as shipped, without the admin's corrections. */
 export const loadBuiltIn = (id: string) =>
   fetch(`content/${id.slice(0, id.indexOf('u'))}/${id}.json`)

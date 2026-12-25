@@ -127,6 +127,13 @@ const S = {
   hwToUnit: { ar: 'إِلى الْوَحْدَةِ', en: 'Back to the unit', ru: 'К юниту' },
   hwLeftNote: { ar: 'لَمْ تُتِمَّ الْواجِبَ بَعْدُ. يُمْكِنُكَ الْعَوْدَةُ إِلَيْهِ في أَيِّ وَقْتٍ.', en: 'The homework is not finished yet. You can come back to it any time.', ru: 'Домашка пока не доделана. К ней можно вернуться в любой момент.' },
   leftHw: { ar: 'أَتِمَّ كُلَّ بُنُودِ الْواجِبِ', en: 'do every homework item', ru: 'выполните все пункты домашки' },
+  rule: { ar: 'القاعِدَةُ', en: 'Rule', ru: 'Правило' },
+  ruleFor: { ar: 'قاعِدَةُ هٰذا التَّدْريبِ', en: 'The rule for this exercise', ru: 'Правило к этому заданию' },
+  ruleHint: { ar: 'اِقْرَأْ وَاسْتَمِعْ إِلى الأَمْثِلَةِ، ثُمَّ انْتَقِلْ إِلى التَّدْريبِ.', en: 'Read and listen to the examples, then go on to the practice.', ru: 'Прочитайте и послушайте примеры, потом переходите к тренировке.' },
+  ruleWarn: { ar: 'اِنْتَبِهْ:', en: 'Watch out.', ru: 'Обратите внимание.' },
+  ofN: { ar: '{a} مِنْ {b}', en: '{a} of {b}', ru: '{a} из {b}' },
+  sections: { ar: 'أَقْسامُ الدَّرْسِ', en: 'Lesson sections', ru: 'Разделы урока' },
+  exerciseN: { ar: 'التَّدْريبُ {n}', en: 'Exercise {n}', ru: 'Упражнение {n}' },
   stepSeen: { ar: 'شُوهِدَ، لَمْ يُنْجَزْ بَعْدُ', en: 'Viewed, not done yet', ru: 'Просмотрено, но не выполнено' },
   stepDone: { ar: 'أُنْجِز', en: 'Done', ru: 'Выполнено' },
   check: { ar: 'تحقّق', en: 'Check', ru: 'Проверить' },
@@ -275,6 +282,11 @@ export const KIND: Record<string, Record<Lang, string>> = {
   test: { ar: 'اختبار', en: 'Test', ru: 'Тест' },
 };
 
+/** Section names that do not fit a narrow phone cell, shortened. */
+export const STEP_SHORT: Record<string, Record<Lang, string>> = {
+  homework: { ar: 'الواجب', en: 'Homework', ru: 'Домашка' },
+  files: { ar: 'ملفات', en: 'Files', ru: 'Файлы' },
+};
 export const STEP: Record<string, Record<Lang, string>> = {
   dialogues: { ar: 'الحوارات', en: 'Dialogues', ru: 'Диалоги' },
   files: { ar: 'مواد إضافية', en: 'Extra materials', ru: 'Доп. материалы' },

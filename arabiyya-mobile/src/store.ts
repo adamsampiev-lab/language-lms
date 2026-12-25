@@ -199,8 +199,10 @@ export function markStep(unit: string, lesson: number, step: number) {
     localStorage.setItem(daysKey(), JSON.stringify(Object.fromEntries(keep.map((k) => [k, d[k]]))));
   }
   // which steps were really opened ("v3"): jumping ahead doesn't count the steps in between
-  const sv = p.solved?.[key] ?? [];
-  const solved = sv.includes(`v${step}`) ? p.solved : { ...p.solved, [key]: [...sv, `v${step}`] };
+  let sv = p.solved?.[key] ?? [];
+  // progress from before that list existed: every step up to the furthest stays counted
+  if (!sv.some((x) => x.startsWith('v')) && key in p.steps) sv = [...sv, ...Array.from({ length: p.steps[key] + 1 }, (_, i) => `v${i}`)];
+  const solved = { ...p.solved, [key]: sv.includes(`v${step}`) ? sv : [...sv, `v${step}`] };
   set({
     ...state,
     progress: { ...p, solved, steps: { ...p.steps, [key]: Math.max(step, p.steps[key] ?? 0) }, last: { unit, lesson, step, at: Date.now() } },

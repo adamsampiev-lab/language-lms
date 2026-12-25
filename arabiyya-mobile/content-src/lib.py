@@ -137,6 +137,8 @@ def unit(uid, part, lessons):
                 _letters_to_names(s)
         l["steps"] = [s for s in l["steps"] if s["t"] != "homework"] + [_homework(l)]
         l["mins"] = _minutes(l)
+    import rules
+    rules.attach(uid, lessons)
     book = uid[: uid.index("u")]
     out = os.path.join(ROOT, "public", "content", book)
     os.makedirs(out, exist_ok=True)
