@@ -50,7 +50,7 @@ def text(title, page, img, ar, ru, en):
 
 def cues(*ps):
     """Drill lines: what is given and the model answer."""
-    return [{"cue": a, "model": [b]} for a, b in ps]
+    return [{"cue": a, "model": b if isinstance(b, list) else [b]} for a, b in ps]
 
 
 def ex(*ts):
