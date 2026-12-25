@@ -10,7 +10,7 @@ MARKS = re.compile('[\u064b-\u0652\u0670\u0656-\u065f\u06d6-\u06ed]')
 NARRATOR = 'ar-XA-Chirp3-HD-Charon'
 MALE = ['ar-XA-Chirp3-HD-Charon', 'ar-XA-Chirp3-HD-Puck', 'ar-XA-Chirp3-HD-Fenrir']
 FEMALE = ['ar-XA-Chirp3-HD-Kore', 'ar-XA-Chirp3-HD-Aoede', 'ar-XA-Chirp3-HD-Leda']
-FEMALE_NAMES = {'خديجة', 'مريم', 'فاطمة', 'زينب', 'عائشة', 'سارة', 'هند', 'ليلى', 'نورة', 'هدى', 'أمل', 'ندى', 'إلهام', 'سعاد', 'أسماء', 'رقية', 'حفصة'}
+FEMALE_NAMES = {'خديجة', 'مريم', 'فاطمة', 'زينب', 'عائشة', 'سارة', 'هند', 'ليلى', 'نورة', 'هدى', 'أمل', 'ندى', 'إلهام', 'سعاد', 'أسماء', 'رقية', 'حفصة', 'الأم', 'الزوجة'}
 
 
 def norm(x: str) -> str:

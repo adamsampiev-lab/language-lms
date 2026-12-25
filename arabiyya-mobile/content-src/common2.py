@@ -48,6 +48,22 @@ def text(title, page, img, ar, ru, en):
     return step("text", title, page, img=img, ar=ar, tr=tr(ru, en))
 
 
+def cues(*ps):
+    """Drill lines: what is given and the model answer."""
+    return [{"cue": a, "model": [b]} for a, b in ps]
+
+
+def ex(*ts):
+    """Example sentences to read and repeat: (Arabic, Russian, English)."""
+    return [{"ar": a, "tr": tr(r, e)} for a, r, e in ts]
+
+
+def group(q, right, wrong):
+    """Pick the two words that belong to the group."""
+    opts = [wrong[0], right[0], wrong[1], right[1], wrong[2]]
+    return {"q": q, "opts": opts, "a": [1, 3]}
+
+
 TF = ("اُكْتُبْ (صَحيحٌ) أَوْ (خَطَأٌ).", "верно или неверно?", "true or false?")
 FIX = ("صَحِّحِ الجُمَلَ الخاطِئَةَ.", "исправьте неверные предложения.", "correct the false sentences.")
 SHORT = ("أَجِبْ بِاخْتِصارٍ.", "ответьте кратко.", "give short answers.")

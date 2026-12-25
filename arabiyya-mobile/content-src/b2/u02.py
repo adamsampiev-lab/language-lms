@@ -2,17 +2,6 @@
 Pictures: tools/illustrate/b2unit2.py (ids u2_*); "b1:…" = a picture of Level 1."""
 from common2 import *  # noqa
 
-
-def cues(*ps):
-    """Drill lines: what is given and the model answer."""
-    return [{"cue": a, "model": [b]} for a, b in ps]
-
-
-def ex(*ts):
-    """Example sentences to read and repeat: (Arabic, Russian, English)."""
-    return [{"ar": a, "tr": tr(r, e)} for a, r, e in ts]
-
-
 # ---------------- Lesson 1: Dialogue ----------------
 L1 = lesson(1, "dialogue", T("الإِنْسانُ يَحْتاجُ إِلى التَّرْويحِ", "Человеку нужен отдых", "Everyone needs recreation"), range(52, 54), [
     dialogue(T("الحِوارُ: اِسْتَمِعْ، ثُمَّ اقْرَأْ.", "Диалог: слушайте, затем читайте.", "Dialogue: listen, then read."), 52, "u2_d1", [
@@ -158,13 +147,6 @@ KINDS_RU = ("Люди занимаются разными делами, чтоб
 KINDS_EN = ("People take up various activities for recreation. They seek recreation after hard work or study. A worker who works a lot needs recreation, and a student who studies a lot needs recreation. Recreation is good for the mind and the body. Its aim is not to kill time but to spend time on useful activities.\n"
             "Recreation takes many forms, among them reading, doing sport, travelling, spending time in the garden or on the beach, computer games, camping, fishing and visiting museums.\n"
             "Many people prefer reading, for it is both useful and enjoyable: a person relaxes by reading stories, poetry and useful books. Sport is useful recreation too, because Islam calls for strength. The Messenger ﷺ said, 'The strong believer is better and dearer to God than the weak believer, though there is good in both.' Muslims used to do sport. Umar ibn al-Khattab said, 'Teach your children swimming, archery and horse riding.'")
-
-
-def group(q, right, wrong):
-    """Pick the two words that belong to the group."""
-    opts = [wrong[0], right[0], wrong[1], right[1], wrong[2]]
-    return {"q": q, "opts": opts, "a": [1, 3]}
-
 
 L5 = lesson(5, "reading", T("القِراءَةُ: أَنْواعُ التَّرْويحِ", "Чтение: виды отдыха", "Reading: kinds of recreation"), range(57, 59), [
     step("answer", WARM, 57, alone=True, img="u2_run", items=[

@@ -134,7 +134,7 @@ def _woman(p, t0):
     dk = _shade(hj, 0.84 if sum(int(hj[i:i + 2], 16) for i in (1, 3, 5)) > 240 else 0.7)
     h = _fill(SCARF, hj) + _fill(SCARF_IN, dk) + "".join(_fill(d, dk) for d in SCARF_FOLDS) + _fill(SCARF_FACE, skin)
     h += _line(_hij("M355,142 C362,135 371,134 379,137 M405,136 C411,132 418,134 423,139"), "#2A1F1D", 4.4)
-    h += _eyes([(353.2, 625), (393.1, 624)], 5.6, 7.8, t0) + _line(_hij("M371,194 C380,204 395,204 404,194"), "#8E3A3A", 4.2)
+    h += _eyes([(353.2, 625), (393.1, 624)], 5.6, 7.8, t0) + _line(_hij("M373,202 C381,193 394,193 402,202" if p.get("sad") else "M371,194 C380,204 395,204 404,194"), "#8E3A3A", 4.2)
     if p.get("helmet"):
         h += _helmet(346, 590, 90)
     if p.get("glasses"):
