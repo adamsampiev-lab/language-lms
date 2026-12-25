@@ -52,18 +52,21 @@ mixin LiveSync<T extends StatefulWidget> on State<T> {
   final List<VoidCallback> _stops = [];
   Timer? _typing;
 
-  /// Runs [apply] inside setState when the other side sends [key].
-  void onLive(String key, void Function(dynamic value) apply) {
+  /// Runs [apply] inside setState when the other side sends [key]. Stops with
+  /// the widget, or earlier through the returned function.
+  VoidCallback onLive(String key, void Function(dynamic value) apply) {
     // Outside a lesson page (e.g. the editor's preview) nothing is shared.
-    if (_scope.isEmpty) return;
-    _stops.add(live.listen('$_scope|$key', (v) {
+    if (_scope.isEmpty) return () {};
+    final stop = live.listen('$_scope|$key', (v) {
       if (!mounted) return;
       try {
         setState(() => apply(v));
       } catch (e) {
         debugPrint('live action $key: $e'); // from another app version
       }
-    }));
+    });
+    _stops.add(stop);
+    return stop;
   }
 
   void sendLive(String key, Object? value) {

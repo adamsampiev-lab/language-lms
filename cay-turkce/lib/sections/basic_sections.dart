@@ -305,10 +305,33 @@ mixin _LivePlayer<T extends StatefulWidget> on LiveSync<T> {
   void initState() {
     super.initState();
     live.addListener(_applyVolume);
-    onLive('audio:$playerId', (v) {
+    _follow();
+  }
+
+  late String _followed;
+  late VoidCallback _unfollow;
+
+  void _follow() {
+    _followed = url;
+    _unfollow = onLive('audio:$playerId', (v) {
       final [op as String, at as int] = v as List;
       op == 'play' ? _play(at, remote: true) : _pause(at);
     });
+  }
+
+  /// The recording can change under a player: the list of recordings may still
+  /// be loading when a student opens the lesson from a link.
+  @override
+  void didUpdateWidget(T oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (url == _followed) return;
+    _unfollow();
+    if (_sounding == this) _sounding = null;
+    _sub?.cancel();
+    _player?.dispose();
+    _player = null;
+    _error = _needsTap = false;
+    _follow();
   }
 
   void _applyVolume() => _player?.setVolume(live.muted ? 0 : 1);
