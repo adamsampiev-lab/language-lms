@@ -48,11 +48,30 @@ def say(text, voice, path):
             if e.code in (429, 500, 503):
                 time.sleep(min(60, 2 ** attempt))
                 continue
+            parts = halves(text) if e.code == 400 else None
+            if parts:  # "sentence too long": two recordings, one after the other
+                a, b = Path(f'{path}.1'), Path(f'{path}.2')
+                ok = say(parts[0], voice, a) and say(parts[1], voice, b)
+                if ok:
+                    path.write_bytes(a.read_bytes() + b.read_bytes())
+                a.unlink(missing_ok=True)
+                b.unlink(missing_ok=True)
+                return ok
             print(f'\nERROR {e.code} for "{text}" ({voice}): {msg}')
             return False
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             time.sleep(min(60, 2 ** attempt))
     return False
+
+
+def halves(text):
+    """Split at the stop or comma nearest to the middle; None when there is no good place."""
+    for marks in ('.؟!', '؛:،'):
+        cuts = [i + 1 for i, c in enumerate(text[:-15]) if c in marks and i > 15]
+        if cuts:
+            m = min(cuts, key=lambda i: abs(i - len(text) / 2))
+            return text[:m].strip(), text[m:].strip()
+    return None
 
 
 name = Path(sys.argv[1]).stem
