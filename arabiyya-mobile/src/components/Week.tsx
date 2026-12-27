@@ -1,6 +1,8 @@
 // The calendar on Home (seven days) and one lesson card, used here and on the calendar page.
 import { useEffect, useState } from 'react';
-import { backend, joinLive, startLive, tutorCard, useAccount } from '../backend';
+import { backend, joinLive, startLive, tutorCard, useAccount, useLive } from '../backend';
+import { unlockSound } from '../audio';
+import { useRunning } from '../running';
 import { DAY, dayKey, googleLink, icsFile, openUrl, startOfDay, stepOf, upcoming, useClasses, type Occ } from '../classes';
 import { useA } from '../acc-strings';
 import { useI18n } from '../i18n';
@@ -83,25 +85,30 @@ export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean
   const title = !staff ? c.tutorName : own ? c.title : `${c.title} (${c.tutorName})`;
   const now = Date.now();
   const soon = at - now < 15 * 60000 && at + c.minutes * 60000 > now;
+  // running = the lesson itself is on (not only its mark), shown on the date it was started for
+  const run = useRunning().find((r) => r.code === c.live);
+  const on = !!run && (!stepOf(c) || !c.liveAt || c.liveAt === at);
+  const leading = useLive().hosting?.code === c.live && !!c.live;
   const start = async () => {
     // the call opens in the same tap (browsers block windows opened later)
     if (room) openUrl(room);
     setBusy(true);
     try {
-      await startLive(room, c.groupId, { route: c.route, classId: c.id });
-      if (!c.route) go('/live');
+      await startLive(room, c.groupId, { route: c.route, classId: c.id, at, title: c.groupId ? c.title.replace(/^[^:]*: /, '') : c.title, running: on ? c.live : '' });
+      if (!c.route && !on) go('/live');
     } finally {
       setBusy(false);
     }
   };
   const join = async () => {
+    unlockSound();
     setBusy(true);
     const ok = await joinLive(c.live).catch(() => false);
     setBusy(false);
     if (ok && !c.route) go('/live');
   };
   return (
-    <Panel className={`occ ${soon ? 'soon' : ''} ${c.live ? 'on' : ''}`}>
+    <Panel className={`occ ${soon ? 'soon' : ''} ${on ? 'on' : ''}`}>
       <div className="occ-line">
         {showDate && <span className="occ-date">{new Date(at).toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' })}</span>}
         <b className="occ-time" dir="ltr">
@@ -115,15 +122,15 @@ export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean
             {c.until ? ` ${a('calTo').toLowerCase()} ${new Date(c.until).toLocaleDateString(loc, { day: 'numeric', month: 'short' })}` : ''}
           </span>
         )}
-        {c.live && <span className="occ-live">● {a('calLiveNow')}</span>}
+        {on && <span className="occ-live">● {a('calLiveNow')}</span>}
       </div>
       {c.note && <small className="occ-note">{c.note}</small>}
       <div className="occ-btns">
         {own ? (
-          <button className="btn glow" disabled={busy} onClick={start}>
-            <Icon name="video" /> {a('calStart')}
+          <button className="btn glow" disabled={busy || (on && leading)} onClick={start}>
+            <Icon name="video" /> {a(on ? (leading ? 'leading' : 'backToLesson') : 'calStart')}
           </button>
-        ) : !staff && c.live ? (
+        ) : !staff && on ? (
           <button className="btn glow" disabled={busy} onClick={join}>
             <Icon name="video" /> {a('calJoin')}
           </button>

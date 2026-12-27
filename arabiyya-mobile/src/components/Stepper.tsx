@@ -4,7 +4,8 @@
 import { Fragment } from 'react';
 import { useA } from '../acc-strings';
 
-export function Stepper({ names, cur, wait = -1, hint }: { names: string[]; cur: number; wait?: number; hint?: string }) {
+/** onPick: the steps already passed become buttons that go back to them. */
+export function Stepper({ names, cur, wait = -1, hint, onPick }: { names: string[]; cur: number; wait?: number; hint?: string; onPick?: (i: number) => void }) {
   const a = useA();
   const n = names.length;
   return (
@@ -12,9 +13,11 @@ export function Stepper({ names, cur, wait = -1, hint }: { names: string[]; cur:
       <div className={`stepper ${n > 4 ? 'many' : ''}`} role="list" aria-label={`${a('step')} ${Math.min(cur, n - 1) + 1} / ${n}`}>
         {names.map((name, i) => {
           const st = i === wait ? 'wait' : i < cur ? 'done' : i === cur ? 'cur' : 'todo';
+          const Box = onPick && st === 'done' ? 'button' : 'span';
           return (
             <Fragment key={i}>
               <div className={`stp ${st}`} role="listitem" aria-current={st === 'cur' ? 'step' : undefined}>
+                <Box className="stp-b" {...(Box === 'button' ? { type: 'button' as const, onClick: () => onPick!(i) } : {})}>
                 <span className="stp-dot">
                   {st === 'wait' ? (
                     <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -26,6 +29,7 @@ export function Stepper({ names, cur, wait = -1, hint }: { names: string[]; cur:
                   )}
                 </span>
                 <span className="stp-lab">{name}</span>
+                </Box>
               </div>
               {i < n - 1 && <span className={`stp-ln ${i < cur ? 'ok' : ''}`} />}
             </Fragment>

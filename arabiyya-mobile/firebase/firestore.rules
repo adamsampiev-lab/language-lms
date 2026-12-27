@@ -342,7 +342,7 @@ service cloud.firestore {
     match /classes/{id} {
       function okClass() {
         return request.resource.data.tutorUid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'title', 'members', 'groupId', 'start', 'minutes', 'weekly', 'every', 'until', 'skip', 'route', 'note', 'live', 'updatedAt'])
+          && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'title', 'members', 'groupId', 'start', 'minutes', 'weekly', 'every', 'until', 'skip', 'route', 'note', 'live', 'liveAt', 'updatedAt'])
           && request.resource.data.members is list && request.resource.data.members.size() <= 60
           && request.resource.data.skip is list && request.resource.data.skip.size() <= 200
           && request.resource.data.title is string && request.resource.data.title.size() <= 200
@@ -367,6 +367,17 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['act', 'updatedAt'])
         && request.resource.data.act.by == request.auth.uid
         && request.resource.data.act.get('t', false) == false; // t = "from the tutor": only the tutor (rule above)
+      // who/{uid}: a student's sign of life in a running lesson; written by that student only,
+      // read by the lesson's tutor only
+      match /who/{uid} {
+        function lesson() { return get(/databases/$(database)/documents/liveSessions/$(code)).data; }
+        allow read: if signedIn() && lesson().tutorUid == request.auth.uid;
+        allow create, update: if isSelf(uid) && lesson().active == true
+          && request.resource.data.keys().hasOnly(['name', 'on', 'at'])
+          && request.resource.data.name is string && request.resource.data.name.size() <= 100
+          && request.resource.data.on is bool && request.resource.data.at == request.time;
+        allow delete: if false;
+      }
     }
   }
 }

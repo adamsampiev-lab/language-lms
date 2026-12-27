@@ -150,6 +150,13 @@ await ok('student sends a work', setDoc(doc(S1, 'submissions/N1'), W));
 await no('student sends a work with a grade already in it', setDoc(doc(S1, 'submissions/N2'), { ...W, grade: '5', comment: 'Отлично!' }));
 await ok('student acts in the lesson', updateDoc(doc(S1, 'liveSessions/LIV111'), { act: { by: 'S1', d: 'x', t: false, l: [] }, updatedAt: serverTimestamp() }));
 await no('student acts as if the tutor did it', updateDoc(doc(S1, 'liveSessions/LIV111'), { act: { by: 'S1', d: 'x', t: true, l: [] }, updatedAt: serverTimestamp() }));
+// who is in the lesson: a student marks only oneself, only the lesson's tutor reads the list
+await ok('student marks presence', setDoc(doc(S1, 'liveSessions/LIV111/who/S1'), { name: 'S', on: true, at: serverTimestamp() }));
+await no('student marks someone else', setDoc(doc(S1, 'liveSessions/LIV111/who/S2'), { name: 'S', on: true, at: serverTimestamp() }));
+await no('student adds other fields', setDoc(doc(S1, 'liveSessions/LIV111/who/S1'), { name: 'S', on: true, at: serverTimestamp(), role: 'x' }));
+await no('student reads who is there', getDocs(collection(S1, 'liveSessions/LIV111/who')));
+await ok('the tutor reads who is there', getDocs(collection(T1, 'liveSessions/LIV111/who')));
+await no('another tutor reads who is there', getDocs(collection(T2, 'liveSessions/LIV111/who')));
 await no('student reads a group they are not in', getDoc(doc(S1, 'groups/G2')));
 await ok('tutor adds own student to own group', updateDoc(doc(T1, 'users/S1'), { groups: ['G1'] }));
 await ok('student reads own group', getDoc(doc(S1, 'groups/G1')));

@@ -35,7 +35,8 @@ export const loadIndex = (): Promise<ContentIndex> =>
   (indexP ??= Promise.all([loadList<ContentIndex>('index'), loadCustom()]).then(async ([ix0, cl]) => {
     const ix = await withExtras(ix0);
     const c = toIndex(cl, Math.max(...ix.books.map((b) => b.n)) + 1);
-    return { books: [...ix.books, ...c.books], units: [...ix.units, ...c.units] };
+    // a tutor's level without a single unit is not shown (it can be filled or deleted in the Tutor area)
+    return { books: [...ix.books, ...c.books.filter((b) => c.units.some((u) => u.book === b.n))], units: [...ix.units, ...c.units] };
   }));
 
 // ---- The admin's additions to a ready-made level (Tutor area): overrides/_b<n> ----
@@ -184,7 +185,7 @@ export const imgUrl = (unit: string, img: string) => {
   const other = /^(b\d+):(.+)$/.exec(img); // "b1:u15_w_medicine": a picture of another level
   if (other) (unit = other[1] + 'u01'), (img = other[2]);
   const u = picUnit(unit, img);
-  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}.svg?v=6`;
+  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}.svg?v=7`;
 };
 
 /** Word forms (content/forms.json, built by content-src/morph.py). */

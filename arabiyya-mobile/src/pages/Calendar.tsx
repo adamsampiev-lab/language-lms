@@ -194,6 +194,7 @@ function Editor({ plan, day, onClose }: { plan: ClassPlan | null; day: number; o
   const [unit, setUnit] = useState(m?.[1] ?? '');
   const [lesson, setLesson] = useState(Number(m?.[2] ?? 1));
   const [note, setNote] = useState(plan?.note ?? '');
+  const [mine, setMine] = useState(true); // become the tutor of a student who has none
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -204,6 +205,7 @@ function Editor({ plan, day, onClose }: { plan: ClassPlan | null; day: number; o
   }, []);
   const units = useMemo(() => (index?.units ?? []).filter((u) => u.ready && !u.draft), [index]);
   const u = units.find((x) => x.id === unit);
+  const free = who.startsWith('s:') && students.find((x) => 's:' + x.uid === who && !x.tutorUid);
   const save = async () => {
     setErr('');
     if (!user || !who) return setErr(a('calNeedWho'));
@@ -232,6 +234,7 @@ function Editor({ plan, day, onClose }: { plan: ClassPlan | null; day: number; o
         note: note.trim().slice(0, 1000),
         live: plan?.live ?? '',
       });
+      if (free && mine) await (await backend()).setStudentTutor(free.uid, user.uid);
       onClose();
     } catch {
       setErr(a('errUnknown'));
@@ -264,6 +267,12 @@ function Editor({ plan, day, onClose }: { plan: ClassPlan | null; day: number; o
           </optgroup>
         </select>
       </label>
+      {free && (
+        <label className="chk">
+          <input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} />
+          <span>{a('beTutor')}</span>
+        </label>
+      )}
       <div className="cal-row">
         {!weekly && (
           <label className="fld">

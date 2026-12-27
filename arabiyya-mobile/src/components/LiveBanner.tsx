@@ -1,84 +1,210 @@
-// A strip under the top bar while a live lesson runs, on every page.
-import { useEffect, useState } from 'react';
-import { backend, clearEnded, endLive, joinLive, leaveLive, useAccount, useLive, type Group } from '../backend';
+// The strip under the top bar while a live lesson runs, on every page (owner 2026-12-27).
+// Tutor: who the lesson is with, connected or not, the code to send, sound, end.
+// Student: "the tutor started a lesson, join"; in the lesson: sound when the phone blocks it, the call.
+import { useEffect, useRef, useState } from 'react';
+import { clearEnded, endLive, endOther, joinLive, leaveLive, resumeLive, useAccount, useLive, useLiveWho, type LiveDoc } from '../backend';
 import { openUrl } from '../classes';
 import { useA } from '../acc-strings';
 import { setLiveSound, useLiveSound } from '../livesync';
-import { go } from '../router';
+import { unlockSound, useSoundBlocked } from '../audio';
+import { useGroupNames, useRunning } from '../running';
 import { Icon } from './ui';
 
-export function LiveBanner() {
+/** The message with the code and the link: the link joins the lesson at once. */
+export function useShareCode(doc: LiveDoc) {
   const a = useA();
+  const link = `${location.origin}${location.pathname}#/join/${doc.code}`;
+  const text = `${a('codeMsg')} ${doc.code}` + (doc.meetingUrl ? `\n${a('video')}: ${doc.meetingUrl}` : '');
+  const all = `${text}\n${link}`;
+  return {
+    telegram: () => openUrl(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`),
+    whatsapp: () => openUrl(`https://wa.me/?text=${encodeURIComponent(all)}`),
+    copy: () => navigator.clipboard?.writeText(all).catch(() => {}),
+  };
+}
+
+export function LiveBanner() {
   const live = useLive();
-  const sound = useLiveSound();
   const { user } = useAccount();
-  const [glive, setGlive] = useState<Group | null>(null);
-  const gkey = user?.role === 'student' ? user.groups.join() : '';
-  useEffect(() => {
-    if (!gkey) return setGlive(null);
-    let off: (() => void) | undefined;
-    backend().then((b) => (off = b.watchGroups(gkey.split(','), (gs) => setGlive(gs.find((g) => g.live) ?? null))));
-    return () => off?.();
-  }, [gkey]);
-  if (glive && !live.hosting && !live.following)
+  const running = useRunning();
+  const a = useA();
+  if (live.hosting) return <Lead doc={live.hosting} />;
+  if (live.following) return <Follow doc={live.following} />;
+  const r = running[0];
+  if (r && user && user.role !== 'student') return <Return code={r.code} doc={r.doc} title={r.title} />;
+  if (r && user)
     return (
-      <div className="live-banner">
-        <span className="live-dot-s" />
-        <span className="lb-t">
-          {a('groupLive')} «{glive.name}»
-        </span>
-        <button className="btn small glow" onClick={() => joinLive(glive.live)}>
+      <div className="live-banner stu">
+        <Who on title={r.title ? `${a('groupLive')} «${r.title}»` : a('tutorStarted')} text={r.doc.tutorName} />
+        <button className="btn small go" onClick={() => (unlockSound(), joinLive(r.code))}>
           <Icon name="video" /> {a('connect')}
-        </button>
-      </div>
-    );
-  if (live.hosting)
-    return (
-      <div className="live-banner host">
-        <span className="live-dot-s" />
-        <span className="lb-t">
-          <b dir="ltr">{live.hosting.code}</b> · {a('leading')}
-        </span>
-        {/* sound plays on the student's device; the tutor hears it too only when this is on */}
-        <button
-          className={`btn small ghost ${sound ? 'on' : ''}`}
-          onClick={() => setLiveSound(!sound)}
-          aria-pressed={sound}
-          title={a('liveSoundHint')}
-        >
-          <Icon name={sound ? 'sound' : 'mute'} /> {a('liveSound')}
-        </button>
-        <button className="btn small ghost" onClick={() => go('/live')} aria-label={a('sendCode')} title={a('sendCode')}>
-          <Icon name="send" />
-        </button>
-        <button className="btn small ghost danger" onClick={() => endLive()}>
-          {a('endLesson')}
-        </button>
-      </div>
-    );
-  if (live.following)
-    return (
-      <div className="live-banner">
-        <span className="live-dot-s" />
-        <span className="lb-t">
-          {a('following')} {live.following.tutorName}
-        </span>
-        {live.following.meetingUrl && (
-          <button className="btn small glow" onClick={() => openUrl(live.following!.meetingUrl)}>
-            <Icon name="video" /> {a('joinCall')}
-          </button>
-        )}
-        <button className="btn small ghost" onClick={leaveLive}>
-          {a('leave')}
         </button>
       </div>
     );
   if (live.ended)
     return (
-      <div className="live-banner" onClick={clearEnded}>
+      <div className="live-banner stu">
         <span className="lb-t">{a('ended')}</span>
-        <button className="btn small ghost">✕</button>
+        <button className="btn small" onClick={clearEnded} aria-label={a('close')}>
+          <Icon name="close" />
+        </button>
       </div>
     );
   return null;
+}
+
+function Who({ on, title, text }: { on: boolean; title: string; text?: string }) {
+  return (
+    <div className="lb-who">
+      <i className={`lb-dot ${on ? 'on' : ''}`} />
+      <div>
+        <b>{title}</b>
+        {text && <small>{text}</small>}
+      </div>
+    </div>
+  );
+}
+
+/** The tutor's own lesson still runs, but this tab does not lead it (closed tab, another device). */
+function Return({ code, doc, title }: { code: string; doc: LiveDoc; title: string }) {
+  const a = useA();
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="live-banner host">
+      <Who on={false} title={title ? `${a('lessonIs')}: ${title}` : a('lessonIs')} text={a('stillRuns')} />
+      <span className="lb-gap" />
+      <button className="btn small send" disabled={busy} onClick={() => (setBusy(true), resumeLive(code).finally(() => setBusy(false)))}>
+        {a('backToLesson')}
+      </button>
+      <button className="btn small end" disabled={busy} onClick={() => endOther(doc)}>
+        {a('endLesson')}
+      </button>
+    </div>
+  );
+}
+
+function Lead({ doc }: { doc: LiveDoc }) {
+  const a = useA();
+  const sound = useLiveSound();
+  const who = useLiveWho();
+  const members = useGroupNames(doc.groupId ?? '');
+  const [menu, setMenu] = useState<'' | 'send' | 'who'>('');
+  const [copied, setCopied] = useState(false);
+  const share = useShareCode(doc);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!menu) return;
+    const out = (e: Event) => !box.current?.contains(e.target as Node) && setMenu('');
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setMenu('');
+    document.addEventListener('pointerdown', out);
+    document.addEventListener('keydown', esc);
+    return () => (document.removeEventListener('pointerdown', out), document.removeEventListener('keydown', esc));
+  }, [menu]);
+
+  // the group's students first, then anyone who came by the code
+  const all = [...members.map((m) => ({ ...m, on: !!who.find((w) => w.uid === m.uid)?.on })), ...who.filter((w) => !members.some((m) => m.uid === w.uid))];
+  const on = all.filter((x) => x.on);
+  const many = !!doc.groupId || all.length > 1;
+  const name = (doc.title && doc.groupId ? `${a('group').toLowerCase()} «${doc.title}»` : doc.title) || (many ? '' : all[0]?.name) || '';
+  const state = many ? `${a('online')} ${on.length} ${a('stepOf')} ${all.length}` : a(on.length ? 'online' : all.length ? 'wentAway' : 'waitJoin');
+  const pick = (f: () => void) => () => (f(), setMenu(''));
+  return (
+    <div className="live-banner host" ref={box}>
+      <div className="lb-who">
+        <i className={`lb-dot ${on.length ? 'on' : ''}`} />
+        <div>
+          <b>{name ? `${a('lessonIs')}: ${name}` : a('lessonIs')}</b>
+          {many ? (
+            <button className={`lb-cnt ${on.length ? 'on' : ''}`} aria-expanded={menu === 'who'} onClick={() => setMenu(menu === 'who' ? '' : 'who')}>
+              {state}
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6z" fill="currentColor" />
+              </svg>
+            </button>
+          ) : (
+            <small className={on.length ? 'on' : ''} role="status">
+              {state}
+            </small>
+          )}
+        </div>
+      </div>
+      {on.length ? (
+        <button className="btn small code" aria-expanded={menu === 'send'} aria-label={`${a('yourCode')} ${doc.code}. ${a('sendCodeL')}`} onClick={() => setMenu(menu === 'send' ? '' : 'send')}>
+          <span dir="ltr">{doc.code}</span> <Icon name="send" />
+        </button>
+      ) : (
+        <button className="btn small send" aria-expanded={menu === 'send'} onClick={() => setMenu(menu === 'send' ? '' : 'send')}>
+          <Icon name="send" /> {a('sendCodeL')}
+        </button>
+      )}
+      <span className="lb-gap" />
+      {/* sound plays on the student's device; the tutor hears it too only when this is on */}
+      <button className={`btn small snd ${sound ? 'on' : ''}`} onClick={() => setLiveSound(!sound)} aria-pressed={sound} title={a('liveSoundHint')}>
+        <Icon name={sound ? 'sound' : 'mute'} /> {a('liveSound')}
+      </button>
+      <button className="btn small end" onClick={() => endLive()}>
+        {a('endLesson')}
+      </button>
+      {menu === 'send' && (
+        <div className="lb-menu">
+          <p className="lb-msg">
+            {a('codeMsg')} <b dir="ltr">{doc.code}</b>
+            <br />
+            {a('codeMsgLink')}
+          </p>
+          <button className="btn small" onClick={pick(share.telegram)}>
+            Telegram
+          </button>
+          <button className="btn small" onClick={pick(share.whatsapp)}>
+            WhatsApp
+          </button>
+          <button className="btn small" onClick={() => (share.copy(), setCopied(true), setTimeout(() => setCopied(false), 1500))}>
+            <Icon name="copy" /> {copied ? a('copied') : a('copyIt')}
+          </button>
+        </div>
+      )}
+      {menu === 'who' && (
+        <div className="lb-menu">
+          <b>{a('whoHere')}</b>
+          <ul>
+            {all.map((x) => (
+              <li key={x.uid}>
+                <i className={x.on ? 'on' : ''} />
+                <span>{x.name}</span>
+                <small>{a(x.on ? 'online' : 'notHere')}</small>
+              </li>
+            ))}
+          </ul>
+          {on.length < all.length && (
+            <button className="btn small" onClick={() => setMenu('send')}>
+              <Icon name="send" /> {a('sendToAbsent')}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Follow({ doc }: { doc: LiveDoc }) {
+  const a = useA();
+  const blocked = useSoundBlocked();
+  return (
+    <div className="live-banner stu">
+      <Who on title={`${a('following')} ${doc.tutorName}`} text={a('youAreIn')} />
+      {blocked && (
+        <button className="btn small go" onClick={() => unlockSound(true)}>
+          <Icon name="sound" /> {a('soundOn')}
+        </button>
+      )}
+      {doc.meetingUrl && (
+        <button className={`btn small ${blocked ? '' : 'go'}`} onClick={() => openUrl(doc.meetingUrl)}>
+          <Icon name="video" /> {a('joinCall')}
+        </button>
+      )}
+      <button className="btn small" onClick={leaveLive}>
+        {a('leave')}
+      </button>
+    </div>
+  );
 }

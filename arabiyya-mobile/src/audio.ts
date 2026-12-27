@@ -1,6 +1,8 @@
 // Audio: plays our own recording (public/audio/<key>.mp3, listed in public/audio/manifest.json).
 // Without a recording nothing plays (the button shows "audio soon"); the device voice is never used.
 
+import { useSyncExternalStore } from 'react';
+
 /** File key for an Arabic text: same text → same file. Punctuation is ignored, vowel marks are not
  *  (حالُكَ and حالُكِ sound different). Must match audio_key() in tools/tts/make_list.py. */
 const norm = (x: string) => x.replace(/[^\u0621-\u065f\u0670 0-9]/g, '').replace(/\s+/g, ' ').trim();
@@ -38,8 +40,35 @@ export async function sourceFor(ar: string, who?: string): Promise<AudioSource> 
 
 const fileUrl = (key: string) => `audio/${key}.mp3?v=${manifest?.get(key) ?? BUILD}`;
 
+// One element for every recording: a phone lets a page play sound only after a tap, and it remembers
+// that per element. So a tap on "Join" unlocks this one, and the tutor's taps can play it later.
+const el = new Audio();
 let current: HTMLAudioElement | null = null;
 let muted = false;
+let blocked: (() => void) | null = null; // the phone refused to play; call = play it now
+const bsubs = new Set<() => void>();
+const setBlocked = (f: typeof blocked) => {
+  if (blocked === f) return;
+  blocked = f;
+  bsubs.forEach((l) => l());
+};
+/** True when the phone refused sound because nothing was tapped yet. */
+export const useSoundBlocked = () =>
+  useSyncExternalStore(
+    (l) => (bsubs.add(l), () => bsubs.delete(l)),
+    () => !!blocked,
+  );
+// 0.05 s of silence
+const SILENCE = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA' + 'gICA'.repeat(133);
+/** Call inside a tap: allows sound on this page. again: also play what was refused. */
+export function unlockSound(again = false) {
+  const retry = blocked;
+  setBlocked(null);
+  if (again && retry) return retry();
+  if (current && !current.paused) return;
+  el.src = SILENCE;
+  el.play().catch(() => {});
+}
 /** Silences this device (the tutor's, in a live lesson): playback still runs, so timing and
  *  highlighted lines stay in step with the student's screen. */
 export function setMuted(m: boolean) {
@@ -51,13 +80,20 @@ export async function play(ar: string, rate = 1, who?: string): Promise<AudioSou
   const src = await sourceFor(ar, who);
   current?.pause();
   if (src === 'file') {
-    current = new Audio(fileUrl(fileKey(ar, who)!));
-    current.playbackRate = rate;
-    current.muted = muted;
+    current = el;
+    el.src = fileUrl(fileKey(ar, who)!);
+    el.playbackRate = rate;
+    el.muted = muted;
     await new Promise<void>((res) => {
-      current!.onended = () => res();
-      current!.onerror = () => res();
-      current!.play().catch(() => res());
+      el.onended = () => res();
+      el.onerror = () => res();
+      el.play().then(
+        () => setBlocked(null),
+        (e: Error) => {
+          if (e?.name === 'NotAllowedError') setBlocked(() => play(ar, rate, who));
+          res();
+        },
+      );
     });
   }
   return src;

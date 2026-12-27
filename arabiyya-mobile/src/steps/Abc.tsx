@@ -123,7 +123,7 @@ function Question({ item, n, onSolved }: { item: AbcQuiz; n: number; onSolved: (
           </button>
         ))}
       </div>
-      {picked !== null && <div className={`feedback ${solved ? 'ok' : 'no'}`}>{solved ? t('correct') : t('wrong')}</div>}
+      <div className={`feedback ${solved ? 'ok' : 'no'}`} aria-live="polite">{picked === null ? '' : solved ? t('correct') : t('wrong')}</div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
-import type { AppInfo, Assignment, ClassPlan, Group, Impl, Invite, LessonFile, LessonVideo, LiveDoc, Payment, Plan, Profile, Submission, TutorCard } from './backend';
+import type { AppInfo, Assignment, ClassPlan, Group, Impl, Invite, LessonFile, LessonVideo, LiveDoc, LiveWho, Payment, Plan, Profile, Submission, TutorCard } from './backend';
 import { idbDel, idbPut } from './video';
 import { newCode } from './backend';
 import type { Progress } from './store';
@@ -14,6 +14,7 @@ interface DB {
   payments?: Record<string, Payment>;
   app?: AppInfo;
   live: Record<string, LiveDoc>;
+  who?: Record<string, Record<string, LiveWho>>;
   cards: Record<string, TutorCard>;
   progress: Record<string, Progress>;
   levels: Record<string, CLevel>;
@@ -258,7 +259,8 @@ export function create(): Impl {
     async saveClass(c) {
       const db = read();
       const id = c.id || 'c' + Math.random().toString(36).slice(2, 10);
-      db.classes = { ...db.classes, [id]: { ...c, id } };
+      const old = db.classes?.[id];
+      db.classes = { ...db.classes, [id]: { ...c, id, live: old?.live ?? '', liveAt: old?.liveAt ?? 0 } };
       write(db);
       dispatchEvent(new Event('yusr-classes'));
       return id;
@@ -269,9 +271,9 @@ export function create(): Impl {
       write(db);
       dispatchEvent(new Event('yusr-classes'));
     },
-    async setClassLive(id, code) {
+    async setClassLive(id, code, at = 0) {
       const db = read();
-      if (db.classes?.[id]) db.classes[id].live = code;
+      if (db.classes?.[id]) Object.assign(db.classes[id], { live: code, liveAt: at });
       write(db);
       dispatchEvent(new Event('yusr-classes'));
     },
@@ -379,17 +381,31 @@ export function create(): Impl {
     async liveUpdate(code, data) {
       const db = read();
       if (!db.live[code]) return;
-      db.live[code] = { ...db.live[code], ...data };
+      db.live[code] = { ...db.live[code], ...data, at: Date.now() };
       write(db);
       notify(code);
     },
     liveWatch(code, f) {
       if (!watchers.has(code)) watchers.set(code, new Set());
       watchers.get(code)!.add(f);
+      queueMicrotask(() => f(read().live[code] ?? null));
       return () => watchers.get(code)?.delete(f);
     },
     async liveGet(code) {
       return read().live[code] ?? null;
+    },
+    async liveHere(code, on, name) {
+      const db = read();
+      const uid = me();
+      if (!uid) return;
+      db.who = { ...db.who, [code]: { ...db.who?.[code], [uid]: { uid, name, on, n: Date.now() } } };
+      write(db);
+    },
+    liveWatchWho(code, f) {
+      const send = () => f(Object.values(read().who?.[code] ?? {}));
+      send();
+      const t = setInterval(send, 2000);
+      return () => clearInterval(t);
     },
     async getTutorCard(uid) {
       return read().cards[uid] ?? null;
@@ -397,11 +413,6 @@ export function create(): Impl {
     async setTutorCard(c) {
       const db = read();
       db.cards[me()!] = c;
-      write(db);
-    },
-    async setMyTutor(tutorUid) {
-      const db = read();
-      db.users[me()!].tutorUid = tutorUid;
       write(db);
     },
     async loadProgress() {

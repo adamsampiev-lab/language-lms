@@ -107,6 +107,7 @@ export interface ClassPlan {
   route: string; // course lesson to open, e.g. "/lesson/b1u03/2" ('' = none)
   note: string;
   live: string; // live-lesson code while it runs
+  liveAt?: number; // which date of a repeating lesson was started (its planned start, ms)
 }
 /** Homework a student sent to own tutor (the tutor's inbox). */
 export interface Submission {
@@ -158,7 +159,19 @@ export interface LiveDoc {
   meetingUrl: string;
   active: boolean;
   groupId?: string; // a group's lesson: its members get "Join" without the code
+  classId?: string; // the calendar lesson it was started from
+  title?: string; // who the lesson is with: the student's or the group's name ('' = not known yet)
+  inv?: string; // the tutor's invitation code: a student without a tutor gets this one
+  startedAt?: number; // ms
+  at?: number; // ms, the last change
   act?: LiveActs; // the latest actions inside lesson blocks (play, flip, pick…)
+}
+/** A student in a live lesson (liveSessions/{code}/who/{uid}); only the lesson's tutor reads it. */
+export interface LiveWho {
+  uid: string;
+  name: string;
+  on: boolean;
+  n: number; // grows with every sign of life
 }
 /** One action inside a block: k = route-scoped key, v = JSON value. */
 export interface LiveAct {
@@ -198,9 +211,10 @@ export interface Impl {
   liveUpdate(code: string, data: Partial<LiveDoc>): Promise<void>;
   liveWatch(code: string, cb: (d: LiveDoc | null) => void): () => void;
   liveGet(code: string): Promise<LiveDoc | null>;
+  liveHere(code: string, on: boolean, name: string): Promise<void>; // the student: I'm in this lesson / I left
+  liveWatchWho(code: string, cb: (w: LiveWho[]) => void): () => void; // the lesson's tutor
   getTutorCard(uid: string): Promise<TutorCard | null>;
   setTutorCard(card: TutorCard): Promise<void>; // the signed-in tutor's own card
-  setMyTutor(tutorUid: string): Promise<void>; // the signed-in student's tutor
   loadProgress(): Promise<Partial<Progress> | null>; // the signed-in user's progress on the server
   saveProgress(p: Progress): Promise<void>;
   // Tutor area: levels made by tutors (students get published ones only) and their pictures
@@ -243,7 +257,7 @@ export interface Impl {
   deleteVideoFile(path: string): Promise<void>;
   /** upload a video file; returns its URL and storage path */
   uploadVideo(file: File, onProgress: (pct: number) => void): Promise<{ url: string; path: string }>;
-  setClassLive(id: string, code: string): Promise<void>;
+  setClassLive(id: string, code: string, at?: number): Promise<void>;
   sendSubmission(s: Omit<Submission, 'id' | 'at' | 'status' | 'comment' | 'grade' | 'checkedAt'>): Promise<void>;
   listSubmissions(asTutor: boolean, onlyNew?: boolean): Promise<Submission[]>;
   /** works one student sent (admin: all of them; tutor: those sent to this tutor) */
@@ -374,9 +388,11 @@ let live: LiveState = { hosting: null, following: null, ended: false };
 const lsubs = new Set<() => void>();
 export const subscribeLive = (l: () => void) => (lsubs.add(l), () => lsubs.delete(l));
 export const liveNow = () => live;
+const HOSTED = 'yusr.hosted'; // the lesson this device leads: offered again after the tab was closed
 const setLive = (s: Partial<LiveState>) => {
   live = { ...live, ...s };
   sessionStorage.setItem('yusr.live', JSON.stringify({ h: live.hosting?.code, f: live.following?.code }));
+  if (live.hosting) localStorage.setItem(HOSTED, live.hosting.code);
   lsubs.forEach((l) => l());
 };
 export const useLive = () =>
@@ -384,6 +400,9 @@ export const useLive = () =>
     (l) => (lsubs.add(l), () => lsubs.delete(l)),
     () => live,
   );
+/** A lesson nobody touched for this long is over, even if it was never ended. */
+const LIVE_MAX = 12 * 3600000;
+export const isRunning = (d: LiveDoc | null | undefined): boolean => !!d && d.active && (!d.at || Date.now() - d.at < LIVE_MAX);
 
 const route = () => location.hash.replace(/^#/, '') || '/';
 let unwatch: (() => void) | null = null;
@@ -395,7 +414,7 @@ let actN = 0;
 let sent: LiveAct[] = [];
 const seen = new Set<string>();
 const actSubs = new Map<string, Set<(v: unknown) => void>>();
-const recent = new Map<string, { v: unknown; at: number }>();
+const recent = new Map<string, { v: unknown; at: number; run?: boolean }>(); // run = take it even without replay
 const liveCode = () => live.hosting?.code ?? live.following?.code ?? '';
 /** Remember the actions already in a lesson doc, so joining does not replay them. */
 const seedActs = (d: LiveDoc | null) => d?.act?.l?.forEach((a) => seen.add(a.id));
@@ -415,6 +434,10 @@ function onActs(d: LiveDoc) {
   if (!a || a.d === DEV) return;
   // a group lesson: a student's actions reach the tutor only, not the other students
   if (d.groupId && !a.t && !live.hosting) return;
+  // the tutor did something while this student looked at another page: come back to the tutor's page
+  // first, the action then runs there as soon as the page is up
+  const away = !live.hosting && a.t && !!d.route && d.route !== route() && a.l?.some((x) => !seen.has(x.id));
+  if (away) location.hash = d.route;
   for (const x of a.l ?? []) {
     if (seen.has(x.id)) continue;
     seen.add(x.id);
@@ -425,7 +448,8 @@ function onActs(d: LiveDoc) {
       continue;
     }
     const subs = actSubs.get(x.k);
-    if (subs?.size) {
+    if (away && x.k !== '*say') recent.set(x.k, { v, at: Date.now(), run: true });
+    else if (subs?.size) {
       // already shown: replaying it when both come back to the page would, for example, reopen a
       // rule window on one screen only
       recent.delete(x.k);
@@ -439,7 +463,10 @@ export function onAct(k: string, f: (v: unknown) => void, replay = true) {
   if (!actSubs.has(k)) actSubs.set(k, new Set());
   actSubs.get(k)!.add(f);
   const r = recent.get(k);
-  if (replay && r && Date.now() - r.at < 3000) queueMicrotask(() => f(r.v));
+  if (r && (replay || r.run) && Date.now() - r.at < 3000) {
+    if (r.run) recent.delete(k);
+    queueMicrotask(() => f(r.v));
+  }
   return () => {
     actSubs.get(k)?.delete(f);
   };
@@ -460,44 +487,129 @@ function onHash() {
 }
 window.addEventListener('hashchange', onHash);
 
-let liveClass = ''; // the calendar lesson that is running (its "live" code is cleared at the end)
-export async function startLive(meetingUrl: string, groupId = '', opts: { route?: string; classId?: string } = {}) {
+// ---- who is in the lesson ----
+let who: LiveWho[] = [];
+const seenAt = new Map<string, { n: number; at: number }>(); // when each sign of life arrived (own clock)
+const wsubs = new Set<() => void>();
+let whoUnwatch: (() => void) | null = null;
+let whoTick = 0;
+const HERE = 30000; // a student's sign of life, ms
+const setWho = (w: LiveWho[]) => ((who = w), wsubs.forEach((l) => l()));
+/** Students of the lesson this device leads; on = in the lesson right now. */
+export const useLiveWho = () =>
+  useSyncExternalStore(
+    (l) => (wsubs.add(l), () => wsubs.delete(l)),
+    () => who,
+  );
+function watchWho(b: Impl | null, code = '') {
+  whoUnwatch?.();
+  whoUnwatch = null;
+  clearInterval(whoTick);
+  seenAt.clear();
+  setWho([]);
+  if (!b) return;
+  let raw: LiveWho[] = [];
+  const show = () => {
+    const next = raw.map((w) => ({ ...w, on: w.on && Date.now() - (seenAt.get(w.uid)?.at ?? 0) < HERE * 2.5 }));
+    if (JSON.stringify(next.map((w) => [w.uid, w.name, w.on])) !== JSON.stringify(who.map((w) => [w.uid, w.name, w.on]))) setWho(next);
+  };
+  whoUnwatch = b.liveWatchWho(code, (w) => {
+    w.forEach((x) => seenAt.get(x.uid)?.n !== x.n && seenAt.set(x.uid, { n: x.n, at: Date.now() }));
+    raw = w;
+    show();
+  });
+  whoTick = window.setInterval(show, 10000);
+}
+let hereTick = 0;
+function here(code: string) {
+  clearInterval(hereTick);
+  const beat = (on: boolean) => acc.user && backend().then((b) => b.liveHere(code, on, acc.user!.name).catch(() => {}));
+  beat(true);
+  hereTick = window.setInterval(() => document.visibilityState === 'visible' && beat(true), HERE);
+}
+function gone(code: string) {
+  clearInterval(hereTick);
+  if (acc.user) backend().then((b) => b.liveHere(code, false, acc.user!.name).catch(() => {}));
+}
+document.addEventListener('visibilitychange', () => {
+  // back from the call app: the tutor sees it at once
+  if (document.visibilityState === 'visible' && live.following) here(live.following.code);
+});
+
+function lead(b: Impl, doc: LiveDoc) {
+  setLive({ hosting: doc, following: null, ended: false });
+  watchHost(b, doc.code);
+  watchWho(b, doc.code);
+}
+/** Takes the marks of an ended lesson off its calendar card and its group. */
+function clearMarks(b: Impl, d: LiveDoc) {
+  if (d.groupId) b.setGroupLive(d.groupId, '').catch(() => {});
+  if (d.classId) b.setClassLive(d.classId, '').catch(() => {});
+}
+export interface StartOpts {
+  route?: string;
+  classId?: string;
+  at?: number; // the date of the calendar lesson that is started
+  title?: string;
+  running?: string; // the code on the card: a lesson that still runs goes on instead of a second one
+}
+export async function startLive(meetingUrl: string, groupId = '', opts: StartOpts = {}) {
   const b = await backend();
   const u = acc.user;
   if (!u) throw new Error('not-signed-in');
+  if (opts.running && (await resumeLive(opts.running))) return opts.running;
+  if (live.hosting) await endLive(); // one lesson at a time
   if (opts.route && opts.route !== route()) location.hash = opts.route;
-  const doc: LiveDoc = { code: newCode(), tutorUid: u.uid, tutorName: u.name, route: opts.route || route(), meetingUrl, active: true, groupId };
+  const now = Date.now();
+  const inv = await b.myInvite().catch(() => '');
+  const doc: LiveDoc = { code: newCode(), tutorUid: u.uid, tutorName: u.name, route: opts.route || route(), meetingUrl, active: true, groupId, classId: opts.classId ?? '', title: opts.title ?? '', inv, startedAt: now, at: now };
   await b.liveCreate(doc);
   if (groupId) await b.setGroupLive(groupId, doc.code).catch(() => {});
-  liveClass = opts.classId ?? '';
-  if (liveClass) await b.setClassLive(liveClass, doc.code).catch(() => {});
-  setLive({ hosting: doc, following: null });
-  watchHost(b, doc.code);
+  if (doc.classId) await b.setClassLive(doc.classId, doc.code, opts.at).catch(() => {});
+  lead(b, doc);
   setSetting('mode', 'tutor');
   return doc.code;
 }
+/** Leads a lesson again that this tutor started earlier (closed tab, another tab). false = it is over. */
+export async function resumeLive(code: string) {
+  if (live.hosting?.code === code) return true;
+  const b = await backend();
+  const d = await b.liveGet(code);
+  if (!d || !isRunning(d) || d.tutorUid !== acc.user?.uid) return false;
+  seedActs(d);
+  if (d.route && d.route !== route()) location.hash = d.route;
+  lead(b, d);
+  return true;
+}
+/** Ends one's own lesson that this tab does not lead. */
+export async function endOther(d: LiveDoc) {
+  const b = await backend();
+  await b.liveUpdate(d.code, { active: false }).catch(() => {});
+  clearMarks(b, d);
+  if (localStorage.getItem(HOSTED) === d.code) localStorage.removeItem(HOSTED);
+}
+export const hostedCode = () => localStorage.getItem(HOSTED) ?? '';
 export async function setLiveMeeting(meetingUrl: string) {
   if (!live.hosting) return;
   setLive({ hosting: { ...live.hosting, meetingUrl } });
   (await backend()).liveUpdate(live.hosting.code, { meetingUrl });
 }
 export async function endLive() {
-  if (!live.hosting) return;
-  const { code, groupId } = live.hosting;
+  const d = live.hosting;
+  if (!d) return;
   setLive({ hosting: null });
   hostUnwatch?.();
   hostUnwatch = null;
-  const b = await backend();
-  b.liveUpdate(code, { active: false });
-  if (groupId) b.setGroupLive(groupId, '').catch(() => {});
-  if (liveClass) b.setClassLive(liveClass, '').catch(() => {});
-  liveClass = '';
+  watchWho(null);
+  await endOther(d);
 }
 export async function joinLive(raw: string): Promise<boolean> {
   const code = normCode(raw);
+  if (live.following?.code === code) return true;
   const b = await backend();
   const d = await b.liveGet(code);
-  if (!d || !d.active) return false;
+  if (!d || !isRunning(d)) return false;
+  if (live.following) gone(live.following.code);
   unwatch?.();
   seedActs(d);
   setLive({ following: d, hosting: null, ended: false });
@@ -506,6 +618,7 @@ export async function joinLive(raw: string): Promise<boolean> {
     if (!doc || !doc.active) {
       unwatch?.();
       unwatch = null;
+      clearInterval(hereTick);
       setLive({ following: null, ended: true });
       return;
     }
@@ -513,14 +626,22 @@ export async function joinLive(raw: string): Promise<boolean> {
     onActs(doc);
     if (doc.route && doc.route !== route()) location.hash = doc.route;
   });
+  here(code);
   if (d.route !== route()) location.hash = d.route;
-  // remember who teaches this student, so homework goes to this tutor's contacts
+  // a student without a tutor gets this one (another tutor is never replaced)
   const u = acc.user;
-  if (u && u.role === 'student' && u.tutorUid !== d.tutorUid)
-    b.setMyTutor(d.tutorUid).then(() => b.refresh()).catch(() => {});
+  if (u && u.role === 'student' && !u.tutorUid && d.inv)
+    b.getInvite(d.inv)
+      .then(async (i) => {
+        if (i?.tutorUid !== d.tutorUid) return;
+        await b.acceptInvite(i);
+        await b.refresh();
+      })
+      .catch(() => {});
   return true;
 }
 export function leaveLive() {
+  if (live.following) gone(live.following.code);
   unwatch?.();
   unwatch = null;
   setLive({ following: null });
@@ -530,14 +651,13 @@ export const clearEnded = () => setLive({ ended: false });
 // Re-attach after a page reload in the same tab.
 try {
   const s = JSON.parse(sessionStorage.getItem('yusr.live') || '{}');
-  if (s.f) joinLive(s.f);
+  if (s.f) accountReady().then(() => joinLive(s.f));
   if (s.h)
     backend().then(async (b) => {
       const d = await b.liveGet(s.h);
-      if (d?.active) {
+      if (d && isRunning(d)) {
         seedActs(d);
-        setLive({ hosting: d });
-        watchHost(b, d.code);
+        lead(b, d);
       }
     });
 } catch {

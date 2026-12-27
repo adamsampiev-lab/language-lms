@@ -10,6 +10,7 @@ import { useI18n } from '../i18n';
 import { go } from '../router';
 import { Icon } from '../components/ui';
 import { Crumbs, Eyebrow, Panel, PillToggle, Shell, WorkCount } from '../components/shell';
+import { CodeField, tryCode } from '../components/CodeField';
 import { Stepper } from '../components/Stepper';
 
 export function Account() {
@@ -296,8 +297,9 @@ function Onboard({ p }: { p: Profile }) {
           setBusy(true);
           try {
             const b = await backend();
-            const inv = await b.getInvite(code);
-            if (!inv) return setErr(a('badInvite'));
+            const inv = await tryCode(code);
+            if (!inv) return setErr(a('anyCodeBad'));
+            if (inv === 'lesson') return sessionStorage.removeItem(ONBOARD); // the lesson page is open already
             await b.acceptInvite(inv);
             await b.refresh();
             to(3);
@@ -309,7 +311,7 @@ function Onboard({ p }: { p: Profile }) {
         }}
       >
         <label className="fld">
-          <span>{a('tutorCodeOpt')}</span>
+          <span>{a('anyCodeOpt')}</span>
           <input className="code-input" dir="ltr" autoCapitalize="characters" autoComplete="off" placeholder="AB12CD" value={code} onChange={(e) => setCode(normCode(e.target.value))} />
         </label>
         {err && <p className="form-err">{err}</p>}
@@ -496,12 +498,10 @@ function ProfileView({ p }: { p: Profile }) {
   );
 }
 
-/** A student types the tutor's code (from the invitation) to study with that tutor. */
+/** A student types a code: the tutor's, or a lesson's. */
 function TutorCodeEntry() {
   const a = useA();
   const [open, setOpen] = useState(false);
-  const [code, setCode] = useState('');
-  const [err, setErr] = useState('');
   if (!open)
     return (
       <button className="btn text small" onClick={() => setOpen(true)}>
@@ -509,21 +509,9 @@ function TutorCodeEntry() {
       </button>
     );
   return (
-    <form
-      className="code-form"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        setErr('');
-        const inv = await (await backend()).getInvite(code);
-        if (!inv) return setErr(a('badInvite'));
-        go(`/invite/${inv.code}`);
-      }}
-    >
-      <input className="code-input" dir="ltr" autoCapitalize="characters" placeholder={a('tutorCode')} value={code} onChange={(e) => setCode(normCode(e.target.value))} />
-      <button className="btn" disabled={code.length !== 6}>
-        OK
-      </button>
-      {err && <p className="form-err">{err}</p>}
-    </form>
+    <div>
+      <span className="muted small">{a('anyCode')}</span>
+      <CodeField />
+    </div>
   );
 }

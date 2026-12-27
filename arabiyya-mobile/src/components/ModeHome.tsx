@@ -1,14 +1,16 @@
 // Home's middle block (owner 2026-12-23): the hero stays on top and the levels and sections stay
 // below; the switch «Самообучение / С репетитором» (tutors: «Подготовка / Занятия») changes only this.
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useAccount } from '../backend';
 import { useA } from '../acc-strings';
 import { go } from '../router';
 import { dayStamp, readDays, useProgress, useSettings } from '../store';
 import { TUTOR } from '../config';
 import { Icon } from './ui';
+import { CodeField } from './CodeField';
 import { Panel } from './shell';
 import { WeekCalendar } from './Week';
+import { useClasses } from '../classes';
 
 const GOAL = 10; // steps a day
 
@@ -85,8 +87,15 @@ function SelfStudy() {
 // ---- student, with a tutor ----
 function WithTutor() {
   const { user } = useAccount();
-  if (!user?.tutorUid) return <FindTutor />;
-  return <MyTutor />;
+  const planned = useClasses()?.length;
+  if (user?.tutorUid) return <MyTutor />;
+  // a lesson planned for a student without a tutor is shown too: it needs no code
+  return (
+    <>
+      {!!planned && <WeekCalendar staff={false} />}
+      <FindTutor />
+    </>
+  );
 }
 
 function MyTutor() {
@@ -107,14 +116,12 @@ function MyTutor() {
 /** No tutor yet: what lessons with a tutor give, a trial lesson and the tutor's code. */
 function FindTutor() {
   const a = useA();
-  const [code, setCode] = useState('');
   const trial = () => {
     const msg = encodeURIComponent(a('mTrialMsg'));
     if (TUTOR.telegram) window.open(`https://t.me/${TUTOR.telegram}?text=${msg}`, '_blank', 'noopener');
     else if (TUTOR.whatsapp) window.open(`https://wa.me/${TUTOR.whatsapp}?text=${msg}`, '_blank', 'noopener');
     else if (TUTOR.email) location.href = `mailto:${TUTOR.email}?subject=${msg}`;
   };
-  const ok = code.trim().length >= 4;
   return (
     <Panel className="promo-card">
       <h3 className="display">{a('mPromoT')}</h3>
@@ -127,13 +134,8 @@ function FindTutor() {
         {a('mTrial')}
       </button>
       <div className="promo-code">
-        <span className="muted small">{a('mHaveCode')}</span>
-        <div className="code-row">
-          <input className="code-input" value={code} maxLength={12} placeholder="ABC123" onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))} onKeyDown={(e) => e.key === 'Enter' && ok && go(`/invite/${code}`)} />
-          <button className="btn" disabled={!ok} onClick={() => go(`/invite/${code}`)}>
-            {a('mLink')}
-          </button>
-        </div>
+        <span className="muted small">{a('anyCode')}</span>
+        <CodeField />
       </div>
     </Panel>
   );

@@ -122,7 +122,7 @@ def _ground(c="#C9B18A"):
 def plane(x=320, y=240, s=1.0):
     g = f'<g transform="translate({x},{y}) scale({s})">'
     g += '<path d="M-220,0 Q-200,-30 -120,-30 L180,-30 Q230,-30 240,0 Q230,30 180,30 L-120,30 Q-200,30 -220,0 Z" fill="#FFFFFF" stroke="#9AA3AD" stroke-width="4"/>'
-    g += '<path d="M-20,-24 L80,-150 L120,-150 L60,-24 Z M-20,24 L80,150 L120,150 L60,24 Z" fill="#D5DEE5" stroke="#9AA3AD" stroke-width="4"/>'
+    g += '<path d="M-14,-24 L-104,-150 L-64,-150 L72,-24 Z M-14,24 L-104,150 L-64,150 L72,24 Z" fill="#D5DEE5" stroke="#9AA3AD" stroke-width="4"/>'
     g += '<path d="M-200,-10 L-240,-90 L-200,-90 L-150,-24 Z" fill="#C8323C"/>'
     g += "".join(f'<circle cx="{xx}" cy="-6" r="7" fill="#2E5E8C"/>' for xx in range(-110, 170, 28))
     g += '<path d="M200,-20 Q226,-16 232,-2 L200,-2 Z" fill="#2E5E8C"/>'

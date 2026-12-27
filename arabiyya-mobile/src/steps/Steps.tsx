@@ -222,7 +222,7 @@ function ChoiceOne({ item, unit, n, onSolved }: { item: ChoiceItem; unit: string
           </button>
         ))}
       </div>
-      {picked !== null && <div className={`feedback ${solved ? 'ok' : 'no'}`}>{solved ? t('correct') : t('wrong')}</div>}
+      <div className={`feedback ${solved ? 'ok' : 'no'}`} aria-live="polite">{picked === null ? '' : solved ? t('correct') : t('wrong')}</div>
     </div>
   );
 }
@@ -239,9 +239,11 @@ function Choice({ step, unit }: P<'choice'>) {
           <Ar>{step.text}</Ar>
         </div>
       )}
-      {step.items.map((it, i) => (
-        <ChoiceOne key={i} item={it} unit={unit} n={i + 1} onSolved={onSolved} />
-      ))}
+      <div className="same">
+        {step.items.map((it, i) => (
+          <ChoiceOne key={i} item={it} unit={unit} n={i + 1} onSolved={onSolved} />
+        ))}
+      </div>
     </div>
   );
 }

@@ -1,7 +1,9 @@
 // Lesson by code. Tutor: "Start the lesson" -> 6-letter code to send; every page the tutor opens
 // (lesson step, words, grammar...) opens on the students' screens. Student: type the code and follow.
 import { useEffect, useState } from 'react';
-import { backend, cleanCard, type Group, clearEnded, endLive, joinLive, leaveLive, setLiveMeeting, startLive, tutorCard, useAccount, useLive, normCode, type TutorCard } from '../backend';
+import { backend, cleanCard, type Group, type LiveDoc, clearEnded, endLive, leaveLive, setLiveMeeting, startLive, tutorCard, useAccount, useLive, type TutorCard } from '../backend';
+import { useShareCode } from './LiveBanner';
+import { CodeField } from './CodeField';
 import { useA } from '../acc-strings';
 import { go } from '../router';
 import { Icon } from './ui';
@@ -13,14 +15,14 @@ import { Stepper } from './Stepper';
 
 const openUrl = (u: string) => window.open(u, '_blank', 'noopener');
 
+const NONE: LiveDoc = { code: '', tutorUid: '', tutorName: '', route: '', meetingUrl: '', active: false };
+
 export function CodeLesson({ tutor }: { tutor: boolean }) {
   const a = useA();
   const { user } = useAccount();
   const live = useLive();
-  const [code, setCode] = useState('');
   const [meet, setMeet] = useState('');
   const [err, setErr] = useState('');
-  const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const needSignIn = () => {
@@ -28,11 +30,9 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
     go('/account');
   };
 
+  const share = useShareCode(live.hosting ?? NONE);
   if (live.hosting) {
     const c = live.hosting.code;
-    const join = `${location.origin}${location.pathname}#/join/${c}`;
-    const video = live.hosting.meetingUrl;
-    const msg = `${a('codeMsg')} ${c}\n${join}` + (video ? `\n${a('video')}: ${video}` : '');
     return (
       <Panel className="join-card code-card reveal">
         <Stepper names={[a('sPlat'), a('sLink'), a('sWhom'), a('sStart'), a('sLive')]} cur={4} hint={a('hLive')} />
@@ -42,21 +42,21 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
           {c}
         </div>
         <div className="share-row">
-          <button className="btn" onClick={() => openUrl(`https://t.me/share/url?url=${encodeURIComponent(join)}&text=${encodeURIComponent(`${a('codeMsg')} ${c}` + (video ? `\n${a('video')}: ${video}` : ''))}`)}>
+          <button className="btn" onClick={share.telegram}>
             <Icon name="send" /> Telegram
           </button>
-          <button className="btn ghost" onClick={() => openUrl(`https://wa.me/?text=${encodeURIComponent(msg)}`)}>
+          <button className="btn ghost" onClick={share.whatsapp}>
             <Icon name="send" /> WhatsApp
           </button>
           <button
             className="btn ghost"
             onClick={() => {
-              navigator.clipboard?.writeText(msg);
+              share.copy();
               setCopied(true);
               setTimeout(() => setCopied(false), 1500);
             }}
           >
-            <Icon name="copy" /> {copied ? '✓' : a('sendCode')}
+            <Icon name="copy" /> {copied ? a('copied') : a('copyIt')}
           </button>
         </div>
         <label className="fld">
@@ -113,31 +113,7 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
       ) : (
         <>
         <Stepper names={[a('sCode'), a('sLesson'), a('sCall')]} cur={0} hint={a('hCode')} />
-        <form
-          className="code-form"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            if (!user) return needSignIn();
-            setBusy(true);
-            setErr('');
-            const ok = await joinLive(code);
-            setBusy(false);
-            if (!ok) setErr(a('badCode'));
-          }}
-        >
-          <input
-            className="code-input"
-            dir="ltr"
-            autoCapitalize="characters"
-            autoComplete="off"
-            placeholder={a('enterCode')}
-            value={code}
-            onChange={(e) => setCode(normCode(e.target.value))}
-          />
-          <button className="btn" disabled={busy || code.length !== 6}>
-            {a('joinLesson')}
-          </button>
-        </form>
+        <CodeField />
         </>
       )}
       {!user && <p className="muted small">{a('signInFirst')}</p>}
@@ -174,6 +150,9 @@ function TutorStart({ onNeedSignIn, onErr }: { onNeedSignIn: () => void; onErr: 
   // a saved room: steps 1–2 are already done, the tutor starts on step 3
   const cur = step >= 0 ? step : room ? 2 : 0;
   const url = (cur === 2 && step < 0 ? room : link).trim();
+  // back to the choice of the platform; the link stays until another platform is picked
+  const toPlat = () => (setLink(url), setPlat(detect(url)?.id ?? plat), setStep(0));
+  const toLink = () => (setLink(url), setPlat(detect(url)?.id ?? plat), setStep(1));
   const okLink = /^https?:\/\/\S+$/i.test(link.trim());
   const start = async (u: string, save: boolean) => {
     if (!user) return onNeedSignIn();
@@ -189,7 +168,7 @@ function TutorStart({ onNeedSignIn, onErr }: { onNeedSignIn: () => void; onErr: 
         tutorCard(user.uid, true);
         setCard(c);
       }
-      await startLive(u, gid);
+      await startLive(u, gid, { title: groups.find((g) => g.id === gid)?.name, running: groups.find((g) => g.id === gid)?.live });
     } catch {
       onErr(a('errUnknown'));
     } finally {
@@ -200,9 +179,11 @@ function TutorStart({ onNeedSignIn, onErr }: { onNeedSignIn: () => void; onErr: 
   const names = [a('sPlat'), a('sLink'), a('sWhom'), a('sStart'), a('sLive')];
   const hints = [a('hPlat'), a('hLink'), a('hWhom')];
   const p = detect(url);
+  // a pasted link names its platform itself; an unfinished one keeps the platform that was picked
+  const here = okLink ? p : PLATFORMS.find((x) => x.id === plat);
   return (
     <div className="stack wizard">
-      <Stepper names={names} cur={cur} hint={hints[cur]} />
+      <Stepper names={names} cur={cur} hint={hints[cur]} onPick={(i) => (i === 0 ? toPlat() : toLink())} />
       {cur === 0 && (
         <div className="quick-row">
           {PLATFORMS.filter((x) => x.create || x.id === 'jitsi' || x.id === 'telegram').map((x) => (
@@ -211,6 +192,7 @@ function TutorStart({ onNeedSignIn, onErr }: { onNeedSignIn: () => void; onErr: 
               className={`quick ${plat === x.id ? 'on' : ''}`}
               onClick={() => {
                 setPlat(x.id);
+                if (x.id === plat && okLink) return setStep(1); // the same platform: keep the link
                 const r = TUTOR.rooms[x.id];
                 if (r) setLink(r);
                 else if (x.id === 'jitsi') setLink(jitsiRoom());
@@ -229,6 +211,13 @@ function TutorStart({ onNeedSignIn, onErr }: { onNeedSignIn: () => void; onErr: 
       )}
       {cur === 1 && (
         <>
+          <div className="room-ok plain">
+            {here ? <Logo p={here} size={32} /> : <Icon name="video" />}
+            <b className="room-t">{here ? here.name[lang] : a('otherPlat')}</b>
+            <button className="btn small text" onClick={toPlat}>
+              {a('changePlat')}
+            </button>
+          </div>
           <small className="muted">{plat === 'telegram' ? a('wiz2tg') : a('wiz2hint')}</small>
           <div className="paste-row">
             <input dir="ltr" inputMode="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://" />
@@ -255,16 +244,23 @@ function TutorStart({ onNeedSignIn, onErr }: { onNeedSignIn: () => void; onErr: 
       {cur === 2 && (
         <>
           {url && (
+            <>
             <div className="room-ok">
               {p ? <Logo p={p} size={32} /> : <Icon name="video" />}
               <span className="room-t">
                 <small className="muted">{step < 0 ? a('roomSaved') : a('meetingLink')}</small>
                 <span dir="ltr" className="room-url">{url.replace(/^https?:\/\//, '')}</span>
               </span>
-              <button className="btn small text" onClick={() => (setLink(url), setPlat(p?.id ?? ''), setStep(1))}>
-                {a('change')}
+            </div>
+            <div className="btn-row room-edit">
+              <button className="btn small ghost" onClick={toPlat}>
+                {a('changePlat')}
+              </button>
+              <button className="btn small ghost" onClick={toLink}>
+                {a('changeLink')}
               </button>
             </div>
+            </>
           )}
           {groups.length > 0 && (
             <div className="pick-cards">

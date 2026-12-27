@@ -108,6 +108,7 @@ export function create(): Impl {
     route: String(d.route ?? ''),
     note: String(d.note ?? ''),
     live: String(d.live ?? ''),
+    liveAt: Number(d.liveAt ?? 0),
   });
   const toLive = (code: string, d: Record<string, unknown>): LiveDoc => ({
     code,
@@ -117,6 +118,11 @@ export function create(): Impl {
     meetingUrl: String(d.meetingUrl ?? ''),
     active: !!d.active,
     groupId: String(d.groupId ?? ''),
+    classId: String(d.classId ?? ''),
+    title: String(d.title ?? ''),
+    inv: String(d.inv ?? ''),
+    startedAt: Number(d.startedAt ?? 0),
+    at: ms(d.updatedAt) ?? Date.now(),
     act: (d.act as LiveDoc['act']) ?? undefined,
   });
 
@@ -299,7 +305,9 @@ export function create(): Impl {
     async saveClass(c) {
       const { id, ...data } = c;
       if (id) {
-        await setDoc(doc(db, 'classes', id), { ...data, updatedAt: serverTimestamp() });
+        // the running-lesson mark is not the editor's: it may have changed while the form was open
+        const { live: _l, liveAt: _t, ...rest } = data;
+        await updateDoc(doc(db, 'classes', id), { ...rest, updatedAt: serverTimestamp() });
         return id;
       }
       const r = await addDoc(collection(db, 'classes'), { ...data, updatedAt: serverTimestamp() });
@@ -308,8 +316,8 @@ export function create(): Impl {
     async deleteClass(id) {
       await deleteDoc(doc(db, 'classes', id));
     },
-    async setClassLive(id, code) {
-      await updateDoc(doc(db, 'classes', id), { live: code, updatedAt: serverTimestamp() });
+    async setClassLive(id, code, at = 0) {
+      await updateDoc(doc(db, 'classes', id), { live: code, liveAt: at, updatedAt: serverTimestamp() });
     },
     async lessonVideos(unit, lesson) {
       const me = auth.currentUser?.uid;
@@ -416,7 +424,7 @@ export function create(): Impl {
       }
       await updateDoc(doc(db, 'users', uid), { tutorRequest: false });
     },
-    async liveCreate(d) {
+    async liveCreate({ at: _at, ...d }) {
       await setDoc(live(d.code), { ...d, updatedAt: serverTimestamp() });
     },
     async liveUpdate(code, data) {
@@ -437,6 +445,17 @@ export function create(): Impl {
         return null;
       }
     },
+    async liveHere(code, on, name) {
+      const u = auth.currentUser;
+      if (u) await setDoc(doc(live(code), 'who', u.uid), { name: name.slice(0, 100), on, at: serverTimestamp() });
+    },
+    liveWatchWho(code, f) {
+      return onSnapshot(
+        collection(live(code), 'who'),
+        (s) => f(s.docs.map((d) => ({ uid: d.id, name: String(d.data().name ?? ''), on: !!d.data().on, n: ms(d.data().at) ?? 0 }))),
+        () => {},
+      );
+    },
     async getTutorCard(uid) {
       const s = await getDoc(doc(db, 'tutorCards', uid));
       if (!s.exists()) return null;
@@ -445,9 +464,6 @@ export function create(): Impl {
     },
     async setTutorCard(c) {
       await setDoc(doc(db, 'tutorCards', auth.currentUser!.uid), { name: c.name, telegram: c.telegram, whatsapp: c.whatsapp, email: c.email, room: c.room ?? '' });
-    },
-    async setMyTutor(tutorUid) {
-      await updateDoc(doc(db, 'users', auth.currentUser!.uid), { tutorUid });
     },
     // map keys like "b1u01/3" are stored as "b1u01~3" (plain field names, safe everywhere)
     async loadProgress() {

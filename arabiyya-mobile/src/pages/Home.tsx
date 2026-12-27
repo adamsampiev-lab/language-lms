@@ -68,9 +68,9 @@ export function Home() {
             <Panel key={b.n} className="level" onClick={() => go(`/book/${b.n}`)}>
               <span className="level-n">
                 {t('book')} {b.n}
+                {b.draft && <span className="st-tag">{t('draft')}</span>}
               </span>
               <span className="muted">{tx(b.level)}</span>
-              {b.draft && <span className="st-tag">{t('draft')}</span>}
               {total > 0 && (
                 <span className="meter" aria-label={`${done}/${total}`}>
                   <span style={{ width: `${Math.max(4, (done / total) * 100)}%` }} />

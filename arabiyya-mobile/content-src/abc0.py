@@ -8,7 +8,7 @@ from lib import T, tr, step, lesson
 NOJOIN = "ادذرزو"
 # letter: name, (ru, en) short name, (ru, en) sound, example word (as recorded), (ru, en), picture
 A = {
-    "ا": ("أَلِفْ", ("алиф", "alif"), ("долгое «а»; ещё держит на себе хамзу: أ", "a long “aa”; it also carries the hamza: أ"), "أَخ", ("брат", "brother"), "p29_4"),
+    "ا": ("أَلِفْ", ("алиф", "alif"), ("долгое «а»; ещё держит на себе хамзу: أ", "a long “aa”; it also carries the hamza: أ"), "أَخٌ", ("брат", "brother"), "p29_4"),
     "ب": ("باءْ", ("ба", "baa"), ("«б»", "“b”"), "بابٌ", ("дверь", "door"), "u3_w_door"),
     "ت": ("تاءْ", ("та", "taa"), ("мягкое «т», без выдоха", "“t” as in “tea”"), "تَمْرٌ", ("финики", "dates"), "u5_w_dates"),
     "ث": ("ثاءْ", ("са", "thaa"), ("кончик языка между зубами, как в английском think", "“th” as in “think”"), "ثَوْبٌ", ("длинная рубаха", "long robe"), "u9_w_thobe"),
@@ -149,7 +149,7 @@ STEPS = [
     abc("letters", T("الحُروفُ: و – ي، وَأَشْكالٌ أُخْرى", "Две последние буквы и знаки, которых нет в таблице.", "The last two letters, and signs that are not in the table."),
         letters=[card("و"), card("ي")], notes=[
             note(T("الهَمْزَةُ: ء", "Хамза: ء", "Hamza: ء"), T("أ إ ؤ ئ ء", "Короткая остановка голоса, как в «не-а». Пишется отдельно или на подставке: أ إ ؤ ئ ء. Если хамза снизу (إ), после неё звучит «и».",
-                 "A short stop of the voice, as in “uh-oh”. It stands alone or on a carrier: أ إ ؤ ئ ء. When it is below (إ), the vowel after it is “i”."), ("أَخ", "ах", "akh"), ("إِلى", "илаа", "ilaa")),
+                 "A short stop of the voice, as in “uh-oh”. It stands alone or on a carrier: أ إ ؤ ئ ء. When it is below (إ), the vowel after it is “i”."), ("أَخٌ", "ахун", "akhun"), ("إِلى", "илаа", "ilaa")),
             note(T("المَدَّةُ: آ", "Мадда: آ", "Madda: آ"), T("آ = أَا", "Хамза и долгое «а» вместе.", "A hamza and a long “aa” together."), ("الآنَ", "аль-аана", "al-aana")),
             note(T("التّاءُ المَرْبوطَةُ: ة", "Та марбута: ة", "Taa marbuta: ة"), T("في آخِرِ الكَلِمَةِ", "Стоит только в конце слова, чаще женского рода. Читается «т», а при остановке как лёгкое «х».",
                  "Found only at the end of a word, mostly a feminine one. Read “t”, or a light “h” when you stop on it."), ("شَجَرَةٌ", "шаджаратун", "shajaratun")),
@@ -192,7 +192,7 @@ STEPS = [
     ])),
     abc("read", T("اِقْرَأْ الكَلِماتِ", "Первые слова: прочитайте вслух, потом проверьте себя.", "First words: read them aloud, then check yourself."), reads=read([
         ("أَنا", "أَ – نَا", "анаа", "anaa", "я", "I"), ("أَنْتَ", "أَنْ – تَ", "анта", "anta", "ты (мужчине)", "you (to a man)"), ("أَنْتِ", "أَنْ – تِ", "анти", "anti", "ты (женщине)", "you (to a woman)"),
-        ("هُوَ", "هُ – وَ", "хува", "huwa", "он", "he"), ("هِيَ", "هِ – يَ", "хия", "hiya", "она", "she"), ("أَخ", "أَخْ", "ах", "akh", "брат", "brother"),
+        ("هُوَ", "هُ – وَ", "хува", "huwa", "он", "he"), ("هِيَ", "هِ – يَ", "хия", "hiya", "она", "she"), ("أَخٌ", "أَ – خٌ", "ахун", "akhun", "брат", "brother"),
         ("كِتابٌ", "كِ – تَا – بٌ", "китаабун", "kitaabun", "книга", "a book"), ("بَيْتٌ", "بَيْ – تٌ", "байтун", "baytun", "дом", "a house"), 
     ])),
     abc("read", T("اِقْرَأْ الجُمَلَ", "Первые фразы: они встретятся в уроке 1.", "First phrases: you will meet them in lesson 1."), reads=read([
