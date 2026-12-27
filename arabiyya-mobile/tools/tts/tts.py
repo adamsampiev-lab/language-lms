@@ -15,10 +15,11 @@ _tok = {'t': '', 'at': 0.0}
 _lock = threading.Lock()
 
 
-def token():
-    # a gcloud token lasts an hour: fetch a fresh one every 40 minutes for long runs
+def token(bad=''):
+    # gcloud may hand out a token that is already old: ask again every 5 minutes, and at once when Google
+    # has refused the one in use (bad)
     with _lock:
-        if time.time() - _tok['at'] > 2400:
+        if time.time() - _tok['at'] > 300 or bad == _tok['t'] != '':
             for attempt in range(10):
                 r = subprocess.run(['gcloud', 'auth', 'print-access-token'], capture_output=True, text=True)
                 if r.returncode == 0 and r.stdout.strip():
@@ -36,15 +37,21 @@ def say(text, voice, path):
         'voice': {'languageCode': 'ar-XA', 'name': voice},
         'audioConfig': {'audioEncoding': 'MP3', 'speakingRate': RATE},
     }).encode()
+    bad = ''
     for attempt in range(8):
+        tok = token(bad)
         req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', body, {
-            'Authorization': f'Bearer {token()}', 'x-goog-user-project': PROJECT, 'Content-Type': 'application/json'})
+            'Authorization': f'Bearer {tok}', 'x-goog-user-project': PROJECT, 'Content-Type': 'application/json'})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 path.write_bytes(base64.b64decode(json.load(r)['audioContent']))
                 return True
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
+            if e.code == 401:  # the token has run out
+                bad = tok
+                time.sleep(min(60, 5 * 2 ** attempt))
+                continue
             if e.code in (429, 500, 503):
                 time.sleep(min(60, 2 ** attempt))
                 continue
@@ -114,4 +121,4 @@ with zipfile.ZipFile(z, 'w') as f:
         f.write(Path('audio') / f'{k}.mp3')
     for p in [vfile, Path('audio/new-keys.json')]:
         f.write(p)
-print(f'OK: {len(done)} of {len(items)} files, voice samples in samples/. Zip: {z}')
+print(f'{"OK" if len(done) == len(items) else "NOT COMPLETE, run the same line again"}: {len(done)} of {len(items)} files. Zip: {z}')
