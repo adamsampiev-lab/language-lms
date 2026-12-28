@@ -123,7 +123,9 @@ export function create(): Impl {
     inv: String(d.inv ?? ''),
     startedAt: Number(d.startedAt ?? 0),
     at: ms(d.updatedAt) ?? Date.now(),
+    dr: d.dr === true,
     act: (d.act as LiveDoc['act']) ?? undefined,
+    sact: (d.sact as LiveDoc['act']) ?? undefined,
   });
 
   return {

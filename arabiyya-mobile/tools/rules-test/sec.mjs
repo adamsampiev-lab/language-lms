@@ -149,6 +149,11 @@ const W = { tutorUid: 'T1', studentUid: 'S1', studentName: 'S1', unit: 'b1u01', 
 await ok('student sends a work', setDoc(doc(S1, 'submissions/N1'), W));
 await no('student sends a work with a grade already in it', setDoc(doc(S1, 'submissions/N2'), { ...W, grade: '5', comment: 'Отлично!' }));
 await ok('student acts in the lesson', updateDoc(doc(S1, 'liveSessions/LIV111'), { act: { by: 'S1', d: 'x', t: false, l: [] }, updatedAt: serverTimestamp() }));
+const act = (by, t) => ({ by, d: 'x', t, l: [] });
+await ok('student acts in the students\' field', updateDoc(doc(S1, 'liveSessions/LIV111'), { sact: act('S1', false), updatedAt: serverTimestamp() }));
+await no('student acts under another name', updateDoc(doc(S1, 'liveSessions/LIV111'), { sact: act('S2', false), updatedAt: serverTimestamp() }));
+await no('student acts as the tutor in the students\' field', updateDoc(doc(S1, 'liveSessions/LIV111'), { sact: act('S1', true), updatedAt: serverTimestamp() }));
+await no('student moves the lesson along with an action', updateDoc(doc(S1, 'liveSessions/LIV111'), { sact: act('S1', false), route: '/x', updatedAt: serverTimestamp() }));
 await no('student acts as if the tutor did it', updateDoc(doc(S1, 'liveSessions/LIV111'), { act: { by: 'S1', d: 'x', t: true, l: [] }, updatedAt: serverTimestamp() }));
 // who is in the lesson: a student marks only oneself, only the lesson's tutor reads the list
 await ok('student marks presence', setDoc(doc(S1, 'liveSessions/LIV111/who/S1'), { name: 'S', on: true, at: serverTimestamp() }));

@@ -344,7 +344,7 @@ def flag(c: str, x: float, y: float, w: float) -> str:
         g.append(f'<rect width="{w}" height="{h}" fill="#E30A17"/><circle cx="{w*0.4}" cy="{h*0.5}" r="{h*0.25}" fill="#fff"/><circle cx="{w*0.44}" cy="{h*0.5}" r="{h*0.2}" fill="#E30A17"/>')
         g.append(_star(w * 0.6, h * 0.5, h * 0.12, "#fff"))
     elif c == "eg":
-        g.append(f'<rect width="{w}" height="{h/3}" fill="#CE1126"/><rect y="{h*2/3}" width="{w}" height="{h/3}" fill="#000"/><circle cx="{w/2}" cy="{h/2}" r="{h*0.11}" fill="#C09300"/>')
+        g.append(f'<rect width="{w}" height="{h/3}" fill="#CE1126"/><rect y="{h*2/3}" width="{w}" height="{h/3}" fill="#000"/><path transform="translate({w/2},{h/2}) scale({h*0.0135})" d="M0,-9 Q3,-9 3,-6 L9,-8 L9,4 L4,2 L4,6 L7,9 L-7,9 L-4,6 L-4,2 L-9,4 L-9,-8 L-3,-6 Q-3,-9 0,-9 Z" fill="#C09300"/>')
     elif c == "sy":
         g.append(f'<rect width="{w}" height="{h/3}" fill="#007A3D"/><rect y="{h*2/3}" width="{w}" height="{h/3}" fill="#000"/>')
         for k in (0.3, 0.5, 0.7):
@@ -602,8 +602,14 @@ def this(pointer: str, target: str, third: str | None = None, bg: str = "living"
     return svg(room(bg) + body)
 
 
-def country(c: str, lab: bool = True) -> str:
-    return svg(landmark(c) + (label(ARNAME[c]) if lab else ""))
+def country(c: str, named: bool = True) -> str:
+    """A country. named = it stands for the country's name in an exercise: its flag, never the name in
+    letters (owner 2026-12-28: the caption gave the answer away)."""
+    if not named:
+        return svg(landmark(c))
+    pole = f'<rect x="112" y="60" width="12" height="420" rx="6" fill="#6E6258"/><circle cx="118" cy="56" r="13" fill="{GOLD}"/>'
+    edge = '<rect x="124" y="74" width="420" height="280" rx="25" fill="none" stroke="#1E1A17" stroke-opacity=".25" stroke-width="3"/>'
+    return svg(landmark(c) + pole + '<clipPath id="cf"><rect x="124" y="74" width="420" height="280" rx="25"/></clipPath><g clip-path="url(#cf)">' + flag(c, 124, 74, 420) + '</g>' + edge)
 
 
 def from_country(p: str, c: str, tag: str | None = None, pose: str = "stand") -> str:

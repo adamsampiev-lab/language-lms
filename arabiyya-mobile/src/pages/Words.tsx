@@ -1,6 +1,6 @@
 // Words: three modes over the course vocabulary, filtered by unit.
 //  1. Cards: tap to flip; the back shows the meaning (no photos).
-//  2. Speed: 60-second round, pick the translation out of four.
+//  2. Speed: pick the translation out of four, against a stopwatch; the best time is kept.
 //  3. Type: write the answer yourself (Arabic letter keys when the answer is Arabic).
 // Direction switch: Arabic → RU/EN or RU/EN → Arabic, for all three modes.
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -12,9 +12,9 @@ import { ArKeys } from '../components/ArKeys';
 import { cleanAnswer } from '../script';
 import { FormsSheet, useFormId } from './Forms';
 import type { Lang } from '../types';
-import { scoped, wordScore } from '../store';
+import { scoped, useProgress, wordScore, wordTime } from '../store';
 import { useSynced } from '../livesync';
-import { liveNow } from '../backend';
+import { inLive, useLive } from '../backend';
 import { go } from '../router';
 import { count, N_WORDS, UnitList } from '../components/UnitList';
 import type { UnitMeta } from '../types';
@@ -43,14 +43,13 @@ const sameShuffle = <T extends { ar: string }>(a: T[]) => {
   }
   return b;
 };
-const inLive = () => !!(liveNow().hosting || liveNow().following);
 
 /** #/words = the units of a level; #/words/b1u07 = one unit; #/words/b1 = the whole level mixed. */
 export function Words({ id }: { id?: string }) {
   const { t, tx, lang } = useI18n();
   const words = useLoad(loadWords, []);
   const idx = useLoad(loadIndex, []);
-  const [q, setQ] = useState('');
+  const [q, setQ] = useSynced('q', '', false);
   const list = useMemo(() => (words ?? []).filter((w) => !id || w.unit === id || (/^b\d$/.test(id) && w.unit.startsWith(id + 'u'))), [words, id]);
   if (!words || !idx) return <Shell>{null}</Shell>;
   const unit = idx.units.find((u) => u.id === id);
@@ -85,8 +84,8 @@ export function Words({ id }: { id?: string }) {
  *  scoreKey: where the best % of the speed game and of typing is kept (homework counts it). */
 export function WordModes({ list, scoreKey, inLesson }: { list: WordEntry[]; scoreKey?: string; inLesson?: boolean }) {
   const { t, lang } = useI18n();
-  const [mode, setMode] = useSynced<Mode>('wmode', () => (inLesson ? 'flash' : (sessionStorage.getItem('wmode') as Mode) || 'flash'));
-  const [dir, setDir] = useSynced<Dir>('wdir', () => (sessionStorage.getItem('wdir') as Dir) || 'ar');
+  const [mode, setMode] = useSynced<Mode>('wmode', () => (inLesson || inLive() ? 'flash' : (sessionStorage.getItem('wmode') as Mode) || 'flash'));
+  const [dir, setDir] = useSynced<Dir>('wdir', () => (!inLive() && (sessionStorage.getItem('wdir') as Dir)) || 'ar');
   const other = lang === 'ar' ? 'EN' : lang.toUpperCase();
   const pick = (m: Mode) => (setMode(m), inLesson || sessionStorage.setItem('wmode', m));
   const pickDir = (d: Dir) => (setDir(d), sessionStorage.setItem('wdir', d));
@@ -123,7 +122,7 @@ export function WordModes({ list, scoreKey, inLesson }: { list: WordEntry[]; sco
       ) : mode === 'flash' || mode === 'list' ? (
         <Flash key={key} list={list} dir={dir} />
       ) : mode === 'speed' ? (
-        <Speed key={key} list={list} dir={dir} onEnd={(pct) => scoreKey && wordScore(scoreKey, 'speed', pct)} />
+        <Speed key={key} list={list} dir={dir} listKey={scoreKey ?? `list:${list[0]?.unit.slice(0, 2)}`} onEnd={(pct) => scoreKey && wordScore(scoreKey, 'speed', pct)} />
       ) : (
         <TypeIt key={key} list={list} dir={dir} onPass={(pct) => scoreKey && wordScore(scoreKey, 'type', pct)} />
       )}
@@ -134,7 +133,7 @@ export function WordModes({ list, scoreKey, inLesson }: { list: WordEntry[]; sco
 /** All the words as a list, with search by Arabic (vowel marks don't matter) or by meaning. */
 function WordList({ list, q: given }: { list: WordEntry[]; q?: string }) {
   const { t, lang } = useI18n();
-  const [own, setQ] = useState('');
+  const [own, setQ] = useSynced('wq', '');
   const q = given ?? own;
   const [more, setMore] = useState(1);
   const found = useMemo(() => {
@@ -183,7 +182,7 @@ function Side({ w, arabic, big }: { w: WordEntry; arabic: boolean; big?: boolean
 function FormsBtn({ ar }: { ar: string }) {
   const { t } = useI18n();
   const id = useFormId(ar);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useSynced(`fsheet:${ar}`, false, false);
   if (!id) return null;
   return (
     <>
@@ -240,102 +239,161 @@ function Flash({ list, dir }: { list: WordEntry[]; dir: Dir }) {
   );
 }
 
-const ROUND = 60;
-function Speed({ list, dir, onEnd }: { list: WordEntry[]; dir: Dir; onEnd?: (pct: number) => void }) {
+/** «На скорость» (owner 2026-12-28): every word of the round once, against a stopwatch. A word answered
+ *  wrong comes back at the end, so the time is always for the same number of right answers and can be
+ *  compared with the earlier rounds; a new best time gets a trophy. In a live lesson both screens show
+ *  the same round; whoever taps, answers. */
+const ROUND = 20; // words at most
+interface Run {
+  at: 'intro' | 'play' | 'end';
+  id: number; // the round's number: a new one starts the stopwatch
+  left: number[]; // words still to answer (places in the list), the first one is on the screen
+  opts: number[];
+  size: number;
+  miss: number; // words that were not right at the first try
+  bad: number[]; // those words
+  chosen: number | null;
+  ms: number;
+}
+interface Result {
+  id: number;
+  best: number | null; // before this round
+  last: number[]; // earlier rounds, newest first
+}
+const NO_RUN: Run = { at: 'intro', id: 0, left: [], opts: [], size: 0, miss: 0, bad: [], chosen: null, ms: 0 };
+const clock = (ms: number, tenths = false) => {
+  const s = Math.floor(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` + (tenths ? `.${Math.floor((ms % 1000) / 100)}` : '');
+};
+function Speed({ list, dir, listKey, onEnd }: { list: WordEntry[]; dir: Dir; listKey: string; onEnd?: (pct: number) => void }) {
   const { t, lang } = useI18n();
   const label = (w: WordEntry) => (dir === 'ar' ? meaningOf(w, lang) : w.ar);
-  const bestKey = scoped(`yusr.best.${dir}`);
-  const [state, setState] = useState<'intro' | 'play' | 'end'>('intro');
-  const [left, setLeft] = useState(ROUND);
-  const [score, setScore] = useState(0);
-  const [tries, setTries] = useState(0);
-  const [q, setQ] = useState<{ w: WordEntry; opts: string[] } | null>(null);
-  const [chosen, setChosen] = useState<string | null>(null);
-  const best = Number(localStorage.getItem(bestKey) || 0);
-  const last = useRef<WordEntry | null>(null);
+  const [run, setRun] = useSynced<Run>(`sp:${dir}`, NO_RUN);
+  const [res, setRes] = useSynced<Result | null>(`spr:${dir}`, null);
+  const [now, setNow] = useState(0);
+  const began = useRef(0);
+  const leads = !!useLive().hosting; // the tutor's screen in a live lesson: the result is the student's
+  const kept = useProgress().words?.[listKey]?.[dir === 'ar' ? 'msAr' : 'msTr'] ?? null;
+  const lastKey = scoped(`yusr.runs.${dir}.${listKey}`);
+  const readRuns = (): number[] => JSON.parse(localStorage.getItem(lastKey) || '[]');
 
-  const next = () => {
-    const pool = list.length > 1 ? list.filter((x) => x !== last.current) : list;
-    const w = pool[Math.floor(Math.random() * pool.length)];
-    last.current = w;
-    const right = label(w);
-    const wrong = shuffle([...new Set((list.length >= 4 ? list : list).map(label))].filter((x) => x !== right)).slice(0, 3);
-    setQ({ w, opts: shuffle([right, ...wrong]) });
-    setChosen(null);
+  const optsFor = (i: number) => {
+    const right = label(list[i]);
+    const others = [...new Map(shuffle(list.map((w, k) => [label(w), k] as [string, number])).filter(([x]) => x !== right)).values()].slice(0, 3);
+    return shuffle([i, ...others]);
+  };
+  const start = () => {
+    // one card per meaning: the same word can stand twice in a list
+    const uniq = [...new Map(list.map((w, k) => [label(w), k] as [string, number])).values()];
+    const left = shuffle(uniq).slice(0, ROUND);
+    setRes(null);
+    setRun({ ...NO_RUN, at: 'play', id: Date.now(), left, size: left.length, opts: optsFor(left[0]) });
   };
   useEffect(() => {
-    if (state !== 'play') return;
-    const id = setInterval(() => setLeft((s) => s - 1), 1000);
+    if (run.at !== 'play') return;
+    began.current = performance.now();
+    setNow(0);
+    const id = setInterval(() => setNow(performance.now() - began.current), 100);
     return () => clearInterval(id);
-  }, [state]);
+  }, [run.at, run.id]);
+  // the student's device keeps the results, whoever tapped the last answer
+  const saved = useRef(run.at === 'end' ? run.id : 0);
   useEffect(() => {
-    if (state === 'play' && left <= 0) {
-      setState('end');
-      if (score > best) localStorage.setItem(bestKey, String(score));
-      if (tries >= Math.min(5, list.length)) onEnd?.(Math.round((score / Math.max(1, tries)) * 100));
-    }
-  }, [left, state, score, best, bestKey, tries, list.length, onEnd]);
+    if (run.at !== 'end' || saved.current === run.id || leads) return;
+    saved.current = run.id;
+    const runs = readRuns();
+    setRes({ id: run.id, best: kept, last: runs.slice(0, 5) });
+    localStorage.setItem(lastKey, JSON.stringify([run.ms, ...runs].slice(0, 10)));
+    wordTime(listKey, dir === 'ar' ? 'msAr' : 'msTr', run.ms);
+    if (run.size >= Math.min(5, list.length)) onEnd?.(Math.round(((run.size - run.miss) / run.size) * 100));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [run, leads]);
 
-  if (state === 'intro' || state === 'end')
+  if (run.at !== 'play') {
+    const r = res?.id === run.id ? res : null;
+    const record = !!r && r.best !== null && run.ms < r.best;
+    const best = r ? (r.best === null ? run.ms : Math.min(r.best, run.ms)) : leads ? null : kept;
     return (
       <div className="panel speed-card center">
-        {state === 'end' && <div className="eyebrow">{t('timeUp')}</div>}
-        {state === 'end' ? <div className="big-score">{score}</div> : <p className="lead">{t('speedIntro')}</p>}
-        {state === 'end' && tries > 0 && (
-          <p className="pct-line">
-            {Math.round((score / tries) * 100)}% {t('correctPct')} ({score}/{tries})
+        {run.at === 'intro' ? (
+          <p className="lead">{t('speedIntro')}</p>
+        ) : (
+          <>
+            {record && (
+              <div className="trophy">
+                <Icon name="trophy" />
+                <b>{t('newRecord')}</b>
+              </div>
+            )}
+            {!record && <div className="eyebrow">{t('yourTime')}</div>}
+            <div className="big-score" dir="ltr">
+              {clock(run.ms, true)}
+            </div>
+            {r && r.best !== null && (
+              <p className="pct-line">
+                {record ? t('fasterBy') : t('slowerBy')} <bdi dir="ltr">{clock(Math.abs(run.ms - r.best), true)}</bdi>
+              </p>
+            )}
+            {r && r.best === null && <p className="pct-line">{t('firstResult')}</p>}
+            <p className="muted">
+              {t('noMistakes')}: <bdi dir="ltr">{run.size - run.miss} / {run.size}</bdi>
+            </p>
+          </>
+        )}
+        {best !== null && (
+          <p className="muted">
+            {t('best')}: <b dir="ltr">{clock(best, true)}</b>
           </p>
         )}
-        <p className="muted">
-          {t('best')}: {Math.max(best, state === 'end' ? score : 0)}
-        </p>
-        <button
-          className="btn"
-          onClick={() => {
-            setScore(0);
-            setTries(0);
-            setLeft(ROUND);
-            next();
-            setState('play');
-          }}
-        >
-          {state === 'end' ? t('playAgain') : t('go')}
+        {!!r?.last.length && (
+          <p className="muted small">
+            {t('lastTimes')}: <bdi dir="ltr">{r.last.map((x) => clock(x, true)).join(' · ')}</bdi>
+          </p>
+        )}
+        <button className="btn" onClick={start}>
+          {run.at === 'end' ? t('playAgain') : t('go')}
         </button>
       </div>
     );
-  if (!q) return null;
-  const right = label(q.w);
-  const answer = (o: string) => {
-    if (chosen) return;
-    setChosen(o);
-    setTries((x) => x + 1);
-    if (o === right) setScore((s) => s + 1);
-    setTimeout(next, o === right ? 350 : 900);
+  }
+  const i = run.left[0];
+  const w = list[i];
+  if (!w) return null;
+  const answer = (o: number) => {
+    if (run.chosen !== null) return;
+    const ok = o === i;
+    const first = !run.bad.includes(i);
+    const ms = Math.round(performance.now() - began.current);
+    const next: Run = { ...run, chosen: o, miss: run.miss + (!ok && first ? 1 : 0), bad: ok || !first ? run.bad : [...run.bad, i] };
+    setRun(next);
+    const rest = ok ? run.left.slice(1) : [...run.left.slice(1), i];
+    if (!rest.length) return void setTimeout(() => setRun({ ...next, at: 'end', left: [], opts: [], chosen: null, ms }), 350);
+    setTimeout(() => setRun({ ...next, left: rest, opts: optsFor(rest[0]), chosen: null }), ok ? 350 : 1100);
   };
   return (
     <div className="speed">
       <div className="speed-top">
-        <span>
-          {t('score')}: <b>{score}</b>
+        <span className="muted" dir="ltr">
+          {run.size - run.left.length + 1} / {run.size}
         </span>
         <span className="timer" dir="ltr">
-          {left}s
+          {clock(now)}
         </span>
       </div>
       <div className="timebar">
-        <span style={{ width: `${(left / ROUND) * 100}%` }} />
+        <span style={{ width: `${((run.size - run.left.length) / run.size) * 100}%` }} />
       </div>
       <div className="panel speed-q">
-        <Side w={q.w} arabic={dir === 'ar'} big />
+        <Side w={w} arabic={dir === 'ar'} big />
       </div>
       <div className="speed-opts">
-        {q.opts.map((o) => (
+        {run.opts.map((o) => (
           <button
             key={o}
-            className={`opt ${chosen && o === right ? 'right' : ''} ${chosen === o && o !== right ? 'wrong' : ''}`}
+            className={`opt ${run.chosen !== null && o === i ? 'right' : ''} ${run.chosen === o && o !== i ? 'wrong' : ''}`}
             onClick={() => answer(o)}
           >
-            {dir === 'ar' ? <span className="w-mean">{o}</span> : <Ar>{o}</Ar>}
+            {dir === 'ar' ? <span className="w-mean">{meaningOf(list[o], lang)}</span> : <Ar>{list[o].ar}</Ar>}
           </button>
         ))}
       </div>
@@ -367,13 +425,13 @@ function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (
   const [i, setI] = useSynced('ti', 0);
   const [text, setText] = useSynced('ttext', '');
   const [res, setRes] = useSynced<null | boolean>('tres', null);
-  const [ok, setOk] = useState(0);
-  const [passOk, setPassOk] = useState(0); // right answers in this pass through the list
-  const [passPct, setPassPct] = useState<number | null>(null);
+  const [ok, setOk] = useSynced('tok', 0);
+  const [passOk, setPassOk] = useSynced('tpok', 0); // right answers in this pass through the list
+  const [passPct, setPassPct] = useSynced<number | null>('tpct', null);
   const input = useRef<HTMLInputElement>(null);
   const w = order[i % order.length];
   // only the first try at a word counts; after the right answer was shown it is practice
-  const [first, setFirst] = useState<boolean | null>(null);
+  const [first, setFirst] = useSynced<boolean | null>('tfirst', null);
   const [empty, setEmpty] = useState(false);
   const check = () => {
     if (res !== null) return next();

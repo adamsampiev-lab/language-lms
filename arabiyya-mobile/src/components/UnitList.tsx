@@ -1,7 +1,9 @@
 // One layout for «Слова», «Формы слова» and «Грамматика» (owner 2026-12-25): search, levels 1-4,
 // then the units of the level with their numbers. Tapping a unit opens its content.
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { loadIndex, useLoad } from '../content';
+import { useSynced } from '../livesync';
+import { inLive } from '../backend';
 import { useI18n } from '../i18n';
 import { Ar, Icon } from './ui';
 import { PillToggle } from './shell';
@@ -17,7 +19,7 @@ export function UnitList({ row, all, search, results }: {
 }) {
   const { t, tx, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
-  const [book, setBook] = useState(() => Number(sessionStorage.getItem('gbook')) || 1);
+  const [book, setBook] = useSynced('gbook', () => (!inLive() && Number(sessionStorage.getItem('gbook'))) || 1);
   if (!idx) return null;
   const units = idx.units.filter((u) => u.book === book);
   const first = all?.(book);

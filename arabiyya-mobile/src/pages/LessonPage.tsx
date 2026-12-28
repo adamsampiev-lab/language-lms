@@ -21,7 +21,7 @@ import { stopAudio } from '../audio';
 import { KIND, STEP, STEP_SHORT } from '../strings';
 import type { RulePart, Step } from '../types';
 import { useLessonFiles } from '../components/Files';
-import { useAccount } from '../backend';
+import { useAccount, useLive } from '../backend';
 import { useOpen, useOpenReady } from '../access';
 import { useA } from '../acc-strings';
 import { NotFound } from '../components/NotFound';
@@ -117,7 +117,9 @@ function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: 
   const files = useLessonFiles(unit, n);
   const { user: me } = useAccount();
   const videos = useLessonVideos(unit, n);
-  const steps = lesson ? viewSteps(lesson.steps, (files?.length ?? 0) > 0 || (!!me && me.role !== 'student'), videos ?? []) : [];
+  // in a live lesson both screens need the same pages with the same numbers: the tutor's list has «Extra materials»
+  const inClass = !!useLive().following;
+  const steps = lesson ? viewSteps(lesson.steps, (files?.length ?? 0) > 0 || inClass || (!!me && me.role !== 'student'), videos ?? []) : [];
   const total = steps.length;
   const rule = lesson?.rule?.length ? lesson.rule : null;
   const secs = sections(steps, !!rule);

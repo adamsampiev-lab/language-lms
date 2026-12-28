@@ -1,13 +1,13 @@
 // Word forms («Формы слова»): pre-generated tables (content-src/morph.py → content/forms.json).
 // Every form is split into coloured parts: root, pattern letters, prefix, ending, separate particle.
 // List (/forms) → word (/forms/<id>) with table tabs, colour legend, family of the same root and a quiz.
-import { say } from '../livesync';
+import { say, useSynced } from '../livesync';
+import { inLive } from '../backend';
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useI18n } from '../i18n';
 import { useSettings } from '../store';
 import { go } from '../router';
-import { play } from '../audio';
 import { stripMarks, cleanAnswer, fullVowels, fullVowelsParts } from '../script';
 import { Icon } from '../components/ui';
 import { Crumbs, PillToggle, Shell } from '../components/shell';
@@ -15,6 +15,16 @@ import { formKey, loadForms, loadIndex, loadWords, useLoad } from '../content';
 import { count, N_NOUNS, N_VERBS, N_WORDS, UnitList } from '../components/UnitList';
 import { FormsWrite, type FormTask } from '../components/FormsWrite';
 import type { Lang, UnitMeta } from '../types';
+
+/** The same "random" numbers on both screens. */
+const seeded = (key: string) => {
+  let h = 7;
+  for (const c of key) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return () => {
+    h = (Math.imul(h, 1103515245) + 12345) | 0;
+    return ((h >>> 8) & 0xffff) / 0x10000;
+  };
+};
 
 type Seg = [string, string];
 type Cell = Seg[];
@@ -89,7 +99,7 @@ export function Forms({ id }: { id?: string }) {
 function FormUnits({ items }: { items: FormItem[] }) {
   const { t, lang } = useI18n();
   const words = useLoad(loadWords, []);
-  const [q, setQ] = useState('');
+  const [q, setQ] = useSynced('q', '', false);
   const say2 = (l: FormItem[]) => {
     const v = l.filter((x) => x.pos === 'verb').length;
     return [v && count(v, lang, N_VERBS), l.length - v && count(l.length - v, lang, N_NOUNS)].filter(Boolean).join(', ');
@@ -122,7 +132,7 @@ function FormUnits({ items }: { items: FormItem[] }) {
 function FormUnit({ id, items }: { id: string; items: FormItem[] }) {
   const { t, tx: tl, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
-  const [pos, setPos] = useState<'all' | 'verb' | 'noun'>('all');
+  const [pos, setPos] = useSynced<'all' | 'verb' | 'noun'>('fmpos', 'all');
   if (!idx) return <Shell>{null}</Shell>;
   const unit = idx.units.find((u) => u.id === id);
   const list = items.filter((x) => (unit ? x.unit === id : x.unit.startsWith(id + 'u')) && (pos === 'all' || x.pos === pos));
@@ -174,8 +184,8 @@ function FormView({ item, items }: { item: FormItem; items: FormItem[] }) {
 function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; onOpen: (id: string) => void }) {
   const { lang } = useI18n();
   const { harakat } = useSettings();
-  const [tab, setTab] = useState(0);
-  const [mode, setMode] = useState<'table' | 'quiz' | 'write'>('table');
+  const [tab, setTab] = useSynced(`fmtab:${item.id}`, 0);
+  const [mode, setMode] = useSynced<'table' | 'quiz' | 'write'>(`fmmode:${item.id}`, 'table');
   const tasks = useMemo(() => writeTasks(item, lang), [item, lang]);
   const table = item.tables[Math.min(tab, item.tables.length - 1)];
   const fam = item.family.map((f) => items.find((x) => x.id === f)).filter(Boolean) as FormItem[];
@@ -214,7 +224,7 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
         </div>
       </div>
       {mode !== 'write' && <h2 className="fm-title">{tx(table.title, lang)}</h2>}
-      {mode === 'write' ? <FormsWrite key={item.id} id={item.id} meaning={lang === 'ar' ? item.en : item[lang]} tasks={tasks} lang={lang} /> : mode === 'quiz' ? <Quiz key={item.id + tab} table={table} marks={harakat} lang={lang} /> : <TableView table={table} marks={harakat} lang={lang} />}
+      {mode === 'write' ? <FormsWrite key={item.id} id={item.id} meaning={lang === 'ar' ? item.en : item[lang]} tasks={tasks} lang={lang} /> : mode === 'quiz' ? <Quiz key={item.id + tab} id={item.id + tab} table={table} marks={harakat} lang={lang} /> : <TableView table={table} marks={harakat} lang={lang} />}
       {mode !== 'write' && table.note && <p className="ibox fm-note">{tx(table.note, lang)}</p>}
       {fam.length > 0 && (
         <>
@@ -250,7 +260,7 @@ function writeTasks(item: FormItem, lang: Lang): FormTask[] {
 export function FormsSheet({ id, onClose }: { id: string; onClose: () => void }) {
   const { t } = useI18n();
   const [items, setItems] = useState<FormItem[]>();
-  const [cur, setCur] = useState(id);
+  const [cur, setCur] = useSynced(`fmcur:${id}`, id, false);
   useEffect(() => void loadForms().then((x) => setItems(x as unknown as FormItem[])), []);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -316,17 +326,19 @@ function TableView({ table, marks, lang }: { table: Table; marks: boolean; lang:
   );
 }
 
-function Quiz({ table, marks, lang }: { table: Table; marks: boolean; lang: Lang }) {
+function Quiz({ id, table, marks, lang }: { id: string; table: Table; marks: boolean; lang: Lang }) {
   const all = table.rows.flatMap((r, i) => r.cells.map((c, j) => ({ i, j, c, s: cellText(c) })));
-  const pickQ = () => {
-    const q = all[Math.floor(Math.random() * all.length)];
-    const pool = all.filter((x) => x.s !== q.s);
-    const uniq = [...new Map(pool.map((x) => [x.s, x])).values()].sort(() => Math.random() - 0.5).slice(0, 3);
-    return { q, opts: [...uniq, q].sort(() => Math.random() - 0.5) };
+  // numbers in the list, so that both screens of a live lesson show the same question
+  const pickQ = (rnd: () => number = Math.random) => {
+    const q = Math.floor(rnd() * all.length);
+    const uniq = [...new Map(all.flatMap((x, k) => (x.s !== all[q].s ? [[x.s, k] as [string, number]] : []))).values()].slice();
+    const mix = (l: number[]) => l.map((k) => [rnd(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    return { q, opts: mix([...mix(uniq).slice(0, 3), q]) };
   };
-  const [st, setSt] = useState(pickQ);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [score, setScore] = useState({ ok: 0, n: 0 });
+  const [no, setSt] = useSynced(`fq:${id}`, () => pickQ(inLive() ? seeded(id) : Math.random));
+  const [picked, setPicked] = useSynced<number | null>(`fqp:${id}`, null);
+  const [score, setScore] = useSynced(`fqs:${id}`, { ok: 0, n: 0 });
+  const st = { q: all[no.q], opts: no.opts.map((k) => all[k]) };
   const row = table.rows[st.q.i];
   const col = table.cols?.[st.q.j];
   const choose = (k: number) => {
@@ -334,7 +346,7 @@ function Quiz({ table, marks, lang }: { table: Table; marks: boolean; lang: Lang
     setPicked(k);
     const ok = st.opts[k].s === st.q.s;
     setScore((s) => ({ ok: s.ok + (ok ? 1 : 0), n: s.n + 1 }));
-    if (ok) play(st.q.s);
+    if (ok) say(st.q.s);
   };
   return (
     <div className="fm-quiz panel">

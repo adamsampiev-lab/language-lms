@@ -5,8 +5,9 @@
 // in never mixes two people. The guest's data go into an account only on sign-up, or when the
 // person says yes to "Move the progress from this device?".
 import { useSyncExternalStore } from 'react';
-import { backend, onAccount } from './backend';
-import { refreshCustom } from './content';
+import { backend, liveNow, onAccount, subscribeLive } from './backend';
+import { draftsChanged, isOut, refreshCustom } from './content';
+import { go } from './router';
 import {
   adoptGuest, currentOwner, getProgress, guestProgress, GUEST, hasAny, mergeProgress, replaceProgress, scoped, setSetting, subscribeStore, switchOwner,
 } from './store';
@@ -106,6 +107,17 @@ export function startSync() {
       offerGuest();
       pull(true);
     } else setAsk(false);
+  });
+  // a live lesson led by the admin or the co-admin shows the student the units that are being checked;
+  // after the lesson such a page is closed for the student again
+  let drafts = false;
+  subscribeLive(() => {
+    const now = !!liveNow().following?.dr;
+    if (now === drafts) return;
+    drafts = now;
+    draftsChanged();
+    const unit = /^#\/(?:unit|lesson|words|grammar|forms)\/(b\d+u\d+)/.exec(location.hash)?.[1];
+    if (!now && unit) isOut(unit).then((ok) => !ok && !liveNow().hosting && go('/'));
   });
   subscribeStore(() => {
     if (uid && currentOwner() === uid && snap() !== sent) push();

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { AbcLetter, AbcQuiz, L, Step } from '../types';
 import { useI18n } from '../i18n';
 import { useSettings } from '../store';
-import { Mixed, Pic, Play } from '../components/ui';
+import { Icon, Mixed, Pic, Play } from '../components/ui';
 import { fullVowels } from '../script';
 import { sourceFor } from '../audio';
 import { say, useSynced } from '../livesync';
@@ -88,6 +88,11 @@ function Example({ ar, rd }: { ar: string; rd: L }) {
     <>
       <A>{ar}</A>
       <small dir="ltr">{tx(rd)}</small>
+      {on && (
+        <i>
+          <Icon name="play" />
+        </i>
+      )}
     </>
   );
   return on ? (
@@ -103,6 +108,8 @@ function Question({ item, n, onSolved }: { item: AbcQuiz; n: number; onSolved: (
   const { t, tx } = useI18n();
   const [picked, setPicked] = useSynced<number | null>(`abcq${n}`, null);
   const solved = picked === item.a;
+  // questions about the letters of a word can be heard; «how is it read?» can't: the sound is the answer
+  const voice = item.say ?? (item.opts[0].ar ? item.q : undefined);
   useEffect(() => {
     if (solved) onSolved(n);
   }, [solved, n, onSolved]);
@@ -113,7 +120,7 @@ function Question({ item, n, onSolved }: { item: AbcQuiz; n: number; onSolved: (
         <span className="abc-ql">
           <Mixed text={tx(item.ql)} />
         </span>
-        {item.say && <Play text={item.say} small quiet />}
+        {voice && <Play text={voice} small quiet />}
       </div>
       {item.q && <A className="abc-q">{item.q}</A>}
       <div className="opts abc-opts" data-n={item.opts.length}>

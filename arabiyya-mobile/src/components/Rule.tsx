@@ -49,7 +49,7 @@ export function Rules({ parts }: { parts: RulePart[] }) {
 /** The button in an exercise. In a live lesson the rule opens and closes on both screens. */
 export function RuleButton({ parts }: { parts: RulePart[] }) {
   const { t } = useI18n();
-  const [open, setOpen] = useSynced('rule', false);
+  const [open, setOpen] = useSynced('rule', false, false);
   const dlg = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = dlg.current;

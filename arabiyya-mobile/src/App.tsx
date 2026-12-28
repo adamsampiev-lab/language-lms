@@ -3,6 +3,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { go, useRoute } from './router';
 import { useDocumentLang } from './i18n';
+import { useContentVersion } from './content';
 import { useTheme } from './components/shell';
 import { Home } from './pages/Home';
 import { ErrorBoundary, NotFound } from './components/NotFound';
@@ -27,10 +28,11 @@ const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })
 
 export function App() {
   const { parts } = useRoute();
+  const version = useContentVersion();
   return (
     <ErrorBoundary reset={parts.join('/')}>
       <Suspense fallback={<div className="loading" />}>
-        <Routes />
+        <Routes key={version} />
       </Suspense>
     </ErrorBoundary>
   );

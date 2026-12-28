@@ -2,16 +2,14 @@
 // Strokes are kept as vectors in logical units (page width = 1000), so a board looks the
 // same on a phone and on a laptop. Saving is optional: the student or the tutor presses
 // "Save", and the board goes to localStorage ('yusr.boards') with a small preview.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { scoped } from '../store';
 import { useAccount } from '../backend';
-import { closeBoard } from './BoardHost';
+import { noteState } from '../backend';
+import { closeBoard, drafts, sendBoard, setBoardSink, type Bg, type BoardOp, type Paper, type Sheet, type Stroke } from './BoardHost';
 import { Icon } from './ui';
 
-type Stroke = { c: string; w: number; e?: 1; p: number[]; tx?: string }; // tx: typed text at p[0], p[1]
-type Bg = 'light' | 'dark';
-type Paper = 'plain' | 'lines' | 'grid';
 type SavedBoard = { id: string; scope: string; title: string; at: number; who: string; bg: Bg; paper: Paper; strokes: Stroke[]; thumb: string };
 
 const KEY = 'yusr.boards';
@@ -19,10 +17,9 @@ const LW = 1000; // logical width
 const COLOURS = ['ink', '#D4A437', '#C8323C', '#2E6FB0', '#2E8B57'];
 const SIZES = [3, 7, 16];
 
-// An unsaved drawing stays as a draft for this visit and comes back when the same board is opened
-// again.
-type Draft = { strokes: Stroke[]; bg: Bg; paper: Paper; savedId: string | null; dirty: boolean };
-const drafts = new Map<string, Draft>();
+/** Every stroke has a name, so that "undo" takes the same one off both screens. */
+const newId = () => Math.random().toString(36).slice(2, 9);
+const named = (l: Stroke[]) => l.map((s) => (s.id ? s : { ...s, id: newId() }));
 
 function listBoards(): SavedBoard[] {
   try {
@@ -87,7 +84,8 @@ function drawStroke(g: CanvasRenderingContext2D, s: Stroke, k: number, bg: Bg) {
   g.globalCompositeOperation = 'source-over';
 }
 
-export function Board({ scope, title }: { scope: string; title: string }) {
+/** given = the drawing the other person of a live lesson opened; shared = both draw on it. */
+export function Board({ scope, title, given, shared }: { scope: string; title: string; given?: Sheet; shared: boolean }) {
   const { t } = useI18n();
   const { user } = useAccount();
   const wrap = useRef<HTMLDivElement>(null);
@@ -106,43 +104,89 @@ export function Board({ scope, title }: { scope: string; title: string }) {
   const [toast, setToast] = useState('');
   const [dims, setDims] = useState({ w: 0, h: 0 });
   const cur = useRef<Stroke | null>(null);
+  // the height of a shared sheet; an older drawing may go lower
+  const tall = useMemo(() => Math.max(LW, ...strokes.map((s) => Math.ceil((Math.max(...s.p.filter((_, i) => i % 2)) + 20) / 100) * 100)), [strokes]);
   const [textMode, setTextMode] = useState(false);
   const [typing, setTyping] = useState<{ x: number; y: number; v: string } | null>(null);
   const commitText = () => {
     if (typing && typing.v.trim()) {
-      setStrokes((a) => [...a, { c: colour, w: size, p: [typing.x, typing.y], tx: typing.v.replace(/\s+$/, '') }]);
-      setRedo([]);
-      setDirty(true);
+      add({ c: colour, w: size, p: [typing.x, typing.y], tx: typing.v.replace(/\s+$/, '') });
     }
     setTyping(null);
   };
 
-  // the unsaved drawing of this visit, else the latest board saved for this lesson, if any
+  const add = (s0: Stroke) => {
+    const s = { ...s0, id: newId() };
+    setStrokes((a) => [...a, s]);
+    setRedo([]);
+    setDirty(true);
+    sendBoard({ op: 'add', s });
+  };
+  const put = (x: Sheet) => {
+    setStrokes(x.strokes);
+    setBg(x.bg);
+    setPaper(x.paper);
+  };
+  /** The other person did something on the shared board. */
+  const apply = (o: BoardOp) => {
+    if (o.op === 'add') setStrokes((a) => (a.some((x) => x.id === o.s.id) ? a : [...a, o.s]));
+    else if (o.op === 'del') setStrokes((a) => a.filter((x) => x.id !== o.id));
+    else if (o.op === 'look') return setBg(o.bg), setPaper(o.paper);
+    else if (o.op === 'set') put(o.sheet);
+    else if (o.op === 'save') return void save();
+    setDirty(true);
+  };
+  const applyNow = useRef(apply);
+  applyNow.current = apply;
+  const opened = useRef(false);
+  const tell = (x: Sheet) => {
+    if (!opened.current) sendBoard({ op: 'open', scope, title, sheet: x });
+    opened.current = true;
+  };
+
+  // the drawing the other person opened, else the unsaved drawing of this visit, else the latest board saved for this lesson, if any
   useEffect(() => {
     const d = drafts.get(scope);
-    if (d) {
-      setStrokes(d.strokes);
-      setBg(d.bg);
-      setPaper(d.paper);
+    const last = listBoards().filter((b) => b.scope === scope).sort((a, b) => b.at - a.at)[0];
+    if (given) put(given);
+    else if (d) {
+      put(d);
       setSavedId(d.savedId);
       setDirty(d.dirty);
-      return;
-    }
-    const last = listBoards().filter((b) => b.scope === scope).sort((a, b) => b.at - a.at)[0];
-    if (last) load(last);
+      tell({ strokes: d.strokes, bg: d.bg, paper: d.paper });
+    } else if (last) {
+      const x = { strokes: named(last.strokes), bg: last.bg, paper: last.paper };
+      put(x);
+      setSavedId(last.id);
+      tell(x);
+    } else tell({ strokes: [], bg: 'light', paper: 'lines' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scope]);
   useEffect(() => {
     if (strokes.length || dirty) drafts.set(scope, { strokes, bg, paper, savedId, dirty });
     else drafts.delete(scope);
-  }, [scope, strokes, bg, paper, savedId, dirty]);
+    // for someone who joins or reloads the page while the board is open
+    if (shared) noteState('*board', { op: 'open', scope, title, sheet: { strokes, bg, paper } });
+  }, [scope, title, shared, strokes, bg, paper, savedId, dirty]);
+  useEffect(() => {
+    if (!shared) return;
+    setBoardSink((o) => applyNow.current(o));
+    return () => setBoardSink(null);
+  }, [shared]);
 
   useEffect(() => {
     const el = wrap.current!;
-    const ro = new ResizeObserver(() => setDims({ w: el.clientWidth, h: el.clientHeight }));
+    // a shared board is one sheet of the same proportions on a phone and on a computer: whatever one
+    // draws, the other sees
+    const fit = () => {
+      const [w, h] = [el.clientWidth, el.clientHeight];
+      const z = Math.min(w / LW, h / tall);
+      setDims(shared ? { w: Math.round(LW * z), h: Math.round(tall * z) } : { w, h });
+    };
+    const ro = new ResizeObserver(fit);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [shared, tall]);
 
   const k = dims.w / LW;
   useEffect(() => {
@@ -198,15 +242,13 @@ export function Board({ scope, title }: { scope: string; title: string }) {
     if (!cur.current) return;
     const s = cur.current;
     cur.current = null;
-    setStrokes((a) => [...a, s]);
-    setRedo([]);
-    setDirty(true);
+    add(s);
   };
 
   function load(b: SavedBoard) {
-    setStrokes(b.strokes);
-    setBg(b.bg);
-    setPaper(b.paper);
+    const x = { strokes: named(b.strokes), bg: b.bg, paper: b.paper };
+    put(x);
+    sendBoard({ op: 'set', sheet: x });
     setSavedId(b.id);
     setRedo([]);
     setDirty(false);
@@ -270,13 +312,16 @@ export function Board({ scope, title }: { scope: string; title: string }) {
 
   const undo = () => {
     if (!strokes.length) return;
-    setRedo((r) => [...r, strokes[strokes.length - 1]]);
+    const s = strokes[strokes.length - 1];
+    setRedo((r) => [...r, s]);
     setStrokes((a) => a.slice(0, -1));
+    sendBoard({ op: 'del', id: s.id ?? '' });
     setDirty(true);
   };
   const redoOne = () => {
     if (!redo.length) return;
     setStrokes((a) => [...a, redo[redo.length - 1]]);
+    sendBoard({ op: 'add', s: redo[redo.length - 1] });
     setRedo((r) => r.slice(0, -1));
     setDirty(true);
   };
@@ -285,8 +330,15 @@ export function Board({ scope, title }: { scope: string; title: string }) {
     setRedo([]);
     setStrokes([]);
     setDirty(true);
+    sendBoard({ op: 'set', sheet: { strokes: [], bg, paper } });
+  };
+  const look = (b: Bg, p: Paper) => {
+    setBg(b);
+    setPaper(p);
+    sendBoard({ op: 'look', bg: b, paper: p });
   };
   const fresh = () => {
+    sendBoard({ op: 'set', sheet: { strokes: [], bg, paper } });
     setStrokes([]);
     setRedo([]);
     setSavedId(null);
@@ -328,12 +380,13 @@ export function Board({ scope, title }: { scope: string; title: string }) {
         <button className="board-btn" onClick={share} title={t('boardShare')} aria-label={t('boardShare')}>
           <Icon name="share" />
         </button>
-        <button className={`board-save ${dirty ? 'on' : ''}`} onClick={save}>
+        <button className={`board-save ${dirty ? 'on' : ''}`} onClick={() => save() && sendBoard({ op: 'save' })}>
           <Icon name="save" /> <span>{t('save')}</span>
         </button>
       </div>
 
       <div className="board-area" ref={wrap}>
+        <div className={`board-page ${shared ? 'one' : ''}`} style={shared ? { width: dims.w, height: dims.h } : undefined}>
         <canvas ref={paperC} className="board-canvas" />
         <canvas
           ref={inkC}
@@ -357,6 +410,7 @@ export function Board({ scope, title }: { scope: string; title: string }) {
           />
         )}
         {!strokes.length && !typing && <div className="board-hint">{textMode ? t('boardTextHint') : t('boardHint')}</div>}
+        </div>
       </div>
 
       <div className="board-tools">
@@ -388,10 +442,10 @@ export function Board({ scope, title }: { scope: string; title: string }) {
           <button className="tool" onClick={clear} title={t('boardClear')} aria-label={t('boardClear')}>
             <Icon name="trash" />
           </button>
-          <button className="tool" onClick={() => setPaper(paper === 'plain' ? 'lines' : paper === 'lines' ? 'grid' : 'plain')} title={t('boardPaper')} aria-label={t('boardPaper')}>
+          <button className="tool" onClick={() => look(bg, paper === 'plain' ? 'lines' : paper === 'lines' ? 'grid' : 'plain')} title={t('boardPaper')} aria-label={t('boardPaper')}>
             <Icon name={paper === 'grid' ? 'grid' : paper === 'lines' ? 'lines' : 'square'} />
           </button>
-          <button className="tool" onClick={() => setBg(bg === 'light' ? 'dark' : 'light')} title={t('boardColour')} aria-label={t('boardColour')}>
+          <button className="tool" onClick={() => look(bg === 'light' ? 'dark' : 'light', paper)} title={t('boardColour')} aria-label={t('boardColour')}>
             <Icon name={bg === 'light' ? 'moon' : 'sun'} />
           </button>
         </div>
@@ -406,10 +460,10 @@ export function Board({ scope, title }: { scope: string; title: string }) {
           <div className="board-sheet" onClick={(e) => e.stopPropagation()}>
             <h3>{t('boardLeaveQ')}</h3>
             <div className="btn-row">
-              <button className="btn" onClick={() => save() && closeBoard()}>
+              <button className="btn" onClick={() => save() && (sendBoard({ op: 'save' }), closeBoard())}>
                 {t('save')}
               </button>
-              <button className="btn ghost" onClick={closeBoard}>
+              <button className="btn ghost" onClick={() => closeBoard(true)}>
                 {t('boardDontSave')}
               </button>
               <button className="btn text" onClick={() => setPanel('none')}>

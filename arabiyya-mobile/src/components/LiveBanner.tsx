@@ -191,7 +191,10 @@ function Follow({ doc }: { doc: LiveDoc }) {
   const blocked = useSoundBlocked();
   return (
     <div className="live-banner stu">
-      <Who on title={`${a('following')} ${doc.tutorName}`} text={a('youAreIn')} />
+      <Who on title={`${a('following')} ${doc.tutorName}`} text={a(doc.groupId ? 'youFollow' : 'youAreIn')} />
+      <span className="lb-in" role="status">
+        <Icon name="check" /> {a('inLesson')}
+      </span>
       {blocked && (
         <button className="btn small go" onClick={() => unlockSound(true)}>
           <Icon name="sound" /> {a('soundOn')}

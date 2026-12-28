@@ -18,7 +18,7 @@ export interface Progress {
   last?: { unit: string; lesson: number; step: number; at?: number }; // at = ms, newest wins across devices
   hw: Record<string, number[]>; // "b1u01/3" -> ticked homework items
   listen?: Record<string, number>; // "b1u01/3#0" -> times dialogue 0 of the lesson was played to the end
-  words?: Record<string, { speed?: number; type?: number }>; // "b1u01/3" -> best % in the speed game / typing
+  words?: Record<string, { speed?: number; type?: number; msAr?: number; msTr?: number }>; // "b1u01/3" -> best % in the speed game / typing; best time of a speed round, ms (Arabic → meaning / back)
   texts?: Record<string, string>; // "b1u01/3#2" -> what the student wrote for homework item 2
   solved?: Record<string, string[]>; // "b1u01/3" -> exercises solved in the lesson ("s4" = step 4 of the lesson, "d1" = dialogue 1 read without a recording)
 }
@@ -226,6 +226,13 @@ export function wordScore(key: string, mode: 'speed' | 'type', pct: number) {
   if ((cur[mode] ?? -1) >= pct) return;
   set({ ...state, progress: { ...p, words: { ...p.words, [key]: { ...cur, [mode]: pct } } } });
 }
+/** The best time of a round «На скорость». */
+export function wordTime(key: string, dir: 'msAr' | 'msTr', ms: number) {
+  const p = state.progress;
+  const cur = p.words?.[key] ?? {};
+  if ((cur[dir] ?? Infinity) <= ms) return;
+  set({ ...state, progress: { ...p, words: { ...p.words, [key]: { ...cur, [dir]: ms } } } });
+}
 /** An exercise of a lesson was solved (a viewed step and a solved one are not the same). */
 export function markSolved(where: string, key: string) {
   const p = state.progress;
@@ -250,7 +257,13 @@ export function mergeProgress(a: Progress, b: Partial<Progress>): Progress {
   for (const [k, v] of Object.entries(b.listen ?? {})) listen[k] = Math.max(v, listen[k] ?? 0);
   const words = { ...a.words };
   for (const [k, v] of Object.entries(b.words ?? {}))
-    words[k] = { speed: Math.max(v.speed ?? 0, words[k]?.speed ?? 0) || undefined, type: Math.max(v.type ?? 0, words[k]?.type ?? 0) || undefined };
+    words[k] = {
+      speed: Math.max(v.speed ?? 0, words[k]?.speed ?? 0) || undefined,
+      type: Math.max(v.type ?? 0, words[k]?.type ?? 0) || undefined,
+      msAr: Math.min(v.msAr || Infinity, words[k]?.msAr || Infinity),
+      msTr: Math.min(v.msTr || Infinity, words[k]?.msTr || Infinity),
+    };
+  for (const w of Object.values(words)) for (const m of ['msAr', 'msTr'] as const) if (w[m] === Infinity) delete w[m];
   for (const w of Object.values(words)) for (const m of ['speed', 'type'] as const) if (w[m] === undefined) delete w[m];
   const texts = { ...b.texts, ...a.texts };
   for (const [k, v] of Object.entries(b.texts ?? {})) if (!texts[k]) texts[k] = v;

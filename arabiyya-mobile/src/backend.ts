@@ -164,7 +164,9 @@ export interface LiveDoc {
   inv?: string; // the tutor's invitation code: a student without a tutor gets this one
   startedAt?: number; // ms
   at?: number; // ms, the last change
-  act?: LiveActs; // the latest actions inside lesson blocks (play, flip, pick…)
+  dr?: boolean; // the tutor may open levels that are still being checked: in this lesson the student sees them too
+  act?: LiveActs; // the tutor's latest actions (play, flip, pick…)
+  sact?: LiveActs; // the students' latest actions
 }
 /** A student in a live lesson (liveSessions/{code}/who/{uid}); only the lesson's tutor reads it. */
 export interface LiveWho {
@@ -173,11 +175,13 @@ export interface LiveWho {
   on: boolean;
   n: number; // grows with every sign of life
 }
-/** One action inside a block: k = route-scoped key, v = JSON value. */
+/** One action: k = route-scoped key (or *name for the whole app), v = JSON value, s = it is a state (only
+ *  its latest value matters), not an event. */
 export interface LiveAct {
   id: string;
   k: string;
   v: string;
+  s?: 1;
 }
 /** Who sent the actions (uid, device, from the tutor's side) and the sender's last few. */
 export interface LiveActs {
@@ -405,65 +409,142 @@ const LIVE_MAX = 12 * 3600000;
 export const isRunning = (d: LiveDoc | null | undefined): boolean => !!d && d.active && (!d.at || Date.now() - d.at < LIVE_MAX);
 
 const route = () => location.hash.replace(/^#/, '') || '/';
+/** Pages both screens share. The rest (account, students, payments, calendar…) is private: going there
+ *  takes nobody along. */
+const COMMON = /^\/(\?.*)?$|^\/(course|book|unit|lesson|words|grammar|forms)([/?]|$)/;
+const isCommon = (r: string) => COMMON.test(r);
 let unwatch: (() => void) | null = null;
 let hostUnwatch: (() => void) | null = null;
 
-// ---- actions inside lesson blocks, both ways (tutor ↔ students) ----
+// ---- one lesson, two screens (owner 2026-12-28: tutor and student fully in step) ----
+// One-to-one: pages, actions and scrolling go both ways. In a group the tutor leads: a student's
+// actions reach the tutor only, and nobody follows a student's pages.
 const DEV = Math.random().toString(36).slice(2, 10); // this tab
+const KEEP = 14; // actions kept in the lesson doc, so that a skipped update loses nothing
+const MAX = 200000; // characters
 let actN = 0;
 let sent: LiveAct[] = [];
+let flush = 0;
 const seen = new Set<string>();
 const actSubs = new Map<string, Set<(v: unknown) => void>>();
 const recent = new Map<string, { v: unknown; at: number; run?: boolean }>(); // run = take it even without replay
+const states = new Map<string, unknown>(); // the lesson's shared states: a page opened again shows them as they were
 const liveCode = () => live.hosting?.code ?? live.following?.code ?? '';
+export const inLive = () => !!(live.hosting || live.following);
+const isGroup = () => !!(live.hosting ?? live.following)?.groupId;
+/** Does what this person does show on the other screen? (a student in a group: only answers, to the tutor) */
+export const sharesView = () => !!live.hosting || (!!live.following && !live.following.groupId);
+export const sharedState = (k: string) => (inLive() ? states.get(k) : undefined);
+export const hasShared = (k: string) => inLive() && states.has(k);
+/** Remembers a state that was sent as separate events (the board), for someone who comes back. */
+export const noteState = (k: string, v: unknown) => void (inLive() && (v === null ? states.delete(k) : states.set(k, v)));
+function freshActs() {
+  sent = [];
+  states.clear();
+  recent.clear();
+  mine.clear();
+}
 /** Remember the actions already in a lesson doc, so joining does not replay them. */
-const seedActs = (d: LiveDoc | null) => d?.act?.l?.forEach((a) => seen.add(a.id));
+const seedActs = (d: LiveDoc | null) => [d?.act, d?.sact].forEach((x) => x?.l?.forEach((a) => seen.add(a.id)));
 /** Sends an action to the others in the live lesson (does nothing outside one). */
-export function sendAct(k: string, v: unknown) {
+export function sendAct(k: string, v: unknown, state = false) {
+  if (!liveCode() || !acc.user) return;
+  const a: LiveAct = { id: `${DEV}${++actN}`, k, v: JSON.stringify(v ?? null), ...(state ? { s: 1 as const } : {}) };
+  seen.add(a.id);
+  if (state) states.set(k, v ?? null);
+  sent = [...sent.filter((x) => !(state && x.k === k)), a].slice(-KEEP);
+  while (sent.length > 1 && sent.reduce((n, x) => n + x.v.length, 0) > MAX) sent = sent.slice(1);
+  if (!flush) flush = window.setTimeout(flushActs, 40); // several actions of one tap go together
+}
+function flushActs() {
+  flush = 0;
   const code = liveCode();
   const u = acc.user;
-  if (!code || !u) return;
-  const a: LiveAct = { id: `${DEV}${++actN}`, k, v: JSON.stringify(v ?? null) };
-  seen.add(a.id);
-  sent = [...sent, a].slice(-6);
-  const act: LiveActs = { by: u.uid, d: DEV, t: !!live.hosting, l: sent };
-  backend().then((b) => b.liveUpdate(code, { act }).catch(() => {}));
+  if (!code || !u || !sent.length) return;
+  const acts: LiveActs = { by: u.uid, d: DEV, t: !!live.hosting, l: sent };
+  backend().then((b) => b.liveUpdate(code, live.hosting ? { act: acts } : { sact: acts }).catch(() => {}));
 }
-function onActs(d: LiveDoc) {
-  const a = d.act;
+/** The page an action belongs to ('' = none). */
+const actRoute = (a: LiveAct) => {
+  if (a.k === '*nav') return String(JSON.parse(a.v));
+  if (a.k.startsWith('*')) return '';
+  const [p, q] = a.k.split('|');
+  return p + (q ? '?' + q : '');
+};
+let applied = ''; // the address just opened because the other side is there: not sent back
+const mine = new Map<string, number>(); // pages this student has just opened: the tutor's doc repeats them
+function goTo(r: string) {
+  if (!r || r === route()) return;
+  applied = r;
+  location.hash = r;
+}
+function dispatch(k: string, v: unknown, later: boolean) {
+  const l = actSubs.get(k);
+  if (later && k.includes('|')) recent.set(k, { v, at: Date.now(), run: true });
+  else if (l?.size) {
+    recent.delete(k);
+    l.forEach((f) => f(v));
+  } else recent.set(k, { v, at: Date.now() });
+}
+function take(d: LiveDoc, a: LiveActs | undefined) {
   if (!a || a.d === DEV) return;
-  // a group lesson: a student's actions reach the tutor only, not the other students
-  if (d.groupId && !a.t && !live.hosting) return;
-  // the tutor did something while this student looked at another page: come back to the tutor's page
-  // first, the action then runs there as soon as the page is up
-  const away = !live.hosting && a.t && !!d.route && d.route !== route() && a.l?.some((x) => !seen.has(x.id));
-  if (away) location.hash = d.route;
-  for (const x of a.l ?? []) {
-    if (seen.has(x.id)) continue;
-    seen.add(x.id);
+  const host = !!live.hosting;
+  const weak = !!d.groupId && !a.t; // a student in a group
+  if (weak && !host) return;
+  const fresh = (a.l ?? []).filter((x) => !seen.has(x.id));
+  if (!fresh.length) return;
+  fresh.forEach((x) => seen.add(x.id));
+  // go where the other one is first; the actions then run there as soon as the page is up
+  let to = '';
+  if (a.t && !host) to = fresh.some((x) => actRoute(x) === d.route) ? d.route : '';
+  else if (host && !weak && isCommon(route())) to = fresh.map(actRoute).filter(Boolean).pop() ?? '';
+  const away = !!to && isCommon(to) && to !== route();
+  if (away) goTo(to);
+  for (const x of fresh) {
+    if (x.k === '*nav') continue;
     let v: unknown;
     try {
       v = JSON.parse(x.v);
     } catch {
       continue;
     }
-    const subs = actSubs.get(x.k);
-    if (away && x.k !== '*say') recent.set(x.k, { v, at: Date.now(), run: true });
-    else if (subs?.size) {
-      // already shown: replaying it when both come back to the page would, for example, reopen a
-      // rule window on one screen only
-      recent.delete(x.k);
-      subs.forEach((f) => f(v));
-    } else recent.set(x.k, { v, at: Date.now() });
+    if (x.k === '*ask') {
+      // someone has just come (or reloaded the page): tell what is open on this page
+      if (!host && (!a.t || d.groupId)) continue;
+      const here = scope();
+      const now = [...states].filter(([k]) => k.startsWith(here) || k === '*board');
+      if (now.length) sendAct('*state', now);
+      continue;
+    }
+    if (x.k === '*state') {
+      if (weak) continue;
+      for (const [k, s] of v as [string, unknown][]) {
+        if (k !== '*board') states.set(k, s);
+        dispatch(k, s, false);
+      }
+      continue;
+    }
+    if (weak && x.k.startsWith('*') && x.k !== '*say') continue;
+    if (x.s) states.set(x.k, v);
+    dispatch(x.k, v, away);
   }
 }
+function onActs(d: LiveDoc) {
+  take(d, d.act);
+  take(d, d.sact);
+}
+/** The start of every key of the page on the screen. */
+export const scope = () => {
+  const [p, q = ''] = route().split('?');
+  return `${p}|${q}|`;
+};
 /** Listens for the others' actions on key k. replay: also take one that came in the last 3 s
  *  (it may arrive just before this block opens on the new page). */
 export function onAct(k: string, f: (v: unknown) => void, replay = true) {
   if (!actSubs.has(k)) actSubs.set(k, new Set());
   actSubs.get(k)!.add(f);
   const r = recent.get(k);
-  if (r && (replay || r.run) && Date.now() - r.at < 3000) {
+  if (r && (replay || r.run) && Date.now() - r.at < (r.run ? 8000 : 3000)) {
     if (r.run) recent.delete(k);
     queueMicrotask(() => f(r.v));
   }
@@ -473,16 +554,21 @@ export function onAct(k: string, f: (v: unknown) => void, replay = true) {
 }
 function watchHost(b: Impl, code: string) {
   hostUnwatch?.();
-  hostUnwatch = b.liveWatch(code, (doc) => doc && onActs(doc));
+  hostUnwatch = b.liveWatch(code, (doc) => doc && live.hosting && onActs(doc));
 }
 
 function onHash() {
+  const r = route();
+  const echo = r === applied;
+  applied = '';
+  if (!isCommon(r)) return;
   if (live.hosting) {
-    const r = route();
-    if (r !== live.hosting.route) {
-      live.hosting = { ...live.hosting, route: r };
-      backend().then((b) => b.liveUpdate(live.hosting!.code, { route: r }));
-    }
+    if (r === live.hosting.route) return;
+    live.hosting = { ...live.hosting, route: r };
+    backend().then((b) => live.hosting && b.liveUpdate(live.hosting.code, { route: r }).catch(() => {}));
+  } else if (live.following && !echo && !isGroup()) {
+    mine.set(r, Date.now());
+    sendAct('*nav', r);
   }
 }
 window.addEventListener('hashchange', onHash);
@@ -537,9 +623,11 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function lead(b: Impl, doc: LiveDoc) {
+  freshActs();
   setLive({ hosting: doc, following: null, ended: false });
   watchHost(b, doc.code);
   watchWho(b, doc.code);
+  sendAct('*ask', 1);
 }
 /** Takes the marks of an ended lesson off its calendar card and its group. */
 function clearMarks(b: Impl, d: LiveDoc) {
@@ -562,7 +650,7 @@ export async function startLive(meetingUrl: string, groupId = '', opts: StartOpt
   if (opts.route && opts.route !== route()) location.hash = opts.route;
   const now = Date.now();
   const inv = await b.myInvite().catch(() => '');
-  const doc: LiveDoc = { code: newCode(), tutorUid: u.uid, tutorName: u.name, route: opts.route || route(), meetingUrl, active: true, groupId, classId: opts.classId ?? '', title: opts.title ?? '', inv, startedAt: now, at: now };
+  const doc: LiveDoc = { code: newCode(), tutorUid: u.uid, tutorName: u.name, route: opts.route || (isCommon(route()) ? route() : '/'), meetingUrl, active: true, groupId, classId: opts.classId ?? '', title: opts.title ?? '', inv, startedAt: now, at: now, dr: isBoss(u) };
   await b.liveCreate(doc);
   if (groupId) await b.setGroupLive(groupId, doc.code).catch(() => {});
   if (doc.classId) await b.setClassLive(doc.classId, doc.code, opts.at).catch(() => {});
@@ -612,6 +700,7 @@ export async function joinLive(raw: string): Promise<boolean> {
   if (live.following) gone(live.following.code);
   unwatch?.();
   seedActs(d);
+  freshActs();
   setLive({ following: d, hosting: null, ended: false });
   setSetting('mode', 'tutor');
   unwatch = b.liveWatch(code, (doc) => {
@@ -622,12 +711,20 @@ export async function joinLive(raw: string): Promise<boolean> {
       setLive({ following: null, ended: true });
       return;
     }
+    const was = live.following?.route;
     setLive({ following: doc });
     onActs(doc);
-    if (doc.route && doc.route !== route()) location.hash = doc.route;
+    // the tutor opened another page. Only a real move counts: this fires for every change in the lesson
+    if (doc.route === was || !isCommon(doc.route)) return;
+    const own = mine.get(doc.route);
+    mine.delete(doc.route);
+    if (own && Date.now() - own < 4000) return; // the tutor's screen came along to a page this student opened
+    mine.clear();
+    goTo(doc.route);
   });
   here(code);
-  if (d.route !== route()) location.hash = d.route;
+  goTo(isCommon(d.route) ? d.route : '/');
+  sendAct('*ask', 1);
   // a student without a tutor gets this one (another tutor is never replaced)
   const u = acc.user;
   if (u && u.role === 'student' && !u.tutorUid && d.inv)

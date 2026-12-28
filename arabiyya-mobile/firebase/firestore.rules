@@ -367,6 +367,11 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['act', 'updatedAt'])
         && request.resource.data.act.by == request.auth.uid
         && request.resource.data.act.get('t', false) == false; // t = "from the tutor": only the tutor (rule above)
+      // the students' actions have a field of their own, so that two people acting at once don't overwrite each other
+      allow update: if signedIn() && resource.data.active == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sact', 'updatedAt'])
+        && request.resource.data.sact.by == request.auth.uid
+        && request.resource.data.sact.get('t', false) == false;
       // who/{uid}: a student's sign of life in a running lesson; written by that student only,
       // read by the lesson's tutor only
       match /who/{uid} {

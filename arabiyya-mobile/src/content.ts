@@ -1,12 +1,13 @@
 import { cleanAnswer } from './script';
 // Loads the content index and unit files (cached in memory; the service worker caches them offline).
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useI18n } from './i18n';
 import type { ContentIndex, L, Lesson, LessonMeta, UnitContent, UnitMeta } from './types';
 import { isCustomUnit, toIndex, toUnit, type CLevel } from './custom';
 
-/** Units still being checked are listed in content/draft (build.py CHECK=1): only the admin and the co-admin load it. */
-const checker = () => import('./backend').then(async ({ accountReady, isBoss }) => isBoss(await accountReady()));
+/** Units still being checked are listed in content/draft (build.py CHECK=1): the admin and the co-admin load it,
+ *  and a student while in a live lesson led by one of them. */
+const checker = () => import('./backend').then(async ({ accountReady, isBoss, liveNow }) => isBoss(await accountReady()) || !!liveNow().following?.dr);
 async function loadList<T>(name: string): Promise<T> {
   const forAll = fetch(`content/${name}.json`);
   if (await checker()) {
@@ -93,6 +94,18 @@ export function refreshCustom() {
   formsP = undefined;
   [...units.keys()].filter((k) => isCustomUnit(k) || hiddenUnits.has(k)).forEach((k) => units.delete(k));
 }
+
+/** Grows when this person starts or stops seeing the units that are being checked: the page is drawn anew. */
+let version = 0;
+const vsubs = new Set<() => void>();
+export const useContentVersion = () => useSyncExternalStore((f) => (vsubs.add(f), () => vsubs.delete(f)), () => version);
+export function draftsChanged() {
+  refreshCustom();
+  version++;
+  vsubs.forEach((f) => f());
+}
+/** Is the unit out for everyone? */
+export const isOut = async (id: string) => (await loadStatic()).units.find((u) => u.id === id)?.ready !== false;
 
 const units = new Map<string, Promise<UnitContent>>();
 /** Units asked for that are not out for everyone: the answer depends on who is signed in. */
@@ -185,7 +198,7 @@ export const imgUrl = (unit: string, img: string) => {
   const other = /^(b\d+):(.+)$/.exec(img); // "b1:u15_w_medicine": a picture of another level
   if (other) (unit = other[1] + 'u01'), (img = other[2]);
   const u = picUnit(unit, img);
-  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}.svg?v=7`;
+  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}.svg?v=8`;
 };
 
 /** Word forms (content/forms.json, built by content-src/morph.py). */

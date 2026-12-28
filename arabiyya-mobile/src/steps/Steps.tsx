@@ -255,22 +255,21 @@ function Match({ step, unit }: P<'match'>) {
   const left = useMemo(() => shuffled(step.pairs.map((_, i) => i), seed + 'L'), [seed]);
   const right = useMemo(() => shuffled(step.pairs.map((_, i) => i), seed + 'R'), [seed]);
   const [sel, setSel] = useSynced<number | null>('msel', null);
-  const [done, setDone] = useState<number[]>([]);
+  const [done, setDone] = useSynced<number[]>('mdone', []);
   const [bad, setBad] = useState<number | null>(null);
   useSolvedWhen(done.length === step.pairs.length);
-  // a right-side tap runs on every screen of a live lesson (with the left pick it was made with)
-  const fireRight = useSyncedEvent<[number | null, number]>('mpick', ([s0, i]) => pickRight(s0, i));
-  function pickRight(sel: number | null, i: number) {
+  const fireBad = useSyncedEvent<number>('mbad', (i) => {
+    navigator.vibrate?.([18, 40, 18]);
+    setBad(i);
+    setTimeout(() => setBad(null), 500);
+  });
+  function pickRight(i: number) {
     if (sel === null || done.includes(i)) return;
     if (sel === i) {
       navigator.vibrate?.(8);
       setDone([...done, i]);
-      play(step.pairs[i].ar);
-    } else {
-      navigator.vibrate?.([18, 40, 18]);
-      setBad(i);
-      setTimeout(() => setBad(null), 500);
-    }
+      say(step.pairs[i].ar);
+    } else fireBad(i);
     setSel(null);
   }
   return (
@@ -293,7 +292,7 @@ function Match({ step, unit }: P<'match'>) {
               </button>
               <button
                 className={`m-item ${step.pairs[ri].img ? 'm-img' : ''} ${done.includes(ri) ? 'done c' + (done.indexOf(ri) % 6) : ''} ${bad === ri ? 'shake' : ''}`}
-                onClick={() => fireRight([sel, ri])}
+                onClick={() => pickRight(ri)}
               >
                 {done.includes(ri) && <span className="m-num">{done.indexOf(ri) + 1}</span>}
                 {step.pairs[ri].img ? (
@@ -317,19 +316,19 @@ function Match({ step, unit }: P<'match'>) {
 function Order({ step, unit }: P<'order'>) {
   const { t } = useI18n();
   const pool = useMemo(() => step.start ?? shuffled(step.items, step.items.join()), [step]);
-  const [got, setGot] = useState<number[]>([]);
+  const [got, setGot] = useSynced<number[]>('ogot', []);
   const [bad, setBad] = useState<number | null>(null);
   useSolvedWhen(got.length === step.items.length);
-  const fireTap = useSyncedEvent<number>('otap', (i) => tap(i));
+  const fireBad = useSyncedEvent<number>('obad', (i) => {
+    setBad(i);
+    setTimeout(() => setBad(null), 500);
+  });
   function tap(i: number) {
     if (got.includes(i)) return;
     if (pool[i] === step.items[got.length]) {
       setGot([...got, i]);
-      play(pool[i]);
-    } else {
-      setBad(i);
-      setTimeout(() => setBad(null), 500);
-    }
+      say(pool[i]);
+    } else fireBad(i);
   }
   return (
     <div>
@@ -337,7 +336,7 @@ function Order({ step, unit }: P<'order'>) {
       <p className="hint">{t('tapOrder')}</p>
       <div className="tiles">
         {pool.map((x, i) => (
-          <button key={i} className={`tile ${got.includes(i) ? 'used' : ''} ${bad === i ? 'shake' : ''}`} onClick={() => fireTap(i)}>
+          <button key={i} className={`tile ${got.includes(i) ? 'used' : ''} ${bad === i ? 'shake' : ''}`} onClick={() => tap(i)}>
             <Ar>{x}</Ar>
           </button>
         ))}
@@ -537,7 +536,9 @@ function Letters({ step }: P<'letters'>) {
 function TraceOne({ text, hand }: { text: string; hand?: 'ruqaa' }) {
   const { t } = useI18n();
   const ref = useRef<HTMLCanvasElement>(null);
-  const drawing = useRef(false);
+  const cur = useRef<number[] | null>(null);
+  // lines as shares of the canvas (0–1): in a live lesson the other screen shows them too
+  const [lines, setLines] = useSynced<number[][]>(`tr:${text}`, []);
   const plain = stripMarks(text);
   const face = hand === 'ruqaa' ? '700 SIZE "Aref Ruqaa", serif' : 'SIZE "Noto Naskh Arabic", serif';
   function setup() {
@@ -564,40 +565,57 @@ function TraceOne({ text, hand }: { text: string; hand?: 'ruqaa' }) {
     g.lineWidth = Math.max(6, size / 14);
     g.lineCap = 'round';
     g.lineJoin = 'round';
+    for (const l of lines) {
+      g.beginPath();
+      for (let i = 0; i < l.length; i += 2) g[i ? 'lineTo' : 'moveTo'](l[i] * r.width, l[i + 1] * r.height);
+      g.stroke();
+    }
   }
   useEffect(() => {
-    setup();
+    if (!cur.current) setup();
     // draw again once the Arabic font is ready (canvas does not wait for web fonts)
-    document.fonts?.load(face.replace('SIZE', '40px'), plain).then(setup).catch(() => {});
+    document.fonts?.load(face.replace('SIZE', '40px'), plain).then(() => cur.current || setup()).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plain]);
+  }, [plain, lines]);
   const pos = (e: React.PointerEvent) => {
     const r = ref.current!.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top] as const;
+  };
+  const share = ([x, y]: readonly [number, number]) => {
+    const r = ref.current!.getBoundingClientRect();
+    return [Math.round((x / r.width) * 1000) / 1000, Math.round((y / r.height) * 1000) / 1000];
+  };
+  const end = () => {
+    if (!cur.current) return;
+    const l = cur.current;
+    cur.current = null;
+    setLines((a) => [...a, l]);
   };
   return (
     <div className="trace">
       <canvas
         ref={ref}
         onPointerDown={(e) => {
-          drawing.current = true;
+          cur.current = share(pos(e));
           ref.current!.setPointerCapture(e.pointerId);
           const g = ref.current!.getContext('2d')!;
           g.beginPath();
           g.moveTo(...pos(e));
         }}
         onPointerMove={(e) => {
-          if (!drawing.current) return;
+          if (!cur.current) return;
+          cur.current.push(...share(pos(e)));
           const g = ref.current!.getContext('2d')!;
           g.lineTo(...pos(e));
           g.stroke();
         }}
-        onPointerUp={() => (drawing.current = false)}
+        onPointerUp={end}
+        onPointerCancel={end}
       />
       <div className="trace-bar">
         <Play text={text} small />
         <Ar className={hand}>{text}</Ar>
-        <button className="btn small ghost" onClick={setup}>
+        <button className="btn small ghost" onClick={() => setLines([])}>
           {t('clear')}
         </button>
       </div>
@@ -837,7 +855,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
   return (
     <div className="stack">
       <p className="hint">{t('homeworkHint')}</p>
-      {!staff && <p className="hw-need"><span className={`st-tag ${needed ? 'on' : ''}`}>{t(needed ? 'hwNeeded' : 'hwOptional')}</span></p>}
+      {!staff && needed && <p className="hw-need"><span className="st-tag on">{t('hwNeeded')}</span></p>}
       <ul className="hw-list">
         {items.map(({ it, i, kind }) => {
           const a = auto(kind, i);

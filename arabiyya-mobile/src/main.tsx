@@ -19,6 +19,7 @@ import '@fontsource/noto-naskh-arabic/arabic-600.css';
 import './styles.css';
 import { App } from './App';
 import { startSync } from './sync';
+import { startScrollSync } from './livescroll';
 
 // Offline support. Skipped where service workers are not allowed (e.g. inside a preview frame).
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -26,6 +27,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 
 startSync();
+startScrollSync();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -6,6 +6,8 @@ import { useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { scoped, useProgress, wordScore } from '../store';
 import { cleanAnswer, fullVowels } from '../script';
+import { useSynced } from '../livesync';
+import { inLive } from '../backend';
 import type { Lang } from '../types';
 import { ArKeys } from './ArKeys';
 import { Ar, Play } from './ui';
@@ -98,11 +100,12 @@ export function FormsWrite({ id, meaning, tasks, lang }: { id: string; meaning: 
   const best = useProgress().words?.[`form:${id}`]?.type;
   const lastKey = scoped(`yusr.formLast.${id}`);
   const [last, setLast] = useState(() => localStorage.getItem(lastKey));
-  const [round, setRound] = useState(() => pick(tasks));
-  const [marks, setMarks] = useState<Mark[]>([]);
-  const [text, setText] = useState('');
-  const [res, setRes] = useState<ReturnType<typeof judge> | null>(null);
-  const [secs, setSecs] = useState(0);
+  // in a live lesson both screens show the same form and what is typed
+  const [round, setRound] = useSynced(`fwr:${id}`, () => (inLive() ? tasks.slice(0, SIZE) : pick(tasks)));
+  const [marks, setMarks] = useSynced<Mark[]>(`fwm:${id}`, []);
+  const [text, setText] = useSynced(`fwt:${id}`, '');
+  const [res, setRes] = useSynced<ReturnType<typeof judge> | null>(`fwa:${id}`, null);
+  const [secs, setSecs] = useSynced(`fws:${id}`, 0);
   const began = useRef(Date.now());
   const redo = useRef(false); // repeating mistakes is practice: the result of the word stays
   const input = useRef<HTMLInputElement>(null);
