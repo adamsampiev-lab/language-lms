@@ -146,6 +146,7 @@ function DisplaySheet({ onClose }: { onClose: () => void }) {
   const { t } = useI18n();
   const s = useSettings();
   const dark = useIsDark();
+  const { user } = useAccount();
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     addEventListener('keydown', k);
@@ -199,13 +200,16 @@ function DisplaySheet({ onClose }: { onClose: () => void }) {
           <summary>{t('install')}</summary>
           <p className="muted">{t('installHint')}</p>
         </details>
-        <details className="sheet-more">
-          <summary>{t('resetProgress')}</summary>
-          <p className="muted">{t('resetConfirm')}</p>
-          <button className="btn small ghost danger" onClick={() => (resetProgress(), onClose())}>
-            {t('resetProgress')}
-          </button>
-        </details>
+        {/* it also empties the account, for good: not for students (owner 2026-12-30) */}
+        {user && user.role !== 'student' && (
+          <details className="sheet-more">
+            <summary>{t('resetProgress')}</summary>
+            <p className="muted">{t('resetConfirm')}</p>
+            <button className="btn small ghost danger" onClick={() => (resetProgress(), onClose())}>
+              {t('resetProgress')}
+            </button>
+          </details>
+        )}
       </div>
     </div>
   );
