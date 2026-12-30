@@ -6,7 +6,7 @@ import { LiveBanner } from './LiveBanner';
 import { useInboxCount, useMyTasks, useStudentInbox } from '../work';
 import { useAccount, useLive } from '../backend';
 import { useA } from '../acc-strings';
-import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { APP } from '../config';
 import { useI18n } from '../i18n';
 import { go, goBack, useRoute } from '../router';
@@ -40,15 +40,7 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
             <AppName />
           </a>
           <span className="spacer" />
-          {/* phones: every icon has a small name under it (owner 2026-12-23) */}
-          {([['/words', 'openbook', t('words'), t('words'), 'words'], ['/grammar', 'grammar', t('grammar'), t('grammar'), 'grammar'], ['/forms', 'forms', t('forms'), t('formsShort'), 'forms']] as const).map(
-            ([href, icon, label, short, r]) => (
-              <button key={href} className={`icon-btn accent top-link ${parts[0] === r ? 'on' : ''}`} onClick={() => go(href)} aria-label={label} title={label}>
-                <Icon name={icon} />
-                <span className="ib-l">{short}</span>
-              </button>
-            ),
-          )}
+          <RefMenu at={parts[0] ?? ''} />
           <button className="icon-btn accent top-link" onClick={() => openHereBoard(t('boardFree'))} aria-label={t('board')} title={t('board')}>
             <Icon name="board" />
             <span className="ib-l">{t('board')}</span>
@@ -88,6 +80,56 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
       {sheet && <DisplaySheet onClose={() => setSheet(false)} />}
       <BoardHost />
       <AdoptAsk />
+    </div>
+  );
+}
+
+/** «Справочник» (owner 2026-12-30): words, grammar and word forms under one button; each row opens its own page. */
+const REF = [
+  ['words', 'openbook', 'words', 'refWords'],
+  ['grammar', 'grammar', 'grammar', 'refGrammar'],
+  ['forms', 'forms', 'formsShort', 'refForms'],
+] as const;
+function RefMenu({ at }: { at: string }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && (setOpen(false), box.current?.querySelector('button')?.focus());
+    const shut = () => setOpen(false);
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('focusin', away);
+    document.addEventListener('keydown', esc);
+    window.addEventListener('hashchange', shut);
+    return () => {
+      document.removeEventListener('pointerdown', away);
+      document.removeEventListener('focusin', away);
+      document.removeEventListener('keydown', esc);
+      window.removeEventListener('hashchange', shut);
+    };
+  }, [open]);
+  const here = REF.some(([r]) => r === at);
+  return (
+    <div className="ref" ref={box}>
+      <button className={`icon-btn accent top-link ${open || here ? 'on' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t('refMenu')} title={t('refMenu')}>
+        <Icon name="book" />
+        <span className="ib-l">{t('refMenu')}</span>
+      </button>
+      {open && (
+        <nav className="ref-menu" aria-label={t('refMenu')}>
+          {REF.map(([r, icon, name, sub]) => (
+            <button key={r} aria-current={at === r ? 'page' : undefined} onClick={() => (setOpen(false), go(`/${r}`))}>
+              <Icon name={icon} />
+              <span>
+                <b>{t(name)}</b>
+                <small>{t(sub)}</small>
+              </span>
+            </button>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }
