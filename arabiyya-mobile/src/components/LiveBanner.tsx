@@ -208,7 +208,7 @@ function Follow({ doc }: { doc: LiveDoc }) {
     <div className="live-banner stu">
       <Who on title={`${a('following')} ${doc.tutorName}`} text={a(doc.groupId ? 'youFollow' : 'youAreIn')} />
       <span className="lb-in" role="status">
-        <Icon name="check" /> {a('inLesson')}
+        <Icon name="check" /> <span className="lb-l">{a('inLesson')}</span>
       </span>
       {blocked && (
         <button className="btn small go" onClick={() => unlockSound(true)}>
@@ -216,8 +216,8 @@ function Follow({ doc }: { doc: LiveDoc }) {
         </button>
       )}
       {doc.meetingUrl && (
-        <button className={`btn small ${blocked ? '' : 'go'}`} onClick={() => (setKnown(doc.meetingUrl), openUrl(doc.meetingUrl))}>
-          <Icon name="video" /> {a(fresh ? 'newCall' : 'joinCall')}
+        <button className={`btn small ${blocked ? '' : 'go'}`} aria-label={a(fresh ? 'newCall' : 'joinCall')} onClick={() => (setKnown(doc.meetingUrl), openUrl(doc.meetingUrl))}>
+          <Icon name="video" /> <span className={fresh ? '' : 'lb-l'}>{a(fresh ? 'newCall' : 'joinCall')}</span>
         </button>
       )}
       <button className="btn small" onClick={leaveLive}>
