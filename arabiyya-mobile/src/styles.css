@@ -680,11 +680,11 @@ body::before { content: ''; position: fixed; inset: -10%; z-index: -1; pointer-e
   background: linear-gradient(160deg, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, .25) 38%, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, .18) 100%);
 }
 
-/* Brand wordmark (owner picked variant 1, 2026-12-17): Ruqaa calligraphy يُسر + spaced small caps ЮСР / YUSR */
+/* Brand wordmark (owner picked variant 1, 2026-12-17): Ruqaa calligraphy يُسر; Юср / Yusr in Lobster (owner, 2026-12-30) */
 .app-name { display: inline-flex; align-items: center; gap: .55em; font-family: inherit; letter-spacing: 0; }
 .app-name .ar-name { font-family: 'Aref Ruqaa', 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 1.55em; line-height: 1; padding: 0 .08em .1em; direction: rtl; }
 .gold-text { background: linear-gradient(170deg, #F6DC8C 0%, #D4A437 45%, #A87A1E 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
-.app-name .lat-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: .8em; letter-spacing: .45em; color: var(--cream); }
+.app-name .lat-name { font-family: 'Lobster', cursive; font-weight: 400; font-size: 1.15em; line-height: 1.2; color: var(--cream); }
 
 /* ---- Word forms («Формы слова») ---- */
 :root { --fm-r: #A87A1E; --fm-p: #6B6152; --fm-x: #2E6FB0; --fm-s: #C0392B; --fm-q: #8A8172; }

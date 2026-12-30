@@ -130,7 +130,7 @@ export function AppName({ size = 19 }: { size?: number }) {
   return (
     <span className="app-name" style={{ fontSize: size }}>
       <span className="ar-name gold-text">{APP.nameAr}</span>
-      {lang !== 'ar' && <span className="lat-name">{latin.toUpperCase()}</span>}
+      {lang !== 'ar' && <span className="lat-name">{latin}</span>}
     </span>
   );
 }
