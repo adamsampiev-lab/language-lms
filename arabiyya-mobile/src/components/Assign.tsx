@@ -1,5 +1,5 @@
 // Homework for one student: the tutor picks students, a due date and a note; the student sees it
-// in "My homework" and the ticks come back to the tutor's Students page by themselves.
+// in the inbox and the ticks come back to the tutor's Students page by themselves.
 import { useEffect, useState } from 'react';
 import { backend, useAccount, type Assignment, type Group, type Profile } from '../backend';
 import { fmtDate, useA } from '../acc-strings';

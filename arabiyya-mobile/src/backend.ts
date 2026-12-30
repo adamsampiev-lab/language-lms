@@ -147,7 +147,7 @@ export interface Assignment {
   lesson: number;
   step: number; // the homework step in that lesson
   title: string; // "Level 1 · Unit 2 · Lesson 3"
-  items: L[]; // the tasks, copied so "My homework" shows them without loading the lesson
+  items: L[]; // the tasks, copied so the inbox shows them without loading the lesson
   due: number | null; // ms, end of the due day
   note: string;
   createdAt: number;

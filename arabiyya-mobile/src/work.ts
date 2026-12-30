@@ -59,11 +59,12 @@ export const refreshInbox = inbox.refresh;
 
 // ---- the student's inbox: the tutor's invitations and checked homework ----
 const SINCE = Date.UTC(2026, 11, 30); // the inbox appeared: works checked before that are not news
+// every work the student sent: checked ones are the tutor's replies
 const replies = shared<{ list: Submission[]; seen: number }>(
   () =>
     backend().then(async (b) => {
       const [l, seen] = await Promise.all([b.listSubmissions(false), b.inboxSeen().catch(() => 0)]);
-      return { list: l.filter((x) => x.status === 'checked'), seen: Math.max(seen, SINCE) };
+      return { list: l, seen: Math.max(seen, SINCE) };
     }),
   { list: [], seen: SINCE },
 );
@@ -72,6 +73,6 @@ export function useStudentInbox() {
   const { user } = useAccount();
   const messages = useMessages();
   const r = replies.use(user?.role === 'student' ? user.uid : '');
-  const unread = (messages ?? []).filter((m) => !m.readAt).length + (r?.list ?? []).filter((x) => (x.checkedAt ?? 0) > r!.seen).length;
+  const unread = (messages ?? []).filter((m) => !m.readAt).length + (r?.list ?? []).filter((x) => x.status === 'checked' && (x.checkedAt ?? 0) > r!.seen).length;
   return { messages, replies: r?.list ?? null, seen: r?.seen ?? 0, unread };
 }

@@ -1285,7 +1285,7 @@ button.stp-b .stp-lab { top: 42px; text-decoration: underline; text-underline-of
 .write-check.no { color: var(--danger, #b3261e); }
 .write-check.ok { color: var(--ok, #2e7d32); }
 
-/* sent homework: student's "My homework" and the tutor's inbox */
+/* sent homework: student's the inbox and the tutor's inbox */
 .sub-card { padding: 14px 16px; }
 .sub-card .group-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 .sub-card .group-head > .icon, .sub-card .group-head > svg { width: 18px; height: 18px; flex: none; color: var(--muted); }

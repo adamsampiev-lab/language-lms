@@ -20,7 +20,6 @@ const Payments = lazy(() => import('./pages/Payments').then((m) => ({ default: m
 const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })));
 const Join = lazy(() => import('./pages/Join').then((m) => ({ default: m.Join })));
 const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Studio })));
-const Tasks = lazy(() => import('./pages/Tasks').then((m) => ({ default: m.Tasks })));
 const Invite = lazy(() => import('./pages/Invite').then((m) => ({ default: m.Invite })));
 const Calendar = lazy(() => import('./pages/Calendar').then((m) => ({ default: m.Calendar })));
 const Inbox = lazy(() => import('./pages/Inbox').then((m) => ({ default: m.Inbox })));
@@ -68,7 +67,7 @@ function Routes() {
   if (r === 'payments') return <Payments />;
   if (r === 'terms') return <Terms />;
   if (r === 'studio') return <Studio parts={parts.slice(1)} />;
-  if (r === 'tasks') return <Tasks />;
+  if (r === 'tasks') return <Redirect to="/inbox" />; // old links: given homework and replies are in the inbox
   if (r === 'join') return <Join code={a ?? ''} />;
   if (r === 'invite') return <Invite code={a ?? ''} />;
   if (r === 'inbox') return <Inbox />;

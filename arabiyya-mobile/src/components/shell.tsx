@@ -315,15 +315,15 @@ export function InstructionBox({ text }: { text: string }) {
 }
 
 /** What waits in the profile: homework to do and new messages (student) or new works in the inbox
- *  (tutor, admin). of = only one of the student's two counts. */
-export function WorkCount({ of }: { of?: 'tasks' | 'inbox' }) {
+ *  (tutor, admin). */
+export function WorkCount() {
   const { user } = useAccount();
   const tasks = useMyTasks();
   const prog = useProgress();
   const inbox = useInboxCount();
   const { unread } = useStudentInbox();
   const todo = (tasks ?? []).filter((x) => !x.items.every((_, i) => prog.hw[`${x.unit}/${x.lesson}`]?.includes(i))).length;
-  const n = !user ? 0 : user.role === 'student' ? (of === 'inbox' ? 0 : todo) + (of === 'tasks' ? 0 : unread) : inbox;
+  const n = !user ? 0 : user.role === 'student' ? todo + unread : inbox;
   return n ? <span className="count-badge">{n}</span> : null;
 }
 

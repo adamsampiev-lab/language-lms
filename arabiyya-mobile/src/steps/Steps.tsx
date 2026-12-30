@@ -769,7 +769,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
   const [card, setCard] = useState<TutorCard | null>(DEFAULT_CARD);
   // the answer window opens and closes on both screens of a live lesson
   const [writing, setWriting, both] = useSharedWindow<number>('hw:write');
-  // «Мои задания» leads to one task (?t=2): show it in the middle and mark it
+  // The inbox leads to one task (?t=2): show it in the middle and mark it
   const asked = useRoute().query.get('t');
   useEffect(() => {
     if (asked !== null) document.getElementById(`hw-${asked}`)?.scrollIntoView({ block: 'center' });

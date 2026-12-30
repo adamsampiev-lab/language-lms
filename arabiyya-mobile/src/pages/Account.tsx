@@ -452,8 +452,6 @@ function ProfileView({ p }: { p: Profile }) {
       ]
     : [
         ['mail', 'inbox', '/inbox', true],
-        ['pen', 'myTasks', '/tasks', true],
-        ['check', 'mChecked', '/tasks?f=replies'],
         ['calendar', 'calendar', '/calendar'],
         ['star', 'pricing', '/pricing'],
       ];
@@ -487,7 +485,7 @@ function ProfileView({ p }: { p: Profile }) {
           <Panel key={to} className="mini-card" onClick={() => go(to)}>
             <Icon name={icon} />
             <span className="mini-title">
-              {a(name)} {count && <WorkCount of={to === '/inbox' ? 'inbox' : 'tasks'} />}
+              {a(name)} {count && <WorkCount />}
             </span>
           </Panel>
         ))}

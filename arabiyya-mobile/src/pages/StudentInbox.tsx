@@ -1,14 +1,16 @@
-// The student's inbox (owner 2026-12-30): the tutor's invitations to lessons and checked homework,
-// newest first. Opening the page marks everything as read; the tutor sees that at the invitation.
-import { useEffect, useRef } from 'react';
-import { backend, joinLive, useLive, type Message, type Submission } from '../backend';
+// The student's inbox (owner 2026-12-30), the one place for everything from the tutor: homework to do
+// (the nearest date first), then invitations, sent and checked works and finished homework, newest first. Opening the page marks everything as read; the tutor sees that at the invitation.
+import { useEffect, useRef, useState } from 'react';
+import { backend, joinLive, useLive, type Assignment, type Message, type Submission } from '../backend';
 import { fmtDate, fmtTime, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go } from '../router';
 import { lessonOn } from '../running';
-import { refreshReplies, useStudentInbox } from '../work';
+import { refreshReplies, useMyTasks, useStudentInbox } from '../work';
+import { useProgress } from '../store';
+import { TaskCard, taskState } from '../components/Assign';
 import { unlockSound } from '../audio';
-import { SubTitle } from './Inbox';
+import { SubItems, SubTitle } from './Inbox';
 import { Icon } from '../components/ui';
 import { Crumbs, Panel, Shell } from '../components/shell';
 
@@ -16,9 +18,14 @@ export function StudentInbox() {
   const a = useA();
   const { t } = useI18n();
   const { messages, replies, seen } = useStudentInbox();
+  const tasks = useMyTasks();
+  const prog = useProgress();
+  const ticks = (x: Assignment) => prog.hw[`${x.unit}/${x.lesson}`] ?? [];
+  const card = (x: Assignment) => <TaskCard t={x} ticks={ticks(x)} onOpen={() => go(`/lesson/${x.unit}/${x.lesson}?s=${x.step}`)} />;
+  const todo = (tasks ?? []).filter((x) => !taskState(x, ticks(x)).done).sort((x, y) => (x.due ?? Infinity) - (y.due ?? Infinity));
   const fresh = useRef(new Set<string>()); // what was new when the page was opened keeps its mark
   const known = useRef(false);
-  const news = (replies ?? []).filter((x) => (x.checkedAt ?? 0) > seen);
+  const news = (replies ?? []).filter((x) => x.status === 'checked' && (x.checkedAt ?? 0) > seen);
   messages?.forEach((m) => !m.readAt && fresh.current.add(m.id));
   news.forEach((x) => fresh.current.add(x.id));
   useEffect(() => void refreshReplies(), []);
@@ -34,8 +41,9 @@ export function StudentInbox() {
       .then(refreshReplies, () => {});
   }, [news.length]);
   const items = [
-    ...(messages ?? []).map((m) => ({ at: m.at, id: m.id, el: <Invitation m={m} fresh={fresh.current.has(m.id)} /> })),
-    ...(replies ?? []).map((s) => ({ at: s.checkedAt ?? s.at, id: s.id, el: <Reply s={s} fresh={fresh.current.has(s.id)} /> })),
+    ...(messages ?? []).map((m) => ({ at: m.at, id: m.id, own: false, el: <Invitation m={m} fresh={fresh.current.has(m.id)} /> })),
+    ...(replies ?? []).map((s) => ({ at: s.checkedAt ?? s.at, id: s.id, own: false, el: <Reply s={s} fresh={fresh.current.has(s.id)} /> })),
+    ...(tasks ?? []).filter((x) => !todo.includes(x)).map((x) => ({ at: x.createdAt, id: x.id, own: true, el: card(x) })),
   ]
     .sort((x, y) => y.at - x.at)
     .slice(0, 50);
@@ -43,18 +51,35 @@ export function StudentInbox() {
     <Shell>
       <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a('inbox')]]} />
       <h1 className="display page-title">{a('inbox')}</h1>
-      {!messages || !replies ? (
+      {!messages || !replies || !tasks ? (
         <div className="loading" />
-      ) : items.length === 0 ? (
+      ) : items.length + todo.length === 0 ? (
         <p className="muted">{a('inNone')}</p>
       ) : (
-        <div className="cards-col">
-          {items.map((x) => (
-            <Panel key={x.id} className="stack sub-card msg-card">
-              {x.el}
-            </Panel>
-          ))}
-        </div>
+        <>
+          {todo.length > 0 && (
+            <>
+              <h2 className="h2">{a('inTodo')}</h2>
+              <div className="cards-col">
+                {todo.map((x) => (
+                  <div key={x.id}>{card(x)}</div>
+                ))}
+              </div>
+              {items.length > 0 && <h2 className="h2">{a('inRest')}</h2>}
+            </>
+          )}
+          <div className="cards-col">
+            {items.map((x) =>
+              x.own ? (
+                <div key={x.id}>{x.el}</div>
+              ) : (
+                <Panel key={x.id} className="stack sub-card msg-card">
+                  {x.el}
+                </Panel>
+              ),
+            )}
+          </div>
+        </>
       )}
     </Shell>
   );
@@ -104,11 +129,14 @@ function Invitation({ m, fresh }: { m: Message; fresh: boolean }) {
   );
 }
 
+/** A work the student sent: waiting, or checked with the tutor's mark and comment. */
 function Reply({ s, fresh }: { s: Submission; fresh: boolean }) {
   const a = useA();
+  const [open, setOpen] = useState(false);
+  const done = s.status === 'checked';
   return (
     <>
-      <Head icon="check" title={a('checkedBy')} at={s.checkedAt ?? s.at} fresh={fresh} sub={<SubTitle s={s} />} />
+      <Head icon={done ? 'check' : 'send'} title={a(done ? 'checkedBy' : 'waitCheck')} at={s.checkedAt ?? s.at} fresh={fresh} sub={<SubTitle s={s} />} />
       {s.grade && (
         <span className="sub-grade">
           {a('grade')}: <b>{s.grade}</b>
@@ -119,9 +147,10 @@ function Reply({ s, fresh }: { s: Submission; fresh: boolean }) {
           {s.comment}
         </span>
       )}
-      <button className="btn small ghost" onClick={() => go('/tasks?f=replies')}>
-        {a('openWork')}
+      <button className="btn small ghost" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {a(open ? 'close' : 'openWork')}
       </button>
+      {open && <SubItems s={s} link />}
     </>
   );
 }

@@ -1,5 +1,5 @@
 // The tutor's inbox: homework students sent from the app. Open one, read the ticks and what the
-// student wrote, leave a comment and a mark: the student sees it in "My homework".
+// student wrote, leave a comment and a mark: the student sees it in the inbox.
 import { useEffect, useState } from 'react';
 import { backend, useAccount, type Submission } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
@@ -85,10 +85,14 @@ export function Inbox() {
   }, [staff]);
   if (!ready) return <Shell><div className="loading" /></Shell>;
   if (user && !staff) return <StudentInbox />;
-  if (!staff)
+  if (!user)
     return (
       <Shell>
-        <p className="muted">{a('onlyStaff')}</p>
+        <Panel>
+          <button className="btn" onClick={() => (sessionStorage.setItem('afterAuth', '/inbox'), go('/account'))}>
+            {a('signIn')}
+          </button>
+        </Panel>
       </Shell>
     );
   const nNew = (list ?? []).filter((x) => x.status === 'new').length;
