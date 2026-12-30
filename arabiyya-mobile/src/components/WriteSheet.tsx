@@ -1,17 +1,35 @@
 // Homework "write in the window": a sheet with a text box and Arabic letter keys. The keys can be
 // hidden to type with the device's own keyboard. The text is kept in progress (texts) as it is typed.
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useI18n } from '../i18n';
+import { useSharedText } from '../livesync';
 import { ArKeys } from './ArKeys';
 import { Icon } from './ui';
 
-export function WriteSheet({ title, value, onChange, onClose, check }: { title: string; value: string; onChange: (v: string) => void; onClose: () => void; check?: (text: string) => string }) {
+export function WriteSheet({ title, value, onChange, onClose: shut, check, share }: { title: string; value: string; onChange: (v: string) => void; onClose: () => void; check?: (text: string) => string; share?: { key: string; owner: boolean } }) {
   const { t } = useI18n();
   const [ar, setAr] = useState(() => localStorage.getItem('yusr.arkeys') !== '0');
   const [text, setText] = useState(value);
+  const latest = useRef(value);
+  const shutRef = useRef(shut);
+  shutRef.current = shut;
   const box = useRef<HTMLTextAreaElement>(null);
   const sel = useRef<[number, number]>([value.length, value.length]);
+  // in a live lesson the other person's typing appears here, and the cursor keeps its place
+  const live = useSharedText(share, () => latest.current, (v) => {
+    const old = latest.current;
+    if (v === old) return;
+    let same = 0;
+    while (same < v.length && v[same] === old[same]) same++;
+    const move = (p: number) => (p <= same ? p : Math.max(same, Math.min(v.length, p + v.length - old.length)));
+    sel.current = [move(sel.current[0]), move(sel.current[1])];
+    latest.current = v;
+    setText(v);
+    onChange(v);
+    requestAnimationFrame(() => document.activeElement === box.current && box.current?.setSelectionRange(...sel.current));
+  });
+  const onClose = useCallback(() => (live.flush(), shutRef.current()), [live.flush]);
   useEffect(() => {
     document.body.classList.add('no-scroll');
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -22,8 +40,10 @@ export function WriteSheet({ title, value, onChange, onClose, check }: { title: 
     };
   }, [onClose]);
   const set = (v: string) => {
+    latest.current = v;
     setText(v);
     onChange(v);
+    live.typed();
   };
   const remember = () => {
     const el = box.current;
@@ -70,7 +90,7 @@ export function WriteSheet({ title, value, onChange, onClose, check }: { title: 
           className="write-box"
           dir="auto"
           lang="ar"
-          rows={6}
+          rows={4}
           value={text}
           inputMode={ar ? 'none' : 'text'}
           onChange={(e) => (set(e.target.value), remember())}

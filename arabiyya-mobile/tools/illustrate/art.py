@@ -607,9 +607,11 @@ def country(c: str, named: bool = True) -> str:
     letters (owner 2026-12-28: the caption gave the answer away)."""
     if not named:
         return svg(landmark(c))
-    pole = f'<rect x="112" y="60" width="12" height="420" rx="6" fill="#6E6258"/><circle cx="118" cy="56" r="13" fill="{GOLD}"/>'
-    edge = '<rect x="124" y="74" width="420" height="280" rx="25" fill="none" stroke="#1E1A17" stroke-opacity=".25" stroke-width="3"/>'
-    return svg(landmark(c) + pole + '<clipPath id="cf"><rect x="124" y="74" width="420" height="280" rx="25"/></clipPath><g clip-path="url(#cf)">' + flag(c, 124, 74, 420) + '</g>' + edge)
+    # small, at the bottom in the middle, so that the picture stays in sight (owner 2026-12-30)
+    w, h = 150, 100
+    x, y = (W - w) / 2, H - h - 22
+    box = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12"'
+    return svg(landmark(c) + f'<clipPath id="cf">{box}/></clipPath><g clip-path="url(#cf)">' + flag(c, x, y, w) + f'</g>{box} fill="none" stroke="#fff" stroke-width="6"/>')
 
 
 def from_country(p: str, c: str, tag: str | None = None, pose: str = "stand") -> str:

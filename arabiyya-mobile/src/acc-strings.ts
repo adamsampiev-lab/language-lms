@@ -56,7 +56,7 @@ const A = {
   howToPay: { ar: 'طريقة الدفع', en: 'How to pay', ru: 'Как оплатить' },
   payText: { ar: 'حَوِّلِ الْمَبْلَغَ إِلى هٰذِهِ الْبَياناتِ. يُؤَكِّدُ الْمُعَلِّمُ الدَّفْعَ، فَيُفْتَحُ الْوُصولُ.', en: 'Transfer the amount using these details. Your tutor confirms the payment and the access opens.', ru: 'Переведите сумму по этим реквизитам. Репетитор подтвердит оплату, и доступ откроется.' },
   users: { ar: 'المستخدمون', en: 'Users', ru: 'Пользователи' },
-  students: { ar: 'الطلاب', en: 'Students', ru: 'Ученики' },
+  students: { ar: 'الطلاب والمجموعات', en: 'Students and groups', ru: 'Ученики и группы' },
   fAll: { ar: 'الكل', en: 'All', ru: 'Все' },
   fTutors: { ar: 'المعلّمون', en: 'Tutors', ru: 'Репетиторы' },
   accessOff: { ar: 'أوقف الوصول', en: 'Switch off', ru: 'Выключить доступ' },

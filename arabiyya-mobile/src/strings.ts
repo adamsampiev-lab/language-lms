@@ -133,6 +133,7 @@ const S = {
   show: { ar: 'أظهر الإجابة', en: 'Show answer', ru: 'Показать ответ' },
   again: { ar: 'أعد', en: 'Try again', ru: 'Ещё раз' },
   listen: { ar: 'استمع', en: 'Listen', ru: 'Слушать' },
+  pause: { ar: 'إيقاف مؤقّت', en: 'Pause', ru: 'Пауза' },
   audioSoon: { ar: 'الصوت قريبًا', en: 'Audio coming soon', ru: 'Аудио скоро' },
   videoSoon: { ar: 'الفيديو قريبًا', en: 'Video coming soon', ru: 'Видео скоро' },
   allUnits: { ar: 'كُلُّ الْوَحَداتِ', en: 'All units', ru: 'Все юниты' },

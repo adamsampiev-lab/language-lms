@@ -198,7 +198,7 @@ export const imgUrl = (unit: string, img: string) => {
   const other = /^(b\d+):(.+)$/.exec(img); // "b1:u15_w_medicine": a picture of another level
   if (other) (unit = other[1] + 'u01'), (img = other[2]);
   const u = picUnit(unit, img);
-  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}.svg?v=8`;
+  return `img/${u.slice(0, u.indexOf('u'))}/${u}/${img}.svg?v=9`;
 };
 
 /** Word forms (content/forms.json, built by content-src/morph.py). */

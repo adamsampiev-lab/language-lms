@@ -4,7 +4,7 @@
 // Sound: by default only the student's device plays; the tutor's is muted (lines still light up
 // in time) unless the tutor turns on «Звук и у меня».
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { hasShared, liveNow, onAct, scope, sendAct, sharedState, subscribeLive } from './backend';
+import { hasShared, liveNow, onAct, scope, sendAct, sharedState, sharesView, subscribeLive, useLive } from './backend';
 import { play, setMuted } from './audio';
 
 const SOUND = 'yusr.liveSound';
@@ -76,3 +76,56 @@ export function say(text: string) {
   sendAct('*say', text);
 }
 onAct('*say', (t) => typeof t === 'string' && play(t), false);
+
+/** A window that opens and closes on both screens of a one-to-one lesson. In a group the tutor opens it
+ *  for everyone, and each student writes and closes their own. The third value: whose side this is when
+ *  what is in the window is shared too. */
+export function useSharedWindow<T>(key: string): [T | null, (v: T | null) => void, 'tutor' | 'student' | null] {
+  const [open, setOpen] = useState<T | null>(null);
+  const live = useLive();
+  const group = !!(live.hosting ?? live.following)?.groupId;
+  const kk = scoped(key);
+  useEffect(() => onAct(kk, (v) => setOpen(v as T | null)), [kk]);
+  const set = useCallback(
+    (v: T | null) => {
+      setOpen(v);
+      if (sharesView() && !(group && v === null)) sendAct(kk, v);
+    },
+    [kk, group],
+  );
+  return [open, set, group ? null : live.hosting ? 'tutor' : live.following ? 'student' : null];
+}
+
+/** One text typed by two people. owner = the student: their text is the one shown when the window opens. */
+export function useSharedText(share: { key: string; owner: boolean } | undefined, now: () => string, got: (v: string) => void) {
+  const kk = share ? scoped(share.key) : '';
+  const owner = !!share?.owner;
+  const fn = useRef({ now, got });
+  fn.current = { now, got };
+  const timer = useRef(0);
+  const flush = useCallback(() => {
+    if (!timer.current) return;
+    clearTimeout(timer.current);
+    timer.current = 0;
+    sendAct(kk, { v: fn.current.now() });
+  }, [kk]);
+  useEffect(() => {
+    if (!kk) return;
+    const off = onAct(kk, (x) => {
+      const m = x as { v?: string; ask?: 1 };
+      if (m.ask) owner && sendAct(kk, { v: fn.current.now() });
+      else if (typeof m.v === 'string') fn.current.got(m.v);
+    });
+    sendAct(kk, owner ? { v: fn.current.now() } : { ask: 1 });
+    return () => {
+      off();
+      clearTimeout(timer.current);
+      timer.current = 0;
+    };
+  }, [kk, owner]);
+  /** Call after typing: the text goes to the other screen a moment later. */
+  const typed = useCallback(() => {
+    if (kk && !timer.current) timer.current = window.setTimeout(flush, 250);
+  }, [kk, flush]);
+  return { typed, flush };
+}

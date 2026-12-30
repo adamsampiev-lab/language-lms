@@ -1,9 +1,9 @@
 // Small shared pieces: Arabic text, play button, pictures, top bar.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSettings } from '../store';
 import { fullVowels, stripMarks } from '../script';
 import { useI18n } from '../i18n';
-import { play, sourceFor, type AudioSource } from '../audio';
+import { pauseAudio, play, resumeAudio, sourceFor, type AudioSource } from '../audio';
 import { imgUrl } from '../content';
 import { useSyncedEvent } from '../livesync';
 
@@ -43,20 +43,33 @@ export function Mixed({ text }: { text: string }) {
   );
 }
 
+const PAUSE = 2;
+const RESUME = 3;
 /** Round play button. Shows "audio soon" when there is no recording. */
 export function Play({ text, small, label, quiet }: { text: string; small?: boolean; label?: boolean; quiet?: boolean }) {
   const { t } = useI18n();
   const [src, setSrc] = useState<AudioSource | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [st, setSt] = useState<'off' | 'on' | 'held'>('off');
+  const now = useRef(st);
+  now.current = st;
+  const run = useRef(0);
   useEffect(() => {
     sourceFor(text).then(setSrc);
   }, [text]);
   // in a live lesson the other side hears it too
-  const fire = useSyncedEvent<number>(`play:${text}`, async () => {
-    setBusy(true);
+  const fire = useSyncedEvent<number>(`play:${text}`, async (cmd) => {
+    if (cmd === PAUSE) {
+      if (now.current !== 'on') return;
+      pauseAudio();
+      return setSt('held');
+    }
+    setSt('on');
+    if (cmd === RESUME && now.current === 'held') return resumeAudio();
+    const r = ++run.current;
     await play(text);
-    setBusy(false);
+    if (r === run.current) setSt('off');
   });
+  const pause = !!label && st === 'on'; // «Listen» turns into «Pause» and back
   if (src === 'none' && quiet) return <span />; // no recording: nothing instead of a crossed-out speaker
   if (src === 'none')
     return (
@@ -67,15 +80,15 @@ export function Play({ text, small, label, quiet }: { text: string; small?: bool
     );
   return (
     <button
-      className={`play ${small ? 'small' : ''} ${busy ? 'busy' : ''}`}
-      aria-label={t('listen')}
+      className={`play ${small ? 'small' : ''} ${st === 'on' ? 'busy' : ''}`}
+      aria-label={t(pause ? 'pause' : 'listen')}
       onClick={(e) => {
         e.stopPropagation();
-        fire(1);
+        fire(pause ? PAUSE : st === 'held' ? RESUME : 1);
       }}
     >
-      <Icon name="play" />
-      {label && <span className="play-label">{t('listen')}</span>}
+      <Icon name={pause ? 'pause' : 'play'} />
+      {label && <span className="play-label">{t(pause ? 'pause' : 'listen')}</span>}
     </button>
   );
 }
@@ -115,6 +128,7 @@ export function Icon({ name }: { name: string }) {
     circle: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z',
     checkcircle: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z',
     play: 'M8 5v14l11-7z',
+    pause: 'M6 19h4V5H6v14zm8-14v14h4V5h-4z',
     sound: 'M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z',
     mute: 'M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z',
     home: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',

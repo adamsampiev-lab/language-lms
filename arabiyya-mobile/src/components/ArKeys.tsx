@@ -1,6 +1,7 @@
 // Arabic letter keys for typing on any device (Words, «Формы слова», the homework window).
 const ROWS = ['ض ص ث ق ف غ ع ه خ ح ج د', 'ش س ي ب ل ا ت ن م ك ط', 'ء ئ ؤ ر ى ة و ز ظ ذ أ إ آ'].map((r) => r.split(' '));
 const MARKS = ['َ', 'ِ', 'ُ', 'ْ', 'ّ', 'ً', 'ٍ', 'ٌ'];
+const BELOW = ['ِ', 'ٍ'];
 
 /** marks = a row of vowel signs; text = also a new line, a comma and a full stop. */
 export function ArKeys({ onKey, onBack, marks, text }: { onKey: (k: string) => void; onBack: () => void; marks?: boolean; text?: boolean }) {
@@ -17,7 +18,7 @@ export function ArKeys({ onKey, onBack, marks, text }: { onKey: (k: string) => v
           {row.map((k) => key(k))}
         </div>
       ))}
-      {marks && <div className="akrow">{MARKS.map((k) => key(k, 'mark', 'ـ' + k))}</div>}
+      {marks && <div className="akrow">{MARKS.map((k) => key(k, BELOW.includes(k) ? 'sign low' : 'sign', 'ـ' + k))}</div>}
       <div className="akrow">
         {text && key('\n', '', '↵')}
         {text && key('،')}

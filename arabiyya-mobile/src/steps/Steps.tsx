@@ -12,7 +12,7 @@ import { backend, DEFAULT_CARD, hasContacts, tutorCard, useAccount, type Submiss
 import { useA } from '../acc-strings';
 import { ShareMenu } from '../components/ShareMenu';
 import { AssignBox } from '../components/Assign';
-import { play, sourceFor, stopAudio, type AudioSource } from '../audio';
+import { pauseAudio, play, playLine, resumeAudio, sourceFor, stopAudio, type AudioSource } from '../audio';
 import { stripMarks } from '../script';
 import { go, useRoute } from '../router';
 import { Files } from '../components/Files';
@@ -20,7 +20,7 @@ import { Abc } from './Abc';
 import { VideoStep } from '../components/VideoBlock';
 import { useLessonVideos, useVideo, useWatched, WATCHED_OK } from '../video';
 import { WordModes } from '../pages/Words';
-import { say, useSynced, useSyncedEvent } from '../livesync';
+import { say, useSharedWindow, useSynced, useSyncedEvent } from '../livesync';
 
 type P<T extends Step['t']> = { step: Extract<Step, { t: T }>; unit: string };
 
@@ -110,30 +110,50 @@ function Dialogue({ step, unit, hk }: P<'dialogue'> & { hk?: string }) {
   }, [step]);
   const { translation } = useSettings();
   const [playing, setPlaying] = useState(-1);
+  const [mode, setMode] = useState<'off' | 'on' | 'held'>('off');
+  const now = useRef(mode);
+  now.current = mode;
+  const myRun = useRef(0);
   const speakers = useMemo(() => [...new Set(step.lines.map((l) => l.s))], [step.lines]);
   const stop = useRef(false);
   useEffect(() => () => {
     stop.current = true;
     stopAudio();
   }, []);
-  // in a live lesson «Listen» and a tapped line run on the other screens too
-  const fireAll = useSyncedEvent<number>(`dlg:${hk ?? ''}:all`, () => playAll());
+  // in a live lesson «Listen», «Pause» and a tapped line run on the other screens too
+  const fireAll = useSyncedEvent<{ pause?: boolean; i: number }>(`dlg:${hk ?? ''}:all`, ({ pause, i }) => {
+    if (pause) {
+      if (now.current !== 'on') return;
+      pauseAudio();
+      setMode('held');
+    } else if (now.current === 'held') {
+      setMode('on');
+      resumeAudio();
+    } else playAll(i);
+  });
   const fireLine = useSyncedEvent<number>(`dlg:${hk ?? ''}:line`, (i) => {
     ++dlgRun;
     setPlaying(-1);
+    setMode('off');
     play(step.lines[i].ar, 1, step.lines[i].s);
   });
-  async function playAll() {
+  async function playAll(from: number) {
     stop.current = false;
-    const run = ++dlgRun;
-    let i = 0;
-    for (; i < step.lines.length && !stop.current && run === dlgRun; i++) {
+    const run = (myRun.current = ++dlgRun);
+    setMode('on');
+    let whole = from === 0;
+    for (let i = from; i < step.lines.length; i++) {
       setPlaying(i);
-      await play(step.lines[i].ar, 1, step.lines[i].s);
+      const heardIt = await playLine(step.lines[i].ar, step.lines[i].s);
+      if (heardIt && !stop.current && run === dlgRun) continue;
+      whole = false;
+      break;
     }
-    if (!stop.current) setPlaying(-1);
+    if (stop.current || myRun.current !== run) return;
+    setPlaying(-1);
+    setMode('off');
     // played to the end: counts for the homework "listen 3 times"
-    if (hk && i === step.lines.length && !stop.current && run === dlgRun) countListen(hk);
+    if (hk && whole) countListen(hk);
   }
   const heard = useProgress().listen?.[hk ?? ''] ?? 0;
   const solve = useContext(SolveCtx);
@@ -147,8 +167,8 @@ function Dialogue({ step, unit, hk }: P<'dialogue'> & { hk?: string }) {
         {src === 'none' ? (
           <span className="badge">{t('audioSoon')}</span>
         ) : (
-          <button className="btn ghost" onClick={() => fireAll(1)}>
-            <Icon name="play" /> {t('listen')}
+          <button className="btn ghost" onClick={() => fireAll({ pause: mode === 'on', i: Math.max(0, playing) })}>
+            <Icon name={mode === 'on' ? 'pause' : 'play'} /> {t(mode === 'on' ? 'pause' : 'listen')}
             {hk && heard > 0 && <span className="heard">×{heard}</span>}
           </button>
         )}
@@ -747,7 +767,8 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
   const needed = useHwRequired();
   const staff = !!user && user.role !== 'student';
   const [card, setCard] = useState<TutorCard | null>(DEFAULT_CARD);
-  const [writing, setWriting] = useState<number | null>(null);
+  // the answer window opens and closes on both screens of a live lesson
+  const [writing, setWriting, both] = useSharedWindow<number>('hw:write');
   // «Мои задания» leads to one task (?t=2): show it in the middle and mark it
   const asked = useRoute().query.get('t');
   useEffect(() => {
@@ -929,10 +950,13 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
       {writing !== null && (
         <WriteSheet
           title={tx(step.items[writing])}
-          value={text(writing)}
-          onChange={(v) => setText(`${where}#${writing}`, v)}
+          key={writing}
+          // one text for both: the student's. It is kept on the student's side only
+          value={both === 'tutor' ? '' : text(writing)}
+          onChange={(v) => both !== 'tutor' && setText(`${where}#${writing}`, v)}
           onClose={() => setWriting(null)}
-          check={staff ? undefined : (v) => missing(writing, v)}
+          check={staff && !both ? undefined : (v) => missing(writing, v)}
+          share={both ? { key: `hw:text:${writing}`, owner: both === 'student' } : undefined}
         />
       )}
       <div className="hw-send">

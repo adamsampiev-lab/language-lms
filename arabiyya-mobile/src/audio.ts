@@ -44,6 +44,8 @@ const fileUrl = (key: string) => `audio/${key}.mp3?v=${manifest?.get(key) ?? BUI
 // that per element. So a tap on "Join" unlocks this one, and the tutor's taps can play it later.
 const el = new Audio();
 let current: HTMLAudioElement | null = null;
+let held = false; // paused by the user, goes on from the same place
+let release: ((cut: boolean) => void) | null = null; // ends the wait of the recording that plays now
 let muted = false;
 let blocked: (() => void) | null = null; // the phone refused to play; call = play it now
 const bsubs = new Set<() => void>();
@@ -65,7 +67,7 @@ export function unlockSound(again = false) {
   const retry = blocked;
   setBlocked(null);
   if (again && retry) return retry();
-  if (current && !current.paused) return;
+  if (current && (!current.paused || held)) return;
   el.src = SILENCE;
   el.play().catch(() => {});
 }
@@ -75,29 +77,54 @@ export function setMuted(m: boolean) {
   muted = m;
   if (current) current.muted = m;
 }
-/** Plays the text; resolves when playback ends. */
+/** Plays the text; resolves when playback ends (or when something else is played instead). */
 export async function play(ar: string, rate = 1, who?: string): Promise<AudioSource> {
+  return (await start(ar, rate, who)).src;
+}
+/** The same for a line of a dialogue: false = it was cut off by another sound. */
+export const playLine = async (ar: string, who?: string) => !(await start(ar, 1, who)).cut;
+async function start(ar: string, rate: number, who?: string): Promise<{ src: AudioSource; cut: boolean }> {
   const src = await sourceFor(ar, who);
-  current?.pause();
+  let cut = false;
+  stopAudio();
   if (src === 'file') {
     current = el;
     el.src = fileUrl(fileKey(ar, who)!);
     el.playbackRate = rate;
     el.muted = muted;
-    await new Promise<void>((res) => {
-      el.onended = () => res();
-      el.onerror = () => res();
-      el.play().then(
-        () => setBlocked(null),
-        (e: Error) => {
-          if (e?.name === 'NotAllowedError') setBlocked(() => play(ar, rate, who));
-          res();
-        },
-      );
+    cut = await new Promise<boolean>((res) => {
+      release = res;
+      el.onended = () => res(false);
+      el.onerror = () => res(false);
+      const go = () =>
+        el.play().then(
+          () => setBlocked(null),
+          (e: Error) => {
+            // refused until a tap: it waits, and goes on after «Turn the sound on»
+            if (e?.name === 'NotAllowedError') setBlocked(go);
+            // paused while still loading: resumeAudio() plays it
+            else if (e?.name !== 'AbortError') res(false);
+          },
+        );
+      go();
     });
   }
-  return src;
+  return { src, cut };
 }
 export function stopAudio() {
+  held = false;
+  setBlocked(null);
   current?.pause();
+  release?.(true);
+  release = null;
+}
+export function pauseAudio() {
+  held = true;
+  current?.pause();
+}
+export function resumeAudio() {
+  held = false;
+  current?.play().catch((e: Error) => {
+    if (e?.name === 'NotAllowedError') setBlocked(resumeAudio);
+  });
 }
