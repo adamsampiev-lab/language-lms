@@ -792,11 +792,11 @@ body::before { content: ''; position: fixed; inset: -10%; z-index: -1; pointer-e
 .auth-card { display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin-top: 16px; }
 .auth-form { display: flex; flex-direction: column; gap: 14px; }
 .fld { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
-.fld input, .search, .code-input {
+.fld input, .paste-row input, .search, .code-input {
   font: inherit; font-size: 16px; color: var(--ink); background: var(--surface2); border: 1px solid var(--line);
   border-radius: 12px; padding: 12px 14px; outline: none; width: 100%;
 }
-.fld input:focus, .search:focus, .code-input:focus { border-color: var(--accent); }
+.fld input:focus, .paste-row input:focus, .search:focus, .code-input:focus { border-color: var(--accent); }
 .chk { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.4; }
 .chk input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin-top: 1px; }
 .chk a { color: var(--accent-ink); }
@@ -1592,3 +1592,6 @@ a.btn { text-decoration: none; }
 .abc-read .qa-q .abc-q { flex: 1; }
 .abc-ans { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; }
 @media (min-width: 900px) { .abc-table { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+
+.new-link { justify-self: start; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; }
+.call-link { display: grid; gap: 8px; }

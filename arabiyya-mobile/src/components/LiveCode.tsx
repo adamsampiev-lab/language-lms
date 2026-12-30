@@ -8,12 +8,14 @@ import { useA } from '../acc-strings';
 import { go } from '../router';
 import { Icon } from './ui';
 import { Panel } from './shell';
-import { PLATFORMS, detect, jitsiRoom, Logo } from './platforms';
+import { PLATFORMS, detect, jitsiRoom, linkMaker, Logo, newLink } from './platforms';
 import { TUTOR } from '../config';
 import { useSettings } from '../store';
 import { Stepper } from './Stepper';
 
 const openUrl = (u: string) => window.open(u, '_blank', 'noopener');
+
+const isUrl = (s: string) => /^https?:\/\/\S+$/i.test(s.trim());
 
 const NONE: LiveDoc = { code: '', tutorUid: '', tutorName: '', route: '', meetingUrl: '', active: false };
 
@@ -21,7 +23,6 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
   const a = useA();
   const { user } = useAccount();
   const live = useLive();
-  const [meet, setMeet] = useState('');
   const [err, setErr] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -59,17 +60,7 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
             <Icon name="copy" /> {copied ? a('copied') : a('copyIt')}
           </button>
         </div>
-        <label className="fld">
-          <span>{a('meetingLink')}</span>
-          <input
-            dir="ltr"
-            inputMode="url"
-            value={meet || live.hosting.meetingUrl}
-            onChange={(e) => setMeet(e.target.value)}
-            onBlur={() => meet && setLiveMeeting(meet.trim())}
-            placeholder="https://"
-          />
-        </label>
+        <CallLink url={live.hosting.meetingUrl} />
         <button className="btn ghost danger block" onClick={() => endLive()}>
           {a('endLesson')}
         </button>
@@ -122,6 +113,67 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
   );
 }
 
+/** The call link while the lesson runs. A new one reaches the students at once: free calls are limited
+ *  in time, and the lesson goes on in a new meeting (owner 2026-12-30). */
+function CallLink({ url }: { url: string }) {
+  const a = useA();
+  const { lang } = useSettings();
+  const [text, setText] = useState(url);
+  const [state, setState] = useState<'' | 'wait' | 'ok'>('');
+  const p = linkMaker(url);
+  const put = (v: string) => {
+    const u = v.trim();
+    setText(u);
+    if (!isUrl(u) || u === url) return;
+    setLiveMeeting(u);
+    setState('ok');
+  };
+  return (
+    <div className="fld call-link">
+      <span>{a('meetingLink')}</span>
+      <div className="paste-row">
+        <input
+          dir="ltr"
+          inputMode="url"
+          aria-label={a('meetingLink')}
+          value={text}
+          onChange={(e) => (isUrl(e.target.value) && state === 'wait' ? put(e.target.value) : setText(e.target.value))}
+          onBlur={() => put(text)}
+          onKeyDown={(e) => e.key === 'Enter' && put(text)}
+          placeholder="https://"
+        />
+        <PasteBtn onText={put} />
+      </div>
+      <button
+        className="btn small ghost new-link"
+        onClick={() => {
+          const u = newLink(p);
+          if (u) return put(u);
+          setText('');
+          setState('wait');
+        }}
+      >
+        <Logo p={p} size={24} /> {a('newLink')}: {p.name[lang]}
+      </button>
+      {state === 'wait' && <small className="muted">{a('wiz2hint')}</small>}
+      {state === 'ok' && (
+        <p className="form-ok" role="status">
+          ✓ {a('linkSent')}
+        </p>
+      )}
+    </div>
+  );
+}
+function PasteBtn({ onText }: { onText: (v: string) => void }) {
+  const a = useA();
+  if (!('clipboard' in navigator && 'readText' in navigator.clipboard)) return null;
+  return (
+    <button className="btn small ghost" onClick={async () => { const v = (await navigator.clipboard.readText().catch(() => '')).trim(); if (v) onText(v); }}>
+      <Icon name="copy" /> {a('paste')}
+    </button>
+  );
+}
+
 // ---- tutor: start a lesson. With a saved standing room: one button. First time: 3 short steps
 // (platform -> paste the link, kept as "my room" -> start).
 function TutorStart({ onNeedSignIn, onErr }: { onNeedSignIn: () => void; onErr: (e: string) => void }) {
@@ -153,7 +205,10 @@ function TutorStart({ onNeedSignIn, onErr }: { onNeedSignIn: () => void; onErr: 
   // back to the choice of the platform; the link stays until another platform is picked
   const toPlat = () => (setLink(url), setPlat(detect(url)?.id ?? plat), setStep(0));
   const toLink = () => (setLink(url), setPlat(detect(url)?.id ?? plat), setStep(1));
-  const okLink = /^https?:\/\/\S+$/i.test(link.trim());
+  const okLink = isUrl(link);
+  // the old link is dropped, the platform's «new meeting» page opens, the tutor pastes the new link
+  const maker = linkMaker(url, plat);
+  const fresh = () => (setPlat(maker.id), setLink(newLink(maker)), setStep(1));
   const start = async (u: string, save: boolean) => {
     if (!user) return onNeedSignIn();
     if (user.role === 'student') return onErr(a('tutorsOnly'));
@@ -221,12 +276,11 @@ function TutorStart({ onNeedSignIn, onErr }: { onNeedSignIn: () => void; onErr: 
           <small className="muted">{plat === 'telegram' ? a('wiz2tg') : a('wiz2hint')}</small>
           <div className="paste-row">
             <input dir="ltr" inputMode="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://" />
-            {'clipboard' in navigator && 'readText' in navigator.clipboard && (
-              <button className="btn small ghost" onClick={async () => setLink((await navigator.clipboard.readText().catch(() => '')).trim() || link)}>
-                <Icon name="copy" /> {a('paste')}
-              </button>
-            )}
+            <PasteBtn onText={setLink} />
           </div>
+          <button className="btn small ghost new-link" onClick={fresh}>
+            <Logo p={maker} size={24} /> {a('newLink')}: {maker.name[lang]}
+          </button>
           <label className="chk">
             <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} />
             <span>{a('keepRoom')}</span>
@@ -258,6 +312,9 @@ function TutorStart({ onNeedSignIn, onErr }: { onNeedSignIn: () => void; onErr: 
               </button>
               <button className="btn small ghost" onClick={toLink}>
                 {a('changeLink')}
+              </button>
+              <button className="btn small ghost new-link" onClick={fresh}>
+                {a('newLink')}
               </button>
             </div>
             </>

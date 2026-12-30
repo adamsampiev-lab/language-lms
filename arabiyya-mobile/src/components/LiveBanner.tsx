@@ -189,6 +189,12 @@ function Lead({ doc }: { doc: LiveDoc }) {
 function Follow({ doc }: { doc: LiveDoc }) {
   const a = useA();
   const blocked = useSoundBlocked();
+  // the tutor changed the link during the lesson: the button says so until it is pressed
+  const [known, setKnown] = useState(doc.meetingUrl);
+  const fresh = !!known && doc.meetingUrl !== known;
+  useEffect(() => {
+    if (!known) setKnown(doc.meetingUrl);
+  }, [known, doc.meetingUrl]);
   return (
     <div className="live-banner stu">
       <Who on title={`${a('following')} ${doc.tutorName}`} text={a(doc.groupId ? 'youFollow' : 'youAreIn')} />
@@ -201,8 +207,8 @@ function Follow({ doc }: { doc: LiveDoc }) {
         </button>
       )}
       {doc.meetingUrl && (
-        <button className={`btn small ${blocked ? '' : 'go'}`} onClick={() => openUrl(doc.meetingUrl)}>
-          <Icon name="video" /> {a('joinCall')}
+        <button className={`btn small ${blocked ? '' : 'go'}`} onClick={() => (setKnown(doc.meetingUrl), openUrl(doc.meetingUrl))}>
+          <Icon name="video" /> {a(fresh ? 'newCall' : 'joinCall')}
         </button>
       )}
       <button className="btn small" onClick={leaveLive}>
