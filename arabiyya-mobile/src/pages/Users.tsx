@@ -11,6 +11,7 @@ import { useI18n } from '../i18n';
 import { hwDone } from '../homework';
 import { RoleTag } from './Account';
 import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
+import { Icon } from '../components/ui';
 import { GroupsPanel, InviteBox } from '../components/Groups';
 import { PayBox } from '../components/Pay';
 import { AccessRule, useWhere } from '../components/AccessRule';
@@ -26,6 +27,7 @@ export function Users({ own }: { own?: boolean }) {
   const [list, setList] = useState<Profile[] | null>(null);
   const [f, setF] = useState<F>('all');
   const [q, setQ] = useState('');
+  const [open, setOpen] = useState<string[]>([]); // cards are folded until their name is pressed
   const admin = isBoss(user) && !own; // the list of everyone
   const appoints = user?.role === 'admin' && !own; // roles: only the admin
   const staff = user && user.role !== 'student';
@@ -77,18 +79,18 @@ export function Users({ own }: { own?: boolean }) {
         <div className="user-list">
           {shown.map((u) => {
             const acc = accessInfo(u);
+            const on = open.includes(u.uid);
             return (
-              <Panel key={u.uid} className="user-card">
-                <div className="profile-head">
-                  <span className="avatar">{(u.name || u.email).slice(0, 1).toUpperCase()}</span>
-                  <div className="profile-t">
-                    <strong>{u.name}</strong>
-                    <span className="muted small" dir="ltr">
-                      {u.email}
-                    </span>
-                  </div>
-                  <RoleTag p={u} />
-                </div>
+              <Panel key={u.uid} className={`user-card fold ${on ? 'on' : ''}`}>
+                <button className="user-head" aria-expanded={on} onClick={() => setOpen(on ? open.filter((x) => x !== u.uid) : [...open, u.uid])}>
+                  {(admin || on) && <span className="avatar">{(u.name || u.email).slice(0, 1).toUpperCase()}</span>}
+                  <strong>{u.name || u.email}</strong>
+                  {(admin || on) && <RoleTag p={u} />}
+                  <Icon name="arrow" />
+                </button>
+                {on && (
+                <>
+                <span className="muted small user-mail" dir="ltr">{u.email}</span>
                 <div className="user-meta muted small">
                   {a('joined')} {fmtDate(u.createdAt, lang)}
                   {u.role === 'student' && (
@@ -143,6 +145,8 @@ export function Users({ own }: { own?: boolean }) {
                     </button>
                   )}
                 </div>
+                </>
+                )}
               </Panel>
             );
           })}

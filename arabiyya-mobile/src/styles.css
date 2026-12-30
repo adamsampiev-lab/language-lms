@@ -831,6 +831,16 @@ body::before { content: ''; position: fixed; inset: -10%; z-index: -1; pointer-e
 .user-list { display: flex; flex-direction: column; gap: 12px; }
 .user-card { display: flex; flex-direction: column; gap: 10px; }
 .user-card .btn-row { margin-top: 0; }
+.user-card.fold { padding-block: 6px; }
+.user-card.fold.on { padding-bottom: 16px; }
+.user-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.user-head strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.user-head > .icon { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform .15s; }
+[dir="rtl"] .user-head > .icon { transform: scaleX(-1); }
+.user-head[aria-expanded="true"] > .icon { transform: rotate(90deg); }
+.user-card:not(.on) .user-head .avatar { width: 40px; height: 40px; border-radius: 12px; font-size: 17px; }
+.user-mail { overflow-wrap: anywhere; }
+[dir=rtl] .user-mail { text-align: right; }
 .code-card { margin-top: 16px; }
 .big-code { font-family: var(--display); font-weight: 800; font-size: 44px; letter-spacing: .18em; color: var(--gold-2); text-align: center; padding: 8px 0; }
 .code-form { display: flex; gap: 10px; }
