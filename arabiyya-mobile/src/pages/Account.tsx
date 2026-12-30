@@ -8,6 +8,7 @@ import { accessInfo, backend, cleanCard, errKey, hasContacts, isBoss, normCode, 
 import { useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go } from '../router';
+import { useProgress } from '../store';
 import { Icon } from '../components/ui';
 import { Crumbs, Eyebrow, Panel, PillToggle, Shell, WorkCount } from '../components/shell';
 import { CodeField, tryCode } from '../components/CodeField';
@@ -267,7 +268,7 @@ function Onboard({ p }: { p: Profile }) {
     sessionStorage.removeItem(ONBOARD);
     const back = sessionStorage.getItem('afterAuth');
     sessionStorage.removeItem('afterAuth');
-    go(back || '/lesson/b1u01/1');
+    go(back || '/'); // the levels and lessons (owner 2026-12-30)
   };
   const names = R_STEPS.map((k) => a(k));
   if (stage === 3)
@@ -279,7 +280,7 @@ function Onboard({ p }: { p: Profile }) {
           ✓ {a('accCreated')} {p.tutorUid && tName && `${a('yourTutor')} ${tName}`}
         </p>
         <button className="btn block glow big-start" onClick={finish}>
-          {a('firstLesson')}
+          {a('startLearn')}
         </button>
         <button className="btn text small" onClick={() => (sessionStorage.removeItem(ONBOARD), redraw((x) => x + 1), go('/account', true))}>
           {a('account')}
@@ -441,6 +442,8 @@ function ProfileView({ p }: { p: Profile }) {
   const acc = accessInfo(p);
   const accText = useAccessText();
   const staff = p.role !== 'student';
+  const prog = useProgress();
+  const started = Object.keys(prog.done).length > 0;
   const tiles: [string, Parameters<typeof a>[0], string, boolean?][] = staff
     ? [
         ['mail', 'inbox', '/inbox', true],
@@ -480,6 +483,11 @@ function ProfileView({ p }: { p: Profile }) {
         {!staff && <TutorCodeEntry />}
         {staff && <NewTutor p={p} />}
       </Panel>
+      {!staff && (
+        <button className="btn block glow big-start start-learn" onClick={() => go('/')}>
+          {a(started ? 'contLearn' : 'startLearn')}
+        </button>
+      )}
       {staff && <MyContacts p={p} />}
       <div className="acc-links reveal">
         {tiles.map(([icon, name, to, count]) => (

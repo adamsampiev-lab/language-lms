@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { scoped } from '../store';
 import { useAccount } from '../backend';
-import { noteState } from '../backend';
+import { isGuest, noteState } from '../backend';
 import { closeBoard, drafts, sendBoard, setBoardSink, type Bg, type BoardOp, type Paper, type Sheet, type Stroke } from './BoardHost';
 import { Icon } from './ui';
 
@@ -115,22 +115,28 @@ export function Board({ scope, title, given, shared }: { scope: string; title: s
     setTyping(null);
   };
 
+  const me = (user?.uid ?? '').slice(0, 8);
+  const guest = shared && isGuest(); // a student in a group: the sheet belongs to everyone
+  const gone = useRef(new Set<string>()); // taken off: a late copy does not bring them back
+  // the drawing as it is this very moment: several actions may come before the next render
+  const now = useRef(strokes);
+  const change = (f: (a: Stroke[]) => Stroke[]) => setStrokes((now.current = f(now.current)));
   const add = (s0: Stroke) => {
-    const s = { ...s0, id: newId() };
-    setStrokes((a) => [...a, s]);
+    const s = { ...s0, id: newId(), ...(shared && me ? { u: me } : {}) };
+    change((a) => [...a, s]);
     setRedo([]);
     setDirty(true);
     sendBoard({ op: 'add', s });
   };
   const put = (x: Sheet) => {
-    setStrokes(x.strokes);
+    change(() => x.strokes);
     setBg(x.bg);
     setPaper(x.paper);
   };
   /** The other person did something on the shared board. */
   const apply = (o: BoardOp) => {
-    if (o.op === 'add') setStrokes((a) => (a.some((x) => x.id === o.s.id) ? a : [...a, o.s]));
-    else if (o.op === 'del') setStrokes((a) => a.filter((x) => x.id !== o.id));
+    if (o.op === 'add') change((a) => (gone.current.has(o.s.id ?? '') || a.some((x) => x.id === o.s.id) ? a : [...a, o.s]));
+    else if (o.op === 'del') gone.current.add(o.id), change((a) => a.filter((x) => x.id !== o.id));
     else if (o.op === 'look') return setBg(o.bg), setPaper(o.paper);
     else if (o.op === 'set') put(o.sheet);
     else if (o.op === 'save') return void save();
@@ -200,6 +206,7 @@ export function Board({ scope, title, given, shared }: { scope: string; title: s
     const g = inkC.current!.getContext('2d')!;
     g.clearRect(0, 0, dims.w, dims.h);
     strokes.forEach((s) => drawStroke(g, s, k, bg));
+    if (cur.current) drawStroke(g, cur.current, k, bg); // the other person drew while I am drawing
   }, [dims, strokes, bg, paper, k]);
 
   const flash = (m: string) => {
@@ -267,7 +274,7 @@ export function Board({ scope, title, given, shared }: { scope: string; title: s
     layer.width = w;
     layer.height = h;
     const lg = layer.getContext('2d')!;
-    strokes.forEach((s) => drawStroke(lg, s, kk, bg));
+    now.current.forEach((s) => drawStroke(lg, s, kk, bg));
     g.drawImage(layer, 0, 0);
     return c;
   };
@@ -277,7 +284,7 @@ export function Board({ scope, title, given, shared }: { scope: string; title: s
     const who = user && user.role !== 'student' ? 'tutor' : 'student';
     const rec: SavedBoard = {
       id: savedId ?? Math.random().toString(36).slice(2, 10),
-      scope, title, at: Date.now(), who, bg, paper, strokes,
+      scope, title, at: Date.now(), who, bg, paper, strokes: now.current,
       thumb: image(320).toDataURL('image/jpeg', 0.7),
     };
     try {
@@ -310,26 +317,36 @@ export function Board({ scope, title, given, shared }: { scope: string; title: s
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
 
+  // on a common board everyone takes back only what they drew
+  const lastMine = [...strokes].reverse().find((s) => !shared || !s.u || s.u === me);
   const undo = () => {
-    if (!strokes.length) return;
-    const s = strokes[strokes.length - 1];
+    const s = lastMine;
+    if (!s) return;
     setRedo((r) => [...r, s]);
-    setStrokes((a) => a.slice(0, -1));
+    gone.current.add(s.id ?? '');
+    change((a) => a.filter((x) => x !== s));
     sendBoard({ op: 'del', id: s.id ?? '' });
     setDirty(true);
   };
   const redoOne = () => {
     if (!redo.length) return;
-    setStrokes((a) => [...a, redo[redo.length - 1]]);
-    sendBoard({ op: 'add', s: redo[redo.length - 1] });
+    const s = { ...redo[redo.length - 1], id: newId() };
+    change((a) => [...a, s]);
+    sendBoard({ op: 'add', s });
     setRedo((r) => r.slice(0, -1));
     setDirty(true);
   };
   const clear = () => {
     if (!strokes.length) return;
     setRedo([]);
-    setStrokes([]);
     setDirty(true);
+    if (guest) {
+      // a student clears only own strokes, not the tutor's or the others'
+      const own = strokes.filter((s) => s.u === me);
+      own.forEach((s) => (gone.current.add(s.id ?? ''), sendBoard({ op: 'del', id: s.id ?? '' })));
+      return change((a) => a.filter((s) => !own.includes(s)));
+    }
+    change(() => []);
     sendBoard({ op: 'set', sheet: { strokes: [], bg, paper } });
   };
   const look = (b: Bg, p: Paper) => {
@@ -339,7 +356,7 @@ export function Board({ scope, title, given, shared }: { scope: string; title: s
   };
   const fresh = () => {
     sendBoard({ op: 'set', sheet: { strokes: [], bg, paper } });
-    setStrokes([]);
+    change(() => []);
     setRedo([]);
     setSavedId(null);
     setDirty(false);
@@ -366,7 +383,7 @@ export function Board({ scope, title, given, shared }: { scope: string; title: s
           <b>{t('board')}</b>
           <span>{title}</span>
         </div>
-        <button className="board-btn" onClick={undo} disabled={!strokes.length} title={t('undo')} aria-label={t('undo')}>
+        <button className="board-btn" onClick={undo} disabled={!lastMine} title={t('undo')} aria-label={t('undo')}>
           <Icon name="undo" />
         </button>
         <button className="board-btn" onClick={redoOne} disabled={!redo.length} title={t('redo')} aria-label={t('redo')}>
@@ -374,9 +391,11 @@ export function Board({ scope, title, given, shared }: { scope: string; title: s
             <Icon name="undo" />
           </span>
         </button>
+        {!guest && (
         <button className="board-btn" onClick={() => setPanel(panel === 'list' ? 'none' : 'list')} title={t('boardSavedList')} aria-label={t('boardSavedList')}>
           <Icon name="folder" />
         </button>
+        )}
         <button className="board-btn" onClick={share} title={t('boardShare')} aria-label={t('boardShare')}>
           <Icon name="share" />
         </button>

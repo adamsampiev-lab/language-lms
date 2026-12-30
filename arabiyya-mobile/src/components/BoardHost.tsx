@@ -1,12 +1,14 @@
 // Opens the whiteboard over any page; the board itself (Board.tsx) is loaded when first opened.
 // In a live lesson the board is one for both (owner 2026-12-28): it opens, is drawn on, saved and closed
-// on both screens. In a group the tutor's board is shown to everyone; a student's own one stays private.
+// on both screens. In a group too (owner 2026-12-30): everyone draws on one board. A student's action goes
+// to the tutor's app, which passes it on to the others; until it comes back, the student's app sends it
+// again (two students acting at once overwrite each other's message).
 import { lazy, Suspense, useEffect, useSyncExternalStore } from 'react';
-import { inLive, noteState, onAct, sendAct, sharesView } from '../backend';
+import { inLive, isGuest, leadsGroup, noteState, onAct, sendAct, sharedState } from '../backend';
 
 const Board = lazy(() => import('./Board').then((m) => ({ default: m.Board })));
 
-export type Stroke = { c: string; w: number; e?: 1; p: number[]; tx?: string; id?: string }; // tx: typed text at p[0], p[1]
+export type Stroke = { c: string; w: number; e?: 1; p: number[]; tx?: string; id?: string; u?: string }; // tx: typed text at p[0], p[1]; u: who drew it
 export type Bg = 'light' | 'dark';
 export type Paper = 'plain' | 'lines' | 'grid';
 export interface Sheet {
@@ -48,7 +50,30 @@ export function setBoardSink(f: typeof sink) {
   sink = f;
   if (f) queue.splice(0).forEach(f);
 }
-export const sendBoard = (o: BoardOp) => req?.shared && sendAct('*board', o);
+type Sent = BoardOp & { n?: string; back?: 1 }; // n = the name of a group student's action; back = what is really on the board
+let waiting: Sent[] = []; // my actions the tutor's app has not passed on yet
+let again = 0;
+let tries = 0;
+const got = new Set<string>();
+function resend() {
+  clearTimeout(again);
+  if (!waiting.length || !isGuest()) return void (waiting = []);
+  again = window.setTimeout(() => {
+    if (++tries > 8) return void (waiting = []);
+    waiting.forEach((o) => sendAct('*board', o));
+    resend();
+  }, 2500);
+}
+export function sendBoard(o: BoardOp) {
+  if (!req?.shared) return;
+  if (!isGuest()) return sendAct('*board', o);
+  const x: Sent = { ...o, n: Math.random().toString(36).slice(2, 10) };
+  got.add(x.n!);
+  waiting.push(x);
+  tries = 0;
+  sendAct('*board', x);
+  resend();
+}
 
 // The phone's Back button closes the board (an extra history entry while it is open), and so does
 // going to another address.
@@ -62,7 +87,7 @@ function open(r: Req) {
   show(r);
 }
 export function openBoard(scope: string, title: string) {
-  open({ scope, title, shared: sharesView() });
+  open({ scope, title, shared: inLive() });
 }
 function shut(drop: boolean) {
   if (drop && req) drafts.delete(req.scope);
@@ -84,7 +109,20 @@ if (typeof window !== 'undefined') {
 onAct(
   '*board',
   (v) => {
-    const o = v as BoardOp;
+    const o = v as Sent;
+    if (o.n) {
+      waiting = waiting.filter((x) => x.n !== o.n);
+      const known = got.has(o.n);
+      got.add(o.n);
+      // a student in a group: the others get it from here (a repeated one only goes round again)
+      if (leadsGroup()) {
+        // the board is open already (the student came back to it): what is on it stays
+        const cur = o.op === 'open' && req?.shared ? (sharedState('*board') as BoardOp | undefined) : undefined;
+        sendAct('*board', cur ? { ...cur, n: o.n, back: 1 } : o);
+        if (cur) return;
+      }
+      if (known && !o.back) return;
+    }
     if (o.op === 'open') {
       if (req?.scope === o.scope && req.shared) return void (sink ?? ((x) => queue.push(x)))({ op: 'set', sheet: o.sheet });
       return open({ scope: o.scope, title: o.title, sheet: o.sheet, shared: true });
@@ -106,7 +144,8 @@ export function openHereBoard(freeTitle: string) {
 }
 /** drop = without saving; remote = the other person closed it. */
 export function closeBoard(drop = false, remote = false) {
-  if (!remote) sendBoard({ op: 'close', drop });
+  // «don't save» of a student in a group drops only the own copy
+  if (!remote) sendBoard({ op: 'close', drop: drop && !isGuest() });
   shut(drop);
   if (pushed && history.state?.yusrBoard) {
     pushed = false;

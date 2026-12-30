@@ -500,6 +500,9 @@ export const inLive = () => !!(live.hosting || live.following);
 const isGroup = () => !!(live.hosting ?? live.following)?.groupId;
 /** Does what this person does show on the other screen? (a student in a group: only answers, to the tutor) */
 export const sharesView = () => !!live.hosting || (!!live.following && !live.following.groupId);
+/** A student of a group: draws on the common board, the tutor's app passes it on to the others. */
+export const isGuest = () => !!live.following?.groupId;
+export const leadsGroup = () => !!live.hosting?.groupId;
 export const sharedState = (k: string) => (inLive() ? states.get(k) : undefined);
 export const hasShared = (k: string) => inLive() && states.has(k);
 /** Remembers a state that was sent as separate events (the board), for someone who comes back. */
@@ -590,7 +593,7 @@ function take(d: LiveDoc, a: LiveActs | undefined) {
       }
       continue;
     }
-    if (weak && x.k.startsWith('*') && x.k !== '*say') continue;
+    if (weak && x.k.startsWith('*') && x.k !== '*say' && x.k !== '*board') continue;
     if (x.s) states.set(x.k, v);
     dispatch(x.k, v, away);
   }
