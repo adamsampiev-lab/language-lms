@@ -125,6 +125,8 @@ const A = {
   newGroup: { ar: 'مجموعة جديدة', en: 'New group', ru: 'Создать группу' },
   groupName: { ar: 'اسم المجموعة', en: 'Group name', ru: 'Название группы' },
   members: { ar: 'الأعضاء', en: 'Members', ru: 'Участники' },
+  groupEx: { ar: 'مَثَلًا: الثُّلاثاءُ وَالْخَميسُ ١٩:٠٠', en: 'For example: Tue and Thu 19:00', ru: 'Например: вт и чт, 19:00' },
+  groupNeedName: { ar: 'اُكْتُبِ اسْمَ الْمَجْموعَةِ أَوَّلًا.', en: 'Type the group name first.', ru: 'Сначала напишите название группы.' },
   noGroups: { ar: 'لا توجد مجموعات بعد.', en: 'No groups yet.', ru: 'Групп пока нет.' },
   delGroup: { ar: 'حذف المجموعة', en: 'Delete group', ru: 'Удалить группу' },
   groupInvite: { ar: 'رابط المجموعة', en: 'Group link', ru: 'Ссылка группы' },

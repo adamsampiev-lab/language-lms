@@ -1301,9 +1301,13 @@ button.stp-b .stp-lab { top: 42px; text-decoration: underline; text-underline-of
 
 /* sent homework: student's the inbox and the tutor's inbox */
 .sub-card { padding: 14px 16px; }
-.sub-card .group-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
-.sub-card .group-head > .icon, .sub-card .group-head > svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
-.sub-card .group-head[aria-expanded=true] > svg { transform: rotate(90deg); }
+:is(.sub-card, .group-card) .group-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+:is(.sub-card, .group-card) .group-head > .icon, :is(.sub-card, .group-card) .group-head > svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
+:is(.sub-card, .group-card) .group-head[aria-expanded=true] > svg:last-child { transform: rotate(90deg); }
+.group-card .group-head { min-height: 44px; }
+.group-card .group-head b { min-width: 0; overflow-wrap: anywhere; }
+[dir="rtl"] .group-card .group-head:not([aria-expanded=true]) > :last-child { transform: scaleX(-1); }
+@media (max-width: 560px) { .group-new { flex-direction: column; } .group-new input { flex: none; } }
 .sub-t { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
 .sub-t b { font-size: 16px; line-height: 1.3; }
 .sub-t small { line-height: 1.4; }

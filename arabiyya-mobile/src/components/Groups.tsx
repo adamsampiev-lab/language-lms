@@ -1,6 +1,6 @@
 // Tutor's side of invitations and groups: the personal invitation link, and groups of own students
 // (each group has its own link that also puts the student into the group).
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { backend, type Group, type Profile } from '../backend';
 import { useA } from '../acc-strings';
 import { Icon } from './ui';
@@ -74,17 +74,31 @@ export function GroupsPanel({ students, onChanged }: { students: Profile[]; onCh
   const [name, setName] = useState('');
   const [openId, setOpenId] = useState('');
   const [sure, setSure] = useState('');
+  const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  const field = useRef<HTMLInputElement>(null);
   const reload = () =>
     backend()
       .then((b) => b.listGroups())
       .then(setGroups, () => setGroups([]));
   useEffect(() => void reload(), []);
   const add = async () => {
-    if (!name.trim()) return;
-    const id = await (await backend()).saveGroup({ name: name.trim() });
-    setName('');
-    setOpenId(id);
-    reload();
+    if (busy) return;
+    if (!name.trim()) {
+      setMsg('groupNeedName');
+      return field.current?.focus();
+    }
+    setBusy(true);
+    setMsg('');
+    try {
+      const id = await (await backend()).saveGroup({ name: name.trim() });
+      setName('');
+      setOpenId(id);
+      await reload();
+    } catch {
+      setMsg('errUnknown');
+    }
+    setBusy(false);
   };
   const toggle = async (uid: string, gid: string, inside: boolean) => {
     await (await backend()).setInGroup(uid, gid, inside);
@@ -95,13 +109,14 @@ export function GroupsPanel({ students, onChanged }: { students: Profile[]; onCh
       <Panel className="stack">
         <label className="fld">
           <span>{a('groupName')}</span>
-          <div className="paste-row">
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Арабский · вт/чт 19:00" onKeyDown={(e) => e.key === 'Enter' && add()} />
-            <button className="btn" onClick={add} disabled={!name.trim()}>
+          <div className="paste-row group-new">
+            <input ref={field} value={name} maxLength={80} onChange={(e) => (setName(e.target.value), setMsg(''))} placeholder={a('groupEx')} onKeyDown={(e) => e.key === 'Enter' && add()} />
+            <button className="btn" onClick={add} disabled={busy}>
               + {a('newGroup')}
             </button>
           </div>
         </label>
+        {msg && <p className="form-err">{a(msg)}</p>}
       </Panel>
       {groups === null ? (
         <div className="loading" />
