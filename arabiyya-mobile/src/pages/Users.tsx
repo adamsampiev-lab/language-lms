@@ -103,7 +103,7 @@ export function Users({ own }: { own?: boolean }) {
                     </>
                   )}
                 </div>
-                {u.tutorRequest && u.role === 'student' && <p className="form-ok">{a('tutorPending')}</p>}
+                {appoints && u.tutorRequest && u.role === 'student' && <p className="pend-box">{a('tutorAsked')}</p>}
                 {u.role === 'student' && u.tutorUid && (admin || u.tutorUid === user?.uid) && <HwSwitch u={u} onChanged={reload} />}
                 {u.role === 'student' && <PayBox u={u} onChanged={reload} />}
                 {u.role === 'student' && <OpenTo u={u} onChanged={reload} />}
@@ -123,13 +123,13 @@ export function Users({ own }: { own?: boolean }) {
                     <select className="tutor-pick" value={u.tutorUid ?? ''} onChange={(e) => {
                         const to = e.target.value || null; // read now: by the time the backend answers React has put the old choice back
                         void act((b) => b.setStudentTutor(u.uid, to));
-                      }} aria-label={a('myTutor')}>
+                      }} aria-label={a('itsTutor')}>
                       <option value="">{a('noTutorSet')}</option>
                       {(list ?? [])
                         .filter((x) => x.role !== 'student')
                         .map((x) => (
                           <option key={x.uid} value={x.uid}>
-                            {a('myTutor')}: {x.name}
+                            {a('itsTutor')}: {x.name}
                           </option>
                         ))}
                     </select>
