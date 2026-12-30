@@ -13,7 +13,7 @@ import { RoleTag } from './Account';
 import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
 import { Icon } from '../components/ui';
 import { GroupsPanel, InviteBox } from '../components/Groups';
-import { PayBox } from '../components/Pay';
+import { PayBox, useAccessText } from '../components/Pay';
 import { AccessRule, useWhere } from '../components/AccessRule';
 import { cancelLessonsWith } from '../classes';
 
@@ -27,6 +27,7 @@ export function Users({ own }: { own?: boolean }) {
   const [list, setList] = useState<Profile[] | null>(null);
   const [f, setF] = useState<F>('all');
   const [q, setQ] = useState('');
+  const accText = useAccessText();
   const [open, setOpen] = useState<string[]>([]); // cards are folded until their name is pressed
   const admin = isBoss(user) && !own; // the list of everyone
   const appoints = user?.role === 'admin' && !own; // roles: only the admin
@@ -97,7 +98,7 @@ export function Users({ own }: { own?: boolean }) {
                     <>
                       {' · '}
                       <span className={acc.has ? 'ok-text' : 'bad-text'}>
-                        {acc.has ? `${a(acc.trial ? 'trialUntil' : 'paidUntil')} ${fmtDate(acc.until, lang)}` : a('noAccess')}
+                        {acc.has ? accText(acc) : a('noAccess')}
                       </span>
                     </>
                   )}

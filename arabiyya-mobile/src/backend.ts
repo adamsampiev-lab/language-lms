@@ -25,6 +25,7 @@ export interface Profile {
   tutorRequest: boolean; // an old request for the tutor role (nobody can send new ones)
   createdAt: number; // ms
   accessUntil: number | null; // ms; paid access switched on by a tutor / the admin
+  free: number | null; // ms; access given free by the admin. Counts only while it equals accessUntil, so a confirmed payment ends it by itself
   paid: { at: number; note: string } | null; // an old "I've paid" notice (no longer sent)
   plan: Plan | null; // chosen on the Pricing page; choosing never opens access
   planAt: number | null;
@@ -208,6 +209,7 @@ export interface Impl {
   setOpenTo(uid: string, where: string): Promise<void>; // the student's tutor, the (co-)admin
   listUsers(all?: boolean): Promise<Profile[]>; // own students; the admin (and with all = true the co-admin): everyone
   setAccess(uid: string, until: number | null): Promise<void>;
+  setFree(uid: string, until: number): Promise<void>; // the admin: free access, never counted as a payment
   setTutor(uid: string, yes: boolean): Promise<void>;
   setHwRequired(uid: string, on: boolean): Promise<void>; // the student's tutor or the admin
   openLesson(uid: string, where: string, open: boolean): Promise<void>; // one lesson or unit out of turn
@@ -353,11 +355,13 @@ export const hasContacts = (c: TutorCard | null) => !!c && !!(c.telegram || c.wh
 export const isBoss = (p: Profile | null) => !!p && (p.role === 'admin' || p.co);
 
 export const DAY = 86400000;
-export function accessInfo(p: Profile | null) {
+/** Free access without an end date. */
+export const FOREVER = Date.UTC(2100, 0, 1);
+export function accessInfo(p: Profile | null): { has: boolean; trial: boolean; until: number; free?: boolean } {
   if (!p) return { has: false, trial: false, until: 0 };
   if (p.role !== 'student') return { has: true, trial: false, until: Infinity };
   const now = Date.now();
-  if (p.accessUntil && p.accessUntil > now) return { has: true, trial: false, until: p.accessUntil };
+  if (p.accessUntil && p.accessUntil > now) return { has: true, trial: false, until: p.accessUntil, free: p.free === p.accessUntil };
   const trialEnd = p.createdAt + PRICING.trialDays * DAY;
   if (trialEnd > now) return { has: true, trial: true, until: trialEnd };
   return { has: false, trial: false, until: Math.max(p.accessUntil ?? 0, trialEnd) };

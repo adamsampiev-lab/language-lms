@@ -2,10 +2,10 @@
 // the profile: role, access and plan, tiles to the person's pages, sign out.
 import { flushBeforeSignOut, markNewAccount } from '../sync';
 import { USES_FIREBASE } from '../firebase-config';
-import { PlanLine } from '../components/Pay';
+import { PlanLine, useAccessText } from '../components/Pay';
 import { useEffect, useState } from 'react';
 import { accessInfo, backend, cleanCard, errKey, hasContacts, isBoss, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
-import { fmtDate, useA } from '../acc-strings';
+import { useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go } from '../router';
 import { Icon } from '../components/ui';
@@ -438,8 +438,8 @@ export function RoleTag({ p }: { p: Profile }) {
 
 function ProfileView({ p }: { p: Profile }) {
   const a = useA();
-  const { lang } = useI18n();
   const acc = accessInfo(p);
+  const accText = useAccessText();
   const staff = p.role !== 'student';
   const tiles: [string, Parameters<typeof a>[0], string, boolean?][] = staff
     ? [
@@ -472,7 +472,7 @@ function ProfileView({ p }: { p: Profile }) {
         <div className="access-row">
           <Eyebrow>{a('access')}</Eyebrow>
           <span className={acc.has ? 'ok-text' : 'bad-text'}>
-            {staff ? a('fullAccess') : acc.has ? `${a(acc.trial ? 'trialUntil' : 'paidUntil')} ${fmtDate(acc.until, lang)}` : a('noAccess')}
+            {staff ? a('fullAccess') : acc.has ? accText(acc) : a('noAccess')}
           </span>
         </div>
         {!staff && <PlanLine p={p} />}

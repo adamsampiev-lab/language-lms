@@ -7,6 +7,7 @@ import { useI18n } from '../i18n';
 import { lessonPos, saveAppInfo, useAppInfo } from '../access';
 import { PRICING } from '../config';
 import { Panel } from './shell';
+import { useAccessText } from './Pay';
 
 const FREE = `${PRICING.freeUnit}/${PRICING.freeLessons}`;
 const pos = (w: string) => lessonPos(w.slice(0, w.lastIndexOf('/')), Number(w.slice(w.lastIndexOf('/') + 1)));
@@ -24,6 +25,7 @@ export function AccessRule({ students, admin }: { students: Profile[]; admin: bo
   const a = useA();
   const { lang } = useI18n();
   const where = useWhere();
+  const accText = useAccessText();
   const { rule } = useAppInfo();
   const [far, setFar] = useState<Record<string, string> | null>(null);
   const [open, setOpen] = useState(false);
@@ -70,7 +72,7 @@ export function AccessRule({ students, admin }: { students: Profile[]; admin: bo
                       {a('joined')} {fmtDate(u.createdAt, lang)} · {a('ruleLast')}: {far[u.uid] ? where(far[u.uid]) : '—'}
                     </span>
                     <span className={`small ${acc.has || pos(far[u.uid]) <= pos(to) ? 'ok-text' : 'bad-text'}`}>
-                      {a('ruleWill')}: {acc.has ? `${a('ruleAll')} ${fmtDate(acc.until, lang)}` : `${a('ruleUpTo')} ${where(to)}`}
+                      {a('ruleWill')}: {acc.free ? accText(acc) : acc.has ? `${a('ruleAll')} ${fmtDate(acc.until, lang)}` : `${a('ruleUpTo')} ${where(to)}`}
                     </span>
                   </li>
                 );

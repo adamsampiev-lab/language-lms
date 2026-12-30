@@ -43,7 +43,7 @@ const role = (db: DB, uid: string) => (db.admins.includes(uid) ? 'admin' : db.tu
 const pub = (db: DB, uid: string): Profile => {
   const { password: _pw, ...p } = db.users[uid];
   void _pw;
-  return { ...p, tutorUid: p.tutorUid ?? null, groups: p.groups ?? [], hwRequired: !!p.hwRequired, openLessons: p.openLessons ?? [], plan: p.plan ?? null, planAt: p.planAt ?? null, payAt: p.payAt ?? null, planLog: p.planLog ?? [], openTo: p.openTo ?? '', co: !!db.co?.includes(uid), role: role(db, uid) };
+  return { ...p, free: p.free ?? null, tutorUid: p.tutorUid ?? null, groups: p.groups ?? [], hwRequired: !!p.hwRequired, openLessons: p.openLessons ?? [], plan: p.plan ?? null, planAt: p.planAt ?? null, payAt: p.payAt ?? null, planLog: p.planLog ?? [], openTo: p.openTo ?? '', co: !!db.co?.includes(uid), role: role(db, uid) };
 };
 
 export function create(): Impl {
@@ -86,7 +86,7 @@ export function create(): Impl {
       if (password.length < 6) throw fail('auth/weak-password');
       if (Object.values(db.users).some((u) => u.email === email)) throw fail('auth/email-already-in-use');
       const uid = 'u' + Math.random().toString(36).slice(2, 10);
-      db.users[uid] = { uid, name, email, password, role: 'student', co: false, tutorRequest: false, createdAt: Date.now(), accessUntil: null, paid: null, plan: null, planAt: null, payAt: null, planLog: [], openTo: '', tutorUid: null, groups: [], hwRequired: false, openLessons: [] };
+      db.users[uid] = { uid, name, email, password, role: 'student', co: false, tutorRequest: false, createdAt: Date.now(), accessUntil: null, free: null, paid: null, plan: null, planAt: null, payAt: null, planLog: [], openTo: '', tutorUid: null, groups: [], hwRequired: false, openLessons: [] };
       if (db.admins.length === 0) db.admins.push(uid);
       write(db);
       setMe(uid);
@@ -342,6 +342,12 @@ export function create(): Impl {
       const x = db.subs?.[id];
       if (x) Object.assign(x, { status: 'checked', comment, grade, checkedAt: Date.now() });
       write(db);
+    },
+    async setFree(uid, until) {
+      const db = read();
+      Object.assign(db.users[uid], { free: until, accessUntil: until, paid: null, payAt: null });
+      write(db);
+      emit();
     },
     async setAccess(uid, until) {
       const db = read();

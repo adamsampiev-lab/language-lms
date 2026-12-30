@@ -4,12 +4,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { PRICING, TUTOR } from '../config';
 import { accessInfo, backend, DEFAULT_CARD, hasContacts, tutorCard, useAccount, type TutorCard } from '../backend';
-import { fmtDate, useA } from '../acc-strings';
+import { useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go, useRoute } from '../router';
 import { useAppInfo } from '../access';
 import { Icon } from '../components/ui';
-import { isWaiting } from '../components/Pay';
+import { isWaiting, useAccessText } from '../components/Pay';
 import { Crumbs, Eyebrow, Panel, Shell } from '../components/shell';
 
 export function Pricing() {
@@ -106,7 +106,6 @@ export function Pricing() {
 /** The sum and the details to transfer it to, each with a copy button. */
 function PayCard({ scroll }: { scroll: boolean }) {
   const a = useA();
-  const { lang } = useI18n();
   const { user } = useAccount();
   const { payDetails } = useAppInfo();
   const [card, setCard] = useState<TutorCard>(DEFAULT_CARD);
@@ -141,6 +140,7 @@ function PayCard({ scroll }: { scroll: boolean }) {
   const msg = encodeURIComponent(a('selfAskText'));
   const contact = card.telegram ? `https://t.me/${card.telegram}?text=${msg}` : card.whatsapp ? `https://wa.me/${card.whatsapp}?text=${msg}` : card.email ? `mailto:${card.email}?body=${msg}` : '';
   const acc = accessInfo(user);
+  const accText = useAccessText();
   return (
     <div ref={box}>
       <Panel className="pay-card reveal">
@@ -156,7 +156,7 @@ function PayCard({ scroll }: { scroll: boolean }) {
         {user?.role === 'student' && (
           <p>
             {isWaiting(user) && <span className="st-tag wait">{a('payWait')}</span>}{' '}
-            {acc.has && <span className="st-tag on">{`${a(acc.trial ? 'trialUntil' : 'paidUntil')} ${fmtDate(acc.until, lang)}`}</span>}
+            {acc.has && <span className="st-tag on">{accText(acc)}</span>}
           </p>
         )}
       </Panel>

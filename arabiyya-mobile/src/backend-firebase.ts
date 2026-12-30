@@ -66,6 +66,7 @@ export function create(): Impl {
       tutorRequest: !!d.tutorRequest,
       createdAt: ms(d.createdAt) ?? Date.now(),
       accessUntil: ms(d.accessUntil),
+      free: typeof d.free === 'number' ? d.free : null,
       paid: paid?.at ? { at: ms(paid.at) ?? 0, note: paid.note ?? '' } : null,
       plan: d.plan === 'self' || d.plan === 'tutor' ? d.plan : null,
       planAt: ms(d.planAt),
@@ -411,6 +412,9 @@ export function create(): Impl {
     },
     async setAccess(uid, until) {
       await updateDoc(doc(db, 'users', uid), { accessUntil: until ? Timestamp.fromMillis(until) : null, paid: null, payAt: null });
+    },
+    async setFree(uid, until) {
+      await updateDoc(doc(db, 'users', uid), { free: until, accessUntil: Timestamp.fromMillis(until), paid: null, payAt: null });
     },
     async setHwRequired(uid, on) {
       await updateDoc(doc(db, 'users', uid), { hwRequired: on });
