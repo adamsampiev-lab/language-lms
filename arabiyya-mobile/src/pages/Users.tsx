@@ -1,7 +1,7 @@
 // «Пользователи» (admin, co-admin): everyone, roles, payments, the access rule.
 // «Ученики» (tutor, admin): own students, groups and invitations.
 import { useEffect, useState, type ReactNode } from 'react';
-import { accessInfo, backend, isBoss, useAccount, type Assignment, type Profile, type Submission } from '../backend';
+import { accessInfo, backend, FOREVER, isBoss, useAccount, type Assignment, type Profile, type Submission } from '../backend';
 import type { Progress } from '../store';
 import { TaskCard } from '../components/Assign';
 import { SubTitle } from './Inbox';
@@ -84,9 +84,17 @@ export function Users({ own }: { own?: boolean }) {
             return (
               <Panel key={u.uid} className={`user-card fold ${on ? 'on' : ''}`}>
                 <button className="user-head" aria-expanded={on} onClick={() => setOpen(on ? open.filter((x) => x !== u.uid) : [...open, u.uid])}>
-                  {(admin || on) && <span className="avatar">{(u.name || u.email).slice(0, 1).toUpperCase()}</span>}
-                  <strong>{u.name || u.email}</strong>
-                  {(admin || on) && <RoleTag p={u} />}
+                  <span className="avatar">{(u.name || u.email).slice(0, 1).toUpperCase()}</span>
+                  <span className="user-t">
+                    <strong>{u.name || u.email}</strong>
+                    {u.role === 'student' && (
+                      <small className={acc.free ? 'acc-free' : acc.trial ? 'acc-trial' : acc.has ? 'ok-text' : 'bad-text'}>
+                        {acc.has ? accText(acc) : a('noAccess')}
+                        {acc.free && acc.until >= FOREVER && `, ${a('freeForever')}`}
+                      </small>
+                    )}
+                  </span>
+                  <RoleTag p={u} />
                   <Icon name="arrow" />
                 </button>
                 {on && (
@@ -94,14 +102,6 @@ export function Users({ own }: { own?: boolean }) {
                 <span className="muted small user-mail" dir="ltr">{u.email}</span>
                 <div className="user-meta muted small">
                   {a('joined')} {fmtDate(u.createdAt, lang)}
-                  {u.role === 'student' && (
-                    <>
-                      {' · '}
-                      <span className={acc.has ? 'ok-text' : 'bad-text'}>
-                        {acc.has ? accText(acc) : a('noAccess')}
-                      </span>
-                    </>
-                  )}
                 </div>
                 {appoints && u.tutorRequest && u.role === 'student' && <p className="pend-box">{a('tutorAsked')}</p>}
                 {u.role === 'student' && u.tutorUid && (admin || u.tutorUid === user?.uid) && <HwSwitch u={u} onChanged={reload} />}

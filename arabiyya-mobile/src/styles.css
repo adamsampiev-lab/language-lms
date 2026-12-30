@@ -832,10 +832,24 @@ body::before { content: ''; position: fixed; inset: -10%; z-index: -1; pointer-e
 .user-list { display: flex; flex-direction: column; gap: 12px; }
 .user-card { display: flex; flex-direction: column; gap: 10px; }
 .user-card .btn-row { margin-top: 0; }
-.user-card.fold { padding-block: 6px; }
+.user-card.fold { padding-block: 8px; }
 .user-card.fold.on { padding-bottom: 16px; }
 .user-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
-.user-head strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.user-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; overflow-wrap: anywhere; }
+.user-t small { font-size: 14px; line-height: 1.35; font-weight: 600; }
+/* phones: the access line runs under the name and the account type, the whole width */
+@media (max-width: 560px) {
+  .user-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 2px 10px; }
+  .user-t { display: contents; }
+  .user-head > .avatar, .user-head > .icon { grid-row: 1 / span 2; }
+  .user-head strong { grid-column: 2; grid-row: 1; overflow-wrap: anywhere; }
+  .user-head small { grid-column: 2 / 4; grid-row: 2; }
+  .user-head > .role-tag { grid-column: 3; grid-row: 1; padding: 3px 8px; }
+  .user-head > .icon { grid-column: 4; }
+  .user-head:not(:has(small)) > .avatar, .user-head:not(:has(small)) > .icon { grid-row: 1; }
+}
+.acc-free { color: var(--accent-ink); }
+.acc-trial { color: var(--muted); }
 .user-head > .icon { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform .15s; }
 [dir="rtl"] .user-head > .icon { transform: scaleX(-1); }
 .user-head[aria-expanded="true"] > .icon { transform: rotate(90deg); }
