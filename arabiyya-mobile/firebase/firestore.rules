@@ -356,6 +356,36 @@ service cloud.firestore {
       allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
     }
 
+    // messages/{code}_{studentUid}: a tutor's invitation to a running lesson in the student's inbox
+    // (owner 2026-12-30). One per lesson and student; only the lesson's tutor sends it, only to own
+    // students. The student may add the "read" mark and nothing else.
+    match /messages/{id} {
+      function okMessage() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['tutorUid', 'tutorName', 'studentUid', 'code', 'at', 'readAt'])
+          && d.tutorUid == request.auth.uid && d.studentUid is string && d.code is string
+          && id == d.code + '_' + d.studentUid
+          && d.tutorName is string && d.tutorName.size() <= 100
+          && d.at == request.time && d.readAt == null
+          && ownStudent(d.studentUid)
+          && get(/databases/$(database)/documents/liveSessions/$(d.code)).data.tutorUid == request.auth.uid;
+      }
+      allow get, list: if signedIn() && (resource.data.studentUid == request.auth.uid || resource.data.tutorUid == request.auth.uid);
+      allow create: if signedIn() && okMessage();
+      allow update: if signedIn() && resource.data.tutorUid == request.auth.uid && okMessage(); // sent once more
+      allow update: if signedIn() && resource.data.studentUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt'])
+        && request.resource.data.readAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    // inboxSeen/{uid}: when a student last opened the inbox (checked works after that count as new)
+    match /inboxSeen/{uid} {
+      allow get: if isSelf(uid);
+      allow list, delete: if false;
+      allow create, update: if isSelf(uid) && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
+    }
+
     match /liveSessions/{code} {
       allow get: if signedIn();
       allow list: if false;

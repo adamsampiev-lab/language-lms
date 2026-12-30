@@ -451,6 +451,7 @@ function ProfileView({ p }: { p: Profile }) {
         ...(isBoss(p) ? ([['person', 'users', '/users'], ['star', 'payments', '/payments']] as [string, 'users' | 'payments', string][]) : []),
       ]
     : [
+        ['mail', 'inbox', '/inbox', true],
         ['pen', 'myTasks', '/tasks', true],
         ['check', 'mChecked', '/tasks?f=replies'],
         ['calendar', 'calendar', '/calendar'],
@@ -486,7 +487,7 @@ function ProfileView({ p }: { p: Profile }) {
           <Panel key={to} className="mini-card" onClick={() => go(to)}>
             <Icon name={icon} />
             <span className="mini-title">
-              {a(name)} {count && <WorkCount />}
+              {a(name)} {count && <WorkCount of={to === '/inbox' ? 'inbox' : 'tasks'} />}
             </span>
           </Panel>
         ))}

@@ -35,7 +35,7 @@ import {
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
 import { newCode as newInviteCode } from './backend';
-import type { Assignment, ClassPlan, Group, Impl, LessonFile, LessonVideo, LiveDoc, Payment, Profile, Role, Submission, TutorCard } from './backend';
+import type { Assignment, ClassPlan, Group, Impl, LessonFile, LessonVideo, LiveDoc, Message, Payment, Profile, Role, Submission, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
 
@@ -304,6 +304,31 @@ export function create(): Impl {
         );
       });
       return () => ((stop = true), off());
+    },
+    async sendInvite(code, studentUid) {
+      const me = auth.currentUser!;
+      const name = String((await getDoc(doc(db, 'users', me.uid))).data()?.name ?? me.displayName ?? '');
+      await setDoc(doc(db, 'messages', `${code}_${studentUid}`), { tutorUid: me.uid, tutorName: name.slice(0, 100), studentUid, code, at: serverTimestamp(), readAt: null });
+    },
+    watchMessages(f, code) {
+      const me = auth.currentUser?.uid;
+      if (!me) return () => {};
+      const col = collection(db, 'messages');
+      return onSnapshot(
+        code ? query(col, where('tutorUid', '==', me), where('code', '==', code)) : query(col, where('studentUid', '==', me)),
+        // a mark just made here has no server time yet: null would look unread
+        (s) => f(s.docs.map((d) => { const x = d.data({ serverTimestamps: 'estimate' }); return { ...(x as Message), id: d.id, at: ms(x.at) ?? Date.now(), readAt: ms(x.readAt) }; }).sort((x, y) => y.at - x.at)),
+        () => f([]),
+      );
+    },
+    async readMessage(id) {
+      await updateDoc(doc(db, 'messages', id), { readAt: serverTimestamp() });
+    },
+    async inboxSeen() {
+      return ms((await getDoc(doc(db, 'inboxSeen', auth.currentUser!.uid))).data()?.at) ?? 0;
+    },
+    async setInboxSeen() {
+      await setDoc(doc(db, 'inboxSeen', auth.currentUser!.uid), { at: serverTimestamp() });
     },
     async saveClass(c) {
       const { id, ...data } = c;

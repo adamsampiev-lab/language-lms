@@ -130,6 +130,19 @@ const A = {
   groupLive: { ar: 'بدأ درس المجموعة', en: 'Group lesson started', ru: 'Началось занятие группы' },
   connect: { ar: 'انضم', en: 'Join', ru: 'Подключиться' },
   inbox: { ar: 'الوارد', en: 'Inbox', ru: 'Входящие' },
+  inInvite: { ar: 'دعوة إلى الدرس', en: 'Invitation to a lesson', ru: 'Приглашение на урок' },
+  inFrom: { ar: 'من', en: 'From', ru: 'От кого:' },
+  inOver: { ar: 'انتهى الدرس', en: 'The lesson is over', ru: 'Урок завершён' },
+  inNow: { ar: 'أنت في الدرس', en: 'You are in the lesson', ru: 'Вы на уроке' },
+  inFresh: { ar: 'جديد', en: 'New', ru: 'Новое' },
+  inNone: { ar: 'لا رسائل بعد. ستصل إلى هنا دعوات المعلّم وواجباتك المُراجَعة.', en: 'No messages yet. Your tutor’s invitations and checked homework will come here.', ru: 'Сообщений пока нет. Сюда придут приглашения репетитора и проверенные домашки.' },
+  toInbox: { ar: 'إلى الوارد', en: 'To the inbox', ru: 'Во входящие' },
+  toInboxWho: { ar: 'لمن ترسل الرمز؟', en: 'Who gets the code?', ru: 'Кому отправить код?' },
+  toInboxGo: { ar: 'أرسل', en: 'Send', ru: 'Отправить' },
+  toInboxSent: { ar: 'أُرسل', en: 'Sent', ru: 'Отправлено' },
+  toInboxRead: { ar: 'مقروء', en: 'Read', ru: 'Прочитано' },
+  toInboxNobody: { ar: 'لا طلاب لديك بعد. أرسل الرمز عبر Telegram أو WhatsApp.', en: 'You have no students yet. Send the code in Telegram or WhatsApp.', ru: 'У вас пока нет учеников. Отправьте код в Telegram или WhatsApp.' },
+  toInboxHint: { ar: 'سيراه الطالب عندما يفتح يُسر.', en: 'Students see it when they open Yusr.', ru: 'Ученик увидит приглашение, когда откроет Юср.' },
   inboxNew: { ar: 'جديدة', en: 'New', ru: 'Новые' },
   inboxChecked: { ar: 'مُراجَعة', en: 'Checked', ru: 'Проверенные' },
   inboxEmpty: { ar: 'لا شيء هنا.', en: 'Nothing here.', ru: 'Здесь пусто.' },
@@ -483,5 +496,6 @@ export function useA() {
   const { lang } = useSettings();
   return (k: AKey | string) => (A as Record<string, Record<string, string>>)[k]?.[lang] ?? k;
 }
+export const fmtTime = (ms: number, lang: string) => new Date(ms).toLocaleTimeString(lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
 export const fmtDate = (ms: number, lang: string) =>
   new Date(ms).toLocaleDateString(lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });

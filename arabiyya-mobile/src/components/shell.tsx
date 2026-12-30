@@ -3,7 +3,7 @@
 // Plus the small shared pieces: page width, breadcrumbs, eyebrow, tag, panel, pill toggle.
 import { BoardHost, openHereBoard, setBoardHere } from './BoardHost';
 import { LiveBanner } from './LiveBanner';
-import { useInboxCount, useMyTasks } from '../work';
+import { useInboxCount, useMyTasks, useStudentInbox } from '../work';
 import { useAccount, useLive } from '../backend';
 import { useA } from '../acc-strings';
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
@@ -310,14 +310,16 @@ export function InstructionBox({ text }: { text: string }) {
   );
 }
 
-/** What waits in the profile: homework to do (student) or new works in the inbox (tutor, admin). */
-export function WorkCount() {
+/** What waits in the profile: homework to do and new messages (student) or new works in the inbox
+ *  (tutor, admin). of = only one of the student's two counts. */
+export function WorkCount({ of }: { of?: 'tasks' | 'inbox' }) {
   const { user } = useAccount();
   const tasks = useMyTasks();
   const prog = useProgress();
   const inbox = useInboxCount();
+  const { unread } = useStudentInbox();
   const todo = (tasks ?? []).filter((x) => !x.items.every((_, i) => prog.hw[`${x.unit}/${x.lesson}`]?.includes(i))).length;
-  const n = !user ? 0 : user.role === 'student' ? todo : inbox;
+  const n = !user ? 0 : user.role === 'student' ? (of === 'inbox' ? 0 : todo) + (of === 'tasks' ? 0 : unread) : inbox;
   return n ? <span className="count-badge">{n}</span> : null;
 }
 

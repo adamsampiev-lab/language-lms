@@ -169,6 +169,16 @@ export interface LiveDoc {
   act?: LiveActs; // the tutor's latest actions (play, flip, pick…)
   sact?: LiveActs; // the students' latest actions
 }
+/** A tutor's invitation to a lesson in a student's inbox (messages/{code}_{studentUid}). */
+export interface Message {
+  id: string;
+  tutorUid: string;
+  tutorName: string;
+  studentUid: string;
+  code: string; // the lesson
+  at: number;
+  readAt: number | null;
+}
 /** A student in a live lesson (liveSessions/{code}/who/{uid}); only the lesson's tutor reads it. */
 export interface LiveWho {
   uid: string;
@@ -252,6 +262,11 @@ export interface Impl {
   watchGroups(ids: string[], cb: (g: Group[]) => void): () => void;
   // Calendar: a tutor's own plans (admin: all); a student's = where he is a member
   watchClasses(cb: (c: ClassPlan[]) => void): () => void;
+  sendInvite(code: string, studentUid: string): Promise<void>; // the lesson's tutor, to an own student
+  watchMessages(cb: (m: Message[]) => void, code?: string): () => void; // the student's inbox; with a code: what the tutor sent for that lesson
+  readMessage(id: string): Promise<void>;
+  inboxSeen(): Promise<number>; // when the student last opened the inbox (0 = never)
+  setInboxSeen(): Promise<void>;
   saveClass(c: Omit<ClassPlan, 'id'> & { id?: string }): Promise<string>;
   deleteClass(id: string): Promise<void>;
   /** videos of a lesson that I may see (mine, my tutor's, the ones for everyone) */

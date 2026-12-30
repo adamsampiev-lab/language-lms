@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { backend, cleanCard, type Group, type LiveDoc, clearEnded, endLive, leaveLive, setLiveMeeting, startLive, tutorCard, useAccount, useLive, type TutorCard } from '../backend';
 import { useShareCode } from './LiveBanner';
+import { SendInbox } from './SendInbox';
 import { CodeField } from './CodeField';
 import { useA } from '../acc-strings';
 import { go } from '../router';
@@ -31,6 +32,7 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
     go('/account');
   };
 
+  const [inbox, setInbox] = useState(false);
   const share = useShareCode(live.hosting ?? NONE);
   if (live.hosting) {
     const c = live.hosting.code;
@@ -43,7 +45,10 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
           {c}
         </div>
         <div className="share-row">
-          <button className="btn" onClick={share.telegram}>
+          <button className="btn" aria-expanded={inbox} onClick={() => setInbox(!inbox)}>
+            <Icon name="mail" /> {a('toInbox')}
+          </button>
+          <button className="btn ghost" onClick={share.telegram}>
             <Icon name="send" /> Telegram
           </button>
           <button className="btn ghost" onClick={share.whatsapp}>
@@ -60,6 +65,7 @@ export function CodeLesson({ tutor }: { tutor: boolean }) {
             <Icon name="copy" /> {copied ? a('copied') : a('copyIt')}
           </button>
         </div>
+        {inbox && <SendInbox doc={live.hosting} />}
         <CallLink url={live.hosting.meetingUrl} />
         <button className="btn ghost danger block" onClick={() => endLive()}>
           {a('endLesson')}

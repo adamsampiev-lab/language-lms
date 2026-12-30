@@ -1,8 +1,8 @@
 // Lessons that are running right now, for this person: the calendar lessons and groups that carry a
-// live code, each checked against the lesson itself (the mark alone may be left over from a closed
+// live code, and for a student the lessons a tutor invited to (the inbox), each checked against the lesson itself (the mark alone may be left over from a closed
 // tab). Used by the strip on every page and by the calendar cards.
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { backend, endOther, hostedCode, isRunning, joinLive, liveNow, onAccount, type ClassPlan, type Group, type LiveDoc } from './backend';
+import { backend, endOther, hostedCode, isRunning, joinLive, liveNow, onAccount, subscribeLive, type ClassPlan, type Group, type LiveDoc, type Message } from './backend';
 
 export interface Running {
   code: string;
@@ -15,15 +15,18 @@ const docs = new Map<string, LiveDoc | null>(); // code -> the lesson (null = no
 const offs = new Map<string, () => void>();
 let classes: ClassPlan[] = [];
 let groups: Group[] = [];
+let msgs: Message[] | null = null; // a student's inbox (null = not known yet)
 let extra = ''; // a tutor's lesson by code, started on this device
 let uid = '';
 let staff = false;
 let stop: (() => void)[] = [];
 
+const DAY_MS = 86400000; // an older invitation is not worth asking about: its lesson is over
 function marks() {
   const m = new Map<string, string>();
   for (const c of classes) if (c.live && (!staff || c.tutorUid === uid)) m.set(c.live, staff ? c.title : '');
   for (const g of groups) if (g.live && (!staff || g.tutorUid === uid)) m.set(g.live, g.name);
+  for (const x of msgs ?? []) if (Date.now() - x.at < DAY_MS && !m.has(x.code)) m.set(x.code, '');
   if (extra && !m.has(extra)) m.set(extra, '');
   return m;
 }
@@ -82,6 +85,7 @@ function start() {
     stop.forEach((f) => f());
     stop = [];
     [classes, groups] = [[], []];
+    msgs = null;
     uid = p?.uid ?? '';
     staff = !!p && p.role !== 'student';
     extra = staff ? hostedCode() : '';
@@ -91,11 +95,33 @@ function start() {
     backend().then(async (b) => {
       if (mine !== key) return;
       stop.push(b.watchClasses((c) => ((classes = c), update())));
+      if (!staff) stop.push(b.watchMessages((m) => ((msgs = m), update(), readCurrent())));
       const ids = staff ? (await b.listGroups().catch(() => [])).filter((g) => g.tutorUid === uid).map((g) => g.id) : p.groups;
       if (mine === key && ids.length) stop.push(b.watchGroups(ids, (g) => ((groups = g), update())));
     });
   });
 }
+/** Joined from the strip or by the code: the invitation to this lesson is read. */
+function readCurrent() {
+  const code = liveNow().following?.code;
+  const m = code && msgs?.find((x) => x.code === code && !x.readAt);
+  if (m) backend().then((b) => b.readMessage(m.id).catch(() => {}));
+}
+subscribeLive(readCurrent);
+/** The student's inbox: invitations, newest first (null = not known yet). */
+export function useMessages(): Message[] | null {
+  useRunning();
+  return useSyncExternalStore(
+    (l) => (subs.add(l), () => subs.delete(l)),
+    () => msgs,
+  );
+}
+/** Is the lesson of an invitation still on? undefined = being asked. */
+export const lessonOn = (m: Message): boolean | undefined =>
+  Date.now() - m.at >= DAY_MS ? false : docs.has(m.code) ? isRunning(docs.get(m.code)) : undefined;
+/** Students of a calendar lesson (the tutor's own plan). */
+export const classMembers = (id: string) => classes.find((c) => c.id === id)?.members ?? [];
+
 let key = '-';
 let started = false;
 /** Lessons running now that I may lead (tutor) or join (student). */

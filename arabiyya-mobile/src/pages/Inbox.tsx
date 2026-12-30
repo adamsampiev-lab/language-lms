@@ -6,6 +6,7 @@ import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go, useRoute } from '../router';
 import { refreshInbox } from '../work';
+import { StudentInbox } from './StudentInbox';
 import { useHwItems, useLessonLabel } from '../content';
 import { Icon } from '../components/ui';
 import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
@@ -83,6 +84,7 @@ export function Inbox() {
     if (staff) reload();
   }, [staff]);
   if (!ready) return <Shell><div className="loading" /></Shell>;
+  if (user && !staff) return <StudentInbox />;
   if (!staff)
     return (
       <Shell>

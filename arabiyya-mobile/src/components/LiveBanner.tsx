@@ -8,6 +8,7 @@ import { useA } from '../acc-strings';
 import { setLiveSound, useLiveSound } from '../livesync';
 import { unlockSound, useSoundBlocked } from '../audio';
 import { useGroupNames, useRunning } from '../running';
+import { SendInbox } from './SendInbox';
 import { Icon } from './ui';
 
 /** The message with the code and the link: the link joins the lesson at once. */
@@ -88,7 +89,7 @@ function Lead({ doc }: { doc: LiveDoc }) {
   const sound = useLiveSound();
   const who = useLiveWho();
   const members = useGroupNames(doc.groupId ?? '');
-  const [menu, setMenu] = useState<'' | 'send' | 'who'>('');
+  const [menu, setMenu] = useState<'' | 'send' | 'inbox' | 'who'>('');
   const [copied, setCopied] = useState(false);
   const share = useShareCode(doc);
   const box = useRef<HTMLDivElement>(null);
@@ -152,6 +153,9 @@ function Lead({ doc }: { doc: LiveDoc }) {
             <br />
             {a('codeMsgLink')}
           </p>
+          <button className="btn small" onClick={() => setMenu('inbox')}>
+            <Icon name="mail" /> {a('toInbox')}
+          </button>
           <button className="btn small" onClick={pick(share.telegram)}>
             Telegram
           </button>
@@ -161,6 +165,11 @@ function Lead({ doc }: { doc: LiveDoc }) {
           <button className="btn small" onClick={() => (share.copy(), setCopied(true), setTimeout(() => setCopied(false), 1500))}>
             <Icon name="copy" /> {copied ? a('copied') : a('copyIt')}
           </button>
+        </div>
+      )}
+      {menu === 'inbox' && (
+        <div className="lb-menu">
+          <SendInbox doc={doc} />
         </div>
       )}
       {menu === 'who' && (

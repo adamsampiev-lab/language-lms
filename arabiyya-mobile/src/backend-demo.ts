@@ -1,6 +1,6 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
-import type { AppInfo, Assignment, ClassPlan, Group, Impl, Invite, LessonFile, LessonVideo, LiveDoc, LiveWho, Payment, Plan, Profile, Submission, TutorCard } from './backend';
+import type { AppInfo, Assignment, ClassPlan, Group, Impl, Invite, LessonFile, LessonVideo, LiveDoc, LiveWho, Message, Payment, Plan, Profile, Submission, TutorCard } from './backend';
 import { idbDel, idbPut } from './video';
 import { newCode } from './backend';
 import type { Progress } from './store';
@@ -26,6 +26,8 @@ interface DB {
   groups?: Record<string, Group>;
   subs?: Record<string, Submission>;
   classes?: Record<string, ClassPlan>;
+  messages?: Record<string, Message>;
+  seen?: Record<string, number>;
   videos?: Record<string, LessonVideo>;
   me: string | null;
 }
@@ -255,6 +257,39 @@ export function create(): Impl {
       window.addEventListener('storage', on);
       const t = setInterval(send, 3000);
       return () => (window.removeEventListener('storage', on), clearInterval(t));
+    },
+    async sendInvite(code, studentUid) {
+      const db = read();
+      const m = me()!;
+      const id = `${code}_${studentUid}`;
+      db.messages = { ...db.messages, [id]: { id, tutorUid: m, tutorName: db.users[m].name, studentUid, code, at: Date.now(), readAt: null } };
+      write(db);
+    },
+    watchMessages(f, code) {
+      let was = '';
+      const send = () => {
+        const m = me();
+        const l = Object.values(read().messages ?? {})
+          .filter((x) => (code ? x.tutorUid === m && x.code === code : x.studentUid === m))
+          .sort((x, y) => y.at - x.at);
+        if (JSON.stringify(l) !== was) f(((was = JSON.stringify(l)), l));
+      };
+      send();
+      const t = setInterval(send, 1000);
+      return () => clearInterval(t);
+    },
+    async readMessage(id) {
+      const db = read();
+      if (db.messages?.[id]) db.messages[id].readAt = Date.now();
+      write(db);
+    },
+    async inboxSeen() {
+      return read().seen?.[me()!] ?? 0;
+    },
+    async setInboxSeen() {
+      const db = read();
+      db.seen = { ...db.seen, [me()!]: Date.now() };
+      write(db);
     },
     async saveClass(c) {
       const db = read();

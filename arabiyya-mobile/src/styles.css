@@ -608,8 +608,9 @@ img { -webkit-user-drag: none; }
 .hw-send .btn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
 
 .quick span:last-child { font-size: 15px; }
-.share-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.share-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .share-row .btn { justify-content: center; text-decoration: none; }
+@media (max-width: 420px) { .share-row { gap: 8px; } .share-row .btn { padding-inline: 6px; gap: 6px; font-size: 15px; } }
 .pic-wait { aspect-ratio: 4/3; }
 
 /* ---- Squircle buttons (owner 2026-12-17): no fully round buttons ---- */
@@ -1605,3 +1606,20 @@ a.btn { text-decoration: none; }
 
 .new-link { justify-self: start; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; }
 .call-link { display: grid; gap: 8px; }
+/* ---- the student's inbox, and «Во входящие» at the tutor ---- */
+.msg-head { display: flex; align-items: flex-start; gap: 12px; }
+.msg-head > .icon { width: 22px; height: 22px; flex: none; margin-top: 1px; color: var(--accent); }
+.msg-head > .st-tag { flex: none; }
+.msg-join { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.msg-join .btn { flex: 1 1 180px; max-width: 320px; }
+.msg-code { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: .12em; }
+.msg-card > .btn.small { align-self: flex-start; }
+.send-inbox { text-align: start; }
+.send-inbox .chk { align-items: center; min-height: 44px; }
+.send-inbox .chk input { margin: 0; }
+.send-inbox .si-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 16px; }
+.send-inbox .btn.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.join-card .send-inbox { padding: 14px; border-radius: 14px; background: var(--surface2); }
+.lb-menu .send-inbox .muted { color: #5C5342; }
+.lb-menu .send-inbox .btn-row .btn { width: auto; }
+.lb-menu .send-inbox .si-go { justify-content: center; background: #C9992E; }
