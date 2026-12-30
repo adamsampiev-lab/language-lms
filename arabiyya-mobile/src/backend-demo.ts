@@ -1,6 +1,6 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
-import type { AppInfo, Assignment, ClassPlan, Group, Impl, Invite, LessonFile, LessonVideo, LiveDoc, LiveWho, Message, Payment, Plan, Profile, Submission, TutorCard } from './backend';
+import type { AppInfo, Assignment, Bill, ClassPlan, Group, Impl, Invite, LessonAnswer, LessonFile, LessonTime, LessonVideo, LiveDoc, LiveWho, Message, Payment, Plan, Profile, Submission, Terms, TutorCard } from './backend';
 import { idbDel, idbPut } from './video';
 import { newCode } from './backend';
 import type { Progress } from './store';
@@ -29,6 +29,11 @@ interface DB {
   messages?: Record<string, Message>;
   seen?: Record<string, number>;
   videos?: Record<string, LessonVideo>;
+  hosts?: Record<string, number>;
+  times?: Record<string, LessonTime>;
+  answers?: Record<string, LessonAnswer>;
+  terms?: Record<string, Terms[]>;
+  bills?: Record<string, Bill>;
   me: string | null;
 }
 const KEY = 'yusr.demo';
@@ -447,6 +452,71 @@ export function create(): Impl {
       send();
       const t = setInterval(send, 2000);
       return () => clearInterval(t);
+    },
+    async hostBeat(code) {
+      const db = read();
+      db.hosts = { ...db.hosts, [code]: Date.now() };
+      write(db);
+    },
+    watchHost(code, f) {
+      const send = () => f(read().hosts?.[code] ?? 0);
+      send();
+      const t = setInterval(send, 2000);
+      return () => clearInterval(t);
+    },
+    async timeStart(code, tutorUid, tutorName, name) {
+      const db = read();
+      const id = `${code}_${me()}`;
+      const now = Date.now();
+      const was = db.times?.[id];
+      const gap = was ? (now - was.at) / 1000 : 0;
+      const sec = was ? was.sec + (gap <= 900 ? gap : 0) : 0;
+      db.times = { ...db.times, [id]: { code, tutorUid, tutorName, studentUid: me()!, studentName: name, from: was?.from ?? now, at: now, sec } };
+      write(db);
+      return sec;
+    },
+    async timeBeat(code, sec) {
+      const db = read();
+      const x = db.times?.[`${code}_${me()}`];
+      if (x) Object.assign(x, { sec, at: Date.now() });
+      write(db);
+    },
+    async lessonTimes() {
+      const db = read();
+      const m = me()!;
+      return Object.values(db.times ?? {}).filter((x) => db.admins.includes(m) || x.tutorUid === m || x.studentUid === m);
+    },
+    async lessonAnswers() {
+      const db = read();
+      const m = me()!;
+      return Object.values(db.answers ?? {}).filter((x) => db.admins.includes(m) || x.studentUid === m);
+    },
+    async answerLesson(x) {
+      const db = read();
+      db.answers = { ...db.answers, [x.id]: { ...x, studentUid: me()!, studentName: db.users[me()!].name } };
+      write(db);
+    },
+    async isAdminUid(uid) {
+      return read().admins.includes(uid);
+    },
+    async listTerms() {
+      const db = read();
+      const m = me()!;
+      return db.admins.includes(m) ? (db.terms ?? {}) : { [m]: db.terms?.[m] ?? [] };
+    },
+    async saveTerms(uid, log) {
+      const db = read();
+      db.terms = { ...db.terms, [uid]: log };
+      write(db);
+    },
+    async listBills() {
+      const db = read();
+      return Object.values(db.bills ?? {}).filter((x) => db.admins.includes(me()!) || x.tutorUid === me());
+    },
+    async setBill(tutorUid, month, amount) {
+      const db = read();
+      db.bills = { ...db.bills, [`${tutorUid}_${month}`]: { tutorUid, month, amount } };
+      write(db);
     },
     async getTutorCard(uid) {
       return read().cards[uid] ?? null;

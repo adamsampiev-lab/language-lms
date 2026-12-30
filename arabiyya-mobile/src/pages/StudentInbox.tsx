@@ -6,7 +6,8 @@ import { fmtDate, fmtTime, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go } from '../router';
 import { lessonOn } from '../running';
-import { refreshReplies, useMyTasks, useStudentInbox } from '../work';
+import type { Question } from '../commission';
+import { refreshQuestions, refreshReplies, useMyTasks, useStudentInbox } from '../work';
 import { useProgress } from '../store';
 import { TaskCard, taskState } from '../components/Assign';
 import { unlockSound } from '../audio';
@@ -17,7 +18,7 @@ import { Crumbs, Panel, Shell } from '../components/shell';
 export function StudentInbox() {
   const a = useA();
   const { t } = useI18n();
-  const { messages, replies, seen } = useStudentInbox();
+  const { messages, replies, seen, ask } = useStudentInbox();
   const tasks = useMyTasks();
   const prog = useProgress();
   const ticks = (x: Assignment) => prog.hw[`${x.unit}/${x.lesson}`] ?? [];
@@ -28,7 +29,7 @@ export function StudentInbox() {
   const news = (replies ?? []).filter((x) => x.status === 'checked' && (x.checkedAt ?? 0) > seen);
   messages?.forEach((m) => !m.readAt && fresh.current.add(m.id));
   news.forEach((x) => fresh.current.add(x.id));
-  useEffect(() => void refreshReplies(), []);
+  useEffect(() => (refreshReplies(), refreshQuestions(), undefined), []);
   const unread = (messages ?? []).filter((m) => !m.readAt).map((m) => m.id);
   useEffect(() => {
     if (unread.length) backend().then((b) => unread.forEach((id) => b.readMessage(id).catch(() => {})));
@@ -53,10 +54,19 @@ export function StudentInbox() {
       <h1 className="display page-title">{a('inbox')}</h1>
       {!messages || !replies || !tasks ? (
         <div className="loading" />
-      ) : items.length + todo.length === 0 ? (
+      ) : items.length + todo.length + ask.length === 0 ? (
         <p className="muted">{a('inNone')}</p>
       ) : (
         <>
+          {ask.length > 0 && (
+            <div className="cards-col">
+              {ask.map((q) => (
+                <Panel key={q.id} className="stack sub-card msg-card">
+                  <Ask q={q} />
+                </Panel>
+              ))}
+            </div>
+          )}
           {todo.length > 0 && (
             <>
               <h2 className="h2">{a('inTodo')}</h2>
@@ -100,6 +110,40 @@ function Head({ icon, title, sub, at, fresh }: { icon: string; title: string; su
       </span>
       {fresh && <span className="st-tag on">{a('inFresh')}</span>}
     </div>
+  );
+}
+
+/** Was the lesson as recorded; was a planned one held. The tutor does not see the answer. */
+function Ask({ q }: { q: Question }) {
+  const a = useA();
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+  const say = async (ans: 'yes' | 'no' | 'other' | 'none') => {
+    setBusy(true);
+    setErr(false);
+    try {
+      await (await backend()).answerLesson({ id: q.id, kind: q.kind, classId: q.classId, tutorUid: q.tutorUid, ans, on: q.on });
+      refreshQuestions();
+    } catch {
+      setErr(true);
+      setBusy(false);
+    }
+  };
+  const buttons = q.kind === 'time' ? ([['yes', 'askYes'], ['no', 'askNo']] as const) : ([['other', 'askOther'], ['none', 'askNone']] as const);
+  return (
+    <>
+      <Head icon="calendar" title={a(q.kind === 'time' ? 'askTime' : 'askPlan')} at={q.on} fresh={false} sub={<>{a('itsTutor')}: <bdi>{q.tutorName}</bdi></>} />
+      <span>{q.kind === 'time' ? a('askTimeT').replace('{n}', String(q.min)) : a('askPlanT')}</span>
+      <div className="btn-row cm-pay">
+        {buttons.map(([k, label], i) => (
+          <button key={k} className={`btn small ${q.kind === 'time' && !i ? '' : 'ghost'}`} disabled={busy} onClick={() => say(k)}>
+            {a(label)}
+          </button>
+        ))}
+      </div>
+      <small className="muted">{a('askWho')}</small>
+      {err && <p className="form-err">{a('errUnknown')}</p>}
+    </>
   );
 }
 

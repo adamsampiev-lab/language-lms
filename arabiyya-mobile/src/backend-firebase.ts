@@ -35,7 +35,7 @@ import {
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
 import { newCode as newInviteCode } from './backend';
-import type { Assignment, ClassPlan, Group, Impl, LessonFile, LessonVideo, LiveDoc, Message, Payment, Profile, Role, Submission, TutorCard } from './backend';
+import type { Assignment, Bill, ClassPlan, Group, Impl, LessonAnswer, LessonFile, LessonTime, LessonVideo, LiveDoc, Message, Payment, Profile, Role, Submission, Terms, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
 
@@ -486,6 +486,72 @@ export function create(): Impl {
         (s) => f(s.docs.map((d) => ({ uid: d.id, name: String(d.data().name ?? ''), on: !!d.data().on, n: ms(d.data().at) ?? 0 }))),
         () => {},
       );
+    },
+    async hostBeat(code) {
+      await setDoc(doc(live(code), 'host', auth.currentUser!.uid), { at: serverTimestamp() });
+    },
+    watchHost(code, f) {
+      let off = () => {};
+      let stop = false;
+      getDoc(live(code)).then((d) => {
+        const t = String(d.data()?.tutorUid ?? '');
+        if (!stop && t) off = onSnapshot(doc(live(code), 'host', t), (s) => f(ms(s.data()?.at) ?? 0), () => {});
+      }, () => {});
+      return () => ((stop = true), off());
+    },
+    async timeStart(code, tutorUid, tutorName, name) {
+      const u = auth.currentUser!;
+      const ref = doc(db, 'lessonTime', `${code}_${u.uid}`);
+      // "own times" as a query: reading a record that is not there yet would be refused
+      const was = (await getDocs(query(collection(db, 'lessonTime'), where('studentUid', '==', u.uid), where('code', '==', code)))).docs[0]?.data();
+      if (!was) {
+        await setDoc(ref, { code, tutorUid, tutorName: tutorName.slice(0, 100), studentUid: u.uid, studentName: name.slice(0, 100), from: serverTimestamp(), at: serverTimestamp(), sec: 0 });
+        return 0;
+      }
+      // the page was opened again (phones drop it under the call app): a short pause belongs to the lesson
+      await updateDoc(ref, { at: serverTimestamp() });
+      const gap = ((ms((await getDoc(ref)).data()?.at) ?? 0) - (ms(was.at) ?? 0)) / 1000;
+      return Number(was.sec) + (gap > 0 && gap <= 900 ? gap : 0);
+    },
+    async timeBeat(code, sec) {
+      await updateDoc(doc(db, 'lessonTime', `${code}_${auth.currentUser!.uid}`), { sec, at: serverTimestamp() });
+    },
+    async lessonTimes() {
+      const me = auth.currentUser!.uid;
+      const col = collection(db, 'lessonTime');
+      const r = await roleOf(me);
+      const s = await getDocs(r === 'admin' ? col : query(col, where(r === 'tutor' ? 'tutorUid' : 'studentUid', '==', me)));
+      return s.docs.map((d) => ({ ...(d.data() as LessonTime), from: ms(d.data().from) ?? Date.now(), at: ms(d.data().at) ?? Date.now() }));
+    },
+    async lessonAnswers() {
+      const me = auth.currentUser!.uid;
+      const col = collection(db, 'lessonAnswers');
+      const s = await getDocs((await has('admins', me)) ? col : query(col, where('studentUid', '==', me)));
+      return s.docs.map((d) => ({ ...(d.data() as LessonAnswer), id: d.id }));
+    },
+    async answerLesson({ id, ...x }) {
+      const u = auth.currentUser!;
+      const name = String((await getDoc(doc(db, 'users', u.uid))).data()?.name ?? '');
+      await setDoc(doc(db, 'lessonAnswers', id), { ...x, studentUid: u.uid, studentName: name.slice(0, 100), at: serverTimestamp() });
+    },
+    isAdminUid: (uid) => has('admins', uid),
+    async listTerms() {
+      const me = auth.currentUser!.uid;
+      const log = (d: Record<string, unknown> | undefined) => (Array.isArray(d?.log) ? (d.log as Terms[]) : []);
+      if (await has('admins', me)) return Object.fromEntries((await getDocs(collection(db, 'tutorTerms'))).docs.map((d) => [d.id, log(d.data())]));
+      return { [me]: log((await getDoc(doc(db, 'tutorTerms', me))).data()) };
+    },
+    async saveTerms(uid, log) {
+      await setDoc(doc(db, 'tutorTerms', uid), { log });
+    },
+    async listBills() {
+      const me = auth.currentUser!.uid;
+      const col = collection(db, 'tutorBills');
+      const s = await getDocs((await has('admins', me)) ? col : query(col, where('tutorUid', '==', me)));
+      return s.docs.map((d) => d.data() as Bill);
+    },
+    async setBill(tutorUid, month, amount) {
+      await setDoc(doc(db, 'tutorBills', `${tutorUid}_${month}`), { tutorUid, month, amount, at: serverTimestamp() });
     },
     async getTutorCard(uid) {
       const s = await getDoc(doc(db, 'tutorCards', uid));

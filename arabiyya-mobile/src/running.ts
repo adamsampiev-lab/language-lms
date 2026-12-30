@@ -119,6 +119,8 @@ export function useMessages(): Message[] | null {
 /** Is the lesson of an invitation still on? undefined = being asked. */
 export const lessonOn = (m: Message): boolean | undefined =>
   Date.now() - m.at >= DAY_MS ? false : docs.has(m.code) ? isRunning(docs.get(m.code)) : undefined;
+/** The student's planned lessons as they are now (useRunning tells about changes). */
+export const myClasses = () => classes;
 /** Students of a calendar lesson (the tutor's own plan). */
 export const classMembers = (id: string) => classes.find((c) => c.id === id)?.members ?? [];
 

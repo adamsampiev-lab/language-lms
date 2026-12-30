@@ -6,6 +6,7 @@ import { useDocumentLang } from './i18n';
 import { useContentVersion } from './content';
 import { useTheme } from './components/shell';
 import { Home } from './pages/Home';
+import './lessontime';
 import { ErrorBoundary, NotFound } from './components/NotFound';
 const BookPage = lazy(() => import('./pages/Course').then((m) => ({ default: m.BookPage })));
 const UnitPage = lazy(() => import('./pages/UnitPage').then((m) => ({ default: m.UnitPage })));
@@ -17,6 +18,8 @@ const Account = lazy(() => import('./pages/Account').then((m) => ({ default: m.A
 const Pricing = lazy(() => import('./pages/Pricing').then((m) => ({ default: m.Pricing })));
 const Users = lazy(() => import('./pages/Users').then((m) => ({ default: m.Users })));
 const Payments = lazy(() => import('./pages/Payments').then((m) => ({ default: m.Payments })));
+const Commission = lazy(() => import('./pages/Commission').then((m) => ({ default: m.Commission })));
+const MyBill = lazy(() => import('./pages/Commission').then((m) => ({ default: m.MyBill })));
 const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })));
 const Join = lazy(() => import('./pages/Join').then((m) => ({ default: m.Join })));
 const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Studio })));
@@ -65,6 +68,8 @@ function Routes() {
   if (r === 'users') return <Users key="all" />;
   if (r === 'students') return <Users key="own" own />;
   if (r === 'payments') return <Payments />;
+  if (r === 'commission') return <Commission />;
+  if (r === 'bill') return <MyBill />;
   if (r === 'terms') return <Terms />;
   if (r === 'studio') return <Studio parts={parts.slice(1)} />;
   if (r === 'tasks') return <Redirect to="/inbox" />; // old links: given homework and replies are in the inbox

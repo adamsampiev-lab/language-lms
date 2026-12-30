@@ -386,6 +386,64 @@ service cloud.firestore {
       allow create, update: if isSelf(uid) && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
     }
 
+    // lessonTime/{code}_{studentUid}: how long a student was in a live lesson together with the tutor
+    // (the owner's commission is counted from it, 2026-12-30). Only the student's app writes it: the
+    // time only grows, never faster than the clock, and only while the tutor's app gives signs of life.
+    // The tutor reads it and can't change it; nobody deletes it.
+    match /lessonTime/{id} {
+      function going(code, tutor) {
+        let l = get(/databases/$(database)/documents/liveSessions/$(code)).data;
+        return l.tutorUid == tutor && (l.active == true || l.updatedAt > request.time - duration.value(5, 'm'))
+          && get(/databases/$(database)/documents/liveSessions/$(code)/host/$(tutor)).data.at > request.time - duration.value(20, 'm');
+      }
+      allow get, list: if isAdmin() || (signedIn() && resource.data.studentUid == request.auth.uid) || (isTutor() && resource.data.tutorUid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['code', 'tutorUid', 'tutorName', 'studentUid', 'studentName', 'from', 'at', 'sec'])
+        && request.resource.data.studentUid == request.auth.uid && request.resource.data.tutorUid != request.auth.uid
+        && request.resource.data.code is string && id == request.resource.data.code + '_' + request.auth.uid
+        && request.resource.data.tutorName is string && request.resource.data.tutorName.size() <= 100
+        && request.resource.data.studentName is string && request.resource.data.studentName.size() <= 100
+        && request.resource.data.from == request.time && request.resource.data.at == request.time && request.resource.data.sec == 0
+        && going(request.resource.data.code, request.resource.data.tutorUid);
+      allow update: if signedIn() && resource.data.studentUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['at', 'sec'])
+        && request.resource.data.at == request.time && request.resource.data.sec is int
+        && request.resource.data.sec >= resource.data.sec
+        && request.resource.data.sec <= (request.time.toMillis() - resource.data.from.toMillis()) / 1000 + 5
+        && going(resource.data.code, resource.data.tutorUid);
+      allow delete: if false;
+    }
+
+    // lessonAnswers/{code}_{uid} or {classId}-{start}_{uid}: a student's answer about a recorded or a
+    // planned lesson. Only the admin and that student read it, the tutor does not.
+    match /lessonAnswers/{id} {
+      allow get, list: if isAdmin() || (signedIn() && resource.data.studentUid == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['kind', 'classId', 'tutorUid', 'studentUid', 'studentName', 'ans', 'on', 'at'])
+        && request.resource.data.studentName is string && request.resource.data.studentName.size() <= 100
+        && request.resource.data.on is number && request.resource.data.at == request.time
+        && ((request.resource.data.kind == 'time' && request.resource.data.ans in ['yes', 'no'] && request.resource.data.classId == ''
+            && get(/databases/$(database)/documents/lessonTime/$(id)).data.studentUid == request.auth.uid
+            && get(/databases/$(database)/documents/lessonTime/$(id)).data.tutorUid == request.resource.data.tutorUid)
+          || (request.resource.data.kind == 'plan' && request.resource.data.ans in ['other', 'none']
+            && id == request.resource.data.classId + '-' + string(request.resource.data.on) + '_' + request.auth.uid
+            && request.auth.uid in get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.members
+            && get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.tutorUid == request.resource.data.tutorUid));
+      allow update, delete: if false;
+    }
+
+    // tutorTerms/{tutorUid}: the price of an hour and the owner's percentage, with the days they changed;
+    // tutorBills/{tutorUid}_{month}: what the tutor has paid. The admin writes, the tutor reads own.
+    match /tutorTerms/{uid} {
+      allow get: if isAdmin() || (isTutor() && isSelf(uid));
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+    }
+    match /tutorBills/{id} {
+      allow get, list: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
     match /liveSessions/{code} {
       allow get: if signedIn();
       allow list: if false;
@@ -402,6 +460,13 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sact', 'updatedAt'])
         && request.resource.data.sact.by == request.auth.uid
         && request.resource.data.sact.get('t', false) == false;
+      // host/{tutorUid}: the tutor's sign of life; the students' apps count the time by it
+      match /host/{uid} {
+        allow get: if signedIn();
+        allow list, delete: if false;
+        allow create, update: if isSelf(uid) && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
+          && get(/databases/$(database)/documents/liveSessions/$(code)).data.tutorUid == uid;
+      }
       // who/{uid}: a student's sign of life in a running lesson; written by that student only,
       // read by the lesson's tutor only
       match /who/{uid} {

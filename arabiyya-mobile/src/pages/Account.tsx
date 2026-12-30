@@ -449,6 +449,7 @@ function ProfileView({ p }: { p: Profile }) {
         ['video', 'codeLesson', '/live'],
         ['pen', 'studio', '/studio'],
         ...(isBoss(p) ? ([['person', 'users', '/users'], ['star', 'payments', '/payments']] as [string, 'users' | 'payments', string][]) : []),
+        ...(p.role === 'admin' ? ([['percent', 'commission', '/commission']] as [string, 'commission', string][]) : [['percent', 'myBill', '/bill'] as [string, 'myBill', string]]),
       ]
     : [
         ['mail', 'inbox', '/inbox', true],
