@@ -1,13 +1,14 @@
 // The tutor's inbox: homework students sent from the app. Open one, read the ticks and what the
 // student wrote, leave a comment and a mark: the student sees it in the inbox.
 import { useEffect, useState } from 'react';
-import { backend, useAccount, type Submission } from '../backend';
+import { backend, useAccount, type Submission, type TrialRequest } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go, useRoute } from '../router';
 import { refreshInbox } from '../work';
 import { StudentInbox } from './StudentInbox';
 import { useHwItems, useLessonLabel } from '../content';
+import { CopyBtn } from '../components/Contact';
 import { Icon } from '../components/ui';
 import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
 
@@ -65,6 +66,56 @@ export function SubItems({ s, link }: { s: Submission; link?: boolean }) {
   );
 }
 
+/** Requests for a trial lesson (the admin): whom to write to. */
+function Trials() {
+  const a = useA();
+  const { lang } = useI18n();
+  const [list, setList] = useState<TrialRequest[]>([]);
+  const load = () => backend().then((b) => b.listTrials()).then(setList, () => {});
+  useEffect(() => void load(), []);
+  const mark = async (x: TrialRequest, done: boolean) => {
+    await (await backend()).setTrialDone(x.uid, done);
+    await load();
+    refreshInbox();
+  };
+  const row = (x: TrialRequest) => (
+    <Panel key={x.uid} className="stack trial-card">
+      <div>
+        <b dir="auto">{x.name}</b> <small className="muted">{fmtDate(x.at, lang)}</small>
+        {x.when && <p dir="auto">{x.when}</p>}
+      </div>
+      <div className="pay-line">
+        <b className="pay-value" dir="auto">
+          {x.contact}
+        </b>
+        <CopyBtn text={x.contact} />
+      </div>
+      <button className={`btn small ${x.done ? 'ghost' : ''}`} onClick={() => void mark(x, !x.done)}>
+        {a(x.done ? 'trBack' : 'trDone')}
+      </button>
+    </Panel>
+  );
+  const fresh = list.filter((x) => !x.done);
+  const old = list.filter((x) => x.done);
+  if (!list.length) return null;
+  return (
+    <section className="trials">
+      <h2 className="pf-cap">
+        {a('trT')} {fresh.length > 0 && <span className="count-badge">{fresh.length}</span>}
+      </h2>
+      <div className="cards-col">{fresh.map(row)}</div>
+      {old.length > 0 && (
+        <details>
+          <summary className="muted">
+            {a('trDone')}: {old.length}
+          </summary>
+          <div className="cards-col">{old.map(row)}</div>
+        </details>
+      )}
+    </section>
+  );
+}
+
 export function Inbox() {
   const a = useA();
   const { t, lang } = useI18n();
@@ -101,6 +152,7 @@ export function Inbox() {
     <Shell>
       <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a('inbox')]]} />
       <h1 className="display page-title">{a('inbox')}</h1>
+      {user.role === 'admin' && <Trials />}
       <PillToggle
         dense
         options={[

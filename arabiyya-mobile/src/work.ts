@@ -44,7 +44,16 @@ function shared<T>(ask: (uid: string) => Promise<T>, none: T) {
   };
 }
 const tasks = shared<Assignment[]>((uid) => backend().then((b) => b.listAssignments(uid)), []);
-const inbox = shared<number>(() => backend().then((b) => b.listSubmissions(true, true)).then((l) => l.length), 0);
+const inbox = shared<number>(
+  (uid) =>
+    backend().then(async (b) => {
+      // the admin also has the requests for a trial lesson
+      const trials = b.isAdminUid(uid).then(async (yes) => (yes ? (await b.listTrials()).filter((x) => !x.done).length : 0));
+      const [l, n] = await Promise.all([b.listSubmissions(true, true), trials.catch(() => 0)]);
+      return l.length + n;
+    }),
+  0,
+);
 
 /** Homework given to the signed-in student (null while loading, and for guests and staff). */
 export function useMyTasks() {

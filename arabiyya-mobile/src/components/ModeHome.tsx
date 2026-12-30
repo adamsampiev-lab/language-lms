@@ -1,13 +1,13 @@
 // Home's middle block (owner 2026-12-23): the hero stays on top and the levels and sections stay
 // below; the switch «Самообучение / С репетитором» (tutors: «Подготовка / Занятия») changes only this.
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useAccount } from '../backend';
 import { useA } from '../acc-strings';
 import { go } from '../router';
 import { dayStamp, readDays, useProgress, useSettings } from '../store';
-import { TUTOR } from '../config';
 import { Icon } from './ui';
 import { CodeField } from './CodeField';
+import { ContactSheet } from './Contact';
 import { Panel } from './shell';
 import { WeekCalendar } from './Week';
 import { useClasses } from '../classes';
@@ -116,12 +116,7 @@ function MyTutor() {
 /** No tutor yet: what lessons with a tutor give, a trial lesson and the tutor's code. */
 function FindTutor() {
   const a = useA();
-  const trial = () => {
-    const msg = encodeURIComponent(a('mTrialMsg'));
-    if (TUTOR.telegram) window.open(`https://t.me/${TUTOR.telegram}?text=${msg}`, '_blank', 'noopener');
-    else if (TUTOR.whatsapp) window.open(`https://wa.me/${TUTOR.whatsapp}?text=${msg}`, '_blank', 'noopener');
-    else if (TUTOR.email) location.href = `mailto:${TUTOR.email}?subject=${msg}`;
-  };
+  const [ask, setAsk] = useState(false);
   return (
     <Panel className="promo-card">
       <h3 className="display">{a('mPromoT')}</h3>
@@ -130,13 +125,14 @@ function FindTutor() {
         <li>{a('mPromo2')}</li>
         <li>{a('mPromo3')}</li>
       </ul>
-      <button className="btn block glow" onClick={trial}>
+      <button className="btn block glow" onClick={() => setAsk(true)}>
         {a('mTrial')}
       </button>
       <div className="promo-code">
         <span className="muted small">{a('anyCode')}</span>
         <CodeField />
       </div>
+      {ask && <ContactSheet onClose={() => setAsk(false)} />}
     </Panel>
   );
 }

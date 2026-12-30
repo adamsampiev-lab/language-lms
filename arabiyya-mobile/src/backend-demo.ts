@@ -1,6 +1,6 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
-import type { AppInfo, Assignment, Bill, ClassPlan, Group, Impl, Invite, LessonAnswer, LessonFile, LessonTime, LessonVideo, LiveDoc, LiveWho, Message, Payment, Plan, Profile, Submission, Terms, TutorCard } from './backend';
+import type { AppInfo, Assignment, Bill, ClassPlan, Group, Impl, Invite, LessonAnswer, LessonFile, LessonTime, LessonVideo, LiveDoc, LiveWho, Message, Payment, Plan, Profile, Submission, Terms, TrialRequest, TutorCard } from './backend';
 import { idbDel, idbPut } from './video';
 import { newCode } from './backend';
 import type { Progress } from './store';
@@ -34,6 +34,7 @@ interface DB {
   answers?: Record<string, LessonAnswer>;
   terms?: Record<string, Terms[]>;
   bills?: Record<string, Bill>;
+  trials?: Record<string, TrialRequest>;
   me: string | null;
 }
 const KEY = 'yusr.demo';
@@ -516,6 +517,23 @@ export function create(): Impl {
     async setBill(tutorUid, month, amount) {
       const db = read();
       db.bills = { ...db.bills, [`${tutorUid}_${month}`]: { tutorUid, month, amount } };
+      write(db);
+    },
+    async sendTrial(contact, when) {
+      const db = read();
+      const uid = me()!;
+      db.trials = { ...db.trials, [uid]: { uid, name: db.users[uid].name, contact, when, at: Date.now(), done: false } };
+      write(db);
+    },
+    async myTrial() {
+      return read().trials?.[me()!] ?? null;
+    },
+    async listTrials() {
+      return Object.values(read().trials ?? {}).sort((x, y) => y.at - x.at);
+    },
+    async setTrialDone(uid, done) {
+      const db = read();
+      if (db.trials?.[uid]) db.trials[uid].done = done;
       write(db);
     },
     async getTutorCard(uid) {

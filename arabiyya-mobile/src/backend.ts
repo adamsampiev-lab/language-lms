@@ -236,6 +236,16 @@ export interface LiveActs {
   l: LiveAct[];
 }
 
+/** «Записаться на пробный урок»: one request per person, read by the admin. */
+export interface TrialRequest {
+  uid: string;
+  name: string;
+  contact: string;
+  when: string;
+  at: number;
+  done: boolean; // the admin has got in touch
+}
+
 export interface Impl {
   watchAuth(cb: (p: Profile | null) => void): void;
   signUp(name: string, email: string, password: string): Promise<void>;
@@ -276,6 +286,10 @@ export interface Impl {
   saveTerms(tutorUid: string, log: Terms[]): Promise<void>; // the admin
   listBills(): Promise<Bill[]>; // the admin: all; a tutor: own
   setBill(tutorUid: string, month: string, amount: number): Promise<void>; // the admin; 0 takes the mark off
+  sendTrial(contact: string, when: string): Promise<void>; // the signed-in person; a second one replaces the first
+  myTrial(): Promise<TrialRequest | null>;
+  listTrials(): Promise<TrialRequest[]>; // the admin, newest first
+  setTrialDone(uid: string, done: boolean): Promise<void>; // the admin
   getTutorCard(uid: string): Promise<TutorCard | null>;
   setTutorCard(card: TutorCard): Promise<void>; // the signed-in tutor's own card
   loadProgress(): Promise<Partial<Progress> | null>; // the signed-in user's progress on the server

@@ -444,6 +444,21 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // trialRequests/{uid}: «Записаться на пробный урок», one per person. Only the admin and its author
+    // read it (there is a phone or a nickname inside); the admin marks it as answered.
+    match /trialRequests/{uid} {
+      allow get: if isSelf(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'contact', 'when', 'at', 'done'])
+        && request.resource.data.uid == uid && request.resource.data.at == request.time && request.resource.data.done == false
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.contact is string && request.resource.data.contact.size() >= 3 && request.resource.data.contact.size() <= 100
+        && request.resource.data.when is string && request.resource.data.when.size() <= 200;
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']) && request.resource.data.done is bool;
+      allow delete: if isAdmin();
+    }
+
     match /liveSessions/{code} {
       allow get: if signedIn();
       allow list: if false;

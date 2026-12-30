@@ -1688,3 +1688,37 @@ a.btn { text-decoration: none; }
 .lb-menu .send-inbox .btn-row .btn { width: auto; }
 .lb-menu .send-inbox .si-go { justify-content: center; background: #C9992E; }
 .start-learn { margin-top: 14px; }
+
+/* the profile as a list of rows under captions (owner 2026-12-30) */
+.pf-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 0 16px; align-items: start; margin-bottom: 18px; }
+.pf-cap { margin: 20px 4px 8px; font-size: 16px; font-weight: 700; color: var(--accent-ink); }
+.pf-list { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.pf-item + .pf-item { border-top: 1px solid var(--line); }
+.pf-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; border: 0; background: none; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+.pf-row:hover { background: var(--surface2); }
+.pf-row .icon { width: 24px; height: 24px; flex: none; color: var(--accent-ink); }
+.pf-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pf-t b { font-weight: 600; line-height: 1.3; }
+.pf-t small { font-size: 14px; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; text-align: start; }
+.pf-row .count-badge { margin: 0; flex: none; }
+.pf-go { width: 9px; height: 9px; flex: none; border: solid var(--muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+[dir='rtl'] .pf-go { transform: rotate(-135deg); }
+.pf-row[aria-expanded=false] .pf-go { transform: rotate(135deg); }
+.pf-row[aria-expanded=true] .pf-go { transform: rotate(-45deg); }
+.pf-body { padding: 4px 14px 16px; }
+
+/* booking a trial lesson */
+.contact-sheet { max-height: 92dvh; overflow-y: auto; }
+.ct-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.ct-head h2 { margin: 0; font-size: 22px; line-height: 1.2; }
+.ct-or { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.ct-qr { display: flex; align-items: center; gap: 14px; }
+.ct-qr .stack { min-width: 0; font-size: 15px; }
+.qr { width: 132px; height: 132px; flex: none; border-radius: 10px; }
+.trials { margin-bottom: 20px; }
+.trials details { margin-top: 12px; }
+.trials summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.trial-card p { margin: 4px 0 0; }
+.sheet.contact-sheet { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.pf-body { padding-top: 14px; }
+.profile-t .small, .pf-t small { align-self: flex-start; max-width: 100%; }

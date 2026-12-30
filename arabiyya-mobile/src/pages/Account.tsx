@@ -2,15 +2,18 @@
 // the profile: role, access and plan, tiles to the person's pages, sign out.
 import { flushBeforeSignOut, markNewAccount } from '../sync';
 import { USES_FIREBASE } from '../firebase-config';
-import { PlanLine, useAccessText } from '../components/Pay';
-import { useEffect, useState } from 'react';
+import { isWaiting, rub, useAccessText } from '../components/Pay';
+import { useEffect, useState, type ReactNode } from 'react';
 import { accessInfo, backend, cleanCard, errKey, hasContacts, isBoss, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
-import { useA } from '../acc-strings';
+import { fmtTime, useA } from '../acc-strings';
+import { DAY, dayKey, upcoming, useClasses } from '../classes';
+import { useFacts } from '../profile-facts';
 import { useI18n } from '../i18n';
 import { go } from '../router';
 import { useProgress } from '../store';
 import { Icon } from '../components/ui';
-import { Crumbs, Eyebrow, Panel, PillToggle, Shell, WorkCount } from '../components/shell';
+import { Crumbs, Panel, PillToggle, Shell, useWorkCount } from '../components/shell';
+import { ContactSheet } from '../components/Contact';
 import { CodeField, tryCode } from '../components/CodeField';
 import { Stepper } from '../components/Stepper';
 
@@ -355,7 +358,6 @@ function ContactFields({ card, onChange }: { card: TutorCard; onChange: (c: Tuto
   const f = (k: keyof TutorCard) => (e: React.ChangeEvent<HTMLInputElement>) => onChange({ ...card, [k]: e.target.value });
   return (
     <div className="contact-fields">
-      <strong>{a('myContacts')}</strong>
       <small className="muted">{a('myContactsHint')}</small>
       <label className="fld">
         <span>{a('tgUser')}</span>
@@ -374,7 +376,7 @@ function ContactFields({ card, onChange }: { card: TutorCard; onChange: (c: Tuto
 }
 
 /** A tutor's own contacts, as students see them when sending homework. */
-function MyContacts({ p }: { p: Profile }) {
+function MyContacts({ p, onSaved }: { p: Profile; onSaved: (c: TutorCard) => void }) {
   const a = useA();
   const [card, setCard] = useState<TutorCard | null>(null);
   const [state, setState] = useState<'' | 'saved' | 'err'>('');
@@ -388,6 +390,7 @@ function MyContacts({ p }: { p: Profile }) {
       const c = cleanCard({ ...card, name: card.name || p.name });
       await (await backend()).setTutorCard(c);
       setCard(c);
+      onSaved(c);
       tutorCard(p.uid, true);
       setState('saved');
     } catch {
@@ -395,7 +398,6 @@ function MyContacts({ p }: { p: Profile }) {
     }
   };
   return (
-    <Panel className="reveal">
       <form className="auth-form" onSubmit={save}>
         <ContactFields
           card={card}
@@ -408,26 +410,30 @@ function MyContacts({ p }: { p: Profile }) {
         {state === 'err' && <p className="form-err">{a('errUnknown')}</p>}
         <button className="btn block">{a('save')}</button>
       </form>
-    </Panel>
   );
 }
 
-/** A student's tutor (from the last lesson by code). */
-function MyTutor({ uid }: { uid: string | null }) {
+/** «Мой репетитор», opened: contacts, or how to find one; and the field for a code. */
+function MyTutor({ card }: { card: TutorCard | null }) {
   const a = useA();
-  const [card, setCard] = useState<TutorCard | null>(null);
-  useEffect(() => {
-    if (uid) tutorCard(uid).then(setCard);
-  }, [uid]);
+  const [ask, setAsk] = useState(false);
   return (
-    <div className="access-row">
-      <Eyebrow>{a('myTutor')}</Eyebrow>
-      <span>{uid ? card?.name || '…' : <span className="muted small">{a('noTutorYet')}</span>}</span>
-      {uid && card && hasContacts(card) && (
-        <span className="muted small" dir="ltr">
+    <div className="stack">
+      {card && hasContacts(card) && (
+        <span className="muted" dir="ltr">
           {[card.telegram && `@${card.telegram}`, card.whatsapp && `+${card.whatsapp}`, card.email].filter(Boolean).join(' · ')}
         </span>
       )}
+      {!card && (
+        <button className="btn block" onClick={() => setAsk(true)}>
+          {a('mTrial')}
+        </button>
+      )}
+      <div>
+        <span className="muted small">{a('anyCode')}</span>
+        <CodeField />
+      </div>
+      {ask && <ContactSheet onClose={() => setAsk(false)} />}
     </div>
   );
 }
@@ -437,6 +443,59 @@ export function RoleTag({ p }: { p: Profile }) {
   return <span className={`role-tag role-${p.role}`}>{a(p.role === 'admin' ? 'roleAdmin' : p.co ? 'roleCo' : p.role === 'tutor' ? 'roleTutor' : 'roleStudent')}</span>;
 }
 
+interface RowDef {
+  icon: string;
+  title: string;
+  sub?: string;
+  n?: number;
+  to?: string; // a page, or
+  body?: ReactNode; // what unfolds under the row
+}
+/** One group of the profile: a caption and its rows from top to bottom (owner 2026-12-30). */
+function Rows({ title, rows }: { title: string; rows: RowDef[] }) {
+  const [open, setOpen] = useState('');
+  return (
+    <section className="pf-group">
+      <h2 className="pf-cap">{title}</h2>
+      <div className="pf-list">
+        {rows.map((r) => {
+          const on = open === r.title;
+          return (
+            <div key={r.title} className="pf-item">
+              <button className="pf-row" onClick={() => (r.to ? go(r.to) : setOpen(on ? '' : r.title))} aria-expanded={r.body ? on : undefined}>
+                <Icon name={r.icon} />
+                <span className="pf-t">
+                  <b>{r.title}</b>
+                  {r.sub && <small dir="auto">{r.sub}</small>}
+                </span>
+                {!!r.n && <span className="count-badge">{r.n}</span>}
+                <span className="pf-go" aria-hidden="true" />
+              </button>
+              {on && <div className="pf-body">{r.body}</div>}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/** «Сегодня в 18:00, Амина»: the nearest lesson of the calendar. */
+function useNextLesson(staff: boolean) {
+  const a = useA();
+  const { lang } = useI18n();
+  const list = useClasses();
+  if (!list) return undefined;
+  const now = Date.now();
+  const o = upcoming(list, now, now + 60 * DAY)[0];
+  if (!o) return a('pfNoLessons');
+  const k = dayKey(o.at);
+  const time = fmtTime(o.at, lang);
+  const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
+  const day = k === dayKey(now) ? `${a('pfToday')} ${time}` : k === dayKey(now + DAY) ? `${a('pfTomorrow')} ${time}` : `${new Date(o.at).toLocaleDateString(loc, { day: 'numeric', month: 'long' })}, ${time}`;
+  return staff && o.c.title ? `${day}, ${o.c.title}` : day;
+}
+
 function ProfileView({ p }: { p: Profile }) {
   const a = useA();
   const acc = accessInfo(p);
@@ -444,21 +503,57 @@ function ProfileView({ p }: { p: Profile }) {
   const staff = p.role !== 'student';
   const prog = useProgress();
   const started = Object.keys(prog.done).length > 0;
-  const tiles: [string, Parameters<typeof a>[0], string, boolean?][] = staff
+  const f = useFacts(p);
+  const count = useWorkCount();
+  const next = useNextLesson(staff);
+  const [card, setCard] = useState<TutorCard | null | undefined>(undefined);
+  const cardOf = staff ? p.uid : p.tutorUid;
+  useEffect(() => {
+    if (!cardOf) return setCard(null);
+    tutorCard(cardOf).then(setCard, () => setCard(null));
+  }, [cardOf]);
+  const inbox: RowDef = { icon: 'mail', title: a('inbox'), sub: count ? `${a('pfNew')}: ${count}` : a('pfNoNew'), n: count, to: '/inbox' };
+  const calendar: RowDef = { icon: 'calendar', title: a('calendar'), sub: next, to: '/calendar' };
+  const access = staff ? a('fullAccess') : acc.has ? accText(acc) : a('noAccess');
+  const due = f.due === undefined ? undefined : `${a('pfDue')}: ${rub(f.due)}`;
+  const people: RowDef = {
+    icon: 'users',
+    title: a('students'),
+    sub: [f.students !== undefined && `${a('pfStudents')}: ${f.students}`, f.groups !== undefined && `${a('pfGroups')}: ${f.groups}`].filter(Boolean).join(', ') || undefined,
+    to: '/students',
+  };
+  const studio: RowDef = { icon: 'pen', title: a('studio'), sub: a('pfStudio'), to: '/studio' };
+  const live: RowDef = { icon: 'video', title: a('codeLesson'), sub: a('pfStart'), to: '/live' };
+  const contacts: RowDef = {
+    icon: 'send',
+    title: a('pfContacts'),
+    sub: card === undefined ? undefined : card && hasContacts(card) ? [card.telegram && `@${card.telegram}`, card.whatsapp && `+${card.whatsapp}`, card.email].filter(Boolean).join(', ') : a('pfNoContacts'),
+    body: <MyContacts p={p} onSaved={setCard} />,
+  };
+  const payments: RowDef = { icon: 'star', title: a('payments'), sub: f.waiting === undefined ? undefined : f.waiting ? `${a('pfWaiting')}: ${f.waiting}` : a('pfNoWaiting'), n: f.waiting, to: '/payments' };
+  const users: RowDef = { icon: 'person', title: a('users'), sub: f.users === undefined ? undefined : `${a('pfUsers')}: ${f.users}`, to: '/users' };
+  const groups: [string, RowDef[]][] = !staff
     ? [
-        ['mail', 'inbox', '/inbox', true],
-        ['users', 'students', '/students'],
-        ['calendar', 'calendar', '/calendar'],
-        ['video', 'codeLesson', '/live'],
-        ['pen', 'studio', '/studio'],
-        ...(isBoss(p) ? ([['person', 'users', '/users'], ['star', 'payments', '/payments']] as [string, 'users' | 'payments', string][]) : []),
-        ...(p.role === 'admin' ? ([['percent', 'commission', '/commission']] as [string, 'commission', string][]) : [['percent', 'myBill', '/bill'] as [string, 'myBill', string]]),
+        [a('pfStudy'), [inbox, calendar]],
+        [
+          a('pfAccount'),
+          [
+            { icon: 'person', title: a('myTutor'), sub: p.tutorUid ? card?.name : a('pfNoTutor'), body: <MyTutor card={p.tutorUid ? (card ?? { name: '', telegram: '', whatsapp: '', email: '' }) : null} /> },
+            { icon: 'star', title: a('pricing'), sub: [p.plan && a(p.plan === 'self' ? 'planSelf' : 'planLive'), isWaiting(p) && a('payWait')].filter(Boolean).join(', ') || access, to: '/pricing' },
+          ],
+        ],
       ]
-    : [
-        ['mail', 'inbox', '/inbox', true],
-        ['calendar', 'calendar', '/calendar'],
-        ['star', 'pricing', '/pricing'],
-      ];
+    : isBoss(p)
+      ? [
+          [a('pfLessons'), [inbox, calendar, live, studio]],
+          [a('pfPeople'), [people, users, contacts]],
+          [a('pfMoney'), [payments, p.role === 'admin' ? { icon: 'percent', title: a('commission'), sub: due, to: '/commission' } : { icon: 'percent', title: a('myBill'), sub: due, to: '/bill' }]],
+        ]
+      : [
+          [a('pfLessons'), [inbox, calendar, live]],
+          [a('pfMine'), [people, studio]],
+          [a('myBill'), [{ icon: 'percent', title: a('myBill'), sub: due, to: '/bill' }, contacts]],
+        ];
   return (
     <>
       <Panel className="profile-card reveal">
@@ -469,18 +564,10 @@ function ProfileView({ p }: { p: Profile }) {
             <span className="muted small" dir="ltr">
               {p.email}
             </span>
+            <span className={`small ${staff || acc.has ? 'ok-text' : 'bad-text'}`}>{access}</span>
           </div>
           <RoleTag p={p} />
         </div>
-        <div className="access-row">
-          <Eyebrow>{a('access')}</Eyebrow>
-          <span className={acc.has ? 'ok-text' : 'bad-text'}>
-            {staff ? a('fullAccess') : acc.has ? accText(acc) : a('noAccess')}
-          </span>
-        </div>
-        {!staff && <PlanLine p={p} />}
-        {!staff && <MyTutor uid={p.tutorUid} />}
-        {!staff && <TutorCodeEntry />}
         {staff && <NewTutor p={p} />}
       </Panel>
       {!staff && (
@@ -488,38 +575,14 @@ function ProfileView({ p }: { p: Profile }) {
           {a(started ? 'contLearn' : 'startLearn')}
         </button>
       )}
-      {staff && <MyContacts p={p} />}
-      <div className="acc-links reveal">
-        {tiles.map(([icon, name, to, count]) => (
-          <Panel key={to} className="mini-card" onClick={() => go(to)}>
-            <Icon name={icon} />
-            <span className="mini-title">
-              {a(name)} {count && <WorkCount />}
-            </span>
-          </Panel>
+      <div className="pf-groups reveal">
+        {groups.map(([title, rows]) => (
+          <Rows key={title} title={title} rows={rows} />
         ))}
       </div>
       <button className="btn ghost wide" onClick={async () => (await flushBeforeSignOut(), (await backend()).signOut())}>
         {a('signOut')}
       </button>
     </>
-  );
-}
-
-/** A student types a code: the tutor's, or a lesson's. */
-function TutorCodeEntry() {
-  const a = useA();
-  const [open, setOpen] = useState(false);
-  if (!open)
-    return (
-      <button className="btn text small" onClick={() => setOpen(true)}>
-        {a('haveTutor')}
-      </button>
-    );
-  return (
-    <div>
-      <span className="muted small">{a('anyCode')}</span>
-      <CodeField />
-    </div>
   );
 }

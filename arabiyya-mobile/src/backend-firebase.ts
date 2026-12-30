@@ -35,7 +35,7 @@ import {
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
 import { newCode as newInviteCode } from './backend';
-import type { Assignment, Bill, ClassPlan, Group, Impl, LessonAnswer, LessonFile, LessonTime, LessonVideo, LiveDoc, Message, Payment, Profile, Role, Submission, Terms, TutorCard } from './backend';
+import type { Assignment, Bill, ClassPlan, Group, Impl, LessonAnswer, LessonFile, LessonTime, LessonVideo, LiveDoc, Message, Payment, Profile, Role, Submission, Terms, TrialRequest, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
 
@@ -552,6 +552,22 @@ export function create(): Impl {
     },
     async setBill(tutorUid, month, amount) {
       await setDoc(doc(db, 'tutorBills', `${tutorUid}_${month}`), { tutorUid, month, amount, at: serverTimestamp() });
+    },
+    async sendTrial(contact, when) {
+      const u = auth.currentUser!;
+      const name = String((await getDoc(doc(db, 'users', u.uid))).data()?.name ?? '');
+      await setDoc(doc(db, 'trialRequests', u.uid), { uid: u.uid, name: name.slice(0, 100), contact, when, at: serverTimestamp(), done: false });
+    },
+    async myTrial() {
+      const d = (await getDoc(doc(db, 'trialRequests', auth.currentUser!.uid))).data();
+      return d ? { ...(d as TrialRequest), at: ms(d.at) ?? Date.now() } : null;
+    },
+    async listTrials() {
+      const s = await getDocs(collection(db, 'trialRequests'));
+      return s.docs.map((d) => ({ ...(d.data() as TrialRequest), uid: d.id, at: ms(d.data().at) ?? Date.now() })).sort((x, y) => y.at - x.at);
+    },
+    async setTrialDone(uid, done) {
+      await updateDoc(doc(db, 'trialRequests', uid), { done });
     },
     async getTutorCard(uid) {
       const s = await getDoc(doc(db, 'tutorCards', uid));

@@ -2,12 +2,13 @@
 // recorded; money goes by a plain transfer to the details the admin filled in, and the tutor or the
 // admin confirms it on the student's card.
 import { useEffect, useRef, useState } from 'react';
-import { PRICING, TUTOR } from '../config';
+import { PRICING } from '../config';
 import { accessInfo, backend, DEFAULT_CARD, hasContacts, tutorCard, useAccount, type TutorCard } from '../backend';
 import { useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go, useRoute } from '../router';
 import { useAppInfo } from '../access';
+import { ContactSheet } from '../components/Contact';
 import { Icon } from '../components/ui';
 import { isWaiting, useAccessText } from '../components/Pay';
 import { Crumbs, Eyebrow, Panel, Shell } from '../components/shell';
@@ -17,6 +18,7 @@ export function Pricing() {
   const { t } = useI18n();
   const { user } = useAccount();
   const [pay, setPay] = useState(useRoute().query.has('pay') && !!user);
+  const [ask, setAsk] = useState(false); // the window «Записаться на пробный урок»
   const student = user?.role === 'student';
   const signUp = (back: string) => {
     sessionStorage.setItem('authMode', 'up');
@@ -85,20 +87,19 @@ export function Pricing() {
           </Eyebrow>
           <div className="plan-price">{price(PRICING.liveHour, 'perHour')}</div>
           <p className="muted">{a('planLiveText')}</p>
-          {TUTOR.telegram && (
-            <a
-              className="btn block"
-              href={`https://t.me/${TUTOR.telegram}?text=${encodeURIComponent(t('bookText'))}`}
-              target="_blank"
-              rel="noopener"
-              onClick={() => student && void backend().then((b) => b.choosePlan('tutor', false)).catch(() => {})}
-            >
-              <Icon name="send" /> {t('bookLesson')}
-            </a>
-          )}
+          <button
+            className="btn block"
+            onClick={() => {
+              if (student) void backend().then((b) => b.choosePlan('tutor', false)).catch(() => {});
+              setAsk(true);
+            }}
+          >
+            {t('bookLesson')}
+          </button>
         </Panel>
       </div>
       {user && (pay || (student && isWaiting(user))) && <PayCard scroll={pay} />}
+      {ask && <ContactSheet onClose={() => setAsk(false)} />}
     </Shell>
   );
 }
