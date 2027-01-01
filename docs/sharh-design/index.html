@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Шарх: три варианта</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:grid;grid-template-rows:auto minmax(0,1fr);background:#23292b;color:#eceae3;color-scheme:dark;font:600 15px/1.2 system-ui,sans-serif}
+div{display:flex;justify-content:center;gap:4px;padding:calc(5px + env(safe-area-inset-top,0px)) 8px 5px}button{flex:0 1 160px;min-height:44px;border:0;border-radius:11px;background:none;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}button[aria-pressed=true]{background:#eceae3;color:#23292b}button:focus-visible{outline:2px solid #fff;outline-offset:1px}i{width:14px;height:14px;border-radius:4px;box-shadow:0 0 0 1.5px #ffffff80}iframe{width:100%;height:100%;border:0;display:block}
+#dev{display:none}#stage{display:block;padding:0;min-height:0;position:relative;overflow:hidden}
+@media(min-width:700px){#bar{justify-content:space-between;padding-inline:14px}#bar>div{padding:0;justify-content:flex-start}#dev{display:flex}#bar button{flex:0 0 auto;padding:0 18px}
+body.ph #stage{background:radial-gradient(60% 70% at 50% 40%,#4b5a5d,#23292b)}body.ph #f{position:absolute;left:50%;top:50%;width:390px;height:844px;border:0;border-radius:48px;transform:translate(-50%,-50%) scale(var(--k,1));box-shadow:0 0 0 3px #0c0f10,0 0 0 11px #15191a,0 0 0 13px #6e7779,0 40px 80px -10px #000c}}</style></head>
+<body><div id="bar"><div role="group" aria-label="Вариант дизайна"><button type="button" id="v-grafit" data-v="grafit"><i style="background:#465053"></i>Графит</button><button type="button" id="v-biblioteka" data-v="biblioteka"><i style="background:#35594c"></i>Библиотека</button><button type="button" id="v-medina" data-v="medina"><i style="background:#a98a66"></i>Медина</button></div><div role="group" aria-label="Экран" id="dev"><button type="button" id="d-pc" data-d="">Ноутбук</button><button type="button" id="d-ph" data-d="1">Телефон</button></div></div><div id="stage"><iframe id="f" title="Макет приложения Шарх" allow="autoplay"></iframe></div>
+<script>{const H={grafit:1,biblioteka:1,medina:1};
+const f=document.getElementById('f'),st=document.getElementById('stage'),B=[...document.querySelectorAll('[data-v]')],P=[...document.querySelectorAll('[data-d]')];
+let v='grafit',ph=false;
+const fit=()=>f.style.setProperty('--k',Math.min(1,(st.clientHeight-44)/844));
+const show=()=>{B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));P.forEach(b=>b.setAttribute('aria-pressed',!!b.dataset.d===ph));document.body.classList.toggle('ph',ph);if(f.getAttribute('src')!==v+'.html')f.setAttribute('src',v+'.html');fit();try{history.replaceState(null,'','#'+v+(ph?'-phone':''))}catch(e){}};
+const read=()=>{const [a,p]=location.hash.slice(1).split('-');v=H[a]?a:'grafit';ph=p==='phone';show()};
+B.forEach(b=>b.onclick=()=>{v=b.dataset.v;show()});P.forEach(b=>b.onclick=()=>{ph=!!b.dataset.d;show()});
+addEventListener('resize',fit);addEventListener('hashchange',read);read()}</script></body></html>
