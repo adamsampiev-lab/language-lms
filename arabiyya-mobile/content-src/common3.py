@@ -129,3 +129,11 @@ def hear(n, page, *items):
 
 def spell(n, page, *items, ar="اِخْتَرِ الكِتابَةَ الصَّحيحَةَ.", ru="выберите правильное написание.", en="choose the right spelling."):
     return gap("d", n, page, *items, ar=ar, ru=ru, en=en)
+
+
+def order(sec, n, page, *sents, ar="رَتِّبِ الأَحْداثَ كَما جاءَتْ في القِصَّةِ.", ru="расставьте события по порядку.", en="put the events in the right order."):
+    """The sentences are given in the right order; the page shows them mixed."""
+    k = len(sents)
+    mix = [sents[i] for i in ([4, 1, 5, 2, 0, 3][:6] if k == 6 else [3, 0, 4, 1, 2] if k == 5 else [(i * 3 + 2) % k for i in range(k)] if k % 3 else [(i * 2 + 1) % k if k % 2 else (i + k // 2) % k for i in range(k)])]
+    assert sorted(mix) == sorted(sents), "order(): the mixed list lost a sentence"
+    return step("order", x(sec, n, ar, ru, en), page, items=list(sents), start=mix)
