@@ -1,16 +1,22 @@
+// App icon: the calligraphic ش on graphite over the star of the background. node tools/icon.cjs
+const fs = require('fs');
+const path = require('path');
 const { chromium } = require('playwright');
-const font = '/home/user/language-lms/sharh-mobile/node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-700-normal.woff2';
+const root = path.resolve(__dirname, '..');
+const font = fs.readFileSync(path.join(root, 'node_modules/@fontsource/aref-ruqaa/files/aref-ruqaa-arabic-700-normal.woff2')).toString('base64');
+const star = (r) => Array.from({ length: 16 }, (_, j) => { const g = (j * Math.PI) / 8, q = j % 2 ? r * 0.765 : r; return `${j ? 'L' : 'M'}${50 + q * Math.cos(g)} ${50 + q * Math.sin(g)}`; }).join('') + 'Z';
+const html = (s) => `<style>@font-face{font-family:R;src:url(data:font/woff2;base64,${font})}body{margin:0}
+.i{width:${s}px;height:${s}px;position:relative;overflow:hidden;background:radial-gradient(70% 70% at 15% 10%,#5d7a70,transparent 75%),radial-gradient(70% 70% at 95% 95%,#4b5f6c,transparent 75%),#364246}
+svg{position:absolute;inset:0;fill:none;stroke:#ffffff3d;stroke-width:.9}b{position:absolute;inset:0;display:grid;place-items:center;font:700 ${s * 0.56}px/1 R;color:#f0efeb;padding-bottom:${s * 0.1}px;box-sizing:border-box}</style>
+<div class="i"><svg viewBox="0 0 100 100">${[46, 36].map((r) => [0, 22.5].map((a) => `<path d="${star(r)}" transform="rotate(${a} 50 50)"/>`).join('')).join('')}</svg><b>ش</b></div>`;
 (async () => {
-const b = await chromium.launch();
-for (const size of [192, 512]) {
-  const p = await b.newPage({ viewport: { width: size, height: size } });
-  const r=size*0.035;
-  await p.setContent(`<style>@font-face{font-family:N;src:url(file://${font})}
-  body{margin:0}.bg{width:${size}px;height:${size}px;background:#0B0B0B;display:grid;place-items:center}
-  .c{width:${size*0.84}px;height:${size*0.84}px;border-radius:50%;border:${r}px solid #D4A437;box-shadow:inset 0 0 0 ${r*1.2}px #0B0B0B, inset 0 0 0 ${r*1.6}px #D4A437;display:grid;place-items:center;box-sizing:border-box;color:#D4A437;font:700 ${size*0.5}px/1 N}
-  span{transform:translateY(-${size*0.12}px)}</style><div class="bg"><div class="c"><span>ش</span></div></div>`);
-  await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
-  await p.screenshot({ path: 'public/icons/icon-' + size + '.png' });
-}
-await b.close();
+  const b = await chromium.launch();
+  for (const s of [192, 512]) {
+    const p = await b.newPage({ viewport: { width: s, height: s } });
+    await p.setContent(html(s));
+    await p.evaluate(() => document.fonts.ready);
+    await p.waitForTimeout(200);
+    await p.screenshot({ path: path.join(root, `public/icons/icon-${s}.png`) });
+  }
+  await b.close();
 })();

@@ -1,10 +1,10 @@
-// Account: sign in / sign up (everyone signs up as a student; only the admin appoints tutors), then
+// Account: sign in / sign up (everyone signs up as a student; the tutor's account is set once in Firebase), then
 // the profile: role, access and plan, tiles to the person's pages, sign out.
 import { flushBeforeSignOut, markNewAccount } from '../sync';
 import { USES_FIREBASE } from '../firebase-config';
-import { isWaiting, rub, useAccessText } from '../components/Pay';
+import { isWaiting, useAccessText } from '../components/Pay';
 import { useEffect, useState, type ReactNode } from 'react';
-import { accessInfo, backend, cutTutor, errKey, hasContacts, isBoss, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
+import { accessInfo, backend, cutTutor, errKey, hasContacts, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
 import { fmtTime, useA } from '../acc-strings';
 import { DAY, dayKey, upcoming, useClasses } from '../classes';
 import { useFacts } from '../profile-facts';
@@ -332,14 +332,14 @@ function Onboard({ p }: { p: Profile }) {
   );
 }
 
-/** A tutor the admin has just appointed: save the video room, invite students. */
+/** The tutor's first visit: save the video room, invite students. */
 function NewTutor({ p }: { p: Profile }) {
   const a = useA();
   const [room, setRoom] = useState<string | null>(null);
   useEffect(() => {
     tutorCard(p.uid, true).then((c) => setRoom(c?.room ?? ''));
   }, [p.uid]);
-  if (p.role !== 'tutor' || room !== '') return null;
+  if (room !== '') return null;
   return (
     <div className="stack tutor-steps">
       <h3 className="display">{a('youAreTutor')}</h3>
@@ -382,7 +382,7 @@ function MyTutor({ card }: { card: TutorCard | null }) {
 
 export function RoleTag({ p }: { p: Profile }) {
   const a = useA();
-  return <span className={`role-tag role-${p.role}`}>{a(p.role === 'admin' ? 'roleAdmin' : p.co ? 'roleCo' : p.role === 'tutor' ? 'roleTutor' : 'roleStudent')}</span>;
+  return <span className={`role-tag role-${p.role}`}>{a(p.role === 'student' ? 'roleStudent' : 'roleTutor')}</span>;
 }
 
 interface RowDef {
@@ -433,7 +433,7 @@ function useNextLesson(staff: boolean) {
   if (!o) return a('pfNoLessons');
   const k = dayKey(o.at);
   const time = fmtTime(o.at, lang);
-  const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
+  const loc = lang === 'ar' ? 'ar' : 'ru-RU';
   const day = k === dayKey(now) ? `${a('pfToday')} ${time}` : k === dayKey(now + DAY) ? `${a('pfTomorrow')} ${time}` : `${new Date(o.at).toLocaleDateString(loc, { day: 'numeric', month: 'long' })}, ${time}`;
   return staff && o.c.title ? `${day}, ${o.c.title}` : day;
 }
@@ -457,7 +457,6 @@ function ProfileView({ p }: { p: Profile }) {
   const inbox: RowDef = { icon: 'mail', title: a('inbox'), sub: count ? `${a('pfNew')}: ${count}` : a('pfNoNew'), n: count, to: '/inbox' };
   const calendar: RowDef = { icon: 'calendar', title: a('calendar'), sub: next, to: '/calendar' };
   const access = staff ? a('fullAccess') : acc.has ? accText(acc) : a('noAccess');
-  const due = f.due === undefined ? undefined : `${a('pfDue')}: ${rub(f.due)}`;
   const people: RowDef = {
     icon: 'users',
     title: a('students'),
@@ -467,8 +466,6 @@ function ProfileView({ p }: { p: Profile }) {
   const studio: RowDef = { icon: 'pen', title: a('studio'), sub: a('pfStudio'), to: '/studio' };
   const live: RowDef = { icon: 'video', title: a('codeLesson'), sub: a('pfStart'), to: '/live' };
   const payments: RowDef = { icon: 'star', title: a('payments'), sub: f.waiting === undefined ? undefined : f.waiting ? `${a('pfWaiting')}: ${f.waiting}` : a('pfNoWaiting'), n: f.waiting, to: '/payments' };
-  const bill: RowDef = p.role === 'admin' ? { icon: 'percent', title: a('commission'), sub: due, to: '/commission' } : { icon: 'percent', title: a('myBill'), sub: due, to: '/bill' };
-  const users: RowDef = { icon: 'person', title: a('users'), sub: f.users === undefined ? undefined : `${a('pfUsers')}: ${f.users}`, to: '/users' };
   const groups: [string, RowDef[]][] = !staff
     ? [
         [a('pfLessons'), [calendar, inbox]],
@@ -483,8 +480,7 @@ function ProfileView({ p }: { p: Profile }) {
     : [
         [a('pfLessons'), [calendar, live]],
         [a('pfPeople'), [people, inbox]],
-        [a('pfManage'), isBoss(p) ? [studio, users] : [studio, bill]],
-        ...(isBoss(p) ? [[a('pfMoney'), [payments, bill]] as [string, RowDef[]]] : []),
+        [a('pfManage'), [studio, payments]],
       ];
   return (
     <>

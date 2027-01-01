@@ -11,7 +11,6 @@ import { Crumbs, PillToggle, Shell } from '../components/shell';
 import { ArKeys } from '../components/ArKeys';
 import { cleanAnswer } from '../script';
 import { FormsSheet, useFormId } from './Forms';
-import type { Lang } from '../types';
 import { scoped, useProgress, wordScore, wordTime } from '../store';
 import { useSynced } from '../livesync';
 import { inLive, useLive } from '../backend';
@@ -22,7 +21,7 @@ import type { UnitMeta } from '../types';
 type Mode = 'flash' | 'list' | 'speed' | 'type';
 type Dir = 'ar' | 'tr'; // which side is shown as the prompt
 
-const meaningOf = (w: WordEntry, lang: Lang) => (lang === 'ar' ? w.tr?.en : w.tr?.[lang] || w.tr?.en) || '';
+const meaningOf = (w: WordEntry) => w.tr?.ru || w.tr?.en || '';
 const shuffle = <T,>(a: T[]) => {
   const b = [...a];
   for (let i = b.length - 1; i > 0; i--) {
@@ -140,7 +139,7 @@ function WordList({ list, q: given }: { list: WordEntry[]; q?: string }) {
     const qa = cleanAnswer(q);
     const qt = normTr(q);
     if (!qa && !qt) return list;
-    return list.filter((w) => (qa && cleanAnswer(w.ar).includes(qa)) || (qt && normTr(meaningOf(w, lang)).includes(qt)));
+    return list.filter((w) => (qa && cleanAnswer(w.ar).includes(qa)) || (qt && normTr(meaningOf(w)).includes(qt)));
   }, [list, q, lang]);
   const shown = found.slice(0, 150 * more);
   return (
@@ -157,7 +156,7 @@ function WordList({ list, q: given }: { list: WordEntry[]; q?: string }) {
           <li key={i} className="wlist-row">
             <Play text={w.ar} small />
             <Ar className="wlist-ar">{w.ar}</Ar>
-            <span className="wlist-tr">{meaningOf(w, lang)}</span>
+            <span className="wlist-tr">{meaningOf(w)}</span>
           </li>
         ))}
       </ul>
@@ -174,8 +173,8 @@ function WordList({ list, q: given }: { list: WordEntry[]; q?: string }) {
 
 /** The prompt or answer side of a word: Arabic (with play button) or the meaning. */
 function Side({ w, arabic, big }: { w: WordEntry; arabic: boolean; big?: boolean }) {
-  const { lang } = useI18n();
-  return arabic ? <Ar big={big}>{w.ar}</Ar> : <span className={big ? 'w-mean big' : 'w-mean'}>{meaningOf(w, lang)}</span>;
+  
+  return arabic ? <Ar big={big}>{w.ar}</Ar> : <span className={big ? 'w-mean big' : 'w-mean'}>{meaningOf(w)}</span>;
 }
 
 /** «Формы слова» button for words that have a forms table; opens them in a sheet over the practice. */
@@ -266,8 +265,8 @@ const clock = (ms: number, tenths = false) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` + (tenths ? `.${Math.floor((ms % 1000) / 100)}` : '');
 };
 function Speed({ list, dir, listKey, onEnd }: { list: WordEntry[]; dir: Dir; listKey: string; onEnd?: (pct: number) => void }) {
-  const { t, lang } = useI18n();
-  const label = (w: WordEntry) => (dir === 'ar' ? meaningOf(w, lang) : w.ar);
+  const { t } = useI18n();
+  const label = (w: WordEntry) => (dir === 'ar' ? meaningOf(w) : w.ar);
   const [run, setRun] = useSynced<Run>(`sp:${dir}`, NO_RUN);
   const [res, setRes] = useSynced<Result | null>(`spr:${dir}`, null);
   const [now, setNow] = useState(0);
@@ -393,7 +392,7 @@ function Speed({ list, dir, listKey, onEnd }: { list: WordEntry[]; dir: Dir; lis
             className={`opt ${run.chosen !== null && o === i ? 'right' : ''} ${run.chosen === o && o !== i ? 'wrong' : ''}`}
             onClick={() => answer(o)}
           >
-            {dir === 'ar' ? <span className="w-mean">{meaningOf(list[o], lang)}</span> : <Ar>{list[o].ar}</Ar>}
+            {dir === 'ar' ? <span className="w-mean">{meaningOf(list[o])}</span> : <Ar>{list[o].ar}</Ar>}
           </button>
         ))}
       </div>
@@ -410,9 +409,9 @@ const normTr = (s: string) =>
     .replace(/[.,!?;:"'«»\-–—?]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-function checkTyped(input: string, w: WordEntry, toArabic: boolean, lang: Lang) {
+function checkTyped(input: string, w: WordEntry, toArabic: boolean) {
   if (toArabic) return cleanAnswer(input) === cleanAnswer(w.ar) && input.trim() !== '';
-  const want = meaningOf(w, lang).replace(/\(.*?\)/g, '');
+  const want = meaningOf(w).replace(/\(.*?\)/g, '');
   const variants = want.split(/[,;/]/).map(normTr).filter(Boolean);
   const got = normTr(input);
   return !!got && (variants.includes(got) || normTr(want) === got);
@@ -436,7 +435,7 @@ function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (
   const check = () => {
     if (res !== null) return next();
     if (!text.trim()) return setEmpty(true);
-    const r = checkTyped(text, w, toArabic, lang);
+    const r = checkTyped(text, w, toArabic);
     setRes(r);
     if (first === null) {
       setFirst(r);

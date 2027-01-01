@@ -2,9 +2,8 @@
 // Every page shows the count (top bar) and needs the given homework (locks), so the answer is kept
 // here and asked again at most once a minute, or right after something changed.
 import { useEffect, useSyncExternalStore } from 'react';
-import { backend, useAccount, type Assignment, type LessonAnswer, type LessonTime, type Submission } from './backend';
-import { useMessages, myClasses } from './running';
-import { questions, type Question } from './commission';
+import { backend, useAccount, type Assignment, type Submission } from './backend';
+import { useMessages } from './running';
 
 const FRESH = 60000;
 interface Box<T> {
@@ -79,39 +78,10 @@ const replies = shared<{ list: Submission[]; seen: number }>(
   { list: [], seen: SINCE },
 );
 export const refreshReplies = replies.refresh;
-// ---- questions about lessons: was it so, was it held (answers go to the admin only) ----
-/** Asked only about lessons after this device got this version: earlier ones have no recorded time. */
-const qSince = () => {
-  const k = 'sharh.qsince';
-  if (!localStorage.getItem(k)) localStorage.setItem(k, String(Date.now()));
-  return Number(localStorage.getItem(k)) || Date.now();
-};
-const asked = shared<{ times: LessonTime[]; answers: LessonAnswer[]; admins: string[]; checked: string[] } | null>(
-  () =>
-    backend().then(async (b) => {
-      const [times, answers] = await Promise.all([b.lessonTimes(), b.lessonAnswers()]);
-      const tutors = [...new Set([...times, ...myClasses()].map((x) => x.tutorUid))];
-      const yes = await Promise.all(tutors.map((t) => b.isAdminUid(t)));
-      return { times, answers, checked: tutors, admins: tutors.filter((_, i) => yes[i]) };
-    }),
-  null,
-);
-export const refreshQuestions = asked.refresh;
-function useQuestions(uid: string): Question[] {
-  const d = asked.use(uid);
-  const plans = myClasses();
-  // a plan that came after the answer: whose it is must be known before anything is asked
-  const missing = !!d && plans.some((c) => !d.checked.includes(c.tutorUid));
-  useEffect(() => {
-    if (missing) asked.refresh();
-  }, [missing]);
-  return d && uid && !missing ? questions(uid, d.times, d.answers, plans, qSince(), d.admins) : [];
-}
 export function useStudentInbox() {
   const { user } = useAccount();
   const messages = useMessages();
   const r = replies.use(user?.role === 'student' ? user.uid : '');
-  const ask = useQuestions(user?.role === 'student' ? user.uid : '');
-  const unread = ask.length + (messages ?? []).filter((m) => !m.readAt).length + (r?.list ?? []).filter((x) => x.status === 'checked' && (x.checkedAt ?? 0) > r!.seen).length;
-  return { messages, replies: r?.list ?? null, seen: r?.seen ?? 0, unread, ask };
+  const unread = (messages ?? []).filter((m) => !m.readAt).length + (r?.list ?? []).filter((x) => x.status === 'checked' && (x.checkedAt ?? 0) > r!.seen).length;
+  return { messages, replies: r?.list ?? null, seen: r?.seen ?? 0, unread };
 }

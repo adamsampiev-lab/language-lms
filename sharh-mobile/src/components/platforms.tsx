@@ -1,7 +1,7 @@
 // Video-call platforms: names, colours, link detection, 'new meeting' pages.
 export interface Platform {
   id: string;
-  name: { ru: string; en: string; ar: string };
+  name: { ru: string; ar: string };
   color: string;
   letter: string;
   match: RegExp;
@@ -9,13 +9,13 @@ export interface Platform {
 }
 
 export const PLATFORMS: Platform[] = [
-  { id: 'zoom', name: { ru: 'Zoom', en: 'Zoom', ar: 'زووم' }, color: '#2D8CFF', letter: 'Z', match: /zoom\.(us|com)/i, create: 'https://zoom.us/start/videomeeting' },
-  { id: 'meet', name: { ru: 'Google Meet', en: 'Google Meet', ar: 'جوجل ميت' }, color: '#00897B', letter: 'M', match: /meet\.google\.com/i, create: 'https://meet.google.com/new' },
-  { id: 'telemost', name: { ru: 'Яндекс Телемост', en: 'Yandex Telemost', ar: 'ياندكس تيليموست' }, color: '#FC3F1D', letter: 'Я', match: /telemost\.yandex|telemost\.360\.yandex/i, create: 'https://telemost.yandex.ru/' },
-  { id: 'jitsi', name: { ru: 'Jitsi Meet', en: 'Jitsi Meet', ar: 'جيتسي' }, color: '#1D76BA', letter: 'J', match: /meet\.jit\.si|jitsi/i },
-  { id: 'telegram', name: { ru: 'Telegram', en: 'Telegram', ar: 'تيليجرام' }, color: '#229ED9', letter: 'T', match: /t\.me|telegram/i },
-  { id: 'whatsapp', name: { ru: 'WhatsApp', en: 'WhatsApp', ar: 'واتساب' }, color: '#25D366', letter: 'W', match: /wa\.me|whatsapp/i },
-  { id: 'skype', name: { ru: 'Skype / Teams', en: 'Skype / Teams', ar: 'سكايب / تيمز' }, color: '#5059C9', letter: 'S', match: /skype|teams\.(microsoft|live)/i },
+  { id: 'zoom', name: { ru: 'Zoom', ar: 'زووم' }, color: '#2D8CFF', letter: 'Z', match: /zoom\.(us|com)/i, create: 'https://zoom.us/start/videomeeting' },
+  { id: 'meet', name: { ru: 'Google Meet', ar: 'جوجل ميت' }, color: '#00897B', letter: 'M', match: /meet\.google\.com/i, create: 'https://meet.google.com/new' },
+  { id: 'telemost', name: { ru: 'Яндекс Телемост', ar: 'ياندكس تيليموست' }, color: '#FC3F1D', letter: 'Я', match: /telemost\.yandex|telemost\.360\.yandex/i, create: 'https://telemost.yandex.ru/' },
+  { id: 'jitsi', name: { ru: 'Jitsi Meet', ar: 'جيتسي' }, color: '#1D76BA', letter: 'J', match: /meet\.jit\.si|jitsi/i },
+  { id: 'telegram', name: { ru: 'Telegram', ar: 'تيليجرام' }, color: '#229ED9', letter: 'T', match: /t\.me|telegram/i },
+  { id: 'whatsapp', name: { ru: 'WhatsApp', ar: 'واتساب' }, color: '#25D366', letter: 'W', match: /wa\.me|whatsapp/i },
+  { id: 'skype', name: { ru: 'Skype / Teams', ar: 'سكايب / تيمز' }, color: '#5059C9', letter: 'S', match: /skype|teams\.(microsoft|live)/i },
 ];
 
 export const detect = (url: string) => PLATFORMS.find((p) => p.match.test(url));

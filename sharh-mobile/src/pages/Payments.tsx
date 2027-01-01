@@ -40,7 +40,7 @@ export function Payments() {
   const sum = shown.reduce((n, p) => n + (p.cancelled ? 0 : p.amount), 0);
   const waiting = (users ?? []).filter((u) => u.role === 'student' && isWaiting(u));
   const free = (users ?? []).filter(isFree);
-  const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
+  const loc = lang === 'ar' ? 'ar' : 'ru-RU';
   return (
     <Shell>
       <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a('payments')]]} />

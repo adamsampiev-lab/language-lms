@@ -14,7 +14,7 @@ type SavedBoard = { id: string; scope: string; title: string; at: number; who: s
 
 const KEY = 'sharh.boards';
 const LW = 1000; // logical width
-const COLOURS = ['ink', '#D4A437', '#C8323C', '#2E6FB0', '#2E8B57'];
+const COLOURS = ['ink', '#D09A3A', '#C8323C', '#2E6FB0', '#2E8B57'];
 const SIZES = [3, 7, 16];
 
 /** Every stroke has a name, so that "undo" takes the same one off both screens. */
@@ -32,10 +32,10 @@ function writeBoards(b: SavedBoard[]) {
   localStorage.setItem(scoped(KEY), JSON.stringify(b));
 }
 
-const ink = (c: string, bg: Bg) => (c === 'ink' ? (bg === 'dark' ? '#F3EBD8' : '#15120D') : c);
+const ink = (c: string, bg: Bg) => (c === 'ink' ? (bg === 'dark' ? '#F0EFEB' : '#2B3133') : c);
 
 function drawPaper(g: CanvasRenderingContext2D, w: number, h: number, bg: Bg, paper: Paper, k: number) {
-  g.fillStyle = bg === 'dark' ? '#14201C' : '#FBF7EE';
+  g.fillStyle = bg === 'dark' ? '#22282A' : '#F7F7F4';
   g.fillRect(0, 0, w, h);
   if (paper === 'plain') return;
   g.strokeStyle = bg === 'dark' ? 'rgba(243,235,216,.12)' : 'rgba(21,18,13,.1)';

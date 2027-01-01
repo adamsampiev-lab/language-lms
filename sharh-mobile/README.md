@@ -54,3 +54,10 @@ curl -s -X PATCH -H "Authorization: Bearer $(gcloud auth print-access-token)" -H
 ## Проверка базы (только чтение)
 `python3 tools/check/report.py` в Cloud Shell: показывает прогресс, похожий на скопированный между аккаунтами,
 и все дополнительные файлы уроков. Ничего не меняет.
+
+## Look and scope (owner, 2027-01-01)
+
+- The approved look lives in `src/look.css` (glass, background, corners, home) over the colour tokens at the top of `src/styles.css`; the background pattern and the glass edge are in `src/components/Glass.tsx`. Corners stay small: 18px outside, 14 and 12px inside.
+- Never put `backdrop-filter` on `.panel`: windows opened from inside a panel are `position: fixed` and would be caught in it.
+- One copy = one tutor (the account listed in `admins`). There is no appointing of tutors, no co-admins and no commission. The database rules still know those collections; nothing writes to them.
+- Interface: Russian and Arabic only. English stays in the lesson data and is not shown.

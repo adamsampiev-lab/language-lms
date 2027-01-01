@@ -35,28 +35,28 @@ interface Table { id: string; short: Label; title: Label; // short = the button,
 interface FormItem { id: string; pos: 'verb' | 'noun'; ar: string; past?: string; ru: string; en: string; root: string; unit: string; tables: Table[]; family: string[]; keys: string[] }
 
 const L = {
-  verbs: { ru: 'Глаголы', en: 'Verbs', ar: 'الأفعال' },
-  nouns: { ru: 'Имена', en: 'Nouns', ar: 'الأسماء' },
-  all: { ru: 'Все', en: 'All', ar: 'الكل' },
-  search: { ru: 'Поиск: слово или перевод', en: 'Search: word or meaning', ar: 'بحث' },
-  root: { ru: 'Корень', en: 'Root', ar: 'الجذر' },
-  family: { ru: 'Однокоренные слова', en: 'Same root', ar: 'من الجذر نفسه' },
-  quiz: { ru: 'Проверь себя', en: 'Test yourself', ar: 'اختبر نفسك' },
-  write: { ru: 'Написать', en: 'Write', ar: 'اُكْتُبْ' },
-  table: { ru: 'Таблица', en: 'Table', ar: 'الجدول' },
-  pick: { ru: 'Выберите правильную форму', en: 'Choose the right form', ar: 'اختر الصيغة الصحيحة' },
-  next: { ru: 'Дальше', en: 'Next', ar: 'التالي' },
-  score: { ru: 'Верно', en: 'Correct', ar: 'صحيح' },
-  unit: { ru: 'Юнит', en: 'Unit', ar: 'الوحدة' },
-  r: { ru: 'корень', en: 'root', ar: 'الجذر' },
-  p: { ru: 'шаблон', en: 'pattern', ar: 'الوزن' },
-  x: { ru: 'приставка', en: 'prefix', ar: 'سابقة' },
-  s: { ru: 'окончание', en: 'ending', ar: 'لاحقة' },
-  q: { ru: 'частица', en: 'particle', ar: 'أداة' },
-  tapHint: { ru: 'Нажмите на форму, чтобы послушать', en: 'Tap a form to hear it', ar: 'اضغط للاستماع' },
-  verb: { ru: 'глагол', en: 'verb', ar: 'فعل' },
-  noun: { ru: 'имя', en: 'noun', ar: 'اسم' },
-  empty: { ru: 'Ничего не найдено', en: 'Nothing found', ar: 'لا شيء' },
+  verbs: { ru: 'Глаголы', ar: 'الأفعال' },
+  nouns: { ru: 'Имена', ar: 'الأسماء' },
+  all: { ru: 'Все', ar: 'الكل' },
+  search: { ru: 'Поиск: слово или перевод', ar: 'بحث' },
+  root: { ru: 'Корень', ar: 'الجذر' },
+  family: { ru: 'Однокоренные слова', ar: 'من الجذر نفسه' },
+  quiz: { ru: 'Проверь себя', ar: 'اختبر نفسك' },
+  write: { ru: 'Написать', ar: 'اُكْتُبْ' },
+  table: { ru: 'Таблица', ar: 'الجدول' },
+  pick: { ru: 'Выберите правильную форму', ar: 'اختر الصيغة الصحيحة' },
+  next: { ru: 'Дальше', ar: 'التالي' },
+  score: { ru: 'Верно', ar: 'صحيح' },
+  unit: { ru: 'Юнит', ar: 'الوحدة' },
+  r: { ru: 'корень', ar: 'الجذر' },
+  p: { ru: 'шаблон', ar: 'الوزن' },
+  x: { ru: 'приставка', ar: 'سابقة' },
+  s: { ru: 'окончание', ar: 'لاحقة' },
+  q: { ru: 'частица', ar: 'أداة' },
+  tapHint: { ru: 'Нажмите на форму, чтобы послушать', ar: 'اضغط للاستماع' },
+  verb: { ru: 'глагол', ar: 'فعل' },
+  noun: { ru: 'имя', ar: 'اسم' },
+  empty: { ru: 'Ничего не найдено', ar: 'لا شيء' },
 };
 const tx = (l: Record<string, string> | Label, lang: Lang) => (l as unknown as Record<string, string>)[lang] || l.en;
 const cellText = (c: Cell) => c.map(([, s]) => s).join('').trim();
@@ -108,7 +108,7 @@ function FormUnits({ items }: { items: FormItem[] }) {
     const l = items.filter((x) => x.unit === u.id);
     return { text: l.length ? <>{count(l.length, lang, N_WORDS)} <span className="ul-more">· {say2(l)}</span></> : t('soon'), to: l.length ? () => go('/forms/' + u.id) : undefined };
   };
-  const found = items.filter((x) => (cleanAnswer(q) && cleanAnswer(x.ar).includes(cleanAnswer(q))) || (x[lang === 'ar' ? 'en' : lang] || '').toLowerCase().includes(q.trim().toLowerCase()));
+  const found = items.filter((x) => (cleanAnswer(q) && cleanAnswer(x.ar).includes(cleanAnswer(q))) || (x['ru'] || '').toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <Shell>
       <Crumbs items={[[t('home'), '/'], [t('forms')]]} />
@@ -156,7 +156,7 @@ function FormRows({ list, noUnit }: { list: FormItem[]; noUnit?: boolean }) {
         <button key={x.id} className="panel tap fm-row" onClick={() => go('/forms/' + x.id)}>
           <span className="fm-row-ar" dir="rtl">{fullVowels(x.ar)}</span>
           <span className="fm-row-t">
-            <b>{lang === 'ar' ? x.en : x[lang]}</b>
+            <b>{x.ru}</b>
             <span className="muted">
               {tx(x.pos === 'verb' ? L.verb : L.noun, lang)} · {tx(L.root, lang)} <bdi dir="rtl">{x.root}</bdi>
               {!noUnit && ` · ${tx(L.unit, lang)} ${Number(x.unit.slice(3))}`}
@@ -194,7 +194,7 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
       <div className="fm-head panel">
         <button className="fm-big" dir="rtl" onClick={() => say(item.ar)}>{harakat ? fullVowels(item.ar) : stripMarks(item.ar)}</button>
         <div className="fm-head-t">
-          <b>{lang === 'ar' ? item.en : item[lang]}</b>
+          <b>{item.ru}</b>
           <span className="muted">{tx(item.pos === 'verb' ? L.verb : L.noun, lang)}{item.past ? ` · ${item.past}` : ''}</span>
           <span className="fm-root">
             {tx(L.root, lang)}:{' '}
@@ -224,7 +224,7 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
         </div>
       </div>
       {mode !== 'write' && <h2 className="fm-title">{tx(table.title, lang)}</h2>}
-      {mode === 'write' ? <FormsWrite key={item.id} id={item.id} meaning={lang === 'ar' ? item.en : item[lang]} tasks={tasks} lang={lang} /> : mode === 'quiz' ? <Quiz key={item.id + tab} id={item.id + tab} table={table} marks={harakat} lang={lang} /> : <TableView table={table} marks={harakat} lang={lang} />}
+      {mode === 'write' ? <FormsWrite key={item.id} id={item.id} meaning={item.ru} tasks={tasks} lang={lang} /> : mode === 'quiz' ? <Quiz key={item.id + tab} id={item.id + tab} table={table} marks={harakat} lang={lang} /> : <TableView table={table} marks={harakat} lang={lang} />}
       {mode !== 'write' && table.note && <p className="ibox fm-note">{tx(table.note, lang)}</p>}
       {fam.length > 0 && (
         <>
@@ -232,7 +232,7 @@ function FormBody({ item, items, onOpen }: { item: FormItem; items: FormItem[]; 
           <div className="fm-family">
             {fam.map((f) => (
               <button key={f.id} className="fm-chip" onClick={() => onOpen(f.id)}>
-                <span dir="rtl">{fullVowels(f.ar)}</span> <span className="muted">{lang === 'ar' ? f.en : f[lang]}</span>
+                <span dir="rtl">{fullVowels(f.ar)}</span> <span className="muted">{f.ru}</span>
               </button>
             ))}
           </div>

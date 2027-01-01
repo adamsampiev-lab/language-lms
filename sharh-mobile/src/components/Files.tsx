@@ -7,27 +7,25 @@ import type { Lang } from '../types';
 import { Icon } from './ui';
 
 const T: Record<string, Record<Lang, string>> = {
-  title: { ar: 'مواد إضافية', en: 'Extra materials', ru: 'Дополнительные материалы' },
+  title: { ar: 'مواد إضافية', ru: 'Дополнительные материалы' },
   intro: {
     ar: 'هُنا يَتْرُكُ المُعَلِّمُ مِلَفّاتٍ إِضافِيَّةً وَرَوابِطَ إِلى مَوادِّ التَّطْبيقِ وَإِلى مَوادَّ خارِجِيَّةٍ.',
-    en: 'Here the tutor leaves extra files, links to materials in the app and to outside materials.',
     ru: 'Здесь репетитор оставляет дополнительные файлы, ссылки к материалам приложения и ко внешним материалам.',
   },
-  empty: { ar: 'لا توجد ملفات بعد.', en: 'No files yet.', ru: 'Пока нет файлов.' },
+  empty: { ar: 'لا توجد ملفات بعد.', ru: 'Пока нет файлов.' },
   emptyStaff: {
     ar: 'أضف ملفات PDF أو Word لهذا الدرس: يراها الطلاب هنا.',
-    en: 'Add PDF or Word files for this lesson: students see them here.',
     ru: 'Добавьте PDF или Word к этому уроку: ученики увидят их здесь.',
   },
-  add: { ar: 'إضافة ملف PDF أو Word', en: 'Add a PDF or Word file', ru: 'Добавить PDF или Word' },
-  open: { ar: 'فتح', en: 'Open', ru: 'Открыть' },
-  del: { ar: 'حذف', en: 'Delete', ru: 'Удалить' },
-  sure: { ar: 'تأكيد الحذف', en: 'Really delete', ru: 'Точно удалить' },
-  big: { ar: 'الملف أكبر من 20 ميغابايت.', en: 'The file is larger than 20 MB.', ru: 'Файл больше 20 МБ.' },
-  bigDemo: { ar: 'في النسخة التجريبية: حتى 2 ميغابايت.', en: 'In the demo: up to 2 MB.', ru: 'В демо: до 2 МБ.' },
-  kind: { ar: 'فقط PDF أو Word.', en: 'Only PDF or Word.', ru: 'Только PDF или Word.' },
-  err: { ar: 'تعذّر الرفع. حاول مرة أخرى.', en: 'Upload failed. Try again.', ru: 'Не удалось загрузить. Попробуйте ещё раз.' },
-  loading: { ar: 'جارٍ الرفع', en: 'Uploading', ru: 'Загрузка' },
+  add: { ar: 'إضافة ملف PDF أو Word', ru: 'Добавить PDF или Word' },
+  open: { ar: 'فتح', ru: 'Открыть' },
+  del: { ar: 'حذف', ru: 'Удалить' },
+  sure: { ar: 'تأكيد الحذف', ru: 'Точно удалить' },
+  big: { ar: 'الملف أكبر من 20 ميغابايت.', ru: 'Файл больше 20 МБ.' },
+  bigDemo: { ar: 'في النسخة التجريبية: حتى 2 ميغابايت.', ru: 'В демо: до 2 МБ.' },
+  kind: { ar: 'فقط PDF أو Word.', ru: 'Только PDF или Word.' },
+  err: { ar: 'تعذّر الرفع. حاول مرة أخرى.', ru: 'Не удалось загрузить. Попробуйте ещё раз.' },
+  loading: { ar: 'جارٍ الرفع', ru: 'Загрузка' },
 };
 
 // ---- per-lesson cache, shared by the lesson page and the editors

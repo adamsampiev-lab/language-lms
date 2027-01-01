@@ -1,6 +1,7 @@
 // The frame around every screen, in the Çay & Türkçe style: a white top bar
 // (logo + name, Words, display sheet, settings), a grey mode strip, then the page.
 // Plus the small shared pieces: page width, breadcrumbs, eyebrow, tag, panel, pill toggle.
+import { Backdrop, useLens } from './Glass';
 import { BoardHost, openHereBoard, setBoardHere } from './BoardHost';
 import { LiveBanner } from './LiveBanner';
 import { useInboxCount, useMyTasks, useStudentInbox } from '../work';
@@ -15,20 +16,23 @@ import { answerAdopt, useAdoptAsk } from '../sync';
 import { Icon, Mixed } from './ui';
 import type { Lang } from '../types';
 
-export function Shell({ children, banner = true }: { children: ReactNode; banner?: boolean }) {
-  const { t } = useI18n();
+export function Shell({ children }: { children: ReactNode }) {
+  const { t, lang } = useI18n();
   const s = useSettings();
   const [sheet, setSheet] = useState(false);
   const { parts } = useRoute();
   const who = useSyncExternalStore(onOwnerChange, currentOwner);
+  const bar = useRef<HTMLElement>(null);
+  const dock = useRef<HTMLElement>(null);
+  useLens(bar);
+  useLens(dock);
   if (parts[0] !== 'lesson') setBoardHere(null);
-  const live = useLive();
-  const liveOn = !!(live.hosting || live.following);
-  const { user } = useAccount();
-  const staff = !!user && user.role !== 'student'; // during a live lesson the banner replaces the mode switch
+  const at = parts[0] ?? '';
+  const board = () => openHereBoard(t('boardFree'));
   return (
     <div className="shell">
-      <header className="appbar">
+      <Backdrop />
+      <header className="appbar" ref={bar}>
         <div className="appbar-in">
           {parts.length > 0 && (
             <button className="icon-btn flip appbar-back" onClick={goBack} aria-label={t('back')} title={t('back')}>
@@ -36,50 +40,70 @@ export function Shell({ children, banner = true }: { children: ReactNode; banner
             </button>
           )}
           <a className="brand" href="#/">
-            <BrandMark />
             <AppName />
           </a>
           <span className="spacer" />
-          <RefMenu at={parts[0] ?? ''} />
-          <button className="icon-btn accent top-link" onClick={() => openHereBoard(t('boardFree'))} aria-label={t('board')} title={t('board')}>
+          <RefMenu at={at} />
+          <button className="icon-btn bar-wide" onClick={board}>
             <Icon name="board" />
             <span className="ib-l">{t('board')}</span>
           </button>
-          <span className="appbar-sep wide-only" />
+          <button className={`icon-btn bar-wide ${at === 'account' ? 'on' : ''}`} aria-current={at === 'account' ? 'page' : undefined} onClick={() => go('/account')}>
+            <Icon name="account" />
+            <span className="ib-l">{t('navProfile')}</span>
+            <WorkCount />
+          </button>
           <button className="icon-btn" onClick={() => setSheet(true)} aria-label={t('settingsSheet')} title={t('settingsSheet')}>
             <Icon name="tune" />
             <span className="ib-l">{t('navSettings')}</span>
           </button>
-          <button className={`icon-btn ${parts[0] === 'account' ? 'on' : ''}`} onClick={() => go('/account')} aria-label={t('navProfile')} title={t('navProfile')}>
-            <Icon name="account" />
-            <WorkCount />
-            <span className="ib-l">{t('navProfile')}</span>
+          <button className="lang-btn" onClick={() => setSetting('lang', lang === 'ar' ? 'ru' : 'ar')} aria-label={lang === 'ar' ? 'Русский' : 'العربية'} lang={lang === 'ar' ? 'ru' : 'ar'}>
+            {lang === 'ar' ? 'РУ' : 'ع'}
           </button>
         </div>
       </header>
-      {banner && !staff && !liveOn && parts.length === 0 && (
-        <div className="modebar" style={uiZoom(s.uiSize)}>
-          <div className="page-w modebar-in">
-            <div className="seg" role="tablist">
-              <span className={`seg-thumb ${s.mode === 'tutor' ? 'end' : ''}`} />
-              <button role="tab" aria-selected={s.mode === 'self'} className={s.mode === 'self' ? 'on' : ''} onClick={() => setSetting('mode', 'self')}>
-                {t('modeSelf')}
-              </button>
-              <button role="tab" aria-selected={s.mode === 'tutor'} className={s.mode === 'tutor' ? 'on' : ''} onClick={() => setSetting('mode', 'tutor')}>
-                {t('modeTutor')}
-              </button>
-            </div>
-            <span className="modebar-text wide-only">{s.mode === 'tutor' ? t('bannerTutor') : t('bannerSelf')}</span>
-          </div>
-        </div>
-      )}
       <LiveBanner />
       <main key={parts.join('/') + '|' + who} className="page-w page enter" style={uiZoom(s.uiSize)}>
         {children}
       </main>
+      <nav className="dock" ref={dock}>
+        <button aria-current={at === '' ? 'page' : undefined} onClick={() => go('/')}>
+          <Icon name="home" />
+          <span>{t('home')}</span>
+        </button>
+        <button onClick={board}>
+          <Icon name="board" />
+          <span>{t('board')}</span>
+        </button>
+        <button aria-current={at === 'account' ? 'page' : undefined} onClick={() => go('/account')}>
+          <Icon name="account" />
+          <WorkCount />
+          <span>{t('navProfile')}</span>
+        </button>
+      </nav>
       {sheet && <DisplaySheet onClose={() => setSheet(false)} />}
       <BoardHost />
       <AdoptAsk />
+    </div>
+  );
+}
+
+/** «Самостоятельно / С репетитором» on the home page; the tutor has one screen and no switch. */
+export function ModeSwitch() {
+  const { t } = useI18n();
+  const { mode } = useSettings();
+  const live = useLive();
+  const { user } = useAccount();
+  if ((user && user.role !== 'student') || live.hosting || live.following) return null;
+  return (
+    <div className="seg" role="group">
+      <span className={`seg-thumb ${mode === 'tutor' ? 'end' : ''}`} />
+      <button aria-pressed={mode === 'self'} className={mode === 'self' ? 'on' : ''} onClick={() => setSetting('mode', 'self')}>
+        {t('modeSelf')}
+      </button>
+      <button aria-pressed={mode === 'tutor'} className={mode === 'tutor' ? 'on' : ''} onClick={() => setSetting('mode', 'tutor')}>
+        {t('modeTutor')}
+      </button>
     </div>
   );
 }
@@ -157,30 +181,20 @@ function AdoptAsk() {
 /** Interface size (owner 2026-12-23): the page content is zoomed; the top bar and the board stay as they are. */
 const uiZoom = (z = 1) => (z === 1 ? undefined : ({ zoom: z, '--ui': z } as CSSProperties));
 
-export function BrandMark({ size = 32 }: { size?: number }) {
-  return (
-    <span className="mark" style={{ width: size, height: size, fontSize: size * 0.62 }} aria-hidden="true">
-      ش
-    </span>
-  );
-}
-
-/** "Sharh شَرْح": Latin name in ink, Arabic name in the accent colour (like the red "&"). */
-export function AppName({ size = 19 }: { size?: number }) {
+/** «شَرْح Шарх»; only the Arabic word in the Arabic interface. */
+export function AppName() {
   const { lang } = useI18n();
-  const latin = lang === 'ru' ? APP.nameRu : APP.name;
   return (
-    <span className="app-name" style={{ fontSize: size }}>
-      <span className="ar-name gold-text">{APP.nameAr}</span>
-      {lang !== 'ar' && <span className="lat-name">{latin}</span>}
+    <span className="app-name">
+      <span className="ar-name" lang="ar">{APP.nameAr}</span>
+      {lang !== 'ar' && <span className="lat-name">{APP.nameRu}</span>}
     </span>
   );
 }
 
 const LANGS: { id: Lang; label: string }[] = [
-  { id: 'ar', label: 'AR' },
-  { id: 'en', label: 'EN' },
-  { id: 'ru', label: 'RU' },
+  { id: 'ar', label: 'العربية' },
+  { id: 'ru', label: 'Русский' },
 ];
 
 /** Bottom sheet with the quick switches: language, vowel marks, light/dark. */
@@ -284,7 +298,7 @@ export function useTheme() {
   const dark = useIsDark();
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#0B0B0B');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#22282A' : '#DDDEDA');
   }, [dark]);
 }
 
@@ -373,9 +387,10 @@ export function WorkCount() {
 }
 
 export function Footer() {
+  const { lang } = useI18n();
   return (
     <footer className="foot">
-      <span>© 2026 {APP.name}</span>
+      <span>© 2027 {lang === 'ar' ? APP.nameAr : APP.nameRu}</span>
     </footer>
   );
 }

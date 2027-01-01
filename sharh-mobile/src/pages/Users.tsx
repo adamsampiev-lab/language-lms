@@ -1,5 +1,5 @@
-// «Пользователи» (admin, co-admin): everyone, roles, payments, the access rule.
-// «Ученики» (tutor, admin): own students, groups and invitations.
+// «Ученики и группы»: everyone who signed up, their payments and progress, groups, invitations, the
+// access rule. One copy of the app = one tutor, so there are no other tutors to appoint.
 import { ADD_FROM, lessonNo } from '../custom';
 import { useEffect, useState, type ReactNode } from 'react';
 import { accessInfo, backend, FOREVER, isBoss, useAccount, type Assignment, type Profile, type Submission } from '../backend';
@@ -10,7 +10,6 @@ import { counted, loadIndex, useLoad } from '../content';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { hwDone } from '../homework';
-import { RoleTag } from './Account';
 import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
 import { Icon } from '../components/ui';
 import { GroupsPanel, InviteBox } from '../components/Groups';
@@ -18,10 +17,9 @@ import { PayBox, useAccessText } from '../components/Pay';
 import { AccessRule, useWhere } from '../components/AccessRule';
 import { cancelLessonsWith } from '../classes';
 
-type F = 'all' | 'tutors' | 'groups';
+type F = 'all' | 'groups';
 
-/** own = «Ученики»: a tutor's (or the admin's) own students, groups and invitations. */
-export function Users({ own }: { own?: boolean }) {
+export function Users() {
   const a = useA();
   const { t, lang } = useI18n();
   const { user } = useAccount();
@@ -30,18 +28,17 @@ export function Users({ own }: { own?: boolean }) {
   const [q, setQ] = useState('');
   const accText = useAccessText();
   const [open, setOpen] = useState<string[]>([]); // cards are folded until their name is pressed
-  const admin = isBoss(user) && !own; // the list of everyone
-  const appoints = user?.role === 'admin' && !own; // roles: only the admin
+  const admin = isBoss(user);
   const staff = user && user.role !== 'student';
   const reload = () => backend().then((b) => b.listUsers(admin).then(setList, () => setList([])));
   useEffect(() => {
     if (staff) reload();
   }, [staff]);
 
-  if (!staff || (!own && !admin))
+  if (!staff)
     return (
       <Shell>
-        <h1 className="display page-title">{a('users')}</h1>
+        <h1 className="display page-title">{a('students')}</h1>
         <p className="muted">{a('onlyStaff')}</p>
       </Shell>
     );
@@ -51,22 +48,20 @@ export function Users({ own }: { own?: boolean }) {
     reload();
   };
   const shown = (list ?? [])
-    .filter((u) => (admin ? true : u.role === 'student' && u.tutorUid === user?.uid))
-    .filter((u) => (f === 'tutors' ? u.role !== 'student' : true))
+    .filter((u) => u.role === 'student')
     .filter((u) => !q || (u.name + ' ' + u.email).toLowerCase().includes(q.toLowerCase()))
-    .sort((x, y) => Number(y.tutorRequest) - Number(x.tutorRequest) || y.createdAt - x.createdAt);
+    .sort((x, y) => y.createdAt - x.createdAt);
   const filters: [F, ReactNode][] = [
     ['all', a('fAll')],
-    ...(admin ? [] : ([['groups', a('groups')]] as [F, ReactNode][])),
-    ...(admin ? ([['tutors', a('fTutors')]] as [F, ReactNode][]) : []),
+    ['groups', a('groups')],
   ];
 
   return (
     <Shell>
-      <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a(admin ? 'users' : 'students')]]} />
-      <h1 className="display page-title">{a(admin ? 'users' : 'students')}</h1>
-      {!admin && <InviteBox />}
-      {admin && list && <AccessRule students={list.filter((u) => u.role === 'student')} admin={appoints} />}
+      <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a('students')]]} />
+      <h1 className="display page-title">{a('students')}</h1>
+      <InviteBox />
+      {admin && list && <AccessRule students={list.filter((u) => u.role === 'student')} admin />}
       <PillToggle dense options={filters} value={f} onChange={(v) => setF(v as F)} />
       {f === 'groups' ? (
         <GroupsPanel students={(list ?? []).filter((u) => u.role === 'student' && u.tutorUid === user?.uid)} onChanged={reload} />
@@ -95,7 +90,6 @@ export function Users({ own }: { own?: boolean }) {
                       </small>
                     )}
                   </span>
-                  <RoleTag p={u} />
                   <Icon name="arrow" />
                 </button>
                 {on && (
@@ -104,48 +98,17 @@ export function Users({ own }: { own?: boolean }) {
                 <div className="user-meta muted small">
                   {a('joined')} {fmtDate(u.createdAt, lang)}
                 </div>
-                {appoints && u.tutorRequest && u.role === 'student' && <p className="pend-box">{a('tutorAsked')}</p>}
-                {u.role === 'student' && u.tutorUid && (admin || u.tutorUid === user?.uid) && <HwSwitch u={u} onChanged={reload} />}
-                {u.role === 'student' && <PayBox u={u} onChanged={reload} />}
-                {u.role === 'student' && <OpenTo u={u} onChanged={reload} />}
-                {u.role === 'student' && <StudentProgress uid={u.uid} />}
+                {u.tutorUid === user?.uid && <HwSwitch u={u} onChanged={reload} />}
+                <PayBox u={u} onChanged={reload} />
+                <OpenTo u={u} onChanged={reload} />
+                <StudentProgress uid={u.uid} />
                 <div className="btn-row">
-                  {appoints && u.role === 'student' && (
-                    <button className="btn small ghost" onClick={() => act((b) => b.setTutor(u.uid, true))}>
-                      {a('approveTutor')}
+                  {u.tutorUid !== user?.uid && (
+                    <button className="btn small" onClick={() => act((b) => b.setStudentTutor(u.uid, user!.uid))}>
+                      {a('takeStudent')}
                     </button>
                   )}
-                  {appoints && u.tutorRequest && u.role === 'student' && (
-                    <button className="btn small text" onClick={() => act((b) => b.setTutor(u.uid, false))}>
-                      {a('decline')}
-                    </button>
-                  )}
-                  {admin && u.role === 'student' && (
-                    <select className="tutor-pick" value={u.tutorUid ?? ''} onChange={(e) => {
-                        const to = e.target.value || null; // read now: by the time the backend answers React has put the old choice back
-                        void act((b) => b.setStudentTutor(u.uid, to));
-                      }} aria-label={a('itsTutor')}>
-                      <option value="">{a('noTutorSet')}</option>
-                      {(list ?? [])
-                        .filter((x) => x.role !== 'student')
-                        .map((x) => (
-                          <option key={x.uid} value={x.uid}>
-                            {a('itsTutor')}: {x.name}
-                          </option>
-                        ))}
-                    </select>
-                  )}
-                  {u.role === 'student' && <CancelLessons uid={u.uid} me={user!} />}
-                  {appoints && u.role === 'tutor' && (
-                    <button className="btn small ghost" onClick={() => act((b) => b.setCoAdmin(u.uid, !u.co))}>
-                      {a(u.co ? 'removeCo' : 'makeCo')}
-                    </button>
-                  )}
-                  {appoints && u.role === 'tutor' && (
-                    <button className="btn small ghost danger" onClick={() => act((b) => b.setTutor(u.uid, false))}>
-                      {a('removeTutor')}
-                    </button>
-                  )}
+                  <CancelLessons uid={u.uid} me={user!} />
                 </div>
                 </>
                 )}

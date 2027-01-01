@@ -18,14 +18,15 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: APP.name,
-        short_name: APP.name,
-        description: 'Arabic course for your phone',
+        name: APP.nameRu,
+        short_name: APP.nameRu,
+        lang: 'ru',
+        description: 'Арабский язык: уроки, слова, грамматика',
         start_url: './',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#0B0B0B',
-        theme_color: '#0B0B0B',
+        background_color: '#DDDEDA',
+        theme_color: '#DDDEDA',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

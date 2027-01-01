@@ -1,7 +1,7 @@
 // Content types. Lesson content lives in public/content/<book>/<unit>.json (built from content-src/).
 // Arabic text is stored fully vowelled; the vowel-marks switch strips marks on screen.
 
-export type Lang = 'ar' | 'en' | 'ru';
+export type Lang = 'ar' | 'ru'; // the interface; lesson data also keeps English, which is not shown
 /** Text in the interface languages; `ar` is the original book wording. */
 export type L = { ar?: string; en?: string; ru?: string };
 /** Picture id: a file in public/img/<book>/<unit>/<id>.webp */

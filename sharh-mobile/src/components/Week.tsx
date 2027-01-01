@@ -21,7 +21,7 @@ export function WeekCalendar({ staff }: { staff: boolean }) {
   const list = useClasses()?.filter((c) => !staff || c.tutorUid === user?.uid);
   const [pick, setPick] = useState<number | null>(null);
   if (!list) return null;
-  const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
+  const loc = lang === 'ar' ? 'ar' : 'ru-RU';
   const today = startOfDay(Date.now());
   const days = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(today);
@@ -75,7 +75,7 @@ export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean
   const { user } = useAccount();
   const [menu, setMenu] = useState<'' | 'add' | 'edit'>('');
   const [busy, setBusy] = useState(false);
-  const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
+  const loc = lang === 'ar' ? 'ar' : 'ru-RU';
   const { c, at } = o;
   const lesson = useLessonLabel(c.route);
   const time = (t: number) => new Date(t).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });

@@ -187,40 +187,6 @@ export interface LiveWho {
   on: boolean;
   n: number; // grows with every sign of life
 }
-/** One student's time in one live lesson (lessonTime/{code}_{studentUid}); written by the student's app. */
-export interface LessonTime {
-  code: string;
-  tutorUid: string;
-  tutorName: string;
-  studentUid: string;
-  studentName: string;
-  from: number;
-  at: number; // the last addition
-  sec: number; // seconds both were there
-}
-/** A tutor's price of an hour (₽) and the owner's percentage, from a day on; only the admin writes it. */
-export interface Terms {
-  from: number;
-  price: number;
-  pct: number;
-}
-/** The commission a tutor has paid for a month ("2026-12"). */
-export interface Bill {
-  tutorUid: string;
-  month: string;
-  amount: number;
-}
-/** A student's answer about a lesson: only the admin reads it, never the tutor. */
-export interface LessonAnswer {
-  id: string; // {code}_{studentUid} or {classId}-{start}_{studentUid}
-  kind: 'time' | 'plan';
-  classId: string;
-  tutorUid: string;
-  studentUid: string;
-  studentName: string;
-  ans: 'yes' | 'no' | 'other' | 'none'; // recorded lesson: yes / no; planned one: held elsewhere / not held
-  on: number; // the lesson
-}
 /** One action: k = route-scoped key (or *name for the whole app), v = JSON value, s = it is a state (only
  *  its latest value matters), not an event. */
 export interface LiveAct {
@@ -260,12 +226,10 @@ export interface Impl {
   listPayments(studentUid?: string): Promise<Payment[]>; // newest first; tutor: own students'
   getAppInfo(): Promise<AppInfo>;
   saveAppInfo(d: Partial<AppInfo>): Promise<void>; // the admin
-  setCoAdmin(uid: string, yes: boolean): Promise<void>; // the admin
   setOpenTo(uid: string, where: string): Promise<void>; // the student's tutor, the (co-)admin
   listUsers(all?: boolean): Promise<Profile[]>; // own students; the admin (and with all = true the co-admin): everyone
   setAccess(uid: string, until: number | null): Promise<void>;
   setFree(uid: string, until: number): Promise<void>; // the admin: free access, never counted as a payment
-  setTutor(uid: string, yes: boolean): Promise<void>;
   setHwRequired(uid: string, on: boolean): Promise<void>; // the student's tutor or the admin
   openLesson(uid: string, where: string, open: boolean): Promise<void>; // one lesson or unit out of turn
   liveCreate(doc: LiveDoc): Promise<void>;
@@ -274,19 +238,7 @@ export interface Impl {
   liveGet(code: string): Promise<LiveDoc | null>;
   liveHere(code: string, on: boolean, name: string): Promise<void>; // the student: I'm in this lesson / I left
   liveWatchWho(code: string, cb: (w: LiveWho[]) => void): () => void; // the lesson's tutor
-  // The time of lessons and the owner's commission (lessontime.ts, commission.ts)
-  hostBeat(code: string): Promise<void>; // the lesson's tutor: I'm here
-  watchHost(code: string, cb: (at: number) => void): () => void; // the student: the tutor's last sign (0 = none)
-  timeStart(code: string, tutorUid: string, tutorName: string, name: string): Promise<number>; // seconds counted so far
-  timeBeat(code: string, sec: number): Promise<void>;
-  lessonTimes(): Promise<LessonTime[]>; // the admin: all; a tutor and a student: own
-  lessonAnswers(): Promise<LessonAnswer[]>; // the admin: all; a student: own
-  answerLesson(x: Omit<LessonAnswer, 'studentUid' | 'studentName'>): Promise<void>;
   isAdminUid(uid: string): Promise<boolean>;
-  listTerms(): Promise<Record<string, Terms[]>>; // by tutor; a tutor: only own
-  saveTerms(tutorUid: string, log: Terms[]): Promise<void>; // the admin
-  listBills(): Promise<Bill[]>; // the admin: all; a tutor: own
-  setBill(tutorUid: string, month: string, amount: number): Promise<void>; // the admin; 0 takes the mark off
   sendTrial(contact: string, when: string): Promise<void>; // the signed-in person; a second one replaces the first
   myTrial(): Promise<TrialRequest | null>;
   listTrials(): Promise<TrialRequest[]>; // the admin, newest first

@@ -29,7 +29,7 @@ export function Calendar() {
   const from = useRef([0, 0]); // where a swipe began
   const [sheet, setSheet] = useState(false); // the day's lessons, opened by a tap on a day (owner 2026-12-23)
   const edit = (c: ClassPlan | 'new') => (setSheet(false), setEditing(c), scrollTo({ top: 0, behavior: 'smooth' }));
-  const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
+  const loc = lang === 'ar' ? 'ar' : 'ru-RU';
   // #/calendar?edit=<id>: the pencil on Home
   const asked = useRoute().query.get('edit');
   useEffect(() => {

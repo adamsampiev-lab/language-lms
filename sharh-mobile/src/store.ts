@@ -47,8 +47,7 @@ const ownerSubs = new Set<() => void>();
 export const onOwnerChange = (f: () => void) => (ownerSubs.add(f), () => ownerSubs.delete(f));
 
 const defaultLang = (): Lang => {
-  const n = (navigator.language || 'en').toLowerCase();
-  return n.startsWith('ru') ? 'ru' : n.startsWith('ar') ? 'ar' : 'en';
+  return (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'ru'; // the interface is only Russian or Arabic
 };
 const SET0: Settings = { lang: defaultLang(), harakat: true, translation: true, arSize: 1, theme: 'light', mode: 'self', lessonLink: '' };
 
@@ -107,6 +106,7 @@ function load(): State {
     settings: {
       ...SET0,
       ...saved,
+      ...(saved.lang && (saved.lang as string) !== 'ar' ? { lang: 'ru' as const } : {}),
       // light is the default (owner 2026-12-23): a saved theme counts only if the person picked it
       ...(localStorage.getItem(THEME_PICKED) ? {} : { theme: 'light' as const }),
     },

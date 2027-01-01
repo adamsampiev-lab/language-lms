@@ -10,7 +10,7 @@ export function useI18n() {
     lang,
     t: (k: Key) => translate(k, lang),
     /** Content text in the interface language; Arabic UI shows the Arabic original. */
-    tx: (v?: L) => (v ? v[lang] || v.en || v.ar || '' : ''),
+    tx: (v?: L) => (v ? v[lang] || v.ru || v.ar || '' : ''),
     /** Translation of content (en/ru) only; '' in the Arabic interface. */
     tr: (v?: L) => (v && lang !== 'ar' ? v[lang] || '' : ''),
   };

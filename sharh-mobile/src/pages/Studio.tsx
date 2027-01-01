@@ -25,93 +25,94 @@ import { TutorCode } from '../components/TutorCode';
 import { Core } from './StudioCore';
 
 // ---------------------------------------------------------------------------------------------
-// Texts (ru / en; the Arabic interface shows English here)
+// Texts 
 const S = {
-  studio: { ru: 'Кабинет репетитора', en: 'Tutor area' },
-  onlyTutors: { ru: 'Кабинет доступен репетиторам и администратору.', en: 'The tutor area is for tutors and the admin.' },
-  toAccount: { ru: 'Войти', en: 'Sign in' },
-  newLevel: { ru: 'Мой уровень', en: 'My level' },
-  levelTitle: { ru: 'Название уровня', en: 'Level name' },
-  levelSub: { ru: 'Коротко о нём (необязательно)', en: 'Short description (optional)' },
-  published: { ru: 'Показывать ученикам', en: 'Show to students' },
-  publishedOn: { ru: 'Опубликован', en: 'Published' },
-  draft: { ru: 'Черновик', en: 'Draft' },
-  draftHint: { ru: 'Черновик видят только репетиторы.', en: 'Only tutors see a draft.' },
-  author: { ru: 'Автор', en: 'Author' },
-  readOnly: { ru: 'Это уровень другого репетитора: можно смотреть, менять нельзя.', en: "Another tutor's level: you can look, not change it." },
-  unit: { ru: 'Юнит', en: 'Unit' },
-  lesson: { ru: 'Урок', en: 'Lesson' },
-  units: { ru: 'юнитов', en: 'units' },
-  addUnit: { ru: 'Добавить юнит', en: 'Add a unit' },
-  addLesson: { ru: 'Добавить урок', en: 'Add a lesson' },
-  titleAr: { ru: 'Название по-арабски (необязательно)', en: 'Arabic title (optional)' },
-  titleTr: { ru: 'Название (перевод)', en: 'Title (translation)' },
-  kind: { ru: 'Тип урока', en: 'Lesson type' },
-  blocks: { ru: 'блоков', en: 'blocks' },
-  emptyLesson: { ru: 'Пустой урок ученики не увидят.', en: 'Students do not see an empty lesson.' },
-  addBlock: { ru: 'Добавить блок', en: 'Add a block' },
-  whichBlock: { ru: 'Какой блок добавить?', en: 'Which block?' },
-  preview: { ru: 'Посмотреть как ученик', en: 'See it as a student' },
-  saving: { ru: 'Сохраняю…', en: 'Saving…' },
-  saved: { ru: 'Сохранено', en: 'Saved' },
-  saveErr: { ru: 'Не сохранилось. Проверьте интернет.', en: 'Not saved. Check the connection.' },
-  del: { ru: 'Удалить', en: 'Delete' },
-  sure: { ru: 'Точно удалить?', en: 'Delete for sure?' },
-  up: { ru: 'Выше', en: 'Up' },
-  down: { ru: 'Ниже', en: 'Down' },
-  taskAr: { ru: 'Задание по-арабски (необязательно)', en: 'Task in Arabic (optional)' },
-  taskTr: { ru: 'Задание (перевод)', en: 'Task (translation)' },
-  arabic: { ru: 'Арабский', en: 'Arabic' },
-  translation: { ru: 'Перевод', en: 'Translation' },
-  who: { ru: 'Кто говорит', en: 'Speaker' },
-  addRow: { ru: 'Добавить строку', en: 'Add a row' },
-  paste: { ru: 'Вставить списком', en: 'Paste a list' },
-  pasteAdd: { ru: 'Добавить из списка', en: 'Add from the list' },
-  pasteWords: { ru: 'Одна строка = одно слово: арабский = перевод', en: 'One line per word: Arabic = translation' },
-  pasteDialogue: { ru: 'Одна строка = одна реплика: Имя: арабский = перевод', en: 'One line per line: Name: Arabic = translation' },
-  pasteTasks: { ru: 'Одна строка = одно задание', en: 'One line per task' },
-  question: { ru: 'Вопрос', en: 'Question' },
-  addQuestion: { ru: 'Добавить вопрос', en: 'Add a question' },
-  options: { ru: 'Варианты ответа (отметьте правильный)', en: 'Answers (mark the right one)' },
-  addOption: { ru: 'Добавить вариант', en: 'Add an answer' },
-  right: { ru: 'Правильный', en: 'Right' },
-  tasks: { ru: 'Задания', en: 'Tasks' },
-  link: { ru: 'Ссылка (необязательно): видео, документ, Google Диск…', en: 'Link (optional): video, document, Google Drive…' },
-  linkLabel: { ru: 'Текст на кнопке ссылки', en: 'Link button text' },
-  textAr: { ru: 'Текст по-арабски', en: 'Arabic text' },
-  textTr: { ru: 'Перевод текста', en: 'Translation of the text' },
-  picture: { ru: 'Картинка', en: 'Picture' },
+  studio: { ru: 'Кабинет репетитора', ar: 'مكتب المعلّم' },
+  onlyTutors: { ru: 'Кабинет доступен только репетитору.', ar: 'هذه الصفحة للمعلّم فقط.' },
+  toAccount: { ru: 'Войти', ar: 'تسجيل الدخول' },
+  newLevel: { ru: 'Мой уровень', ar: 'مستواي' },
+  levelTitle: { ru: 'Название уровня', ar: 'اسم المستوى' },
+  levelSub: { ru: 'Коротко о нём (необязательно)', ar: 'وصف قصير (اختياري)' },
+  published: { ru: 'Показывать ученикам', ar: 'إظهاره للطلاب' },
+  publishedOn: { ru: 'Опубликован', ar: 'منشور' },
+  draft: { ru: 'Черновик', ar: 'مسودّة' },
+  draftHint: { ru: 'Черновик видит только репетитор.', ar: 'المسودّة يراها المعلّم فقط.' },
+  author: { ru: 'Автор', ar: 'المؤلّف' },
+  readOnly: { ru: 'Это уровень другого репетитора: можно смотреть, менять нельзя.', ar: 'هذا مستوى معلّم آخر: يمكنك المشاهدة دون التعديل.' },
+  unit: { ru: 'Юнит', ar: 'الوحدة' },
+  lesson: { ru: 'Урок', ar: 'الدرس' },
+  units: { ru: 'юнитов', ar: 'وحدات' },
+  addUnit: { ru: 'Добавить юнит', ar: 'أضف وحدة' },
+  addLesson: { ru: 'Добавить урок', ar: 'أضف درسًا' },
+  titleAr: { ru: 'Название по-арабски (необязательно)', ar: 'العنوان بالعربية (اختياري)' },
+  titleTr: { ru: 'Название (перевод)', ar: 'العنوان (ترجمة)' },
+  kind: { ru: 'Тип урока', ar: 'نوع الدرس' },
+  blocks: { ru: 'блоков', ar: 'أقسام' },
+  emptyLesson: { ru: 'Пустой урок ученики не увидят.', ar: 'الدرس الفارغ لا يراه الطلاب.' },
+  addBlock: { ru: 'Добавить блок', ar: 'أضف قسمًا' },
+  whichBlock: { ru: 'Какой блок добавить?', ar: 'أيّ قسم تضيف؟' },
+  preview: { ru: 'Посмотреть как ученик', ar: 'شاهده كما يراه الطالب' },
+  saving: { ru: 'Сохраняю…', ar: 'جارٍ الحفظ…' },
+  saved: { ru: 'Сохранено', ar: 'تمّ الحفظ' },
+  saveErr: { ru: 'Не сохранилось. Проверьте интернет.', ar: 'لم يُحفظ. تحقّق من الاتصال.' },
+  del: { ru: 'Удалить', ar: 'حذف' },
+  sure: { ru: 'Точно удалить?', ar: 'هل تؤكّد الحذف؟' },
+  up: { ru: 'Выше', ar: 'إلى أعلى' },
+  down: { ru: 'Ниже', ar: 'إلى أسفل' },
+  taskAr: { ru: 'Задание по-арабски (необязательно)', ar: 'التعليمة بالعربية (اختياري)' },
+  taskTr: { ru: 'Задание (перевод)', ar: 'التعليمة (ترجمة)' },
+  arabic: { ru: 'Арабский', ar: 'العربية' },
+  translation: { ru: 'Перевод', ar: 'الترجمة' },
+  who: { ru: 'Кто говорит', ar: 'المتكلّم' },
+  addRow: { ru: 'Добавить строку', ar: 'أضف سطرًا' },
+  paste: { ru: 'Вставить списком', ar: 'الصق قائمة' },
+  pasteAdd: { ru: 'Добавить из списка', ar: 'أضف من القائمة' },
+  pasteWords: { ru: 'Одна строка = одно слово: арабский = перевод', ar: 'كلّ سطر كلمة: العربية = الترجمة' },
+  pasteDialogue: { ru: 'Одна строка = одна реплика: Имя: арабский = перевод', ar: 'كلّ سطر جملة: الاسم: العربية = الترجمة' },
+  pasteTasks: { ru: 'Одна строка = одно задание', ar: 'كلّ سطر مهمّة' },
+  question: { ru: 'Вопрос', ar: 'السؤال' },
+  addQuestion: { ru: 'Добавить вопрос', ar: 'أضف سؤالًا' },
+  options: { ru: 'Варианты ответа (отметьте правильный)', ar: 'الإجابات (حدّد الصحيحة)' },
+  addOption: { ru: 'Добавить вариант', ar: 'أضف إجابة' },
+  right: { ru: 'Правильный', ar: 'صحيحة' },
+  tasks: { ru: 'Задания', ar: 'المهامّ' },
+  link: { ru: 'Ссылка (необязательно): видео, документ, Google Диск…', ar: 'رابط (اختياري): فيديو، مستند، Google Drive…' },
+  linkLabel: { ru: 'Текст на кнопке ссылки', ar: 'نصّ زرّ الرابط' },
+  textAr: { ru: 'Текст по-арабски', ar: 'النصّ العربي' },
+  textTr: { ru: 'Перевод текста', ar: 'ترجمة النصّ' },
+  picture: { ru: 'Картинка', ar: 'صورة' },
   picNote: {
     ru: 'Картинка: JPG, PNG или WebP, не больше 100 КБ. Если файл больше, приложение само уменьшит его.',
-    en: 'Picture: JPG, PNG or WebP, up to 100 KB. Bigger files are made smaller automatically.',
+    ar: 'الصورة: JPG أو PNG أو WebP حتى 100 كيلوبايت. الأكبر يصغّره التطبيق بنفسه.',
   },
-  picBig: { ru: 'Не получилось уменьшить картинку до 100 КБ. Возьмите другую.', en: "Couldn't make the picture smaller than 100 KB. Try another one." },
-  orPicture: { ru: 'или картинка', en: 'or a picture' },
-  pairsNote: { ru: 'Нужно минимум 2 пары. Справа перевод или картинка.', en: 'At least 2 pairs. On the right: a translation or a picture.' },
-  hidden: { ru: 'Пока не заполнено: ученик этот блок не увидит.', en: 'Not filled in yet: students will not see this block.' },
+  picBig: { ru: 'Не получилось уменьшить картинку до 100 КБ. Возьмите другую.', ar: 'تعذّر تصغير الصورة إلى 100 كيلوبايت. اختر صورة أخرى.' },
+  orPicture: { ru: 'или картинка', ar: 'أو صورة' },
+  pairsNote: { ru: 'Нужно минимум 2 пары. Справа перевод или картинка.', ar: 'زوجان على الأقلّ. في الجهة المقابلة ترجمة أو صورة.' },
+  hidden: { ru: 'Пока не заполнено: ученик этот блок не увидит.', ar: 'لم يُملأ بعد: لن يراه الطلاب.' },
 };
 type SK = keyof typeof S;
 function useS() {
   const { lang } = useI18n();
-  return (k: SK) => S[k][lang === 'ru' ? 'ru' : 'en'];
+  return (k: SK) => S[k][lang];
 }
 
 // Blocks the tutor can add
 export type BlockType = 'text' | 'vocab' | 'dialogue' | 'match' | 'choice' | 'video' | 'homework' | 'material';
-export const BLOCKS: { id: BlockType; icon: string; ru: [string, string]; en: [string, string] }[] = [
-  { id: 'text', icon: 'page', ru: ['Текст', 'Арабский текст с переводом и картинкой'], en: ['Text', 'Arabic text with a translation and a picture'] },
-  { id: 'vocab', icon: 'cards', ru: ['Слова', 'Карточки: слово, перевод, картинка'], en: ['Words', 'Cards: word, translation, picture'] },
-  { id: 'dialogue', icon: 'chat', ru: ['Диалог', 'Реплики с переводом и озвучкой'], en: ['Dialogue', 'Lines with translation and audio'] },
-  { id: 'match', icon: 'grid', ru: ['Пары', 'Соединить слово с переводом или картинкой'], en: ['Pairs', 'Match a word with its translation or picture'] },
-  { id: 'choice', icon: 'checkcircle', ru: ['Вопрос с вариантами', 'Выбрать правильный ответ'], en: ['Multiple choice', 'Pick the right answer'] },
-  { id: 'video', icon: 'video', ru: ['Видео', 'Ссылка или файл, превью и вопросы к видео'], en: ['Video', 'A link or a file, a preview and questions'] },
-  { id: 'homework', icon: 'pen', ru: ['Домашнее задание', 'Список заданий с галочками'], en: ['Homework', 'Tasks to tick off'] },
-  { id: 'material', icon: 'link', ru: ['Доп. материал', 'Ссылка на видео, файл или сайт с пояснением'], en: ['Extra material', 'A link to a video, file or site, with a note'] },
+export const BLOCKS: { id: BlockType; icon: string; ru: [string, string]; ar: [string, string] }[] = [
+  { id: 'text', icon: 'page', ru: ['Текст', 'Арабский текст с переводом и картинкой'], ar: ['نصّ', 'نصّ عربي مع ترجمة وصورة'] },
+  { id: 'vocab', icon: 'cards', ru: ['Слова', 'Карточки: слово, перевод, картинка'], ar: ['كلمات', 'بطاقات: كلمة وترجمة وصورة'] },
+  { id: 'dialogue', icon: 'chat', ru: ['Диалог', 'Реплики с переводом и озвучкой'], ar: ['حوار', 'جمل مع ترجمة وصوت'] },
+  { id: 'match', icon: 'grid', ru: ['Пары', 'Соединить слово с переводом или картинкой'], ar: ['أزواج', 'صِل الكلمة بترجمتها أو صورتها'] },
+  { id: 'choice', icon: 'checkcircle', ru: ['Вопрос с вариантами', 'Выбрать правильный ответ'], ar: ['سؤال بخيارات', 'اختيار الإجابة الصحيحة'] },
+  { id: 'video', icon: 'video', ru: ['Видео', 'Ссылка или файл, превью и вопросы к видео'], ar: ['فيديو', 'رابط أو ملفّ مع أسئلة'] },
+  { id: 'homework', icon: 'pen', ru: ['Домашнее задание', 'Список заданий с галочками'], ar: ['واجب منزلي', 'مهامّ يُعلَّم عليها'] },
+  { id: 'material', icon: 'link', ru: ['Доп. материал', 'Ссылка на видео, файл или сайт с пояснением'], ar: ['مادّة إضافية', 'رابط فيديو أو ملفّ أو موقع مع ملاحظة'] },
 ];
 const both = (s: string): L => ({ ru: s, en: s });
-export function newStep(t: BlockType, lang: string): Step {
+/** A new block's heading: in Arabic and in Russian, whatever the interface language. */
+export function newStep(t: BlockType): Step {
   const b = BLOCKS.find((x) => x.id === t)!;
-  const title = { ar: '', ...both(lang === 'ru' ? b.ru[0] : b.en[0]) };
+  const title = { ar: '', ...both(b.ru[0]) };
   switch (t) {
     case 'text':
       return { t: 'text', title, ar: '', tr: both('') };
@@ -122,9 +123,9 @@ export function newStep(t: BlockType, lang: string): Step {
     case 'dialogue':
       return { t: 'dialogue', title: { ar: 'حِوار', ...both(title.ru!) }, lines: [{ s: '', ar: '', tr: both('') }] };
     case 'match':
-      return { t: 'match', title: { ar: 'صِلْ', ...both(lang === 'ru' ? 'Соедините пары' : 'Match the pairs') }, pairs: [{ ar: '', bt: both('') }, { ar: '', bt: both('') }] };
+      return { t: 'match', title: { ar: 'صِلْ', ...both('Соедините пары') }, pairs: [{ ar: '', bt: both('') }, { ar: '', bt: both('') }] };
     case 'choice':
-      return { t: 'choice', title: { ar: 'اِخْتَرِ الْجَوابَ الصَّحيحَ', ...both(lang === 'ru' ? 'Выберите правильный ответ' : 'Choose the right answer') }, items: [{ q: '', opts: [{ ar: '' }, { ar: '' }], a: 0 }] };
+      return { t: 'choice', title: { ar: 'اِخْتَرِ الْجَوابَ الصَّحيحَ', ...both('Выберите правильный ответ') }, items: [{ q: '', opts: [{ ar: '' }, { ar: '' }], a: 0 }] };
     case 'video':
       return { t: 'vblock', title: { ar: 'فيديو', ...both(title.ru!) }, vid: '' };
     case 'homework':
@@ -631,7 +632,7 @@ function LessonEditor({ lv, u, l, ro }: { lv: CLevel; u: CUnit; l: CLesson; ro: 
     if (at >= 0) go(`/lesson/${unitId(lv, u)}/${n}`);
   };
   const add = (t: BlockType) => {
-    e((x) => void x.steps.push(newStep(t, lang)));
+    e((x) => void x.steps.push(newStep(t)));
     setPicking(false);
     setTimeout(() => document.querySelector('.studio-block:last-of-type')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   };
@@ -683,8 +684,8 @@ function LessonEditor({ lv, u, l, ro }: { lv: CLevel; u: CUnit; l: CLesson; ro: 
               {BLOCKS.map((b) => (
                 <button key={b.id} className="block-tile" onClick={() => add(b.id)}>
                   <Icon name={b.icon} />
-                  <strong>{(lang === 'ru' ? b.ru : b.en)[0]}</strong>
-                  <small className="muted">{(lang === 'ru' ? b.ru : b.en)[1]}</small>
+                  <strong>{b[lang][0]}</strong>
+                  <small className="muted">{b[lang][1]}</small>
                 </button>
               ))}
             </div>
@@ -719,7 +720,7 @@ function BlockEditor({ step, i, n, ro, onChange, onMove, onDel }: { step: Step; 
             <Icon name={b?.icon ?? 'page'} />
           </span>
           <strong>
-            {i + 1}. {b ? (lang === 'ru' ? b.ru : b.en)[0] : step.t}
+            {i + 1}. {b ? b[lang][0] : step.t}
           </strong>
         </button>
         <RowTools i={i} n={n} ro={ro} onMove={onMove} onDel={onDel} />
@@ -1116,7 +1117,7 @@ export function LessonFilesPanel({ unit, n }: { unit: string; n: number }) {
       {n > 0 ? (
         <Files unit={unit} lesson={n} manage />
       ) : (
-        <p className="muted small">{lang === 'ru' ? 'Сначала добавьте в урок хотя бы один блок.' : 'Add at least one block to the lesson first.'}</p>
+        <p className="muted small">{lang === 'ru' ? 'Сначала добавьте в урок хотя бы один блок.' : 'أضف إلى الدرس قسمًا واحدًا على الأقلّ أوّلًا.'}</p>
       )}
     </Panel>
     </>

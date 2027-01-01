@@ -16,85 +16,85 @@ import { Crumbs, Eyebrow, Panel, Shell } from '../components/shell';
 import { BLOCKS, ImagePick, newStep, RowTools, LessonFilesPanel, VideoBlockForm, type BlockType } from './Studio';
 
 const T = {
-  level: { ru: 'Уровень', en: 'Level' },
-  unit: { ru: 'Юнит', en: 'Unit' },
-  lesson: { ru: 'Урок', en: 'Lesson' },
-  units: { ru: 'юнитов', en: 'units' },
-  blocks: { ru: 'блоков', en: 'blocks' },
-  changed: { ru: 'изменён', en: 'edited' },
-  studio: { ru: 'Кабинет репетитора', en: 'Tutor area' },
-  restore: { ru: 'Вернуть исходный урок', en: 'Restore the original lesson' },
-  restoreSure: { ru: 'Точно вернуть? Ваши правки этого урока пропадут', en: 'Restore? Your edits to this lesson will be lost' },
-  preview: { ru: 'Посмотреть как ученик', en: 'View as a student' },
-  addBlock: { ru: 'Добавить блок', en: 'Add a block' },
-  whichBlock: { ru: 'Какой блок добавить?', en: 'Which block?' },
+  level: { ru: 'Уровень', ar: 'المستوى' },
+  unit: { ru: 'Юнит', ar: 'الوحدة' },
+  lesson: { ru: 'Урок', ar: 'الدرس' },
+  units: { ru: 'юнитов', ar: 'وحدات' },
+  blocks: { ru: 'блоков', ar: 'أقسام' },
+  changed: { ru: 'изменён', ar: 'معدَّل' },
+  studio: { ru: 'Кабинет репетитора', ar: 'مكتب المعلّم' },
+  restore: { ru: 'Вернуть исходный урок', ar: 'استعادة الدرس الأصلي' },
+  restoreSure: { ru: 'Точно вернуть? Ваши правки этого урока пропадут', ar: 'هل تؤكّد الاستعادة؟ ستضيع تعديلاتك على هذا الدرس' },
+  preview: { ru: 'Посмотреть как ученик', ar: 'شاهده كما يراه الطالب' },
+  addBlock: { ru: 'Добавить блок', ar: 'أضف قسمًا' },
+  whichBlock: { ru: 'Какой блок добавить?', ar: 'أيّ قسم تضيف؟' },
   audioNote: {
     ru: 'Изменённые или новые арабские фразы будут без звука, пока их не озвучим.',
-    en: 'Changed or new Arabic phrases have no audio until they are voiced.',
+    ar: 'العبارات العربية الجديدة أو المعدَّلة بلا صوت حتى تُسجَّل.',
   },
-  saving: { ru: 'Сохраняется…', en: 'Saving…' },
-  saved: { ru: 'Сохранено', en: 'Saved' },
-  saveErr: { ru: 'Не сохранилось. Проверьте интернет', en: 'Not saved. Check the connection' },
-  add: { ru: 'Добавить', en: 'Add' },
-  del: { ru: 'Удалить', en: 'Delete' },
-  newUnit: { ru: 'Новый юнит', en: 'New unit' },
-  newLesson: { ru: 'Новый урок', en: 'New lesson' },
-  addUnit: { ru: 'Добавить юнит', en: 'Add a unit' },
-  addLesson: { ru: 'Добавить урок', en: 'Add a lesson' },
-  added: { ru: 'новый', en: 'new' },
-  unitTitle: { ru: 'Название юнита', en: 'Unit title' },
-  lessonTitle: { ru: 'Название урока', en: 'Lesson title' },
-  kind: { ru: 'Вид урока', en: 'Lesson type' },
-  emptyLesson: { ru: 'В уроке пока нет блоков. Добавьте первый.', en: 'No blocks yet. Add the first one.' },
-  delUnit: { ru: 'Удалить юнит', en: 'Delete the unit' },
-  delUnitSure: { ru: 'Точно удалить юнит со всеми уроками?', en: 'Delete the unit with all its lessons?' },
-  sure: { ru: 'Точно удалить?', en: 'Delete?' },
-  numsHint: { ru: 'номера через запятую, с 0', en: 'numbers, comma-separated, from 0' },
-  answerHint: { ru: 'номер правильного варианта, с 0', en: 'number of the right option, from 0' },
+  saving: { ru: 'Сохраняется…', ar: 'جارٍ الحفظ…' },
+  saved: { ru: 'Сохранено', ar: 'تمّ الحفظ' },
+  saveErr: { ru: 'Не сохранилось. Проверьте интернет', ar: 'لم يُحفظ. تحقّق من الاتصال' },
+  add: { ru: 'Добавить', ar: 'أضف' },
+  del: { ru: 'Удалить', ar: 'حذف' },
+  newUnit: { ru: 'Новый юнит', ar: 'وحدة جديدة' },
+  newLesson: { ru: 'Новый урок', ar: 'درس جديد' },
+  addUnit: { ru: 'Добавить юнит', ar: 'أضف وحدة' },
+  addLesson: { ru: 'Добавить урок', ar: 'أضف درسًا' },
+  added: { ru: 'новый', ar: 'جديد' },
+  unitTitle: { ru: 'Название юнита', ar: 'عنوان الوحدة' },
+  lessonTitle: { ru: 'Название урока', ar: 'عنوان الدرس' },
+  kind: { ru: 'Вид урока', ar: 'نوع الدرس' },
+  emptyLesson: { ru: 'В уроке пока нет блоков. Добавьте первый.', ar: 'لا أقسام في الدرس بعد. أضف الأوّل.' },
+  delUnit: { ru: 'Удалить юнит', ar: 'احذف الوحدة' },
+  delUnitSure: { ru: 'Точно удалить юнит со всеми уроками?', ar: 'هل تؤكّد حذف الوحدة وكلّ دروسها؟' },
+  sure: { ru: 'Точно удалить?', ar: 'هل تؤكّد الحذف؟' },
+  numsHint: { ru: 'номера через запятую, с 0', ar: 'أرقام بينها فواصل، من 0' },
+  answerHint: { ru: 'номер правильного варианта, с 0', ar: 'رقم الإجابة الصحيحة، من 0' },
 };
 type TK = keyof typeof T;
 function useT() {
   const { lang } = useI18n();
-  return (k: TK) => (lang === 'ru' ? T[k].ru : T[k].en);
+  return (k: TK) => T[k][lang];
 }
 
 // Field names → labels
 const LBL: Record<string, [string, string]> = {
-  title: ['Задание', 'Task'],
-  note: ['Пояснение', 'Note'],
-  ar: ['Арабский', 'Arabic'],
-  tr: ['Перевод', 'Translation'],
-  ru: ['по-русски', 'Russian'],
-  en: ['по-английски', 'English'],
-  q: ['Вопрос', 'Question'],
-  a: ['Ответ', 'Answer'],
-  opts: ['Варианты', 'Options'],
-  items: ['Пункты', 'Items'],
-  lines: ['Реплики', 'Lines'],
-  s: ['Кто говорит', 'Speaker'],
-  pairs: ['Пары', 'Pairs'],
-  b: ['Пара (текст)', 'Pair (text)'],
-  bt: ['Пара (перевод)', 'Pair (translation)'],
-  text: ['Текст', 'Text'],
-  say: ['Что звучит', 'What is heard'],
-  hideText: ['Скрыть текст до ответа', 'Hide the text until answered'],
-  example: ['Пример', 'Example'],
-  model: ['Образец ответа', 'Model answer'],
-  cue: ['Подсказка', 'Cue'],
-  rows: ['Строки таблицы', 'Table rows'],
-  words: ['Слова', 'Words'],
-  letter: ['Буква', 'Letter'],
-  forms: ['Формы', 'Forms'],
-  groups: ['Группы', 'Groups'],
-  img: ['Картинка', 'Picture'],
-  start: ['Начальный порядок', 'Starting order'],
-  big: ['Крупный шрифт', 'Large text'],
-  ref: ['Источник', 'Reference'],
-  copy: ['Переписать', 'Copy out'],
-  link: ['Ссылка', 'Link'],
-  linkLabel: ['Текст кнопки', 'Button text'],
-  src: ['Файл', 'File'],
-  kind: ['Вид', 'Kind'],
+  title: ['Задание', 'التعليمة'],
+  note: ['Пояснение', 'ملاحظة'],
+  ar: ['Арабский', 'العربية'],
+  tr: ['Перевод', 'الترجمة'],
+  ru: ['по-русски', 'بالروسية'],
+  en: ['по-английски', 'بالإنجليزية'],
+  q: ['Вопрос', 'السؤال'],
+  a: ['Ответ', 'الإجابة'],
+  opts: ['Варианты', 'الخيارات'],
+  items: ['Пункты', 'العناصر'],
+  lines: ['Реплики', 'الجمل'],
+  s: ['Кто говорит', 'المتكلّم'],
+  pairs: ['Пары', 'الأزواج'],
+  b: ['Пара (текст)', 'الزوج (نصّ)'],
+  bt: ['Пара (перевод)', 'الزوج (ترجمة)'],
+  text: ['Текст', 'النصّ'],
+  say: ['Что звучит', 'المسموع'],
+  hideText: ['Скрыть текст до ответа', 'إخفاء النصّ حتى الإجابة'],
+  example: ['Пример', 'مثال'],
+  model: ['Образец ответа', 'إجابة نموذجية'],
+  cue: ['Подсказка', 'تلميح'],
+  rows: ['Строки таблицы', 'أسطر الجدول'],
+  words: ['Слова', 'الكلمات'],
+  letter: ['Буква', 'الحرف'],
+  forms: ['Формы', 'الأشكال'],
+  groups: ['Группы', 'المجموعات'],
+  img: ['Картинка', 'الصورة'],
+  start: ['Начальный порядок', 'الترتيب الأوّل'],
+  big: ['Крупный шрифт', 'خطّ كبير'],
+  ref: ['Источник', 'المصدر'],
+  copy: ['Переписать', 'انسخ'],
+  link: ['Ссылка', 'الرابط'],
+  linkLabel: ['Текст кнопки', 'نصّ الزرّ'],
+  src: ['Файл', 'الملفّ'],
+  kind: ['Вид', 'النوع'],
 };
 const SKIP = new Set(['t', 'page', 'pages', 'mins', 'n']);
 const AR_KEYS = new Set(['ar', 'q', 'say', 'text', 'letter', 'cue', 'b', 's']);
@@ -238,7 +238,7 @@ function CoreBook({ bn }: { bn: number }) {
     let k = 1;
     while (ids.has(`b${bn}x${String(k).padStart(2, '0')}`)) k++;
     const id = `b${bn}x${String(k).padStart(2, '0')}`;
-    editExtra((x) => void x.units.push({ id, title: { ar: '', ru: T.newUnit.ru, en: T.newUnit.en }, lessons: [] }));
+    editExtra((x) => void x.units.push({ id, title: { ar: '', ru: T.newUnit.ru, en: T.newUnit.ru }, lessons: [] }));
     go(`/studio/core/b${bn}/${id}`);
   };
   return (
@@ -260,7 +260,7 @@ function CoreBook({ bn }: { bn: number }) {
                 {t('unit')} {u.n}
                 {u.added && <span className="st-tag on"> {t('added')}</span>}
               </Eyebrow>
-              <span className="studio-title">{tx(u.title) || (lang === 'ru' ? T.newUnit.ru : T.newUnit.en)}</span>
+              <span className="studio-title">{tx(u.title) || T.newUnit[lang]}</span>
               <span className="card-go">
                 <Icon name="arrow" />
               </span>
@@ -288,7 +288,7 @@ function CoreUnit({ bn, unit }: { bn: number; unit: string }) {
   const ready = id === unit && lessons;
   const addLesson = () => {
     const n = Math.max(0, ...(lessons ?? []).map((l) => l.n)) + 1;
-    editLessons((ls) => void ls.push({ n, kind: 'vocab', title: { ar: '', ru: T.newLesson.ru, en: T.newLesson.en }, steps: [] }));
+    editLessons((ls) => void ls.push({ n, kind: 'vocab', title: { ar: '', ru: T.newLesson.ru, en: T.newLesson.ru }, steps: [] }));
     go(`/studio/core/b${bn}/${unit}/${n}`);
   };
   return (
@@ -388,7 +388,7 @@ function LFields({ label, value, onSet }: { label: string; value: L; onSet: (v: 
     <div className="fld core-l">
       <span>{label}</span>
       <div className="core-l-row">
-        {(['ar', 'ru', 'en'] as const).map((x) => (
+        {(['ar', 'ru'] as const).map((x) => (
           <input
             key={x}
             dir={x === 'ar' ? 'rtl' : 'auto'}
@@ -433,7 +433,7 @@ function CoreLesson({ bn, unit, n }: { bn: number; unit: string; n: number }) {
     e((x) => {
       const hw = x.steps.findIndex((s) => s.t === 'homework');
       const at = hw >= 0 ? hw : x.steps.length;
-      x.steps.splice(at, 0, newStep(b, lang));
+      x.steps.splice(at, 0, newStep(b));
       setFresh(at);
     });
     setPicking(false);
@@ -491,8 +491,8 @@ function CoreLesson({ bn, unit, n }: { bn: number; unit: string; n: number }) {
                 {BLOCKS.map((b) => (
                   <button key={b.id} className="block-tile" onClick={() => add(b.id)}>
                     <Icon name={b.icon} />
-                    <strong>{(lang === 'ru' ? b.ru : b.en)[0]}</strong>
-                    <small className="muted">{(lang === 'ru' ? b.ru : b.en)[1]}</small>
+                    <strong>{b[lang][0]}</strong>
+                    <small className="muted">{b[lang][1]}</small>
                   </button>
                 ))}
               </div>
@@ -617,7 +617,7 @@ function Node({ value, k, unit, onSet, top }: { value: unknown; k: string; unit:
       <div className="fld core-l">
         <span>{label}</span>
         <div className="core-l-row">
-          {(['ar', 'ru', 'en'] as const)
+          {(['ar', 'ru'] as const)
             .filter((x) => x in value || (x !== 'ar' && k !== 'title'))
             .map((x) => (
               <input

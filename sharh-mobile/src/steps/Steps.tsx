@@ -270,7 +270,7 @@ function Choice({ step, unit }: P<'choice'>) {
 
 // ---------------- Matching ----------------
 function Match({ step, unit }: P<'match'>) {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const seed = step.pairs.map((p) => p.ar).join();
   const left = useMemo(() => shuffled(step.pairs.map((_, i) => i), seed + 'L'), [seed]);
   const right = useMemo(() => shuffled(step.pairs.map((_, i) => i), seed + 'R'), [seed]);
@@ -318,7 +318,7 @@ function Match({ step, unit }: P<'match'>) {
                 {step.pairs[ri].img ? (
                   <Pic unit={unit} img={step.pairs[ri].img} />
                 ) : step.pairs[ri].bt ? (
-                  <span className="m-tr">{lang === 'ru' ? step.pairs[ri].bt!.ru : step.pairs[ri].bt!.en}</span>
+                  <span className="m-tr">{step.pairs[ri].bt!.ru}</span>
                 ) : (
                   <Ar>{step.pairs[ri].b ?? ''}</Ar>
                 )}
