@@ -16,11 +16,11 @@ import { Icon } from './ui';
 import { Panel } from './shell';
 
 const common = () => /^#?\/?(\?.*)?$|^#\/(course|book|unit|lesson|words|grammar|forms)/.test(location.hash);
-/** Starts a lesson with the saved call link; without a page of its own it opens on the first page. */
+/** Starts a lesson. Only a calendar lesson takes the saved call link; without a page of its own it opens on the first page. */
 export async function begin(groupId: string, opts: StartOpts) {
   setCall({ step: '' });
   const me = await accountReady();
-  const room = me ? ((await tutorCard(me.uid).catch(() => null))?.room ?? '') : '';
+  const room = me && opts.classId ? ((await tutorCard(me.uid).catch(() => null))?.room ?? '') : '';
   await startLive(room, groupId, opts);
   if (!opts.route && !common()) go('/');
 }
@@ -111,6 +111,7 @@ function StartList() {
   const [students, setStudents] = useState<Profile[] | null>(null);
   const [groups, setGroups] = useState<Group[]>([]);
   const [q, setQ] = useState('');
+  const [tab, setTab] = useState<'one' | 'groups'>('one');
   const [busy, setBusy] = useState('');
   const [err, setErr] = useState(false);
   useEffect(() => {
@@ -156,16 +157,35 @@ function StartList() {
         </div>
       )}
       <h2 className="pf-cap">{a(next ? 'orWho' : 'withWho')}</h2>
-      {(students?.length ?? 0) > 8 && <input className="search" type="search" aria-label={a('withWho')} placeholder="🔍" value={q} onChange={(e) => setQ(e.target.value)} />}
+      <div className="fm-tabs n2 who-tabs" role="tablist">
+        {(['one', 'groups'] as const).map((k) => (
+          <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => (setTab(k), setQ(''))}>
+            {a(k === 'one' ? 'tabStudents' : 'tabGroups')}
+          </button>
+        ))}
+      </div>
+      {(tab === 'one' ? (students?.length ?? 0) : groups.length) > 8 && <input className="search" type="search" aria-label={a('withWho')} placeholder="🔍" value={q} onChange={(e) => setQ(e.target.value)} />}
       {students === null ? (
         <div className="loading" />
       ) : (
         <div className="pf-list start-list">
-          {students.filter((s) => fits(`${s.name} ${s.email}`)).map((s) => row(s.uid, 'person', s.name || s.email, a('roleStudent'), '', { title: s.name || s.email, student: s.uid }))}
-          {groups
+          {tab === 'one' && students.filter((s) => fits(`${s.name} ${s.email}`)).map((s) => row(s.uid, 'person', s.name || s.email, a('roleStudent'), '', { title: s.name || s.email, student: s.uid }))}
+          {tab === 'groups' && groups
             .filter((g) => fits(g.name))
             .map((g) => row(g.id, 'users', g.name, `${a('kindGroup')}, ${a('pfStudents').toLowerCase()}: ${students.filter((s) => s.groups.includes(g.id)).length}`, g.id, { title: g.name, running: g.live }))}
-          {row('new', 'plus', a('newStudent'), a('byCode'), '', {})}
+          {tab === 'one' && row('new', 'plus', a('newStudent'), a('byCode'), '', {})}
+          {tab === 'groups' && (
+            <div className="pf-item">
+              <button className="pf-row" onClick={() => go('/students')}>
+                <Icon name="plus" />
+                <span className="pf-t">
+                  <b>{a('newGroup')}</b>
+                  {!groups.length && <small>{a('noGroups')}</small>}
+                </span>
+                <span className="pf-go" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
       )}
       {err && <p className="form-err">{a('errUnknown')}</p>}
@@ -174,7 +194,7 @@ function StartList() {
   );
 }
 
-/** The saved call link: shown in one line, changed here or during a lesson. */
+/** The saved call link of calendar lessons: shown in one line, changed here or during a lesson. */
 function MyLink({ uid }: { uid: string }) {
   const a = useA();
   const { step } = useCall();
@@ -184,7 +204,7 @@ function MyLink({ uid }: { uid: string }) {
   if (step)
     return (
       <Panel className="call-inline">
-        <LinkPick onDone={(url, open) => (setRoom(url), open && openUrl(url), setCall({ step: '' }))} />
+        <LinkPick keep onDone={(url, open) => (setRoom(url), open && openUrl(url), setCall({ step: '' }))} />
         <button className="btn text" onClick={() => setCall({ step: '' })}>
           {a('cancel')}
         </button>
@@ -193,7 +213,7 @@ function MyLink({ uid }: { uid: string }) {
   return (
     <div className="my-link">
       <span className="pf-t">
-        <small>{a('callLink')}</small>
+        <small>{a('callLinkCal')}</small>
         <span dir="ltr">{room!.replace(/^https?:\/\//, '')}</span>
       </span>
       <button className="btn small ghost" onClick={() => setCall({ step: 'plat' })}>

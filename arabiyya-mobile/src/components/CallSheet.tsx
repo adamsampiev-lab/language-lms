@@ -1,12 +1,12 @@
 // «Урок начался» → «Открыть видеозвонок»: one window for the tutor and the student. The tutor chooses the
-// platform and pastes the link only once; later the saved link is used.
+// platform and the link. A calendar lesson keeps the link for the next time; a lesson without the calendar
+// has none of its own, so the platforms stand in the window at once and the link is new (owner 2027-01-01).
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { backend, cleanCard, setLiveMeeting, tutorCard, useAccount, useLive, type LiveDoc } from '../backend';
 import { useA } from '../acc-strings';
 import { setCall, useCall, useCallOpen } from '../calls';
 import { openUrl } from '../classes';
-import { TUTOR } from '../config';
 import { useSettings } from '../store';
 import { useShareCode } from './LiveBanner';
 import { jitsiRoom, Logo, PLATFORMS } from './platforms';
@@ -22,7 +22,7 @@ export function CallSheet() {
   if (!open || !doc) return null;
   const skip = () => setCall({ called: doc.code, step: '' });
   return createPortal(
-    <Sheet onClose={skip}>{!live.hosting ? <Student doc={doc} skip={skip} /> : step ? <LinkSteps skip={skip} /> : <Tutor doc={doc} unsent={!!live.unsent} skip={skip} />}</Sheet>,
+    <Sheet onClose={skip}>{!live.hosting ? <Student doc={doc} skip={skip} /> : step ? <LinkSteps doc={doc} skip={skip} /> : <Tutor doc={doc} unsent={!!live.unsent} skip={skip} />}</Sheet>,
     document.body,
   );
 }
@@ -89,7 +89,14 @@ function Tutor({ doc, unsent, skip }: { doc: LiveDoc; unsent: boolean; skip: () 
       ) : (
         <p className="muted">{a(doc.groupId ? 'sentGroup' : 'sentOne')}</p>
       )}
-      <CallBtn onClick={() => (doc.meetingUrl ? (openUrl(doc.meetingUrl), skip()) : setCall({ step: 'plat' }))} />
+      {doc.meetingUrl || doc.classId ? (
+        <CallBtn onClick={() => (doc.meetingUrl ? (openUrl(doc.meetingUrl), skip()) : setCall({ step: 'plat' }))} />
+      ) : (
+        <>
+          <b className="call-ask">{a('pickPlat')}</b>
+          <LinkSteps doc={doc} skip={skip} bare />
+        </>
+      )}
       <Skip onClick={skip} />
     </>
   );
@@ -119,10 +126,12 @@ export function ShareCode({ doc }: { doc: LiveDoc }) {
   );
 }
 
-/** The platform, then its link. The link is kept as the tutor's own and goes to the running lesson at once. */
-function LinkSteps({ skip }: { skip: () => void }) {
+/** The platform, then its link, which goes to the running lesson at once. */
+function LinkSteps({ doc, skip, bare }: { doc: LiveDoc; skip: () => void; bare?: boolean }) {
   return (
     <LinkPick
+      bare={bare}
+      keep={!!doc.classId}
       onDone={(url, open) => {
         setLiveMeeting(url);
         if (open) openUrl(url);
@@ -131,7 +140,8 @@ function LinkSteps({ skip }: { skip: () => void }) {
     />
   );
 }
-export function LinkPick({ onDone }: { onDone: (url: string, open: boolean) => void }) {
+/** keep = the link becomes the tutor's saved one (lessons from the calendar); bare = no heading of its own. */
+export function LinkPick({ onDone, keep, bare }: { onDone: (url: string, open: boolean) => void; keep?: boolean; bare?: boolean }) {
   const a = useA();
   const { lang } = useSettings();
   const { user } = useAccount();
@@ -140,7 +150,7 @@ export function LinkPick({ onDone }: { onDone: (url: string, open: boolean) => v
   const save = async (raw: string, open: boolean) => {
     const url = raw.trim();
     onDone(url, open);
-    if (!user) return;
+    if (!user || !keep) return;
     const old = await tutorCard(user.uid, true);
     const c = cleanCard({ ...(old ?? { name: user.name, telegram: '', whatsapp: '', email: '' }), name: old?.name || user.name, room: url });
     await (await backend()).setTutorCard(c).catch(() => {});
@@ -170,16 +180,19 @@ export function LinkPick({ onDone }: { onDone: (url: string, open: boolean) => v
     );
   return (
     <>
-      <h2 id="call-t">{a('whereCall')}</h2>
-      <p className="muted">{a('whereCallHint')}</p>
+      {!bare && (
+        <>
+          <h2 id="call-t">{a('whereCall')}</h2>
+          {keep && <p className="muted">{a('whereCallHint')}</p>}
+        </>
+      )}
       <div className="pf-list call-plats">
         {PLATFORMS.filter((x) => x.create || x.id === 'jitsi' || x.id === 'telegram').map((x) => (
           <div key={x.id} className="pf-item">
             <button
               className="pf-row"
               onClick={() => {
-                const ready = TUTOR.rooms[x.id] || (x.id === 'jitsi' ? jitsiRoom() : '');
-                if (ready) return void save(ready, true); // the call opens in the same tap
+                if (x.id === 'jitsi') return void save(jitsiRoom(), true); // the link is made here, the call opens in the same tap
                 if (x.create) openUrl(x.create);
                 setCall({ step: 'paste', plat: x.id });
               }}

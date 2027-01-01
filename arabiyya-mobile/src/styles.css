@@ -759,7 +759,6 @@ img { -webkit-user-drag: none; }
   .appbar .brand { gap: 6px; }
   .appbar-sep { margin: 0 1px; }
 }
-@media (max-width: 380px) { .appbar .app-name .lat-name { display: none; } }
 .feature:has(.lvl-chips) { grid-template-rows: auto auto; align-items: center; }
 .feature:has(.lvl-chips) .lvl-chips { align-self: start; }
 .feature:has(.lvl-chips) .feature-icon { width: 84px; height: 84px; border-radius: 20px; }
@@ -1104,7 +1103,9 @@ body.no-scroll { overflow: hidden; }
 .ib-l { display: none; }
 @media (max-width: 767px) {
   .appbar-in { gap: 0; padding: 6px 4px; }
-  .appbar .app-name { display: none; }
+  /* the name stands beside the sign on a phone too (owner 2027-01-01); Arabic script only in the Arabic interface */
+  .appbar .app-name { font-size: 17px !important; }
+  .appbar .app-name .ar-name:not(:only-child) { display: none; }
   .appbar .icon-btn { display: flex; align-items: center; justify-content: center; flex-direction: column; width: auto; min-width: 44px; height: 48px; padding: 2px 2px 0; gap: 1px; border-radius: 12px; }
   .appbar .icon-btn .icon { width: 22px; height: 22px; flex: none; }
   .appbar .appbar-back { min-width: 34px; height: 40px; }
@@ -1780,3 +1781,5 @@ a.btn { text-decoration: none; }
 .lb-menu:not(.who) { inset-inline: auto max(12px, calc((100% - 1056px) / 2)); }
 .start-next { margin-top: 12px; }
 .call-bg { z-index: 1001; } /* over any other window: the question about the call comes first */
+.fm-tabs.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.call-ask { display: block; margin: 14px 0 8px; }
