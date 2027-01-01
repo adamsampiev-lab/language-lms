@@ -61,3 +61,7 @@ curl -s -X PATCH -H "Authorization: Bearer $(gcloud auth print-access-token)" -H
 - Never put `backdrop-filter` on `.panel`: windows opened from inside a panel are `position: fixed` and would be caught in it.
 - One copy = one tutor (the account listed in `admins`). There is no appointing of tutors, no co-admins and no commission. The database rules still know those collections; nothing writes to them.
 - Interface: Russian and Arabic only. English stays in the lesson data and is not shown.
+
+## Demo for a client (GitHub Pages)
+
+`node tools/demo-site.mjs b1u01 ../docs/sharh` rebuilds the site in `docs/sharh` (demo data, unit 1 only, closed to search engines). GitHub: Settings → Pages → Deploy from a branch → this branch, folder `/docs`.
