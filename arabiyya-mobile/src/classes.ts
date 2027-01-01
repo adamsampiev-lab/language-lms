@@ -1,7 +1,7 @@
 // Planned lessons (the calendar): dates of a repeating plan, the live list, export to the phone's
 // calendar (Google / .ics), cancelling all lessons with one student.
 import { useEffect, useState } from 'react';
-import { backend, useAccount, type ClassPlan, type Profile } from './backend';
+import { backend, cutTutor, useAccount, type ClassPlan, type Profile } from './backend';
 
 export const DAY = 86400000;
 /** Repeat step in days (0 = one lesson). */
@@ -45,10 +45,10 @@ export function useClasses() {
     let off: (() => void) | undefined;
     let stop = false;
     backend().then((b) => {
-      if (!stop) off = b.watchClasses(setList);
+      if (!stop) off = b.watchClasses((l) => setList(cutTutor(user) ? l.filter((c) => c.tutorUid !== user.cutFrom) : l));
     });
     return () => ((stop = true), off?.());
-  }, [user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [user?.uid, cutTutor(user)]); // eslint-disable-line react-hooks/exhaustive-deps
   return list;
 }
 

@@ -32,6 +32,7 @@ export interface Profile {
   payAt: number | null; // pressed "Pay": waiting until a payment is confirmed
   planLog: { p: Plan; at: number }[]; // every choice, oldest first
   openTo: string; // "b1u03/2": open up to this lesson without payment ('' = only the free lessons)
+  cutFrom: string | null; // the tutor who replaced the code: the student is disconnected until the new code is entered
   tutorUid: string | null; // the student's tutor: set by the tutor's invitation link (or a lesson by code)
   groups: string[]; // ids of the tutor's groups the student is in
   hwRequired: boolean; // homework must be done before the next lesson opens (default: no)
@@ -313,6 +314,8 @@ export interface Impl {
   // Invitations, groups, the tutor's inbox
   setStudentTutor(uid: string, tutorUid: string | null): Promise<void>; // the admin moves a student
   myInvite(): Promise<string>; // the signed-in tutor's personal invitation code (made once)
+  newInvite(): Promise<string>; // the tutor's new code: every student is disconnected, old codes (the groups' too) stop working
+  listCut(): Promise<Profile[]>; // students who have not entered the new code yet
   getInvite(code: string): Promise<Invite | null>;
   acceptInvite(inv: Invite): Promise<void>; // the signed-in student: this tutor (and group)
   listGroups(): Promise<Group[]>; // own groups (the admin: all)
@@ -380,7 +383,9 @@ interface Acc {
 let acc: Acc = { ready: false, user: null };
 const subs = new Set<() => void>();
 const setAcc = (a: Acc) => {
+  const other = acc.ready && acc.user?.uid !== a.user?.uid;
   acc = a;
+  if (other) dropLive();
   subs.forEach((l) => l());
 };
 const sub = (l: () => void) => {
@@ -443,6 +448,9 @@ export function accessInfo(p: Profile | null): { has: boolean; trial: boolean; u
   return { has: false, trial: false, until: Math.max(p.accessUntil ?? 0, trialEnd) };
 }
 
+/** The tutor this student is disconnected from since the code was replaced ('' = none). */
+export const cutTutor = (p: Profile | null) => (p?.role === 'student' && p.cutFrom && p.cutFrom !== p.tutorUid ? p.cutFrom : '');
+
 /** Error code (auth/...) to a short key for the interface. */
 export function errKey(e: unknown): string {
   const c = String((e as { code?: string })?.code ?? (e as Error)?.message ?? '');
@@ -467,6 +475,7 @@ interface LiveState {
   hosting: LiveDoc | null; // this device leads
   following: LiveDoc | null; // this device follows
   ended: boolean; // the followed lesson was ended by the tutor
+  unsent?: boolean; // the invitation did not reach the student: the code has to be sent
 }
 let live: LiveState = { hosting: null, following: null, ended: false };
 const lsubs = new Set<() => void>();
@@ -705,9 +714,21 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && live.following) here(live.following.code);
 });
 
+/** Someone else signed in (or this person signed out) in this tab: the lesson on the screen is not theirs.
+ *  The lesson itself goes on; its tutor comes back to it after signing in. */
+function dropLive() {
+  unwatch?.();
+  unwatch = null;
+  hostUnwatch?.();
+  hostUnwatch = null;
+  clearInterval(hereTick);
+  watchWho(null);
+  freshActs();
+  setLive({ hosting: null, following: null, ended: false });
+}
 function lead(b: Impl, doc: LiveDoc) {
   freshActs();
-  setLive({ hosting: doc, following: null, ended: false });
+  setLive({ hosting: doc, following: null, ended: false, unsent: false });
   watchHost(b, doc.code);
   watchWho(b, doc.code);
   sendAct('*ask', 1);
@@ -722,6 +743,7 @@ export interface StartOpts {
   classId?: string;
   at?: number; // the date of the calendar lesson that is started
   title?: string;
+  student?: string; // an own student: gets the invitation at once
   running?: string; // the code on the card: a lesson that still runs goes on instead of a second one
 }
 export async function startLive(meetingUrl: string, groupId = '', opts: StartOpts = {}) {
@@ -739,6 +761,7 @@ export async function startLive(meetingUrl: string, groupId = '', opts: StartOpt
   if (doc.classId) await b.setClassLive(doc.classId, doc.code, opts.at).catch(() => {});
   lead(b, doc);
   setSetting('mode', 'tutor');
+  if (opts.student) await b.sendInvite(doc.code, opts.student).catch(() => setLive({ unsent: true }));
   return doc.code;
 }
 /** Leads a lesson again that this tutor started earlier (closed tab, another tab). false = it is over. */
@@ -810,7 +833,8 @@ export async function joinLive(raw: string): Promise<boolean> {
   sendAct('*ask', 1);
   // a student without a tutor gets this one (another tutor is never replaced)
   const u = acc.user;
-  if (u && u.role === 'student' && !u.tutorUid && d.inv)
+  // (after the code was replaced only the new code brings the student back)
+  if (u && u.role === 'student' && !u.tutorUid && u.cutFrom !== d.tutorUid && d.inv)
     b.getInvite(d.inv)
       .then(async (i) => {
         if (i?.tutorUid !== d.tutorUid) return;
@@ -833,9 +857,10 @@ try {
   const s = JSON.parse(sessionStorage.getItem('yusr.live') || '{}');
   if (s.f) accountReady().then(() => joinLive(s.f));
   if (s.h)
-    backend().then(async (b) => {
+    accountReady().then(async (u) => {
+      const b = await backend();
       const d = await b.liveGet(s.h);
-      if (d && isRunning(d)) {
+      if (d && isRunning(d) && d.tutorUid === u?.uid) {
         seedActs(d);
         lead(b, d);
       }

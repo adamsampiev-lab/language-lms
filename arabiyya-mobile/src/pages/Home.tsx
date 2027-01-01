@@ -1,5 +1,5 @@
 // Home: photo hero card with "Continue", then the four books as level cards, then Words.
-import { openBoard } from '../components/BoardHost';
+import { lessonNo } from '../custom';
 import { counted, loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
@@ -43,7 +43,7 @@ export function Home() {
           <p className="lead">{t('heroText')}</p>
           <div className="btn-row">
             <button className="btn" onClick={() => go(`/lesson/${unit.id}/${lesson.n}${resume}`)}>
-              {t('continue')}: {t('unit')} {unit.n} · {t('lesson')} {lesson.n} · {KIND[lesson.kind][lang]}
+              {t('continue')}: {t('unit')} {unit.n} · {t('lesson')} {lessonNo(lesson.n, unit.lessons)} · {KIND[lesson.kind][lang]}
             </button>
             <button className="btn ghost" onClick={() => go('/words')}>
               <Icon name="cards" /> {t('words')}
@@ -128,18 +128,6 @@ export function Home() {
           <Icon name="arrow" />
         </span>
         <LevelChips books={idx.books.filter((b) => !b.custom).map((b) => b.n)} label={t('book')} onPick={() => go('/forms')} />
-      </Panel>
-      <Panel className="feature board-feature" onClick={() => openBoard('free', t('boardFree'))}>
-        <span className="feature-icon">
-          <Icon name="board" />
-        </span>
-        <span className="feature-t">
-          <span className="feature-title">{t('board')}</span>
-          <span className="muted">{t('boardCardText')}</span>
-        </span>
-        <span className="accent flip">
-          <Icon name="arrow" />
-        </span>
       </Panel>
       <Footer />
     </Shell>

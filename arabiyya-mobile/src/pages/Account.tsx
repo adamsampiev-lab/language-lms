@@ -4,7 +4,7 @@ import { flushBeforeSignOut, markNewAccount } from '../sync';
 import { USES_FIREBASE } from '../firebase-config';
 import { isWaiting, rub, useAccessText } from '../components/Pay';
 import { useEffect, useState, type ReactNode } from 'react';
-import { accessInfo, backend, cleanCard, errKey, hasContacts, isBoss, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
+import { accessInfo, backend, cutTutor, errKey, hasContacts, isBoss, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
 import { fmtTime, useA } from '../acc-strings';
 import { DAY, dayKey, upcoming, useClasses } from '../classes';
 import { useFacts } from '../profile-facts';
@@ -353,78 +353,20 @@ function NewTutor({ p }: { p: Profile }) {
   );
 }
 
-function ContactFields({ card, onChange }: { card: TutorCard; onChange: (c: TutorCard) => void }) {
-  const a = useA();
-  const f = (k: keyof TutorCard) => (e: React.ChangeEvent<HTMLInputElement>) => onChange({ ...card, [k]: e.target.value });
-  return (
-    <div className="contact-fields">
-      <small className="muted">{a('myContactsHint')}</small>
-      <label className="fld">
-        <span>{a('tgUser')}</span>
-        <input value={card.telegram} onChange={f('telegram')} placeholder="@username" dir="ltr" autoComplete="off" />
-      </label>
-      <label className="fld">
-        <span>{a('waPhone')}</span>
-        <input value={card.whatsapp} onChange={f('whatsapp')} placeholder="+90 555 111 22 33" dir="ltr" inputMode="tel" autoComplete="tel" />
-      </label>
-      <label className="fld">
-        <span>{a('contactEmail')}</span>
-        <input type="email" value={card.email} onChange={f('email')} dir="ltr" inputMode="email" />
-      </label>
-    </div>
-  );
-}
-
-/** A tutor's own contacts, as students see them when sending homework. */
-function MyContacts({ p, onSaved }: { p: Profile; onSaved: (c: TutorCard) => void }) {
-  const a = useA();
-  const [card, setCard] = useState<TutorCard | null>(null);
-  const [state, setState] = useState<'' | 'saved' | 'err'>('');
-  useEffect(() => {
-    tutorCard(p.uid, true).then((c) => setCard(c ?? { name: p.name, telegram: '', whatsapp: '', email: '' }));
-  }, [p.uid, p.name]);
-  if (!card) return null;
-  const save = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const c = cleanCard({ ...card, name: card.name || p.name });
-      await (await backend()).setTutorCard(c);
-      setCard(c);
-      onSaved(c);
-      tutorCard(p.uid, true);
-      setState('saved');
-    } catch {
-      setState('err');
-    }
-  };
-  return (
-      <form className="auth-form" onSubmit={save}>
-        <ContactFields
-          card={card}
-          onChange={(c) => {
-            setCard(c);
-            setState('');
-          }}
-        />
-        {state === 'saved' && <p className="form-ok">{a('saved')}</p>}
-        {state === 'err' && <p className="form-err">{a('errUnknown')}</p>}
-        <button className="btn block">{a('save')}</button>
-      </form>
-  );
-}
-
 /** «Мой репетитор», opened: contacts, or how to find one; and the field for a code. */
 function MyTutor({ card }: { card: TutorCard | null }) {
   const a = useA();
+  const cut = cutTutor(useAccount().user);
   const [ask, setAsk] = useState(false);
   return (
     <div className="stack">
+      {cut && <p className="cut-note">{a('cutNote')}</p>}
       {card && hasContacts(card) && (
         <span className="muted" dir="ltr">
           {[card.telegram && `@${card.telegram}`, card.whatsapp && `+${card.whatsapp}`, card.email].filter(Boolean).join(' · ')}
         </span>
       )}
-      {!card && (
+      {!card && !cut && (
         <button className="btn block" onClick={() => setAsk(true)}>
           {a('mTrial')}
         </button>
@@ -507,7 +449,7 @@ function ProfileView({ p }: { p: Profile }) {
   const count = useWorkCount();
   const next = useNextLesson(staff);
   const [card, setCard] = useState<TutorCard | null | undefined>(undefined);
-  const cardOf = staff ? p.uid : p.tutorUid;
+  const cardOf = staff ? null : p.tutorUid;
   useEffect(() => {
     if (!cardOf) return setCard(null);
     tutorCard(cardOf).then(setCard, () => setCard(null));
@@ -524,36 +466,26 @@ function ProfileView({ p }: { p: Profile }) {
   };
   const studio: RowDef = { icon: 'pen', title: a('studio'), sub: a('pfStudio'), to: '/studio' };
   const live: RowDef = { icon: 'video', title: a('codeLesson'), sub: a('pfStart'), to: '/live' };
-  const contacts: RowDef = {
-    icon: 'send',
-    title: a('pfContacts'),
-    sub: card === undefined ? undefined : card && hasContacts(card) ? [card.telegram && `@${card.telegram}`, card.whatsapp && `+${card.whatsapp}`, card.email].filter(Boolean).join(', ') : a('pfNoContacts'),
-    body: <MyContacts p={p} onSaved={setCard} />,
-  };
   const payments: RowDef = { icon: 'star', title: a('payments'), sub: f.waiting === undefined ? undefined : f.waiting ? `${a('pfWaiting')}: ${f.waiting}` : a('pfNoWaiting'), n: f.waiting, to: '/payments' };
+  const bill: RowDef = p.role === 'admin' ? { icon: 'percent', title: a('commission'), sub: due, to: '/commission' } : { icon: 'percent', title: a('myBill'), sub: due, to: '/bill' };
   const users: RowDef = { icon: 'person', title: a('users'), sub: f.users === undefined ? undefined : `${a('pfUsers')}: ${f.users}`, to: '/users' };
   const groups: [string, RowDef[]][] = !staff
     ? [
-        [a('pfStudy'), [inbox, calendar]],
+        [a('pfLessons'), [calendar, inbox]],
         [
-          a('pfAccount'),
+          a('pfTutorPay'),
           [
-            { icon: 'person', title: a('myTutor'), sub: p.tutorUid ? card?.name : a('pfNoTutor'), body: <MyTutor card={p.tutorUid ? (card ?? { name: '', telegram: '', whatsapp: '', email: '' }) : null} /> },
+            { icon: 'person', title: a('myTutor'), sub: p.tutorUid ? card?.name : a(cutTutor(p) ? 'cutShort' : 'pfNoTutor'), body: <MyTutor card={p.tutorUid ? (card ?? { name: '', telegram: '', whatsapp: '', email: '' }) : null} /> },
             { icon: 'star', title: a('pricing'), sub: [p.plan && a(p.plan === 'self' ? 'planSelf' : 'planLive'), isWaiting(p) && a('payWait')].filter(Boolean).join(', ') || access, to: '/pricing' },
           ],
         ],
       ]
-    : isBoss(p)
-      ? [
-          [a('pfLessons'), [inbox, calendar, live, studio]],
-          [a('pfPeople'), [people, users, contacts]],
-          [a('pfMoney'), [payments, p.role === 'admin' ? { icon: 'percent', title: a('commission'), sub: due, to: '/commission' } : { icon: 'percent', title: a('myBill'), sub: due, to: '/bill' }]],
-        ]
-      : [
-          [a('pfLessons'), [inbox, calendar, live]],
-          [a('pfMine'), [people, studio]],
-          [a('myBill'), [{ icon: 'percent', title: a('myBill'), sub: due, to: '/bill' }, contacts]],
-        ];
+    : [
+        [a('pfLessons'), [calendar, live]],
+        [a('pfPeople'), [people, inbox]],
+        [a('pfManage'), isBoss(p) ? [studio, users] : [studio, bill]],
+        ...(isBoss(p) ? [[a('pfMoney'), [payments, bill]] as [string, RowDef[]]] : []),
+      ];
   return (
     <>
       <Panel className="profile-card reveal">
@@ -575,7 +507,7 @@ function ProfileView({ p }: { p: Profile }) {
           {a(started ? 'contLearn' : 'startLearn')}
         </button>
       )}
-      <div className="pf-groups reveal">
+      <div className={`pf-groups n${groups.length} reveal`}>
         {groups.map(([title, rows]) => (
           <Rows key={title} title={title} rows={rows} />
         ))}

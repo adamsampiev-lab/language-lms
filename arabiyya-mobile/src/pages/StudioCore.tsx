@@ -16,11 +16,6 @@ import { Crumbs, Eyebrow, Panel, Shell } from '../components/shell';
 import { BLOCKS, ImagePick, newStep, RowTools, LessonFilesPanel, VideoBlockForm, type BlockType } from './Studio';
 
 const T = {
-  core: { ru: 'Готовые уровни', en: 'Ready-made levels' },
-  coreHint: {
-    ru: 'Исправляйте уроки готового курса: тексты, переводы, варианты ответов, картинки, порядок блоков. Ученики сразу видят исправленный урок.',
-    en: 'Correct the lessons of the ready-made course: texts, translations, answers, pictures, block order. Students see the corrected lesson at once.',
-  },
   level: { ru: 'Уровень', en: 'Level' },
   unit: { ru: 'Юнит', en: 'Unit' },
   lesson: { ru: 'Урок', en: 'Lesson' },
@@ -214,34 +209,6 @@ const move = <X,>(a: X[], i: number, d: number) => {
 };
 
 // ---------------------------------------------------------------------------------------------
-/** Card(s) on the Tutor area's first page. */
-export function CoreLevels() {
-  const t = useT();
-  const { tx } = useI18n();
-  const idx = useLoad(loadStatic, []);
-  if (!idx) return null;
-  const books = idx.books.filter((b) => idx.units.some((u) => u.book === b.n && u.ready));
-  return (
-    <>
-      <h2 className="h2 studio-h2">{t('core')}</h2>
-      <p className="muted">{t('coreHint')}</p>
-      <div className="cards-col studio-list">
-        {books.map((b) => (
-          <Panel key={b.n} className="unit-card" onClick={() => go(`/studio/core/b${b.n}`)}>
-            <Eyebrow>{tx(b.level)}</Eyebrow>
-            <span className="studio-title">
-              {t('level')} {b.n}
-            </span>
-            <span className="card-go">
-              <Icon name="arrow" />
-            </span>
-          </Panel>
-        ))}
-      </div>
-    </>
-  );
-}
-
 export function Core({ parts }: { parts: string[] }) {
   const [book, unit, n] = parts;
   const bn = Number((book || 'b1').slice(1)) || 1;

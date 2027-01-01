@@ -21,18 +21,6 @@ export const PLATFORMS: Platform[] = [
 export const detect = (url: string) => PLATFORMS.find((p) => p.match.test(url));
 export const jitsiRoom = () => `https://meet.jit.si/Yusr-${Math.random().toString(36).slice(2, 8)}-${Date.now().toString(36).slice(-4)}`;
 
-/** Where a new link comes from: the platform of the present one, else Google Meet. Jitsi rooms are made
- *  here; the others open their «new meeting» page (call inside a tap) and '' is returned: paste the link. */
-export const linkMaker = (url: string, plat = '') => {
-  const p = detect(url) ?? PLATFORMS.find((x) => x.id === plat);
-  return p && (p.create || p.id === 'jitsi') ? p : PLATFORMS.find((x) => x.id === 'meet')!;
-};
-export function newLink(p: Platform): string {
-  if (p.id === 'jitsi') return jitsiRoom();
-  window.open(p.create, '_blank', 'noopener');
-  return '';
-}
-
 export function Logo({ p, size = 44 }: { p: Platform; size?: number }) {
   return (
     <span className="plogo" style={{ background: p.color, width: size, height: size, fontSize: size * 0.46 }} aria-hidden="true">

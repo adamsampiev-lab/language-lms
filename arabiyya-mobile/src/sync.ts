@@ -92,7 +92,7 @@ export function startSync() {
   onAccount((p, ready) => {
     if (!ready) return;
     const next = p?.uid ?? null;
-    const key = `${next}:${p?.role ?? ''}:${p?.co ?? ''}`;
+    const key = `${next}:${p?.role ?? ''}:${p?.co ?? ''}:${p?.tutorUid ?? ''}`; // a tutor's lessons are seen by own students only
     if (key !== seen) {
       if (seen) refreshCustom();
       seen = key;

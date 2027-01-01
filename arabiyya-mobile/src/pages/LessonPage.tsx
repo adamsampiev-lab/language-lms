@@ -3,6 +3,7 @@
 // in a white panel, "← Back" and "Next →" under it. Swipe left/right also moves between steps.
 // The address keeps the step's number in the lesson (?s=3), so saved progress does not depend on the
 // order on the screen; the rule is ?s=rule (-2).
+import { lessonNo } from '../custom';
 import { useLessonVideos, useWatched } from '../video';
 import type { LessonVideo } from '../backend';
 import { lazy, Suspense, useCallback, useEffect, useRef } from 'react';
@@ -165,7 +166,7 @@ function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: 
   const secName = (s: Section, short = false) => (s.t === 'rule' ? t('rule') : ((short && STEP_SHORT[s.t]?.[lang]) || STEP[s.t]?.[lang]) ?? s.t);
   const nOf = (a: number, b: number) => t('ofN').replace('{a}', String(a)).replace('{b}', String(b));
   const meta = idx.units.find((u) => u.id === unit)!;
-  const nextLesson = meta.lessons.find((l) => l.n === n + 1);
+  const nextLesson = meta.lessons[meta.lessons.findIndex((l) => l.n === n) + 1];
   const cur = cur0;
   const ctx = {
     dialogues: lesson.steps.filter((x) => x.t === 'dialogue').length,
@@ -179,7 +180,7 @@ function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: 
   const hwLeft = me && me.role !== 'student' ? -1 : steps.findIndex((s, i) => s.t === 'homework' && states[i] !== 'done');
 
   const boardScope = `${unit}/${n}`;
-  const boardTitle = `${t('book')} ${meta.book} · ${t('unit')} ${meta.n} · ${t('lesson')} ${n}`;
+  const boardTitle = `${t('book')} ${meta.book} · ${t('unit')} ${meta.n} · ${t('lesson')} ${lessonNo(n, meta.lessons)}`;
   setBoardHere({ scope: boardScope, title: boardTitle });
   /** «Тренировка 3» in the list of what is left. */
   const leftName = (i: number) => {
@@ -207,7 +208,7 @@ function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: 
         items={[
           [t('home'), '/'],
           [`${t('book')} ${meta.book} · ${t('unit')} ${meta.n}`, `/unit/${unit}`],
-          [`${t('lesson')} ${n}`],
+          [`${t('lesson')} ${lessonNo(n, meta.lessons)}`],
         ]}
       />
       <h1 className="display page-title">

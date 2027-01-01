@@ -75,6 +75,8 @@ service cloud.firestore {
     match /users/{uid} {
       allow get: if isSelf(uid) || isBoss() || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid);
       allow list: if isBoss() || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid);
+      // students who have not entered the tutor's new code yet (cutFrom = this tutor, no other tutor)
+      allow get, list: if isTutor() && resource.data.get('cutFrom', '') == request.auth.uid && resource.data.get('tutorUid', '') == null;
       allow create: if isSelf(uid)
         && request.resource.data.keys().hasOnly(['name', 'email', 'createdAt', 'tutorRequest'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 100
@@ -108,7 +110,11 @@ service cloud.firestore {
           && byInvite(request.resource.data.get('inviteCode', ''), resource.data, request.resource.data))
         || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'payAt', 'groups', 'accessUntil', 'openTo', 'hwRequired', 'openLessons']) && okStudentCard())
-        || (isCo() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'payAt', 'groups', 'tutorUid', 'accessUntil', 'openTo', 'hwRequired', 'openLessons']) && okStudentCard())
+        // a new code: the tutor disconnects OWN students; nothing else of theirs changes (owner, 2027-01-01)
+        || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tutorUid', 'cutFrom'])
+            && request.resource.data.tutorUid == null && request.resource.data.cutFrom == request.auth.uid)
+        || (isCo() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'payAt', 'groups', 'tutorUid', 'cutFrom', 'accessUntil', 'openTo', 'hwRequired', 'openLessons']) && okStudentCard())
         || isAdmin();
       allow delete: if isAdmin();
     }
@@ -284,7 +290,8 @@ service cloud.firestore {
     // live = code of the group's running lesson ('' when none)
     match /groups/{id} {
       allow get: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid)
-        || (signedIn() && id in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('groups', []));
+        || (signedIn() && id in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('groups', [])
+          && resource.data.tutorUid == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '')); // not after the tutor replaced the code
       allow list: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
       allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['tutorUid', 'name', 'invite', 'live', 'at'])

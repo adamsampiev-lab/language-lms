@@ -6,13 +6,13 @@ import { useA } from '../acc-strings';
 import { Icon } from './ui';
 import { Panel } from './shell';
 
-const linkOf = (code: string) => `${location.origin}${location.pathname}#/invite/${code}`;
+export const inviteLink = (code: string) => `${location.origin}${location.pathname}#/invite/${code}`;
 const open = (u: string) => window.open(u, '_blank', 'noopener');
 
 export function ShareLink({ code, label }: { code: string; label: string }) {
   const a = useA();
   const [copied, setCopied] = useState(false);
-  const link = linkOf(code);
+  const link = inviteLink(code);
   const msg = `${a('inviteMsg')}\n${link}`;
   return (
     <div className="stack">

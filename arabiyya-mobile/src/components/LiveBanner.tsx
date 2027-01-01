@@ -8,6 +8,8 @@ import { useA } from '../acc-strings';
 import { setLiveSound, useLiveSound } from '../livesync';
 import { unlockSound, useSoundBlocked } from '../audio';
 import { useGroupNames, useRunning } from '../running';
+import { setCall } from '../calls';
+import { CallSheet } from './CallSheet';
 import { SendInbox } from './SendInbox';
 import { Icon } from './ui';
 
@@ -24,7 +26,17 @@ export function useShareCode(doc: LiveDoc) {
   };
 }
 
+/** The strip and the window about the video call. */
 export function LiveBanner() {
+  return (
+    <>
+      <Strip />
+      <CallSheet />
+    </>
+  );
+}
+
+function Strip() {
   const live = useLive();
   const { user } = useAccount();
   const running = useRunning();
@@ -33,12 +45,13 @@ export function LiveBanner() {
   if (live.following) return <Follow doc={live.following} />;
   const r = running[0];
   if (r && user && user.role !== 'student') return <Return code={r.code} doc={r.doc} title={r.title} />;
-  if (r && user)
+  // «Урок по коду» shows the same as a large card
+  if (r && user && !location.hash.startsWith('#/live'))
     return (
       <div className="live-banner stu">
         <Who on title={r.title ? `${a('groupLive')} «${r.title}»` : a('tutorStarted')} text={r.doc.tutorName} />
         <button className="btn small go" onClick={() => (unlockSound(), joinLive(r.code))}>
-          <Icon name="video" /> {a('connect')}
+          {a('enterLesson')}
         </button>
       </div>
     );
@@ -89,7 +102,7 @@ function Lead({ doc }: { doc: LiveDoc }) {
   const sound = useLiveSound();
   const who = useLiveWho();
   const members = useGroupNames(doc.groupId ?? '');
-  const [menu, setMenu] = useState<'' | 'send' | 'inbox' | 'who'>('');
+  const [menu, setMenu] = useState<'' | 'more' | 'send' | 'inbox' | 'who'>('');
   const [copied, setCopied] = useState(false);
   const share = useShareCode(doc);
   const box = useRef<HTMLDivElement>(null);
@@ -107,14 +120,14 @@ function Lead({ doc }: { doc: LiveDoc }) {
   const on = all.filter((x) => x.on);
   const many = !!doc.groupId || all.length > 1;
   const name = (doc.title && doc.groupId ? `${a('group').toLowerCase()} «${doc.title}»` : doc.title) || (many ? '' : all[0]?.name) || '';
-  const state = many ? `${a('online')} ${on.length} ${a('stepOf')} ${all.length}` : a(on.length ? 'online' : all.length ? 'wentAway' : 'waitJoin');
+  const state = many ? `${a('onLesson')} ${on.length} ${a('stepOf')} ${all.length}` : a(on.length ? 'onLesson' : all.length ? 'wentAway' : 'waitStudent');
   const pick = (f: () => void) => () => (f(), setMenu(''));
   return (
     <div className="live-banner host" ref={box}>
       <div className="lb-who">
         <i className={`lb-dot ${on.length ? 'on' : ''}`} />
         <div>
-          <b>{name ? `${a('lessonIs')}: ${name}` : a('lessonIs')}</b>
+          <b>{name || a('goingOn')}</b>
           {many ? (
             <button className={`lb-cnt ${on.length ? 'on' : ''}`} aria-expanded={menu === 'who'} onClick={() => setMenu(menu === 'who' ? '' : 'who')}>
               {state}
@@ -129,23 +142,44 @@ function Lead({ doc }: { doc: LiveDoc }) {
           )}
         </div>
       </div>
-      {on.length ? (
-        <button className="btn small code" aria-expanded={menu === 'send'} aria-label={`${a('yourCode')} ${doc.code}. ${a('sendCodeL')}`} onClick={() => setMenu(menu === 'send' ? '' : 'send')}>
-          <span dir="ltr">{doc.code}</span> <Icon name="send" />
-        </button>
-      ) : (
-        <button className="btn small send" aria-expanded={menu === 'send'} onClick={() => setMenu(menu === 'send' ? '' : 'send')}>
-          <Icon name="send" /> {a('sendCodeL')}
-        </button>
+      <button className="btn small go lb-call" aria-label={a('joinCall')} title={a('joinCall')} onClick={() => (doc.meetingUrl ? openUrl(doc.meetingUrl) : setCall({ step: 'plat' }))}>
+        <Icon name="video" /> <span className="lb-l">{a('joinCall')}</span>
+      </button>
+      <button className="btn small lb-more" aria-label={a('more')} title={a('more')} aria-expanded={menu === 'more'} onClick={() => setMenu(menu === 'more' ? '' : 'more')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" fill="currentColor" />
+        </svg>
+      </button>
+      <button className="btn small end" aria-label={a('endLesson')} onClick={() => endLive()}>
+        {a('endShort')}
+      </button>
+      {menu === 'more' && (
+        <div className="lb-menu lb-rows">
+          {/* sound plays on the student's device; the tutor hears it too only when this is on */}
+          <button onClick={() => setLiveSound(!sound)} aria-pressed={sound} title={a('liveSoundHint')}>
+            <span>
+              <b>{a('liveSound')}</b>
+              <small>{a(sound ? 'on' : 'off')}</small>
+            </span>
+            <Icon name={sound ? 'sound' : 'mute'} />
+          </button>
+          <button onClick={() => setMenu('send')}>
+            <span>
+              <b>{a('yourCode')}</b>
+              <small>{a('codeHint')}</small>
+            </span>
+            <b className="lb-code" dir="ltr">
+              {doc.code}
+            </b>
+          </button>
+          <button onClick={pick(() => setCall({ step: 'plat' }))}>
+            <span>
+              <b>{a('changeCall')}</b>
+              <small>{a('changeCallHint')}</small>
+            </span>
+          </button>
+        </div>
       )}
-      <span className="lb-gap" />
-      {/* sound plays on the student's device; the tutor hears it too only when this is on */}
-      <button className={`btn small snd ${sound ? 'on' : ''}`} onClick={() => setLiveSound(!sound)} aria-pressed={sound} title={a('liveSoundHint')}>
-        <Icon name={sound ? 'sound' : 'mute'} /> {a('liveSound')}
-      </button>
-      <button className="btn small end" onClick={() => endLive()}>
-        {a('endLesson')}
-      </button>
       {menu === 'send' && (
         <div className="lb-menu">
           <p className="lb-msg">
@@ -173,7 +207,7 @@ function Lead({ doc }: { doc: LiveDoc }) {
         </div>
       )}
       {menu === 'who' && (
-        <div className="lb-menu">
+        <div className="lb-menu who">
           <b>{a('whoHere')}</b>
           <ul>
             {all.map((x) => (
@@ -205,11 +239,8 @@ function Follow({ doc }: { doc: LiveDoc }) {
     if (!known) setKnown(doc.meetingUrl);
   }, [known, doc.meetingUrl]);
   return (
-    <div className="live-banner stu">
-      <Who on title={`${a('following')} ${doc.tutorName}`} text={a(doc.groupId ? 'youFollow' : 'youAreIn')} />
-      <span className="lb-in" role="status">
-        <Icon name="check" /> <span className="lb-l">{a('inLesson')}</span>
-      </span>
+    <div className="live-banner stu in">
+      <Who on title={a('goingOn')} text={`${a('roleTutor')} ${doc.tutorName}`} />
       {blocked && (
         <button className="btn small go" onClick={() => unlockSound(true)}>
           <Icon name="sound" /> {a('soundOn')}
@@ -217,7 +248,7 @@ function Follow({ doc }: { doc: LiveDoc }) {
       )}
       {doc.meetingUrl && (
         <button className={`btn small ${blocked ? '' : 'go'}`} aria-label={a(fresh ? 'newCall' : 'joinCall')} onClick={() => (setKnown(doc.meetingUrl), openUrl(doc.meetingUrl))}>
-          <Icon name="video" /> <span className={fresh ? '' : 'lb-l'}>{a(fresh ? 'newCall' : 'joinCall')}</span>
+          <Icon name="video" /> {a(fresh ? 'newCall' : 'callShort')}
         </button>
       )}
       <button className="btn small" onClick={leaveLive}>

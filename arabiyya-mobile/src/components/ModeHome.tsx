@@ -1,7 +1,7 @@
 // Home's middle block (owner 2026-12-23): the hero stays on top and the levels and sections stay
 // below; the switch «Самообучение / С репетитором» (tutors: «Подготовка / Занятия») changes only this.
 import { useState, type ReactNode } from 'react';
-import { useAccount } from '../backend';
+import { cutTutor, useAccount } from '../backend';
 import { useA } from '../acc-strings';
 import { go } from '../router';
 import { dayStamp, readDays, useProgress, useSettings } from '../store';
@@ -9,6 +9,7 @@ import { Icon } from './ui';
 import { CodeField } from './CodeField';
 import { ContactSheet } from './Contact';
 import { Panel } from './shell';
+import { JoinCard } from './LiveCode';
 import { WeekCalendar } from './Week';
 import { useClasses } from '../classes';
 
@@ -89,9 +90,11 @@ function WithTutor() {
   const { user } = useAccount();
   const planned = useClasses()?.length;
   if (user?.tutorUid) return <MyTutor />;
+  if (cutTutor(user)) return <NewCode />;
   // a lesson planned for a student without a tutor is shown too: it needs no code
   return (
     <>
+      <JoinCard />
       {!!planned && <WeekCalendar staff={false} />}
       <FindTutor />
     </>
@@ -102,6 +105,7 @@ function MyTutor() {
   const a = useA();
   return (
     <>
+      <JoinCard />
       <WeekCalendar staff={false} />
       <div className="acc-links home-tiles">
         <Panel className="mini-card" onClick={() => go('/live')}>
@@ -110,6 +114,20 @@ function MyTutor() {
         </Panel>
       </div>
     </>
+  );
+}
+
+/** The tutor has replaced the code: the new one brings everything back. */
+function NewCode() {
+  const a = useA();
+  return (
+    <Panel className="promo-card">
+      <h3 className="display">{a('cutShort')}</h3>
+      <p>{a('cutNote')}</p>
+      <div className="promo-code">
+        <CodeField />
+      </div>
+    </Panel>
   );
 }
 
@@ -144,7 +162,7 @@ function TutorHome() {
     <>
       <WeekCalendar staff />
       <button className="btn ghost block start-now" onClick={() => go('/live')}>
-        <Icon name="video" /> {a('startNow')}
+        <Icon name="users" /> {a('startNow')}
       </button>
     </>
   );

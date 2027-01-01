@@ -1,8 +1,10 @@
 // The calendar on Home (seven days) and one lesson card, used here and on the calendar page.
-import { useEffect, useState } from 'react';
-import { backend, joinLive, startLive, tutorCard, useAccount, useLive } from '../backend';
+import { lessonNo } from '../custom';
+import { useState } from 'react';
+import { backend, joinLive, useAccount, useLive } from '../backend';
 import { unlockSound } from '../audio';
 import { useRunning } from '../running';
+import { begin } from './LiveCode';
 import { DAY, dayKey, googleLink, icsFile, openUrl, startOfDay, stepOf, upcoming, useClasses, type Occ } from '../classes';
 import { useA } from '../acc-strings';
 import { useI18n } from '../i18n';
@@ -64,7 +66,7 @@ function useLessonLabel(route: string) {
   const a = useA();
   const m = /^\/lesson\/(\w+?)u(\d+)\/(\d+)/.exec(route);
   if (!m) return '';
-  return `${a('calUnit')} ${Number(m[2])} · ${a('calLessonN')} ${m[3]}`;
+  return `${a('calUnit')} ${Number(m[2])} · ${a('calLessonN')} ${lessonNo(Number(m[3]))}`;
 }
 
 export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean; onEdit: () => void; showDate?: boolean }) {
@@ -73,13 +75,9 @@ export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean
   const { user } = useAccount();
   const [menu, setMenu] = useState<'' | 'add' | 'edit'>('');
   const [busy, setBusy] = useState(false);
-  const [room, setRoom] = useState('');
   const loc = lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru-RU' : 'en-GB';
   const { c, at } = o;
   const lesson = useLessonLabel(c.route);
-  useEffect(() => {
-    if (staff && user) tutorCard(user.uid).then((x) => setRoom(x?.room ?? ''));
-  }, [staff, user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
   const time = (t: number) => new Date(t).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
   const own = staff && c.tutorUid === user?.uid; // the admin also sees other tutors' lessons, without buttons
   const title = !staff ? c.tutorName : own ? c.title : `${c.title} (${c.tutorName})`;
@@ -90,12 +88,9 @@ export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean
   const on = !!run && (!stepOf(c) || !c.liveAt || c.liveAt === at);
   const leading = useLive().hosting?.code === c.live && !!c.live;
   const start = async () => {
-    // the call opens in the same tap (browsers block windows opened later)
-    if (room) openUrl(room);
     setBusy(true);
     try {
-      await startLive(room, c.groupId, { route: c.route, classId: c.id, at, title: c.groupId ? c.title.replace(/^[^:]*: /, '') : c.title, running: on ? c.live : '' });
-      if (!c.route && !on) go('/live');
+      await begin(c.groupId, { route: c.route, classId: c.id, at, title: c.groupId ? c.title.replace(/^[^:]*: /, '') : c.title, running: on ? c.live : '' });
     } finally {
       setBusy(false);
     }
@@ -103,9 +98,8 @@ export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean
   const join = async () => {
     unlockSound();
     setBusy(true);
-    const ok = await joinLive(c.live).catch(() => false);
+    await joinLive(c.live).catch(() => false);
     setBusy(false);
-    if (ok && !c.route) go('/live');
   };
   return (
     <Panel className={`occ ${soon ? 'soon' : ''} ${on ? 'on' : ''}`}>
@@ -128,11 +122,11 @@ export function OccCard({ o, staff, onEdit, showDate }: { o: Occ; staff: boolean
       <div className="occ-btns">
         {own ? (
           <button className="btn glow" disabled={busy || (on && leading)} onClick={start}>
-            <Icon name="video" /> {a(on ? (leading ? 'leading' : 'backToLesson') : 'calStart')}
+            {a(on ? (leading ? 'goingOn' : 'backToLesson') : 'startLesson')}
           </button>
         ) : !staff && on ? (
           <button className="btn glow" disabled={busy} onClick={join}>
-            <Icon name="video" /> {a('calJoin')}
+            {a('enterLesson')}
           </button>
         ) : null}
         <button className="icon-btn" aria-expanded={menu === 'add'} aria-label={a('calAdd')} title={a('calAdd')} onClick={() => setMenu(menu === 'add' ? '' : 'add')}>

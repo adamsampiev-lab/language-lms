@@ -163,7 +163,7 @@ function Invitation({ m, fresh }: { m: Message; fresh: boolean }) {
             {m.code}
           </span>
           <button className="btn" onClick={() => (unlockSound(), joinLive(m.code))}>
-            <Icon name="video" /> {a('connect')}
+            <Icon name="video" /> {a('enterLesson')}
           </button>
         </div>
       ) : (

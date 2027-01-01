@@ -2,7 +2,7 @@
 // live code, and for a student the lessons a tutor invited to (the inbox), each checked against the lesson itself (the mark alone may be left over from a closed
 // tab). Used by the strip on every page and by the calendar cards.
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { backend, endOther, hostedCode, isRunning, joinLive, liveNow, onAccount, subscribeLive, type ClassPlan, type Group, type LiveDoc, type Message } from './backend';
+import { backend, cutTutor, endOther, hostedCode, isRunning, joinLive, liveNow, onAccount, subscribeLive, type ClassPlan, type Group, type LiveDoc, type Message } from './backend';
 
 export interface Running {
   code: string;
@@ -18,6 +18,7 @@ let groups: Group[] = [];
 let msgs: Message[] | null = null; // a student's inbox (null = not known yet)
 let extra = ''; // a tutor's lesson by code, started on this device
 let uid = '';
+let cut = ''; // the tutor who replaced the code: their lessons are not shown
 let staff = false;
 let stop: (() => void)[] = [];
 
@@ -51,7 +52,7 @@ function publish() {
   const m = marks();
   list = [...m].flatMap(([code, title]) => {
     const doc = docs.get(code);
-    return doc && isRunning(doc) ? [{ code, doc, title: title || (staff && doc.title) || '' }] : [];
+    return doc && isRunning(doc) && (!staff || doc.tutorUid === uid) && doc.tutorUid !== cut ? [{ code, doc, title: title || (staff && doc.title) || '' }] : [];
   });
   subs.forEach((f) => f());
   if (staff) tidy(m);
@@ -80,22 +81,24 @@ function follow() {
 
 function start() {
   onAccount((p, ready) => {
-    if (!ready || (p?.uid ?? '') + (p?.groups.join() ?? '') + p?.role === key) return;
-    key = (p?.uid ?? '') + (p?.groups.join() ?? '') + p?.role;
+    const k = (p?.uid ?? '') + (p?.groups.join() ?? '') + p?.role + cutTutor(p);
+    if (!ready || k === key) return;
+    key = k;
     stop.forEach((f) => f());
     stop = [];
     [classes, groups] = [[], []];
     msgs = null;
     uid = p?.uid ?? '';
     staff = !!p && p.role !== 'student';
+    cut = cutTutor(p) || '-';
     extra = staff ? hostedCode() : '';
     update();
     if (!p) return;
     const mine = key;
     backend().then(async (b) => {
       if (mine !== key) return;
-      stop.push(b.watchClasses((c) => ((classes = c), update())));
-      if (!staff) stop.push(b.watchMessages((m) => ((msgs = m), update(), readCurrent())));
+      stop.push(b.watchClasses((c) => ((classes = c.filter((x) => x.tutorUid !== cut)), update())));
+      if (!staff) stop.push(b.watchMessages((m) => ((msgs = m.filter((x) => x.tutorUid !== cut)), update(), readCurrent())));
       const ids = staff ? (await b.listGroups().catch(() => [])).filter((g) => g.tutorUid === uid).map((g) => g.id) : p.groups;
       if (mine === key && ids.length) stop.push(b.watchGroups(ids, (g) => ((groups = g), update())));
     });

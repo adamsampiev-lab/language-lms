@@ -1,6 +1,7 @@
 // Calendar (owner 2026-12-23): a tutor plans lessons (student or group, date, time, weekly, course
 // lesson) and starts them from here at any time; a student sees own lessons and joins with one tap
 // when the tutor has started. Every lesson can be added to the phone's calendar (Google / .ics).
+import { lessonNo } from '../custom';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { backend, useAccount, type ClassPlan, type Group, type Profile } from '../backend';
@@ -335,7 +336,7 @@ function Editor({ plan, day, onClose }: { plan: ClassPlan | null; day: number; o
             <select value={lesson} onChange={(e) => setLesson(Number(e.target.value))}>
               {u.lessons.map((l) => (
                 <option key={l.n} value={l.n}>
-                  {l.n}
+                  {lessonNo(l.n, u.lessons)}
                 </option>
               ))}
             </select>

@@ -3,7 +3,7 @@ import { cleanAnswer } from './script';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useI18n } from './i18n';
 import type { ContentIndex, L, Lesson, LessonMeta, UnitContent, UnitMeta } from './types';
-import { isCustomUnit, toIndex, toUnit, type CLevel } from './custom';
+import { addedTo, baseOf, isCustomUnit, lessonNo, toIndex, toUnit, type CLevel } from './custom';
 
 /** Units still being checked are listed in content/draft (build.py CHECK=1): the admin and the co-admin load it,
  *  and a student while in a live lesson led by one of them. */
@@ -32,10 +32,18 @@ export const loadCustom = () =>
       return [];
     }
   }));
+/** Lessons added to the main levels: by this tutor, or by this student's tutor. */
+const loadAdds = () =>
+  loadCustom().then(async (cl) => {
+    const { accountReady } = await import('./backend');
+    const u = await accountReady();
+    return cl.filter((l) => baseOf(l) && u && (l.ownerUid === u.uid || l.ownerUid === u.tutorUid));
+  });
 export const loadIndex = (): Promise<ContentIndex> =>
-  (indexP ??= Promise.all([loadList<ContentIndex>('index'), loadCustom()]).then(async ([ix0, cl]) => {
+  (indexP ??= Promise.all([loadList<ContentIndex>('index'), loadCustom(), loadAdds()]).then(async ([ix0, cl, adds]) => {
     const ix = await withExtras(ix0);
-    const c = toIndex(cl, Math.max(...ix.books.map((b) => b.n)) + 1);
+    if (adds.length) ix.units = ix.units.map((u) => ({ ...u, lessons: [...u.lessons, ...lessonMeta(addedTo(adds, u.id))] }));
+    const c = toIndex(cl.filter((l) => !baseOf(l)), Math.max(...ix.books.map((b) => b.n)) + 1);
     // a tutor's level without a single unit is not shown (it can be filled or deleted in the Tutor area)
     return { books: [...ix.books, ...c.books.filter((b) => c.units.some((u) => u.book === b.n))], units: [...ix.units, ...c.units] };
   }));
@@ -92,7 +100,7 @@ export function refreshCustom() {
   indexP = null;
   wordsP = null;
   formsP = undefined;
-  [...units.keys()].filter((k) => isCustomUnit(k) || hiddenUnits.has(k)).forEach((k) => units.delete(k));
+  units.clear(); // a main unit may hold the tutor's own lessons too
 }
 
 /** Grows when this person starts or stops seeing the units that are being checked: the page is drawn anew. */
@@ -108,14 +116,18 @@ export function draftsChanged() {
 export const isOut = async (id: string) => (await loadStatic()).units.find((u) => u.id === id)?.ready !== false;
 
 const units = new Map<string, Promise<UnitContent>>();
-/** Units asked for that are not out for everyone: the answer depends on who is signed in. */
-const hiddenUnits = new Set<string>();
 async function mayOpen(id: string) {
   if ((await loadStatic()).units.find((u) => u.id === id)?.ready !== false) return true;
-  hiddenUnits.add(id);
   return checker();
 }
 export function loadUnit(id: string): Promise<UnitContent> {
+  if (isCustomUnit(id)) return loadMain(id);
+  return Promise.all([loadMain(id), loadAdds()]).then(([u, adds]) => {
+    const own = addedTo(adds, id);
+    return own.length && u.lessons.length ? { ...u, lessons: [...u.lessons, ...own] } : u;
+  });
+}
+function loadMain(id: string): Promise<UnitContent> {
   if (isCustomUnit(id)) {
     if (!units.has(id)) units.set(id, loadCustom().then((cl) => toUnit(cl, id) ?? { id, part: '', lessons: [] }));
     return units.get(id)!;
@@ -216,7 +228,7 @@ export function useLessonLabel(unit: string, lesson: number, fallback = ''): str
   const idx = useLoad(loadIndex, []);
   const { t } = useI18n();
   const u = idx?.units.find((x) => x.id === unit);
-  return u ? `${t('book')} ${u.book} · ${t('unit')} ${u.n} · ${t('lesson')} ${lesson}` : fallback;
+  return u ? `${t('book')} ${u.book} · ${t('unit')} ${u.n} · ${t('lesson')} ${lessonNo(lesson, u.lessons)}` : fallback;
 }
 /** The homework items of a lesson (to show a sent work in the reader's language). */
 export function useHwItems(unit: string, lesson: number): L[] | undefined {

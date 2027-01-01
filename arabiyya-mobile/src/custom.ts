@@ -1,7 +1,7 @@
 // Levels made by tutors in the Tutor area (/studio). Stored in the database (clevels/{id}) and
 // shown next to the built-in levels: Level 5, 6, ... Lessons use the same step types, so they look
 // exactly like the built-in ones. Pictures are stored separately (cimages/{id}) and referenced as "cimg:<id>".
-import type { BookMeta, LessonKind, Step, UnitContent, UnitMeta } from './types';
+import type { BookMeta, Lesson, LessonKind, Step, UnitContent, UnitMeta } from './types';
 
 export interface CLesson {
   key: string;
@@ -9,12 +9,14 @@ export interface CLesson {
   title: string; // title in the tutor's language
   kind: LessonKind;
   steps: Step[];
+  n?: number; // only in additions to a main level: the lesson's own number, never given twice
 }
 export interface CUnit {
   key: string;
   ar: string;
   title: string;
   lessons: CLesson[];
+  next?: number; // additions: the number of the next lesson
 }
 export interface CLevel {
   id: string;
@@ -29,7 +31,14 @@ export interface CLevel {
 }
 
 export const newKey = () => Math.random().toString(36).slice(2, 8);
-export const unitId = (lv: CLevel, u: CUnit) => `x-${lv.id}-${u.key}`;
+/** A tutor's own lessons added to a main level (owner 2027-01-01) are kept as one more level of that tutor:
+ *  sub = "+b1", a unit's key = the id of the main unit. They open inside the main units, for the tutor and
+ *  the tutor's students only; the main lessons themselves are changed by nobody but the admin. */
+export const baseOf = (lv: CLevel) => Number(/^\+b(\d+)$/.exec(lv.sub)?.[1] ?? 0);
+export const ADD_FROM = 51; // added lessons are numbered from here, so that new main lessons never meet them
+/** The number people see: added lessons go on after the last main one. */
+export const lessonNo = (n: number, lessons?: { n: number }[]) => (n < ADD_FROM ? n : Math.max(0, ...(lessons ?? [{ n: 9 }]).map((l) => l.n).filter((x) => x < ADD_FROM)) + n - ADD_FROM + 1);
+export const unitId = (lv: CLevel, u: CUnit) => (baseOf(lv) ? u.key : `x-${lv.id}-${u.key}`);
 export const isCustomUnit = (id: string) => id.startsWith('x-');
 const both = (s: string) => ({ ru: s, en: s });
 /** What students get: empty rows dropped, half-filled blocks hidden, answer options mixed up
@@ -102,6 +111,10 @@ export function toIndex(levels: CLevel[], firstN: number): { books: BookMeta[]; 
     });
   return { books, units };
 }
+
+/** Tutor's lessons added to one main unit, as students get them. */
+export const addedTo = (adds: CLevel[], id: string): Lesson[] =>
+  adds.flatMap((lv) => lv.units.filter((u) => u.key === id).flatMap((u) => shownLessons(u).map((l) => ({ n: l.n ?? ADD_FROM, kind: l.kind, title: { ar: l.ar, ...both(l.title) }, steps: l.steps }))));
 
 export function toUnit(levels: CLevel[], id: string): UnitContent | null {
   for (const lv of levels)

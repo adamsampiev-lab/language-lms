@@ -10,31 +10,27 @@ import { LessonVideos, VideoEditor } from '../components/VideoForm';
 import { useVideo } from '../video';
 import { useA } from '../acc-strings';
 import { Files, filesTitle } from '../components/Files';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { backend, useAccount, type Profile } from '../backend';
-import { refreshCustom } from '../content';
-import { newKey, shownLessons, unitId, type CLesson, type CLevel, type CUnit } from '../custom';
+import { loadIndex, loadStatic, refreshCustom, useLoad } from '../content';
+import { ADD_FROM, baseOf, lessonNo, newKey, shownLessons, unitId, type CLesson, type CLevel, type CUnit } from '../custom';
 import { useI18n } from '../i18n';
 import { go } from '../router';
 import { KIND } from '../strings';
 import type { L, LessonKind, Step } from '../types';
 import { Icon, Pic } from '../components/ui';
 import { Crumbs, Eyebrow, Panel, Shell } from '../components/shell';
-import { Core, CoreLevels } from './StudioCore';
+import { MyContacts } from '../components/MyContacts';
+import { TutorCode } from '../components/TutorCode';
+import { Core } from './StudioCore';
 
 // ---------------------------------------------------------------------------------------------
 // Texts (ru / en; the Arabic interface shows English here)
 const S = {
   studio: { ru: 'Кабинет репетитора', en: 'Tutor area' },
-  intro: {
-    ru: 'Создавайте свои уровни, юниты и уроки. Всё через простые формы: выберите блок, вставьте арабский текст и перевод. Сохраняется само.',
-    en: 'Make your own levels, units and lessons with simple forms: pick a block, paste the Arabic and the translation. Everything saves by itself.',
-  },
   onlyTutors: { ru: 'Кабинет доступен репетиторам и администратору.', en: 'The tutor area is for tutors and the admin.' },
   toAccount: { ru: 'Войти', en: 'Sign in' },
-  newLevel: { ru: 'Новый уровень', en: 'New level' },
-  myLevels: { ru: 'Свои уровни', en: 'Your own levels' },
-  noLevels: { ru: 'Своих уровней пока нет.', en: 'No levels of your own yet.' },
+  newLevel: { ru: 'Мой уровень', en: 'My level' },
   levelTitle: { ru: 'Название уровня', en: 'Level name' },
   levelSub: { ru: 'Коротко о нём (необязательно)', en: 'Short description (optional)' },
   published: { ru: 'Показывать ученикам', en: 'Show to students' },
@@ -235,6 +231,10 @@ export function Studio({ parts }: { parts: string[] }) {
     );
   if (parts[0] === 'core') return user.role === 'admin' ? <Core parts={parts.slice(1)} /> : <LevelList user={user} levels={levels ?? []} />;
   if (!levels) return <Shell>{<div className="loading" />}</Shell>;
+  if (parts[0] === 'add') {
+    const bn = Number((parts[1] ?? '').slice(1)) || 1;
+    return <AddLevel user={user} book={bn} lv={levels.find((l) => baseOf(l) === bn && l.ownerUid === user.uid)} />;
+  }
   const [lid, ukey, lkey] = parts;
   const lv = lid ? levels.find((l) => l.id === lid) : undefined;
   if (lid && !lv) return <LevelList user={user} levels={levels} />;
@@ -243,6 +243,7 @@ export function Studio({ parts }: { parts: string[] }) {
     const l = u?.lessons.find((x) => x.key === lkey);
     if (u && l) return <LessonEditor lv={lv} u={u} l={l} ro={!canEdit(user, lv)} />;
   }
+  if (lv && baseOf(lv)) return <AddLevel user={user} book={baseOf(lv)} lv={lv} />;
   if (lv) return <LevelEditor lv={lv} ro={!canEdit(user, lv)} />;
   return <LevelList user={user} levels={levels} />;
 }
@@ -259,14 +260,46 @@ function SaveState() {
   );
 }
 
+/** One block of the tutor area: an icon, a title and what is inside (owner 2027-01-01). */
+function Block({ icon, title, children }: { icon: string; title: string; children: ReactNode }) {
+  return (
+    <Panel className="cab-block">
+      <h2 className="cab-h">
+        <span className="cab-ico">
+          <Icon name={icon} />
+        </span>
+        {title}
+      </h2>
+      {children}
+    </Panel>
+  );
+}
+function LevelRow({ title, sub, onClick }: { title: string; sub: string; onClick: () => void }) {
+  return (
+    <div className="pf-item">
+      <button className="pf-row" onClick={onClick}>
+        <Icon name="pen" />
+        <span className="pf-t">
+          <b>{title}</b>
+          <small dir="auto">{sub}</small>
+        </span>
+        <span className="pf-go" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 function LevelList({ user, levels }: { user: Profile; levels: CLevel[] }) {
   const s = useS();
+  const a = useA();
   const { t, lang } = useI18n();
+  const idx = useLoad(loadStatic, []);
   const [busy, setBusy] = useState(false);
+  const admin = user.role === 'admin';
   const create = async () => {
     setBusy(true);
     try {
-      const lv: CLevel = { id: '', ownerUid: user.uid, ownerName: user.name, title: s('newLevel'), sub: '', published: false, common: user.role === 'admin', order: Date.now(), units: [] };
+      const lv: CLevel = { id: '', ownerUid: user.uid, ownerName: user.name, title: a('cabMine'), sub: '', published: false, common: admin, order: Date.now(), units: [] };
       const id = await (await backend()).saveLevel(lv);
       setSt({ levels: [...(st.levels ?? []), { ...lv, id }] });
       refreshCustom();
@@ -277,32 +310,163 @@ function LevelList({ user, levels }: { user: Profile; levels: CLevel[] }) {
       setBusy(false);
     }
   };
-  const sorted = [...levels].sort((a, b) => a.order - b.order);
+  const main = (idx?.books ?? []).filter((b) => idx!.units.some((u) => u.book === b.n && u.ready));
+  const own = levels.filter((l) => !baseOf(l)).sort((x, y) => x.order - y.order);
+  const others = levels.filter((l) => baseOf(l) && l.ownerUid !== user.uid && l.units.some((u) => u.lessons.length)); // the admin sees what tutors added
+  const by = (l: CLevel) => (l.ownerUid !== user.uid ? `${s('author')}: ${l.ownerName}` : '');
   return (
     <Shell>
-      <Crumbs items={[[t('home'), '/'], [s('studio')]]} />
-      <h1 className="display page-title">{s('studio')}</h1>
-      <p className="muted">{s('intro')}</p>
-      {user.role === 'admin' && <CoreLevels />}
-      <h2 className="h2 studio-h2">{s('myLevels')}</h2>
-      <button className="btn block" onClick={create} disabled={busy}>
-        + {s('newLevel')}
-      </button>
-      <div className="cards-col studio-list">
-        {sorted.length === 0 && <p className="muted">{s('noLevels')}</p>}
-        {sorted.map((lv) => (
-          <Panel key={lv.id} className="unit-card" onClick={() => go(`/studio/${lv.id}`)}>
-            <Eyebrow>
-              <span className={`st-tag ${lv.published ? 'on' : ''}`}>{s(lv.published ? 'publishedOn' : 'draft')}</span>
-              {lv.ownerUid !== user.uid && ` · ${s('author')}: ${lv.ownerName}`}
-            </Eyebrow>
-            <span className="studio-title">{lv.title}</span>
-            {lv.sub && <span className="card-sub">{lv.sub}</span>}
-            <span className="card-go">
-              {count(lv.units.length, 'unit', lang)} <Icon name="arrow" />
-            </span>
-          </Panel>
-        ))}
+      <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a('studio')]]} />
+      <h1 className="display page-title">{a('studio')}</h1>
+      <div className="cab">
+        <Block icon="users" title={a('tcTitle')}>
+          <TutorCode />
+        </Block>
+        <Block icon="pen" title={a('cabLessons')}>
+          <div className="pf-list">
+            {main.map((b) => (
+              <LevelRow key={b.n} title={`${t('book')} ${b.n}`} sub={a(admin ? 'cabMainAll' : 'cabMainAdd')} onClick={() => go(admin ? `/studio/core/b${b.n}` : `/studio/add/b${b.n}`)} />
+            ))}
+            {others.map((l) => (
+              <LevelRow key={l.id} title={`${t('book')} ${baseOf(l)}: ${a('cabAdded')}`} sub={by(l)} onClick={() => go(`/studio/${l.id}`)} />
+            ))}
+            {own.map((l) => (
+              <LevelRow
+                key={l.id}
+                title={l.title || a('cabMine')}
+                sub={[by(l), s(l.published ? 'publishedOn' : 'draft'), count(l.units.length, 'unit', lang)].filter(Boolean).join(', ')}
+                onClick={() => go(`/studio/${l.id}`)}
+              />
+            ))}
+          </div>
+          <button className="btn cab-new" onClick={create} disabled={busy}>
+            + {a('cabNew')}
+          </button>
+        </Block>
+        <Block icon="send" title={a('pfContacts')}>
+          <MyContacts p={user} />
+        </Block>
+      </div>
+    </Shell>
+  );
+}
+
+/** A main level for a tutor: its lessons are only shown, own lessons are added, edited and deleted. */
+function AddLevel({ user, book, lv }: { user: Profile; book: number; lv?: CLevel }) {
+  const a = useA();
+  const { t, tx, lang } = useI18n();
+  const idx = useLoad(loadIndex, []);
+  const [open, setOpen] = useState(() => sessionStorage.getItem('studio.unit') ?? '');
+  const [sure, setSure] = useState('');
+  const [busy, setBusy] = useState(false);
+  if (!idx) return <Shell>{<div className="loading" />}</Shell>;
+  const units = idx.units.filter((u) => u.book === book && u.ready && !u.draft);
+  const flip = (id: string) => (sessionStorage.setItem('studio.unit', open === id ? '' : id), setOpen(open === id ? '' : id));
+  const add = async (unit: string) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      let id = lv?.id ?? '';
+      if (!id) {
+        const nl: CLevel = { id: '', ownerUid: user.uid, ownerName: user.name, title: `${t('book')} ${book}`, sub: `+b${book}`, published: true, common: false, order: Date.now(), units: [] };
+        id = await (await backend()).saveLevel(nl);
+        setSt({ levels: [...(st.levels ?? []), { ...nl, id }] });
+      }
+      const key = newKey();
+      edit(id, (x) => {
+        let u = x.units.find((y) => y.key === unit);
+        if (!u) x.units.push((u = { key: unit, ar: '', title: '', lessons: [] }));
+        const n = Math.max(u.next ?? ADD_FROM, ...u.lessons.map((l) => (l.n ?? 0) + 1));
+        u.next = n + 1;
+        u.lessons.push({ key, n, ar: '', title: a('cabMyLesson'), kind: 'vocab', steps: [] });
+      });
+      go(`/studio/${id}/${unit}/${key}`);
+    } catch {
+      setSt({ status: 'err' });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Shell>
+      <Crumbs items={[[a('studio'), '/studio'], [`${t('book')} ${book}`]]} />
+      <div className="studio-head">
+        <h1 className="display page-title">
+          {t('book')} {book}
+        </h1>
+        <SaveState />
+      </div>
+      <p className="muted">{a('cabAddHint')}</p>
+      <div className="pf-list">
+        {units.map((u) => {
+          const own = lv?.units.find((x) => x.key === u.id)?.lessons ?? [];
+          const on = open === u.id;
+          return (
+            <div key={u.id} className="pf-item">
+              <button className="pf-row" aria-expanded={on} onClick={() => flip(u.id)}>
+                <span className="pf-t">
+                  <b>
+                    {t('unit')} {u.n}
+                  </b>
+                  <small dir="auto">
+                    {tx(u.title)}
+                    {own.length > 0 && ` · ${a('cabOwnN')}: ${own.length}`}
+                  </small>
+                </span>
+                <span className="pf-go" aria-hidden="true" />
+              </button>
+              {on && (
+                <div className="cab-lessons">
+                  {u.lessons
+                    .filter((l) => l.n < ADD_FROM)
+                    .map((l) => (
+                      <div key={l.n} className="cab-l">
+                        <span>
+                          {l.n}. {tx(l.title) || KIND[l.kind][lang]}
+                        </span>
+                        <small className="muted">{a('cabMain')}</small>
+                      </div>
+                    ))}
+                  {own.map((l) => (
+                    <div key={l.key} className="cab-l own">
+                      <span dir="auto">
+                        {lessonNo(l.n ?? ADD_FROM, u.lessons)}. {l.title || a('cabMyLesson')}
+                        {l.steps.length === 0 && <small className="muted"> · {a('cabEmpty')}</small>}
+                      </span>
+                      <span className="btn-row">
+                        <button className="btn small ghost" onClick={() => go(`/studio/${lv!.id}/${u.id}/${l.key}`)}>
+                          {a('cabEdit')}
+                        </button>
+                        {sure === l.key ? (
+                          <button
+                            className="btn small danger"
+                            autoFocus
+                            onBlur={() => setSure('')}
+                            onClick={() =>
+                              edit(lv!.id, (x) => {
+                                const y = x.units.find((z) => z.key === u.id)!;
+                                y.lessons = y.lessons.filter((z) => z.key !== l.key);
+                              })
+                            }
+                          >
+                            {a('cabSure')}
+                          </button>
+                        ) : (
+                          <button className="btn small ghost danger" onClick={() => setSure(l.key)}>
+                            {a('cabDel')}
+                          </button>
+                        )}
+                      </span>
+                    </div>
+                  ))}
+                  <button className="btn small" disabled={busy || own.length >= 45} onClick={() => void add(u.id)}>
+                    + {a('cabAdd')}
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </Shell>
   );
@@ -462,8 +626,9 @@ function LessonEditor({ lv, u, l, ro }: { lv: CLevel; u: CUnit; l: CLesson; ro: 
   const preview = async () => {
     await flush();
     const shown = shownLessons(u);
-    const n = shown.findIndex((x) => x.key === l.key) + 1;
-    if (n > 0) go(`/lesson/${unitId(lv, u)}/${n}`);
+    const at = shown.findIndex((x) => x.key === l.key);
+    const n = l.n ?? at + 1;
+    if (at >= 0) go(`/lesson/${unitId(lv, u)}/${n}`);
   };
   const add = (t: BlockType) => {
     e((x) => void x.steps.push(newStep(t, lang)));
@@ -476,7 +641,7 @@ function LessonEditor({ lv, u, l, ro }: { lv: CLevel; u: CUnit; l: CLesson; ro: 
         items={[
           [s('studio'), '/studio'],
           [lv.title, `/studio/${lv.id}`],
-          [`${s('unit')} ${uk + 1} · ${s('lesson')} ${lk + 1}`],
+          [baseOf(lv) ? `${s('unit')} ${Number(u.key.replace(/^b\d+[ux]/, ''))} · ${s('lesson')} ${lessonNo(l.n ?? ADD_FROM)}` : `${s('unit')} ${uk + 1} · ${s('lesson')} ${lk + 1}`],
         ]}
       />
       <div className="studio-head">
@@ -529,7 +694,7 @@ function LessonEditor({ lv, u, l, ro }: { lv: CLevel; u: CUnit; l: CLesson; ro: 
             + {s('addBlock')}
           </button>
         ))}
-      <LessonFilesPanel unit={unitId(lv, u)} n={shownLessons(u).findIndex((x) => x.key === l.key) + 1} />
+      <LessonFilesPanel unit={unitId(lv, u)} n={l.n ?? shownLessons(u).findIndex((x) => x.key === l.key) + 1} />
       <button className="btn ghost block" onClick={preview} disabled={l.steps.length === 0}>
         <Icon name="eye" /> {s('preview')}
       </button>

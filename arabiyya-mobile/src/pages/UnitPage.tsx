@@ -1,4 +1,5 @@
 // One unit: header, then numbered lesson cards with tags and "Open →".
+import { lessonNo } from '../custom';
 import { loadIndex, useLessonLabel, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
@@ -45,7 +46,7 @@ export function UnitPage({ id }: { id: string }) {
                   className={`lesson-card ${done ? 'is-done' : ''} ${lock || paid ? 'is-locked' : ''}`}
                   onClick={() => interactive && go(`/lesson/${u.id}/${l.n}`)}
                 >
-                  <span className={`lesson-num ${done ? 'ok' : l === next ? 'cur' : ''}`} title={done ? t('doneShort') : undefined}>{(!done && lock) || paid ? <Icon name="lock" /> : l.n}</span>
+                  <span className={`lesson-num ${done ? 'ok' : l === next ? 'cur' : ''}`} title={done ? t('doneShort') : undefined}>{(!done && lock) || paid ? <Icon name="lock" /> : lessonNo(l.n, u.lessons)}</span>
                   <span className="lesson-main">
                     <span className="lesson-title">{tx(l.title) || KIND[l.kind][lang]}</span>
                     <span className="tags">

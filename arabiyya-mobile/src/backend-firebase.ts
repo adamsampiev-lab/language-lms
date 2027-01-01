@@ -73,6 +73,7 @@ export function create(): Impl {
       payAt: ms(d.payAt),
       planLog: Array.isArray(d.planLog) ? (d.planLog as Profile['planLog']) : [],
       openTo: String(d.openTo ?? ''),
+      cutFrom: typeof d.cutFrom === 'string' ? d.cutFrom : null,
       tutorUid: typeof d.tutorUid === 'string' ? d.tutorUid : null,
       groups: Array.isArray(d.groups) ? (d.groups as string[]) : [],
       hwRequired: d.hwRequired === true,
@@ -215,7 +216,8 @@ export function create(): Impl {
       return users.docs.map((d) => toProfile(d.id, d.data(), a.has(d.id) ? 'admin' : t.has(d.id) ? 'tutor' : 'student', c.has(d.id)));
     },
     async setStudentTutor(uid, tutorUid) {
-      await updateDoc(doc(db, 'users', uid), { tutorUid, groups: [] });
+      const was = (await getDoc(doc(db, 'users', uid))).data()?.cutFrom;
+      await updateDoc(doc(db, 'users', uid), { tutorUid, groups: [], ...(was ? { cutFrom: null } : {}) });
     },
     async myInvite() {
       const u = auth.currentUser!;
@@ -226,6 +228,43 @@ export function create(): Impl {
       const name = (await getDoc(doc(db, 'users', u.uid))).data()?.name ?? '';
       await setDoc(doc(db, 'invites', code), { tutorUid: u.uid, tutorName: name, groupId: '', groupName: '', at: serverTimestamp() });
       return code;
+    },
+    async newInvite() {
+      const me = auth.currentUser!.uid;
+      const name = String((await getDoc(doc(db, 'users', me))).data()?.name ?? '');
+      const inv = (groupId: string, groupName: string) => ({ tutorUid: me, tutorName: name, groupId, groupName, at: serverTimestamp() });
+      const [old, groups, students] = await Promise.all([
+        getDocs(query(collection(db, 'invites'), where('tutorUid', '==', me))),
+        getDocs(query(collection(db, 'groups'), where('tutorUid', '==', me))),
+        getDocs(query(collection(db, 'users'), where('tutorUid', '==', me))),
+      ]);
+      // the groups' codes first: if the connection breaks here, nobody is disconnected yet
+      for (const g of groups.docs) {
+        const b = writeBatch(db);
+        const c = newInviteCode();
+        b.set(doc(db, 'invites', c), inv(g.id, String(g.data().name ?? '').slice(0, 80)));
+        b.update(g.ref, { invite: c });
+        old.docs.filter((d) => d.data().groupId === g.id).forEach((d) => b.delete(d.ref));
+        await b.commit();
+      }
+      const code = newInviteCode();
+      const first = writeBatch(db);
+      first.set(doc(db, 'invites', code), inv('', ''));
+      old.docs.filter((d) => !d.data().groupId).forEach((d) => first.delete(d.ref));
+      // the student keeps everything; only the connection is taken off, and who it was with is noted
+      students.docs.slice(0, 400).forEach((d) => first.update(d.ref, { tutorUid: null, cutFrom: me }));
+      await first.commit();
+      for (let i = 400; i < students.docs.length; i += 400) {
+        const b = writeBatch(db);
+        students.docs.slice(i, i + 400).forEach((d) => b.update(d.ref, { tutorUid: null, cutFrom: me }));
+        await b.commit();
+      }
+      return code;
+    },
+    async listCut() {
+      const me = auth.currentUser!.uid;
+      const r = await getDocs(query(collection(db, 'users'), where('cutFrom', '==', me), where('tutorUid', '==', null)));
+      return r.docs.map((d) => toProfile(d.id, d.data(), 'student'));
     },
     async getInvite(code) {
       const s = await getDoc(doc(db, 'invites', code)).catch(() => null);

@@ -1,5 +1,6 @@
 // «Пользователи» (admin, co-admin): everyone, roles, payments, the access rule.
 // «Ученики» (tutor, admin): own students, groups and invitations.
+import { ADD_FROM, lessonNo } from '../custom';
 import { useEffect, useState, type ReactNode } from 'react';
 import { accessInfo, backend, FOREVER, isBoss, useAccount, type Assignment, type Profile, type Submission } from '../backend';
 import type { Progress } from '../store';
@@ -189,9 +190,9 @@ function OpenTo({ u, onChanged }: { u: Profile; onChanged: () => void }) {
         </select>
         {cur && (
           <select value={n} disabled={busy} aria-label={t('lesson')} onChange={(e) => void set(`${unit}/${e.target.value}`)}>
-            {counted(cur.lessons).map((l) => (
+            {counted(cur.lessons).filter((l) => l.n < ADD_FROM).map((l) => (
               <option key={l.n} value={l.n}>
-                {t('lesson')} {l.n}
+                {t('lesson')} {lessonNo(l.n, cur.lessons)}
               </option>
             ))}
           </select>
@@ -260,7 +261,7 @@ function HwSwitch({ u, onChanged }: { u: Profile; onChanged: () => void }) {
   const label = (w: string) => {
     const [id, k] = w.split('/');
     const m = idx?.units.find((x) => x.id === id);
-    return m ? `${t('book')} ${m.book} · ${t('unit')} ${m.n}${k ? ` · ${t('lesson')} ${k}` : ''}` : w;
+    return m ? `${t('book')} ${m.book} · ${t('unit')} ${m.n}${k ? ` · ${t('lesson')} ${lessonNo(Number(k), m.lessons)}` : ''}` : w;
   };
   return (
     <div className="hw-switch">
@@ -299,7 +300,7 @@ function HwSwitch({ u, onChanged }: { u: Profile; onChanged: () => void }) {
                 .filter((l) => l.steps > 0)
                 .map((l) => (
                   <option key={l.n} value={l.n}>
-                    {t('lesson')} {l.n}
+                    {t('lesson')} {lessonNo(l.n, cur.lessons)}
                     {lang !== 'ar' && tx(l.title) ? ` · ${tx(l.title)}` : ''}
                   </option>
                 ))}
@@ -339,7 +340,7 @@ function HwMissed({ p }: { p: Partial<Progress> }) {
         return (
           <span key={w}>
             {i > 0 && ', '}
-            <a href={`#/lesson/${id}/${n}`}>{m ? `${t('unit')} ${m.n} · ${t('lesson')} ${n}` : w}</a>
+            <a href={`#/lesson/${id}/${n}`}>{m ? `${t('unit')} ${m.n} · ${t('lesson')} ${lessonNo(Number(n), m.lessons)}` : w}</a>
           </span>
         );
       })}
@@ -390,7 +391,7 @@ function StudentProgress({ uid }: { uid: string }) {
               {' · '}
               {a('lastLesson')}: <a href={`#/lesson/${last.unit}/${last.lesson}`}>{(() => {
                   const m = idx?.units.find((x) => x.id === last.unit);
-                  return m ? `${t('book')} ${m.book} · ${t('unit')} ${m.n} · ${t('lesson')} ${last.lesson}` : `${t('lesson')} ${last.lesson}`;
+                  return m ? `${t('book')} ${m.book} · ${t('unit')} ${m.n} · ${t('lesson')} ${lessonNo(last.lesson, m.lessons)}` : `${t('lesson')} ${last.lesson}`;
                 })()}</a>
               {last.at ? ` · ${fmtDate(last.at, lang)}` : ''}
             </>
