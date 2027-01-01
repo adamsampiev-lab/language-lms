@@ -78,6 +78,10 @@ def halves(text):
         if cuts:
             m = min(cuts, key=lambda i: abs(i - len(text) / 2))
             return text[:m].strip(), text[m:].strip()
+    gaps = [i for i, c in enumerate(text) if c == ' ']  # no mark at all: between two words
+    if len(text) > 200 and gaps:
+        m = min(gaps, key=lambda i: abs(i - len(text) / 2))
+        return text[:m].strip(), text[m:].strip()
     return None
 
 
