@@ -1,0 +1,277 @@
+[
+ {
+  "key": "1c3fjy3",
+  "text": "السَّلامُ عَلَيْكُمْ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "7k0oem",
+  "text": "وَعَلَيْكُمُ السَّلامُ.",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "17ojlb2",
+  "text": "هَذِهِ أُخْتي، هِيَ طَبيبَةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "13vxeqd",
+  "text": "أَهْلًا وَسَهْلًا.",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "odglj9",
+  "text": "هَذِهِ صَديقَتي، هِيَ طالِبَةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "70nwp0",
+  "text": "أَهْلًا وَسَهْلًا.",
+  "voice": "ar-XA-Chirp3-HD-Charon"
+ },
+ {
+  "key": "p8smrd",
+  "text": "مَعَ السَّلامَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "16cq2ur",
+  "text": "مَعَ السَّلامَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "3gylts",
+  "text": "ط٢: نَعَمْ، أَنا باكِسْتانِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "5bic1m",
+  "text": "نَعَمْ، أَنا تُرْكِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1jdmque",
+  "text": "نَعَمْ، أَنا مِصْرِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "cxh2kh",
+  "text": "نَعَمْ، أَنا سورِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "zkw74n",
+  "text": "أَنا سورِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "dhpmuk",
+  "text": "أَنا مِصْرِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "fjjano",
+  "text": "أَنا تُرْكِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "14v2z07",
+  "text": "أَنا مُهَنْدِسَةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1n3k6ew",
+  "text": "أَنا طالِبَةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "9i3pqm",
+  "text": "اِبْنَة – نَدى – طالِبَة",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1h7ii9k",
+  "text": "هَذِهِ ابْنَتي نَدى، هِيَ طالِبَةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1q6pdls",
+  "text": "أَنا مُسافِرَةٌ إِلى مَكَّةَ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "13mls19",
+  "text": "أَنا ذاهِبَةٌ مَعَكَ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "tf895w",
+  "text": "وَعَلَيْكُمُ السَّلامُ.",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "kfjux2",
+  "text": "اِسْمي نَدى. أَنا سورِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "k6gcq3",
+  "text": "اِسْمي إِلْهامُ. أَنا سُعودِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "1g4047x",
+  "text": "أَنا طالِبَةٌ في جامِعَةِ دِمَشْقَ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "jwjgxh",
+  "text": "أَنا طالِبَةٌ في جامِعَةِ أُمِّ القُرى.",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "1rg0q0u",
+  "text": "في أَيِّ كُلِّيَّةٍ تَدْرُسينَ؟",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "q0kz5r",
+  "text": "أَدْرُسُ في كُلِّيَّةِ التَّرْبِيَةِ. وَفي أَيِّ كُلِّيَّةٍ تَدْرُسينَ أَنْتِ؟",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "1vdbhbh",
+  "text": "أَدْرُسُ في كُلِّيَّةِ الطِّبِّ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "tcnsjk",
+  "text": "سَأَكونُ مُدَرِّسَةً، إِنْ شاءَ اللَّهُ.",
+  "voice": "ar-XA-Chirp3-HD-Aoede"
+ },
+ {
+  "key": "15dkfp",
+  "text": "وَسَأَكونُ طَبيبَةً، إِنْ شاءَ اللَّهُ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "plvh45",
+  "text": "نَدى سورِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1rym19u",
+  "text": "إِلْهامُ سُعودِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1xoc7cn",
+  "text": "تَدْرُسُ نَدى في جامِعَةِ أُمِّ القُرى.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "wdila6",
+  "text": "تَدْرُسُ إِلْهامُ في جامِعَةِ دِمَشْقَ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "16fle94",
+  "text": "تَدْرُسُ نَدى في كُلِّيَّةِ العُلومِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1fso4q4",
+  "text": "تَدْرُسُ إِلْهامُ في كُلِّيَّةِ اللُّغَةِ العَرَبِيَّةِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "klkk8f",
+  "text": "إِلْهامُ سَتَكونُ مُدَرِّسَةً.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "swq33b",
+  "text": "نَدى سَتَكونُ طَبيبَةً.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "ptd4b3",
+  "text": "إِلْهام",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "4yxwc0",
+  "text": "ط٢: أَنا طالِبَةٌ في جامِعَةِ دِمَشْقَ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1erslcd",
+  "text": "أَنا طالِبَةٌ في جامِعَةِ أُمِّ القُرى.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "7x8mxe",
+  "text": "أَنا طالِبَةٌ في كُلِّيَّةِ الطِّبِّ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1s439i2",
+  "text": "أَنا طالِبَةٌ في كُلِّيَّةِ العُلومِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "se82pg",
+  "text": "أَنا طالِبَةٌ في كُلِّيَّةِ التَّرْبِيَةِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "19cncb3",
+  "text": "أَنا طالِبَةٌ في كُلِّيَّةِ اللُّغَةِ العَرَبِيَّةِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "ycnbnw",
+  "text": "أَنا طالِبَةٌ في كُلِّيَّةِ الحاسوبِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "12y5dlu",
+  "text": "إِلْهام – التَّدْبيرُ المَنْزِلِيُّ",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1s0vmgm",
+  "text": "لا، أَنا تَشادِيَّةٌ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "jprvvs",
+  "text": "أَنا قادِمَةٌ مِنْ إِنْدونيسْيا.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1tlv4lk",
+  "text": "لَدَيَّ فِكْرَةٌ: نُسافِرُ إِلى مِصْرَ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "5uckmg",
+  "text": "لِنَرى مِصْرَ، وَنَهْرَ النّيلِ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "pbxzy7",
+  "text": "نُسافِرُ بِالجَوِّ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "1m4fsd7",
+  "text": "سَبْعَةَ أَيّامٍ.",
+  "voice": "ar-XA-Chirp3-HD-Kore"
+ },
+ {
+  "key": "e0een9",
+  "text": "شُكْرًا لَكَ يا أَبي.",
+  "voice": "ar-XA-Chirp3-HD-Fenrir"
+ }
+]

@@ -1,0 +1,505 @@
+rules_version = '2';
+
+// Sharh: who may read and change what.
+// * users/{uid}: profile. The user creates it at sign-up (always as a student) and may change only
+//   the name and the chosen plan. A tutor reads own students (users.tutorUid), the admin and the
+//   co-admin all.
+// * tutors/{uid}: marks a tutor. Only the admin adds or removes tutors.
+// * coadmins/{uid}: marks a co-admin: sees all students, confirms payments, cannot give roles.
+//   Only the admin adds or removes them.
+// * payments/{id}: confirmed payments. Never deleted or changed, only marked as cancelled.
+// * settings/app: payment details and the access rule. Everyone reads, only the admin writes.
+// * admins/{uid}: marks the admin. Nobody can write it from the app: the owner adds it once
+//   from Cloud Shell (README.md, "Как назначить администратора").
+// * tutorCards/{uid}: how students reach a tutor (Telegram, WhatsApp, email). Its owner writes it,
+//   signed-in users read it (homework "Send to my tutor").
+// * progress/{uid}: lessons done, steps, homework ticks, last lesson: the same on every device.
+//   Only its owner writes it; the owner and tutors read it.
+// * clevels/{id}: levels made in the Tutor area (whole level as JSON in `data`). Signed-in users
+//   read published ones, tutors read all; a tutor changes own levels, the admin any.
+// * cimages/{id}: pictures for those levels (data URL, at most ~140 KB of text).
+// * assignments/{id}: homework a tutor gave one student. The student reads own ones; tutors
+//   read, create and delete. The ticks are in the student's progress doc.
+// * liveSessions/{code}: a lesson by code. A tutor creates it; signed-in users who know the code
+//   read it (no listing); only its tutor changes it.
+// Lesson texts are static files on Hosting, not in the database.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function isTutor() { return signedIn() && (isAdmin() || exists(/databases/$(database)/documents/tutors/$(request.auth.uid))); }
+
+    function isCo() { return signedIn() && exists(/databases/$(database)/documents/coadmins/$(request.auth.uid)); }
+    function isBoss() { return isAdmin() || isCo(); }
+
+    // joining a tutor (and the tutor's group) by an invitation that exists
+    function byInvite(code, before, after) {
+      let inv = get(/databases/$(database)/documents/invites/$(code)).data;
+      return code is string && code.size() == 6
+        && exists(/databases/$(database)/documents/invites/$(code))
+        && after.tutorUid == inv.tutorUid
+        && after.get('groups', []) is list && after.get('groups', []).size() <= 20
+        && after.get('groups', []).toSet().difference(before.get('groups', []).toSet()).hasOnly(inv.groupId == '' ? [] : [inv.groupId]);
+    }
+    // the lessons the student has opened: staff always; a student in the trial (7 days) or paid time
+    function hasAccess() {
+      let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return isTutor() || (signedIn()
+        && ((u.get('accessUntil', null) != null && u.accessUntil > request.time)
+          || u.createdAt + duration.value(7, 'd') > request.time));
+    }
+    // A lesson's place in the course as one number (the same as lessonPos in src/access.ts):
+    // "b1u03" and 2 -> 100302; the admin's extra units ("b1x01") come after the ready ones.
+    function pos(unit, n) {
+      return int(unit.split('[bux]')[1]) * 100000 + (unit.matches('^b[0-9]+x.*') ? 50000 : 0) + int(unit.split('[bux]')[2]) * 100 + int(n);
+    }
+    function ruleOn() { return get(/databases/$(database)/documents/settings/app).data.get('rule', false) == true; }
+    // open without payment: unit 1 (config.ts PRICING.freeUnit); with the access rule on only its
+    // first 5 lessons (PRICING.freeLessons)
+    function freeAt(unit, n) {
+      return unit == 'b1u01' && (int(n) <= 5 || !exists(/databases/$(database)/documents/settings/app) || !ruleOn());
+    }
+    // ... and the lessons up to the boundary the student's tutor set (users.openTo = "b1u03/2")
+    function openedTo(unit, n) {
+      let to = get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('openTo', '');
+      return to != '' && unit.matches('^b[0-9]+[ux][0-9]+$') && pos(unit, n) <= pos(to.split('/')[0], to.split('/')[1]);
+    }
+    // mfiles lesson ids look like "b1u01~3"
+    function fileMeta(id) { return get(/databases/$(database)/documents/mfiles/$(id)).data; }
+    function freeLesson(lesson) { return freeAt(lesson.split('~')[0], lesson.split('~')[1]) || (signedIn() && openedTo(lesson.split('~')[0], lesson.split('~')[1])); }
+
+    // a tutor sees only own students (users.tutorUid); the admin sees everyone
+    function ownStudent(uid) { return isTutor() && get(/databases/$(database)/documents/users/$(uid)).data.get('tutorUid', '') == request.auth.uid; }
+
+    match /users/{uid} {
+      allow get: if isSelf(uid) || isBoss() || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid);
+      allow list: if isBoss() || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid);
+      // students who have not entered the tutor's new code yet (cutFrom = this tutor, no other tutor)
+      allow get, list: if isTutor() && resource.data.get('cutFrom', '') == request.auth.uid && resource.data.get('tutorUid', '') == null;
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'createdAt', 'tutorRequest'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.tutorRequest == false; // nobody asks for the tutor role: the admin gives it (owner, 2026-12-25)
+      // a student changes the name and the chosen plan (plan, planAt, payAt = pressed "Pay", planLog =
+      // every choice, only added to); the tutor and groups only through a tutor's invitation
+      // (inviteCode = the invite used); never access, boundary or role.
+      // A tutor may set access (accessUntil) of their OWN students only (owner, 2026-12-24), the
+      // boundary, and whether homework is required, with lessons opened out of turn (2026-12-25).
+      // The co-admin does the same for every student and may move a student to another tutor.
+      function okPlan() {
+        let d = request.resource.data;
+        let old = resource.data.get('planLog', []);
+        return d.get('plan', 'self') in ['self', 'tutor']
+          && (d.get('planAt', null) == resource.data.get('planAt', null) || d.planAt == request.time)
+          && (d.get('payAt', null) == resource.data.get('payAt', null) || d.payAt == request.time)
+          && d.get('planLog', []) is list && d.get('planLog', []).size() <= 50
+          && (d.get('planLog', []) == old || (d.planLog.size() == old.size() + 1 && (old.size() == 0 || d.planLog[0:old.size()] == old)));
+      }
+      function okStudentCard() {
+        return request.resource.data.get('hwRequired', false) is bool
+          && request.resource.data.get('openTo', '') is string && request.resource.data.get('openTo', '').matches('^(b[0-9]+[ux][0-9]+/[0-9]+)?$')
+          && request.resource.data.get('openLessons', []) is list && request.resource.data.get('openLessons', []).size() <= 200
+          && request.resource.data.get('groups', []) is list && request.resource.data.get('groups', []).size() <= 20;
+      }
+      allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'plan', 'planAt', 'payAt', 'planLog'])
+          && request.resource.data.name is string && request.resource.data.name.size() <= 100 && okPlan())
+        || (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tutorUid', 'groups', 'inviteCode'])
+          && byInvite(request.resource.data.get('inviteCode', ''), resource.data, request.resource.data))
+        || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'payAt', 'groups', 'accessUntil', 'openTo', 'hwRequired', 'openLessons']) && okStudentCard())
+        // a new code: the tutor disconnects OWN students; nothing else of theirs changes (owner, 2027-01-01)
+        || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tutorUid', 'cutFrom'])
+            && request.resource.data.tutorUid == null && request.resource.data.cutFrom == request.auth.uid)
+        || (isCo() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'payAt', 'groups', 'tutorUid', 'cutFrom', 'accessUntil', 'openTo', 'hwRequired', 'openLessons']) && okStudentCard())
+        || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /tutors/{uid} {
+      allow get: if signedIn();
+      allow list: if isBoss();
+      allow write: if isAdmin();
+    }
+
+    match /coadmins/{uid} {
+      allow get: if signedIn();
+      allow list: if isBoss();
+      allow write: if isAdmin();
+    }
+
+    match /settings/app {
+      allow get: if true;
+      allow write: if isAdmin() && request.resource.data.keys().hasOnly(['payDetails', 'rule'])
+        && request.resource.data.get('payDetails', '') is string && request.resource.data.get('payDetails', '').size() <= 1000
+        && request.resource.data.get('rule', false) is bool;
+    }
+
+    // payments/{id}: written by whoever confirms the money: the student's own tutor, the admin or the
+    // co-admin. The only change afterwards is the cancelled mark; nobody deletes them.
+    match /payments/{id} {
+      function tutorOf(uid) {
+        let t = get(/databases/$(database)/documents/users/$(uid)).data.get('tutorUid', null);
+        return t == null ? '' : t;
+      }
+      allow get, list: if isBoss() || (signedIn() && resource.data.studentUid == request.auth.uid) || (isTutor() && resource.data.tutorUid == request.auth.uid);
+      allow create: if (isBoss() || ownStudent(request.resource.data.studentUid))
+        && request.resource.data.keys().hasOnly(['studentUid', 'studentName', 'tutorUid', 'by', 'byName', 'amount', 'prev', 'until', 'at', 'cancelled', 'cancelledName'])
+        && request.resource.data.by == request.auth.uid && request.resource.data.at == request.time
+        && request.resource.data.tutorUid == tutorOf(request.resource.data.studentUid)
+        && request.resource.data.studentName is string && request.resource.data.studentName.size() <= 100
+        && request.resource.data.byName is string && request.resource.data.byName.size() <= 100
+        && request.resource.data.amount is number && request.resource.data.amount >= 0 && request.resource.data.amount <= 1000000
+        && request.resource.data.until is number && request.resource.data.cancelled == false && request.resource.data.cancelledName == '';
+      allow update: if (isBoss() || (isTutor() && resource.data.tutorUid == request.auth.uid))
+        && resource.data.cancelled == false && request.resource.data.cancelled == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cancelled', 'cancelledName'])
+        && request.resource.data.cancelledName is string && request.resource.data.cancelledName.size() <= 100;
+      allow delete: if false;
+    }
+
+    match /admins/{uid} {
+      allow get: if signedIn();
+      allow list: if isBoss();
+      allow write: if false;
+    }
+
+    match /tutorCards/{uid} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow write: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['name', 'telegram', 'whatsapp', 'email', 'room'])
+        && request.resource.data.get('room', '') is string && request.resource.data.get('room', '').size() <= 300
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.telegram is string && request.resource.data.telegram.size() <= 40
+        && request.resource.data.whatsapp is string && request.resource.data.whatsapp.size() <= 20
+        && request.resource.data.email is string && request.resource.data.email.size() <= 100;
+      allow delete: if isSelf(uid) || isAdmin();
+    }
+
+    match /progress/{uid} {
+      allow get: if isSelf(uid) || isBoss() || ownStudent(uid);
+      allow list: if isAdmin();
+      allow write: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['done', 'steps', 'hw', 'last', 'updatedAt', 'listen', 'words', 'texts', 'solved'])
+        && request.resource.data.done is map && request.resource.data.steps is map && request.resource.data.hw is map;
+    }
+
+    // mfiles/{id}: a lesson's extra file (PDF, Word): meta here, base64 parts in mfiles/{id}/parts/{i}.
+    // Everyone reads (like lessons); tutors upload; the uploader or the admin deletes.
+    match /mfiles/{id} {
+      allow get, list: if true;
+      allow create: if isTutor()
+        && request.resource.data.keys().hasOnly(['lesson', 'name', 'type', 'size', 'parts', 'by', 'common', 'at'])
+        && (request.resource.data.get('common', false) == false || isAdmin())
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.lesson is string && request.resource.data.lesson.size() <= 80
+        && request.resource.data.name is string && request.resource.data.name.size() <= 200
+        && request.resource.data.type is string && request.resource.data.type.size() <= 120
+        && request.resource.data.parts is int && request.resource.data.parts >= 1 && request.resource.data.parts <= 40
+        && request.resource.data.size is int && request.resource.data.at == request.time;
+      allow delete: if isTutor() && (resource.data.by == request.auth.uid || isAdmin());
+      match /parts/{i} {
+        // the file itself: free lessons for everyone, the rest with access (trial, paid, staff)
+        // and only the admin's files (common) or the student's own tutor's (owner, 2026-12-24)
+        // a tutor opens own files and the common ones, not other tutors' (2026-12-25)
+        allow get: if isAdmin() || (isTutor() && (fileMeta(id).by == request.auth.uid || fileMeta(id).get('common', false) == true))
+          || ((freeLesson(fileMeta(id).lesson) || hasAccess())
+          && (fileMeta(id).get('common', false) == true
+            || (signedIn() && fileMeta(id).by == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', ''))));
+        allow list: if false;
+        allow create: if isTutor() && (!exists(/databases/$(database)/documents/mfiles/$(id)) || fileMeta(id).by == request.auth.uid)
+          && request.resource.data.keys().hasOnly(['d', 'by']) && request.resource.data.by == request.auth.uid
+          && request.resource.data.d is string && request.resource.data.d.size() <= 700000;
+        allow delete: if isTutor() && (resource.data.by == request.auth.uid || isAdmin());
+      }
+    }
+
+    match /clevels/{id} {
+      // published tutor levels are paid content: a student needs the trial or paid access (owner, 2026-12-24)
+      // a student sees only the admin's levels (common) and own tutor's (owner, 2026-12-24)
+      // a tutor reads own levels (drafts too) and the common ones; other tutors' levels only the admin
+      allow get, list: if isAdmin() || (isTutor() && resource.data.ownerUid == request.auth.uid)
+        || (signedIn() && resource.data.published == true && hasAccess()
+        && (resource.data.get('common', false) == true
+          || resource.data.ownerUid == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '')));
+      allow create: if isTutor() && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ownerUid', 'ownerName', 'title', 'sub', 'published', 'common', 'order', 'data', 'updatedAt'])
+        && request.resource.data.data is string && request.resource.data.published is bool
+        && (request.resource.data.get('common', false) == false || isAdmin());
+      allow update: if isTutor() && (resource.data.ownerUid == request.auth.uid || isAdmin())
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.keys().hasOnly(['ownerUid', 'ownerName', 'title', 'sub', 'published', 'common', 'order', 'data', 'updatedAt'])
+        && request.resource.data.data is string && request.resource.data.published is bool
+        && (request.resource.data.get('common', false) == false || isAdmin());
+      allow delete: if isTutor() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+    }
+
+    // overrides/{unitId}: the admin's corrections to a ready-made unit (edited lessons as JSON); anyone reads
+    match /overrides/{unitId} {
+      allow get: if true;
+      allow list: if false;
+      allow write: if isAdmin() && request.resource.data.keys().hasOnly(['data', 'by', 'updatedAt'])
+        && request.resource.data.data is string && request.resource.data.data.size() <= 900000
+        && request.resource.data.by == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+
+    match /cimages/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isTutor() && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ownerUid', 'data'])
+        && request.resource.data.data is string && request.resource.data.data.size() <= 145000
+        && request.resource.data.data.matches('data:image/.*');
+      allow delete: if isTutor() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+    }
+
+    match /assignments/{id} {
+      allow get, list: if isBoss() || (signedIn() && resource.data.studentUid == request.auth.uid) || (isTutor() && resource.data.tutorUid == request.auth.uid);
+      allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid
+        && (isAdmin() || ownStudent(request.resource.data.studentUid))
+        && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'studentUid', 'studentName', 'unit', 'lesson', 'step', 'title', 'items', 'due', 'note', 'createdAt'])
+        && request.resource.data.note is string && request.resource.data.note.size() <= 500;
+      allow update: if false;
+      allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
+    }
+
+    // invites/{code}: a tutor's personal invitation (and a group's): the student who opens the link
+    // is tied to this tutor (and joins the group). Anyone with the code reads it.
+    match /invites/{code} {
+      // a group invitation only for the tutor's own group
+      function ownGroup() {
+        let g = request.resource.data.get('groupId', '');
+        return g == '' || get(/databases/$(database)/documents/groups/$(g)).data.tutorUid == request.auth.uid;
+      }
+      allow get: if true;
+      allow list: if signedIn() && resource.data.tutorUid == request.auth.uid;
+      allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid && code.size() == 6 && ownGroup()
+        && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'groupId', 'groupName', 'at'])
+        && request.resource.data.groupName is string && request.resource.data.groupName.size() <= 80;
+      allow update: if isTutor() && resource.data.tutorUid == request.auth.uid && request.resource.data.tutorUid == request.auth.uid && ownGroup()
+        && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'groupId', 'groupName', 'at']);
+      allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
+    }
+
+    // groups/{id}: a tutor's group of students (members carry the id in users.groups);
+    // live = code of the group's running lesson ('' when none)
+    match /groups/{id} {
+      allow get: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid)
+        || (signedIn() && id in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('groups', [])
+          && resource.data.tutorUid == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '')); // not after the tutor replaced the code
+      allow list: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
+      allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['tutorUid', 'name', 'invite', 'live', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      allow update: if isTutor() && resource.data.tutorUid == request.auth.uid && request.resource.data.tutorUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['tutorUid', 'name', 'invite', 'live', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
+    }
+
+    // submissions/{id}: homework a student sent to own tutor (in-app inbox); the tutor marks it checked
+    match /submissions/{id} {
+      // tutorUid counts only while that person is a tutor: a removed tutor loses the works
+      allow get, list: if isBoss() || (signedIn() && resource.data.studentUid == request.auth.uid) || (isTutor() && resource.data.tutorUid == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.tutorUid == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '')
+        && request.resource.data.keys().hasOnly(['tutorUid', 'studentUid', 'studentName', 'unit', 'lesson', 'title', 'items', 'at', 'status', 'comment', 'grade', 'checkedAt'])
+        && request.resource.data.get('comment', '') == '' && request.resource.data.get('grade', '') == '' && request.resource.data.get('checkedAt', null) == null
+        && request.resource.data.status == 'new' && request.resource.data.items is list && request.resource.data.items.size() <= 20
+        && request.resource.data.title is string && request.resource.data.title.size() <= 200;
+      allow update: if isTutor() && resource.data.tutorUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'comment', 'grade', 'checkedAt'])
+        && request.resource.data.comment is string && request.resource.data.comment.size() <= 2000
+        && request.resource.data.grade is string && request.resource.data.grade.size() <= 20;
+      allow delete: if isAdmin() || (signedIn() && resource.data.studentUid == request.auth.uid) || (isTutor() && resource.data.tutorUid == request.auth.uid);
+    }
+
+    // videos/{id}: a video a tutor added to a lesson; seen by the tutor, the tutor's students,
+    // the admin, and everyone when all == true (only the admin sets that)
+    match /videos/{id} {
+      function okVideo() {
+        let d = request.resource.data;
+        return d.tutorUid is string
+          && d.keys().hasOnly(['tutorUid', 'tutorName', 'unit', 'lesson', 'title', 'kind', 'url', 'path', 'thumb', 'questions', 'all', 'at'])
+          && d.unit is string && d.unit.size() <= 40 && d.lesson is number
+          && d.title is string && d.title.size() <= 200
+          && d.kind in ['link', 'file']
+          && d.url is string && d.url.size() <= 2000 && d.path is string && d.path.size() <= 300
+          && d.thumb is string && d.thumb.size() <= 200000
+          && d.questions is list && d.questions.size() <= 20
+          && d.all is bool && (d.all == false || isAdmin());
+      }
+      // videos of paid lessons need access like files and levels do; the free unit is open to everyone;
+      // a video block (unit "block") opens by its id only, it stands inside a lesson
+      allow get: if resource.data.all == true && resource.data.unit == 'block';
+      allow get, list: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid)
+        || (resource.data.all == true && (freeAt(resource.data.unit, resource.data.lesson) || hasAccess() || (signedIn() && openedTo(resource.data.unit, resource.data.lesson))))
+        || (signedIn() && (freeAt(resource.data.unit, resource.data.lesson) || hasAccess() || openedTo(resource.data.unit, resource.data.lesson)) && ( get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '') == resource.data.tutorUid));
+      allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid && okVideo();
+      allow update: if (isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid)) && request.resource.data.tutorUid == resource.data.tutorUid && okVideo();
+      allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
+    }
+
+    // classes/{id}: a lesson planned in the calendar. Its tutor writes it; its members (students) read it.
+    match /classes/{id} {
+      function okClass() {
+        return request.resource.data.tutorUid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'title', 'members', 'groupId', 'start', 'minutes', 'weekly', 'every', 'until', 'skip', 'route', 'note', 'live', 'liveAt', 'updatedAt'])
+          && request.resource.data.members is list && request.resource.data.members.size() <= 60
+          && request.resource.data.skip is list && request.resource.data.skip.size() <= 200
+          && request.resource.data.title is string && request.resource.data.title.size() <= 200
+          && request.resource.data.note is string && request.resource.data.note.size() <= 1000
+          && request.resource.data.route is string && request.resource.data.route.size() <= 200
+          && request.resource.data.start is number && request.resource.data.minutes is number;
+      }
+      allow get, list: if isAdmin() || (signedIn() && request.auth.uid in resource.data.members) || (isTutor() && resource.data.tutorUid == request.auth.uid);
+      allow create: if isTutor() && okClass();
+      allow update: if isTutor() && resource.data.tutorUid == request.auth.uid && okClass();
+      allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
+    }
+
+    // messages/{code}_{studentUid}: a tutor's invitation to a running lesson in the student's inbox
+    // (owner 2026-12-30). One per lesson and student; only the lesson's tutor sends it, only to own
+    // students. The student may add the "read" mark and nothing else.
+    match /messages/{id} {
+      function okMessage() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['tutorUid', 'tutorName', 'studentUid', 'code', 'at', 'readAt'])
+          && d.tutorUid == request.auth.uid && d.studentUid is string && d.code is string
+          && id == d.code + '_' + d.studentUid
+          && d.tutorName is string && d.tutorName.size() <= 100
+          && d.at == request.time && d.readAt == null
+          && ownStudent(d.studentUid)
+          && get(/databases/$(database)/documents/liveSessions/$(d.code)).data.tutorUid == request.auth.uid;
+      }
+      allow get, list: if signedIn() && (resource.data.studentUid == request.auth.uid || resource.data.tutorUid == request.auth.uid);
+      allow create: if signedIn() && okMessage();
+      allow update: if signedIn() && resource.data.tutorUid == request.auth.uid && okMessage(); // sent once more
+      allow update: if signedIn() && resource.data.studentUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt'])
+        && request.resource.data.readAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    // inboxSeen/{uid}: when a student last opened the inbox (checked works after that count as new)
+    match /inboxSeen/{uid} {
+      allow get: if isSelf(uid);
+      allow list, delete: if false;
+      allow create, update: if isSelf(uid) && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
+    }
+
+    // lessonTime/{code}_{studentUid}: how long a student was in a live lesson together with the tutor
+    // (the owner's commission is counted from it, 2026-12-30). Only the student's app writes it: the
+    // time only grows, never faster than the clock, and only while the tutor's app gives signs of life.
+    // The tutor reads it and can't change it; nobody deletes it.
+    match /lessonTime/{id} {
+      function going(code, tutor) {
+        let l = get(/databases/$(database)/documents/liveSessions/$(code)).data;
+        return l.tutorUid == tutor && (l.active == true || l.updatedAt > request.time - duration.value(5, 'm'))
+          && get(/databases/$(database)/documents/liveSessions/$(code)/host/$(tutor)).data.at > request.time - duration.value(20, 'm');
+      }
+      allow get, list: if isAdmin() || (signedIn() && resource.data.studentUid == request.auth.uid) || (isTutor() && resource.data.tutorUid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['code', 'tutorUid', 'tutorName', 'studentUid', 'studentName', 'from', 'at', 'sec'])
+        && request.resource.data.studentUid == request.auth.uid && request.resource.data.tutorUid != request.auth.uid
+        && request.resource.data.code is string && id == request.resource.data.code + '_' + request.auth.uid
+        && request.resource.data.tutorName is string && request.resource.data.tutorName.size() <= 100
+        && request.resource.data.studentName is string && request.resource.data.studentName.size() <= 100
+        && request.resource.data.from == request.time && request.resource.data.at == request.time && request.resource.data.sec == 0
+        && going(request.resource.data.code, request.resource.data.tutorUid);
+      allow update: if signedIn() && resource.data.studentUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['at', 'sec'])
+        && request.resource.data.at == request.time && request.resource.data.sec is int
+        && request.resource.data.sec >= resource.data.sec
+        && request.resource.data.sec <= (request.time.toMillis() - resource.data.from.toMillis()) / 1000 + 5
+        && going(resource.data.code, resource.data.tutorUid);
+      allow delete: if false;
+    }
+
+    // lessonAnswers/{code}_{uid} or {classId}-{start}_{uid}: a student's answer about a recorded or a
+    // planned lesson. Only the admin and that student read it, the tutor does not.
+    match /lessonAnswers/{id} {
+      allow get, list: if isAdmin() || (signedIn() && resource.data.studentUid == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['kind', 'classId', 'tutorUid', 'studentUid', 'studentName', 'ans', 'on', 'at'])
+        && request.resource.data.studentName is string && request.resource.data.studentName.size() <= 100
+        && request.resource.data.on is number && request.resource.data.at == request.time
+        && ((request.resource.data.kind == 'time' && request.resource.data.ans in ['yes', 'no'] && request.resource.data.classId == ''
+            && get(/databases/$(database)/documents/lessonTime/$(id)).data.studentUid == request.auth.uid
+            && get(/databases/$(database)/documents/lessonTime/$(id)).data.tutorUid == request.resource.data.tutorUid)
+          || (request.resource.data.kind == 'plan' && request.resource.data.ans in ['other', 'none']
+            && id == request.resource.data.classId + '-' + string(request.resource.data.on) + '_' + request.auth.uid
+            && request.auth.uid in get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.members
+            && get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.tutorUid == request.resource.data.tutorUid));
+      allow update, delete: if false;
+    }
+
+    // tutorTerms/{tutorUid}: the price of an hour and the owner's percentage, with the days they changed;
+    // tutorBills/{tutorUid}_{month}: what the tutor has paid. The admin writes, the tutor reads own.
+    match /tutorTerms/{uid} {
+      allow get: if isAdmin() || (isTutor() && isSelf(uid));
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+    }
+    match /tutorBills/{id} {
+      allow get, list: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    // trialRequests/{uid}: «Записаться на пробный урок», one per person. Only the admin and its author
+    // read it (there is a phone or a nickname inside); the admin marks it as answered.
+    match /trialRequests/{uid} {
+      allow get: if isSelf(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'contact', 'when', 'at', 'done'])
+        && request.resource.data.uid == uid && request.resource.data.at == request.time && request.resource.data.done == false
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.contact is string && request.resource.data.contact.size() >= 3 && request.resource.data.contact.size() <= 100
+        && request.resource.data.when is string && request.resource.data.when.size() <= 200;
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']) && request.resource.data.done is bool;
+      allow delete: if isAdmin();
+    }
+
+    match /liveSessions/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid && code.size() == 6;
+      allow update, delete: if isTutor() && resource.data.tutorUid == request.auth.uid
+        && request.resource.data.tutorUid == resource.data.tutorUid;
+      // everyone in the lesson sends actions inside blocks (play, flip, pick…) to the others
+      allow update: if signedIn() && resource.data.active == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['act', 'updatedAt'])
+        && request.resource.data.act.by == request.auth.uid
+        && request.resource.data.act.get('t', false) == false; // t = "from the tutor": only the tutor (rule above)
+      // the students' actions have a field of their own, so that two people acting at once don't overwrite each other
+      allow update: if signedIn() && resource.data.active == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sact', 'updatedAt'])
+        && request.resource.data.sact.by == request.auth.uid
+        && request.resource.data.sact.get('t', false) == false;
+      // host/{tutorUid}: the tutor's sign of life; the students' apps count the time by it
+      match /host/{uid} {
+        allow get: if signedIn();
+        allow list, delete: if false;
+        allow create, update: if isSelf(uid) && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
+          && get(/databases/$(database)/documents/liveSessions/$(code)).data.tutorUid == uid;
+      }
+      // who/{uid}: a student's sign of life in a running lesson; written by that student only,
+      // read by the lesson's tutor only
+      match /who/{uid} {
+        function lesson() { return get(/databases/$(database)/documents/liveSessions/$(code)).data; }
+        allow read: if signedIn() && lesson().tutorUid == request.auth.uid;
+        allow create, update: if isSelf(uid) && lesson().active == true
+          && request.resource.data.keys().hasOnly(['name', 'on', 'at'])
+          && request.resource.data.name is string && request.resource.data.name.size() <= 100
+          && request.resource.data.on is bool && request.resource.data.at == request.time;
+        allow delete: if false;
+      }
+    }
+  }
+}
