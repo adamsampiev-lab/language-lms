@@ -1,13 +1,14 @@
 // One lesson or unit of the app as a single HTML file, to show it before it is published.
 //   DRAFTS=1 python3 content-src/build.py && node tools/sample.mjs b1u01/0 /tmp/sample "Title"
 //   node tools/sample.mjs b2u01 /tmp/sample "Title"
+//   node tools/sample.mjs b1u01 /tmp/demo "Sharh" home     opens on the home page (demo for a buyer)
 // Demo data only (VITE_DEMO), no server. Everything else in the course is shown as "soon".
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [what, out, title] = process.argv.slice(2);
+const [what, out, title, open] = process.argv.slice(2);
 const [unit, lesson] = what.split('/');
 const pub = path.resolve('public');
 const json = (p) => JSON.parse(fs.readFileSync(path.join(pub, p), 'utf8'));
@@ -42,7 +43,10 @@ for (const name of new Set([...names, 'b1:p28_0'])) {
 const audio = {};
 const manifest = json('audio/manifest.json');
 const { audioKey } = await import('./sample-key.mjs');
+// a dialogue line has a recording of its own per speaker
+const speakers = new Set([...JSON.stringify(own).matchAll(/"s":"([^"]+)"/g)].map((m) => m[1]));
 JSON.stringify(own, (_, v) => {
+  if (typeof v === 'string') for (const s of speakers) if (manifest[audioKey(v, s)]) audio[audioKey(v, s)] = 1;
   if (typeof v === 'string' && manifest[audioKey(v)]) audio[audioKey(v)] = 1;
   return v;
 });
@@ -74,7 +78,7 @@ const o = r.output;
 const js = o.find((x) => x.type === 'chunk').code.replace(/<\/script/g, '<\\/script');
 const css = o.filter((x) => x.fileName.endsWith('.css')).map((x) => x.source).join('\n');
 const data = JSON.stringify({ files, img, audio }).replace(/</g, '\\u003c');
-const start = lesson === undefined ? `#/unit/${unit}` : `#/lesson/${unit}/${lesson}`;
+const start = open === 'home' ? '#/' : lesson === undefined ? `#/unit/${unit}` : `#/lesson/${unit}/${lesson}`;
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(
   path.join(out, 'index.html'),
