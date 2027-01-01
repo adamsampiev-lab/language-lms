@@ -6,3 +6,7 @@ __pycache__
 # tsc -b output (never commit; .js next to .tsx shadows the sources in Vite)
 *.tsbuildinfo
 src/**/*.js
+public/content/b2/
+public/content/b3/
+public/content/b4/
+public/content/draft/
