@@ -1,11 +1,11 @@
-// «Оплаты» (admin and co-admin): who waits for a confirmation, payments of a month with the total,
-// who has free access (kept apart: never in the total), and, for the admin, where students transfer the money.
+// «Оплаты» (admin and co-admin): who waits for a confirmation, payments of a month with the total, and, for the admin,
+// where students transfer the money.
 import { useEffect, useState } from 'react';
-import { accessInfo, backend, FOREVER, isBoss, useAccount, type Payment, type Profile } from '../backend';
+import { backend, isBoss, useAccount, type Payment, type Profile } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { saveAppInfo, useAppInfo } from '../access';
-import { isFree, isWaiting, PayBox, PayRows, rub, useAccessText } from '../components/Pay';
+import { isWaiting, PayBox, PayRows, rub } from '../components/Pay';
 import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
 
 export function Payments() {
@@ -14,14 +14,13 @@ export function Payments() {
   const { ready, user } = useAccount();
   const [users, setUsers] = useState<Profile[] | null>(null);
   const [list, setList] = useState<Payment[]>([]);
-  const [known, setKnown] = useState(false); // the payments are read: only then we know who has never paid
-  const [f, setF] = useState<'wait' | 'paid' | 'free'>('wait');
+  const [f, setF] = useState<'wait' | 'paid'>('wait');
   const [month, setMonth] = useState('');
   const boss = isBoss(user);
   const load = () =>
     backend().then((b) => {
       b.listUsers(true).then(setUsers, () => setUsers([]));
-      b.listPayments().then((l) => (setList(l), setKnown(true)), () => {});
+      b.listPayments().then(setList, () => {});
     });
   useEffect(() => {
     if (boss) void load();
@@ -39,7 +38,6 @@ export function Payments() {
   const shown = list.filter((p) => key(p.at) === cur);
   const sum = shown.reduce((n, p) => n + (p.cancelled ? 0 : p.amount), 0);
   const waiting = (users ?? []).filter((u) => u.role === 'student' && isWaiting(u));
-  const free = (users ?? []).filter(isFree);
   const loc = lang === 'ar' ? 'ar' : 'ru-RU';
   return (
     <Shell>
@@ -50,10 +48,9 @@ export function Payments() {
         options={[
           ['wait', <>{a('payWaiting')} {waiting.length > 0 && <span className="count-badge">{waiting.length}</span>}</>],
           ['paid', a('payPaid')],
-          ['free', <>{a('freeTab')} {free.length > 0 && <span className="count-badge">{free.length}</span>}</>],
         ]}
         value={f}
-        onChange={(v) => setF(v as 'wait' | 'paid' | 'free')}
+        onChange={(v) => setF(v as 'wait' | 'paid')}
       />
       {users === null ? (
         <div className="loading" />
@@ -77,8 +74,6 @@ export function Payments() {
         ) : (
           <p className="muted">{a('payNoWaiting')}</p>
         )
-      ) : f === 'free' ? (
-        <FreeList users={users} payments={known ? list : null} onChanged={load} />
       ) : (
         <Panel className="stack">
           <div className="pay-month">
@@ -98,72 +93,6 @@ export function Payments() {
       )}
       {user!.role === 'admin' && <Details />}
     </Shell>
-  );
-}
-
-/** Students with free access; the admin can give it at once to everyone who has never paid. */
-function FreeList({ users, payments, onChanged }: { users: Profile[]; payments: Payment[] | null; onChanged: () => void }) {
-  const a = useA();
-  const accText = useAccessText();
-  const { user } = useAccount();
-  const [ask, setAsk] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState(false);
-  const free = users.filter(isFree);
-  const payers = new Set((payments ?? []).filter((p) => !p.cancelled && p.amount > 0).map((p) => p.studentUid));
-  const rest = users.filter((u) => u.role === 'student' && !isFree(u) && !payers.has(u.uid));
-  const giveAll = async () => {
-    setBusy(true);
-    setErr(false);
-    try {
-      const b = await backend();
-      for (const u of rest) await b.setFree(u.uid, FOREVER);
-      setAsk(false);
-    } catch {
-      setErr(true);
-    }
-    setBusy(false);
-    onChanged();
-  };
-  return (
-    <Panel className="stack">
-      <small className="muted">{a('freeHint')}</small>
-      {free.length ? (
-        <ul className="pay-rows">
-          {free.map((u) => (
-            <li key={u.uid}>
-              <span className="pay-t">
-                <b>{u.name || u.email}</b>
-                <small className="muted">{accText(accessInfo(u))}</small>
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="muted">{a('freeNone')}</p>
-      )}
-      {user?.role === 'admin' && payments && rest.length > 0 &&
-        (ask ? (
-          <div className="cancel-ask stack" role="alertdialog" aria-label={a('freeAll')}>
-            <span>
-              {a('freeAllAsk')} <bdi>{rest.map((u) => u.name || u.email).join(', ')}</bdi>
-            </span>
-            <div className="btn-row">
-              <button className="btn small" disabled={busy} onClick={giveAll}>
-                {a('freeAllYes')}
-              </button>
-              <button className="btn small ghost" disabled={busy} onClick={() => setAsk(false)}>
-                {a('cancel')}
-              </button>
-            </div>
-          </div>
-        ) : (
-          <button className="btn small ghost" onClick={() => setAsk(true)}>
-            {a('freeAll')} ({rest.length})
-          </button>
-        ))}
-      {err && <p className="form-err">{a('errUnknown')}</p>}
-    </Panel>
   );
 }
 

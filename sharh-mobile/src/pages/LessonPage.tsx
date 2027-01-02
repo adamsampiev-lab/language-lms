@@ -8,7 +8,7 @@ import { useLessonVideos, useWatched } from '../video';
 import type { LessonVideo } from '../backend';
 import { lazy, Suspense, useCallback, useEffect, useRef } from 'react';
 import { RuleButton, Rules } from '../components/Rule';
-import { useLessonLabel, loadIndex, loadUnit, useLoad } from '../content';
+import { loadIndex, loadUnit, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { markDone, markSolved, markStep, useProgress, useSettings } from '../store';
 import { go } from '../router';
@@ -24,88 +24,22 @@ import { KIND, STEP, STEP_SHORT } from '../strings';
 import type { RulePart, Step } from '../types';
 import { useLessonFiles } from '../components/Files';
 import { useAccount, useLive } from '../backend';
-import { useOpen, useOpenReady } from '../access';
-import { useA } from '../acc-strings';
+import { useAccess } from '../access';
+import { Locked } from '../components/Locked';
 import { NotFound } from '../components/NotFound';
-import { useHwLocks, useHwRequired, type Before } from '../homework';
+import { useHwRequired } from '../homework';
 
 // only tutors get the video form
 const LessonVideos = lazy(() => import('../components/VideoForm').then((m) => ({ default: m.LessonVideos })));
 
-/** A lesson that is not open to this person (access.ts) shows the lock with the way to the plans. */
+/** A lesson that is not open to this person (access.ts) says what opens it. */
 export function LessonPage(props: { unit: string; n: number; step: number }) {
-  const isOpen = useOpen();
-  const known = useOpenReady();
+  const { isOpen, known } = useAccess();
   const idx = useLoad(loadIndex, []);
-  if (!idx) return <Shell>{null}</Shell>;
+  if (!idx || !known) return <Shell>{null}</Shell>;
   const meta = idx.units.find((u) => u.id === props.unit);
   if (!meta || !meta.lessons.some((l) => l.n === props.n)) return <NotFound what="lesson" />;
-  if (!isOpen(props.unit, props.n)) return known ? <Locked /> : <Shell>{null}</Shell>;
-  return <HwGate {...props} />;
-}
-
-/** Homework required by the tutor: the lesson stays closed until the homework before it is done. */
-function HwGate(props: { unit: string; n: number; step: number }) {
-  const locks = useHwLocks(props.unit);
-  if (!locks) return <Shell>{null}</Shell>;
-  const b = locks[props.n];
-  return b ? <HwLocked unit={props.unit} before={b} /> : <LessonInner {...props} />;
-}
-function HwLocked({ unit, before }: { unit: string; before: Before }) {
-  const { t } = useI18n();
-  const label = useLessonLabel(before.unit, before.n);
-  return (
-    <Shell>
-      <Panel className="finish locked">
-        <div className="finish-star">
-          <Icon name="lock" />
-        </div>
-        <h2 className="display">{t('hwFirst')}</h2>
-        <p className="muted">{t('hwFirstText').replace('{x}', label)}</p>
-        <div className="btn-row center">
-          <button className="btn" onClick={() => go(`/lesson/${before.unit}/${before.n}?s=hw`)}>
-            {t('hwGo')} <Icon name="arrow" />
-          </button>
-          <button className="btn ghost" onClick={() => go(`/unit/${unit}`)}>
-            {t('hwToUnit')}
-          </button>
-        </div>
-      </Panel>
-    </Shell>
-  );
-}
-
-function Locked() {
-  const a = useA();
-  const { user } = useAccount();
-  return (
-    <Shell>
-      <Panel className="finish locked">
-        <div className="finish-star">
-          <Icon name="lock" />
-        </div>
-        <h2 className="display">{a('locked')}</h2>
-        <p className="muted">{a('lockedText')}</p>
-        <div className="btn-row center">
-          {!user && (
-            <button
-              className="btn"
-              onClick={() => {
-                sessionStorage.setItem('authMode', 'up');
-                sessionStorage.setItem('afterAuth', location.hash.slice(1));
-                go('/account');
-              }}
-            >
-              {a('signUp')}
-            </button>
-          )}
-          <button className="btn ghost" onClick={() => go('/pricing')}>
-            {a('pricing')}
-          </button>
-        </div>
-      </Panel>
-    </Shell>
-  );
+  return isOpen(props.unit, props.n) ? <LessonInner {...props} /> : <Locked unit={props.unit} n={props.n} />;
 }
 
 function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: number }) {

@@ -16,6 +16,8 @@ import { useSynced } from '../livesync';
 import { inLive, useLive } from '../backend';
 import { go } from '../router';
 import { count, N_WORDS, UnitList } from '../components/UnitList';
+import { useAccess } from '../access';
+import { Locked } from '../components/Locked';
 import type { UnitMeta } from '../types';
 
 type Mode = 'flash' | 'list' | 'speed' | 'type';
@@ -46,12 +48,16 @@ const sameShuffle = <T extends { ar: string }>(a: T[]) => {
 /** #/words = the units of a level; #/words/b1u07 = one unit; #/words/b1 = the whole level mixed. */
 export function Words({ id }: { id?: string }) {
   const { t, tx, lang } = useI18n();
-  const words = useLoad(loadWords, []);
+  const every = useLoad(loadWords, []);
+  const { unitOpen, known } = useAccess();
+  const openIds = [...new Set((every ?? []).map((w) => w.unit))].filter(unitOpen).join();
+  const words = useMemo(() => every && known ? every.filter((w) => openIds.split(',').includes(w.unit)) : undefined, [every, known, openIds]);
   const idx = useLoad(loadIndex, []);
   const [q, setQ] = useSynced('q', '', false);
   const list = useMemo(() => (words ?? []).filter((w) => !id || w.unit === id || (/^b\d$/.test(id) && w.unit.startsWith(id + 'u'))), [words, id]);
   if (!words || !idx) return <Shell>{null}</Shell>;
   const unit = idx.units.find((u) => u.id === id);
+  if (id && !list.length && every?.some((w) => w.unit.startsWith(id))) return <Locked unit={unit?.id} />;
   if (id)
     return (
       <Shell>
@@ -60,9 +66,9 @@ export function Words({ id }: { id?: string }) {
         <WordModes key={id} list={list} scoreKey={unit ? `unit:${id}` : undefined} />
       </Shell>
     );
-  const n = (u: string) => words.filter((w) => w.unit.startsWith(u)).length;
+  const n = (u: string, l = words) => l.filter((w) => w.unit.startsWith(u)).length;
   const row = (u: UnitMeta) => {
-    const k = n(u.id);
+    const k = n(u.id, every);
     return { text: k ? count(k, lang, N_WORDS) : t('soon'), to: k ? () => go(`/words/${u.id}`) : undefined };
   };
   return (

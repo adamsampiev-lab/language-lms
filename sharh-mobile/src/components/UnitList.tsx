@@ -7,6 +7,7 @@ import { inLive } from '../backend';
 import { useI18n } from '../i18n';
 import { Ar, Icon } from './ui';
 import { PillToggle } from './shell';
+import { useAccess } from '../access';
 import type { UnitMeta } from '../types';
 
 export interface UnitRow { text: ReactNode; to?: () => void; done?: boolean }
@@ -19,6 +20,7 @@ export function UnitList({ row, all, search, results }: {
 }) {
   const { t, tx, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
+  const { unitOpen, known } = useAccess();
   const [book, setBook] = useSynced('gbook', () => (!inLive() && Number(sessionStorage.getItem('gbook'))) || 1);
   if (!idx) return null;
   const units = idx.units.filter((u) => u.book === book);
@@ -52,7 +54,9 @@ export function UnitList({ row, all, search, results }: {
               </button>
             )}
             {units.map((u) => {
-              const r = row(u);
+              const r0 = row(u);
+              const shut = known && !!r0.to && !unitOpen(u.id);
+              const r = shut ? { text: t('unitPaid') } as UnitRow : r0;
               return (
                 <button key={u.id} className={`grow-row ${r.to ? '' : 'dim'}`} disabled={!r.to} onClick={r.to}>
                   <span className={`g-n ${r.done ? 'ok' : ''}`}>{u.n}</span>
@@ -63,7 +67,7 @@ export function UnitList({ row, all, search, results }: {
                     </span>
                     <span className="g-topic">{r.text}</span>
                   </span>
-                  <span className="g-go">{r.to ? <Icon name="arrow" /> : null}</span>
+                  <span className="g-go">{shut ? <Icon name="lock" /> : r.to ? <Icon name="arrow" /> : null}</span>
                 </button>
               );
             })}

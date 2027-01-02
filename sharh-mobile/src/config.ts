@@ -29,8 +29,6 @@ export const PRICING = {
   selfStudyMonth: '', // self-study, per month
   selfStudyAmount: 0, // the same as a number, offered when a payment is confirmed
   liveHour: '', // lesson with a tutor, per hour
-  trialDays: 7, // free days after sign-up
-  freeUnit: 'b1u01', // open without payment, even without an account…
-  freeLessons: 5, // …only its first lessons once the admin switches the access rule on (Users page)
-  paywall: true, // lock the rest after the trial (only with Firebase; the demo never locks)
+  freeUnit: 'b1u01', // open to everyone, even without an account…
+  freeLessons: 1, // …up to this lesson: the alphabet (0) and lesson 1 (src/access.ts)
 };

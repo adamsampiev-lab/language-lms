@@ -8,7 +8,7 @@
 //   screen follows the tutor's (the tutor's page address is shared through liveSessions/{code}).
 import { setSetting } from './store';
 import { useSyncExternalStore } from 'react';
-import { PRICING, TUTOR } from './config';
+import { TUTOR } from './config';
 import type { Progress } from './store';
 import type { Lesson } from './types';
 import type { CLevel } from './custom';
@@ -390,14 +390,13 @@ export const isBoss = (p: Profile | null) => !!p && (p.role === 'admin' || p.co)
 export const DAY = 86400000;
 /** Free access without an end date. */
 export const FOREVER = Date.UTC(2100, 0, 1);
-export function accessInfo(p: Profile | null): { has: boolean; trial: boolean; until: number; free?: boolean } {
-  if (!p) return { has: false, trial: false, until: 0 };
-  if (p.role !== 'student') return { has: true, trial: false, until: Infinity };
+/** Paid until when. It opens no lessons: those open by progress or by the tutor (access.ts). */
+export function accessInfo(p: Profile | null): { has: boolean; until: number; free?: boolean } {
+  if (!p) return { has: false, until: 0 };
+  if (p.role !== 'student') return { has: true, until: Infinity };
   const now = Date.now();
-  if (p.accessUntil && p.accessUntil > now) return { has: true, trial: false, until: p.accessUntil, free: p.free === p.accessUntil };
-  const trialEnd = p.createdAt + PRICING.trialDays * DAY;
-  if (trialEnd > now) return { has: true, trial: true, until: trialEnd };
-  return { has: false, trial: false, until: Math.max(p.accessUntil ?? 0, trialEnd) };
+  if (p.accessUntil && p.accessUntil > now) return { has: true, until: p.accessUntil, free: p.free === p.accessUntil };
+  return { has: false, until: p.accessUntil ?? 0 };
 }
 
 /** The tutor this student is disconnected from since the code was replaced ('' = none). */

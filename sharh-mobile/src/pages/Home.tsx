@@ -6,8 +6,9 @@ import { counted, loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
 import { useAccount } from '../backend';
+import { useAccess } from '../access';
 import { go } from '../router';
-import { Mixed } from '../components/ui';
+import { Icon, Mixed } from '../components/ui';
 import { Cover, Spine } from '../components/Book';
 import { Footer, ModeSwitch, PillToggle, Shell } from '../components/shell';
 import { KIND } from '../strings';
@@ -18,6 +19,7 @@ export function Home() {
   const idx = useLoad(loadIndex, []);
   const prog = useProgress();
   const { user } = useAccount();
+  const { isOpen, known } = useAccess();
   const [picked, setPicked] = useState<string | null>(null);
   const [shown, setShown] = useState<number | null>(null);
   if (!idx) return <Shell>{<Skeleton />}</Shell>;
@@ -44,6 +46,7 @@ export function Home() {
   const ready = unit.ready && unit.lessons.length > 0;
   const lesson = own ?? unit.lessons.find((l) => l.steps > 0 && l.n > 0 && !isDone(unit.id, l.n)) ?? unit.lessons.find((l) => l.steps > 0);
   const resume = lesson && last && last.unit === unit.id && last.lesson === lesson.n ? `?s=${last.step}` : ''; // not started: the lesson opens at its beginning
+  const shut = (n: number) => known && !isOpen(unit.id, n);
   const ls = counted(unit.lessons);
   const begun = ls.some((l) => isDone(unit.id, l.n)) || (last?.unit === unit.id && !!resume);
   const book = shown ?? unit.book;
@@ -79,7 +82,7 @@ export function Home() {
             <div className="inf-act">
               {ready && lesson && (
                 <button className="btn" onClick={() => lessonTo(lesson.n)}>
-                  {t(begun ? 'continue' : 'start')}
+                  {shut(lesson.n) ? <><Icon name="lock" /> {t('unitPaid')}</> : t(begun ? 'continue' : 'start')}
                 </button>
               )}
               <button className="btn ghost" onClick={() => go(`/unit/${unit.id}`)}>
@@ -92,7 +95,7 @@ export function Home() {
               {ls.map((l) => (
                 <li key={l.n}>
                   <button onClick={() => lessonTo(l.n)}>
-                    <b className={isDone(unit.id, l.n) ? 'd' : l === lesson ? 'c' : ''}>{num(lessonNo(l.n, unit.lessons))}</b>
+                    <b className={isDone(unit.id, l.n) ? 'd' : l === lesson ? 'c' : ''}>{shut(l.n) ? <Icon name="lock" /> : num(lessonNo(l.n, unit.lessons))}</b>
                     <span><Mixed text={tx(l.title) || KIND[l.kind][lang]} /></span>
                   </button>
                 </li>

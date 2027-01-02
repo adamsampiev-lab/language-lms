@@ -42,32 +42,13 @@ service cloud.firestore {
         && after.get('groups', []) is list && after.get('groups', []).size() <= 20
         && after.get('groups', []).toSet().difference(before.get('groups', []).toSet()).hasOnly(inv.groupId == '' ? [] : [inv.groupId]);
     }
-    // the lessons the student has opened: staff always; a student in the trial (7 days) or paid time
-    function hasAccess() {
-      let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-      return isTutor() || (signedIn()
-        && ((u.get('accessUntil', null) != null && u.accessUntil > request.time)
-          || u.createdAt + duration.value(7, 'd') > request.time));
-    }
-    // A lesson's place in the course as one number (the same as lessonPos in src/access.ts):
-    // "b1u03" and 2 -> 100302; the admin's extra units ("b1x01") come after the ready ones.
-    function pos(unit, n) {
-      return int(unit.split('[bux]')[1]) * 100000 + (unit.matches('^b[0-9]+x.*') ? 50000 : 0) + int(unit.split('[bux]')[2]) * 100 + int(n);
-    }
-    function ruleOn() { return get(/databases/$(database)/documents/settings/app).data.get('rule', false) == true; }
-    // open without payment: unit 1 (config.ts PRICING.freeUnit); with the access rule on only its
-    // first 5 lessons (PRICING.freeLessons)
-    function freeAt(unit, n) {
-      return unit == 'b1u01' && (int(n) <= 5 || !exists(/databases/$(database)/documents/settings/app) || !ruleOn());
-    }
-    // ... and the lessons up to the boundary the student's tutor set (users.openTo = "b1u03/2")
-    function openedTo(unit, n) {
-      let to = get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('openTo', '');
-      return to != '' && unit.matches('^b[0-9]+[ux][0-9]+$') && pos(unit, n) <= pos(to.split('/')[0], to.split('/')[1]);
-    }
+    // Which lesson a student has reached is decided in the app (src/access.ts): progress is written by the
+    // student's own app, so a check of it here would protect nothing. Here: a guest gets files and videos of
+    // the first lesson only, a signed-in student only the common ones and the own tutor's.
+    function freeAt(unit, n) { return unit == 'b1u01' && int(n) <= 1; }
     // mfiles lesson ids look like "b1u01~3"
     function fileMeta(id) { return get(/databases/$(database)/documents/mfiles/$(id)).data; }
-    function freeLesson(lesson) { return freeAt(lesson.split('~')[0], lesson.split('~')[1]) || (signedIn() && openedTo(lesson.split('~')[0], lesson.split('~')[1])); }
+    function freeLesson(lesson) { return freeAt(lesson.split('~')[0], lesson.split('~')[1]); }
 
     // a tutor sees only own students (users.tutorUid); the admin sees everyone
     function ownStudent(uid) { return isTutor() && get(/databases/$(database)/documents/users/$(uid)).data.get('tutorUid', '') == request.auth.uid; }
@@ -203,11 +184,11 @@ service cloud.firestore {
         && request.resource.data.size is int && request.resource.data.at == request.time;
       allow delete: if isTutor() && (resource.data.by == request.auth.uid || isAdmin());
       match /parts/{i} {
-        // the file itself: free lessons for everyone, the rest with access (trial, paid, staff)
+        // the file itself: the first lesson for everyone, the rest signed in
         // and only the admin's files (common) or the student's own tutor's (owner, 2026-12-24)
         // a tutor opens own files and the common ones, not other tutors' (2026-12-25)
         allow get: if isAdmin() || (isTutor() && (fileMeta(id).by == request.auth.uid || fileMeta(id).get('common', false) == true))
-          || ((freeLesson(fileMeta(id).lesson) || hasAccess())
+          || ((freeLesson(fileMeta(id).lesson) || signedIn())
           && (fileMeta(id).get('common', false) == true
             || (signedIn() && fileMeta(id).by == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', ''))));
         allow list: if false;
@@ -219,11 +200,10 @@ service cloud.firestore {
     }
 
     match /clevels/{id} {
-      // published tutor levels are paid content: a student needs the trial or paid access (owner, 2026-12-24)
       // a student sees only the admin's levels (common) and own tutor's (owner, 2026-12-24)
       // a tutor reads own levels (drafts too) and the common ones; other tutors' levels only the admin
       allow get, list: if isAdmin() || (isTutor() && resource.data.ownerUid == request.auth.uid)
-        || (signedIn() && resource.data.published == true && hasAccess()
+        || (signedIn() && resource.data.published == true
         && (resource.data.get('common', false) == true
           || resource.data.ownerUid == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '')));
       allow create: if isTutor() && request.resource.data.ownerUid == request.auth.uid
@@ -334,12 +314,12 @@ service cloud.firestore {
           && d.questions is list && d.questions.size() <= 20
           && d.all is bool && (d.all == false || isAdmin());
       }
-      // videos of paid lessons need access like files and levels do; the free unit is open to everyone;
+      // the first lesson's videos are open to everyone, the rest signed in;
       // a video block (unit "block") opens by its id only, it stands inside a lesson
       allow get: if resource.data.all == true && resource.data.unit == 'block';
       allow get, list: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid)
-        || (resource.data.all == true && (freeAt(resource.data.unit, resource.data.lesson) || hasAccess() || (signedIn() && openedTo(resource.data.unit, resource.data.lesson))))
-        || (signedIn() && (freeAt(resource.data.unit, resource.data.lesson) || hasAccess() || openedTo(resource.data.unit, resource.data.lesson)) && ( get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '') == resource.data.tutorUid));
+        || (resource.data.all == true && (freeAt(resource.data.unit, resource.data.lesson) || signedIn()))
+        || (signedIn() && ( get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('tutorUid', '') == resource.data.tutorUid));
       allow create: if isTutor() && request.resource.data.tutorUid == request.auth.uid && okVideo();
       allow update: if (isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid)) && request.resource.data.tutorUid == resource.data.tutorUid && okVideo();
       allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);

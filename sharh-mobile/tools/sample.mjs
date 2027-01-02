@@ -58,7 +58,7 @@ const r = await build({
   logLevel: 'error',
   base: './',
   publicDir: false,
-  define: { __BUILD__: '"sample"', 'import.meta.env.VITE_DEMO': '"1"' },
+  define: { __BUILD__: '"sample"', 'import.meta.env.VITE_DEMO': '"1"', 'import.meta.env.VITE_LOCKS': '"0"' },
   plugins: [
     react(),
     { name: 'woff2-only', enforce: 'pre', transform: (c, id) => (/@fontsource.*\.css/.test(id) ? { code: c.replace(/,\s*url\([^)]*\.woff\) format\(['"]woff['"]\)/g, ''), map: null } : null) },

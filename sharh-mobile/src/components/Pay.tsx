@@ -1,8 +1,8 @@
 // The plan and the payments of one student (owner 2026-12-25: as simple as possible). The student
 // presses «Оплатить» and transfers the money; the tutor (own students), the admin or the co-admin
-// presses «Оплата получена» and the access opens. Payments are never deleted, only cancelled.
+// presses «Оплата получена». It is a record of payments: lessons open by progress or by the tutor (access.ts). Payments are never deleted, only cancelled.
 import { useEffect, useState } from 'react';
-import { accessInfo, backend, FOREVER, isBoss, useAccount, type Payment, type Profile } from '../backend';
+import { accessInfo, backend, isBoss, useAccount, type Payment, type Profile } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { PRICING } from '../config';
@@ -10,16 +10,12 @@ import { Eyebrow } from './shell';
 
 export const rub = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
 export const isPaid = (p: Profile) => (p.accessUntil ?? 0) > Date.now() && p.free !== p.accessUntil;
-export const isFree = (p: Profile) => p.role === 'student' && !!accessInfo(p).free;
 
-/** «Оплачено до …», «Пробный период до …», «Бесплатный доступ (до …)» */
+/** «Оплачено до …» */
 export function useAccessText() {
   const a = useA();
   const { lang } = useI18n();
-  return (acc: ReturnType<typeof accessInfo>) =>
-    acc.free
-      ? `${a('freeAcc')}${acc.until >= FOREVER ? '' : ` ${a('freeTill')} ${fmtDate(acc.until, lang)}`}`
-      : `${a(acc.trial ? 'trialUntil' : 'paidUntil')} ${fmtDate(acc.until, lang)}`;
+  return (acc: ReturnType<typeof accessInfo>) => `${a('paidUntil')} ${fmtDate(acc.until, lang)}`;
 }
 /** Pressed "Pay" (or sent the old "I've paid" notice) and nobody has confirmed it yet. */
 export const isWaiting = (p: Profile) => !!(p.payAt || p.paid);
@@ -54,16 +50,14 @@ export function PlanLine({ p }: { p: Profile }) {
 export function PayBox({ u, onChanged }: { u: Profile; onChanged: () => void }) {
   const a = useA();
   const { lang } = useI18n();
-  const { user } = useAccount();
-  const [form, setForm] = useState<'' | 'pay' | 'free'>('');
-  const [term, setTerm] = useState(0); // free access: months, 0 = no end date
+  const [form, setForm] = useState<'' | 'pay'>('');
   const [amount, setAmount] = useState(String(PRICING.selfStudyAmount));
   const [months, setMonths] = useState(1);
   const [list, setList] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const acc = accessInfo(u);
-  const until = addMonths(acc.has && acc.until < FOREVER ? acc.until : Date.now(), months);
+  const until = addMonths(acc.has ? acc.until : Date.now(), months);
   const run = async (fn: (b: Awaited<ReturnType<typeof backend>>) => Promise<void>) => {
     setBusy(true);
     setErr('');
@@ -80,34 +74,7 @@ export function PayBox({ u, onChanged }: { u: Profile; onChanged: () => void }) 
   return (
     <div className="pay-box stack">
       <PlanLine p={u} />
-      {form === 'free' ? (
-        <form
-          className="pay-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void run((b) => b.setFree(u.uid, term ? addMonths(Date.now(), term) : FOREVER));
-          }}
-        >
-          <label className="fld">
-            <span>{a('payFor')}</span>
-            <select value={term} onChange={(e) => setTerm(Number(e.target.value))}>
-              <option value={0}>{a('freeForever')}</option>
-              {[1, 3, 6, 12].map((n) => (
-                <option key={n} value={n}>
-                  {n} {a('payMonths')}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button className="btn" disabled={busy}>
-            {a('freeGive')}
-          </button>
-          <button type="button" className="btn text" onClick={() => setForm('')}>
-            {a('cancel')}
-          </button>
-          <small className="muted">{a('freeHint')}</small>
-        </form>
-      ) : form ? (
+      {form ? (
         <form
           className="pay-form"
           onSubmit={(e) => {
@@ -141,26 +108,6 @@ export function PayBox({ u, onChanged }: { u: Profile; onChanged: () => void }) 
           <button className="btn small" onClick={() => setForm('pay')}>
             {a('payGot')}
           </button>
-          {user?.role === 'admin' && !isFree(u) && (
-            <button className="btn small ghost" onClick={() => setForm('free')}>
-              {a('freeGive')}
-            </button>
-          )}
-          {user?.role === 'admin' && isFree(u) && (
-            <button
-              className="btn small ghost"
-              disabled={busy}
-              onClick={() =>
-                run(async (b) => {
-                  // time that was paid for stays open
-                  const paid = Math.max(0, ...(await b.listPayments(u.uid)).filter((p) => !p.cancelled).map((p) => p.until));
-                  await b.setAccess(u.uid, paid > Date.now() ? paid : null);
-                })
-              }
-            >
-              {a('freeOff')}
-            </button>
-          )}
           {isPaid(u) && (
             <button className="btn small ghost" disabled={busy} onClick={() => run((b) => b.setAccess(u.uid, null))}>
               {a('accessOff')}

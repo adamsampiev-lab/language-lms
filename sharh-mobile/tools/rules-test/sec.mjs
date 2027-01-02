@@ -86,7 +86,7 @@ await no('anonymous reads file content', getDoc(doc(ANON, 'mfiles/F1/parts/0')))
 await env.withSecurityRulesDisabled(async (c) => setDoc(doc(c.firestore(), 'clevels/PL'), { ownerUid: 'T1', ownerName: 'T1', title: 'L', sub: '', published: true, order: 1, data: '[]', updatedAt: NOW }));
 await no('student without access (trial over) reads paid lesson file', getDoc(doc(as('S4').firestore(), 'mfiles/F1/parts/0')));
 await env.withSecurityRulesDisabled(async (c) => setDoc(doc(c.firestore(), 'clevels/CL'), { ownerUid: 'ADM', ownerName: 'A', title: 'C', sub: '', published: true, common: true, order: 2, data: '[]', updatedAt: NOW }));
-await no('student without access lists common levels', getDocs(query(collection(as('S4').firestore(), 'clevels'), where('published', '==', true), where('common', '==', true))));
+await ok('a student lists common levels (locks are in the app)', getDocs(query(collection(as('S4').firestore(), 'clevels'), where('published', '==', true), where('common', '==', true))));
 await no('student without access opens a tutor level', getDoc(doc(as('S4').firestore(), 'clevels/PL')));
 await ok('student in the trial lists own tutor levels', getDocs(query(collection(S1, 'clevels'), where('published', '==', true), where('ownerUid', '==', 'T1'))));
 await ok('student in the trial lists common levels', getDocs(query(collection(S1, 'clevels'), where('published', '==', true), where('common', '==', true))));
@@ -196,7 +196,7 @@ await no('tutor writes a wrong type', updateDoc(doc(T1, 'users/S1'), { hwRequire
 await no('new profile with the switch in it', setDoc(doc(as('S9').firestore(), 'users/S9'), { name: 'S9', email: 's9@x.ru', createdAt: serverTimestamp(), tutorRequest: false, openLessons: ['b1u05'] }));
 R.push('--- second round: videos and access');
 const vq = (d, unit) => getDocs(query(collection(d, 'videos'), where('unit', '==', unit), where('lesson', '==', unit === 'block' ? 0 : 1), where('all', '==', true)));
-await no('student whose access ended reads a paid lesson video', getDoc(doc(S5, 'videos/PAID')));
+await ok('a student reads a common lesson video (locks are in the app)', getDoc(doc(S5, 'videos/PAID')));
 await no('anonymous lists paid lesson videos', vq(ANON, 'b1u05'));
 await no('anonymous lists block videos', vq(ANON, 'block'));
 await ok('student with access lists lesson videos', vq(S1, 'b1u05'));

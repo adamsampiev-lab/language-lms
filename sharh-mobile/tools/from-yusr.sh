@@ -13,6 +13,6 @@ rm -f "$S/tools/illustrate/art.py"       # signs with the name of the app
 rm -f "$S/tools/tts/tts.py" "$S/tools/tts/b1u02.json" "$S/tools/tts/b1u02-16.json" "$S/tools/tts/b2.json"  # project number, name
 cp -R "$S/." sharh-mobile/
 rm -rf "$T"
-(cd sharh-mobile && python3 content-src/build.py && python3 tools/spelling.py && python3 tools/faces.py && python3 tools/tts/manifest.py)
+(cd sharh-mobile && DRAFTS=1 python3 content-src/build.py && python3 tools/spelling.py && python3 tools/faces.py && python3 tools/tts/manifest.py)
 echo "from $(git rev-parse --short "$Y")" > sharh-mobile/content-src/FROM-YUSR
 git status --short sharh-mobile | cut -c1-2 | sort | uniq -c

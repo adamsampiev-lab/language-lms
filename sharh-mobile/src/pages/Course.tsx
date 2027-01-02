@@ -4,8 +4,7 @@ import { useI18n } from '../i18n';
 import { useProgress } from '../store';
 import { go } from '../router';
 import { count } from '../plural';
-import { useOpen, useOpenReady } from '../access';
-import { PRICING } from '../config';
+import { useAccess } from '../access';
 import { Ar, Icon } from '../components/ui';
 import { Crumbs, Eyebrow, Footer, Panel, PillToggle, Shell } from '../components/shell';
 
@@ -13,14 +12,12 @@ export function BookPage({ n }: { n: number }) {
   const { t, tx, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
   const prog = useProgress();
-  const isOpen = useOpen();
-  const known = useOpenReady();
+  const { unitOpen, known } = useAccess();
   if (!idx) return <Shell>{null}</Shell>;
   const b = idx.books.find((x) => x.n === n) ?? idx.books[0];
   sessionStorage.setItem('book', String(b.n));
   const units = idx.units.filter((u) => u.book === b.n);
-  const closed = (u: (typeof units)[number]) => known && u.ready && !u.lessons.some((l) => isOpen(u.id, l.n));
-  const paywall = units.some(closed); // then the free unit says that it is free
+  const closed = (u: (typeof units)[number]) => known && u.ready && !unitOpen(u.id);
   return (
     <Shell>
       <Crumbs items={[[t('home'), '/'], [`${t('book')} ${b.n}`]]} />
@@ -37,7 +34,6 @@ export function BookPage({ n }: { n: number }) {
             <Panel key={u.id} className={`unit-card ${u.ready ? '' : 'dim'}`} onClick={() => go(`/unit/${u.id}`)}>
               <Eyebrow>
                 {t('book')} {u.book} · {t('unit')} {u.n}
-                {paywall && u.id === PRICING.freeUnit && <span className="free-tag">{t('unitFree')}</span>}
                 {closed(u) && (<span className="lock-tag" title={t('unitPaid')} aria-label={t('unitPaid')}><Icon name="lock" /></span>)}
               </Eyebrow>
               <Ar className="card-ar">{u.title.ar ?? ''}</Ar>

@@ -65,7 +65,7 @@ N
 
 say "4/5 Собираю"
 npm ci --no-audit --no-fund --loglevel=error
-CHECK=1 npm run build >/tmp/sharh-build.log 2>&1 || { tail -20 /tmp/sharh-build.log; stop "сборка не прошла"; }
+npm run build >/tmp/sharh-build.log 2>&1 || { tail -20 /tmp/sharh-build.log; stop "сборка не прошла"; }
 S=/tmp/sharh-site; rm -rf "$S"; mkdir "$S"; mv dist "$S/public"; cp firebase/firestore.rules "$S/"
 # no storage here: uploading video files needs the paid plan; videos by link work without it
 node -e "const c=require('./firebase/firebase.json');delete c.storage;c.auth={providers:{emailPassword:true}};require('fs').writeFileSync('$S/firebase.json',JSON.stringify(c))"

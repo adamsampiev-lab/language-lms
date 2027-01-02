@@ -456,7 +456,7 @@ function ProfileView({ p }: { p: Profile }) {
   }, [cardOf]);
   const inbox: RowDef = { icon: 'mail', title: a('inbox'), sub: count ? `${a('pfNew')}: ${count}` : a('pfNoNew'), n: count, to: '/inbox' };
   const calendar: RowDef = { icon: 'calendar', title: a('calendar'), sub: next, to: '/calendar' };
-  const access = staff ? a('fullAccess') : acc.has ? accText(acc) : a('noAccess');
+  const access = staff ? a('fullAccess') : acc.has ? accText(acc) : '';
   const people: RowDef = {
     icon: 'users',
     title: a('students'),
@@ -473,7 +473,7 @@ function ProfileView({ p }: { p: Profile }) {
           a('pfTutorPay'),
           [
             { icon: 'person', title: a('myTutor'), sub: p.tutorUid ? card?.name : a(cutTutor(p) ? 'cutShort' : 'pfNoTutor'), body: <MyTutor card={p.tutorUid ? (card ?? { name: '', telegram: '', whatsapp: '', email: '' }) : null} /> },
-            { icon: 'star', title: a('pricing'), sub: [p.plan && a(p.plan === 'self' ? 'planSelf' : 'planLive'), isWaiting(p) && a('payWait')].filter(Boolean).join(', ') || access, to: '/pricing' },
+            { icon: 'star', title: a('pricing'), sub: [p.plan && a(p.plan === 'self' ? 'planSelf' : 'planLive'), isWaiting(p) && a('payWait')].filter(Boolean).join(', ') || access || undefined, to: '/pricing' },
           ],
         ],
       ]
@@ -492,7 +492,7 @@ function ProfileView({ p }: { p: Profile }) {
             <span className="muted small" dir="ltr">
               {p.email}
             </span>
-            <span className={`small ${staff || acc.has ? 'ok-text' : 'bad-text'}`}>{access}</span>
+            {access && <span className="small ok-text">{access}</span>}
           </div>
           <RoleTag p={p} />
         </div>

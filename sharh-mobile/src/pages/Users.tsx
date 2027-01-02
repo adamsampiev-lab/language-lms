@@ -1,8 +1,8 @@
-// «Ученики и группы»: everyone who signed up, their payments and progress, groups, invitations, the
-// access rule. One copy of the app = one tutor, so there are no other tutors to appoint.
+// «Ученики и группы»: everyone who signed up, their payments and progress, groups, invitations,
+// lessons opened by the tutor. One copy of the app = one tutor, so there are no other tutors to appoint.
 import { ADD_FROM, lessonNo } from '../custom';
 import { useEffect, useState, type ReactNode } from 'react';
-import { accessInfo, backend, FOREVER, isBoss, useAccount, type Assignment, type Profile, type Submission } from '../backend';
+import { accessInfo, backend, isBoss, useAccount, type Assignment, type Profile, type Submission } from '../backend';
 import type { Progress } from '../store';
 import { TaskCard } from '../components/Assign';
 import { SubTitle } from './Inbox';
@@ -14,7 +14,7 @@ import { Crumbs, Panel, PillToggle, Shell } from '../components/shell';
 import { Icon } from '../components/ui';
 import { GroupsPanel, InviteBox } from '../components/Groups';
 import { PayBox, useAccessText } from '../components/Pay';
-import { AccessRule, useWhere } from '../components/AccessRule';
+import { useWhere } from '../components/where';
 import { cancelLessonsWith } from '../classes';
 
 type F = 'all' | 'groups';
@@ -27,6 +27,7 @@ export function Users() {
   const [f, setF] = useState<F>('all');
   const [q, setQ] = useState('');
   const accText = useAccessText();
+  const where = useWhere();
   const [open, setOpen] = useState<string[]>([]); // cards are folded until their name is pressed
   const admin = isBoss(user);
   const staff = user && user.role !== 'student';
@@ -61,7 +62,6 @@ export function Users() {
       <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a('students')]]} />
       <h1 className="display page-title">{a('students')}</h1>
       <InviteBox />
-      {admin && list && <AccessRule students={list.filter((u) => u.role === 'student')} admin />}
       <PillToggle dense options={filters} value={f} onChange={(v) => setF(v as F)} />
       {f === 'groups' ? (
         <GroupsPanel students={(list ?? []).filter((u) => u.role === 'student' && u.tutorUid === user?.uid)} onChanged={reload} />
@@ -83,12 +83,7 @@ export function Users() {
                   <span className="avatar">{(u.name || u.email).slice(0, 1).toUpperCase()}</span>
                   <span className="user-t">
                     <strong>{u.name || u.email}</strong>
-                    {u.role === 'student' && (
-                      <small className={acc.free ? 'acc-free' : acc.trial ? 'acc-trial' : acc.has ? 'ok-text' : 'bad-text'}>
-                        {acc.has ? accText(acc) : a('noAccess')}
-                        {acc.free && acc.until >= FOREVER && `, ${a('freeForever')}`}
-                      </small>
-                    )}
+                    {(acc.has || u.openTo) && <small className="ok-text">{[acc.has && accText(acc), u.openTo && `${a('openTo').toLowerCase()} ${where(u.openTo)}`].filter(Boolean).join(', ')}</small>}
                   </span>
                   <Icon name="arrow" />
                 </button>
@@ -98,10 +93,10 @@ export function Users() {
                 <div className="user-meta muted small">
                   {a('joined')} {fmtDate(u.createdAt, lang)}
                 </div>
-                {u.tutorUid === user?.uid && <HwSwitch u={u} onChanged={reload} />}
-                <PayBox u={u} onChanged={reload} />
                 <OpenTo u={u} onChanged={reload} />
                 <StudentProgress uid={u.uid} />
+                {u.tutorUid === user?.uid && <HwSwitch u={u} onChanged={reload} />}
+                <PayBox u={u} onChanged={reload} />
                 <div className="btn-row">
                   {u.tutorUid !== user?.uid && (
                     <button className="btn small" onClick={() => act((b) => b.setStudentTutor(u.uid, user!.uid))}>
@@ -123,21 +118,32 @@ export function Users() {
   );
 }
 
-/** One boundary per student: without payment every lesson up to it is open. */
+/** What the tutor opens by hand: everything up to a lesson, and single lessons or units. The rest opens as the
+ *  student passes lessons. */
 function OpenTo({ u, onChanged }: { u: Profile; onChanged: () => void }) {
   const a = useA();
-  const { t } = useI18n();
+  const { t, tx, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
-  const where = useWhere();
   const [busy, setBusy] = useState(false);
-  const units = (idx?.units ?? []).filter((x) => x.ready && !x.draft && /^b\d+[ux]\d+$/.test(x.id));
+  const [pick, setPick] = useState(false);
+  const [oneUnit, setOneUnit] = useState('');
+  const [oneN, setOneN] = useState('');
+  const units = (idx?.units ?? []).filter((x) => x.ready && /^b\d+[ux]\d+$/.test(x.id));
   const [unit = '', n = ''] = u.openTo.split('/');
   const cur = units.find((x) => x.id === unit);
-  const set = async (w: string) => {
+  const run = async (fn: (b: Awaited<ReturnType<typeof backend>>) => Promise<void>) => {
     setBusy(true);
-    await (await backend()).setOpenTo(u.uid, w).catch(() => {});
+    await fn(await backend()).catch(() => {});
     setBusy(false);
     onChanged();
+  };
+  const set = (w: string) => run((b) => b.setOpenTo(u.uid, w));
+  const any = (idx?.units ?? []).filter((x) => x.ready); // own levels too
+  const one = any.find((x) => x.id === oneUnit) ?? any[0];
+  const label = (w: string) => {
+    const [id, k] = w.split('/');
+    const m = idx?.units.find((x) => x.id === id);
+    return m ? `${t('book')} ${m.book} · ${t('unit')} ${m.n}${k ? ` · ${t('lesson')} ${lessonNo(Number(k), m.lessons)}` : ''}` : w;
   };
   return (
     <div className="open-to">
@@ -161,7 +167,49 @@ function OpenTo({ u, onChanged }: { u: Profile; onChanged: () => void }) {
           </select>
         )}
       </div>
-      <small className="muted">{u.openTo ? `${where(u.openTo)}. ` : ''}{a('openToHint')}</small>
+      <small className="muted">{a('openToHint')}</small>
+      {u.openLessons.length > 0 && (
+        <div className="hw-opened">
+          <small className="muted">{a('openedByHand')}:</small>
+          {u.openLessons.map((w) => (
+            <button key={w} className="btn small ghost" disabled={busy} title={a('closeAgain')} aria-label={`${a('closeAgain')}: ${label(w)}`} onClick={() => run((b) => b.openLesson(u.uid, w, false))}>
+              {label(w)} ✕
+            </button>
+          ))}
+        </div>
+      )}
+      {pick && one ? (
+          <div className="hw-pick">
+            <select value={one.id} onChange={(e) => (setOneUnit(e.target.value), setOneN(''))} aria-label={t('unit')}>
+              {any.map((x) => (
+                <option key={x.id} value={x.id}>
+                  {t('book')} {x.book} · {t('unit')} {x.n}
+                </option>
+              ))}
+            </select>
+            <select value={oneN} onChange={(e) => setOneN(e.target.value)} aria-label={t('lesson')}>
+              <option value="">{a('wholeUnit')}</option>
+              {one.lessons
+                .filter((l) => l.steps > 0)
+                .map((l) => (
+                  <option key={l.n} value={l.n}>
+                    {t('lesson')} {lessonNo(l.n, one.lessons)}
+                    {lang !== 'ar' && tx(l.title) ? ` · ${tx(l.title)}` : ''}
+                  </option>
+                ))}
+            </select>
+            <button className="btn small" disabled={busy} onClick={() => run((b) => b.openLesson(u.uid, oneN ? `${one.id}/${oneN}` : one.id, true)).then(() => setPick(false))}>
+              {a('openIt')}
+            </button>
+            <button className="btn small text" onClick={() => setPick(false)} aria-label={t('close')}>
+              ✕
+            </button>
+          </div>
+        ) : (
+          <button className="btn small ghost hw-open-btn" onClick={() => setPick(true)}>
+            {a('openOneLesson')}
+          </button>
+      )}
     </div>
   );
 }
@@ -204,12 +252,7 @@ function CancelLessons({ uid, me }: { uid: string; me: Profile }) {
 /** Homework as a condition for the next lesson: one switch per student, and lessons opened out of turn. */
 function HwSwitch({ u, onChanged }: { u: Profile; onChanged: () => void }) {
   const a = useA();
-  const { t, tx, lang } = useI18n();
-  const idx = useLoad(loadIndex, []);
   const [busy, setBusy] = useState(false);
-  const [pick, setPick] = useState(false);
-  const [unit, setUnit] = useState('');
-  const [n, setN] = useState('');
   const run = async (fn: (b: Awaited<ReturnType<typeof backend>>) => Promise<void>) => {
     setBusy(true);
     try {
@@ -218,13 +261,6 @@ function HwSwitch({ u, onChanged }: { u: Profile; onChanged: () => void }) {
     } finally {
       setBusy(false);
     }
-  };
-  const units = (idx?.units ?? []).filter((x) => x.ready && !x.draft);
-  const cur = units.find((x) => x.id === unit) ?? units[0];
-  const label = (w: string) => {
-    const [id, k] = w.split('/');
-    const m = idx?.units.find((x) => x.id === id);
-    return m ? `${t('book')} ${m.book} · ${t('unit')} ${m.n}${k ? ` · ${t('lesson')} ${lessonNo(Number(k), m.lessons)}` : ''}` : w;
   };
   return (
     <div className="hw-switch">
@@ -237,49 +273,6 @@ function HwSwitch({ u, onChanged }: { u: Profile; onChanged: () => void }) {
           <span />
         </button>
       </div>
-      {u.hwRequired && u.openLessons.length > 0 && (
-        <div className="hw-opened">
-          <small className="muted">{a('openedByHand')}:</small>
-          {u.openLessons.map((w) => (
-            <button key={w} className="btn small ghost" disabled={busy} title={a('closeAgain')} aria-label={`${a('closeAgain')}: ${label(w)}`} onClick={() => run((b) => b.openLesson(u.uid, w, false))}>
-              {label(w)} ✕
-            </button>
-          ))}
-        </div>
-      )}
-      {u.hwRequired &&
-        (pick && cur ? (
-          <div className="hw-pick">
-            <select value={cur.id} onChange={(e) => (setUnit(e.target.value), setN(''))} aria-label={t('unit')}>
-              {units.map((x) => (
-                <option key={x.id} value={x.id}>
-                  {t('book')} {x.book} · {t('unit')} {x.n}
-                </option>
-              ))}
-            </select>
-            <select value={n} onChange={(e) => setN(e.target.value)} aria-label={t('lesson')}>
-              <option value="">{a('wholeUnit')}</option>
-              {cur.lessons
-                .filter((l) => l.steps > 0)
-                .map((l) => (
-                  <option key={l.n} value={l.n}>
-                    {t('lesson')} {lessonNo(l.n, cur.lessons)}
-                    {lang !== 'ar' && tx(l.title) ? ` · ${tx(l.title)}` : ''}
-                  </option>
-                ))}
-            </select>
-            <button className="btn small" disabled={busy} onClick={() => run((b) => b.openLesson(u.uid, n ? `${cur.id}/${n}` : cur.id, true)).then(() => setPick(false))}>
-              {a('openIt')}
-            </button>
-            <button className="btn small text" onClick={() => setPick(false)} aria-label={t('close')}>
-              ✕
-            </button>
-          </div>
-        ) : (
-          <button className="btn small ghost hw-open-btn" onClick={() => setPick(true)}>
-            {a('openOneLesson')}
-          </button>
-        ))}
     </div>
   );
 }

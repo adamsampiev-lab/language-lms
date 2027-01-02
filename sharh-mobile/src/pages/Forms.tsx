@@ -13,6 +13,8 @@ import { Icon } from '../components/ui';
 import { Crumbs, PillToggle, Shell } from '../components/shell';
 import { formKey, loadForms, loadIndex, loadWords, useLoad } from '../content';
 import { count, N_NOUNS, N_VERBS, N_WORDS, UnitList } from '../components/UnitList';
+import { useAccess } from '../access';
+import { Locked } from '../components/Locked';
 import { FormsWrite, type FormTask } from '../components/FormsWrite';
 import type { Lang, UnitMeta } from '../types';
 
@@ -89,14 +91,17 @@ function Legend({ lang }: { lang: Lang }) {
 export function Forms({ id }: { id?: string }) {
   const [items, setItems] = useState<FormItem[]>();
   useEffect(() => void loadForms().then((x) => setItems(x as unknown as FormItem[])), []);
-  if (!items) return <Shell>{null}</Shell>;
+  const { unitOpen, known } = useAccess();
+  if (!items || !known) return <Shell>{null}</Shell>;
+  const open = items.filter((x) => unitOpen(x.unit));
   const item = id ? items.find((x) => x.id === id) : undefined;
-  if (item) return <FormView item={item} items={items} />;
-  return id && /^b\d(u\d+)?$/.test(id) ? <FormUnit key={id} id={id} items={items} /> : <FormUnits items={items} />;
+  if (item ? !open.includes(item) : id && /^b\d(u\d+)?$/.test(id) && !open.some((x) => x.unit.startsWith(id)) && items.some((x) => x.unit.startsWith(id))) return <Locked />;
+  if (item) return <FormView item={item} items={open} />;
+  return id && /^b\d(u\d+)?$/.test(id) ? <FormUnit key={id} id={id} items={open} /> : <FormUnits items={open} every={items} />;
 }
 
 /** #/forms: the units of a level with the number of words that have tables. */
-function FormUnits({ items }: { items: FormItem[] }) {
+function FormUnits({ items, every }: { items: FormItem[]; every: FormItem[] }) {
   const { t, lang } = useI18n();
   const words = useLoad(loadWords, []);
   const [q, setQ] = useSynced('q', '', false);
@@ -105,7 +110,7 @@ function FormUnits({ items }: { items: FormItem[] }) {
     return [v && count(v, lang, N_VERBS), l.length - v && count(l.length - v, lang, N_NOUNS)].filter(Boolean).join(', ');
   };
   const row = (u: UnitMeta) => {
-    const l = items.filter((x) => x.unit === u.id);
+    const l = every.filter((x) => x.unit === u.id);
     return { text: l.length ? <>{count(l.length, lang, N_WORDS)} <span className="ul-more">· {say2(l)}</span></> : t('soon'), to: l.length ? () => go('/forms/' + u.id) : undefined };
   };
   const found = items.filter((x) => (cleanAnswer(q) && cleanAnswer(x.ar).includes(cleanAnswer(q))) || (x['ru'] || '').toLowerCase().includes(q.trim().toLowerCase()));

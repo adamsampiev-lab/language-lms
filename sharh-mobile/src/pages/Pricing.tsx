@@ -53,10 +53,7 @@ export function Pricing() {
           </span>
           <Eyebrow>{a('planTrial')}</Eyebrow>
           <div className="plan-price">
-            <span className="price">
-              {PRICING.trialDays} {a('days')}
-            </span>{' '}
-            <span className="muted">{a('free')}</span>
+            <span className="price">{a('free')}</span>
           </div>
           <p className="muted">{a('planTrialText')}</p>
           {!user && (
