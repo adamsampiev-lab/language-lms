@@ -4,7 +4,7 @@ import { flushBeforeSignOut, markNewAccount } from '../sync';
 import { USES_FIREBASE } from '../firebase-config';
 import { isWaiting, rub, useAccessText } from '../components/Pay';
 import { useEffect, useState, type ReactNode } from 'react';
-import { accessInfo, backend, cutTutor, errKey, hasContacts, isBoss, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
+import { accessInfo, backend, cutTutor, errKey, GONE, hasContacts, isBoss, normCode, tutorCard, useAccount, type Profile, type TutorCard } from '../backend';
 import { fmtTime, useA } from '../acc-strings';
 import { DAY, dayKey, upcoming, useClasses } from '../classes';
 import { useFacts } from '../profile-facts';
@@ -44,10 +44,12 @@ function AuthForm() {
   const [pw, setPw] = useState('');
   const [err, setErr] = useState('');
   const [msg, setMsg] = useState('');
+  const gone = sessionStorage.getItem(GONE) && <p className="form-err">{a('goneNote')}</p>; // set while signing in
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    sessionStorage.removeItem(GONE);
     setErr('');
     setMsg('');
     setNoAcc(false);
@@ -95,12 +97,14 @@ function AuthForm() {
     return (
       <Panel className="auth-card reveal">
         {toggle}
+        {gone}
         <SignUp email0={email} pw0={pw} />
       </Panel>
     );
   return (
     <Panel className="auth-card reveal">
       {toggle}
+      {gone}
       <p className="muted">{a('accIntro')}</p>
       <form className="auth-form" onSubmit={submit}>
         <label className="fld">
@@ -186,6 +190,7 @@ function SignUp({ email0, pw0 }: { email0: string; pw0: string }) {
       const b = await backend();
       markNewAccount();
       await b.signUp(name.trim(), email.trim(), pw);
+      sessionStorage.removeItem(GONE);
       localStorage.setItem('yusr.hadAccount', '1');
       if (direct) {
         sessionStorage.removeItem('afterAuth');

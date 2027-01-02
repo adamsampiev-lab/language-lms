@@ -3,6 +3,7 @@
 import { initializeApp } from 'firebase/app';
 import {
   createUserWithEmailAndPassword,
+  deleteUser,
   browserLocalPersistence,
   browserSessionPersistence,
   indexedDBLocalPersistence,
@@ -34,7 +35,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
-import { newCode as newInviteCode } from './backend';
+import { GONE, newCode as newInviteCode } from './backend';
 import type { Signup } from './signup';
 import type { Assignment, Bill, ClassPlan, Group, Impl, LessonAnswer, LessonFile, LessonTime, LessonVideo, LiveDoc, Message, Payment, Profile, Role, Submission, Terms, TrialRequest, TutorCard } from './backend';
 import type { Progress } from './store';
@@ -89,6 +90,13 @@ export function create(): Impl {
     if (!u) return cb(null);
     const snap = await getDoc(doc(db, 'users', u.uid));
     if (!snap.exists()) {
+      // deleted by the admin: the login goes too (only its owner's app can do that), the email is free again
+      if (await has('deleted', u.uid)) {
+        sessionStorage.setItem(GONE, '1');
+        await deleteDoc(doc(db, 'progress', u.uid)).catch(() => {});
+        await deleteUser(u).catch(() => signOut(auth));
+        return cb(null);
+      }
       // signed in but the profile was not written (e.g. sign-up interrupted): write a minimal one
       await setDoc(doc(db, 'users', u.uid), { name: u.displayName || u.email?.split('@')[0] || '', email: u.email, createdAt: serverTimestamp(), tutorRequest: false });
       return load(u);
@@ -211,6 +219,16 @@ export function create(): Impl {
     },
     async setLevel(uid, level, startAt) {
       await updateDoc(doc(db, 'users', uid), { level, levelHow: 'set', levelAt: serverTimestamp(), startAt });
+    },
+    async deleteUser(uid) {
+      const mine = async (name: string) => (await getDocs(query(collection(db, name), where('studentUid', '==', uid)))).docs.map((d) => d.ref);
+      const plans = (await getDocs(query(collection(db, 'classes'), where('members', 'array-contains', uid)))).docs;
+      // the mark comes first: from now on the profile can't be made again
+      await setDoc(doc(db, 'deleted', uid), { at: serverTimestamp() });
+      for (const d of plans) await updateDoc(d.ref, { members: arrayRemove(uid), updatedAt: serverTimestamp() });
+      const refs = [...(await Promise.all(['assignments', 'submissions', 'messages'].map(mine))).flat(), ...['progress', 'inboxSeen', 'trialRequests'].map((c) => doc(db, c, uid))];
+      await Promise.all(refs.map((r) => deleteDoc(r)));
+      await deleteDoc(doc(db, 'users', uid)); // last: until then the admin can press the button again
     },
     async setOpenTo(uid, where) {
       await updateDoc(doc(db, 'users', uid), { openTo: where });

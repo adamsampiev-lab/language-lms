@@ -52,13 +52,13 @@ function Routes() {
   useTheme();
   const { parts, query } = useRoute();
   const [r, a, b] = parts;
-  const newcomer = useNeedsLevel();
+  const newcomer = useNeedsLevel(r ?? '');
   const path = parts.join('/');
   useEffect(() => {
     if (r !== 'lesson') window.scrollTo(0, 0);
   }, [path, r]);
-  // a newcomer on the way to the lessons: first the level test
-  if (newcomer && ['course', 'book', 'unit', 'lesson'].includes(r)) return <Redirect to="/level" />;
+  // a newcomer on the way to any material: first the level test
+  if (newcomer) return <Redirect to="/level" />;
   if (r === 'course' || r === 'book') return <BookPage n={Number(a) || Number(sessionStorage.getItem('book')) || 1} />;
   if (r === 'unit' && a) return <UnitPage id={a} />;
   if (r === 'lesson' && a) return <LessonPage unit={a} n={/^\d+$/.test(b ?? '') ? Number(b) : 1} step={stepParam(query.get('s'))} />;

@@ -253,6 +253,7 @@ export interface TrialRequest {
   done: boolean; // the admin has got in touch
 }
 
+export const GONE = 'yusr.gone'; // sessionStorage: this login belonged to a deleted account
 export interface Impl {
   watchAuth(cb: (p: Profile | null) => void): void;
   signUp(name: string, email: string, password: string): Promise<void>;
@@ -269,6 +270,7 @@ export interface Impl {
   setCoAdmin(uid: string, yes: boolean): Promise<void>; // the admin
   saveMyLevel(level: number, how: 'test' | 'zero' | 'tutor'): Promise<void>; // the signed-in student
   setLevel(uid: string, level: number, startAt: string): Promise<void>; // the student's tutor, the (co-)admin
+  deleteUser(uid: string): Promise<void>; // the admin: a student with everything of theirs (not payments and lesson time)
   setOpenTo(uid: string, where: string): Promise<void>; // the student's tutor, the (co-)admin
   listUsers(all?: boolean): Promise<Profile[]>; // own students; the admin (and with all = true the co-admin): everyone
   setAccess(uid: string, until: number | null): Promise<void>;

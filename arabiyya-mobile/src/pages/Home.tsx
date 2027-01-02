@@ -3,7 +3,9 @@ import { lessonNo } from '../custom';
 import { counted, loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
+import { useA } from '../acc-strings';
 import { useAccount } from '../backend';
+import { offerLevel } from '../level';
 import { go } from '../router';
 import { Icon } from '../components/ui';
 import { Eyebrow, Footer, Panel, Shell } from '../components/shell';
@@ -16,6 +18,7 @@ export function Home() {
   const idx = useLoad(loadIndex, []);
   const prog = useProgress();
   const { user } = useAccount();
+  const a = useA();
   if (!idx) return <Shell>{<Skeleton />}</Shell>;
   // the lesson the tutor chose stands for the last one until the student has begun
   const [su, sn] = (user?.startAt ?? '').split('/');
@@ -56,6 +59,20 @@ export function Home() {
         </div>
       </div>
 
+      {offerLevel(user, Object.keys(prog.done).length > 0) && (
+        <Panel className="feature" onClick={() => go('/level')}>
+          <span className="feature-icon">
+            <Icon name="check" />
+          </span>
+          <span className="feature-t">
+            <span className="feature-title">{a('lvOffer')}</span>
+            <span className="muted">{a('lvOfferT')}</span>
+          </span>
+          <span className="accent flip">
+            <Icon name="arrow" />
+          </span>
+        </Panel>
+      )}
       <ModeMiddle />
 
       <div className="h2-row">

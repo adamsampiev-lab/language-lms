@@ -174,6 +174,15 @@ export function create(): Impl {
       Object.assign(db.users[uid], { level, levelHow: 'set', levelAt: Date.now(), startAt });
       write(db);
     },
+    async deleteUser(uid) {
+      const db = read();
+      delete db.users[uid];
+      delete db.progress[uid];
+      if (db.trials) delete db.trials[uid];
+      for (const [id, x] of Object.entries(db.assignments)) if (x.studentUid === uid) delete db.assignments[id];
+      for (const [id, x] of Object.entries(db.subs ?? {})) if (x.studentUid === uid) delete db.subs![id];
+      write(db);
+    },
     async setOpenTo(uid, where) {
       const db = read();
       db.users[uid].openTo = where;

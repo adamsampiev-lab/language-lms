@@ -141,6 +141,7 @@ export function Users({ own }: { own?: boolean }) {
                     </select>
                   )}
                   {u.role === 'student' && <CancelLessons uid={u.uid} me={user!} />}
+                  {appoints && u.role === 'student' && <DeleteUser u={u} me={user!} onDone={reload} />}
                   {appoints && u.role === 'tutor' && (
                     <button className="btn small ghost" onClick={() => act((b) => b.setCoAdmin(u.uid, !u.co))}>
                       {a(u.co ? 'removeCo' : 'makeCo')}
@@ -244,6 +245,46 @@ function OpenTo({ u, onChanged }: { u: Profile; onChanged: () => void }) {
         )}
       </div>
       <small className="muted">{u.openTo ? `${where(u.openTo)}. ` : ''}{a('openToHint')}</small>
+    </div>
+  );
+}
+
+/** «Удалить пользователя» (owner, 2027-01-02): only the admin, asks once more. */
+function DeleteUser({ u, me, onDone }: { u: Profile; me: Profile; onDone: () => void }) {
+  const a = useA();
+  const [st, setSt] = useState<'' | 'ask' | 'busy' | 'err'>('');
+  if (!st)
+    return (
+      <button className="btn small ghost danger" onClick={() => setSt('ask')}>
+        {a('delUser')}
+      </button>
+    );
+  return (
+    <div className="cancel-ask stack" role="alertdialog" aria-label={a('delUser')}>
+      <b dir="auto">{u.name || u.email}</b>
+      <span>{a('delUserAsk')}</span>
+      {st === 'err' && <p className="form-err">{a('delUserErr')}</p>}
+      <div className="btn-row">
+        <button
+          className="btn small danger"
+          disabled={st === 'busy'}
+          onClick={async () => {
+            setSt('busy');
+            try {
+              await cancelLessonsWith(u.uid, me);
+              await (await backend()).deleteUser(u.uid);
+              onDone();
+            } catch {
+              setSt('err');
+            }
+          }}
+        >
+          {a('delUserYes')}
+        </button>
+        <button className="btn small ghost" disabled={st === 'busy'} onClick={() => setSt('')}>
+          {a('cancel')}
+        </button>
+      </div>
     </div>
   );
 }

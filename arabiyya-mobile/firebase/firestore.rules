@@ -77,7 +77,7 @@ service cloud.firestore {
       allow list: if isBoss() || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid);
       // students who have not entered the tutor's new code yet (cutFrom = this tutor, no other tutor)
       allow get, list: if isTutor() && resource.data.get('cutFrom', '') == request.auth.uid && resource.data.get('tutorUid', '') == null;
-      allow create: if isSelf(uid)
+      allow create: if isSelf(uid) && !exists(/databases/$(database)/documents/deleted/$(uid)) // the admin deleted this account
         && request.resource.data.keys().hasOnly(['name', 'email', 'createdAt', 'tutorRequest'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 100
         && request.resource.data.email == request.auth.token.email
@@ -128,6 +128,15 @@ service cloud.firestore {
             && request.resource.data.tutorUid == null && request.resource.data.cutFrom == request.auth.uid)
         || (isCo() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'payAt', 'groups', 'tutorUid', 'cutFrom', 'accessUntil', 'openTo', 'hwRequired', 'openLessons', 'level', 'levelHow', 'levelAt', 'startAt']) && okStudentCard())
         || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // deleted/{uid}: the admin deleted this account (owner, 2027-01-02); the profile can't be made again,
+    // the person's app reads the mark and removes the login
+    match /deleted/{uid} {
+      allow get: if isSelf(uid) || isAdmin();
+      allow list, update: if isAdmin();
+      allow create: if isAdmin() && uid != request.auth.uid && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
       allow delete: if isAdmin();
     }
 
@@ -195,7 +204,8 @@ service cloud.firestore {
     match /progress/{uid} {
       allow get: if isSelf(uid) || isBoss() || ownStudent(uid);
       allow list: if isAdmin();
-      allow write: if isSelf(uid)
+      allow delete: if isSelf(uid) || isAdmin();
+      allow create, update: if isSelf(uid)
         && request.resource.data.keys().hasOnly(['done', 'steps', 'hw', 'last', 'updatedAt', 'listen', 'words', 'texts', 'solved'])
         && request.resource.data.done is map && request.resource.data.steps is map && request.resource.data.hw is map;
     }
@@ -372,6 +382,9 @@ service cloud.firestore {
       allow get, list: if isAdmin() || (signedIn() && request.auth.uid in resource.data.members) || (isTutor() && resource.data.tutorUid == request.auth.uid);
       allow create: if isTutor() && okClass();
       allow update: if isTutor() && resource.data.tutorUid == request.auth.uid && okClass();
+      // a deleted user leaves the lessons of every tutor
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'updatedAt'])
+        && resource.data.members.hasAll(request.resource.data.members);
       allow delete: if isAdmin() || (isTutor() && resource.data.tutorUid == request.auth.uid);
     }
 
@@ -389,7 +402,7 @@ service cloud.firestore {
           && ownStudent(d.studentUid)
           && get(/databases/$(database)/documents/liveSessions/$(d.code)).data.tutorUid == request.auth.uid;
       }
-      allow get, list: if signedIn() && (resource.data.studentUid == request.auth.uid || resource.data.tutorUid == request.auth.uid);
+      allow get, list: if isAdmin() || (signedIn() && (resource.data.studentUid == request.auth.uid || resource.data.tutorUid == request.auth.uid));
       allow create: if signedIn() && okMessage();
       allow update: if signedIn() && resource.data.tutorUid == request.auth.uid && okMessage(); // sent once more
       allow update: if signedIn() && resource.data.studentUid == request.auth.uid
@@ -401,7 +414,8 @@ service cloud.firestore {
     // inboxSeen/{uid}: when a student last opened the inbox (checked works after that count as new)
     match /inboxSeen/{uid} {
       allow get: if isSelf(uid);
-      allow list, delete: if false;
+      allow list: if false;
+      allow delete: if isAdmin();
       allow create, update: if isSelf(uid) && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
     }
 

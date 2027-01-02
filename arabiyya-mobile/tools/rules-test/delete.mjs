@@ -1,0 +1,62 @@
+// The admin deletes a student (owner, 2027-01-02).
+import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
+import { readFileSync } from 'fs';
+import { collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, Timestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
+const env = await initializeTestEnvironment({ projectId: 'yusr-delete', firestore: { rules: readFileSync('firestore.rules', 'utf8'), host: '127.0.0.1', port: 8085 } });
+const soon = Timestamp.fromMillis(Date.now() + 864e5 * 30);
+const user = (tutorUid, x = {}) => ({ name: 'N', email: 'n@x', createdAt: Timestamp.fromMillis(Date.now()), tutorRequest: false, accessUntil: soon, tutorUid, groups: [], ...x });
+await env.withSecurityRulesDisabled(async (c) => {
+  const d = c.firestore();
+  await setDoc(doc(d, 'admins/ADM'), {});
+  for (const t of ['T1', 'T2', 'CO']) await setDoc(doc(d, 'tutors/' + t), {});
+  await setDoc(doc(d, 'coadmins/CO'), {});
+  await setDoc(doc(d, 'users/S1'), user('T1', { groups: ['G1'], openTo: 'b1u03/2' }));
+  await setDoc(doc(d, 'users/S2'), user('T1'));
+  await setDoc(doc(d, 'users/S3'), user('T2'));
+  await setDoc(doc(d, 'groups/G1'), { tutorUid: 'T1', name: 'G', invite: 'GRPOLD', live: '' });
+  await setDoc(doc(d, 'invites/OLD111'), { tutorUid: 'T1', tutorName: 'T', groupId: '', groupName: '' });
+  await setDoc(doc(d, 'invites/GRPOLD'), { tutorUid: 'T1', tutorName: 'T', groupId: 'G1', groupName: 'G' });
+  await setDoc(doc(d, 'progress/S1'), { done: {}, steps: {}, hw: {} });
+  await setDoc(doc(d, 'submissions/W1'), { tutorUid: 'T1', studentUid: 'S1', status: 'new' });
+  await setDoc(doc(d, 'clevels/A1'), { ownerUid: 'T1', ownerName: 'T', title: 'L', sub: '+b1', published: true, common: false, order: 1, data: '[]' });
+});
+const as = (u) => env.authenticatedContext(u).firestore();
+const [ADM, T1, T2, CO, S1, S2, S3] = ['ADM', 'T1', 'T2', 'CO', 'S1', 'S2', 'S3'].map(as);
+let bad = 0, n = 0;
+const say = (good, name, why = '') => (n++, good || bad++, console.log(`${good ? 'OK  ' : 'FAIL'} ${name}${why}`));
+const ok = (name, p) => assertSucceeds(p).then(() => say(true, name), (e) => say(false, name, ' — blocked: ' + e.message.slice(0, 160)));
+const no = (name, p) => assertFails(p).then(() => say(true, name), () => say(false, name, ' — ALLOWED (hole)'));
+const mark = (d, u = 'S1') => setDoc(doc(d, 'deleted/' + u), { at: serverTimestamp() });
+await env.withSecurityRulesDisabled(async (c) => {
+  const d = c.firestore();
+  await setDoc(doc(d, 'messages/C_S1'), { studentUid: 'S1', tutorUid: 'T1', code: 'C' });
+  await setDoc(doc(d, 'inboxSeen/S1'), { at: soon });
+  await setDoc(doc(d, 'assignments/H1'), { studentUid: 'S1', tutorUid: 'T1' });
+  await setDoc(doc(d, 'classes/L1'), { tutorUid: 'T1', members: ['S1', 'S2'], title: 'G' });
+});
+const by = (d, n) => query(collection(d, n), where('studentUid', '==', 'S1'));
+for (const [w, d] of [['student', S1], ['another student', S2], ['tutor', T1], ['co-admin', CO]]) {
+  await no(w + ' marks as deleted', mark(d));
+  await no(w + ' deletes the profile', deleteDoc(doc(d, 'users/S1')));
+}
+await no('the admin marks himself', mark(ADM, 'ADM'));
+await no('tutor deletes the progress', deleteDoc(doc(T1, 'progress/S1')));
+await no('another student reads the mark', getDoc(doc(S2, 'deleted/S1')));
+await no("another student reads the messages", getDocs(by(S2, 'messages')));
+await ok('admin marks', mark(ADM));
+for (const n of ['assignments', 'submissions', 'messages']) await ok('admin finds ' + n, getDocs(by(ADM, n)));
+await ok('admin finds the lessons', getDocs(query(collection(ADM, 'classes'), where('members', 'array-contains', 'S1'))));
+await ok('admin takes the student out of a lesson', updateDoc(doc(ADM, 'classes/L1'), { members: ['S2'], updatedAt: serverTimestamp() }));
+await no('admin adds a stranger', updateDoc(doc(ADM, 'classes/L1'), { members: ['S2', 'S3'], updatedAt: serverTimestamp() }));
+await no('admin renames a tutor\'s lesson', updateDoc(doc(ADM, 'classes/L1'), { title: 'x' }));
+for (const p of ['assignments/H1', 'submissions/W1', 'messages/C_S1', 'progress/S1', 'inboxSeen/S1', 'trialRequests/S1', 'users/S1']) await ok('admin deletes ' + p, deleteDoc(doc(ADM, p)));
+const fresh = { name: 'N', email: 'n@x', createdAt: serverTimestamp(), tutorRequest: false };
+const mail = (u) => env.authenticatedContext(u, { email: 'n@x' }).firestore();
+await no('the deleted person makes the profile again', setDoc(doc(mail('S1'), 'users/S1'), fresh));
+await ok('a new account with the same email', setDoc(doc(mail('NEW'), 'users/NEW'), fresh));
+await ok('the deleted person reads the mark', getDoc(doc(S1, 'deleted/S1')));
+await ok('... and clears own progress', deleteDoc(doc(S1, 'progress/S1')));
+await no('... but not the mark', deleteDoc(doc(S1, 'deleted/S1')));
+console.log(`delete: ${n - bad}/${n}`);
+await env.cleanup();
+process.exit(bad ? 1 : 0);
