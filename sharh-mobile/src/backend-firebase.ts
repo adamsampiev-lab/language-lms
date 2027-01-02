@@ -80,16 +80,29 @@ export function create(): Impl {
       openLessons: Array.isArray(d.openLessons) ? d.openLessons.map(String) : [],
     };
   }
-  async function load(u: User | null) {
-    if (!u) return cb(null);
-    const snap = await getDoc(doc(db, 'users', u.uid));
+  /** The profile is written once. Another open tab (or the sign-in event of this one) may write it at the same
+   *  moment; a second creation is refused by the rules, so then the written one is taken. */
+  async function ensureProfile(u: User, name?: string) {
+    const ref = doc(db, 'users', u.uid);
+    let snap = await getDoc(ref);
     if (!snap.exists()) {
-      // signed in but the profile was not written (e.g. sign-up interrupted): write a minimal one
-      await setDoc(doc(db, 'users', u.uid), { name: u.displayName || u.email?.split('@')[0] || '', email: u.email, createdAt: serverTimestamp(), tutorRequest: false });
-      return load(u);
+      const first = name || u.displayName || u.email?.split('@')[0] || '';
+      const failed = await setDoc(ref, { name: first, email: u.email, createdAt: serverTimestamp(), tutorRequest: false }).then(() => null, (e: unknown) => e);
+      snap = await getDoc(ref);
+      if (!snap.exists()) throw failed ?? new Error('no profile');
     }
+    if (name && snap.data()!.name !== name) {
+      await updateDoc(ref, { name });
+      snap = await getDoc(ref);
+    }
+    return snap;
+  }
+  let joining = false; // sign-up is writing the profile itself
+  async function load(u: User | null, name?: string) {
+    if (!u) return cb(null);
+    const snap = await ensureProfile(u, name);
     const [r, co] = await Promise.all([roleOf(u.uid), has('coadmins', u.uid)]);
-    cb(toProfile(u.uid, snap.data(), r, co && r !== 'admin'));
+    cb(toProfile(u.uid, snap.data()!, r, co && r !== 'admin'));
   }
 
   const toGroup = (id: string, d: Record<string, unknown>): Group => ({ id, tutorUid: String(d.tutorUid ?? ''), name: String(d.name ?? ''), invite: String(d.invite ?? ''), live: String(d.live ?? '') });
@@ -133,13 +146,17 @@ export function create(): Impl {
   return {
     watchAuth(f) {
       cb = f;
-      onAuthStateChanged(auth, (u) => void load(u));
+      onAuthStateChanged(auth, (u) => void (joining || load(u)));
     },
     async signUp(name, email, password) {
-      const c = await createUserWithEmailAndPassword(auth, email, password);
-      await updateProfile(c.user, { displayName: name });
-      await setDoc(doc(db, 'users', c.user.uid), { name, email: c.user.email, createdAt: serverTimestamp(), tutorRequest: false });
-      await load(c.user);
+      joining = true;
+      try {
+        const c = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(c.user, { displayName: name }).catch(() => {});
+        await load(c.user, name);
+      } finally {
+        joining = false;
+      }
     },
     async signIn(email, password) {
       await signInWithEmailAndPassword(auth, email, password);
