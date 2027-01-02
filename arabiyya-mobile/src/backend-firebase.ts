@@ -74,6 +74,10 @@ export function create(): Impl {
       payAt: ms(d.payAt),
       planLog: Array.isArray(d.planLog) ? (d.planLog as Profile['planLog']) : [],
       openTo: String(d.openTo ?? ''),
+      level: typeof d.level === 'number' ? d.level : null,
+      levelHow: (d.levelHow as Profile['levelHow']) ?? '',
+      levelAt: ms(d.levelAt),
+      startAt: String(d.startAt ?? ''),
       cutFrom: typeof d.cutFrom === 'string' ? d.cutFrom : null,
       tutorUid: typeof d.tutorUid === 'string' ? d.tutorUid : null,
       groups: Array.isArray(d.groups) ? (d.groups as string[]) : [],
@@ -201,6 +205,12 @@ export function create(): Impl {
     async setCoAdmin(uid, yes) {
       if (yes) await setDoc(doc(db, 'coadmins', uid), { since: serverTimestamp() });
       else await deleteDoc(doc(db, 'coadmins', uid));
+    },
+    async saveMyLevel(level, how) {
+      await updateDoc(doc(db, 'users', auth.currentUser!.uid), { level, levelHow: how, levelAt: serverTimestamp() });
+    },
+    async setLevel(uid, level, startAt) {
+      await updateDoc(doc(db, 'users', uid), { level, levelHow: 'set', levelAt: serverTimestamp(), startAt });
     },
     async setOpenTo(uid, where) {
       await updateDoc(doc(db, 'users', uid), { openTo: where });

@@ -6,6 +6,7 @@
 //   created becomes the admin, so the owner can try every screen.
 // Live lesson: the tutor starts a lesson and gets a 6-letter code; students type the code and their
 //   screen follows the tutor's (the tutor's page address is shared through liveSessions/{code}).
+import type { LevelHow } from './level';
 import type { Signup, SignupForm, SignupMarks, SignupPage } from './signup';
 import { setSetting } from './store';
 import { useSyncExternalStore } from 'react';
@@ -34,6 +35,10 @@ export interface Profile {
   planLog: { p: Plan; at: number }[]; // every choice, oldest first
   openTo: string; // "b1u03/2": open up to this lesson without payment ('' = only the free lessons)
   cutFrom: string | null; // the tutor who replaced the code: the student is disconnected until the new code is entered
+  level: number | null; // 0 = alphabet, 1–4; -1 = «репетитор знает»; null = not asked yet (level.ts)
+  levelHow: LevelHow | '';
+  levelAt: number | null;
+  startAt: string; // "b1u03/2": the lesson a tutor told the student to begin with
   tutorUid: string | null; // the student's tutor: set by the tutor's invitation link (or a lesson by code)
   groups: string[]; // ids of the tutor's groups the student is in
   hwRequired: boolean; // homework must be done before the next lesson opens (default: no)
@@ -262,6 +267,8 @@ export interface Impl {
   getAppInfo(): Promise<AppInfo>;
   saveAppInfo(d: Partial<AppInfo>): Promise<void>; // the admin
   setCoAdmin(uid: string, yes: boolean): Promise<void>; // the admin
+  saveMyLevel(level: number, how: 'test' | 'zero' | 'tutor'): Promise<void>; // the signed-in student
+  setLevel(uid: string, level: number, startAt: string): Promise<void>; // the student's tutor, the (co-)admin
   setOpenTo(uid: string, where: string): Promise<void>; // the student's tutor, the (co-)admin
   listUsers(all?: boolean): Promise<Profile[]>; // own students; the admin (and with all = true the co-admin): everyone
   setAccess(uid: string, until: number | null): Promise<void>;

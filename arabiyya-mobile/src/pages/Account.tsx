@@ -454,6 +454,7 @@ function ProfileView({ p }: { p: Profile }) {
     if (!cardOf) return setCard(null);
     tutorCard(cardOf).then(setCard, () => setCard(null));
   }, [cardOf]);
+  const levelRow: RowDef = { icon: 'check', title: a('myLevel'), sub: !p.levelHow ? a('myLevelNo') : p.level === null || p.level < 0 ? a('myLevelWait') : p.level === 0 ? a('lvAbc') : `${a('lvWord')} ${p.level}`, to: '/level' };
   const inbox: RowDef = { icon: 'mail', title: a('inbox'), sub: count ? `${a('pfNew')}: ${count}` : a('pfNoNew'), n: count, to: '/inbox' };
   const calendar: RowDef = { icon: 'calendar', title: a('calendar'), sub: next, to: '/calendar' };
   const access = staff ? a('fullAccess') : acc.has ? accText(acc) : a('noAccess');
@@ -472,7 +473,7 @@ function ProfileView({ p }: { p: Profile }) {
   const users: RowDef = { icon: 'person', title: a('users'), sub: f.users === undefined ? undefined : `${a('pfUsers')}: ${f.users}`, to: '/users' };
   const groups: [string, RowDef[]][] = !staff
     ? [
-        [a('pfLessons'), [calendar, inbox]],
+        [a('pfLessons'), [calendar, levelRow, inbox]],
         [
           a('pfTutorPay'),
           [

@@ -655,6 +655,11 @@ const A = {
   cabDel: { ar: 'حَذْفٌ', en: 'Delete', ru: 'Удалить' },
   signups: { ar: 'التَّسْجيلُ في الدُّروسِ', en: 'Sign-up for lessons', ru: 'Запись на обучение' },
   suWait: { ar: 'يَنْتَظِرونَ', en: 'Waiting', ru: 'Ждут группу' },
+  myLevel: { ar: 'مُسْتَوايَ', en: 'My level', ru: 'Мой уровень' },
+  myLevelNo: { ar: 'اِخْتِبارٌ قَصيرٌ', en: 'Take a short test', ru: 'Пройти короткий тест' },
+  myLevelWait: { ar: 'سَيُحَدِّدُهُ الْمُعَلِّمُ', en: 'The tutor will set it', ru: 'Его поставит репетитор' },
+  lvAbc: { ar: 'الْحُروفُ', en: 'Alphabet', ru: 'Алфавит' },
+  lvWord: { ar: 'الْمُسْتَوى', en: 'Level', ru: 'Уровень' },
   suNone: { ar: 'الطَّلَباتُ وَالْمَجْموعاتُ وَالْأَوْقاتُ', en: 'Requests, groups, free time', ru: 'Заявки, группы, свободные окна' },
   cabSure: { ar: 'هَلْ تَحْذِفُهُ؟', en: 'Delete for sure?', ru: 'Точно удалить?' },
 };

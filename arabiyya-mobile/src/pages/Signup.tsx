@@ -2,10 +2,11 @@
 // form → level (a short test that can be skipped) → suitable time → sent.
 import { useEffect, useState } from 'react';
 import { backend } from '../backend';
-import { days, freeSlots, LETTERS, levelAfter, rowsOf, TEST, type SignupForm, type SignupPage } from '../signup';
+import { days, freeSlots, levelAfter, rowsOf, type SignupForm, type SignupPage } from '../signup';
 import { useS, type SKey } from '../signup-strings';
 import { go } from '../router';
 import { Panel, Shell } from '../components/shell';
+import { LevelOptions, TestCard } from '../components/LevelTest';
 import { SlotGrid } from '../components/SlotGrid';
 import { Icon } from '../components/ui';
 
@@ -131,7 +132,6 @@ export function Signup({ tutorUid }: { tutorUid: string }) {
     else if (f.step === 'time') put({ step: 'level' });
   };
   const at = STEPS.indexOf(f.step === 'test' ? 'level' : f.step);
-  const q = TEST[f.q];
 
   return (
     <Shell banner={false}>
@@ -251,50 +251,11 @@ export function Signup({ tutorUid }: { tutorUid: string }) {
         {f.step === 'level' && (
           <>
             <h1 className="display page-title">{s(f.kid ? 'levelQKid' : 'levelQ')}</h1>
-            <div className="su-opts">
-              {(
-                [
-                  ['zero', () => setLevel(0, 'zero')],
-                  ['known', () => setLevel(-1, 'tutor')],
-                  ['doTest', () => put({ step: 'test', q: 0, hits: 0 })],
-                ] as const
-              ).map(([k, act]) => (
-                <button key={k} type="button" onClick={act}>
-                  <b>{s(k)}</b>
-                  <small>{s((k + 'T') as SKey)}</small>
-                </button>
-              ))}
-            </div>
+            <LevelOptions onZero={() => setLevel(0, 'zero')} onKnown={() => setLevel(-1, 'tutor')} onTest={() => put({ step: 'test', q: 0, hits: 0 })} />
             <Nav back={back} />
           </>
         )}
-        {f.step === 'test' && (
-          <>
-            <Panel className="stack su-test">
-              <small className="muted">
-                {s('question')} {f.q + 1}
-              </small>
-              <h2>{s(q.kind)}</h2>
-              <p className="su-q" dir="rtl" lang="ar">
-                {q.q}
-              </p>
-              <div className="su-opts mid">
-                {q.order.map((i) => (
-                  <button key={f.q + '-' + i} type="button" className={q.kind === 'letter' ? '' : 'su-ar'} lang={q.kind === 'letter' ? undefined : 'ar'} dir={q.kind === 'letter' ? undefined : 'rtl'} onClick={() => answer(i === 0)}>
-                    {q.kind === 'letter' ? LETTERS[lang][q.a[i]] : q.a[i]}
-                  </button>
-                ))}
-                <button key={f.q + '-no'} type="button" className="su-no" onClick={() => answer(false)}>
-                  {s('dunno')}
-                </button>
-              </div>
-            </Panel>
-            <p className="muted small">{s('calm')}</p>
-            <button type="button" className="btn ghost wide" onClick={back}>
-              {s('skipTest')}
-            </button>
-          </>
-        )}
+        {f.step === 'test' && <TestCard q={f.q} onAnswer={answer} onSkip={back} />}
 
         {f.step === 'time' && (
           <>

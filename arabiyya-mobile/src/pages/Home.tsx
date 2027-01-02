@@ -3,6 +3,7 @@ import { lessonNo } from '../custom';
 import { counted, loadIndex, useLoad } from '../content';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store';
+import { useAccount } from '../backend';
 import { go } from '../router';
 import { Icon } from '../components/ui';
 import { Eyebrow, Footer, Panel, Shell } from '../components/shell';
@@ -14,12 +15,15 @@ export function Home() {
   const { t, tx, lang } = useI18n();
   const idx = useLoad(loadIndex, []);
   const prog = useProgress();
+  const { user } = useAccount();
   if (!idx) return <Shell>{<Skeleton />}</Shell>;
-  const last = prog.last;
+  // the lesson the tutor chose stands for the last one until the student has begun
+  const [su, sn] = (user?.startAt ?? '').split('/');
+  const last = prog.last ?? (sn && idx.units.some((u) => u.id === su && u.ready && !u.draft) ? { unit: su, lesson: Number(sn), step: 0 } : undefined);
   // "Continue": the last lesson while it is not passed; then the first lesson not passed in that unit,
   // then after it (or, when all after it are passed, the first one not passed from the start)
   // the alphabet (lesson 0) is offered to someone who has not started yet, or has it open now
-  const abc = !last ? Object.keys(prog.done).length === 0 : last.lesson === 0 && !prog.done[`${last.unit}/0`];
+  const abc = !last ? Object.keys(prog.done).length === 0 && !((user?.level ?? 0) > 0) : last.lesson === 0 && !prog.done[`${last.unit}/0`];
   const all = idx.units.filter((u) => u.ready).flatMap((u) => u.lessons.filter((l) => l.steps > 0 && (l.n > 0 || abc)).map((l) => ({ u, l })));
   const at = Math.max(0, all.findIndex((x) => x.u.id === last?.unit && x.l.n === last?.lesson));
   const open = (k: number) => !prog.done[`${all[k].u.id}/${all[k].l.n}`];
@@ -30,7 +34,7 @@ export function Home() {
   if (k < 0) k = at;
   const unit = all[k]?.u ?? idx.units[0];
   const lesson = all[k]?.l ?? unit.lessons[0];
-  const resume = last && last.unit === unit.id && last.lesson === lesson.n ? `?s=${last.step}` : ''; // not started: the lesson opens at its beginning
+  const resume = prog.last && last && last.unit === unit.id && last.lesson === lesson.n ? `?s=${last.step}` : ''; // not started: the lesson opens at its beginning
   return (
     <Shell>
       <div className="hero panel">

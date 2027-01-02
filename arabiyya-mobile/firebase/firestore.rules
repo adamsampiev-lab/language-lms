@@ -102,19 +102,31 @@ service cloud.firestore {
         return request.resource.data.get('hwRequired', false) is bool
           && request.resource.data.get('openTo', '') is string && request.resource.data.get('openTo', '').matches('^(b[0-9]+[ux][0-9]+/[0-9]+)?$')
           && request.resource.data.get('openLessons', []) is list && request.resource.data.get('openLessons', []).size() <= 200
-          && request.resource.data.get('groups', []) is list && request.resource.data.get('groups', []).size() <= 20;
+          && request.resource.data.get('groups', []) is list && request.resource.data.get('groups', []).size() <= 20
+          && request.resource.data.get('level', null) in [null, -1, 0, 1, 2, 3, 4]
+          && request.resource.data.get('levelHow', '') in ['', 'test', 'zero', 'tutor', 'set']
+          && request.resource.data.get('startAt', '') is string && request.resource.data.get('startAt', '').matches('^(b[0-9]+[ux][0-9]+/[0-9]+)?$');
+      }
+      // the level test before the first lesson (owner, 2027-01-02): the student writes the result, but
+      // not over a level that a tutor or an admin has set
+      function okMyLevel() {
+        let d = request.resource.data;
+        return d.diff(resource.data).affectedKeys().hasOnly(['level', 'levelHow', 'levelAt'])
+          && resource.data.get('levelHow', '') != 'set'
+          && d.level in [-1, 0, 1, 2, 3, 4] && d.levelHow in ['test', 'zero', 'tutor'] && d.levelAt == request.time;
       }
       allow update: if (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'plan', 'planAt', 'payAt', 'planLog'])
           && request.resource.data.name is string && request.resource.data.name.size() <= 100 && okPlan())
         || (isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tutorUid', 'groups', 'inviteCode'])
           && byInvite(request.resource.data.get('inviteCode', ''), resource.data, request.resource.data))
+        || (isSelf(uid) && okMyLevel())
         || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'payAt', 'groups', 'accessUntil', 'openTo', 'hwRequired', 'openLessons']) && okStudentCard())
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'payAt', 'groups', 'accessUntil', 'openTo', 'hwRequired', 'openLessons', 'level', 'levelHow', 'levelAt', 'startAt']) && okStudentCard())
         // a new code: the tutor disconnects OWN students; nothing else of theirs changes (owner, 2027-01-01)
         || (isTutor() && resource.data.get('tutorUid', '') == request.auth.uid
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tutorUid', 'cutFrom'])
             && request.resource.data.tutorUid == null && request.resource.data.cutFrom == request.auth.uid)
-        || (isCo() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'payAt', 'groups', 'tutorUid', 'cutFrom', 'accessUntil', 'openTo', 'hwRequired', 'openLessons']) && okStudentCard())
+        || (isCo() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid', 'payAt', 'groups', 'tutorUid', 'cutFrom', 'accessUntil', 'openTo', 'hwRequired', 'openLessons', 'level', 'levelHow', 'levelAt', 'startAt']) && okStudentCard())
         || isAdmin();
       allow delete: if isAdmin();
     }

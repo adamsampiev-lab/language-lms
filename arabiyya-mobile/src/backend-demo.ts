@@ -54,7 +54,7 @@ const role = (db: DB, uid: string) => (db.admins.includes(uid) ? 'admin' : db.tu
 const pub = (db: DB, uid: string): Profile => {
   const { password: _pw, ...p } = db.users[uid];
   void _pw;
-  return { ...p, free: p.free ?? null, cutFrom: p.cutFrom ?? null, tutorUid: p.tutorUid ?? null, groups: p.groups ?? [], hwRequired: !!p.hwRequired, openLessons: p.openLessons ?? [], plan: p.plan ?? null, planAt: p.planAt ?? null, payAt: p.payAt ?? null, planLog: p.planLog ?? [], openTo: p.openTo ?? '', co: !!db.co?.includes(uid), role: role(db, uid) };
+  return { ...p, free: p.free ?? null, cutFrom: p.cutFrom ?? null, level: p.level ?? null, levelHow: p.levelHow ?? '', levelAt: p.levelAt ?? null, startAt: p.startAt ?? '', tutorUid: p.tutorUid ?? null, groups: p.groups ?? [], hwRequired: !!p.hwRequired, openLessons: p.openLessons ?? [], plan: p.plan ?? null, planAt: p.planAt ?? null, payAt: p.payAt ?? null, planLog: p.planLog ?? [], openTo: p.openTo ?? '', co: !!db.co?.includes(uid), role: role(db, uid) };
 };
 
 export function create(): Impl {
@@ -97,7 +97,7 @@ export function create(): Impl {
       if (password.length < 6) throw fail('auth/weak-password');
       if (Object.values(db.users).some((u) => u.email === email)) throw fail('auth/email-already-in-use');
       const uid = 'u' + Math.random().toString(36).slice(2, 10);
-      db.users[uid] = { uid, name, email, password, role: 'student', co: false, tutorRequest: false, createdAt: Date.now(), accessUntil: null, free: null, paid: null, plan: null, planAt: null, payAt: null, planLog: [], openTo: '', cutFrom: null, tutorUid: null, groups: [], hwRequired: false, openLessons: [] };
+      db.users[uid] = { uid, name, email, password, role: 'student', co: false, tutorRequest: false, createdAt: Date.now(), accessUntil: null, free: null, paid: null, plan: null, planAt: null, payAt: null, planLog: [], openTo: '', level: null, levelHow: '', levelAt: null, startAt: '', cutFrom: null, tutorUid: null, groups: [], hwRequired: false, openLessons: [] };
       if (db.admins.length === 0) db.admins.push(uid);
       write(db);
       setMe(uid);
@@ -162,6 +162,16 @@ export function create(): Impl {
     async setCoAdmin(uid, yes) {
       const db = read();
       db.co = [...(db.co ?? []).filter((x) => x !== uid), ...(yes ? [uid] : [])];
+      write(db);
+    },
+    async saveMyLevel(level, how) {
+      const db = read();
+      Object.assign(db.users[me()!], { level, levelHow: how, levelAt: Date.now() });
+      write(db);
+    },
+    async setLevel(uid, level, startAt) {
+      const db = read();
+      Object.assign(db.users[uid], { level, levelHow: 'set', levelAt: Date.now(), startAt });
       write(db);
     },
     async setOpenTo(uid, where) {

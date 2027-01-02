@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { go, useRoute } from './router';
 import { useDocumentLang } from './i18n';
 import { useContentVersion } from './content';
+import { useNeedsLevel } from './level';
 import { useTheme } from './components/shell';
 import { Home } from './pages/Home';
 import './lessontime';
@@ -27,6 +28,7 @@ const Invite = lazy(() => import('./pages/Invite').then((m) => ({ default: m.Inv
 const Calendar = lazy(() => import('./pages/Calendar').then((m) => ({ default: m.Calendar })));
 const Inbox = lazy(() => import('./pages/Inbox').then((m) => ({ default: m.Inbox })));
 const Signup = lazy(() => import('./pages/Signup').then((m) => ({ default: m.Signup })));
+const Level = lazy(() => import('./pages/Level').then((m) => ({ default: m.Level })));
 const Signups = lazy(() => import('./pages/Signups').then((m) => ({ default: m.Signups })));
 const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })));
 
@@ -50,10 +52,13 @@ function Routes() {
   useTheme();
   const { parts, query } = useRoute();
   const [r, a, b] = parts;
+  const newcomer = useNeedsLevel();
   const path = parts.join('/');
   useEffect(() => {
     if (r !== 'lesson') window.scrollTo(0, 0);
   }, [path, r]);
+  // a newcomer on the way to the lessons: first the level test
+  if (newcomer && ['course', 'book', 'unit', 'lesson'].includes(r)) return <Redirect to="/level" />;
   if (r === 'course' || r === 'book') return <BookPage n={Number(a) || Number(sessionStorage.getItem('book')) || 1} />;
   if (r === 'unit' && a) return <UnitPage id={a} />;
   if (r === 'lesson' && a) return <LessonPage unit={a} n={/^\d+$/.test(b ?? '') ? Number(b) : 1} step={stepParam(query.get('s'))} />;
@@ -79,6 +84,7 @@ function Routes() {
   if (r === 'invite') return <Invite code={a ?? ''} />;
   if (r === 'signup' && a) return <Signup tutorUid={a} />;
   if (r === 'signups') return <Signups />;
+  if (r === 'level') return <Level />;
   if (r === 'inbox') return <Inbox />;
   if (r === 'calendar') return <Calendar />;
   if (!r) return <Home />;

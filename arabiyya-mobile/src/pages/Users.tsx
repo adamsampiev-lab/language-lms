@@ -16,6 +16,8 @@ import { Icon } from '../components/ui';
 import { GroupsPanel, InviteBox } from '../components/Groups';
 import { PayBox, useAccessText } from '../components/Pay';
 import { AccessRule, useWhere } from '../components/AccessRule';
+import { StartPick } from '../components/LevelTest';
+import { useS } from '../signup-strings';
 import { cancelLessonsWith } from '../classes';
 
 type F = 'all' | 'tutors' | 'groups';
@@ -29,6 +31,7 @@ export function Users({ own }: { own?: boolean }) {
   const [f, setF] = useState<F>('all');
   const [q, setQ] = useState('');
   const accText = useAccessText();
+  const { level: levelName } = useS();
   const [open, setOpen] = useState<string[]>([]); // cards are folded until their name is pressed
   const admin = isBoss(user) && !own; // the list of everyone
   const appoints = user?.role === 'admin' && !own; // roles: only the admin
@@ -95,6 +98,7 @@ export function Users({ own }: { own?: boolean }) {
                       </small>
                     )}
                   </span>
+                  {u.role === 'student' && u.levelHow && <span className="badge lvl-badge">{levelName(u.level ?? -1)}</span>}
                   <RoleTag p={u} />
                   <Icon name="arrow" />
                 </button>
@@ -105,6 +109,7 @@ export function Users({ own }: { own?: boolean }) {
                   {a('joined')} {fmtDate(u.createdAt, lang)}
                 </div>
                 {appoints && u.tutorRequest && u.role === 'student' && <p className="pend-box">{a('tutorAsked')}</p>}
+                {u.role === 'student' && <LevelBox u={u} onChanged={reload} />}
                 {u.role === 'student' && u.tutorUid && (admin || u.tutorUid === user?.uid) && <HwSwitch u={u} onChanged={reload} />}
                 {u.role === 'student' && <PayBox u={u} onChanged={reload} />}
                 {u.role === 'student' && <OpenTo u={u} onChanged={reload} />}
@@ -157,6 +162,46 @@ export function Users({ own }: { own?: boolean }) {
       </>
       )}
     </Shell>
+  );
+}
+
+/** The level found by the test (or set here) and the lesson the student begins with. */
+function LevelBox({ u, onChanged }: { u: Profile; onChanged: () => void }) {
+  const a = useA();
+  const { s, lang, level } = useS();
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+  const set = async (n: number, startAt: string) => {
+    setBusy(true);
+    setErr(false);
+    try {
+      await (await backend()).setLevel(u.uid, n, startAt);
+      onChanged();
+    } catch {
+      setErr(true);
+    }
+    setBusy(false);
+  };
+  const how = ({ test: 'cTest', zero: 'cZero', tutor: 'cTutor', set: 'cSet' } as const)[u.levelHow || 'set'];
+  return (
+    <div className="stack lvl-box">
+      <span>
+        <b>{s('setLevel')}</b>{' '}
+        <span className="muted small">
+          {u.levelHow ? s(how) : s('cNone')}
+          {u.levelAt ? `, ${fmtDate(u.levelAt, lang)}` : ''}
+        </span>
+      </span>
+      <div className="su-acts">
+        {[0, 1, 2, 3, 4].map((n) => (
+          <button key={n} className={`btn small ${u.level === n ? '' : 'ghost'}`} aria-pressed={u.level === n} disabled={busy} onClick={() => void set(n, '')}>
+            {level(n)}
+          </button>
+        ))}
+      </div>
+      {u.level !== null && <StartPick level={u.level} value={u.startAt} disabled={busy} hint="startHome" onPick={(x) => void set(u.level!, x)} />}
+      {err && <p className="form-err">{a('errUnknown')}</p>}
+    </div>
   );
 }
 

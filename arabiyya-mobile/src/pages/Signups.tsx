@@ -3,15 +3,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { backend, useAccount, type Group, type Profile } from '../backend';
 import { fmtDate } from '../acc-strings';
 import { syncMembers, useClasses } from '../classes';
-import { lessonNo } from '../custom';
-import { loadIndex, useLoad } from '../content';
-import { useI18n } from '../i18n';
 import { go } from '../router';
 import { busySlots, dayOf, firstAt, freeSlots, pickSlots, propose, rowsOf, waPhone, type Proposal, type Signup, type SignupMarks, type SignupPage } from '../signup';
 import { useS, type SKey } from '../signup-strings';
 import { Qr } from '../components/Contact';
 import { inviteLink } from '../components/Groups';
 import { Panel, Shell } from '../components/shell';
+import { StartPick } from '../components/LevelTest';
 import { SlotGrid } from '../components/SlotGrid';
 import { Icon } from '../components/ui';
 
@@ -407,48 +405,6 @@ function Sure({ label, ask, yes, busy, onYes }: { label: string; ask: string; ye
           {s('no')}
         </button>
       </div>
-    </div>
-  );
-}
-
-/** The lesson to begin with: opens from the calendar when the group is confirmed. */
-function StartPick({ level, value, onPick, disabled }: { level: number; value: string; onPick: (v: string) => void; disabled?: boolean }) {
-  const { s, lang } = useS();
-  const { t } = useI18n();
-  const index = useLoad(loadIndex, []);
-  if (level < 0 || !index) return null;
-  const units = index.units.filter((u) => u.book === Math.max(1, level) && u.ready && !u.draft);
-  const [unit, n] = value.split('/');
-  const cur = units.find((u) => u.id === unit);
-  return (
-    <div className="stack su-start">
-      <span>{s('startAt')}</span>
-      {units.length ? (
-        <>
-          <div className="su-acts">
-            <select value={cur ? unit : ''} disabled={disabled} aria-label={t('unit')} onChange={(e) => onPick(e.target.value && `${e.target.value}/${units.find((u) => u.id === e.target.value)!.lessons[0].n}`)}>
-              <option value="">{s('startNone')}</option>
-              {units.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {t('unit')} {u.n} · {u.title[lang] || u.title.en}
-                </option>
-              ))}
-            </select>
-            {cur && (
-              <select value={n} disabled={disabled} aria-label={t('lesson')} onChange={(e) => onPick(`${unit}/${e.target.value}`)}>
-                {cur.lessons.map((l) => (
-                  <option key={l.n} value={l.n}>
-                    {t('lesson')} {lessonNo(l.n, cur.lessons)}
-                  </option>
-                ))}
-              </select>
-            )}
-          </div>
-          {cur && <small className="muted">{s('startHint')}</small>}
-        </>
-      ) : (
-        <small className="muted">{s('startSoon')}</small>
-      )}
     </div>
   );
 }

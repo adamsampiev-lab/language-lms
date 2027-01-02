@@ -1866,3 +1866,6 @@ main.page > .su-h { margin-top: 26px; }
 .su-add .fld { flex: 0 1 180px; min-width: 0; }
 .su-on { padding: 4px 2px; }
 @media (max-width: 480px) { .su-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .su-box { padding: 12px 10px; } .su-tabs button { padding-inline: 11px; } }
+.lvl-box { gap: 10px; }
+.user-head .lvl-badge { font-size: 13px; }
+@media (max-width: 560px) { .user-head > .lvl-badge { grid-column: 2 / 4; grid-row: 3; justify-self: start; } }
