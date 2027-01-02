@@ -91,7 +91,7 @@ export function Payments() {
           {shown.length ? <PayRows list={shown} onChanged={load} names /> : <p className="muted">{a('payNone')}</p>}
         </Panel>
       )}
-      {user!.role === 'admin' && <Details />}
+      <Details />
     </Shell>
   );
 }

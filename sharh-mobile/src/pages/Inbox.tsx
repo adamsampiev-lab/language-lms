@@ -1,7 +1,7 @@
 // The tutor's inbox: homework students sent from the app. Open one, read the ticks and what the
 // student wrote, leave a comment and a mark: the student sees it in the inbox.
 import { useEffect, useState } from 'react';
-import { backend, useAccount, type Submission, type TrialRequest } from '../backend';
+import { backend, isBoss, useAccount, type Submission, type TrialRequest } from '../backend';
 import { fmtDate, useA } from '../acc-strings';
 import { useI18n } from '../i18n';
 import { go, useRoute } from '../router';
@@ -152,7 +152,7 @@ export function Inbox() {
     <Shell>
       <Crumbs items={[[t('home'), '/'], [a('account'), '/account'], [a('inbox')]]} />
       <h1 className="display page-title">{a('inbox')}</h1>
-      {user.role === 'admin' && <Trials />}
+      {isBoss(user) && <Trials />}
       <PillToggle
         dense
         options={[

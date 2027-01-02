@@ -100,7 +100,9 @@ await ok('admin removes a co-admin', deleteDoc(doc(ADM, 'coadmins/T2')));
 
 // settings
 await ok('anyone reads the settings', getDoc(doc(ANON, 'settings/app')));
-for (const [who, d] of [['student', S1], ['tutor', T1], ['co-admin', CO]]) await no(who + ' changes the settings', setDoc(doc(d, 'settings/app'), { rule: true }));
+for (const [who, d] of [['student', S1], ['tutor', T1]]) await no(who + ' changes the settings', setDoc(doc(d, 'settings/app'), { rule: true }));
+await ok('co-admin fills in the payment details', setDoc(doc(CO, 'settings/app'), { payDetails: 'x' }, { merge: true }));
+await no('co-admin makes an admin', setDoc(doc(CO, 'admins/CO'), {}));
 
 // the boundary and the rule. S1: trial over, payment cancelled below, tutor T1
 await admin((d) => updateDoc(u(d, 'S1'), { accessUntil: null }));

@@ -456,7 +456,7 @@ export function create(): Impl {
       return () => clearInterval(t);
     },
     async isAdminUid(uid) {
-      return read().admins.includes(uid);
+      return read().admins.includes(uid) || !!read().co?.includes(uid);
     },
     async sendTrial(contact, when) {
       const db = read();

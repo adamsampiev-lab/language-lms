@@ -5,10 +5,11 @@ rules_version = '2';
 //   the name and the chosen plan. A tutor reads own students (users.tutorUid), the admin and the
 //   co-admin all.
 // * tutors/{uid}: marks a tutor. Only the admin adds or removes tutors.
-// * coadmins/{uid}: marks a co-admin: sees all students, confirms payments, cannot give roles.
+// * coadmins/{uid}: marks a co-admin: sees all students, confirms payments, has the trial
+//   requests and the payment details, cannot give roles (in Sharh: the tutor himself, owner 2027-01-02).
 //   Only the admin adds or removes them.
 // * payments/{id}: confirmed payments. Never deleted or changed, only marked as cancelled.
-// * settings/app: payment details and the access rule. Everyone reads, only the admin writes.
+// * settings/app: payment details and the access rule. Everyone reads, the admin and the co-admin write.
 // * admins/{uid}: marks the admin. Nobody can write it from the app: the owner adds it once
 //   from Cloud Shell (README.md, "Как назначить администратора").
 // * tutorCards/{uid}: how students reach a tutor (Telegram, WhatsApp, email). Its owner writes it,
@@ -114,7 +115,7 @@ service cloud.firestore {
 
     match /settings/app {
       allow get: if true;
-      allow write: if isAdmin() && request.resource.data.keys().hasOnly(['payDetails', 'rule'])
+      allow write: if isBoss() && request.resource.data.keys().hasOnly(['payDetails', 'rule'])
         && request.resource.data.get('payDetails', '') is string && request.resource.data.get('payDetails', '').size() <= 1000
         && request.resource.data.get('rule', false) is bool;
     }
@@ -434,15 +435,15 @@ service cloud.firestore {
     // trialRequests/{uid}: «Записаться на пробный урок», one per person. Only the admin and its author
     // read it (there is a phone or a nickname inside); the admin marks it as answered.
     match /trialRequests/{uid} {
-      allow get: if isSelf(uid) || isAdmin();
-      allow list: if isAdmin();
+      allow get: if isSelf(uid) || isBoss();
+      allow list: if isBoss();
       allow create, update: if isSelf(uid)
         && request.resource.data.keys().hasOnly(['uid', 'name', 'contact', 'when', 'at', 'done'])
         && request.resource.data.uid == uid && request.resource.data.at == request.time && request.resource.data.done == false
         && request.resource.data.name is string && request.resource.data.name.size() <= 100
         && request.resource.data.contact is string && request.resource.data.contact.size() >= 3 && request.resource.data.contact.size() <= 100
         && request.resource.data.when is string && request.resource.data.when.size() <= 200;
-      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']) && request.resource.data.done is bool;
+      allow update: if isBoss() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']) && request.resource.data.done is bool;
       allow delete: if isAdmin();
     }
 

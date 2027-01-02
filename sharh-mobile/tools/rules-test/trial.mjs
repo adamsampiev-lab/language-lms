@@ -30,12 +30,15 @@ await no('contact too long', put(S1, 'S1', { contact: 'x'.repeat(101) }));
 await no('contact too short', put(S1, 'S1', { contact: 'x' }));
 await no('when too long', put(S1, 'S1', { when: 'x'.repeat(201) }));
 await ok('author reads own', getDoc(doc(S1, 'trialRequests/S1')));
-for (const [w, d] of [['another student', S2], ['tutor', T1], ['co-admin', CO], ['anon', ANON]]) {
+for (const [w, d] of [['another student', S2], ['tutor', T1], ['anon', ANON]]) {
   await no(w + ' reads a request', getDoc(doc(d, 'trialRequests/S1')));
   await no(w + ' lists requests', getDocs(collection(d, 'trialRequests')));
   await no(w + ' marks a request', updateDoc(doc(d, 'trialRequests/S1'), { done: true }));
   await no(w + ' deletes a request', deleteDoc(doc(d, 'trialRequests/S1')));
 }
+await ok('co-admin lists', getDocs(collection(CO, 'trialRequests')));
+await ok('co-admin marks as answered', updateDoc(doc(CO, 'trialRequests/S1'), { done: true }));
+await no('co-admin deletes', deleteDoc(doc(CO, 'trialRequests/S1')));
 await no('author deletes', deleteDoc(doc(S1, 'trialRequests/S1')));
 await ok('admin lists', getDocs(collection(ADM, 'trialRequests')));
 await no('admin changes the contact', updateDoc(doc(ADM, 'trialRequests/S1'), { contact: '@other' }));

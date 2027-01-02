@@ -382,7 +382,7 @@ function MyTutor({ card }: { card: TutorCard | null }) {
 
 export function RoleTag({ p }: { p: Profile }) {
   const a = useA();
-  return <span className={`role-tag role-${p.role}`}>{a(p.role === 'student' ? 'roleStudent' : 'roleTutor')}</span>;
+  return <span className={`role-tag role-${p.co ? 'admin' : p.role}`}>{a(p.role === 'admin' ? 'roleAdmin' : p.co ? 'roleCo' : p.role === 'student' ? 'roleStudent' : 'roleTutor')}</span>;
 }
 
 interface RowDef {

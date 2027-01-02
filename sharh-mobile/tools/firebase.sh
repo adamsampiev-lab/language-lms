@@ -1,7 +1,8 @@
 #!/bin/bash
 # Sharh on its OWN Firebase project. Run in Cloud Shell:
 #   bash <(curl -fsSL .../sharh-mobile/tools/firebase.sh)               first start AND every update
-#   bash <(curl -fsSL .../sharh-mobile/tools/firebase.sh) admin E-MAIL  makes a registered account the tutor/admin
+#   bash <(curl -fsSL .../sharh-mobile/tools/firebase.sh) admin E-MAIL  gives a registered account all rights
+#   bash <(curl -fsSL .../sharh-mobile/tools/firebase.sh) coadmin E-MAIL  the tutor: teaches, sees all students and payments
 # Creates the project, the web app, e-mail sign-in and the database if they are missing, then builds and deploys.
 # Other projects are not touched. Everything big goes to /tmp: the home folder of Cloud Shell is small.
 set -eo pipefail
@@ -19,17 +20,20 @@ $F projects:list >/dev/null 2>&1 || env -u CI $F login --no-localhost
 LIST=$($F projects:list --json) || stop "не вижу список проектов"
 P=$(js "(r.find(x=>x.displayName==='$NAME')||{}).projectId" <<<"$LIST")
 
-if [ "$1" = admin ]; then
-  [ -n "$P" ] || stop "сначала запустите команду без слова admin"
-  [ -n "$2" ] || stop "после слова admin нужна почта"
+if [ "$1" = admin ] || [ "$1" = coadmin ]; then
+  [ -n "$P" ] || stop "сначала запустите команду без слова $1"
+  [ -n "$2" ] || stop "после слова $1 нужна почта"
   H=(-H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: $P" -H "Content-Type: application/json")
   BODY=$(node -e 'console.log(JSON.stringify({email:[process.argv[1]]}))' "$2")
   U=$(curl -sS "${H[@]}" -d "$BODY" "https://identitytoolkit.googleapis.com/v1/projects/$P/accounts:lookup" |
     node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).users?.[0]?.localId??''))")
   [ -n "$U" ] || stop "аккаунта $2 нет. Сначала зарегистрируйтесь с этой почтой в приложении"
-  curl -fsS -X PATCH "${H[@]}" -d '{"fields":{"since":{"stringValue":"owner"}}}' \
-    "https://firestore.googleapis.com/v1/projects/$P/databases/(default)/documents/admins/$U" >/dev/null || stop "не удалось записать права"
-  echo; echo "ГОТОВО. $2 теперь управляет приложением. Откройте приложение заново."; exit 0
+  DB="https://firestore.googleapis.com/v1/projects/$P/databases/(default)/documents"
+  give() { curl -fsS -X PATCH "${H[@]}" -d '{"fields":{"since":{"stringValue":"owner"}}}' "$DB/$1/$U" >/dev/null || stop "не удалось записать права"; }
+  take() { curl -fsS -X DELETE "${H[@]}" "$DB/$1/$U" >/dev/null || stop "не удалось изменить права"; }
+  if [ "$1" = admin ]; then give admins; take coadmins; WHO="админ"
+  else give tutors; give coadmins; take admins; WHO="соадмин и репетитор"; fi   # a co-admin teaches: has students of his own
+  echo; echo "ГОТОВО. $2: $WHO. Откройте приложение заново."; exit 0
 fi
 
 if [ -z "$P" ]; then

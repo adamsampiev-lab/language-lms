@@ -514,7 +514,7 @@ export function create(): Impl {
         () => {},
       );
     },
-    isAdminUid: (uid) => has('admins', uid),
+    isAdminUid: isBoss,
     async sendTrial(contact, when) {
       const u = auth.currentUser!;
       const name = String((await getDoc(doc(db, 'users', u.uid))).data()?.name ?? '');
