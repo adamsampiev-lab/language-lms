@@ -35,6 +35,7 @@ import {
 } from 'firebase/firestore';
 import { FIREBASE } from './firebase-config';
 import { newCode as newInviteCode } from './backend';
+import type { Signup } from './signup';
 import type { Assignment, Bill, ClassPlan, Group, Impl, LessonAnswer, LessonFile, LessonTime, LessonVideo, LiveDoc, Message, Payment, Profile, Role, Submission, Terms, TrialRequest, TutorCard } from './backend';
 import type { Progress } from './store';
 import type { CLevel } from './custom';
@@ -607,6 +608,35 @@ export function create(): Impl {
     },
     async setTrialDone(uid, done) {
       await updateDoc(doc(db, 'trialRequests', uid), { done });
+    },
+    async getSignupPage(uid) {
+      const d = (await getDoc(doc(db, 'signupPages', uid))).data();
+      return d ? { tutorUid: uid, tutorName: String(d.tutorName ?? ''), on: !!d.on, open: d.open ?? [], busy: d.busy ?? [] } : null;
+    },
+    async saveSignupPage(p) {
+      const u = auth.currentUser!;
+      const name = String((await getDoc(doc(db, 'users', u.uid))).data()?.name ?? '');
+      await setDoc(doc(db, 'signupPages', u.uid), { tutorUid: u.uid, tutorName: name.slice(0, 100), on: p.on, open: p.open, busy: p.busy, at: serverTimestamp() });
+    },
+    async sendSignup(tutorUid, people) {
+      const w = writeBatch(db);
+      for (const p of people) w.set(doc(collection(db, 'signups')), { ...p, tutorUid, at: serverTimestamp(), start: '', paid: false, solo: false, gid: '', gslots: [] });
+      await w.commit();
+    },
+    watchSignups(f) {
+      return onSnapshot(
+        query(collection(db, 'signups'), where('tutorUid', '==', auth.currentUser!.uid)),
+        (s) => f(s.docs.map((d) => ({ ...(d.data() as Signup), id: d.id, at: ms(d.data().at) ?? Date.now() })).sort((x, y) => y.at - x.at || x.name.localeCompare(y.name))),
+        () => f([]),
+      );
+    },
+    async markSignups(ids, m) {
+      const w = writeBatch(db);
+      for (const id of ids) w.update(doc(db, 'signups', id), { ...m });
+      await w.commit();
+    },
+    async deleteSignup(id) {
+      await deleteDoc(doc(db, 'signups', id));
     },
     async getTutorCard(uid) {
       const s = await getDoc(doc(db, 'tutorCards', uid));

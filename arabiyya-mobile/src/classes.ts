@@ -2,6 +2,7 @@
 // calendar (Google / .ics), cancelling all lessons with one student.
 import { useEffect, useState } from 'react';
 import { backend, cutTutor, useAccount, type ClassPlan, type Profile } from './backend';
+import type { Signup } from './signup';
 
 export const DAY = 86400000;
 /** Repeat step in days (0 = one lesson). */
@@ -36,6 +37,29 @@ export function upcoming(list: ClassPlan[], from: number, to: number): Occ[] {
   return list.flatMap((c) => times(c, from, to).map((at) => ({ c, at }))).sort((x, y) => x.at - y.at);
 }
 
+/** «Запись на обучение»: students who joined such a group by its link are added to the group's lessons.
+ *  Only groups made there (gids); nobody is ever taken out. */
+export async function syncMembers(plans: ClassPlan[], students: Profile[], gids: string[]) {
+  for (const c of plans) {
+    if (!c.groupId || !gids.includes(c.groupId)) continue;
+    const add = students.filter((u) => u.groups.includes(c.groupId) && !c.members.includes(u.uid)).map((u) => u.uid);
+    if (add.length) await (await backend()).saveClass({ ...c, members: [...c.members, ...add] });
+  }
+}
+let synced = { uid: '', at: 0 };
+/** The same without opening that page: once in a minute at most, when the tutor's calendar is read. */
+async function syncSignups(uid: string, plans: ClassPlan[]) {
+  const own = plans.filter((c) => c.tutorUid === uid && c.groupId);
+  if (!own.length || (synced.uid === uid && Date.now() - synced.at < 60000)) return;
+  synced = { uid, at: Date.now() };
+  const b = await backend();
+  let off = () => {};
+  const list = await new Promise<Signup[]>((done) => (off = b.watchSignups(done)));
+  off();
+  const gids = list.map((x) => x.gid).filter(Boolean);
+  if (gids.length) await syncMembers(own, (await b.listUsers()).filter((u) => u.tutorUid === uid), gids);
+}
+
 /** Live list of my plans (tutor: own; student: where I'm a member). */
 export function useClasses() {
   const { user } = useAccount();
@@ -45,7 +69,10 @@ export function useClasses() {
     let off: (() => void) | undefined;
     let stop = false;
     backend().then((b) => {
-      if (!stop) off = b.watchClasses((l) => setList(cutTutor(user) ? l.filter((c) => c.tutorUid !== user.cutFrom) : l));
+      if (!stop) off = b.watchClasses((l) => {
+        setList(cutTutor(user) ? l.filter((c) => c.tutorUid !== user.cutFrom) : l);
+        if (user.role !== 'student') void syncSignups(user.uid, l).catch(() => {});
+      });
     });
     return () => ((stop = true), off?.());
   }, [user?.uid, cutTutor(user)]); // eslint-disable-line react-hooks/exhaustive-deps

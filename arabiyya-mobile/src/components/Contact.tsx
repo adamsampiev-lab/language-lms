@@ -28,7 +28,7 @@ export function CopyBtn({ text }: { text: string }) {
   );
 }
 
-function Qr({ url }: { url: string }) {
+export function Qr({ url }: { url: string }) {
   const a = useA();
   const [d, setD] = useState<{ n: number; path: string } | null>(null);
   useEffect(() => {

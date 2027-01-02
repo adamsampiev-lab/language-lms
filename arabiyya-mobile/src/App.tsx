@@ -26,6 +26,8 @@ const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Stu
 const Invite = lazy(() => import('./pages/Invite').then((m) => ({ default: m.Invite })));
 const Calendar = lazy(() => import('./pages/Calendar').then((m) => ({ default: m.Calendar })));
 const Inbox = lazy(() => import('./pages/Inbox').then((m) => ({ default: m.Inbox })));
+const Signup = lazy(() => import('./pages/Signup').then((m) => ({ default: m.Signup })));
+const Signups = lazy(() => import('./pages/Signups').then((m) => ({ default: m.Signups })));
 const Live = lazy(() => import('./pages/Live').then((m) => ({ default: m.Live })));
 
 export function App() {
@@ -75,6 +77,8 @@ function Routes() {
   if (r === 'tasks') return <Redirect to="/inbox" />; // old links: given homework and replies are in the inbox
   if (r === 'join') return <Join code={a ?? ''} />;
   if (r === 'invite') return <Invite code={a ?? ''} />;
+  if (r === 'signup' && a) return <Signup tutorUid={a} />;
+  if (r === 'signups') return <Signups />;
   if (r === 'inbox') return <Inbox />;
   if (r === 'calendar') return <Calendar />;
   if (!r) return <Home />;

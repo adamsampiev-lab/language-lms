@@ -464,6 +464,7 @@ function ProfileView({ p }: { p: Profile }) {
     sub: [f.students !== undefined && `${a('pfStudents')}: ${f.students}`, f.groups !== undefined && `${a('pfGroups')}: ${f.groups}`].filter(Boolean).join(', ') || undefined,
     to: '/students',
   };
+  const signups: RowDef = { icon: 'page', title: a('signups'), sub: f.signups ? `${a('suWait')}: ${f.signups}` : a('suNone'), n: f.signups, to: '/signups' };
   const studio: RowDef = { icon: 'pen', title: a('studio'), sub: a('pfStudio'), to: '/studio' };
   const live: RowDef = { icon: 'video', title: a('codeLesson'), sub: a('pfStart'), to: '/live' };
   const payments: RowDef = { icon: 'star', title: a('payments'), sub: f.waiting === undefined ? undefined : f.waiting ? `${a('pfWaiting')}: ${f.waiting}` : a('pfNoWaiting'), n: f.waiting, to: '/payments' };
@@ -482,7 +483,7 @@ function ProfileView({ p }: { p: Profile }) {
       ]
     : [
         [a('pfLessons'), [calendar, live]],
-        [a('pfPeople'), [people, inbox]],
+        [a('pfPeople'), [people, signups, inbox]],
         [a('pfManage'), isBoss(p) ? [studio, users] : [studio, bill]],
         ...(isBoss(p) ? [[a('pfMoney'), [payments, bill]] as [string, RowDef[]]] : []),
       ];

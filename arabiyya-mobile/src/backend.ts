@@ -6,6 +6,7 @@
 //   created becomes the admin, so the owner can try every screen.
 // Live lesson: the tutor starts a lesson and gets a 6-letter code; students type the code and their
 //   screen follows the tutor's (the tutor's page address is shared through liveSessions/{code}).
+import type { Signup, SignupForm, SignupMarks, SignupPage } from './signup';
 import { setSetting } from './store';
 import { useSyncExternalStore } from 'react';
 import { PRICING, TUTOR } from './config';
@@ -291,6 +292,13 @@ export interface Impl {
   myTrial(): Promise<TrialRequest | null>;
   listTrials(): Promise<TrialRequest[]>; // the admin, newest first
   setTrialDone(uid: string, done: boolean): Promise<void>; // the admin
+  // «Запись на обучение» (signup.ts)
+  getSignupPage(tutorUid: string): Promise<SignupPage | null>; // anyone with the link
+  saveSignupPage(p: Omit<SignupPage, 'tutorUid' | 'tutorName'>): Promise<void>; // the signed-in tutor's own
+  sendSignup(tutorUid: string, people: SignupForm[]): Promise<void>; // no account needed
+  watchSignups(cb: (l: Signup[]) => void): () => void; // the signed-in tutor's requests, newest first
+  markSignups(ids: string[], m: SignupMarks): Promise<void>;
+  deleteSignup(id: string): Promise<void>;
   getTutorCard(uid: string): Promise<TutorCard | null>;
   setTutorCard(card: TutorCard): Promise<void>; // the signed-in tutor's own card
   loadProgress(): Promise<Partial<Progress> | null>; // the signed-in user's progress on the server

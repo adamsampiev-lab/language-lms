@@ -10,6 +10,7 @@ export interface Facts {
   groups?: number;
   users?: number;
   waiting?: number;
+  signups?: number; // requests of new students that wait for a group
   due?: number; // the admin: what all tutors owe this month; a tutor: own
 }
 let kept: { uid: string; at: number; f: Facts } = { uid: '', at: 0, f: {} };
@@ -33,6 +34,8 @@ export function useFacts(p: Profile): Facts {
         put({ students: l.filter((u) => u.tutorUid === uid).length });
         if (boss) put({ users: l.length, waiting: l.filter((u) => u.role === 'student' && isWaiting(u)).length });
       }, none);
+      let off = () => {};
+      off = b.watchSignups((l) => (put({ signups: l.filter((x) => !x.gid).length }), setTimeout(() => off())));
       b.listGroups().then((l) => put({ groups: l.filter((g) => g.tutorUid === uid).length }), none);
       Promise.all([b.lessonTimes(), b.listTerms(), b.listBills(), role === 'admin' ? users : []]).then(([times, terms, bills, all]) => {
         const month = monthOf(Date.now());

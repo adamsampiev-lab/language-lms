@@ -653,6 +653,9 @@ const A = {
   cabAdd: { ar: 'أَضِفْ دَرْسًا', en: 'Add a lesson', ru: 'Добавить урок' },
   cabEdit: { ar: 'تَعْديلٌ', en: 'Edit', ru: 'Править' },
   cabDel: { ar: 'حَذْفٌ', en: 'Delete', ru: 'Удалить' },
+  signups: { ar: 'التَّسْجيلُ في الدُّروسِ', en: 'Sign-up for lessons', ru: 'Запись на обучение' },
+  suWait: { ar: 'يَنْتَظِرونَ', en: 'Waiting', ru: 'Ждут группу' },
+  suNone: { ar: 'الطَّلَباتُ وَالْمَجْموعاتُ وَالْأَوْقاتُ', en: 'Requests, groups, free time', ru: 'Заявки, группы, свободные окна' },
   cabSure: { ar: 'هَلْ تَحْذِفُهُ؟', en: 'Delete for sure?', ru: 'Точно удалить?' },
 };
 export type AKey = keyof typeof A;

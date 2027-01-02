@@ -466,6 +466,51 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // «Запись на обучение» (owner, 2027-01-02).
+    // signupPages/{tutorUid}: is the tutor taking students, and in which hours ("01700" = Monday 17:00).
+    // Whoever has the link reads it without an account; there is nothing personal but the tutor's name.
+    function okSlots(l) { return l is list && l.size() <= 100 && l.join(',').matches('^([0-6][0-2][0-9][0-5][0-9](,[0-6][0-2][0-9][0-5][0-9])*)?$'); }
+    match /signupPages/{uid} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isTutor() && isSelf(uid)
+        && request.resource.data.keys().hasOnly(['tutorUid', 'tutorName', 'on', 'open', 'busy', 'at'])
+        && request.resource.data.tutorUid == uid && request.resource.data.on is bool && request.resource.data.at == request.time
+        && request.resource.data.tutorName is string && request.resource.data.tutorName.size() <= 100
+        && okSlots(request.resource.data.open) && okSlots(request.resource.data.busy);
+      allow delete: if isAdmin() || (isTutor() && isSelf(uid));
+    }
+    // signups/{id}: a request with a name and a phone. Anyone may send one to a tutor who takes
+    // students, but nobody except that tutor and the admin can read it, not even its author.
+    match /signups/{id} {
+      function okSignup() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['tutorUid', 'name', 'age', 'parent', 'tel', 'goal', 'freq', 'level', 'how', 'slots', 'at', 'start', 'paid', 'solo', 'gid', 'gslots'])
+          && d.tutorUid is string && d.tutorUid.matches('^[A-Za-z0-9]{1,128}$')
+          && get(/databases/$(database)/documents/signupPages/$(d.tutorUid)).data.on == true
+          && (exists(/databases/$(database)/documents/tutors/$(d.tutorUid)) || exists(/databases/$(database)/documents/admins/$(d.tutorUid)))
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 100
+          && d.parent is string && d.parent.size() <= 100
+          && d.tel is string && d.tel.matches('^[0-9+() -]{7,30}$')
+          && d.age is int && d.age >= 0 && d.age < 18
+          && d.goal in [0, 1, 2, 3] && d.freq in [1, 2, 3] && d.level in [-1, 0, 1, 2, 3, 4] && d.how in ['test', 'zero', 'tutor']
+          && okSlots(d.slots) && d.at == request.time
+          && d.start == '' && d.paid == false && d.solo == false && d.gid == '' && d.gslots == [];
+      }
+      function mine() { return isTutor() && resource.data.tutorUid == request.auth.uid; }
+      allow create: if okSignup();
+      allow get, list: if isAdmin() || mine();
+      // the tutor sets the level and own marks; what the person wrote stays as it is
+      allow update: if mine()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['level', 'start', 'paid', 'solo', 'gid', 'gslots'])
+        && request.resource.data.level in [-1, 0, 1, 2, 3, 4]
+        && request.resource.data.start is string && request.resource.data.start.matches('^(b[0-9]+[ux][0-9]+/[0-9]+)?$')
+        && request.resource.data.paid is bool && request.resource.data.solo is bool
+        && request.resource.data.gid is string && request.resource.data.gid.size() <= 64
+        && okSlots(request.resource.data.gslots);
+      allow delete: if isAdmin() || mine();
+    }
+
     match /liveSessions/{code} {
       allow get: if signedIn();
       allow list: if false;

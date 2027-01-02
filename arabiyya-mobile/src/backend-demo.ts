@@ -1,5 +1,6 @@
 // Demo implementation of backend.ts: no server, everything in this browser's localStorage.
 // The first account becomes the admin. Live lessons sync between tabs of the same browser.
+import type { Signup, SignupPage } from './signup';
 import type { AppInfo, Assignment, Bill, ClassPlan, Group, Impl, Invite, LessonAnswer, LessonFile, LessonTime, LessonVideo, LiveDoc, LiveWho, Message, Payment, Plan, Profile, Submission, Terms, TrialRequest, TutorCard } from './backend';
 import { idbDel, idbPut } from './video';
 import { newCode } from './backend';
@@ -35,6 +36,8 @@ interface DB {
   terms?: Record<string, Terms[]>;
   bills?: Record<string, Bill>;
   trials?: Record<string, TrialRequest>;
+  signupPages?: Record<string, SignupPage>;
+  signups?: Record<string, Signup>;
   me: string | null;
 }
 const KEY = 'yusr.demo';
@@ -555,6 +558,42 @@ export function create(): Impl {
       const db = read();
       if (db.trials?.[uid]) db.trials[uid].done = done;
       write(db);
+    },
+    async getSignupPage(uid) {
+      return read().signupPages?.[uid] ?? null;
+    },
+    async saveSignupPage(p) {
+      const db = read();
+      const uid = me()!;
+      db.signupPages = { ...db.signupPages, [uid]: { ...p, tutorUid: uid, tutorName: db.users[uid].name } };
+      write(db);
+    },
+    async sendSignup(tutorUid, people) {
+      const db = read();
+      for (const p of people) {
+        const id = 's' + Math.random().toString(36).slice(2, 10);
+        db.signups = { ...db.signups, [id]: { ...p, id, tutorUid, at: Date.now(), start: '', paid: false, solo: false, gid: '', gslots: [] } };
+      }
+      write(db);
+    },
+    watchSignups(f) {
+      const say = () => f(Object.values(read().signups ?? {}).filter((x) => x.tutorUid === me()).sort((x, y) => y.at - x.at));
+      say();
+      window.addEventListener('storage', say);
+      window.addEventListener('yusr-signups', say);
+      return () => (window.removeEventListener('storage', say), window.removeEventListener('yusr-signups', say));
+    },
+    async markSignups(ids, m) {
+      const db = read();
+      for (const id of ids) if (db.signups?.[id]) Object.assign(db.signups[id], m);
+      write(db);
+      dispatchEvent(new Event('yusr-signups'));
+    },
+    async deleteSignup(id) {
+      const db = read();
+      if (db.signups) delete db.signups[id];
+      write(db);
+      dispatchEvent(new Event('yusr-signups'));
     },
     async getTutorCard(uid) {
       return read().cards[uid] ?? null;
