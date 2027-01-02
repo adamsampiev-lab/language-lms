@@ -830,7 +830,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
           : null;
   const autoKey = items.map(({ kind, i }) => `${i}:${auto(kind, i)}`).join();
   useEffect(() => {
-    if (staff) return;
+    // for everyone, the admin and the tutor too: they go through the lesson with their own progress
     let next = [...done];
     for (const { kind, i } of items) {
       const a = auto(kind, i);
@@ -841,7 +841,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
     }
     if (next.length !== done.length || next.some((x) => !done.includes(x))) setHw(where, next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoKey, staff, done.join()]); // done: another device's old tick can come back with the sync
+  }, [autoKey, done.join()]); // done: another device's old tick can come back with the sync
   const toggle = (i: number) => setHw(where, done.includes(i) ? done.filter((x) => x !== i) : [...done, i]);
   const toStep = (s: number) => s >= 0 && go(`/lesson/${unit}/${lessonN}?s=${s}`, true);
   const open = (kind: string | undefined, i: number) => {
@@ -935,7 +935,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
                     </span>
                   )}
                   {kind === 'write' && text(i).trim() && <span className="hw-written">✎ {text(i).trim()}</span>}
-                  {kind === 'write' && !staff && text(i).trim() && missing(i) && <span className="hw-miss">{missing(i)}</span>}
+                  {kind === 'write' && text(i).trim() && missing(i) && <span className="hw-miss">{missing(i)}</span>}
                   {a !== null && <span className="hw-go">{kind === 'write' ? t('hwWrite') : t('hwOpenIt')} →</span>}
                 </button>
               </div>
@@ -947,19 +947,17 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
           const to = ctx?.videoStep?.[v.id] ?? -1;
           return (
             <li key={v.id} className="hw-li">
-              <div className={`hw-item auto ${on && !staff ? 'on' : ''}`}>
+              <div className={`hw-item auto ${on ? 'on' : ''}`}>
                 <button className="hw-box" onClick={() => toStep(to)} aria-label={t('hwAutoTick')} title={t('hwAutoTick')}>
-                  {on && !staff ? <Icon name="check" /> : <Icon name="lock" />}
+                  {on ? <Icon name="check" /> : <Icon name="lock" />}
                 </button>
                 <button className="hw-text" onClick={() => toStep(to)}>
                   <span>{a('vWatch').replace('{t}', v.title)}</span>
-                  {!staff && (
-                    <span className="hw-meter">
-                      <span className={on ? 'ok' : ''}>
-                        {a('vWatchedPct')} {vw(v.id)}% / {WATCHED_OK}%
-                      </span>
+                  <span className="hw-meter">
+                    <span className={on ? 'ok' : ''}>
+                      {a('vWatchedPct')} {vw(v.id)}% / {WATCHED_OK}%
                     </span>
-                  )}
+                  </span>
                   <span className="hw-go">{t('hwOpenIt')} →</span>
                 </button>
               </div>
@@ -975,7 +973,7 @@ function Homework({ step, where, title, ctx }: { step: Extract<Step, { t: 'homew
           value={both === 'tutor' ? '' : text(writing)}
           onChange={(v) => both !== 'tutor' && setText(`${where}#${writing}`, v)}
           onClose={() => setWriting(null)}
-          check={staff && !both ? undefined : (v) => missing(writing, v)}
+          check={(v) => missing(writing, v)}
           share={both ? { key: `hw:text:${writing}`, owner: both === 'student' } : undefined}
         />
       )}
