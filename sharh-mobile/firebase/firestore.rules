@@ -176,7 +176,7 @@ service cloud.firestore {
       allow get, list: if true;
       allow create: if isTutor()
         && request.resource.data.keys().hasOnly(['lesson', 'name', 'type', 'size', 'parts', 'by', 'common', 'at'])
-        && (request.resource.data.get('common', false) == false || isAdmin())
+        && (request.resource.data.get('common', false) == false || isBoss())
         && request.resource.data.by == request.auth.uid
         && request.resource.data.lesson is string && request.resource.data.lesson.size() <= 80
         && request.resource.data.name is string && request.resource.data.name.size() <= 200
@@ -210,12 +210,12 @@ service cloud.firestore {
       allow create: if isTutor() && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['ownerUid', 'ownerName', 'title', 'sub', 'published', 'common', 'order', 'data', 'updatedAt'])
         && request.resource.data.data is string && request.resource.data.published is bool
-        && (request.resource.data.get('common', false) == false || isAdmin());
+        && (request.resource.data.get('common', false) == false || isBoss());
       allow update: if isTutor() && (resource.data.ownerUid == request.auth.uid || isAdmin())
         && request.resource.data.ownerUid == resource.data.ownerUid
         && request.resource.data.keys().hasOnly(['ownerUid', 'ownerName', 'title', 'sub', 'published', 'common', 'order', 'data', 'updatedAt'])
         && request.resource.data.data is string && request.resource.data.published is bool
-        && (request.resource.data.get('common', false) == false || isAdmin());
+        && (request.resource.data.get('common', false) == false || isBoss());
       allow delete: if isTutor() && (resource.data.ownerUid == request.auth.uid || isAdmin());
     }
 
@@ -301,7 +301,7 @@ service cloud.firestore {
     }
 
     // videos/{id}: a video a tutor added to a lesson; seen by the tutor, the tutor's students,
-    // the admin, and everyone when all == true (only the admin sets that)
+    // the admin, and everyone when all == true (only the admin and the co-admin set that)
     match /videos/{id} {
       function okVideo() {
         let d = request.resource.data;
@@ -313,7 +313,7 @@ service cloud.firestore {
           && d.url is string && d.url.size() <= 2000 && d.path is string && d.path.size() <= 300
           && d.thumb is string && d.thumb.size() <= 200000
           && d.questions is list && d.questions.size() <= 20
-          && d.all is bool && (d.all == false || isAdmin());
+          && d.all is bool && (d.all == false || isBoss());
       }
       // the first lesson's videos are open to everyone, the rest signed in;
       // a video block (unit "block") opens by its id only, it stands inside a lesson

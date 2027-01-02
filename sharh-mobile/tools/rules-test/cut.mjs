@@ -76,6 +76,17 @@ await ok('progress is back', getDoc(doc(T1, 'progress/S1')));
 say((await waiting(T1, 'T1')).size === 1, 'one is waited for');
 await ok('co-admin moves a student', updateDoc(doc(CO, 'users/S2'), { tutorUid: 'T2', groups: [], cutFrom: null }));
 await no('the former tutor no longer reads the student', getDoc(doc(T1, 'users/S2')));
+// one tutor (owner, 2027-01-02): what the co-admin adds is for every student, like the admin's; a plain tutor can't do that
+const VID = { tutorUid: 'CO', tutorName: 'C', unit: 'b1u01', lesson: 1, title: 'v', kind: 'link', url: 'https://youtu.be/aaaaaaaaaaa', path: '', thumb: '', questions: [], all: true, at: serverTimestamp() };
+await ok('co-admin adds a video for all', setDoc(doc(CO, 'videos/CV'), VID));
+await ok("another tutor's student reads it", getDoc(doc(S1, 'videos/CV')));
+await no('tutor adds a video for all', setDoc(doc(T1, 'videos/CV2'), { ...VID, tutorUid: 'T1' }));
+const LV = { ownerUid: 'CO', ownerName: 'C', title: 'L', sub: '+b1', published: true, common: true, order: 1, data: '[]', updatedAt: serverTimestamp() };
+await ok('co-admin adds common lessons', setDoc(doc(CO, 'clevels/CC'), LV));
+await ok("another tutor's student reads them", getDoc(doc(S1, 'clevels/CC')));
+await no('tutor adds common lessons', setDoc(doc(T1, 'clevels/CC2'), { ...LV, ownerUid: 'T1' }));
+await ok('co-admin adds a common file', setDoc(doc(CO, 'mfiles/CF'), { lesson: 'b1u01~1', name: 'x.pdf', type: 'application/pdf', size: 10, parts: 1, by: 'CO', common: true, at: serverTimestamp() }));
+
 console.log(`cut: ${n - bad}/${n}`);
 await env.cleanup();
 process.exit(bad ? 1 : 0);

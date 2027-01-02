@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { clearEnded, endLive, endOther, joinLive, leaveLive, resumeLive, useAccount, useLive, useLiveWho, type LiveDoc } from '../backend';
 import { openUrl } from '../classes';
 import { useA } from '../acc-strings';
-import { setLiveSound, useLiveSound } from '../livesync';
-import { unlockSound, useSoundBlocked } from '../audio';
+import { setLiveSound, tellSound, useLiveSound, useStudentMute } from '../livesync';
+import { unlockSound, useSoundReady } from '../audio';
 import { useGroupNames, useRunning } from '../running';
 import { setCall } from '../calls';
 import { CallSheet } from './CallSheet';
@@ -100,6 +100,7 @@ function Return({ code, doc, title }: { code: string; doc: LiveDoc; title: strin
 function Lead({ doc }: { doc: LiveDoc }) {
   const a = useA();
   const sound = useLiveSound();
+  const silent = useStudentMute();
   const who = useLiveWho();
   const members = useGroupNames(doc.groupId ?? '');
   const [menu, setMenu] = useState<'' | 'more' | 'send' | 'inbox' | 'who'>('');
@@ -120,7 +121,7 @@ function Lead({ doc }: { doc: LiveDoc }) {
   const on = all.filter((x) => x.on);
   const many = !!doc.groupId || all.length > 1;
   const name = (doc.title && doc.groupId ? `${a('group').toLowerCase()} «${doc.title}»` : doc.title) || (many ? '' : all[0]?.name) || '';
-  const state = many ? `${a('onLesson')} ${on.length} ${a('stepOf')} ${all.length}` : a(on.length ? 'onLesson' : all.length ? 'wentAway' : 'waitStudent');
+  const state = many ? `${a('onLesson')} ${on.length} ${a('stepOf')} ${all.length}` : a(on.length ? (silent ? 'stuMute' : 'onLesson') : all.length ? 'wentAway' : 'waitStudent');
   const pick = (f: () => void) => () => (f(), setMenu(''));
   return (
     <div className="live-banner host" ref={box}>
@@ -231,7 +232,8 @@ function Lead({ doc }: { doc: LiveDoc }) {
 
 function Follow({ doc }: { doc: LiveDoc }) {
   const a = useA();
-  const blocked = useSoundBlocked();
+  const blocked = !useSoundReady();
+  useEffect(() => tellSound(!blocked), [blocked, doc.code]);
   // the tutor changed the link during the lesson: the button says so until it is pressed
   const [known, setKnown] = useState(doc.meetingUrl);
   const fresh = !!known && doc.meetingUrl !== known;

@@ -282,6 +282,7 @@ function Match({ step, unit }: P<'match'>) {
   const left = useMemo(() => shuffled(step.pairs.map((_, i) => i), seed + 'L'), [seed]);
   const right = useMemo(() => shuffled(step.pairs.map((_, i) => i), seed + 'R'), [seed]);
   const [sel, setSel] = useSynced<number | null>('msel', null);
+  const [rsel, setRsel] = useSynced<number | null>('mrsel', null); // a pair may be started from the right side too
   const [done, setDone] = useSynced<number[]>('mdone', []);
   const [bad, setBad] = useState<number | null>(null);
   useSolvedWhen(done.length === step.pairs.length);
@@ -290,14 +291,24 @@ function Match({ step, unit }: P<'match'>) {
     setBad(i);
     setTimeout(() => setBad(null), 500);
   });
-  function pickRight(i: number) {
-    if (sel === null || done.includes(i)) return;
-    if (sel === i) {
+  function check(l: number, r: number) {
+    if (l === r) {
       navigator.vibrate?.(8);
-      setDone([...done, i]);
-      say(step.pairs[i].ar);
-    } else fireBad(i);
+      setDone([...done, r]);
+      say(step.pairs[r].ar);
+    } else fireBad(r);
     setSel(null);
+    setRsel(null);
+  }
+  function pickLeft(i: number) {
+    if (done.includes(i)) return;
+    if (rsel !== null) check(i, rsel);
+    else setSel(sel === i ? null : i);
+  }
+  function pickRight(i: number) {
+    if (done.includes(i)) return;
+    if (sel !== null) check(sel, i);
+    else setRsel(rsel === i ? null : i);
   }
   return (
     <div>
@@ -310,7 +321,7 @@ function Match({ step, unit }: P<'match'>) {
             <Fragment key={k}>
               <button
                 className={`m-item ${sel === li ? 'sel' : ''} ${done.includes(li) ? 'done c' + (done.indexOf(li) % 6) : ''}`}
-                onClick={() => !done.includes(li) && setSel(sel === li ? null : li)}
+                onClick={() => pickLeft(li)}
                 aria-pressed={sel === li}
               >
                 {done.includes(li) && <span className="m-num">{done.indexOf(li) + 1}</span>}
@@ -318,10 +329,12 @@ function Match({ step, unit }: P<'match'>) {
                 <Ar>{step.pairs[li].ar}</Ar>
               </button>
               <button
-                className={`m-item ${step.pairs[ri].img ? 'm-img' : ''} ${done.includes(ri) ? 'done c' + (done.indexOf(ri) % 6) : ''} ${bad === ri ? 'shake' : ''}`}
+                className={`m-item ${step.pairs[ri].img ? 'm-img' : ''} ${done.includes(ri) ? 'done c' + (done.indexOf(ri) % 6) : ''} ${rsel === ri ? 'sel' : ''} ${bad === ri ? 'shake' : ''}`}
                 onClick={() => pickRight(ri)}
+                aria-pressed={rsel === ri}
               >
                 {done.includes(ri) && <span className="m-num">{done.indexOf(ri) + 1}</span>}
+                {rsel === ri && <span className="m-num m-pick">✓</span>}
                 {step.pairs[ri].img ? (
                   <Pic unit={unit} img={step.pairs[ri].img} />
                 ) : step.pairs[ri].bt ? (

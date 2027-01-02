@@ -3,15 +3,50 @@ import sys; sys.path.insert(0, '.')
 from art import *
 
 M = {}
+
+
+def _big(x, y, w, h, tail, inner):
+    """A large speech bubble; tail = x of its tip."""
+    return pop(f'<path d="M{tail-16},{y+h-6} L{tail+4},{y+h+34} L{tail+22},{y+h-6} Z" fill="#FFFFFF" stroke="{GOLD}" stroke-width="5" stroke-linejoin="round"/>'
+               f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="30" fill="#FFFFFF" stroke="{GOLD}" stroke-width="5"/>'
+               f'<rect x="{tail-12}" y="{y+h-14}" width="30" height="12" fill="#FFFFFF"/>{inner}', 0.4)
+
+
+def ask_name(a, b):
+    """«What is your name?»: two strangers in the street, a big name badge with an empty line."""
+    card = (f'<rect x="196" y="28" width="196" height="112" rx="14" fill="#2F6F9A"/><rect x="206" y="62" width="176" height="68" rx="8" fill="#FFFFFF"/>'
+            '<circle cx="294" cy="28" r="9" fill="#FFFFFF" stroke="#2F6F9A" stroke-width="5"/>'
+            '<text x="294" y="112" text-anchor="middle" direction="rtl" font-family="Noto Naskh Arabic" font-weight="700" font-size="42" fill="#15120D">اِسْمي …</text>'
+            '<text x="428" y="118" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="92" fill="#2F6F9A">؟</text>')
+    g = CAST[b]["g"]
+    return svg(room('street') + glow(510, 320, 96, 170) + person(a, 130, 500, 0.9, 'talk', 1, turn=1) + person(b, 510, 500, 0.9, 'stand', -1, turn=-1) + gender(g, 590, 150) + _big(176, 14, 300, 142, 220, card))
+
+
+def ask_mood(a, b):
+    """«How are you?»: two friends at tea, a heart and a thumb up."""
+    heart = '<path transform="translate(250,86) scale(3.1)" d="M0,11 C-16,0 -10,-11 -4,-9 Q-1,-8 0,-4 Q1,-8 4,-9 C10,-11 16,0 0,11 Z" fill="#D2493F"/>'
+    thumb = ('<g transform="translate(300,46)"><rect x="0" y="34" width="20" height="46" rx="5" fill="#2F6F62"/>'
+             '<path d="M26,36 L44,4 Q58,2 54,20 L50,32 L74,32 Q84,34 82,44 L75,74 Q72,80 64,80 L26,80 Z" fill="#F0B84A" stroke="#C98A1E" stroke-width="3" stroke-linejoin="round"/></g>')
+    q = '<text x="432" y="118" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="92" fill="#D2493F">؟</text>'
+    def cup(x):
+        return (f'<ellipse cx="{x}" cy="420" rx="34" ry="7" fill="#F4EEE2"/><path d="M{x-17},372 Q{x-9},394 {x-15},416 L{x+15},416 Q{x+9},394 {x+17},372 Z" fill="#C8642A"/>'
+                f'<path d="M{x-17},372 L{x+17},372" stroke="#F4EEE2" stroke-width="5"/><path d="M{x-6},356 q-8,-12 0,-22 M{x+7},356 q-8,-12 0,-22" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".8"/>')
+    pot = ('<path d="M268,420 Q262,362 320,358 Q378,362 372,420 Z" fill="#2F6F62"/><path d="M370,378 Q402,372 404,346" fill="none" stroke="#2F6F62" stroke-width="13" stroke-linecap="round"/>'
+           '<path d="M270,378 Q236,378 246,410 Q252,418 268,412" fill="none" stroke="#2F6F62" stroke-width="10"/><rect x="288" y="348" width="64" height="12" rx="6" fill="#D4A437"/><circle cx="320" cy="342" r="8" fill="#D4A437"/>')
+    table = '<rect y="414" width="640" height="66" fill="#8A5A36"/><rect y="414" width="640" height="10" fill="#A9744A"/>'
+    g = CAST[b]["g"]
+    return svg(room('living') + glow(510, 290, 96, 170) + person(a, 130, 480, 0.9, 'talk', 1, turn=1) + person(b, 510, 480, 0.9, 'stand', -1, turn=-1) + gender(g, 590, 150)
+               + table + cup(196) + pot + cup(440) + _big(190, 14, 300, 142, 234, heart + thumb + q))
+
 # Lesson 1: greetings, names
 M['p24_0'] = svg(room('living') + person('khalid', 170, 490, 1.05, 'shake', 1) + person('khalil', 470, 490, 1.05, 'shake', -1) + bubble(60, 30, 'السَّلامُ عَلَيْكُمْ', 230, -1))
 M['p24_1'] = svg(room('office') + person('khawla', 170, 490, 1.05, 'shake', 1) + person('khadija', 470, 490, 1.05, 'shake', -1) + bubble(60, 30, 'السَّلامُ عَلَيْكُمْ', 230, -1))
-M['p25_0'] = M['p25_11'] = two('ahmad', 'friend', 'talk', 'living', 'mood')
-M['p25_3'] = M['p25_8'] = two('fatima', 'sister', 'talk', 'office', 'mood')
+M['p25_0'] = M['p25_11'] = ask_mood('ahmad', 'friend')
+M['p25_3'] = M['p25_8'] = ask_mood('fatima', 'sister')
 M['p25_4'] = M['p25_7'] = two('said', 'anwar', 'point', 'street')
 M['p25_1'] = M['p25_9'] = two('khadija', 'friend_f', 'point', 'office')
-M['p25_2'] = M['p25_10'] = two('khalil', 'student_m', 'talk', 'living', 'name')
-M['p25_5'] = M['p25_6'] = two('khawla', 'student_f', 'talk', 'living', 'name')
+M['p25_2'] = M['p25_10'] = ask_name('khalil', 'student_m')
+M['p25_5'] = M['p25_6'] = ask_name('khawla', 'student_f')
 # Lesson 2: countries, nationality
 M['p26_m0'] = svg(room('street') + person('khalil', 170, 490, 1.05, 'shake', 1) + person('ali', 470, 490, 1.05, 'shake', -1, badge='pk') + icon_bubble(60, 26, 'from'))
 M['p26_0'] = svg(room('office') + person('khadija', 170, 490, 1.05, 'shake', 1) + person('egypt_f', 470, 490, 1.05, 'shake', -1, badge='eg') + icon_bubble(60, 26, 'from'))
@@ -83,8 +118,8 @@ M['p37_17'] = one('engineer_f', 'self')
 M['p37_20'] = one('student_f', 'hold'); M['p37_21'] = one('student_m', 'hold')
 M['p37_22'] = this('khadija', 'friend_f', None, 'street'); M['p37_23'] = this('khalil', 'friend', None, 'street')
 M['p38_0'] = two('fatima', 'friend_f', 'shake', 'street')
-M['p38_1'] = two('ahmad', 'mahmud', 'talk', 'living', 'mood')
-M['p38_2'] = svg(room('office') + person('muhammad', 170, 490, 1.05, 'shake', 1) + person('ali', 470, 490, 1.05, 'shake', -1) + icon_bubble(60, 26, 'name'))
+M['p38_1'] = ask_mood('ahmad', 'mahmud')
+M['p38_2'] = ask_name('muhammad', 'ali')
 M['p38_3'] = two('khadija', 'syria_f', 'talk', 'office', 'from', badge='sy')
 M['p38_4'] = this('khawla', 'pak_f', None, 'office', badge='pk')
 M['p38_5'] = two('khalil', 'said', 'talk', 'street', 'from')

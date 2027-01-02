@@ -11,7 +11,7 @@ import { useVideo } from '../video';
 import { useA } from '../acc-strings';
 import { Files, filesTitle } from '../components/Files';
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { backend, useAccount, type Profile } from '../backend';
+import { backend, isBoss, useAccount, type Profile } from '../backend';
 import { loadIndex, loadStatic, refreshCustom, useLoad } from '../content';
 import { ADD_FROM, baseOf, lessonNo, newKey, shownLessons, unitId, type CLesson, type CLevel, type CUnit } from '../custom';
 import { useI18n } from '../i18n';
@@ -56,6 +56,8 @@ const S = {
   saved: { ru: 'Сохранено', ar: 'تمّ الحفظ' },
   saveErr: { ru: 'Не сохранилось. Проверьте интернет.', ar: 'لم يُحفظ. تحقّق من الاتصال.' },
   del: { ru: 'Удалить', ar: 'حذف' },
+  delLesson: { ru: 'Удалить урок', ar: 'احذف الدرس' },
+  delLessonSure: { ru: 'Точно удалить урок?', ar: 'هل تؤكّد حذف الدرس؟' },
   sure: { ru: 'Точно удалить?', ar: 'هل تؤكّد الحذف؟' },
   up: { ru: 'Выше', ar: 'إلى أعلى' },
   down: { ru: 'Ниже', ar: 'إلى أسفل' },
@@ -160,7 +162,7 @@ async function saveNow(id: string) {
   if (!lv) return;
   setSt({ status: 'saving' });
   try {
-    if (me?.role === 'admin' && lv.ownerUid === me.uid) lv.common = true; // the admin's levels are for everyone
+    if (isBoss(me) && lv.ownerUid === me?.uid) lv.common = true; // one tutor: every student sees what is added
     await (await backend()).saveLevel(lv);
     refreshCustom();
     setSt({ status: timers.size ? 'saving' : 'saved' });
@@ -300,7 +302,7 @@ function LevelList({ user, levels }: { user: Profile; levels: CLevel[] }) {
   const create = async () => {
     setBusy(true);
     try {
-      const lv: CLevel = { id: '', ownerUid: user.uid, ownerName: user.name, title: a('cabMine'), sub: '', published: false, common: admin, order: Date.now(), units: [] };
+      const lv: CLevel = { id: '', ownerUid: user.uid, ownerName: user.name, title: a('cabMine'), sub: '', published: false, common: isBoss(user), order: Date.now(), units: [] };
       const id = await (await backend()).saveLevel(lv);
       setSt({ levels: [...(st.levels ?? []), { ...lv, id }] });
       refreshCustom();
@@ -369,7 +371,7 @@ function AddLevel({ user, book, lv }: { user: Profile; book: number; lv?: CLevel
     try {
       let id = lv?.id ?? '';
       if (!id) {
-        const nl: CLevel = { id: '', ownerUid: user.uid, ownerName: user.name, title: `${t('book')} ${book}`, sub: `+b${book}`, published: true, common: false, order: Date.now(), units: [] };
+        const nl: CLevel = { id: '', ownerUid: user.uid, ownerName: user.name, title: `${t('book')} ${book}`, sub: `+b${book}`, published: true, common: isBoss(user), order: Date.now(), units: [] };
         id = await (await backend()).saveLevel(nl);
         setSt({ levels: [...(st.levels ?? []), { ...nl, id }] });
       }
@@ -623,6 +625,12 @@ function LessonEditor({ lv, u, l, ro }: { lv: CLevel; u: CUnit; l: CLesson; ro: 
   const [picking, setPicking] = useState(false);
   const uk = lv.units.indexOf(u);
   const lk = u.lessons.indexOf(l);
+  const [sure, setSure] = useState(false);
+  const remove = () => {
+    const key = l.key;
+    go(baseOf(lv) ? `/studio/add/b${baseOf(lv)}` : `/studio/${lv.id}`);
+    edit(lv.id, (x) => void (x.units[uk].lessons = x.units[uk].lessons.filter((y) => y.key !== key)));
+  };
   const e = (f: (x: CLesson) => void) => !ro && edit(lv.id, (x) => f(x.units[uk].lessons[lk]));
   const preview = async () => {
     await flush();
@@ -649,6 +657,7 @@ function LessonEditor({ lv, u, l, ro }: { lv: CLevel; u: CUnit; l: CLesson; ro: 
         <h1 className="display page-title">{l.title || `${s('lesson')} ${lk + 1}`}</h1>
         <SaveState />
       </div>
+      <div className="panel stack lesson-group">
       <Panel className="stack">
         <Fld label={s('titleTr')} value={l.title} ro={ro} onChange={(v) => e((x) => void (x.title = v))} />
         <Fld label={s('titleAr')} value={l.ar} ar ro={ro} onChange={(v) => e((x) => void (x.ar = v))} />
@@ -695,10 +704,24 @@ function LessonEditor({ lv, u, l, ro }: { lv: CLevel; u: CUnit; l: CLesson; ro: 
             + {s('addBlock')}
           </button>
         ))}
+      </div>
       <LessonFilesPanel unit={unitId(lv, u)} n={l.n ?? shownLessons(u).findIndex((x) => x.key === l.key) + 1} />
       <button className="btn ghost block" onClick={preview} disabled={l.steps.length === 0}>
         <Icon name="eye" /> {s('preview')}
       </button>
+      {!ro && (
+        <div className="studio-danger">
+          {sure ? (
+            <button className="btn danger" onBlur={() => setSure(false)} autoFocus onClick={remove}>
+              {s('delLessonSure')}
+            </button>
+          ) : (
+            <button className="btn ghost danger" onClick={() => setSure(true)}>
+              <Icon name="trash" /> {s('delLesson')}
+            </button>
+          )}
+        </div>
+      )}
     </Shell>
   );
 }
@@ -1110,7 +1133,7 @@ export function ImagePick({ img, onChange, small, label, unit = '' }: { img?: st
 export function LessonFilesPanel({ unit, n }: { unit: string; n: number }) {
   const { lang } = useI18n();
   return (
-    <>
+    <div className="lesson-extra">
     <LessonVideos unit={unit} lesson={n} />
     <Panel className="stack">
       <Eyebrow>{filesTitle(lang)}</Eyebrow>
@@ -1120,7 +1143,7 @@ export function LessonFilesPanel({ unit, n }: { unit: string; n: number }) {
         <p className="muted small">{lang === 'ru' ? 'Сначала добавьте в урок хотя бы один блок.' : 'أضف إلى الدرس قسمًا واحدًا على الأقلّ أوّلًا.'}</p>
       )}
     </Panel>
-    </>
+    </div>
   );
 }
 

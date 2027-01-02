@@ -3,7 +3,7 @@
 // file, or an own picture); questions; who sees it. There is no page of videos: they are added and
 // edited only inside a lesson (owner 2026-12-25).
 import { useEffect, useRef, useState } from 'react';
-import { backend, useAccount, type LessonVideo, type Profile } from '../backend';
+import { backend, isBoss, useAccount, type LessonVideo, type Profile } from '../backend';
 import { useA } from '../acc-strings';
 import { Icon } from '../components/ui';
 import { Eyebrow, Panel } from '../components/shell';
@@ -58,7 +58,7 @@ function VideoCard({ v, onClick }: { v: LessonVideo; onClick: () => void }) {
       <span className="vid-t">
         <b>{v.title}</b>
         <span className="muted small">
-          {v.kind === 'file' ? a('vFile') : PROVIDER_NAME[p.provider]} · {a('vQn').replace('{n}', String(v.questions.length))} · {v.all ? a('vWhoAll') : a('vWhoMine')}
+          {v.kind === 'file' ? a('vFile') : PROVIDER_NAME[p.provider]} · {a('vQn').replace('{n}', String(v.questions.length))}
         </span>
       </span>
       <Icon name="pen" />
@@ -67,7 +67,7 @@ function VideoCard({ v, onClick }: { v: LessonVideo; onClick: () => void }) {
 }
 
 /** at = the lesson the video is attached to; without it the video is a block inside a lesson, kept as
- *  unit 'block' (the block holds its id), and the admin's are for everyone. */
+ *  unit 'block' (the block holds its id). */
 export function VideoEditor({ user, v, at, onDone, onSaved }: { user: Profile; v: LessonVideo | null; at?: { unit: string; lesson: number }; onDone: () => void; onSaved?: (id: string) => void }) {
   const { unit, lesson } = at ?? { unit: BLOCK, lesson: 0 };
   const a = useA();
@@ -79,7 +79,6 @@ export function VideoEditor({ user, v, at, onDone, onSaved }: { user: Profile; v
   const [thumb, setThumb] = useState(v?.thumb ?? '');
   const [ownThumb, setOwnThumb] = useState(!!v?.thumb?.startsWith('data:'));
   const [qs, setQs] = useState<string[]>(v?.questions.length ? v.questions : ['']);
-  const [all, setAll] = useState(v?.all ?? (!at && user.role === 'admin'));
   const [busy, setBusy] = useState(false);
   const [pct, setPct] = useState(-1);
   const [err, setErr] = useState('');
@@ -149,7 +148,7 @@ export function VideoEditor({ user, v, at, onDone, onSaved }: { user: Profile; v
         path: src.path,
         thumb: thumb.length < 180000 ? thumb : '',
         questions: questions.map((q) => q.slice(0, 500)),
-        all: user.role === 'admin' ? all : false,
+        all: isBoss(user), // one tutor: every student sees what is added
       });
       refreshVideos(unit, lesson);
       forgetVideo(id);
@@ -256,20 +255,6 @@ export function VideoEditor({ user, v, at, onDone, onSaved }: { user: Profile; v
           </button>
         )}
       </div>
-
-      {user.role === 'admin' && (
-        <div className="fld">
-          <span>{a('vWho')}</span>
-          <div className="pills">
-            <button type="button" className={!all ? 'on' : ''} onClick={() => setAll(false)}>
-              {a('vWhoMine')}
-            </button>
-            <button type="button" className={all ? 'on' : ''} onClick={() => setAll(true)}>
-              {a('vWhoAll')}
-            </button>
-          </div>
-        </div>
-      )}
 
       {pct >= 0 && (
         <div className="vid-up">

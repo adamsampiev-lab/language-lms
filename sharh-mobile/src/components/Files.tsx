@@ -1,7 +1,7 @@
 // Extra materials of a lesson: PDF and Word files that tutors upload (from the lesson itself or the
 // tutor area). Students open them; the page is in the lesson only when it has files, or for staff.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { backend, useAccount, type LessonFile } from '../backend';
+import { backend, isBoss, useAccount, type LessonFile } from '../backend';
 import { useI18n } from '../i18n';
 import type { Lang } from '../types';
 import { Icon } from './ui';
@@ -111,7 +111,7 @@ export function Files({ unit, lesson, manage }: { unit: string; lesson: number; 
       try {
         setBusy(`${t('loading')} ${file.name}…`);
         const data = await b64(file);
-        await (await backend()).uploadFile(k, file.name, file.type, data, (d, a) => setBusy(`${t('loading')} ${file.name}… ${Math.round((d / a) * 100)}%`), user?.role === 'admin');
+        await (await backend()).uploadFile(k, file.name, file.type, data, (d, a) => setBusy(`${t('loading')} ${file.name}… ${Math.round((d / a) * 100)}%`), isBoss(user));
       } catch {
         setErr(t('err'));
       }

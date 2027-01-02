@@ -4,7 +4,7 @@
 // Sound: by default only the student's device plays; the tutor's is muted (lines still light up
 // in time) unless the tutor turns on «Звук и у меня».
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { hasShared, liveNow, onAct, scope, sendAct, sharedState, sharesView, subscribeLive, useLive } from './backend';
+import { hasShared, liveNow, onAct, scope, sendAct, sharedState, sharesView, setStray, subscribeLive, useLive } from './backend';
 import { play, setMuted } from './audio';
 
 const SOUND = 'sharh.liveSound';
@@ -76,6 +76,24 @@ export function say(text: string) {
   sendAct('*say', text);
 }
 onAct('*say', (t) => typeof t === 'string' && play(t), false);
+// A play button whose twin is not on the student's screen (another tab of the lesson, a closed card): the word still sounds.
+setStray((k, v) => {
+  const at = k.indexOf('|play:');
+  if (at >= 0 && v === 1) play(k.slice(at + 6));
+});
+
+// The student's phone may not play sound before the first tap there: the tutor sees it in the strip.
+let mute = false;
+const muteSubs = new Set<() => void>();
+export function tellSound(on: boolean) {
+  sendAct('*snd', on, true);
+}
+onAct('*snd', (on) => ((mute = on === false), muteSubs.forEach((f) => f())), false);
+export const useStudentMute = () =>
+  useSyncExternalStore(
+    (l) => (muteSubs.add(l), () => muteSubs.delete(l)),
+    () => mute,
+  );
 
 /** A window that opens and closes on both screens of a one-to-one lesson. In a group the tutor opens it
  *  for everyone, and each student writes and closes their own. The third value: whose side this is when

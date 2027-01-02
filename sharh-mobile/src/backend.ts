@@ -521,13 +521,19 @@ function goTo(r: string) {
   applied = r;
   location.hash = r;
 }
+let stray: (k: string, v: unknown) => void = () => {};
+/** What to do with an action nobody on this page listens to. */
+export const setStray = (f: typeof stray) => void (stray = f);
 function dispatch(k: string, v: unknown, later: boolean) {
   const l = actSubs.get(k);
   if (later && k.includes('|')) recent.set(k, { v, at: Date.now(), run: true });
   else if (l?.size) {
     recent.delete(k);
     l.forEach((f) => f(v));
-  } else recent.set(k, { v, at: Date.now() });
+  } else {
+    recent.set(k, { v, at: Date.now() });
+    stray(k, v);
+  }
 }
 function take(d: LiveDoc, a: LiveActs | undefined) {
   if (!a || a.d === DEV) return;

@@ -48,6 +48,8 @@ const T = {
   emptyLesson: { ru: 'В уроке пока нет блоков. Добавьте первый.', ar: 'لا أقسام في الدرس بعد. أضف الأوّل.' },
   delUnit: { ru: 'Удалить юнит', ar: 'احذف الوحدة' },
   delUnitSure: { ru: 'Точно удалить юнит со всеми уроками?', ar: 'هل تؤكّد حذف الوحدة وكلّ دروسها؟' },
+  delLesson: { ru: 'Удалить урок', ar: 'احذف الدرس' },
+  delLessonSure: { ru: 'Точно удалить урок?', ar: 'هل تؤكّد حذف الدرس؟' },
   sure: { ru: 'Точно удалить?', ar: 'هل تؤكّد الحذف؟' },
   numsHint: { ru: 'номера через запятую, с 0', ar: 'أرقام بينها فواصل، من 0' },
   answerHint: { ru: 'номер правильного варианта, с 0', ar: 'رقم الإجابة الصحيحة، من 0' },
@@ -389,15 +391,10 @@ function LFields({ label, value, onSet }: { label: string; value: L; onSet: (v: 
       <span>{label}</span>
       <div className="core-l-row">
         {(['ar', 'ru'] as const).map((x) => (
-          <input
-            key={x}
-            dir={x === 'ar' ? 'rtl' : 'auto'}
-            lang={x}
-            className={x === 'ar' ? 'ar-input' : ''}
-            placeholder={LBL[x === 'ar' ? 'ar' : x][lang === 'ru' ? 0 : 1]}
-            value={value[x] ?? ''}
-            onChange={(e) => onSet({ ...value, [x]: e.target.value })}
-          />
+          <label key={x} className="core-l-one">
+            <small>{x === 'ar' ? (lang === 'ru' ? 'По-арабски' : 'بالعربية') : lang === 'ru' ? 'По-русски' : 'بالروسية'}</small>
+            <input lang={x} dir={x === 'ar' ? 'rtl' : 'auto'} className={x === 'ar' ? 'ar-input' : ''} value={value[x] ?? ''} onChange={(e) => onSet({ ...value, [x]: e.target.value })} />
+          </label>
         ))}
       </div>
     </div>
@@ -429,6 +426,10 @@ function CoreLesson({ bn, unit, n }: { bn: number; unit: string; n: number }) {
   const l = id === unit ? lessons?.find((x) => x.n === n) : undefined;
   const o = orig?.find((x) => x.n === n);
   const e = (f: (x: Lesson) => void) => editLesson(n, f);
+  const remove = () => {
+    go(`/studio/core/b${bn}/${unit}`);
+    editLessons((ls) => void ls.splice(ls.findIndex((x) => x.n === n), 1));
+  };
   const add = (b: BlockType) => {
     e((x) => {
       const hw = x.steps.findIndex((s) => s.t === 'homework');
@@ -456,6 +457,7 @@ function CoreLesson({ bn, unit, n }: { bn: number; unit: string; n: number }) {
         <div className="loading" />
       ) : (
         <>
+          <div className="panel stack lesson-group">
           <Panel className="stack">
             <LFields label={t('lessonTitle')} value={l.title} onSet={(v) => e((x) => void (x.title = v))} />
             <label className="fld">
@@ -502,10 +504,24 @@ function CoreLesson({ bn, unit, n }: { bn: number; unit: string; n: number }) {
               + {t('addBlock')}
             </button>
           )}
+          </div>
           <LessonFilesPanel unit={unit} n={n} />
           <button className="btn ghost block" disabled={!l.steps.length} onClick={async () => (await flush(), go(`/lesson/${unit}/${n}`))}>
             <Icon name="eye" /> {t('preview')}
           </button>
+          {!o && (
+            <div className="studio-danger">
+              {sure ? (
+                <button className="btn danger" onBlur={() => setSure(false)} autoFocus onClick={remove}>
+                  {t('delLessonSure')}
+                </button>
+              ) : (
+                <button className="btn ghost danger" onClick={() => setSure(true)}>
+                  <Icon name="trash" /> {t('delLesson')}
+                </button>
+              )}
+            </div>
+          )}
           {o && JSON.stringify(o) !== JSON.stringify(l) && (
             <div className="studio-danger">
               {sure ? (

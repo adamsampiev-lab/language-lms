@@ -48,12 +48,26 @@ let held = false; // paused by the user, goes on from the same place
 let release: ((cut: boolean) => void) | null = null; // ends the wait of the recording that plays now
 let muted = false;
 let blocked: (() => void) | null = null; // the phone refused to play; call = play it now
+let blockedAt = 0;
+let primed = false; // a sound has played on this page, so the next ones may play without a tap
 const bsubs = new Set<() => void>();
 const setBlocked = (f: typeof blocked) => {
   if (blocked === f) return;
   blocked = f;
+  if (f) blockedAt = Date.now();
   bsubs.forEach((l) => l());
 };
+const setPrimed = () => {
+  if (primed) return;
+  primed = true;
+  bsubs.forEach((l) => l());
+};
+/** False until this page may play sound by itself (a phone allows it after the first tap). */
+export const useSoundReady = () =>
+  useSyncExternalStore(
+    (l) => (bsubs.add(l), () => bsubs.delete(l)),
+    () => primed && !blocked,
+  );
 /** True when the phone refused sound because nothing was tapped yet. */
 export const useSoundBlocked = () =>
   useSyncExternalStore(
@@ -69,8 +83,14 @@ export function unlockSound(again = false) {
   if (again && retry) return retry();
   if (current && (!current.paused || held)) return;
   el.src = SILENCE;
-  el.play().catch(() => {});
+  el.muted = false;
+  el.play().then(setPrimed, () => {});
 }
+/** Any tap on the page allows sound: the student need not find a button. What was refused a moment ago plays. */
+const onTap = () => {
+  if (!primed || blocked) unlockSound(Date.now() - blockedAt < 8000);
+};
+['touchend', 'click', 'keydown'].forEach((e) => window.addEventListener(e, onTap, { capture: true, passive: true }));
 /** Silences this device (the tutor's, in a live lesson): playback still runs, so timing and
  *  highlighted lines stay in step with the student's screen. */
 export function setMuted(m: boolean) {
@@ -98,7 +118,7 @@ async function start(ar: string, rate: number, who?: string): Promise<{ src: Aud
       el.onerror = () => res(false);
       const go = () =>
         el.play().then(
-          () => setBlocked(null),
+          () => (setBlocked(null), setPrimed()),
           (e: Error) => {
             // refused until a tap: it waits, and goes on after «Turn the sound on»
             if (e?.name === 'NotAllowedError') setBlocked(go);
