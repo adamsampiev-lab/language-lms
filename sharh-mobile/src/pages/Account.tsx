@@ -9,6 +9,7 @@ import { fmtTime, useA } from '../acc-strings';
 import { DAY, dayKey, upcoming, useClasses } from '../classes';
 import { useFacts } from '../profile-facts';
 import { useI18n } from '../i18n';
+import { setCall } from '../calls';
 import { go } from '../router';
 import { useProgress } from '../store';
 import { Icon } from '../components/ui';
@@ -343,9 +344,10 @@ function NewTutor({ p }: { p: Profile }) {
   return (
     <div className="stack tutor-steps">
       <h3 className="display">{a('youAreTutor')}</h3>
-      <button className="btn block" onClick={() => go('/live')}>
+      <button className="btn block" onClick={() => (setCall({ step: 'plat' }), go('/live'))}>
         {a('saveMyRoom')}
       </button>
+      <small className="muted">{a('saveMyRoomHint')}</small>
       <button className="btn ghost block" onClick={() => go('/students')}>
         {a('inviteStudents')}
       </button>
