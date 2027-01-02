@@ -6,37 +6,35 @@ M = {}
 
 
 def _big(x, y, w, h, tail, inner):
-    """A large speech bubble; tail = x of its tip."""
-    return pop(f'<path d="M{tail-16},{y+h-6} L{tail+4},{y+h+34} L{tail+22},{y+h-6} Z" fill="#FFFFFF" stroke="{GOLD}" stroke-width="5" stroke-linejoin="round"/>'
-               f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="30" fill="#FFFFFF" stroke="{GOLD}" stroke-width="5"/>'
-               f'<rect x="{tail-12}" y="{y+h-14}" width="30" height="12" fill="#FFFFFF"/>{inner}', 0.4)
+    """A large speech bubble; tail = x of its tip. Without an entrance animation: the pictures of «Пары» are told
+    apart by it, so it must be there at once (the browser holds the animation of a picture that is off the screen)."""
+    return (f'<path d="M{tail-16},{y+h-6} L{tail+4},{y+h+34} L{tail+22},{y+h-6} Z" fill="#FFFFFF" stroke="{GOLD}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="30" fill="#FFFFFF" stroke="{GOLD}" stroke-width="5"/>'
+            f'<rect x="{tail-12}" y="{y+h-14}" width="30" height="12" fill="#FFFFFF"/>{inner}')
+
+
+# Question and answer (owner 2027-01-02, variant 3 of «Картинки к «Парам»»): who asks has a big «؟», who answers a wide bubble
+def _word(x, y, t, size, fill='#15120D'):
+    return f'<text x="{x}" y="{y}" text-anchor="middle" direction="rtl" font-family="Noto Naskh Arabic" font-weight="700" font-size="{size}" fill="{fill}">{t}</text>'
+
+
+def _qa(a, b, place, color, answer):
+    return svg(room(place) + person(a, 125, 520, 0.92, 'talk', 1, turn=1) + person(b, 490, 520, 0.92, 'self', -1, turn=-1)
+               + _big(26, 14, 120, 104, 90, _word(86, 100, '؟', 92, color)) + _big(200, 14, 414, 122, 480, answer))
 
 
 def ask_name(a, b):
-    """«What is your name?»: two strangers in the street, a big name badge with an empty line."""
-    card = (f'<rect x="196" y="28" width="196" height="112" rx="14" fill="#2F6F9A"/><rect x="206" y="62" width="176" height="68" rx="8" fill="#FFFFFF"/>'
-            '<circle cx="294" cy="28" r="9" fill="#FFFFFF" stroke="#2F6F9A" stroke-width="5"/>'
-            '<text x="294" y="112" text-anchor="middle" direction="rtl" font-family="Noto Naskh Arabic" font-weight="700" font-size="42" fill="#15120D">اِسْمي …</text>'
-            '<text x="428" y="118" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="92" fill="#2F6F9A">؟</text>')
-    g = CAST[b]["g"]
-    return svg(room('street') + glow(510, 320, 96, 170) + person(a, 130, 500, 0.9, 'talk', 1, turn=1) + person(b, 510, 500, 0.9, 'stand', -1, turn=-1) + gender(g, 590, 150) + _big(176, 14, 300, 142, 220, card))
+    """«What is your name?»: the answer is a name on a blue strip."""
+    name = 'أَحْمَد' if CAST[b]['g'] == 'm' else 'مَرْيَم'
+    return _qa(a, b, 'street', '#2F6F9A', '<rect x="216" y="30" width="382" height="92" rx="14" fill="#DCEBF5"/>' + _word(407, 98, 'اِسْمي ' + name, 58))
 
 
 def ask_mood(a, b):
-    """«How are you?»: two friends at tea, a heart and a thumb up."""
-    heart = '<path transform="translate(250,86) scale(3.1)" d="M0,11 C-16,0 -10,-11 -4,-9 Q-1,-8 0,-4 Q1,-8 4,-9 C10,-11 16,0 0,11 Z" fill="#D2493F"/>'
-    thumb = ('<g transform="translate(300,46)"><rect x="0" y="34" width="20" height="46" rx="5" fill="#2F6F62"/>'
-             '<path d="M26,36 L44,4 Q58,2 54,20 L50,32 L74,32 Q84,34 82,44 L75,74 Q72,80 64,80 L26,80 Z" fill="#F0B84A" stroke="#C98A1E" stroke-width="3" stroke-linejoin="round"/></g>')
-    q = '<text x="432" y="118" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="92" fill="#D2493F">؟</text>'
-    def cup(x):
-        return (f'<ellipse cx="{x}" cy="420" rx="34" ry="7" fill="#F4EEE2"/><path d="M{x-17},372 Q{x-9},394 {x-15},416 L{x+15},416 Q{x+9},394 {x+17},372 Z" fill="#C8642A"/>'
-                f'<path d="M{x-17},372 L{x+17},372" stroke="#F4EEE2" stroke-width="5"/><path d="M{x-6},356 q-8,-12 0,-22 M{x+7},356 q-8,-12 0,-22" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".8"/>')
-    pot = ('<path d="M268,420 Q262,362 320,358 Q378,362 372,420 Z" fill="#2F6F62"/><path d="M370,378 Q402,372 404,346" fill="none" stroke="#2F6F62" stroke-width="13" stroke-linecap="round"/>'
-           '<path d="M270,378 Q236,378 246,410 Q252,418 268,412" fill="none" stroke="#2F6F62" stroke-width="10"/><rect x="288" y="348" width="64" height="12" rx="6" fill="#D4A437"/><circle cx="320" cy="342" r="8" fill="#D4A437"/>')
-    table = '<rect y="414" width="640" height="66" fill="#8A5A36"/><rect y="414" width="640" height="10" fill="#A9744A"/>'
-    g = CAST[b]["g"]
-    return svg(room('living') + glow(510, 290, 96, 170) + person(a, 130, 480, 0.9, 'talk', 1, turn=1) + person(b, 510, 480, 0.9, 'stand', -1, turn=-1) + gender(g, 590, 150)
-               + table + cup(196) + pot + cup(440) + _big(190, 14, 300, 142, 234, heart + thumb + q))
+    """«How are you?»: the answer is «fine» and a thumb up."""
+    thumb = ('<g transform="translate(250,32) scale(1.05)"><rect x="0" y="34" width="20" height="46" rx="5" fill="#2F6F62"/>'
+             '<path d="M26,36 L44,4 Q58,2 54,20 L50,32 L74,32 Q84,34 82,44 L75,74 Q72,80 64,80 L26,80 Z" fill="#F0B84A" stroke="#00000030" stroke-width="3" stroke-linejoin="round"/></g>')
+    return _qa(a, b, 'living', '#D2493F', _word(470, 98, 'بِخَيْر', 62) + thumb)
+
 
 # Lesson 1: greetings, names
 M['p24_0'] = svg(room('living') + person('khalid', 170, 490, 1.05, 'shake', 1) + person('khalil', 470, 490, 1.05, 'shake', -1) + bubble(60, 30, 'السَّلامُ عَلَيْكُمْ', 230, -1))
