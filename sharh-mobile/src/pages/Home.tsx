@@ -1,5 +1,5 @@
-// Home in the approved look (owner 2027-01-01): the unit as one big written word with «Продолжить», the
-// contents of the level as a list, the mode switch and the three sections.
+// Home «Библиотека» (the client's choice 2027-01-02): the chosen unit as a book with a gold-tooled cover and
+// «Продолжить», the level as a shelf of books, then the mode switch.
 import { useState } from 'react';
 import { lessonNo } from '../custom';
 import { counted, loadIndex, useLoad } from '../content';
@@ -7,22 +7,11 @@ import { useI18n } from '../i18n';
 import { useProgress } from '../store';
 import { useAccount } from '../backend';
 import { go } from '../router';
-import { Icon } from '../components/ui';
+import { Mixed } from '../components/ui';
+import { Cover, Spine } from '../components/Book';
 import { Footer, ModeSwitch, PillToggle, Shell } from '../components/shell';
 import { KIND } from '../strings';
 import { ModeMiddle } from '../components/ModeHome';
-
-/** The title word by word, one under another; a short word («في», «عَنِ») stays with the next one. */
-function lines(title: string) {
-  const bare = (w: string) => w.replace(/[\u064b-\u0652\u0670]/g, '').length;
-  const out: string[] = [];
-  for (const w of title.split(/\s+/)) {
-    const before = out[out.length - 1];
-    if (before && bare(before) <= 3) out[out.length - 1] = `${before} ${w}`;
-    else out.push(w);
-  }
-  return { out, long: Math.max(...out.map(bare)) };
-}
 
 export function Home() {
   const { t, tx, lang } = useI18n();
@@ -59,7 +48,9 @@ export function Home() {
   const begun = ls.some((l) => isDone(unit.id, l.n)) || (last?.unit === unit.id && !!resume);
   const book = shown ?? unit.book;
   const units = idx.units.filter((u) => u.book === book);
-  const word = lines(unit.title.ar || tx(unit.title));
+  const all16 = units.filter((u) => u.ready);
+  const passed = (u: (typeof units)[number]) => counted(u.lessons).length > 0 && counted(u.lessons).every((l) => isDone(u.id, l.n));
+  const lessonTo = (n: number) => go(`/lesson/${unit.id}/${n}${lesson?.n === n ? resume : ''}`);
   const pick = (id: string) => {
     setPicked(id);
     scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -68,22 +59,15 @@ export function Home() {
   return (
     <Shell>
       <div className={`home ${staff ? 'staff' : ''}`}>
-        <section className="unit-hero">
-          <div className="uh-sheet">
-            <span key={unit.id} className={`pen n${Math.min(word.out.length, 4)} ${word.long > 6 ? 'lg' : ''}`} lang="ar" dir="rtl">
-              {word.out.map((w, i) => (
-                <i key={i}>{w}</i>
-              ))}
-            </span>
-            <svg className="seal" viewBox="0 0 60 60" aria-hidden="true">
-              <path d="M30 1L38.5 9.5L50.5 9.5L50.5 21.5L59 30L50.5 38.5V50.5H38.5L30 59L21.5 50.5H9.5V38.5L1 30L9.5 21.5V9.5H21.5Z" />
-              <text x="30" y="38" textAnchor="middle">{num(unit.n)}</text>
-            </svg>
-          </div>
-          <div className="uh-cap">
-            <h1>{lang === 'ar' ? `${t('unit')} ${num(unit.n)}` : tx(unit.title)}</h1>
-            <p>
-              {!ready || !lesson ? t('soon') : ls.length > 0 && ls.every((l) => isDone(unit.id, l.n)) ? t('doneShort') : `${t('lesson')} ${num(lessonNo(lesson.n, unit.lessons))}. ${tx(lesson.title) || KIND[lesson.kind][lang]}`}
+        <section className="desk">
+          <Cover key={unit.id} n={unit.n} title={unit.title.ar || tx(unit.title)} />
+          <div className="inf">
+            <p className="vol">
+              {t('unit')} {num(unit.n)} {t('of')} {num(idx.units.filter((u) => u.book === unit.book).length)}
+            </p>
+            <h1>{lang === 'ar' ? unit.title.ar : tx(unit.title)}</h1>
+            <p className="sub">
+              {!ready || !lesson ? t('soon') : ls.length > 0 && passed(unit) ? t('doneShort') : <>{t('lesson')} {num(lessonNo(lesson.n, unit.lessons))}. <Mixed text={tx(lesson.title) || KIND[lesson.kind][lang]} /></>}
             </p>
             {ready && ls.length > 0 && (
               <div className="nine" role="img" aria-label={`${ls.filter((l) => isDone(unit.id, l.n)).length}/${ls.length}`}>
@@ -92,9 +76,9 @@ export function Home() {
                 ))}
               </div>
             )}
-            <div className="uh-act">
+            <div className="inf-act">
               {ready && lesson && (
-                <button className="btn" onClick={() => go(`/lesson/${unit.id}/${lesson.n}${resume}`)}>
+                <button className="btn" onClick={() => lessonTo(lesson.n)}>
                   {t(begun ? 'continue' : 'start')}
                 </button>
               )}
@@ -103,51 +87,43 @@ export function Home() {
               </button>
             </div>
           </div>
-        </section>
-
-        <section className="toc">
-          <div className="toc-h">
-            <h2>{t('contents')}</h2>
-            <button onClick={() => go(`/book/${book}`)}>
-              {t('book')} {num(book)} <Icon name="arrow" />
-            </button>
-          </div>
-          {idx.books.length > 1 && <PillToggle options={idx.books.map((b) => [b.n, num(b.n)])} value={book} onChange={setShown} />}
-          {units.length === 0 && <p className="toc-none">{t('soon')}</p>}
-          <ol>
-            {units.map((u) => {
-              const all = counted(u.lessons);
-              const passed = all.length > 0 && all.every((l) => isDone(u.id, l.n));
-              return (
-                <li key={u.id} className={passed ? 'on' : u.id === now.id ? 'cu' : ''}>
-                  <button aria-pressed={u.id === unit.id} onClick={() => pick(u.id)}>
-                    <b>{num(u.n)}</b>
-                    {lang !== 'ar' && <span>{tx(u.title)}</span>}
-                    <i lang="ar" dir="rtl">{u.title.ar}</i>
+          {ready && ls.length > 0 && (
+            <ol className="inside">
+              {ls.map((l) => (
+                <li key={l.n}>
+                  <button onClick={() => lessonTo(l.n)}>
+                    <b className={isDone(unit.id, l.n) ? 'd' : l === lesson ? 'c' : ''}>{num(lessonNo(l.n, unit.lessons))}</b>
+                    <span><Mixed text={tx(l.title) || KIND[l.kind][lang]} /></span>
                   </button>
                 </li>
-              );
-            })}
+              ))}
+            </ol>
+          )}
+        </section>
+
+        <section className="shelf">
+          <div className="shelf-h">
+            <h2>
+              {t('book')} {num(book)}
+            </h2>
+            {all16.length > 0 && (
+              <p>
+                {t('shelfDone')} {num(units.filter(passed).length)} {t('of')} {num(units.length)}
+              </p>
+            )}
+          </div>
+          {idx.books.length > 1 && <PillToggle options={idx.books.map((b) => [b.n, num(b.n)])} value={book} onChange={setShown} />}
+          {units.length === 0 && <p className="shelf-none">{t('soon')}</p>}
+          <ol>
+            {units.map((u) => (
+              <Spine key={u.id} n={u.n} title={u.title.ar || tx(u.title)} label={`${u.n}. ${tx(u.title)}`} done={passed(u)} now={u.id === now.id} soon={!u.ready} chosen={u.id === unit.id} onClick={() => pick(u.id)} />
+            ))}
           </ol>
         </section>
 
         <section className="home-rest">
           <ModeSwitch />
           <ModeMiddle />
-          <div className="secs">
-            {(
-              [
-                ['words', 'openbook', 'words'],
-                ['grammar', 'grammar', 'grammar'],
-                ['forms', 'forms', 'forms'],
-              ] as const
-            ).map(([to, icon, name]) => (
-              <button key={to} onClick={() => go(`/${to}`)}>
-                <Icon name={icon} />
-                <b>{t(name)}</b>
-              </button>
-            ))}
-          </div>
         </section>
       </div>
       <Footer />
@@ -159,7 +135,7 @@ function Skeleton() {
   return (
     <div className="home" aria-hidden="true">
       <div className="skel hero-skel" />
-      <div className="skel toc-skel" />
+      <div className="skel shelf-skel" />
     </div>
   );
 }

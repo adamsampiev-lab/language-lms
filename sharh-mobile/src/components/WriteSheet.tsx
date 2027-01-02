@@ -4,12 +4,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useI18n } from '../i18n';
 import { useSharedText } from '../livesync';
-import { ArKeys } from './ArKeys';
+import { ArKeys, KeysSwitch, useArKeys } from './ArKeys';
 import { Icon } from './ui';
 
 export function WriteSheet({ title, value, onChange, onClose: shut, check, share }: { title: string; value: string; onChange: (v: string) => void; onClose: () => void; check?: (text: string) => string; share?: { key: string; owner: boolean } }) {
   const { t } = useI18n();
-  const [ar, setAr] = useState(() => localStorage.getItem('sharh.arkeys') !== '0');
+  const [ar, flip] = useArKeys();
   const [text, setText] = useState(value);
   const latest = useRef(value);
   const shutRef = useRef(shut);
@@ -71,8 +71,7 @@ export function WriteSheet({ title, value, onChange, onClose: shut, check, share
     sel.current = [h.length, h.length];
   };
   const toggle = () => {
-    localStorage.setItem('sharh.arkeys', ar ? '0' : '1');
-    setAr(!ar);
+    flip();
     setTimeout(() => box.current?.focus(), 0);
   };
   return createPortal(
@@ -101,9 +100,7 @@ export function WriteSheet({ title, value, onChange, onClose: shut, check, share
           spellCheck={false}
         />
         <div className="write-bar">
-          <button className="btn small ghost" onClick={toggle}>
-            ⌨ {ar ? t('devKeys') : t('arKeys')}
-          </button>
+          <KeysSwitch on={ar} onFlip={toggle} />
           <span className="muted small">{text.trim() ? `✓ ${t('saved')}` : ''}</span>
         </div>
         {check && text.trim() && (() => {

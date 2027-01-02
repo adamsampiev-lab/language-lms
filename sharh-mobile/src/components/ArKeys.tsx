@@ -1,4 +1,6 @@
 // Arabic letter keys for typing on any device (Words, «Формы слова», the homework window).
+import { useState } from 'react';
+import { useI18n } from '../i18n';
 const ROWS = ['ض ص ث ق ف غ ع ه خ ح ج د', 'ش س ي ب ل ا ت ن م ك ط', 'ء ئ ؤ ر ى ة و ز ظ ذ أ إ آ'].map((r) => r.split(' '));
 const MARKS = ['َ', 'ِ', 'ُ', 'ْ', 'ّ', 'ً', 'ٍ', 'ٌ'];
 const BELOW = ['ِ', 'ٍ'];
@@ -29,5 +31,19 @@ export function ArKeys({ onKey, onBack, marks, text }: { onKey: (k: string) => v
         </button>
       </div>
     </div>
+  );
+}
+
+/** Shown or hidden: the choice is remembered for every place with these keys (owner 2027-01-01). */
+export function useArKeys(): [boolean, () => void] {
+  const [on, setOn] = useState(() => localStorage.getItem('sharh.arkeys') !== '0');
+  return [on, () => (localStorage.setItem('sharh.arkeys', on ? '0' : '1'), setOn(!on))];
+}
+export function KeysSwitch({ on, onFlip }: { on: boolean; onFlip: () => void }) {
+  const { t } = useI18n();
+  return (
+    <button type="button" className="btn small ghost keys-switch" aria-pressed={on} onMouseDown={(e) => e.preventDefault()} onClick={onFlip}>
+      ⌨ {t(on ? 'keysHide' : 'arKeys')}
+    </button>
   );
 }

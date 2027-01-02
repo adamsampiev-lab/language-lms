@@ -10,7 +10,7 @@ Yusr живёт своей жизнью: правки туда и обратно
 
 
 Лёгкое веб-приложение (React + Vite, без Flutter), ставится на телефон с сайта и работает офлайн.
-Интерфейс: арабский (RTL), английский, русский. Название меняется в `src/config.ts`.
+Интерфейс: русский и арабский (RTL). Название меняется в `src/config.ts`.
 
 ## Запуск
 ```bash
@@ -57,6 +57,11 @@ curl -s -X PATCH -H "Authorization: Bearer $(gcloud auth print-access-token)" -H
 
 ## Look and scope (owner, 2027-01-01)
 
+- «Библиотека» (the client's choice, 2027-01-02): units are books. `src/components/Book.tsx` = cover and spines,
+  `src/components/Fold.tsx` = lesson tabs as one piece of glass with the page, the rail is in `shell.tsx`. Text on the
+  background is light, text on glass dark («two inks» in `src/look.css`).
+- No eyes or mouths in pictures (`tools/faces.py`), «Аллагь» instead of «Аллах» (`tools/spelling.py`): both run by
+  themselves after `tools/from-yusr.sh`; new pictures need `python3 tools/faces.py`.
 - The approved look lives in `src/look.css` (glass, background, corners, home) over the colour tokens at the top of `src/styles.css`; the background pattern and the glass edge are in `src/components/Glass.tsx`. Corners stay small: 18px outside, 14 and 12px inside.
 - Never put `backdrop-filter` on `.panel`: windows opened from inside a panel are `position: fixed` and would be caught in it.
 - One copy = one tutor (the account listed in `admins`). There is no appointing of tutors, no co-admins and no commission. The database rules still know those collections; nothing writes to them.

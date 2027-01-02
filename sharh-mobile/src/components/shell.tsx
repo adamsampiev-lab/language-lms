@@ -1,5 +1,5 @@
-// The frame around every screen, in the Çay & Türkçe style: a white top bar
-// (logo + name, Words, display sheet, settings), a grey mode strip, then the page.
+// The frame around every screen («Библиотека»): on a phone a row of glass buttons on top and a bar at the
+// bottom, on a laptop one glass panel on the left; then the page.
 // Plus the small shared pieces: page width, breadcrumbs, eyebrow, tag, panel, pill toggle.
 import { Backdrop, useLens } from './Glass';
 import { BoardHost, openHereBoard, setBoardHere } from './BoardHost';
@@ -8,7 +8,7 @@ import { useInboxCount, useMyTasks, useStudentInbox } from '../work';
 import { useAccount, useLive } from '../backend';
 import { useA } from '../acc-strings';
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
-import { APP } from '../config';
+import { APP, TUTOR } from '../config';
 import { useI18n } from '../i18n';
 import { go, goBack, useRoute } from '../router';
 import { currentOwner, onOwnerChange, resetProgress, setSetting, useProgress, useSettings } from '../store';
@@ -22,64 +22,71 @@ export function Shell({ children }: { children: ReactNode }) {
   const [sheet, setSheet] = useState(false);
   const { parts } = useRoute();
   const who = useSyncExternalStore(onOwnerChange, currentOwner);
-  const bar = useRef<HTMLElement>(null);
-  const dock = useRef<HTMLElement>(null);
-  useLens(bar);
-  useLens(dock);
+  const rail = useRef<HTMLElement>(null);
+  useLens(rail);
   if (parts[0] !== 'lesson') setBoardHere(null);
   const at = parts[0] ?? '';
-  const board = () => openHereBoard(t('boardFree'));
+  const other = {
+    onClick: () => setSetting('lang', lang === 'ar' ? 'ru' : 'ar'),
+    'aria-label': lang === 'ar' ? 'Русский' : 'العربية',
+    lang: lang === 'ar' ? 'ru' : 'ar',
+  };
+  /** full: the longer name, shown where the panel is wide. */
+  const item = (on: boolean, icon: string, name: string, go: () => void, full?: string, extra?: ReactNode) => (
+    <button aria-current={on ? 'page' : undefined} onClick={go} title={full ?? name}>
+      <em>
+        <Icon name={icon} />
+        {extra}
+      </em>
+      <span>{full ? <><i className="nar">{name}</i><i className="wid">{full}</i></> : name}</span>
+    </button>
+  );
   return (
     <div className="shell">
       <Backdrop />
-      <header className="appbar" ref={bar}>
-        <div className="appbar-in">
-          {parts.length > 0 && (
-            <button className="icon-btn flip appbar-back" onClick={goBack} aria-label={t('back')} title={t('back')}>
-              <Icon name="back" />
-            </button>
-          )}
-          <a className="brand" href="#/">
-            <AppName />
-          </a>
-          <span className="spacer" />
-          <RefMenu at={at} />
-          <button className="icon-btn bar-wide" onClick={board}>
-            <Icon name="board" />
-            <span className="ib-l">{t('board')}</span>
+      <header className="appbar">
+        {parts.length > 0 && (
+          <button className="bar-btn flip appbar-back" onClick={goBack} aria-label={t('back')} title={t('back')}>
+            <Icon name="back" />
           </button>
-          <button className={`icon-btn bar-wide ${at === 'account' ? 'on' : ''}`} aria-current={at === 'account' ? 'page' : undefined} onClick={() => go('/account')}>
-            <Icon name="account" />
-            <span className="ib-l">{t('navProfile')}</span>
-            <WorkCount />
-          </button>
-          <button className="icon-btn" onClick={() => setSheet(true)} aria-label={t('settingsSheet')} title={t('settingsSheet')}>
-            <Icon name="tune" />
-            <span className="ib-l">{t('navSettings')}</span>
-          </button>
-          <button className="lang-btn" onClick={() => setSetting('lang', lang === 'ar' ? 'ru' : 'ar')} aria-label={lang === 'ar' ? 'Русский' : 'العربية'} lang={lang === 'ar' ? 'ru' : 'ar'}>
-            {lang === 'ar' ? 'РУ' : 'ع'}
-          </button>
-        </div>
+        )}
+        <a className="brand" href="#/">
+          <AppName />
+        </a>
+        <span className="spacer" />
+        <button className="bar-btn" aria-current={at === 'account' ? 'page' : undefined} onClick={() => go('/account')} aria-label={t('navProfile')} title={t('navProfile')}>
+          <Icon name="account" />
+          <WorkCount />
+        </button>
+        <button className="bar-btn" onClick={() => setSheet(true)} aria-label={t('settingsSheet')} title={t('settingsSheet')}>
+          <Icon name="tune" />
+        </button>
+        <button className="bar-btn lang-btn" {...other}>
+          {lang === 'ar' ? 'РУ' : 'ع'}
+        </button>
       </header>
       <LiveBanner />
       <main key={parts.join('/') + '|' + who} className="page-w page enter" style={uiZoom(s.uiSize)}>
         {children}
       </main>
-      <nav className="dock" ref={dock}>
-        <button aria-current={at === '' ? 'page' : undefined} onClick={() => go('/')}>
-          <Icon name="home" />
-          <span>{t('home')}</span>
-        </button>
-        <button onClick={board}>
-          <Icon name="board" />
-          <span>{t('board')}</span>
-        </button>
-        <button aria-current={at === 'account' ? 'page' : undefined} onClick={() => go('/account')}>
-          <Icon name="account" />
-          <WorkCount />
-          <span>{t('navProfile')}</span>
-        </button>
+      {/* a bar at the bottom of a phone, a panel on the left of a laptop */}
+      <nav className="rail" ref={rail}>
+        <a className="brand" href="#/" aria-label={t('home')}>
+          <AppName />
+        </a>
+        {item(at === '' || ['lesson', 'unit', 'book', 'course'].includes(at), 'home', t('home'), () => go('/'))}
+        {item(at === 'words', 'openbook', t('words'), () => go('/words'))}
+        {item(at === 'grammar', 'grammar', t('grammar'), () => go('/grammar'))}
+        {item(at === 'forms', 'forms', t('formsShort'), () => go('/forms'), t('forms'))}
+        {item(false, 'board', t('board'), () => openHereBoard(t('boardFree')))}
+        <span className="rail-end">
+          {item(at === 'account', 'account', t('navProfile'), () => go('/account'), undefined, <WorkCount />)}
+          {item(false, 'tune', t('navSettings'), () => setSheet(true))}
+          <button {...other}>
+            <em className="lg">{lang === 'ar' ? 'РУ' : 'ع'}</em>
+            <span>{lang === 'ar' ? 'Русский' : 'العربية'}</span>
+          </button>
+        </span>
       </nav>
       {sheet && <DisplaySheet onClose={() => setSheet(false)} />}
       <BoardHost />
@@ -104,56 +111,6 @@ export function ModeSwitch() {
       <button aria-pressed={mode === 'tutor'} className={mode === 'tutor' ? 'on' : ''} onClick={() => setSetting('mode', 'tutor')}>
         {t('modeTutor')}
       </button>
-    </div>
-  );
-}
-
-/** «Справочник» (owner 2026-12-30): words, grammar and word forms under one button; each row opens its own page. */
-const REF = [
-  ['words', 'openbook', 'words', 'refWords'],
-  ['grammar', 'grammar', 'grammar', 'refGrammar'],
-  ['forms', 'forms', 'formsShort', 'refForms'],
-] as const;
-function RefMenu({ at }: { at: string }) {
-  const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const away = (e: Event) => !box.current?.contains(e.target as Node) && setOpen(false);
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && (setOpen(false), box.current?.querySelector('button')?.focus());
-    const shut = () => setOpen(false);
-    document.addEventListener('pointerdown', away);
-    document.addEventListener('focusin', away);
-    document.addEventListener('keydown', esc);
-    window.addEventListener('hashchange', shut);
-    return () => {
-      document.removeEventListener('pointerdown', away);
-      document.removeEventListener('focusin', away);
-      document.removeEventListener('keydown', esc);
-      window.removeEventListener('hashchange', shut);
-    };
-  }, [open]);
-  const here = REF.some(([r]) => r === at);
-  return (
-    <div className="ref" ref={box}>
-      <button className={`icon-btn accent top-link ${open || here ? 'on' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t('refMenu')} title={t('refMenu')}>
-        <Icon name="book" />
-        <span className="ib-l">{t('refMenu')}</span>
-      </button>
-      {open && (
-        <nav className="ref-menu" aria-label={t('refMenu')}>
-          {REF.map(([r, icon, name, sub]) => (
-            <button key={r} aria-current={at === r ? 'page' : undefined} onClick={() => (setOpen(false), go(`/${r}`))}>
-              <Icon name={icon} />
-              <span>
-                <b>{t(name)}</b>
-                <small>{t(sub)}</small>
-              </span>
-            </button>
-          ))}
-        </nav>
-      )}
     </div>
   );
 }
@@ -298,7 +255,7 @@ export function useTheme() {
   const dark = useIsDark();
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#22282A' : '#DDDEDA');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#101f24' : '#1e3a40');
   }, [dark]);
 }
 
@@ -387,9 +344,10 @@ export function WorkCount() {
 }
 
 export function Footer() {
-  const { lang } = useI18n();
+  const { t, lang } = useI18n();
   return (
     <footer className="foot">
+      {TUTOR.name && <span>{t('tutorName')}: {lang === 'ar' ? TUTOR.nameAr : TUTOR.name}</span>}
       <span>© 2027 {lang === 'ar' ? APP.nameAr : APP.nameRu}</span>
     </footer>
   );

@@ -9,7 +9,7 @@ import { cleanAnswer, fullVowels } from '../script';
 import { useSynced } from '../livesync';
 import { inLive } from '../backend';
 import type { Lang } from '../types';
-import { ArKeys } from './ArKeys';
+import { ArKeys, KeysSwitch, useArKeys } from './ArKeys';
 import { Ar, Play } from './ui';
 
 export interface FormTask {
@@ -104,6 +104,7 @@ export function FormsWrite({ id, meaning, tasks, lang }: { id: string; meaning: 
   const [round, setRound] = useSynced(`fwr:${id}`, () => (inLive() ? tasks.slice(0, SIZE) : pick(tasks)));
   const [marks, setMarks] = useSynced<Mark[]>(`fwm:${id}`, []);
   const [text, setText] = useSynced(`fwt:${id}`, '');
+  const [keys, flipKeys] = useArKeys();
   const [res, setRes] = useSynced<ReturnType<typeof judge> | null>(`fwa:${id}`, null);
   const [secs, setSecs] = useSynced(`fws:${id}`, 0);
   const began = useRef(Date.now());
@@ -200,7 +201,7 @@ export function FormsWrite({ id, meaning, tasks, lang }: { id: string; meaning: 
           className={`type-in ar ${res ? (res.mark === 'no' ? 'wrong' : 'right') : ''}`}
           dir="rtl"
           lang="ar"
-          inputMode="none"
+          inputMode={keys ? 'none' : 'text'}
           value={text}
           readOnly={!!res}
           onChange={(e) => setText(e.target.value)}
@@ -220,7 +221,10 @@ export function FormsWrite({ id, meaning, tasks, lang }: { id: string; meaning: 
           <Play text={q.text} small quiet />
         </div>
       ) : (
-        <ArKeys marks onKey={(k) => setText(text + k)} onBack={() => setText([...text].slice(0, -1).join(''))} />
+        <>
+          <KeysSwitch on={keys} onFlip={flipKeys} />
+          {keys && <ArKeys marks onKey={(k) => setText(text + k)} onBack={() => setText([...text].slice(0, -1).join(''))} />}
+        </>
       )}
     </div>
   );

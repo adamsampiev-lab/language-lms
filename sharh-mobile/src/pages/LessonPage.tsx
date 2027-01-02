@@ -17,6 +17,7 @@ import { count } from '../plural';
 import { Crumbs, Eyebrow, InstructionBox, Panel, Shell, Tag } from '../components/shell';
 import { openBoard, setBoardHere } from '../components/BoardHost';
 import { SolveCtx, StepView, stepStates } from '../steps/Steps';
+import { Fold } from '../components/Fold';
 import { lessonInfo } from '../steps/writeCheck';
 import { stopAudio } from '../audio';
 import { KIND, STEP, STEP_SHORT } from '../strings';
@@ -237,7 +238,7 @@ function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: 
         </button>
       </div>
 
-      <div className="lesson-grid">
+      <Fold at={`${where}/${finished ? 'end' : step}/${secs.length}/${lang}`}>
       <nav className="lesson-secs" data-n={secs.length} aria-label={t('sections')}>
         {secs.map((x, i) => {
           const c = x.idx.filter(ok).length;
@@ -254,14 +255,13 @@ function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: 
             >
               <span className="ls-box">
                 <span className="ls-n">{i + 1}</span>
-                {k > 1 && (
+                {k > 1 && c < k && (
                   <span className="ls-c" dir="ltr">
                     {c}/{k}
                   </span>
                 )}
               </span>
               <span className="ls-s">{secName(x, true)}</span>
-              <span className="ls-l">{secName(x)}</span>
             </button>
           );
         })}
@@ -371,7 +371,7 @@ function LessonInner({ unit, n, step: asked }: { unit: string; n: number; step: 
           </>
         )}
       </div>
-      </div>
+      </Fold>
     </Shell>
   );
 }

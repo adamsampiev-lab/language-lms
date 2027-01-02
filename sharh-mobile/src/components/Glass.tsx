@@ -1,21 +1,18 @@
-// The approved look «Тушь / Графит» (owner 2027-01-01): a fixed pattern behind everything and glass
+// The look «Библиотека» (the client's choice 2027-01-02): a fixed pattern behind everything and glass
 // whose edge bends what is behind it where the browser can do that (Chromium; iPhones get blur and shine).
 import { useEffect, type RefObject } from 'react';
 
-/** One 16-point star medallion: four sizes, each drawn twice with a small turn. */
-const star = (r: number) =>
-  Array.from({ length: 16 }, (_, j) => {
-    const g = (j * Math.PI) / 8;
-    const q = j % 2 ? r * 0.765 : r;
-    return `${j ? 'L' : 'M'}${(50 + q * Math.cos(g)).toFixed(2)} ${(50 + q * Math.sin(g)).toFixed(2)}`;
-  }).join('') + 'Z';
-const STARS = [46, 36, 26, 16].map(star);
-
+/** The lattice of stars and crosses; it stays in place while the page moves over it. */
 export function Backdrop() {
   return (
     <div className="bgx" aria-hidden="true">
-      <svg viewBox="0 0 100 100">
-        {STARS.map((d) => [0, 22.5].map((a) => <path key={d.length + d + a} d={d} transform={`rotate(${a} 50 50)`} />))}
+      <svg>
+        <defs>
+          <pattern id="lattice" width="96" height="96" patternUnits="userSpaceOnUse">
+            <path d="M48 8L60 20H76V36L88 48L76 60V76H60L48 88L36 76H20V60L8 48L20 36V20H36ZM48 26L54 42L70 48L54 54L48 70L42 54L26 48L42 42ZM0 0L20 20M96 0L76 20M0 96L20 76M96 96L76 76M48 0V8M48 88V96M0 48H8M88 48H96" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#lattice)" />
       </svg>
     </div>
   );

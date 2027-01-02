@@ -4,7 +4,7 @@ import type { ChoiceItem, Step } from '../types';
 import { hwKind, useHwRequired } from '../homework';
 import { Ar, Icon, Pic, Play } from '../components/ui';
 import { useI18n } from '../i18n';
-import { countListen, setHw, setText, useProgress, useSettings, type Progress } from '../store';
+import { countListen, setHw, setText, useProgress, useSettings, type Progress, setSetting } from '../store';
 import { WriteSheet } from '../components/WriteSheet';
 import { writeMissing, writeRule, type LessonInfo } from './writeCheck';
 
@@ -102,7 +102,7 @@ function AbcStep({ step, unit }: P<'abc'>) {
 const SPEAKER_COLORS = ['sp-a', 'sp-b', 'sp-c'];
 let dlgRun = 0; // only the newest "Listen" keeps playing
 function Dialogue({ step, unit, hk }: P<'dialogue'> & { hk?: string }) {
-  const { tr, t } = useI18n();
+  const { tr, t, lang } = useI18n();
   const [src, setSrc] = useState<AudioSource | null>(null);
   useEffect(() => {
     // each line has its speaker's own recording: the dialogue is playable when any line is
@@ -162,16 +162,23 @@ function Dialogue({ step, unit, hk }: P<'dialogue'> & { hk?: string }) {
   }, [src, hk, solve]);
   return (
     <div className="dialogue">
+      <div className="dside">
       <Pic unit={unit} img={step.img} className="hero" />
-      <div className="row-center">
+      <div className="dbar">
         {src === 'none' ? (
           <span className="badge">{t('audioSoon')}</span>
         ) : (
-          <button className="btn ghost" onClick={() => fireAll({ pause: mode === 'on', i: Math.max(0, playing) })}>
+          <button className="btn" onClick={() => fireAll({ pause: mode === 'on', i: Math.max(0, playing) })}>
             <Icon name={mode === 'on' ? 'pause' : 'play'} /> {t(mode === 'on' ? 'pause' : 'listen')}
             {hk && heard > 0 && <span className="heard">×{heard}</span>}
           </button>
         )}
+        {lang !== 'ar' && (
+          <button className="btn ghost" aria-pressed={translation} onClick={() => setSetting('translation', !translation)}>
+            {t(translation ? 'trOff' : 'trOn')}
+          </button>
+        )}
+      </div>
       </div>
       <ol className="lines">
         {step.lines.map((l, i) => (

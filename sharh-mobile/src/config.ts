@@ -8,7 +8,8 @@ export const APP = {
 /** The tutor's contacts and standing meeting rooms. Leave a value empty to hide that option.
  *  Rooms: paste a permanent meeting link (Zoom personal room, Google Meet, Telemost, Jitsi). */
 export const TUTOR = {
-  name: '',
+  name: 'Осман Нурбагандов',
+  nameAr: 'عُثْمان نورباغاندوف', // in the Arabic interface
   instagram: '',
   telegram: '', // t.me/<name>
   whatsapp: '', // phone in international format, digits only, e.g. 905551112233

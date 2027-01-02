@@ -8,7 +8,7 @@ import { loadIndex, loadWords, useLoad, type WordEntry } from '../content';
 import { useI18n } from '../i18n';
 import { Ar, Icon, Play } from '../components/ui';
 import { Crumbs, PillToggle, Shell } from '../components/shell';
-import { ArKeys } from '../components/ArKeys';
+import { ArKeys, KeysSwitch, useArKeys } from '../components/ArKeys';
 import { cleanAnswer } from '../script';
 import { FormsSheet, useFormId } from './Forms';
 import { scoped, useProgress, wordScore, wordTime } from '../store';
@@ -85,7 +85,6 @@ export function WordModes({ list, scoreKey, inLesson }: { list: WordEntry[]; sco
   const { t, lang } = useI18n();
   const [mode, setMode] = useSynced<Mode>('wmode', () => (inLesson || inLive() ? 'flash' : (sessionStorage.getItem('wmode') as Mode) || 'flash'));
   const [dir, setDir] = useSynced<Dir>('wdir', () => (!inLive() && (sessionStorage.getItem('wdir') as Dir)) || 'ar');
-  const other = lang === 'ar' ? 'EN' : lang.toUpperCase();
   const pick = (m: Mode) => (setMode(m), inLesson || sessionStorage.setItem('wmode', m));
   const pickDir = (d: Dir) => (setDir(d), sessionStorage.setItem('wdir', d));
   const key = `${list.length}/${list[0]?.ar}/${dir}/${lang}`;
@@ -107,8 +106,8 @@ export function WordModes({ list, scoreKey, inLesson }: { list: WordEntry[]; sco
         <PillToggle
           dense
           options={[
-            ['ar', `ع → ${other}`],
-            ['tr', `${other} → ع`],
+            ['ar', t('fromAr')],
+            ['tr', t('fromTr')],
           ]}
           value={dir}
           onChange={pickDir}
@@ -405,6 +404,7 @@ const normTr = (s: string) =>
   s
     .toLowerCase()
     .replace(/ё/g, 'е')
+    .replace(/гь/g, 'х') // «Аллагь» and «Аллах» are both right when typed or searched
     .replace(/\(.*?\)/g, '')
     .replace(/[.,!?;:"'«»\-–—?]/g, ' ')
     .replace(/\s+/g, ' ')
@@ -420,6 +420,7 @@ function checkTyped(input: string, w: WordEntry, toArabic: boolean) {
 function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (pct: number) => void }) {
   const { t, lang } = useI18n();
   const toArabic = dir === 'tr';
+  const [keys, flipKeys] = useArKeys();
   const [order, setOrder] = useSynced('torder', () => (inLive() ? sameShuffle(list) : shuffle(list)));
   const [i, setI] = useSynced('ti', 0);
   const [text, setText] = useSynced('ttext', '');
@@ -494,7 +495,7 @@ function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
-          inputMode={toArabic ? 'none' : 'text'}
+          inputMode={toArabic && keys ? 'none' : 'text'}
         />
         <button className="btn" type="submit">
           {res === null ? t('check') : t('next')}
@@ -512,8 +513,9 @@ function TypeIt({ list, dir, onPass }: { list: WordEntry[]; dir: Dir; onPass?: (
           <FormsBtn ar={w.ar} />
         </div>
       )}
-      {toArabic && (
-        <ArKeys onKey={(k) => (setText(text + k), setRes(null), setEmpty(false))} onBack={() => setText([...text].slice(0, -1).join(''))} />
+      {toArabic && <KeysSwitch on={keys} onFlip={() => (flipKeys(), input.current?.focus())} />}
+      {toArabic && keys && (
+        <ArKeys marks onKey={(k) => (setText(text + k), setRes(null), setEmpty(false))} onBack={() => setText([...text].slice(0, -1).join(''))} />
       )}
       <div className="row-center">
         <button className="btn text" onClick={next}>
