@@ -232,6 +232,30 @@ def level2():
     print('level 2', len(items), 'second takes', len(b), 'corrections', len(c), 'chars', sum(len(i['text']) for i in res), 'longest', max(len(i['text']) for i in res))
 
 
+def level(lv: str):
+    """python3 tools/tts/make_list.py b3 -> tools/tts/b3.json: a new level (played texts without a recording);
+    single words with a case ending are sent spelled out at once (the voice drops it otherwise)."""
+    clips = json.loads((ROOT / 'public/audio/manifest.json').read_text())
+    items = {}
+    others = [p for p in ('b1', 'b2', 'b3', 'b4') if p < lv]  # texts of earlier lists are voiced there
+    done = {i['key'] for p in others if (Path(__file__).parent / f'{p}.json').exists() for i in json.loads((Path(__file__).parent / f'{p}.json').read_text())}
+    for f in sorted((ROOT / f'public/content/{lv}').glob(f'{lv}u*.json')):
+        for i in played(json.loads(f.read_text())['lessons']):
+            if DIGITS(items.setdefault(i['key'], i)['text']) != DIGITS(i['text']):
+                clash.add(i['key'])
+    res = []
+    for k, i in items.items():
+        if k in clips or k in done or k in clash or not re.search('[\u0621-\u063a\u0641-\u064a]', i['text']):
+            continue
+        t = re.sub(r'(?<=[^\s(])\s*\((?!\s*[0-9٠-٩]+\s*\))', '، (', i['text'])  # a pause before what stands in brackets
+        t = clean(re.sub(r'\s*×\s*', '، ', t).replace('•', ' '))
+        if len(MARKS.sub('', t)) < 2:
+            continue
+        res.append({**i, 'text': spelled(t) or t})
+    (Path(__file__).parent / f'{lv}.json').write_text(json.dumps(res, ensure_ascii=False, indent=0))
+    print(lv, len(res), 'texts', sum(len(i['text']) for i in res), 'chars, longest', max(len(i['text']) for i in res), 'same but for digits', len(clash))
+
+
 def missing():
     """python3 tools/tts/make_list.py missing -> tools/tts/b1-missing.json: every text of level 1 without a recording"""
     clips = json.loads((ROOT / 'public/audio/manifest.json').read_text())
@@ -246,6 +270,8 @@ if __name__ == '__main__':
         sys.exit(missing())
     if sys.argv[1:] == ['b2']:
         sys.exit(level2())
+    if sys.argv[1:] in (['b3'], ['b4']):
+        sys.exit(level(sys.argv[1]))
     unit, *ns = sys.argv[1:]
     data = json.loads((ROOT / f'public/content/{unit[:unit.index("u")]}/{unit}.json').read_text())
     lessons = [l for l in data['lessons'] if not ns or str(l['n']) in ns]

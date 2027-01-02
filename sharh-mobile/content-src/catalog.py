@@ -6,7 +6,7 @@ from lib import T
 
 # Units shown to the owner but not yet to students: python3 content-src/build.py leaves them out,
 # DRAFTS=1 python3 content-src/build.py puts them in. Take a unit off the list when it is approved.
-DRAFTS = {"b2u01", "b2u02", "b2u03", "b2u04", "b2u05", "b2u06", "b2u07", "b2u08", "b2u09", "b2u10", "b2u11", "b2u12", "b2u13", "b2u14", "b2u15", "b2u16"}
+DRAFTS = {f"b{b}u{n:02d}" for b in (2, 3, 4) for n in range(1, 17)}
 
 LEVELS = {
     1: T("مُبْتَدِئ", "Начальный", "Beginner"),
@@ -43,7 +43,7 @@ TITLES = {
         ("اخْتِيارُ الزَّوْجَةِ", "Выбор жены", "Choosing a wife"), ("مُدُنٌ مُقَدَّسَةٌ", "Святые города", "Holy cities"),
         ("المَدارِسُ وَالمَعاهِدُ العِلْمِيَّةُ", "Школы и институты", "Schools and academies"), ("كَيْفَ تَخْتارُ مِهْنَتَكَ؟", "Как выбрать профессию", "How to choose your profession"),
         ("بَيْنَ العَرَبِيَّةِ وَالقُرْآنِ", "Арабский язык и Коран", "Arabic and the Quran"), ("عُلَماءُ نالوا جائِزَةَ المَلِكِ فَيْصَل", "Лауреаты премии короля Фейсала", "Scholars who won the King Faisal Prize")]
-       + [(f"الوَحْدَةُ {n}", f"Юнит {i}", f"Unit {i}") for i, n in zip(range(9, 17), ["التّاسِعَةُ", "العاشِرَةُ", "الحادِيَةَ عَشْرَةَ", "الثّانِيَةَ عَشْرَةَ", "الثّالِثَةَ عَشْرَةَ", "الرّابِعَةَ عَشْرَةَ", "الخامِسَةَ عَشْرَةَ", "السّادِسَةَ عَشْرَةَ"])],
+       + [("العَوْلَمَةُ", "Глобализация", "Globalisation"), ("النَّظافَةُ", "Чистота", "Cleanliness"), ("الباحِثُ عَنِ الحَقيقَةِ", "Искатель истины", "The seeker of truth"), ("طَبَقاتُ الأَصْدِقاءِ", "Какими бывают друзья", "Kinds of friends"), ("آثارُ الثَّقافَةِ الإِسْلامِيَّةِ", "Влияние исламской культуры", "The influence of Islamic culture"), ("مَفْهومُ الأَمْنِ", "Что такое безопасность", "What security means"), ("الحِمايَةُ مِنَ التَّلَوُّثِ", "Защита от загрязнения", "Protection from pollution"), ("أَنْواعُ الطّاقَةِ", "Виды энергии", "Kinds of energy")],
 }
 
 # Book 1 part A: printed page 1 = PDF page 23; units start at these printed pages.

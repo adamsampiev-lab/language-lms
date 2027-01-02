@@ -57,7 +57,9 @@ def attach(uid, lessons):
     clips = json.load(open(os.path.join(ROOT, "public", "audio", "manifest.json"), encoding="utf-8"))
     n = int(uid[-2:])
     level1 = uid.startswith("b1")
-    unit_rules = getattr(rules_a if n < 9 else rules_b, f"U{n}") if level1 else getattr(rules_2, uid.upper())
+    # Levels 3 and 4 keep the rule in the unit file: lesson["rules"]
+    own = {l["n"]: l.pop("rules") for l in lessons if "rules" in l}
+    unit_rules = own or (getattr(rules_a if n < 9 else rules_b, f"U{n}") if level1 else getattr(rules_2, uid.upper()))
     for l in lessons:
         if l["kind"] == "grammar":
             # Level 1 has one grammar lesson in a unit, Level 2 has four: {lesson number: parts}
